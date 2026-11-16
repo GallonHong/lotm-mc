@@ -64,8 +64,6 @@ export const MERCHANT_CATEGORIES = Object.freeze([
      { id: "minecraft:tnt", name: "TNT", buyPrice: 120, sellPrice: 50, sellGroup: "vanilla" },
      { id: "minecraft:flint", name: "燧石", buyPrice: 8, sellPrice: 4, sellGroup: "vanilla" },
      { id: "minecraft:firework_rocket", name: "烟花火箭", buyPrice: 18, sellPrice: 7, sellGroup: "vanilla" },
-     { id: "sapi:secure_safe_deployer", name: "加固密码保险箱", icon: "textures/items/secure_safe", buyPrice: 15000, sellPrice: 0, dailyLimit: 1 },
-     { id: "sapi:player_vending_machine_deployer", name: "玩家实体贩卖机", icon: "textures/items/player_vending_machine", buyPrice: 15000, sellPrice: 0, dailyLimit: 1 },
     ],
    },
    {
@@ -154,8 +152,10 @@ export const MERCHANT_CATEGORIES = Object.freeze([
   ],
  },
  {
-  id: "vehicles", name: "§6生活与载具商", icon: "textures/items/minecart_normal", description: "载具蓝图、组件与末日生活设施。",
+  id: "vehicles", name: "§6载具与生活商", icon: "textures/items/minecart_normal", description: "载具蓝图、保险箱、贩卖机、零件与末日生活设施。",
   items: [
+   { id: "sapi:secure_safe_deployer", name: "加固密码保险箱", icon: "textures/items/secure_safe", buyPrice: 15000, sellPrice: 0, dailyLimit: 1 },
+   { id: "sapi:player_vending_machine_deployer", name: "玩家实体贩卖机", icon: "textures/items/player_vending_machine", buyPrice: 15000, sellPrice: 0, dailyLimit: 1 },
    { id: "xypiano:piano_item", name: "钢琴", icon: "textures/items/piano_item", buyPrice: 20000, sellPrice: 0 },
    { id: "ab_ve:medical_station_spawner", name: "联盟医疗站", icon: "textures/items/medic/first_aid", buyPrice: 12000, sellPrice: 0 },
    { id: "ab_ve:training_target_spawner", name: "枪械训练靶", icon: "textures/blocks/target_side", buyPrice: 5000, sellPrice: 0 },

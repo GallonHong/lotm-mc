@@ -245,8 +245,8 @@ export class SafeManager {
   const maximum = Number(this.settings.maxDurability || 2000);
   try {
    safe.nameTag = breached
-    ? "§c报废保险箱 §8| 无密码保护"
-    : `§6加固密码保险箱 §8| §e${current}/${maximum}`;
+    ? "§c报废保险箱 §f| 无密码保护"
+    : `§6加固密码保险箱 §f| §e${current}/${maximum}`;
   } catch {}
  }
 
@@ -328,7 +328,7 @@ export class SafeManager {
    this.damageNotices.set(attacker.id, system.currentTick);
    Utils.tell(attacker, special
     ? `§c特殊枪械造成 §e${applied.toFixed(1)} §c点保险箱伤害，剩余 §e${Math.ceil(remaining)}/2000§c。`
-    : `§8保险箱减免 90% 伤害，本次造成 §e${applied.toFixed(1)}§8，剩余 §e${Math.ceil(remaining)}/2000§8。`);
+    : `§f保险箱减免 90% 伤害，本次造成 §e${applied.toFixed(1)}§f，剩余 §e${Math.ceil(remaining)}/2000§f。`);
   }
 
   if (remaining <= 0) this.breach(safe, attacker);
@@ -412,15 +412,15 @@ export class SafeManager {
   const breached = this.isBreached(safe);
   const actions = [];
   const form = new ActionFormData().title(breached ? "§l§c报废保险箱" : "§l§6加固密码保险箱")
-   .body(`§e拥有者：§e${this.ownerName(safe)}\n§e状态：${breached ? "§c已报废，密码失效" : `§a完好 §8(${Math.ceil(this.durability(safe))}/2000)`}\n§e容量：§e${occupied}/27`);
+   .body(`§e拥有者：§e${this.ownerName(safe)}\n§e状态：${breached ? "§c已报废，密码失效" : `§a完好 §f(${Math.ceil(this.durability(safe))}/2000)`}\n§e容量：§e${occupied}/27`);
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add("§l§a存入物品\n§r§8从背包选择整组物品", "textures/ui/arrow_dark_down", () => this.openDepositMenu(player, safe));
-  add("§l§b取出物品\n§r§8查看并取出整组物品", "textures/ui/arrow_dark_up", () => this.openWithdrawMenu(player, safe));
+  add("§l§a存入物品\n§r§f从背包选择整组物品", "textures/ui/arrow_dark_down", () => this.openDepositMenu(player, safe));
+  add("§l§b取出物品\n§r§f查看并取出整组物品", "textures/ui/arrow_dark_up", () => this.openWithdrawMenu(player, safe));
   if (!breached && this.isOwner(player, safe)) {
-   add("§l§e修改密码\n§r§8设置新的数字密码", "textures/ui/icon_lock", () => this.openChangePassword(player, safe));
-   add("§l§6回收保险箱\n§r§8须先清空；再次放置恢复满血", "textures/ui/trash", () => this.confirmRecovery(player, safe));
+   add("§l§e修改密码\n§r§f设置新的数字密码", "textures/ui/icon_lock", () => this.openChangePassword(player, safe));
+   add("§l§6回收保险箱\n§r§f须先清空；再次放置恢复满血", "textures/ui/trash", () => this.confirmRecovery(player, safe));
   }
-  add("§l§8关闭", "textures/ui/cancel", () => {});
+  add("§l§f关闭", "textures/ui/cancel", () => {});
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -455,10 +455,10 @@ export class SafeManager {
   const stacks = this.occupiedSlots(playerContainer);
   const actions = [];
   const form = new ActionFormData().title("§l§a存入保险箱")
-   .body(stacks.length ? "§8点击后会存入该格的整组物品。" : "§8背包中没有可存入的物品。");
+   .body(stacks.length ? "§f点击后会存入该格的整组物品。" : "§f背包中没有可存入的物品。");
   for (const { index, item } of stacks) {
    const signature = this.itemSignature(item);
-   form.button(`§e${this.itemLabel(item)}\n§r§8数量：${item.amount}`);
+   form.button(`§e${this.itemLabel(item)}\n§r§f数量：${item.amount}`);
    actions.push(() => {
     const current = playerContainer.getItem(index);
     if (!current || this.itemSignature(current) !== signature) {
@@ -468,7 +468,7 @@ export class SafeManager {
     this.transferStack(player, safe, playerContainer, index, safeContainer, "存入");
    });
   }
-  form.button("§l§8返回保险箱", "textures/ui/undo");
+  form.button("§l§f返回保险箱", "textures/ui/undo");
   actions.push(() => this.openSafeMenu(player, safe));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -483,10 +483,10 @@ export class SafeManager {
   const stacks = this.occupiedSlots(safeContainer);
   const actions = [];
   const form = new ActionFormData().title("§l§b取出保险箱物品")
-   .body(stacks.length ? "§8点击后会取出该格的整组物品。" : "§8保险箱目前为空。");
+   .body(stacks.length ? "§f点击后会取出该格的整组物品。" : "§f保险箱目前为空。");
   for (const { index, item } of stacks) {
    const signature = this.itemSignature(item);
-   form.button(`§e${this.itemLabel(item)}\n§r§8数量：${item.amount}`);
+   form.button(`§e${this.itemLabel(item)}\n§r§f数量：${item.amount}`);
    actions.push(() => {
     const current = safeContainer.getItem(index);
     if (!current || this.itemSignature(current) !== signature) {
@@ -496,7 +496,7 @@ export class SafeManager {
     this.transferStack(player, safe, safeContainer, index, playerContainer, "取出");
    });
   }
-  form.button("§l§8返回保险箱", "textures/ui/undo");
+  form.button("§l§f返回保险箱", "textures/ui/undo");
   actions.push(() => this.openSafeMenu(player, safe));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -572,7 +572,7 @@ export class SafeManager {
   const form = new MessageFormData().title("§l§6回收保险箱")
    .body("§e回收后密码和当前耐久会清除。再次放置时重新设置密码，并恢复为 2000 满耐久。")
    .button1("§a确认回收")
-   .button2("§8取消");
+   .button2("§f取消");
   Utils.showForm(player, form, response => {
    if (!allowOrdinaryAction(player)) return;
    if (response.selection !== 0 || !this.validSafe(safe)) return this.openSafeMenu(player, safe);

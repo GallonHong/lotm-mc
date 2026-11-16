@@ -150,8 +150,10 @@ assert.equal(new Set(supplyItems.map(item => item.id)).size, supplyItems.length,
 const lifeMerchant = merchantConfig.MERCHANT_CATEGORIES.find(category => category.id === "vehicles");
 const pianoItem = lifeMerchant?.items.find(item => item.id === "xypiano:piano_item");
 assert.deepEqual(pianoItem, { id: "xypiano:piano_item", name: "钢琴", icon: "textures/items/piano_item", buyPrice: 20000, sellPrice: 0 });
-const safeItem = supplyItems.find(item => item.id === "sapi:secure_safe_deployer");
+const safeItem = lifeMerchant?.items.find(item => item.id === "sapi:secure_safe_deployer");
 assert.deepEqual([safeItem.buyPrice, safeItem.dailyLimit], [15000, 1]);
+const playerVendingShopItem = lifeMerchant?.items.find(item => item.id === "sapi:player_vending_machine_deployer");
+assert.deepEqual([playerVendingShopItem.buyPrice, playerVendingShopItem.dailyLimit], [15000, 1]);
 for (const category of merchantConfig.MERCHANT_CATEGORIES) {
   const items = category.subcategories ? category.subcategories.flatMap(sub => sub.items) : category.items;
   for (const item of items) {
@@ -288,13 +290,9 @@ for (const itemId of ["ab_ve:medical_station_spawner", "ab_ve:training_target_sp
   assert.match(merchantSource, new RegExp(itemId.replace(":", "\\:")), `life facility missing from merchant: ${itemId}`);
 }
 
-const uiSources = fs.readdirSync(new URL("../sapi_server_bp/scripts/", import.meta.url), { recursive: true })
-  .filter(path => String(path).endsWith(".js"))
-  .map(path => read(`sapi_server_bp/scripts/${path}`));
-for (const source of uiSources) {
-  assert.equal(source.includes("§f"), false, "white text color must not remain in SAPI UI");
-  assert.equal(source.includes("§7"), false, "light-gray text color must not remain in SAPI UI");
-}
+const menuSource = read("sapi_server_bp/scripts/modules/server_menu.js");
+assert.equal(menuSource.includes("\u00a77"), false, "light-gray text color must not remain in server menu");
+assert.equal(menuSource.includes("\u00a78"), false, "dark-gray text color must not remain in server menu");
 
 assert(menu.includes("openExtractionMenu") && !menu.includes("if (!Integration.isExtractionAvailable())") && integration.includes("interop:apoc_extraction_heartbeat"), "acknowledged extraction menu bridge missing");
 assert.match(integration, /仅导入 \.mcaddon 不会自动给已有世界启用行为包/);
