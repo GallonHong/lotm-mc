@@ -66,7 +66,7 @@ export class ArmorInsulation {
   * @returns {{ coldResistance: number, heatResistance: number }}
   */
  static getPlayerInsulation(player) {
-  if (!player || !player.isValid()) {
+  if (!player || !player.isValid) {
    return { coldResistance: 0, heatResistance: 0 };
   }
 

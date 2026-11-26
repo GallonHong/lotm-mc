@@ -1,0 +1,1047 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.ball_drop.bucket.move_bucket": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1,
+			"anim_time_update": "query.anim_time + query.delta_time * math.max(query.property('vol_arcade:speed'), 0.01)",
+			"bones": {
+				"bucket_center": {
+					"rotation": {
+						"0.0": [0, 90, 0],
+						"1.0": [0, -90, 0]
+					},
+					"position": [0, 0, 3]
+				},
+				"bucket": {
+					"position": {
+						"0.0": [4, 0, -1.5],
+						"0.1": [0, 0, -1.5],
+						"0.25": [0, 0, 0],
+						"0.75": [0, 0, 0],
+						"0.9": [0, 0, -1.5],
+						"1.0": [-4, 0, -1.5]
+					},
+					"scale": {
+						"0.0": [1, 0.4, 1],
+						"0.15": [1, 1, 1],
+						"0.85": [1, 1, 1],
+						"1.0": [1, 0.4, 1]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.main.button_press": {
+			"animation_length": 0.1667,
+			"bones": {
+				"button": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0417": [0, -0.75, 0],
+						"0.1667": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.main.hide": {
+			"loop": true,
+			"bones": {
+				"bucket_center": {
+					"scale": 0
+				},
+				"ball": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.main.screen_state": {
+			"loop": true,
+			"bones": {
+				"screen": {
+					"scale": "(q.property('vol_arcade:started') || q.property('vol_arcade:game_over')) ? 1 : 0"
+				},
+				"off_screen": {
+					"scale": "(q.property('vol_arcade:started') || q.property('vol_arcade:game_over')) ? 0 : 1"
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.ball.initial_fall": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.4,
+			"anim_time_update": "query.anim_time + query.delta_time * math.max(query.property('vol_arcade:speed'), 0.01)",
+			"bones": {
+				"ball": {
+					"position": {
+						"0.0": {
+							"post": [0, 39, 6],
+							"lerp_mode": "catmullrom"
+						},
+						"0.175": {
+							"post": [0, 34.5, 6],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": [0, 19.41, 6]
+					},
+					"scale": {
+						"0.0": [0.5, 0.5, 0.5],
+						"0.25": [0.3, 1, 0.3],
+						"0.4": [0.42, 0.7, 0.42]
+					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "drop"
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.ball.fall_through": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.1,
+			"anim_time_update": "query.anim_time + query.delta_time * math.max(query.property('vol_arcade:speed'), 0.01)",
+			"bones": {
+				"ball": {
+					"position": {
+						"0.0": [0, 19.41, 6],
+						"0.1": [0, 12, 6]
+					},
+					"scale": {
+						"0.0": [0.42, 0.7, 0.42],
+						"0.1": [0.5, 0.5, 0.5]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.ball.fall_bucket": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.1,
+			"anim_time_update": "query.anim_time + query.delta_time * math.max(query.property('vol_arcade:speed'), 0.01)",
+			"bones": {
+				"ball": {
+					"position": {
+						"0.0": [0, 19.41, 6],
+						"0.1": [0, 16, 6]
+					},
+					"scale": {
+						"0.0": [0.42, 0.7, 0.42],
+						"0.1": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.ball.fail_right": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.775,
+			"anim_time_update": "query.anim_time + query.delta_time * math.max(query.property('vol_arcade:speed'), 0.01)",
+			"bones": {
+				"ball": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.05": [0, 0, 14.17],
+						"0.075": [0, 0, 42.5],
+						"0.125": [0, 0, 67.5],
+						"0.15": [0, 0, 90],
+						"0.225": [0, 0, 90],
+						"0.4": [0, 0, 111],
+						"0.5": [0, 0, 90],
+						"0.525": [0, 0, 90],
+						"0.775": [0, 0, -90]
+					},
+					"position": {
+						"0.0": [0, 18.91, 6],
+						"0.05": [1.04, 20.02, 6],
+						"0.1": [4.15, 23.34, 6],
+						"0.15": [6.9155, 24.62986, 6],
+						"0.225": [6.9155, 24.12986, 6],
+						"0.4": [5.71, 19.81, 6],
+						"0.5": [5, 15.5, 6],
+						"0.525": [4.67, 15.17, 6],
+						"0.575": [4.5, 16, 6],
+						"0.65": [3.33, 16.83, 6],
+						"0.7": [2, 16, 6],
+						"0.725": [1, 15, 6],
+						"0.775": [0, 13, 6]
+					},
+					"scale": {
+						"0.0": [0.75, 0.4, 0.75],
+						"0.075": [0.6917, 0.4583, 0.6917],
+						"0.1": [0.4, 0.75, 0.4],
+						"0.125": [0.4, 0.75, 0.4],
+						"0.15": [0.75, 0.4, 0.75],
+						"0.225": [0.5, 0.4, 0.5],
+						"0.4": [0.75, 0.4, 0.4],
+						"0.475": [0.7125, 0.4375, 0.4375],
+						"0.5": [0.4, 0.75, 0.75],
+						"0.575": [0.4, 0.75, 0.75],
+						"0.65": [0.5, 0.5, 0.5]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.ball.fail_left": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.775,
+			"anim_time_update": "query.anim_time + query.delta_time * math.max(query.property('vol_arcade:speed'), 0.01)",
+			"bones": {
+				"ball": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.05": [0, 0, -14.17],
+						"0.075": [0, 0, -42.5],
+						"0.125": [0, 0, -67.5],
+						"0.15": [0, 0, -90],
+						"0.225": [0, 0, -90],
+						"0.4": [0, 0, -111],
+						"0.5": [0, 0, -90],
+						"0.525": [0, 0, -90],
+						"0.775": [0, 0, 90]
+					},
+					"position": {
+						"0.0": [0, 18.91, 6],
+						"0.05": [-1.04, 20.02, 6],
+						"0.1": [-4.15, 23.34, 6],
+						"0.15": [-6.9155, 24.62986, 6],
+						"0.225": [-6.9155, 24.12986, 6],
+						"0.4": [-5.71, 19.81, 6],
+						"0.5": [-5, 15.5, 6],
+						"0.525": [-4.67, 15.17, 6],
+						"0.575": [-4.5, 16, 6],
+						"0.65": [-3.33, 16.83, 6],
+						"0.7": [-2, 16, 6],
+						"0.725": [-1, 15, 6],
+						"0.775": [0, 13, 6]
+					},
+					"scale": {
+						"0.0": [0.75, 0.4, 0.75],
+						"0.075": [0.6917, 0.4583, 0.6917],
+						"0.1": [0.4, 0.75, 0.4],
+						"0.125": [0.4, 0.75, 0.4],
+						"0.15": [0.75, 0.4, 0.75],
+						"0.225": [0.5, 0.4, 0.5],
+						"0.4": [0.75, 0.4, 0.4],
+						"0.475": [0.7125, 0.4375, 0.4375],
+						"0.5": [0.4, 0.75, 0.75],
+						"0.575": [0.4, 0.75, 0.75],
+						"0.65": [0.5, 0.5, 0.5]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.main.score": {
+			"loop": true,
+			"bones": {
+				"remaining_count_a_0": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 0 ? 1 : 0"
+				},
+				"remaining_count_a_1": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 1 ? 1 : 0"
+				},
+				"remaining_count_a_2": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 2 ? 1 : 0"
+				},
+				"remaining_count_a_3": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 3 ? 1 : 0"
+				},
+				"remaining_count_a_4": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 4 ? 1 : 0"
+				},
+				"remaining_count_a_5": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 5 ? 1 : 0"
+				},
+				"remaining_count_a_6": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 6 ? 1 : 0"
+				},
+				"remaining_count_a_7": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 7 ? 1 : 0"
+				},
+				"remaining_count_a_8": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 8 ? 1 : 0"
+				},
+				"remaining_count_a_9": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.floor(q.property('vol_arcade:balls') / 10)) == 9 ? 1 : 0"
+				},
+				"remaining_count_b_0": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 0 ? 1 : 0"
+				},
+				"remaining_count_b_1": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 1 ? 1 : 0"
+				},
+				"remaining_count_b_2": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 2 ? 1 : 0"
+				},
+				"remaining_count_b_3": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 3 ? 1 : 0"
+				},
+				"remaining_count_b_4": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 4 ? 1 : 0"
+				},
+				"remaining_count_b_5": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 5 ? 1 : 0"
+				},
+				"remaining_count_b_6": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 6 ? 1 : 0"
+				},
+				"remaining_count_b_7": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 7 ? 1 : 0"
+				},
+				"remaining_count_b_8": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 8 ? 1 : 0"
+				},
+				"remaining_count_b_9": {
+					"scale": "(q.property('vol_arcade:game_over') ? 0 : math.mod(q.property('vol_arcade:balls'), 10)) == 9 ? 1 : 0"
+				},
+				"goals_a_0": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 0 ? 1 : 0"
+				},
+				"goals_a_1": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 1 ? 1 : 0"
+				},
+				"goals_a_2": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 2 ? 1 : 0"
+				},
+				"goals_a_3": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 3 ? 1 : 0"
+				},
+				"goals_a_4": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 4 ? 1 : 0"
+				},
+				"goals_a_5": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 5 ? 1 : 0"
+				},
+				"goals_a_6": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 6 ? 1 : 0"
+				},
+				"goals_a_7": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 7 ? 1 : 0"
+				},
+				"goals_a_8": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 8 ? 1 : 0"
+				},
+				"goals_a_9": {
+					"scale": "math.floor(q.property('vol_arcade:goals') / 10) == 9 ? 1 : 0"
+				},
+				"goals_b_0": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 0 ? 1 : 0"
+				},
+				"goals_b_1": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 1 ? 1 : 0"
+				},
+				"goals_b_2": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 2 ? 1 : 0"
+				},
+				"goals_b_3": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 3 ? 1 : 0"
+				},
+				"goals_b_4": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 4 ? 1 : 0"
+				},
+				"goals_b_5": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 5 ? 1 : 0"
+				},
+				"goals_b_6": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 6 ? 1 : 0"
+				},
+				"goals_b_7": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 7 ? 1 : 0"
+				},
+				"goals_b_8": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 8 ? 1 : 0"
+				},
+				"goals_b_9": {
+					"scale": "math.mod(q.property('vol_arcade:goals'), 10) == 9 ? 1 : 0"
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.main.game_over": {
+			"loop": true,
+			"bones": {
+				"goals": {
+					"scale": "math.mod(math.floor(query.anim_time * 4), 2)"
+				},
+				"handle": {
+					"rotation": [0, 0, "q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 360"]
+				},
+				"timer_cell_green0": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 0 ? 0 : 1"
+				},
+				"timer_cell_green1": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 1 ? 0 : 1"
+				},
+				"timer_cell_green2": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 2 ? 0 : 1"
+				},
+				"timer_cell_green3": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 3 ? 0 : 1"
+				},
+				"timer_cell_green4": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 4 ? 0 : 1"
+				},
+				"timer_cell_green5": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 5 ? 0 : 1"
+				},
+				"timer_cell_green6": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 6 ? 0 : 1"
+				},
+				"timer_cell_green7": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 7 ? 0 : 1"
+				},
+				"timer_cell_green8": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 8 ? 0 : 1"
+				},
+				"timer_cell_green9": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 9 ? 0 : 1"
+				},
+				"timer_cell_green10": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 10 ? 0 : 1"
+				},
+				"timer_cell_green11": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 11 ? 0 : 1"
+				},
+				"timer_cell_green12": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 12 ? 0 : 1"
+				},
+				"timer_cell_green13": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 13 ? 0 : 1"
+				},
+				"timer_cell_green14": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 14 ? 0 : 1"
+				},
+				"timer_cell_green15": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 15 ? 0 : 1"
+				},
+				"timer_cell_green16": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 16 ? 0 : 1"
+				},
+				"timer_cell_green17": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 17 ? 0 : 1"
+				},
+				"timer_cell_green18": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 18 ? 0 : 1"
+				},
+				"timer_cell_green19": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 19 ? 0 : 1"
+				},
+				"timer_cell_green20": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 20 ? 0 : 1"
+				},
+				"timer_cell_green21": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 21 ? 0 : 1"
+				},
+				"timer_cell_green22": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 22 ? 0 : 1"
+				},
+				"timer_cell_green23": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 23 ? 0 : 1"
+				},
+				"timer_cell_green24": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 24 ? 0 : 1"
+				},
+				"timer_cell_green25": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 25 ? 0 : 1"
+				},
+				"timer_cell_green26": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 26 ? 0 : 1"
+				},
+				"timer_cell_green27": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 27 ? 0 : 1"
+				},
+				"timer_cell_green28": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 28 ? 0 : 1"
+				},
+				"timer_cell_green29": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 29 ? 0 : 1"
+				},
+				"timer_cell_green30": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 30 ? 0 : 1"
+				},
+				"timer_cell_green31": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 31 ? 0 : 1"
+				},
+				"timer_cell_green32": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 32 ? 0 : 1"
+				},
+				"timer_cell_green33": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 33 ? 0 : 1"
+				},
+				"timer_cell_green34": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 34 ? 0 : 1"
+				},
+				"timer_cell_green35": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 35 ? 0 : 1"
+				},
+				"timer_cell_green36": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 36 ? 0 : 1"
+				},
+				"timer_cell_green37": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 37 ? 0 : 1"
+				},
+				"timer_cell_green38": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 38 ? 0 : 1"
+				},
+				"timer_cell_green39": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 39 ? 0 : 1"
+				},
+				"timer_cell_green40": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 40 ? 0 : 1"
+				},
+				"timer_cell_green41": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 41 ? 0 : 1"
+				},
+				"timer_cell_green42": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 42 ? 0 : 1"
+				},
+				"timer_cell_green43": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 43 ? 0 : 1"
+				},
+				"timer_cell_green44": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 44 ? 0 : 1"
+				},
+				"timer_cell_green45": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 45 ? 0 : 1"
+				},
+				"timer_cell_green46": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 46 ? 0 : 1"
+				},
+				"timer_cell_green47": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 47 ? 0 : 1"
+				},
+				"timer_cell_green48": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 48 ? 0 : 1"
+				},
+				"timer_cell_green49": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 49 ? 0 : 1"
+				},
+				"timer_cell_green50": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 50 ? 0 : 1"
+				},
+				"timer_cell_green51": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 51 ? 0 : 1"
+				},
+				"timer_cell_green52": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 52 ? 0 : 1"
+				},
+				"timer_cell_green53": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 53 ? 0 : 1"
+				},
+				"timer_cell_green54": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 54 ? 0 : 1"
+				},
+				"timer_cell_green55": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 55 ? 0 : 1"
+				},
+				"timer_cell_red0": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 0 ? 1 : 0"
+				},
+				"timer_cell_red1": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 1 ? 1 : 0"
+				},
+				"timer_cell_red2": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 2 ? 1 : 0"
+				},
+				"timer_cell_red3": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 3 ? 1 : 0"
+				},
+				"timer_cell_red4": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 4 ? 1 : 0"
+				},
+				"timer_cell_red5": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 5 ? 1 : 0"
+				},
+				"timer_cell_red6": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 6 ? 1 : 0"
+				},
+				"timer_cell_red7": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 7 ? 1 : 0"
+				},
+				"timer_cell_red8": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 8 ? 1 : 0"
+				},
+				"timer_cell_red9": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 9 ? 1 : 0"
+				},
+				"timer_cell_red10": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 10 ? 1 : 0"
+				},
+				"timer_cell_red11": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 11 ? 1 : 0"
+				},
+				"timer_cell_red12": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 12 ? 1 : 0"
+				},
+				"timer_cell_red13": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 13 ? 1 : 0"
+				},
+				"timer_cell_red14": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 14 ? 1 : 0"
+				},
+				"timer_cell_red15": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 15 ? 1 : 0"
+				},
+				"timer_cell_red16": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 16 ? 1 : 0"
+				},
+				"timer_cell_red17": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 17 ? 1 : 0"
+				},
+				"timer_cell_red18": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 18 ? 1 : 0"
+				},
+				"timer_cell_red19": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 19 ? 1 : 0"
+				},
+				"timer_cell_red20": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 20 ? 1 : 0"
+				},
+				"timer_cell_red21": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 21 ? 1 : 0"
+				},
+				"timer_cell_red22": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 22 ? 1 : 0"
+				},
+				"timer_cell_red23": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 23 ? 1 : 0"
+				},
+				"timer_cell_red24": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 24 ? 1 : 0"
+				},
+				"timer_cell_red25": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 25 ? 1 : 0"
+				},
+				"timer_cell_red26": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 26 ? 1 : 0"
+				},
+				"timer_cell_red27": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 27 ? 1 : 0"
+				},
+				"timer_cell_red28": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 28 ? 1 : 0"
+				},
+				"timer_cell_red29": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 29 ? 1 : 0"
+				},
+				"timer_cell_red30": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 30 ? 1 : 0"
+				},
+				"timer_cell_red31": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 31 ? 1 : 0"
+				},
+				"timer_cell_red32": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 32 ? 1 : 0"
+				},
+				"timer_cell_red33": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 33 ? 1 : 0"
+				},
+				"timer_cell_red34": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 34 ? 1 : 0"
+				},
+				"timer_cell_red35": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 35 ? 1 : 0"
+				},
+				"timer_cell_red36": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 36 ? 1 : 0"
+				},
+				"timer_cell_red37": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 37 ? 1 : 0"
+				},
+				"timer_cell_red38": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 38 ? 1 : 0"
+				},
+				"timer_cell_red39": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 39 ? 1 : 0"
+				},
+				"timer_cell_red40": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 40 ? 1 : 0"
+				},
+				"timer_cell_red41": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 41 ? 1 : 0"
+				},
+				"timer_cell_red42": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 42 ? 1 : 0"
+				},
+				"timer_cell_red43": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 43 ? 1 : 0"
+				},
+				"timer_cell_red44": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 44 ? 1 : 0"
+				},
+				"timer_cell_red45": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 45 ? 1 : 0"
+				},
+				"timer_cell_red46": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 46 ? 1 : 0"
+				},
+				"timer_cell_red47": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 47 ? 1 : 0"
+				},
+				"timer_cell_red48": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 48 ? 1 : 0"
+				},
+				"timer_cell_red49": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 49 ? 1 : 0"
+				},
+				"timer_cell_red50": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 50 ? 1 : 0"
+				},
+				"timer_cell_red51": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 51 ? 1 : 0"
+				},
+				"timer_cell_red52": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 52 ? 1 : 0"
+				},
+				"timer_cell_red53": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 53 ? 1 : 0"
+				},
+				"timer_cell_red54": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 54 ? 1 : 0"
+				},
+				"timer_cell_red55": {
+					"scale": "math.floor(q.property('vol_arcade:timer') * math.clamp(1 - query.anim_time / 1.5, 0, 1) * 56) > 55 ? 1 : 0"
+				}
+			}
+		},
+		"animation.vol_arcade.ball_drop.main.timer": {
+			"loop": true,
+			"bones": {
+				"handle": {
+					"rotation": [0, 0, "q.property('vol_arcade:game_over') ? 0 : q.property('vol_arcade:timer') * 360"]
+				},
+				"timer_cell_green0": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 0 ? 0 : 1)"
+				},
+				"timer_cell_green1": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 1 ? 0 : 1)"
+				},
+				"timer_cell_green2": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 2 ? 0 : 1)"
+				},
+				"timer_cell_green3": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 3 ? 0 : 1)"
+				},
+				"timer_cell_green4": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 4 ? 0 : 1)"
+				},
+				"timer_cell_green5": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 5 ? 0 : 1)"
+				},
+				"timer_cell_green6": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 6 ? 0 : 1)"
+				},
+				"timer_cell_green7": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 7 ? 0 : 1)"
+				},
+				"timer_cell_green8": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 8 ? 0 : 1)"
+				},
+				"timer_cell_green9": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 9 ? 0 : 1)"
+				},
+				"timer_cell_green10": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 10 ? 0 : 1)"
+				},
+				"timer_cell_green11": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 11 ? 0 : 1)"
+				},
+				"timer_cell_green12": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 12 ? 0 : 1)"
+				},
+				"timer_cell_green13": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 13 ? 0 : 1)"
+				},
+				"timer_cell_green14": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 14 ? 0 : 1)"
+				},
+				"timer_cell_green15": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 15 ? 0 : 1)"
+				},
+				"timer_cell_green16": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 16 ? 0 : 1)"
+				},
+				"timer_cell_green17": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 17 ? 0 : 1)"
+				},
+				"timer_cell_green18": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 18 ? 0 : 1)"
+				},
+				"timer_cell_green19": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 19 ? 0 : 1)"
+				},
+				"timer_cell_green20": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 20 ? 0 : 1)"
+				},
+				"timer_cell_green21": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 21 ? 0 : 1)"
+				},
+				"timer_cell_green22": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 22 ? 0 : 1)"
+				},
+				"timer_cell_green23": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 23 ? 0 : 1)"
+				},
+				"timer_cell_green24": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 24 ? 0 : 1)"
+				},
+				"timer_cell_green25": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 25 ? 0 : 1)"
+				},
+				"timer_cell_green26": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 26 ? 0 : 1)"
+				},
+				"timer_cell_green27": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 27 ? 0 : 1)"
+				},
+				"timer_cell_green28": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 28 ? 0 : 1)"
+				},
+				"timer_cell_green29": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 29 ? 0 : 1)"
+				},
+				"timer_cell_green30": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 30 ? 0 : 1)"
+				},
+				"timer_cell_green31": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 31 ? 0 : 1)"
+				},
+				"timer_cell_green32": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 32 ? 0 : 1)"
+				},
+				"timer_cell_green33": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 33 ? 0 : 1)"
+				},
+				"timer_cell_green34": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 34 ? 0 : 1)"
+				},
+				"timer_cell_green35": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 35 ? 0 : 1)"
+				},
+				"timer_cell_green36": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 36 ? 0 : 1)"
+				},
+				"timer_cell_green37": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 37 ? 0 : 1)"
+				},
+				"timer_cell_green38": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 38 ? 0 : 1)"
+				},
+				"timer_cell_green39": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 39 ? 0 : 1)"
+				},
+				"timer_cell_green40": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 40 ? 0 : 1)"
+				},
+				"timer_cell_green41": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 41 ? 0 : 1)"
+				},
+				"timer_cell_green42": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 42 ? 0 : 1)"
+				},
+				"timer_cell_green43": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 43 ? 0 : 1)"
+				},
+				"timer_cell_green44": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 44 ? 0 : 1)"
+				},
+				"timer_cell_green45": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 45 ? 0 : 1)"
+				},
+				"timer_cell_green46": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 46 ? 0 : 1)"
+				},
+				"timer_cell_green47": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 47 ? 0 : 1)"
+				},
+				"timer_cell_green48": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 48 ? 0 : 1)"
+				},
+				"timer_cell_green49": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 49 ? 0 : 1)"
+				},
+				"timer_cell_green50": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 50 ? 0 : 1)"
+				},
+				"timer_cell_green51": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 51 ? 0 : 1)"
+				},
+				"timer_cell_green52": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 52 ? 0 : 1)"
+				},
+				"timer_cell_green53": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 53 ? 0 : 1)"
+				},
+				"timer_cell_green54": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 54 ? 0 : 1)"
+				},
+				"timer_cell_green55": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 55 ? 0 : 1)"
+				},
+				"timer_cell_red0": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 0 ? 1 : 0)"
+				},
+				"timer_cell_red1": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 1 ? 1 : 0)"
+				},
+				"timer_cell_red2": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 2 ? 1 : 0)"
+				},
+				"timer_cell_red3": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 3 ? 1 : 0)"
+				},
+				"timer_cell_red4": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 4 ? 1 : 0)"
+				},
+				"timer_cell_red5": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 5 ? 1 : 0)"
+				},
+				"timer_cell_red6": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 6 ? 1 : 0)"
+				},
+				"timer_cell_red7": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 7 ? 1 : 0)"
+				},
+				"timer_cell_red8": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 8 ? 1 : 0)"
+				},
+				"timer_cell_red9": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 9 ? 1 : 0)"
+				},
+				"timer_cell_red10": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 10 ? 1 : 0)"
+				},
+				"timer_cell_red11": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 11 ? 1 : 0)"
+				},
+				"timer_cell_red12": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 12 ? 1 : 0)"
+				},
+				"timer_cell_red13": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 13 ? 1 : 0)"
+				},
+				"timer_cell_red14": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 14 ? 1 : 0)"
+				},
+				"timer_cell_red15": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 15 ? 1 : 0)"
+				},
+				"timer_cell_red16": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 16 ? 1 : 0)"
+				},
+				"timer_cell_red17": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 17 ? 1 : 0)"
+				},
+				"timer_cell_red18": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 18 ? 1 : 0)"
+				},
+				"timer_cell_red19": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 19 ? 1 : 0)"
+				},
+				"timer_cell_red20": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 20 ? 1 : 0)"
+				},
+				"timer_cell_red21": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 21 ? 1 : 0)"
+				},
+				"timer_cell_red22": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 22 ? 1 : 0)"
+				},
+				"timer_cell_red23": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 23 ? 1 : 0)"
+				},
+				"timer_cell_red24": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 24 ? 1 : 0)"
+				},
+				"timer_cell_red25": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 25 ? 1 : 0)"
+				},
+				"timer_cell_red26": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 26 ? 1 : 0)"
+				},
+				"timer_cell_red27": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 27 ? 1 : 0)"
+				},
+				"timer_cell_red28": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 28 ? 1 : 0)"
+				},
+				"timer_cell_red29": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 29 ? 1 : 0)"
+				},
+				"timer_cell_red30": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 30 ? 1 : 0)"
+				},
+				"timer_cell_red31": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 31 ? 1 : 0)"
+				},
+				"timer_cell_red32": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 32 ? 1 : 0)"
+				},
+				"timer_cell_red33": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 33 ? 1 : 0)"
+				},
+				"timer_cell_red34": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 34 ? 1 : 0)"
+				},
+				"timer_cell_red35": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 35 ? 1 : 0)"
+				},
+				"timer_cell_red36": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 36 ? 1 : 0)"
+				},
+				"timer_cell_red37": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 37 ? 1 : 0)"
+				},
+				"timer_cell_red38": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 38 ? 1 : 0)"
+				},
+				"timer_cell_red39": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 39 ? 1 : 0)"
+				},
+				"timer_cell_red40": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 40 ? 1 : 0)"
+				},
+				"timer_cell_red41": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 41 ? 1 : 0)"
+				},
+				"timer_cell_red42": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 42 ? 1 : 0)"
+				},
+				"timer_cell_red43": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 43 ? 1 : 0)"
+				},
+				"timer_cell_red44": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 44 ? 1 : 0)"
+				},
+				"timer_cell_red45": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 45 ? 1 : 0)"
+				},
+				"timer_cell_red46": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 46 ? 1 : 0)"
+				},
+				"timer_cell_red47": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 47 ? 1 : 0)"
+				},
+				"timer_cell_red48": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 48 ? 1 : 0)"
+				},
+				"timer_cell_red49": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 49 ? 1 : 0)"
+				},
+				"timer_cell_red50": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 50 ? 1 : 0)"
+				},
+				"timer_cell_red51": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 51 ? 1 : 0)"
+				},
+				"timer_cell_red52": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 52 ? 1 : 0)"
+				},
+				"timer_cell_red53": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 53 ? 1 : 0)"
+				},
+				"timer_cell_red54": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 54 ? 1 : 0)"
+				},
+				"timer_cell_red55": {
+					"scale": "q.property('vol_arcade:game_over') ? 1 : (math.floor(q.property('vol_arcade:timer') * 56) > 55 ? 1 : 0)"
+				}
+			}
+		}
+	}
+}

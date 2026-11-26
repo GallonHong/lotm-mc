@@ -1,0 +1,144 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:dino_main",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "vol_arcade:started": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "vol_arcade:jump_phase": {
+          "type": "int",
+          "range": [0, 3],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:game_over": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "vol_arcade:hearts": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 3,
+          "client_sync": true
+        },
+        "vol_arcade:digit_ones": {
+          "type": "int",
+          "range": [
+            0,
+            9
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:digit_tens": {
+          "type": "int",
+          "range": [
+            0,
+            9
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:digit_hundreds": {
+          "type": "int",
+          "range": [
+            0,
+            9
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:jump_len": {
+          "type": "int",
+          "range": [
+            1,
+            200
+          ],
+          "default": 15,
+          "client_sync": true
+        },
+        "vol_arcade:land_len": {
+          "type": "int",
+          "range": [
+            1,
+            200
+          ],
+          "default": 12,
+          "client_sync": true
+        },
+        "vol_arcade:over_len": {
+          "type": "int",
+          "range": [
+            1,
+            600
+          ],
+          "default": 130,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "inv"
+        ]
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "height": 1.05,
+            "width": 1.35,
+            "pivot": [
+              0,
+              1.6,
+              0
+            ]
+          }
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:scale": {
+        "value": 1
+      },
+      "minecraft:health": {
+        "value": 100,
+        "max": 100
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    }
+  }
+}

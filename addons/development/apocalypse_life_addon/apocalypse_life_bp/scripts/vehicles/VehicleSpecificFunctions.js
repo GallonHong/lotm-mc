@@ -23,7 +23,7 @@ export class VehicleSpecificFunctions {
   } catch {}
 
   player.onScreenDisplay.setActionBar(`§a[战地医疗] 医疗光环已触发！(等级: ${specialLevel + 1}, 范围: ${auraRange}格)`);
-  player.runCommandAsync("playsound note.bell @s ~~~ 0.8 1.4");
+  player.runCommand("playsound note.bell @s ~~~ 0.8 1.4");
  }
 
  /**
@@ -57,7 +57,7 @@ export class VehicleSpecificFunctions {
    try {
     player.playAnimation("animation.ab_ve.player.wheely_motorcycle");
     vehicle.playAnimation("animation.ab_ve.motorcycle.wheely");
-    player.runCommandAsync("playsound ab_ve.cars.motorcycle_rev @a[r=8] ~~~ 0.8");
+    player.runCommand("playsound ab_ve.cars.motorcycle_rev @a[r=8] ~~~ 0.8");
    } catch {}
 
    vehicle.wheelyCooldown = 25; // 冷却 1.25 秒

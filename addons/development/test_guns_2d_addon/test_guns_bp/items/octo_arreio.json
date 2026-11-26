@@ -1,0 +1,47 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "octo:arreio",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.chestplate"
+      }
+    },
+    "components": {
+      "minecraft:icon": "octo_arreio",
+      "minecraft:display_name": {
+        "value": "§c深渊·四臂机械外骨骼 [神话·限定]§r\n§7被动: 16点护甲，【100%免疫击退】，+45%爆炸全伤减免\n§e暴击率 +28% · 暴击倍率 1.95x · 全武器伤害 +25%§r\n§c最大生命 +60 HP§r §7(耐久1200 · 穿戴即展开4根机械触手)§r"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 10
+      },
+      "minecraft:durability": {
+        "max_durability": 1200
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 10
+      },
+      "minecraft:tags": {
+        "tags": [
+          "octo:traje"
+        ]
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "test_gun:part_exo_core",
+              "test_gun:part_ceramic_plate",
+              "minecraft:netherite_ingot"
+            ],
+            "repair_amount": 400
+          }
+        ]
+      }
+    }
+  }
+}

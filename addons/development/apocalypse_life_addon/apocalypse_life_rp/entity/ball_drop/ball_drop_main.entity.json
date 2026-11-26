@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:ball_drop_main",
+      "geometry": { "default": "geometry.vol_arcade.ball_drop.main" },
+      "textures": { "default": "textures/volcano/arcade/entity/ball_drop/ball_drop_main" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.default"],
+      "animations": {
+        "button_press": "animation.vol_arcade.ball_drop.main.button_press",
+        "hide": "animation.vol_arcade.ball_drop.main.hide",
+        "screen_state": "animation.vol_arcade.ball_drop.main.screen_state",
+        "timer": "animation.vol_arcade.ball_drop.main.timer",
+        "score": "animation.vol_arcade.ball_drop.main.score",
+        "game_over": "animation.vol_arcade.ball_drop.main.game_over",
+        "buttons": "controller.animation.vol_arcade.ball_drop.main",
+        "gameover": "controller.animation.vol_arcade.ball_drop.gameover"
+      },
+      "scripts": { "animate": ["hide", "screen_state", "timer", "score", "buttons", "gameover"] }
+    }
+  }
+}

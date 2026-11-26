@@ -11,6 +11,7 @@ import { VehicleGarageManager } from "./vehicles/VehicleGarageManager.js";
 import { FoodManager } from "./food/FoodManager.js";
 import { VendingMachine } from "./vending/VendingMachine.js";
 import { PianoSystem } from "./piano/PianoSystem.js";
+import { initArcadeSystem } from "./arcade/ArcadeSystem.js";
 import { MedicalStation } from "./furniture/MedicalStation.js";
 import { TrainingTarget } from "./furniture/TrainingTarget.js";
 import { SeasonManager } from "./seasons/SeasonManager.js";
@@ -27,6 +28,7 @@ FoodManager.init();
 VendingMachine.init();
 PianoSystem.init();
 TrainingTarget.init();
+initArcadeSystem();
 
 // 初始化末日时令与体温求生系统
 SeasonManager.init();
@@ -133,7 +135,7 @@ const EntitySpawner = {
     equippable.setEquipment(EquipmentSlot.Mainhand, null);
    }
 
-   player.runCommandAsync("playsound random.pop @a ~~~ 0.8");
+   player.runCommand("playsound random.pop @a ~~~ 0.8");
   } catch (e) {
    console.error(`[ApocalypseLife] Spawn error: ${e}`);
   }
@@ -153,7 +155,7 @@ try {
 // 2. 载具右键加注燃油 (手持满装汽油桶)
 subscribeAfterEvent("playerInteractWithEntity", (event) => {
  const { player, target } = event;
- if (!player || !target || !target.isValid() || participant(player)) return;
+ if (!player || !target || !target.isValid || participant(player)) return;
 
  if (MedicalStation.handleInteraction(player, target)) return;
 
@@ -166,7 +168,7 @@ subscribeAfterEvent("playerInteractWithEntity", (event) => {
 // 3. 机械改装菜单 (手持扳手交互)
 subscribeAfterEvent("playerInteractWithEntity", (event) => {
  const { player, target } = event;
- if (!player || !target || !target.isValid() || participant(player)) return;
+ if (!player || !target || !target.isValid || participant(player)) return;
 
  const equippable = player.getComponent("minecraft:equippable");
  if (!equippable) return;
@@ -192,7 +194,7 @@ const allVehicleTypeIds = [
  * 载具自毁大爆炸执行函数 (清空背包 + 真实爆炸 + 零掉落)
  */
 function explodeVehicle(vehicle) {
- if (!vehicle || !vehicle.isValid()) return;
+ if (!vehicle || !vehicle.isValid) return;
  try {
   const loc = vehicle.location;
   const dim = vehicle.dimension;
@@ -254,7 +256,7 @@ function explodeVehicle(vehicle) {
  * 载具受损后动态呈现血条与车身破损
  */
 function syncVehicleDamage(vehicle, newHp, maxHp) {
- if (!vehicle || !vehicle.isValid()) return;
+ if (!vehicle || !vehicle.isValid) return;
  try {
   const ownerId = vehicle.getDynamicProperty("ownerId");
   const vehicleTypeId = vehicle.getDynamicProperty("vehicleTypeId") || vehicle.typeId;
@@ -272,7 +274,7 @@ function syncVehicleDamage(vehicle, newHp, maxHp) {
   if (ratio <= 0.33) {
    crackState = 2; // 严重损坏，冒出黑烟粒子
    try {
-    vehicle.runCommandAsync("particle minecraft:basic_smoke_particle ~~~");
+    vehicle.runCommand("particle minecraft:basic_smoke_particle ~~~");
    } catch {}
   } else if (ratio <= 0.66) {
    crackState = 1; // 轻度破损
@@ -288,7 +290,7 @@ subscribeAfterEvent("projectileHitEntity", (event) => {
  try {
   const hitResult = event.getEntityHit();
   const vehicle = hitResult?.entity;
-  if (!vehicle || !vehicle.isValid() || !allVehicleTypeIds.includes(vehicle.typeId)) return;
+  if (!vehicle || !vehicle.isValid || !allVehicleTypeIds.includes(vehicle.typeId)) return;
 
   const projectile = event.projectile;
   const projType = projectile?.typeId || "";
@@ -324,7 +326,7 @@ subscribeAfterEvent("entityHitEntity", (event) => {
  try {
   const vehicle = event.hitEntity;
   const attacker = event.damagingEntity;
-  if (!vehicle || !vehicle.isValid() || !allVehicleTypeIds.includes(vehicle.typeId)) return;
+  if (!vehicle || !vehicle.isValid || !allVehicleTypeIds.includes(vehicle.typeId)) return;
 
   // 如果攻击者正在车上（驾驶员本人），属于开灯操作，不扣血
   const ridingComp = vehicle.getComponent("minecraft:rideable");
@@ -354,7 +356,7 @@ subscribeAfterEvent("entityHitEntity", (event) => {
 // 6. 原版伤害管线监听 (TNT爆炸、枪械脚本applyDamage、点火灼烧)
 subscribeAfterEvent("entityHurt", (event) => {
  const entity = event.hurtEntity;
- if (!entity || !entity.isValid()) return;
+ if (!entity || !entity.isValid) return;
 
  // 若处于手动操控无人机状态下自身受到伤害，紧急切回人体视角
  if (entity.typeId === "minecraft:player" && DroneClass.isPlayerInManualControl(entity)) {
@@ -543,7 +545,7 @@ if (world.beforeEvents?.playerInteractWithBlock) {
   // 严格核实主手空手（而不是 event.itemStack 误判）才触发无人机火控
   if (!heldItem) {
    const active = DroneClass.getActiveDrone(player.id);
-   if (active && active.entity && active.entity.isValid()) {
+   if (active && active.entity && active.entity.isValid) {
     if (player.isSneaking) {
      event.cancel = true;
      system.run(() => DroneClass.enterManualControl(player));
@@ -558,6 +560,7 @@ if (world.beforeEvents?.playerInteractWithBlock) {
 if (world.beforeEvents?.playerInteractWithEntity) {
  world.beforeEvents.playerInteractWithEntity.subscribe((event) => {
   const player = event.player;
+  if (event.target?.typeId?.startsWith("vol_arcade:")) return;
   const heldItem = getHeldMainhandItem(player) || event.itemStack;
 
   if (heldItem?.typeId === "minecraft:compass" || heldItem?.typeId === "sapi:menu_compass") {
@@ -575,7 +578,7 @@ if (world.beforeEvents?.playerInteractWithEntity) {
 
   if (!heldItem) {
    const active = DroneClass.getActiveDrone(player.id);
-   if (active && active.entity && active.entity.isValid()) {
+   if (active && active.entity && active.entity.isValid) {
     if (player.isSneaking) {
      event.cancel = true;
      system.run(() => DroneClass.enterManualControl(player));

@@ -1,4 +1,5 @@
 import { ArmorHealth } from './feature/armorHealth.js';
+import './feature/octoTentacles.js';
 import { FlamethrowerEngine } from './feature/flamethrowerEngine.js';
 import { EpicGunPassives } from './feature/epicGunPassives.js';
 import { BaizhanEngine } from './feature/baizhanEngine.js';
@@ -378,7 +379,7 @@ new AddonController();
 // 聊天快捷指令系统 (!usas / !pkm / !rpk / !m1014)
 let lastTgChatTick = new Map();
 function handleTgCommand(player, rawText) {
- if (!player || !player.isValid()) return;
+ if (!player || !player.isValid) return;
  if (isPvpParticipant(player)) { player.sendMessage('§c比赛期间不能领取调试装备。'); return; }
  const text = (rawText || '').trim().toLowerCase();
 

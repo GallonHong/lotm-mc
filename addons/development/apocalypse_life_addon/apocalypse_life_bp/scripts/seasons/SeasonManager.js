@@ -133,7 +133,7 @@ export class SeasonManager {
      player.sendMessage(`§f废土时节已正式轮转入：${info.color}${info.icon}【${info.name} · ${info.title}】！`);
      player.sendMessage(`§e外界环境温度与自然气象已发生显著转变，请幸存者注意防寒消暑。`);
      player.sendMessage(`§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-     player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.4");
+     player.runCommand("playsound random.levelup @s ~~~ 0.8 1.4");
     } catch {}
    }
   }

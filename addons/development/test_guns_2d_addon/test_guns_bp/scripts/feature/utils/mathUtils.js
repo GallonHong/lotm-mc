@@ -23,3 +23,31 @@ export const MathUtils = {
   return Math.sqrt(dx * dx + dy * dy + dz * dz);
  }
 };
+
+/**
+ * Cross-version entity validity check (works on both @minecraft/server 1.x and 2.x).
+ */
+export function isEntityValid(entity) {
+ try {
+  return !!entity && (typeof entity.isValid === 'function' ? entity.isValid() : entity.isValid === true);
+ } catch {
+  return false;
+ }
+}
+
+/**
+ * Applies horizontal + vertical knockback compatible with both @minecraft/server 1.x and 2.x.
+ */
+export function applyKnockback2D(entity, dx, dz, horizontalStrength, verticalStrength) {
+ if (!isEntityValid(entity)) return;
+ const len = Math.hypot(dx, dz);
+ const ux = len > 1e-6 ? dx / len : 0;
+ const uz = len > 1e-6 ? dz / len : 0;
+ try {
+  if (entity.applyKnockback.length >= 3) {
+   entity.applyKnockback(ux * horizontalStrength, uz * horizontalStrength, horizontalStrength, verticalStrength);
+  } else {
+   entity.applyKnockback({ x: ux * horizontalStrength, z: uz * horizontalStrength }, verticalStrength);
+  }
+ } catch {}
+}

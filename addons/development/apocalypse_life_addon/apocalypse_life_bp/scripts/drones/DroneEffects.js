@@ -109,7 +109,7 @@ export class DroneEffects {
   for (const flight of this.flights) {
    try {
     const { dimension, drone } = flight;
-    if (!drone.entity?.isValid() || !drone.player?.isValid() || drone.entity.dimension.id !== dimension.id || system.currentTick - flight.createdTick > 20) continue;
+    if (!drone.entity?.isValid || !drone.player?.isValid || drone.entity.dimension.id !== dimension.id || system.currentTick - flight.createdTick > 20) continue;
     if (this.traced >= this.maxTracesPerTick) { remaining.push(flight); continue; }
     this.traced++;
     flight.frame++;

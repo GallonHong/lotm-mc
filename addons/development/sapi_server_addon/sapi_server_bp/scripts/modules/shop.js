@@ -6,13 +6,15 @@ import { Utils } from "../utils.js";
 import { EconomyManager } from "./economy.js";
 import { Integration } from "./integration.js";
 import { WantedManager } from "./wanted.js";
+import { TICKET_SHOP_TIERS, TICKET_SHOP_ITEMS } from "../data/ticketShopConfig.js";
 
 /**
  * 商店系统管理器
- * 支持分类浏览、批量购买、单项出售与全背包一键回收
+ * 支持分类浏览、批量购买、单项出售、全背包一键回收与游戏券兑换
  */
 export class ShopManager {
 	static dailyStateKey = "sapi:shop:daily:v1";
+	static ticketStateKey = "sapi:ticket_shop:state:v1";
 
 	// Navigation items must never be consumed by official NPC recycling,
 	// even if an old/custom merchant configuration still gives them a price.
@@ -42,6 +44,40 @@ export class ShopManager {
 
 	static saveDailyState(player, state) {
 		try { player.setDynamicProperty(this.dailyStateKey, JSON.stringify(state)); } catch {}
+	}
+
+	static weekKey() {
+		const offset = Number(Config.operations.timezoneOffsetMinutes || 0) * 60000;
+		const d = new Date(Date.now() + offset);
+		const day = d.getUTCDay() || 7;
+		d.setUTCDate(d.getUTCDate() + 1 - day);
+		return d.toISOString().slice(0, 10);
+	}
+
+	static getTicketShopState(player) {
+		const dk = this.dayKey();
+		const wk = this.weekKey();
+		let parsed = {};
+		try {
+			parsed = JSON.parse(player.getDynamicProperty(this.ticketStateKey) || "{}");
+		} catch {}
+		return {
+			dayKey: dk,
+			daily: parsed.dayKey === dk && parsed.daily && typeof parsed.daily === "object" ? parsed.daily : {},
+			weekKey: wk,
+			weekly: parsed.weekKey === wk && parsed.weekly && typeof parsed.weekly === "object" ? parsed.weekly : {},
+		};
+	}
+
+	static saveTicketShopState(player, state) {
+		try { player.setDynamicProperty(this.ticketStateKey, JSON.stringify(state)); } catch {}
+	}
+
+	static getTicketItemRemaining(state, item) {
+		if (!item || item.limitType === "unlimited" || !item.limit) return Infinity;
+		const bucket = item.limitType === "weekly" ? state.weekly : state.daily;
+		const used = Math.max(0, Number(bucket?.[item.key] || 0));
+		return Math.max(0, Number(item.limit) - used);
 	}
 
 	static getVisibleCategories() {
@@ -232,7 +268,7 @@ export class ShopManager {
 		const form = new ActionFormData()
 			.title("§l§6一键回收确认")
 			.body(body)
-			.button("§l§a确认回收全部\n§r§f立即清空并变现金币", "textures/ui/MCStore_Gold_large")
+			.button("§l§a确认回收全部\n§r§f立即清空并变现金币", "textures/items/gold_ingot")
 			.button("§l§c取消\n§r§f返回上一级界面", "textures/ui/cancel");
 
 		Utils.showForm(player, form, (res) => {
@@ -336,7 +372,7 @@ export class ShopManager {
 			);
 
 		// 一键回收当前商人/分类下所有物品
-		form.button(`§l§e【一键回收】${category.name}相关物资\n§r§f一键出售背包中所有属于本分类的可回收物`, "textures/ui/MCStore_Gold_large");
+		form.button(`§l§e【一键回收】${category.name}相关物资\n§r§f一键出售背包中所有属于本分类的可回收物`, "textures/items/gold_ingot");
 
 		for (const group of groups) {
 			form.button(`${group.name}\n§r§f${group.description}`, group.icon);
@@ -369,24 +405,32 @@ export class ShopManager {
   if (!allowOrdinaryAction(player)) return false;
 		if (!WantedManager.requireOfficialTrade(player)) return onBack?.();
 		const balance = EconomyManager.getBalance(player);
+		const ticketBalance = EconomyManager.getTicketBalance(player);
 		const daily = this.getDailyState(player);
 		const form = new ActionFormData()
 			.title("§l§6全球综合商店")
 			.body(
 				`§6═════════════════════════\n` +
 				`§e当前资产: ${Utils.formatCurrency(balance)}\n` +
+				`§d当前游戏券: §e${ticketBalance.toLocaleString()} 张\n` +
 				`§e今日原版物资回收: §6${daily.vanillaSoldCoins} / ${Config.shop.vanillaDailySellCap} 金币\n` +
 				`§6═════════════════════════\n` +
 				`§f请选择你要浏览的商品分类，或使用一键回收：`
 			);
 
 		// 置顶一键回收全背包物资按钮
-		form.button("§l§e【一键回收】全背包可售物资\n§r§f扫描全背包可回收物并一键变现金币", "textures/ui/MCStore_Gold_large");
+		form.button("§l§e【一键回收】全背包可售物资\n§r§f扫描全背包可回收物并一键变现金币", "textures/items/gold_ingot");
 
 		const categories = this.getVisibleCategories();
 		for (const cat of categories) {
 			form.button(`${cat.name}\n§r§f${cat.description}`, cat.icon);
 		}
+
+		// 菜单最下方固定入口：霓虹游戏券兑换商城
+		form.button(
+			"§l§d✦ §b游§e戏§a券§d霓§6虹§c兑§b换§5城 §d✦\n§r§e★ §f1000金币日限 · 4000金币/传说蓝图周限 · 常驻玩偶 §e★",
+			"textures/volcano/arcade/items/core_ticket"
+		);
 
 		if (onBack) {
 			form.button("§l§c返回上级\n§r§f返回主菜单", "textures/ui/cancel");
@@ -403,9 +447,215 @@ export class ShopManager {
 			if (catIndex < categories.length) {
 				const selectedCat = categories[catIndex];
 				this.openCategoryUI(player, selectedCat, () => this.openShopCategoryUI(player, onBack));
+			} else if (catIndex === categories.length) {
+				this.openTicketShopUI(player, () => this.openShopCategoryUI(player, onBack));
 			} else if (onBack) {
 				onBack();
 			}
+		});
+	}
+
+	/**
+	 * 打开游戏券兑换总览界面（每日限量 / 每周限量 / 不限量）
+	 */
+	static openTicketShopUI(player, onBack = null) {
+		if (!allowOrdinaryAction(player)) return false;
+		if (!WantedManager.requireOfficialTrade(player)) return onBack?.();
+		const ticketBalance = EconomyManager.getTicketBalance(player);
+		const coinBalance = EconomyManager.getBalance(player);
+		const state = this.getTicketShopState(player);
+		const form = new ActionFormData()
+			.title("§l§d✦ §e街机§b霓虹§d兑奖§6中心 §d✦")
+			.body(
+				`§d╔═══════════════════════════╗\n` +
+				`§5║  §l§d★ §b幸存者街机·积分兑奖大厅 §d★§r       §5║\n` +
+				`§d╠═══════════════════════════╣\n` +
+				`§b◈ §f账户游戏券: §l§d${ticketBalance.toLocaleString()} 张§r\n` +
+				`§e◈ §f当前金币数: ${Utils.formatCurrency(coinBalance)}\n` +
+				`§a✦ §7攒券技巧: §f手持游戏券§e长按右键§f存单组，§b潜行长按§f全存！\n` +
+				`§d╚═══════════════════════════╝\n` +
+				`§e请选择要进入的霓虹兑奖专区：`
+			);
+
+		for (const tier of TICKET_SHOP_TIERS) {
+			const list = TICKET_SHOP_ITEMS[tier.id] || [];
+			const availableKinds = list.filter(it => this.getTicketItemRemaining(state, it) > 0).length;
+			const statusBadge = tier.id === "unlimited"
+				? `§a${list.length}种常驻开放`
+				: (availableKinds > 0 ? `§e可兑 ${availableKinds}/${list.length} 项` : `§c全部已兑完`);
+			form.button(`${tier.name} §7(${statusBadge}§7)\n§r§f${tier.description}`, tier.icon);
+		}
+		if (onBack) {
+			form.button("§l§c◀ 返回综合商店\n§r§f回到金币商品分类首页", "textures/ui/cancel");
+		}
+
+		Utils.showForm(player, form, (res) => {
+			if (!allowOrdinaryAction(player)) return;
+			if (res.canceled) return;
+			if (res.selection < TICKET_SHOP_TIERS.length) {
+				const selectedTier = TICKET_SHOP_TIERS[res.selection];
+				this.openTicketTierUI(player, selectedTier, () => this.openTicketShopUI(player, onBack));
+			} else if (onBack) {
+				onBack();
+			}
+		});
+	}
+
+	/**
+	 * 打开游戏券兑换分区商品列表
+	 */
+	static openTicketTierUI(player, tier, onBack = null) {
+		if (!allowOrdinaryAction(player)) return false;
+		if (!WantedManager.requireOfficialTrade(player)) return onBack?.();
+		const ticketBalance = EconomyManager.getTicketBalance(player);
+		const state = this.getTicketShopState(player);
+		const items = TICKET_SHOP_ITEMS[tier.id] || [];
+
+		const form = new ActionFormData()
+			.title(`§l§d◈ ${tier.name} §d◈`)
+			.body(
+				`§d╔═══════════════════════════╗\n` +
+				`§b◈ §f账户游戏券余额: §l§d${ticketBalance.toLocaleString()} 张§r\n` +
+				`${tier.banner || `§e${tier.description}`}\n` +
+				`§d╚═══════════════════════════╝`
+			);
+
+		for (const item of items) {
+			const remaining = this.getTicketItemRemaining(state, item);
+			const afford = ticketBalance >= item.ticketCost;
+			let limitLabel = "§b♾ 不限量";
+			if (item.limitType === "daily") {
+				limitLabel = remaining > 0 ? `§e☀ 今日 ${remaining}/${item.limit}` : `§c⛔ 今日兑完`;
+			} else if (item.limitType === "weekly") {
+				limitLabel = remaining > 0 ? `§d★ 本周 ${remaining}/${item.limit}` : `§c⛔ 本周兑完`;
+			}
+			const stateLight = remaining <= 0
+				? "§8[已罄]"
+				: (afford ? "§a✔ 可兑" : `§c✖ 缺${item.ticketCost - ticketBalance}券`);
+			form.button(`${item.name}\n§d✦ ${item.ticketCost} 券 §7| ${limitLabel} §7| ${stateLight}`, item.icon);
+		}
+
+		form.button("§l§c◀ 返回霓虹兑奖大厅\n§r§f切换其他限时档位", "textures/ui/cancel");
+
+		Utils.showForm(player, form, (res) => {
+			if (!allowOrdinaryAction(player)) return;
+			if (res.canceled) return;
+			if (res.selection < items.length) {
+				this.openTicketRedeemUI(player, items[res.selection], () => this.openTicketTierUI(player, tier, onBack));
+			} else if (onBack) {
+				onBack();
+			}
+		});
+	}
+
+	/**
+	 * 打开单个游戏券奖励的确认/数量选择界面
+	 */
+	static openTicketRedeemUI(player, item, onBack = null) {
+		if (!allowOrdinaryAction(player)) return false;
+		if (!WantedManager.requireOfficialTrade(player)) return onBack?.();
+		const ticketBalance = EconomyManager.getTicketBalance(player);
+		const state = this.getTicketShopState(player);
+		const remaining = this.getTicketItemRemaining(state, item);
+
+		if (remaining <= 0) {
+			const limitName = item.limitType === "weekly" ? "本周" : "今日";
+			Utils.tell(player, `§c${item.name} §c的${limitName}兑换次数已用完！`);
+			Utils.sound.fail(player);
+			return onBack?.();
+		}
+
+		const maxSlider = Number.isFinite(remaining) ? Math.max(1, Math.min(64, remaining)) : 64;
+		const limitInfo = Number.isFinite(remaining)
+			? `§e★ ${item.limitType === "weekly" ? "本周" : "今日"}限购剩余: §b${remaining} / ${item.limit} 份`
+			: "§b♾ 常驻不限量兑换";
+		const affordHint = ticketBalance >= item.ticketCost
+			? `§a✔ 余额充足（兑后余 ${ticketBalance - item.ticketCost} 张起步）`
+			: `§c✖ 余额不足（还差 ${item.ticketCost - ticketBalance} 张）`;
+		const header =
+			`§d═══════════════════════════\n` +
+			`§b◈ 账户游戏券: §l§e${ticketBalance.toLocaleString()} 张§r\n` +
+			`§d✦ 单份消耗: §l§d${item.ticketCost} 张游戏券§r\n` +
+			`${limitInfo}\n` +
+			`${affordHint}\n` +
+			`§7${item.description || ""}\n` +
+			`§d═══════════════════════════`;
+
+		const form = new ModalFormData().title(`§l§d✦ §e兑奖确认 §d| §r${item.name}`);
+		if (maxSlider > 1) {
+			form.slider(`${header}\n\n§e▶ 滑动选择兑换份数 (1 - ${maxSlider}):`, 1, maxSlider, 1);
+		} else {
+			form.toggle(`${header}\n\n§a▶ 确认花费 §d${item.ticketCost} §a张游戏券兑换 1 份？`, true);
+		}
+
+		Utils.showForm(player, form, (res) => {
+			if (!allowOrdinaryAction(player)) return;
+			if (res.canceled) return onBack?.();
+			if (!WantedManager.requireOfficialTrade(player)) return;
+
+			let count = 1;
+			if (maxSlider > 1) {
+				count = Math.floor(Number(res.formValues[0]) || 0);
+			} else {
+				if (!res.formValues[0]) return onBack?.();
+				count = 1;
+			}
+			if (count <= 0) return;
+
+			const latestState = this.getTicketShopState(player);
+			const latestRemaining = this.getTicketItemRemaining(latestState, item);
+			if (Number.isFinite(latestRemaining)) {
+				if (latestRemaining <= 0) {
+					Utils.tell(player, "§c该奖励的限时兑换次数已经用完！");
+					Utils.sound.fail(player);
+					return onBack?.();
+				}
+				count = Math.min(count, latestRemaining);
+			}
+
+			const totalTickets = item.ticketCost * count;
+			if (!EconomyManager.hasTicketBalance(player, totalTickets)) {
+				const latestTickets = EconomyManager.getTicketBalance(player);
+				Utils.tell(player, `§c游戏券不足！兑换 §e${item.name} ×${count} §c需要 §d${totalTickets} 张§c，当前账户只有 §d${latestTickets} 张§c。`);
+				Utils.sound.fail(player);
+				return onBack?.();
+			}
+
+			if (item.rewardType === "coins") {
+				const totalCoins = Math.max(1, Math.floor(item.coins || 0)) * count;
+				EconomyManager.addBalance(player, totalCoins);
+				EconomyManager.removeTicketBalance(player, totalTickets);
+				if (item.limitType === "daily") {
+					latestState.daily[item.key] = Math.max(0, Number(latestState.daily[item.key] || 0)) + count;
+					this.saveTicketShopState(player, latestState);
+				} else if (item.limitType === "weekly") {
+					latestState.weekly[item.key] = Math.max(0, Number(latestState.weekly[item.key] || 0)) + count;
+					this.saveTicketShopState(player, latestState);
+				}
+				Utils.tell(player, `§a成功消耗 §d${totalTickets} 张游戏券§a，兑换获得 ${Utils.formatCurrency(totalCoins)}§a！`);
+				Utils.sound.buy(player);
+				return onBack?.();
+			}
+
+			const giveAmount = Math.max(1, Number(item.bundleAmount || 1)) * count;
+			const targetItemId = item.itemId || item.id;
+			if (!Utils.giveItem(player, targetItemId, giveAmount)) {
+				Utils.tell(player, "§c物品发放失败，未扣除游戏券。请确认相关 Addon 已启用。");
+				Utils.sound.fail(player);
+				return onBack?.();
+			}
+
+			EconomyManager.removeTicketBalance(player, totalTickets);
+			if (item.limitType === "daily") {
+				latestState.daily[item.key] = Math.max(0, Number(latestState.daily[item.key] || 0)) + count;
+				this.saveTicketShopState(player, latestState);
+			} else if (item.limitType === "weekly") {
+				latestState.weekly[item.key] = Math.max(0, Number(latestState.weekly[item.key] || 0)) + count;
+				this.saveTicketShopState(player, latestState);
+			}
+			Utils.tell(player, `§a成功消耗 §d${totalTickets} 张游戏券§a，兑换获得 §e${item.name} §a×${count}（共 ${giveAmount} 件）！`);
+			Utils.sound.buy(player);
+			if (onBack) onBack();
 		});
 	}
 
@@ -430,7 +680,7 @@ export class ShopManager {
 			);
 
 		// 置顶一键回收当前专区物资按钮
-		form.button("§l§e【一键回收】当前专区物资\n§r§f一键出售背包中属于当前专区的可回收物", "textures/ui/MCStore_Gold_large");
+		form.button("§l§e【一键回收】当前专区物资\n§r§f一键出售背包中属于当前专区的可回收物", "textures/items/gold_ingot");
 
 		const items = category.items;
 		for (const item of items) {

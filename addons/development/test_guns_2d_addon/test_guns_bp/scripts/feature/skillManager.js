@@ -99,7 +99,7 @@ export class SkillManager {
 
     const nearby = dim.getEntities({ location: loc, maxDistance: 10 });
     for (const ent of nearby) {
-     if (!ent || !ent.isValid() || ent.id === player.id) continue;
+     if (!ent || !ent.isValid || ent.id === player.id) continue;
      if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
      if (isProtectedTeammate(player, ent)) continue;
 
@@ -153,7 +153,7 @@ export class SkillManager {
     // 3. 前方锥形范围点燃敌人 5 秒并造成瞬发范围火焰灼烧真实伤害
     const frontal = dim.getEntities({ location: pLoc, maxDistance: 12 });
     for (const ent of frontal) {
-     if (!ent || !ent.isValid() || ent.id === player.id) continue;
+     if (!ent || !ent.isValid || ent.id === player.id) continue;
      if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb' || ent.typeId === 'sapi:secure_safe') continue;
      if (ent.typeId === 'minecraft:player') continue;
      const dx = ent.location.x - head.x;
@@ -174,7 +174,7 @@ export class SkillManager {
     const scanned = dim.getEntities({ location: pLoc, maxDistance: 100 });
     let markCount = 0;
     for (const ent of scanned) {
-     if (!ent || !ent.isValid() || ent.id === player.id) continue;
+     if (!ent || !ent.isValid || ent.id === player.id) continue;
      if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb' || ent.typeId === 'sapi:secure_safe') continue;
      if (ent.typeId === 'minecraft:player') continue;
      markCount++;
@@ -199,7 +199,7 @@ export class SkillManager {
  }
 
  static executeSmartAimShot(player, gun) {
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
   if (!pvpCanAttack(player)) return;
   const dim = player.dimension;
   const pLoc = player.location;
@@ -212,7 +212,7 @@ export class SkillManager {
   let bestScore = -Infinity;
 
   for (const ent of nearby) {
-   if (!ent || !ent.isValid() || ent.id === player.id) continue;
+   if (!ent || !ent.isValid || ent.id === player.id) continue;
    if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb' || ent.typeId === 'sapi:secure_safe') continue;
    if (ent.typeId === 'minecraft:player') continue;
 
@@ -336,7 +336,7 @@ export class SkillManager {
       let bestScore = -Infinity;
 
       for (const ent of targets) {
-       if (!ent || !ent.isValid() || ent.id === player.id) continue;
+       if (!ent || !ent.isValid || ent.id === player.id) continue;
        if (isProtectedTeammate(player, ent)) continue;
        if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb' || ent.typeId === 'sapi:secure_safe') continue;
        if (ent.typeId === 'minecraft:player') continue;
@@ -372,7 +372,7 @@ export class SkillManager {
       }
 
       // 对当前第一优先级的锁定目标渲染醒目的金色锁定准星
-      if (bestTarget && bestTarget.isValid()) {
+      if (bestTarget && bestTarget.isValid) {
        const bLoc = bestTarget.location;
        dim.spawnParticle('test_gun:enemy_locked_mark', {
         x: bLoc.x,

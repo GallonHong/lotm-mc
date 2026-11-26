@@ -113,7 +113,7 @@ export class ServerMenuManager {
   add("§l§a全球商店\n§r§f物资买卖与一键物品回收", "textures/items/emerald", () => ShopManager.openShopCategoryUI(player, () => this.openMainMenu(player)));
   add("§l§2地皮领地\n§r§f购买与管理保护区块", "textures/ui/village_hero_effect", () => LandManager.openPlotMainUI(player, () => this.openMainMenu(player)));
   add("§l§d幸运抽奖\n§r§f按已安装内容动态生成奖池", "textures/ui/gift_square", () => LotteryManager.openLotteryMainUI(player, () => this.openMainMenu(player)));
-  add("§l§6玩家寄卖行\n§r§f自由定价交易，成交收取10%费率", "textures/ui/MCStore_Gold_large", () => MarketManager.openMainUI(player, () => this.openMainMenu(player)));
+  add("§l§6玩家寄卖行\n§r§f自由定价交易，成交收取10%费率", "textures/items/gold_ingot", () => MarketManager.openMainUI(player, () => this.openMainMenu(player)));
   add("§l§b社交\n§r§f好友、在线玩家、队伍与公会", "textures/ui/FriendsIcon", () => SocialManager.openSocialMenu(player, () => this.openMainMenu(player)));
   // The optional tile UI binds these stable collection indexes.
   add("§l§6便携终端\n§r§f末日载具、潜能强化与管理", "textures/ui/settings_glyph_color_2x", () => this.openMoreMenu(player));

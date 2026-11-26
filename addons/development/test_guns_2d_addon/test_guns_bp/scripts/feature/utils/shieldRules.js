@@ -16,7 +16,7 @@ export function calculateShieldBlock(damage, typeId, sneaking = false) {
 }
 export function isFrontalShieldHit(target, shooter) {
  try {
-  if (!shooter?.isValid?.() || shooter.id === target.id || target.dimension.id !== shooter.dimension.id) return false;
+  if (!shooter?.isValid || shooter.id === target.id || target.dimension.id !== shooter.dimension.id) return false;
   const dx = shooter.location.x - target.location.x, dz = shooter.location.z - target.location.z;
   const length = Math.hypot(dx, dz), view = target.getViewDirection(), facing = Math.hypot(view.x, view.z);
   if (!(Number.isFinite(length) && Number.isFinite(facing)) || facing < 1e-6) return false;

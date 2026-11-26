@@ -1449,6 +1449,504 @@
           "is3D": true
         }
       ]
+    },
+    "vol_arcade.damage": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dino/dino_damage",
+          "volume": 0.5
+        }
+      ]
+    },
+    "vol_arcade.jump": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dino/dino_jump",
+          "volume": 0.5
+        }
+      ]
+    },
+    "vol_arcade.game_over": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dino/dino_game_over",
+          "volume": 0.4
+        }
+      ]
+    },
+    "vol_arcade.picked": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dino/dino_picked",
+          "volume": 0.5
+        }
+      ]
+    },
+    "vol_arcade.portal.enter": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/effects/arcade_portal_enter",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.step": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/effects/arcade_step1",
+          "volume": 0.6,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/volcano/arcade/effects/arcade_step2",
+          "volume": 0.6,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/volcano/arcade/effects/arcade_step3",
+          "volume": 0.6,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "vol_arcade.dance.music": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dance/dance_music",
+          "volume": 1
+        }
+      ]
+    },
+    "vol_arcade.dance.silence": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dance/silence",
+          "volume": 1
+        }
+      ]
+    },
+    "vol_arcade.dance.note1": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dance/dance_note1",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.dance.note2": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dance/dance_note2",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.dance.note3": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dance/dance_note3",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.dance.note4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/dance/dance_note4",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.bonk": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/effects/bonk",
+          "volume": 0.6
+        }
+      ]
+    },
+    "vol_arcade.bonk.rise": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop0"
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop1"
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop2"
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop3"
+        }
+      ]
+    },
+    "vol_arcade.memory.break": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/memory/break",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.memory.correct": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/memory/correct",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.memory.wrong": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/memory/wrong",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.memory.show": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/memory/show0",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/volcano/arcade/memory/show1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/volcano/arcade/memory/show2",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.balldrop.drop": {
+      "category": "neutral",
+      "pitch": [
+        0.95,
+        1.06
+      ],
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop0",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop1",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop2",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/drop3",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.balldrop.catch": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/balldrop/catch0",
+          "volume": 0.9
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/catch1",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.balldrop.catch_cabinet": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/balldrop/catch_cabinet",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.balldrop.hit_small": {
+      "category": "neutral",
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/balldrop/hit_small0",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/hit_small1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/hit_small2",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/hit_small3",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.balldrop.hit_big": {
+      "category": "neutral",
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/balldrop/hit_big0",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/hit_big1",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/volcano/arcade/balldrop/hit_big2",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.balldrop.empty": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/balldrop/empty",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.claw.insert": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/insert",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.claw.motor_start": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/motor_start",
+          "volume": 0.6
+        }
+      ]
+    },
+    "vol_arcade.claw.motor_loop": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/motor_loop0",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/volcano/arcade/claw/motor_loop1",
+          "volume": 0.6
+        }
+      ]
+    },
+    "vol_arcade.claw.motor_end": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/motor_end",
+          "volume": 0.6
+        }
+      ]
+    },
+    "vol_arcade.claw.descend": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/decend",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.claw.clasp": {
+      "category": "neutral",
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/clasp",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.claw.miss": {
+      "category": "neutral",
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/miss0",
+          "volume": 0.8
+        },
+        {
+          "name": "sounds/volcano/arcade/claw/miss1",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.claw.chute": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/chute",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.claw.ascend": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/ascend",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.claw.unclasp": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/claw/unclasp",
+          "volume": 0.75
+        }
+      ]
+    },
+    "vol_arcade.build.insert": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/build/insert",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.build.eject": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/build/eject",
+          "volume": 0.8
+        }
+      ]
+    },
+    "vol_arcade.build.place": {
+      "category": "neutral",
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/build/place",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.build.rotate": {
+      "category": "neutral",
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/build/rotate0",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/volcano/arcade/build/rotate1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/volcano/arcade/build/rotate2",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.build.complete": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/build/complete0",
+          "volume": 0.9
+        },
+        {
+          "name": "sounds/volcano/arcade/build/complete1",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.build.destroy": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/build/destroy",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.busy": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/effects/busy",
+          "volume": 0.7
+        }
+      ]
+    },
+    "vol_arcade.reward": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/effects/reward",
+          "volume": 0.9
+        }
+      ]
+    },
+    "vol_arcade.memory.level": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/volcano/arcade/memory/level",
+          "volume": 0.7
+        }
+      ]
     }
   }
 }

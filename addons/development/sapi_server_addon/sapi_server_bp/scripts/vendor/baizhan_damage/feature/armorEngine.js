@@ -1,6 +1,7 @@
 import { isProtectedTeammate } from './utils/teamRules.js';
 import { isCombatDowned } from './utils/pvpRules.js';
 import { intrinsicBlastReduction } from '../data/droneArmor.js';
+import { applyKnockback2D, isEntityValid } from './utils/mathUtils.js';
 import { world, system, EquipmentSlot, EntityDamageCause } from '@minecraft/server';
 
 export const ARMOR_KNOCKBACK_VALUES = {
@@ -24,6 +25,7 @@ export const ARMOR_KNOCKBACK_VALUES = {
 	armor_mob_chest: 1.0,         // 堡垒重型防暴胸甲 (100% 免疫击退)
 	armor_titan_chest: 1.0,       // 泰坦动力外骨骼重甲 (100% 免疫击退)
 	armor_epic_titan_vest: 1.0,   // 史诗泰坦动力外骨骼装甲 (100% 免疫击退)
+	arreio: 1.0,                  // 深渊·四臂机械外骨骼 (100% 免疫击退)
 
 	// 金色绝品重装头盔与下装配件 (叠加易达 100% 免疫)
 	armor_mch_fc: 0.35,           // MICH 2000 重装防弹头盔 (+35%)
@@ -83,6 +85,7 @@ export const BLAST_REDUCTION_VALUES = {
 	// === 胸甲 / 防弹背心 (Chestplates & Vests) ===
 	armor_mob_chest: 0.50,         // 堡垒重型防暴护甲 (50% 爆炸全伤减免 - 排爆特化顶级重甲)
 	armor_immortal_vest: 0.50,     // 特警特训防弹背心 (50% 爆炸全伤减免 - 专业防爆EOD破片拦截层)
+	arreio: 0.45,                  // 深渊·四臂机械外骨骼 (45% 爆炸全伤减免)
 	armor_mlt_hg2: 0.40,           // 军用科技 HG2 全身重甲 (40% 爆炸全伤减免 - 纳米陶瓷复合装甲)
 	armor_mlt_hg2_desert: 0.40,    // 军用科技 HG2 荒漠全身重甲 (40% 爆炸全伤减免)
 	armor_titan_chest: 0.40,       // 泰坦动力外骨骼装甲 (40% 爆炸全伤减免 - 钛合金工业重装)
@@ -123,7 +126,7 @@ export class ArmorEngine {
 	 * @returns {number} 0.0 到 1.0 之间的抗击退系数
 	 */
 	static getKnockbackResistance(entity) {
-		if (!entity || !entity.isValid()) return 0;
+		if (!entity || !isEntityValid(entity)) return 0;
 		try {
 			const equ = entity.getComponent('minecraft:equippable');
 			if (!equ) return 0;
@@ -161,7 +164,7 @@ export class ArmorEngine {
 	 * @returns {number} 0.0 到 0.75 之间的减免比例
 	 */
 	static getBlastReduction(entity) {
-		if (!entity || !entity.isValid()) return 0;
+		if (!entity || !isEntityValid(entity)) return 0;
 		// Apocalypse Life drones carry intrinsic chassis blast protection.
 		const intrinsic = intrinsicBlastReduction(entity.typeId);
 		if (intrinsic > 0) return intrinsic;
@@ -210,7 +213,7 @@ export class ArmorEngine {
   * @param {Player} player 
   */
  static tick(player) {
-  if (!player || !player.isValid()) return;
+  if (!player || !isEntityValid(player)) return;
   if (isCombatDowned(player)) return;
 
   try {
@@ -375,7 +378,7 @@ export class ArmorEngine {
   * @param {Object} [state] 
   */
  static triggerEmergencyShield(player, state) {
-  if (!player || !player.isValid()) return;
+  if (!player || !isEntityValid(player)) return;
   if (isCombatDowned(player)) return;
 
   if (!state) {
@@ -420,7 +423,7 @@ export class ArmorEngine {
   * @param {number} damage 
   */
  static handleHurt(player, damageSource, damage) {
-		if (!player || !player.isValid() || damage <= 0) return;
+		if (!player || !isEntityValid(player) || damage <= 0) return;
   // The active life/rescue system owns downed HP; armor must not heal or re-shield it.
   if (isCombatDowned(player)) return;
 
@@ -434,7 +437,7 @@ export class ArmorEngine {
 			const cause = damageSource?.cause;
 			const attacker = damageSource?.damagingEntity;
 			const attackerType = (attacker?.typeId || '').toLowerCase();
-			const isMonster = attacker && attacker.isValid() && attacker.typeId !== 'minecraft:player';
+			const isMonster = attacker && isEntityValid(attacker) && attacker.typeId !== 'minecraft:player';
 			const isBoss = isMonster && (attackerType.includes('boss') || attackerType.includes('mutant') || attackerType.includes('titan') || attackerType.includes('warden') || attackerType.includes('wither') || attackerType.includes('ravager') || attackerType.includes('siren') || attackerType.includes('golem'));
 
 			// 0. 【核心抗击退机制】根据品质削减击退，高品质重甲 100% 击退免疫 (无击退效果)
@@ -448,8 +451,8 @@ export class ArmorEngine {
 						const dist = Math.hypot(dx, dz) || 1.0;
 						player.clearVelocity();
 						system.run(() => {
-							if (player.isValid()) {
-								player.applyKnockback(dx / dist * 0.35, dz / dist * 0.35, 0.35, 0.18);
+							if (isEntityValid(player)) {
+								applyKnockback2D(player, dx / dist, dz / dist, 0.35, 0.18);
 							}
 						});
 					} catch {}
@@ -457,7 +460,7 @@ export class ArmorEngine {
 					// 对普通枪械与普通生物完全免疫击退 (零击退)
 					player.clearVelocity();
 					system.run(() => {
-						if (player.isValid()) {
+						if (isEntityValid(player)) {
 							player.clearVelocity();
 						}
 					});
@@ -478,10 +481,11 @@ export class ArmorEngine {
 					player.clearVelocity();
 					if (factor > 0.05 && (Math.abs(vel.x) > 0.05 || Math.abs(vel.z) > 0.05)) {
 						system.run(() => {
-							if (player.isValid()) {
-								player.applyKnockback(
-									vel.x * factor,
-									vel.z * factor,
+							if (isEntityValid(player)) {
+								applyKnockback2D(
+									player,
+									vel.x,
+									vel.z,
 									Math.sqrt(vel.x * vel.x + vel.z * vel.z) * factor,
 									vel.y * factor
 								);
@@ -569,7 +573,7 @@ export class ArmorEngine {
 			}
 
 			// 4. 【艾斯链甲骷髅战术背心】反弹 30% 近战穿透刺伤
-			if ((cause === 'entityAttack' || cause === 'entitySwipe') && chestId.includes('armor_ala_spc') && attacker && attacker.isValid() && !isProtectedTeammate(player, attacker)) {
+			if ((cause === 'entityAttack' || cause === 'entitySwipe') && chestId.includes('armor_ala_spc') && attacker && isEntityValid(attacker) && !isProtectedTeammate(player, attacker)) {
 				try {
 					const reflectDmg = Math.max(1.0, Math.round(damage * 0.30 * 10) / 10);
 					attacker.applyDamage(reflectDmg, { cause: EntityDamageCause.thorns, damagingEntity: player });

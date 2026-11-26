@@ -110,7 +110,7 @@ export class VendingMachine {
   subscribeAfterEvent("playerInteractWithBlock", (event) => {
    const { block, player } = event;
    if (!block || block.typeId !== "ab_ve:vending_machine") return;
-   if (!player || !player.isValid() || player.typeId !== "minecraft:player") return;
+   if (!player || !player.isValid || player.typeId !== "minecraft:player") return;
 
    system.run(() => {
     VendingMachine.openMainMenu(player);
@@ -133,7 +133,7 @@ export class VendingMachine {
     event.blockComponentRegistry.registerCustomComponent("ab_ve:vending_interact", {
      onPlayerInteract(e) {
       const player = e.player;
-      if (!player || !player.isValid() || participant(player)) return;
+      if (!player || !player.isValid || participant(player)) return;
       system.run(() => {
        VendingMachine.openMainMenu(player);
       });
@@ -166,9 +166,9 @@ export class VendingMachine {
   * 解决客户端 UserBusy 延迟弹窗与界面争抢的安全调用
   */
  static showFormSafe(player, form, onSelect, retries = 5) {
-  if (!player || !player.isValid() || participant(player)) return;
+  if (!player || !player.isValid || participant(player)) return;
   system.runTimeout(() => {
-   if (!player || !player.isValid() || participant(player)) return;
+   if (!player || !player.isValid || participant(player)) return;
    form.show(player).then((res) => {
     if (participant(player)) return;
     if (res.canceled) {
@@ -182,7 +182,7 @@ export class VendingMachine {
     }
     // 关键点：在独立 tick 步进中触发后续界面，杜绝上一级界面关闭动画导致的点击丢失与 UserBusy
     system.runTimeout(() => {
-     if (player && player.isValid() && !participant(player)) {
+     if (player && player.isValid && !participant(player)) {
       onSelect(res);
      }
     }, 1);
@@ -225,7 +225,7 @@ export class VendingMachine {
   * 自动售货机主分类菜单
   */
  static openMainMenu(player) {
-  if (!player || !player.isValid() || participant(player)) return;
+  if (!player || !player.isValid || participant(player)) return;
 
   // 8 刻防重入去抖，彻底防止同一交互被方块组件与通用交互双重唤出
   const last = VendingMachine.lastOpenTick.get(player.id) || 0;
@@ -255,7 +255,7 @@ export class VendingMachine {
   * 打开具体商品分类菜单
   */
  static openCategoryMenu(player, categoryKey, title) {
-  if (!player || !player.isValid() || participant(player)) return;
+  if (!player || !player.isValid || participant(player)) return;
 
   const items = VENDING_ITEMS[categoryKey] || [];
   const money = VendingMachine.getMoney(player);
@@ -285,7 +285,7 @@ export class VendingMachine {
   * 购买确认与出货交付窗口
   */
  static openPurchaseConfirm(player, item, categoryKey, parentTitle) {
-  if (!player || !player.isValid() || participant(player)) return;
+  if (!player || !player.isValid || participant(player)) return;
 
   const currentMoney = VendingMachine.getMoney(player);
   const canAfford = currentMoney >= item.price;
@@ -310,9 +310,10 @@ export class VendingMachine {
      // 发放物品到玩家背包或脚下
      try {
       const remaining = currentMoney - item.price;
-      player.runCommandAsync(`give @s ${item.typeId} ${item.count}`);
-      player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.4");
-      player.runCommandAsync("playsound random.pop @s ~~~ 1.0 1.2");
+      player.runCommand(`give @s ${item.typeId} ${item.count}`);
+      player.runCommand("playsound random.levelup @s ~~~ 0.8 1.4");
+      player.runCommand("playsound random.pop @s ~~~ 1.0 1.2");
+      try { player.runCommand("scriptevent daily:vending_buy"); } catch {}
       player.sendMessage(`§a[售货机] 采购成功！获得 ${item.name} ×${item.count}，剩余钱包: §e${remaining.toLocaleString()} 金币§a。`);
      } catch (e) {
       player.sendMessage(`§c[售货机] 出货异常，请联系管理员。`);

@@ -137,7 +137,7 @@ function playNote(leftBlock, midi, soundId = "piano", volume = 1.6) {
 
 function showSafe(player, form, callback, retries = 4) {
  system.runTimeout(() => {
-  if (!player?.isValid()) return;
+  if (!player?.isValid) return;
   form.show(player).then((result) => {
    if (result.canceled) {
     const reason = String(result.cancelationReason ?? "").toLowerCase();

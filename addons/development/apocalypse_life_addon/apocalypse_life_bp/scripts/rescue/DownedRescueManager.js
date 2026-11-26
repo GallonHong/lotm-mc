@@ -31,7 +31,7 @@ function sendScriptEvent(player, command) {
  try {
   if (typeof player.runCommand === "function") { player.runCommand(command); return; }
  } catch {}
- try { player.runCommandAsync(command)?.catch?.(() => {}); } catch {}
+ try { player.runCommand(command)?.catch?.(() => {}); } catch {}
 }
 
 /**
@@ -138,7 +138,7 @@ export class DownedPlayerInstance {
 
  playFallAnimation() {
   system.runTimeout(() => {
-   if (this.ended || !this.player.isValid() || participant(this.player) ||
+   if (this.ended || !this.player.isValid || participant(this.player) ||
        DownedRescueManager.poseTokens.get(this.id) !== this.poseToken ||
        DownedRescueManager.activeInstances.get(this.id) !== this) return;
    try {
@@ -171,14 +171,14 @@ export class DownedPlayerInstance {
     p.sendMessage(`§e【紧急求救】幸存者 §f@${this.player.name} §e身受重伤倒地濒死！`);
     p.sendMessage(`§6坐标: §f${locStr} §6│ 请邻近幸存者速往抢救！`);
     p.sendMessage(`§c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-    p.runCommandAsync("playsound random.orb @s ~~~ 0.8 0.8");
+    p.runCommand("playsound random.orb @s ~~~ 0.8 0.8");
    }
   } catch {}
  }
 
  tick() {
   if (this.ended) return;
-  if (!this.player || !this.player.isValid()) {
+  if (!this.player || !this.player.isValid) {
    this.end();
    return;
   }
@@ -215,7 +215,7 @@ export class DownedPlayerInstance {
 
   // 0. 无人机机载电除颤优先研判 (5秒急救倒计时，期间锁定放弃挣扎)
   if (this.droneRescuing) {
-   if (!this.droneEntity || !this.droneEntity.isValid()) {
+   if (!this.droneEntity || !this.droneEntity.isValid) {
     this.droneRescuing = false;
     this.player.sendMessage("§c[紧急生命协议] 伴飞无人机受创或离线，机载急救中断！");
    } else {
@@ -228,7 +228,7 @@ export class DownedPlayerInstance {
     if (this.droneRescueTicks % 20 === 0) {
      try {
       this.dimension.spawnParticle("minecraft:totem_particle", this.player.location);
-      this.player.runCommandAsync("playsound beacon.activate @a ~~~ 0.7 1.4");
+      this.player.runCommand("playsound beacon.activate @a ~~~ 0.7 1.4");
      } catch {}
     }
 
@@ -282,7 +282,7 @@ export class DownedPlayerInstance {
 
    // 施救音效
    if (system.currentTick % 20 === 0) {
-    this.reviver.runCommandAsync("playsound random.pop @s ~~~ 0.7 1.4");
+    this.reviver.runCommand("playsound random.pop @s ~~~ 0.7 1.4");
    }
   } else {
    // 没有施救者时，救援进度缓慢回退
@@ -300,7 +300,7 @@ export class DownedPlayerInstance {
    // 沉重濒死心跳感官音效 (每 30 ticks 一次)
    if (system.currentTick % 30 === 0) {
     try {
-     this.player.runCommandAsync("playsound mob.warden.heartbeat @s ~~~ 0.7 0.9");
+     this.player.runCommand("playsound mob.warden.heartbeat @s ~~~ 0.7 0.9");
     } catch {}
    }
   }
@@ -393,12 +393,12 @@ export class DownedPlayerInstance {
   // effect can disappear with death before any client sees its stop condition.
   this.resetToken = DownedRescueManager.resetPose(this.player);
 
-  if (this.player && this.player.isValid()) {
+  if (this.player && this.player.isValid) {
    DownedRescueManager.clearOwnLocks(this.player);
    this.player.nameTag = this.player.name;
    this.lockControls(false);
 
-   if (this.reviver && this.reviver.isValid()) {
+   if (this.reviver && this.reviver.isValid) {
     this.reviver.onScreenDisplay.setActionBar("");
    }
   }
@@ -406,11 +406,11 @@ export class DownedPlayerInstance {
 
  revive(reviverName = "队友", isDrone = false) {
   this.end();
-  if (!this.player || !this.player.isValid()) return;
+  if (!this.player || !this.player.isValid) return;
 
   const resetToken = this.resetToken;
   system.runTimeout(() => {
-   if (!this.player.isValid() || participant(this.player) ||
+   if (!this.player.isValid || participant(this.player) ||
        DownedRescueManager.poseTokens.get(this.id) !== resetToken ||
        DownedRescueManager.activeInstances.has(this.id) ||
        DownedRescueManager.pendingDowns.has(this.id) || this.player.hasTag("apoc:true_death")) return;
@@ -443,15 +443,15 @@ export class DownedPlayerInstance {
      this.player.sendMessage(`§a[紧急生命协议] ${reviverName} §a抢救成功！已为主人生效战场电除颤并注入高能强心剂！`);
      this.player.sendMessage(`§a生命已大幅恢复，且本次倒地不计入副本死亡次数！`);
      this.player.sendMessage(`§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-     this.player.runCommandAsync("playsound random.totem @a ~~~ 0.8 1.2");
+     this.player.runCommand("playsound random.totem @a ~~~ 0.8 1.2");
      this.player.onScreenDisplay.setActionBar(`§a【抢救成功】无人机战术复苏重返战场！`);
      // 触发副本死亡次数取消事件
-     this.player.runCommandAsync("scriptevent daily:drone_revive");
+     this.player.runCommand("scriptevent daily:drone_revive");
     } else {
      this.player.sendMessage(`§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
      this.player.sendMessage(`§a【抢救成功】你已被幸存者 §e@${reviverName} §a成功救起，重返废土！`);
      this.player.sendMessage(`§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-     this.player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.2");
+     this.player.runCommand("playsound random.levelup @s ~~~ 0.8 1.2");
      this.player.onScreenDisplay.setActionBar(`§a【抢救成功】重返废土！`);
     }
    } catch {}
@@ -461,7 +461,7 @@ export class DownedPlayerInstance {
  kill(killer = null, isExecution = false) {
   if (this.ended) return;
   this.end();
-  if (!this.player || !this.player.isValid()) return;
+  if (!this.player || !this.player.isValid) return;
 
   // This transition receipt crosses pack UUID boundaries and survives until
   // actual respawn. Daily may receive both this signal and entityDie.
@@ -546,7 +546,7 @@ export class DownedRescueManager {
     // Respawn may replace the old handle. Never modify the shared/default
     // animation controller: guns, vehicles and other players own their poses.
     const current = world.getAllPlayers().find(p => p.id === id);
-    if (!current?.isValid() || !(current.getComponent(EntityComponentTypes.Health)?.currentValue > 0)) return;
+    if (!current?.isValid || !(current.getComponent(EntityComponentTypes.Health)?.currentValue > 0)) return;
     current.playAnimation("animation.apoc_life.downed_reset", {
      controller: POSE_CONTROLLER, blendOutTime: 0,
      stopExpression: "query.all_animations_finished"
@@ -595,7 +595,7 @@ export class DownedRescueManager {
    } catch {}
    system.runTimeout(() => {
     try {
-     if (!player.isValid() || trueDeathToken(player) !== token ||
+     if (!player.isValid || trueDeathToken(player) !== token ||
          !(player.getComponent(EntityComponentTypes.Health)?.currentValue > 0) ||
          this.activeInstances.has(player.id) || this.pendingDowns.has(player.id)) return;
      if (token) player.removeTag(`${DEATH_ID_PREFIX}${token}`);
@@ -625,7 +625,7 @@ export class DownedRescueManager {
     // 击中音效与特效反馈
     try {
      hurtEntity.dimension.spawnParticle("minecraft:critical_hit_emitter", hurtEntity.location);
-     hurtEntity.runCommandAsync("playsound game.player.hurt @a ~~~ 1.0 0.8");
+     hurtEntity.runCommand("playsound game.player.hurt @a ~~~ 1.0 0.8");
     } catch {}
 
     const hpComp = hurtEntity.getComponent(EntityComponentTypes.Health);
@@ -672,7 +672,7 @@ export class DownedRescueManager {
     // 启动即刻拉回与倒地流程 (等待即时复活完成后将玩家瞬间传送回原处倒伏)
     let attempts = 0;
     const pullId = system.runInterval(() => {
-     if (!player.isValid() || participant(player) || ++attempts > 40) {
+     if (!player.isValid || participant(player) || ++attempts > 40) {
       system.clearRun(pullId);
       this.pendingDowns.delete(player.id);
       this.clearOwnLocks(player);
@@ -691,7 +691,7 @@ export class DownedRescueManager {
       // 创建倒地实例
       try { system.runTimeout(() => {
        try {
-       if (player.isValid() && !participant(player) && !this.activeInstances.has(player.id)) {
+       if (player.isValid && !participant(player) && !this.activeInstances.has(player.id)) {
         const instance = new DownedPlayerInstance(player, loc, dim);
         this.activeInstances.set(player.id, instance);
        }
@@ -727,7 +727,7 @@ export class DownedRescueManager {
    if (!instance) return;
    event.cancel = true;
    system.run(() => {
-    if (player.isValid() && this.activeInstances.get(player.id) === instance) instance.showSurrenderMenu();
+    if (player.isValid && this.activeInstances.get(player.id) === instance) instance.showSurrenderMenu();
    });
   });
 

@@ -7,7 +7,7 @@ import { approvedAt } from './utils/railRules.js';
 
 function alive(entity) {
  try {
-  const valid = typeof entity?.isValid === 'function' ? entity.isValid() : entity?.isValid === true;
+  const valid = typeof entity?.isValid === 'function' ? entity.isValid : entity?.isValid === true;
   return valid && entity.getComponent('minecraft:health')?.currentValue > 0;
  } catch { return false; }
 }

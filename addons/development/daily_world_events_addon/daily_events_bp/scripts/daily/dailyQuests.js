@@ -14,11 +14,13 @@ export const DAILY_QUEST_REGISTRY = Object.freeze({
  craft_weapon: { type: "craft_group", title: "制作 1 件武器", targetId: "weapon", required: 1, activity: 25, rewardId: "daily_comprehensive" },
  obtain_parts: { type: "inventory", title: "获得 3 件枪械半成品", targetId: "gun_parts", required: 3, activity: 25, rewardId: "daily_comprehensive" },
  open_crates: { type: "loot_crate", title: "打开 5 个野外物资箱", targetId: "any", required: 5, activity: 25, rewardId: "daily_comprehensive" },
- kill_boss: { type: "boss_kill", title: "击杀 1 个 Boss", targetId: "boss", required: 1, activity: 25, rewardId: "daily_comprehensive" }
+ kill_boss: { type: "boss_kill", title: "击杀 1 个 Boss", targetId: "boss", required: 1, activity: 25, rewardId: "daily_comprehensive" },
+ play_arcade: { type: "arcade_play", title: "游玩 1 次游乐机", targetId: "any", required: 1, activity: 25, rewardId: "daily_comprehensive" },
+ vending_buy: { type: "vending_buy", title: "在贩卖机购买 1 次物品", targetId: "any", required: 1, activity: 25, rewardId: "daily_comprehensive" }
 });
 
 export const QUEST_POOLS = Object.freeze({
  collect: ["collect_logs_32", "collect_logs_48", "collect_rotten", "collect_slime", "collect_leather", "collect_bones"],
  kill: ["kill_hostile", "kill_t2", "kill_elite_2"],
- comprehensive: ["complete_dungeon", "craft_ammo_100", "craft_weapon", "obtain_parts", "open_crates", "kill_boss"]
+ comprehensive: ["complete_dungeon", "craft_ammo_100", "craft_weapon", "obtain_parts", "open_crates", "kill_boss", "play_arcade", "vending_buy"]
 });

@@ -75,7 +75,7 @@ export class VehicleClass {
      }
     } else if (isJumping) {
      if (honkCooldown <= 0) {
-      entity.runCommandAsync("playsound ab_ve.cars.honk @a ^^^2 1 1 0.01");
+      entity.runCommand("playsound ab_ve.cars.honk @a ^^^2 1 1 0.01");
       entity.setDynamicProperty("honkCooldown", 10);
      }
     }
@@ -269,7 +269,7 @@ export class VehicleClass {
   * 载具自毁大殉爆 (清空物品 + 彻底移除 + 威力 4.5 真实烈火大爆炸 + 零掉落)
   */
  static explodeVehicle(vehicle) {
-  if (!vehicle || !vehicle.isValid()) return;
+  if (!vehicle || !vehicle.isValid) return;
   try {
    const loc = vehicle.location;
    const dim = vehicle.dimension;

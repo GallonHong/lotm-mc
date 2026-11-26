@@ -7,6 +7,8 @@ import { EconomyManager } from "./economy.js";
 import { RegionManager } from "./region.js";
 import { AuditManager } from "./audit.js";
 import { Integration } from "./integration.js";
+import { SocialStore } from "../data/socialStore.js";
+import { GuildWarManager } from "./guild_war.js";
 
 /**
  * 地皮/领地保护系统管理器
@@ -85,9 +87,161 @@ export class LandManager {
  static hasPermission(player, plot) {
   if (!plot) return true; // 无主之地允许常规行为
   if (Utils.isAdmin(player)) return true; // 管理员特权
+  if (plot.isGuildPlot) {
+   const guild = SocialStore.guildForPlayer(player.name);
+   return !!guild && guild.id === plot.guildId;
+  }
   if (plot.ownerId === player.id || plot.ownerName === player.name) return true;
   if (plot.members && plot.members.includes(player.name)) return true;
   return false;
+ }
+
+ static canRaid(player, plot) {
+  if (!plot?.isGuildPlot || !player) return false;
+  const guild = SocialStore.guildForPlayer(player.name);
+  return !!guild && GuildWarManager.areAtWar(guild.id, plot.guildId);
+ }
+
+ static calculateGuildPlotPrice(width, length) {
+  const chunks = Math.max(1, Math.floor(width) * Math.floor(length));
+  const perChunk = Number(Config.guildLand?.pricePerChunk || 20000);
+  const premium = Number(Config.guildLand?.areaPremiumPerChunk || 5000);
+  return chunks * perChunk + Math.max(0, chunks - 4) * premium;
+ }
+
+ static getGuildPlotBounds(plot) {
+  return {
+   minX: plot.minChunkX * 16,
+   maxX: plot.maxChunkX * 16 + 15,
+   minZ: plot.minChunkZ * 16,
+   maxZ: plot.maxChunkZ * 16 + 15,
+  };
+ }
+
+ static claimGuildPlot(player, guild, width, length) {
+  if (!allowOrdinaryAction(player)) return { ok: false, reason: "当前状态无法圈地。" };
+  if (!guild) return { ok: false, reason: "公会不存在。" };
+  if (guild.plot) return { ok: false, reason: "每个公会只能拥有 1 块公会地皮。" };
+
+  const minW = Config.guildLand?.minWidth || 2;
+  const maxW = Config.guildLand?.maxWidth || 6;
+  const minL = Config.guildLand?.minLength || 2;
+  const maxL = Config.guildLand?.maxLength || 6;
+  const w = Math.max(minW, Math.min(maxW, Math.floor(width)));
+  const l = Math.max(minL, Math.min(maxL, Math.floor(length)));
+
+  const { chunkX, chunkZ } = Utils.getChunkCoords(player.location);
+  const dimensionId = player.dimension.id;
+  const minChunkX = chunkX - Math.floor(w / 2);
+  const maxChunkX = minChunkX + w - 1;
+  const minChunkZ = chunkZ - Math.floor(l / 2);
+  const maxChunkZ = minChunkZ + l - 1;
+
+  for (let cx = minChunkX; cx <= maxChunkX; cx++) {
+   for (let cz = minChunkZ; cz <= maxChunkZ; cz++) {
+    const existing = this.getPlot(dimensionId, cx, cz);
+    if (existing) {
+     return { ok: false, reason: `区块 [${cx}, ${cz}] 已被 ${existing.ownerName} 占领，请选择空旷荒原！` };
+    }
+    if (!RegionManager.isLandClaimAllowed(dimensionId, cx, cz)) {
+     return { ok: false, reason: `区块 [${cx}, ${cz}] 与管理员保护区重叠！` };
+    }
+    if (Integration.isApocalypseSafeChunk(dimensionId, cx, cz)) {
+     return { ok: false, reason: `区块 [${cx}, ${cz}] 与安全区重叠，无法创建公会地皮！` };
+    }
+    const checkPoints = [
+     { x: cx * 16 + 8, y: 64, z: cz * 16 + 8 },
+     { x: cx * 16, y: 64, z: cz * 16 },
+     { x: cx * 16 + 15, y: 64, z: cz * 16 + 15 },
+    ];
+    for (const pt of checkPoints) {
+     const zone = Integration.resolveCurrentZone(dimensionId, pt);
+     if (zone.type !== "outlaw") {
+      return { ok: false, reason: `公会地皮只能在非法制区创建！区块 [${cx}, ${cz}] 属于 ${zone.name}。` };
+     }
+    }
+   }
+  }
+
+  const price = this.calculateGuildPlotPrice(w, l);
+  const freshGuild = SocialStore.getGuild(guild.id);
+  if (!freshGuild || freshGuild.plot) return { ok: false, reason: "公会数据已变化，请重试。" };
+  if (freshGuild.treasury < price) {
+   return { ok: false, reason: `公会资金不足！需要 ${Utils.formatCurrency(price)}，当前只有 ${Utils.formatCurrency(freshGuild.treasury)}。` };
+  }
+
+  freshGuild.treasury -= price;
+  const plotInfo = {
+   dimension: dimensionId,
+   minChunkX,
+   maxChunkX,
+   minChunkZ,
+   maxChunkZ,
+   width: w,
+   length: l,
+   cost: price,
+   center: {
+    x: (minChunkX * 16 + maxChunkX * 16 + 16) / 2,
+    y: Math.floor(player.location.y),
+    z: (minChunkZ * 16 + maxChunkZ * 16 + 16) / 2,
+   },
+   createdAt: Date.now(),
+  };
+  freshGuild.plot = plotInfo;
+
+  for (let cx = minChunkX; cx <= maxChunkX; cx++) {
+   for (let cz = minChunkZ; cz <= maxChunkZ; cz++) {
+    this.savePlot({
+     id: Utils.getPlotKey(dimensionId, cx, cz),
+     isGuildPlot: true,
+     guildId: freshGuild.id,
+     ownerId: `guild:${freshGuild.id}`,
+     ownerName: `[${freshGuild.tag}] ${freshGuild.name}`,
+     name: `${freshGuild.name} 公会地皮`,
+     dimension: dimensionId,
+     chunkX: cx,
+     chunkZ: cz,
+     minChunkX,
+     maxChunkX,
+     minChunkZ,
+     maxChunkZ,
+     width: w,
+     length: l,
+     members: [],
+     flags: { allowBreak: false, allowPlace: false, allowInteract: false, allowAttackEntity: false, allowExplosion: false },
+     claimedAt: plotInfo.createdAt,
+    });
+   }
+  }
+
+  SocialStore.saveGuild(freshGuild);
+  AuditManager.log("guild_land_claim", player, freshGuild.name, `${dimensionId} ${w}x${l} cost=${price}`);
+  this.showBoundsParticles(player, this.getGuildPlotBounds(plotInfo), { kind: "guild" });
+  return { ok: true, guild: freshGuild, plot: plotInfo };
+ }
+
+ static releaseGuildPlot(player, guild) {
+  if (!allowOrdinaryAction(player)) return { ok: false, reason: "当前状态无法操作。" };
+  const freshGuild = SocialStore.getGuild(guild?.id);
+  if (!freshGuild?.plot) return { ok: false, reason: "当前公会没有地皮。" };
+  if (GuildWarManager.isWarLocked(freshGuild.id)) {
+   return { ok: false, reason: "备战或交战期间已锁定公会地皮释放操作！" };
+  }
+  const p = freshGuild.plot;
+  for (let cx = p.minChunkX; cx <= p.maxChunkX; cx++) {
+   for (let cz = p.minChunkZ; cz <= p.maxChunkZ; cz++) {
+    const existing = this.getPlot(p.dimension, cx, cz);
+    if (existing?.isGuildPlot && existing.guildId === freshGuild.id) {
+     this.deletePlot(p.dimension, cx, cz);
+    }
+   }
+  }
+  const refund = Math.floor(Number(p.cost || 0) * Number(Config.guildLand?.sellRefundRate ?? 0.5));
+  freshGuild.treasury += refund;
+  freshGuild.plot = null;
+  SocialStore.saveGuild(freshGuild);
+  AuditManager.log("guild_land_release", player, freshGuild.name, `refund=${refund}`);
+  return { ok: true, refund, guild: freshGuild };
  }
 
  /**
@@ -187,44 +341,103 @@ export class LandManager {
   Utils.sound.success(player);
  }
 
- /**
-  * 高亮显示领地区块边界粒子 (沿 16x16 边界生成粒子)
-  * @param {import("@minecraft/server").Player} player 
-  * @param {number} chunkX 
-  * @param {number} chunkZ 
-  */
- static showPlotBoundary(player, chunkX, chunkZ) {
-  const bounds = Utils.getChunkBounds(chunkX, chunkZ);
+ static continuousBorders = new Map();
+
+ static spawnBoundsFrame(dimension, bounds, baseY, kind = "personal") {
+  const edgeParticle = kind === "guild" ? "minecraft:flame" : Config.land.particleBorderType;
+  const pillarParticle = "minecraft:endrod";
+  const maxX = bounds.maxX + 1;
+  const maxZ = bounds.maxZ + 1;
+  const perimeter = (maxX - bounds.minX) + (maxZ - bounds.minZ);
+  const step = perimeter > 160 ? 2 : 1;
+  const heights = [baseY + 0.5, baseY + 2.0, baseY + 3.5];
+
+  for (const y of heights) {
+   for (let x = bounds.minX; x <= maxX; x += step) {
+    try {
+     dimension.spawnParticle(edgeParticle, { x, y, z: bounds.minZ });
+     dimension.spawnParticle(edgeParticle, { x, y, z: maxZ });
+    } catch {}
+   }
+   for (let z = bounds.minZ; z <= maxZ; z += step) {
+    try {
+     dimension.spawnParticle(edgeParticle, { x: bounds.minX, y, z });
+     dimension.spawnParticle(edgeParticle, { x: maxX, y, z });
+    } catch {}
+   }
+  }
+
+  const corners = [
+   { x: bounds.minX, z: bounds.minZ },
+   { x: maxX, z: bounds.minZ },
+   { x: bounds.minX, z: maxZ },
+   { x: maxX, z: maxZ },
+  ];
+  for (const c of corners) {
+   for (let dy = 0; dy <= 9; dy++) {
+    try {
+     dimension.spawnParticle(pillarParticle, { x: c.x, y: baseY + dy + 0.3, z: c.z });
+    } catch {}
+   }
+  }
+ }
+
+ static showBoundsParticles(player, bounds, options = {}) {
+  const kind = options.kind || "personal";
   const dimension = player.dimension;
-  const particle = Config.land.particleBorderType;
   const baseY = Math.floor(player.location.y);
-
   let ticks = 0;
-  const maxTicks = Config.land.borderParticleSeconds * 20; // 持续秒数
+  const maxTicks = (Config.land.borderParticleSeconds || 15) * 20;
 
+  this.spawnBoundsFrame(dimension, bounds, baseY, kind);
   const runId = system.runInterval(() => {
    ticks += 10;
    if (ticks > maxTicks || !Utils.isValid(player)) {
     system.clearRun(runId);
     return;
    }
-
-   // 绘制四边
-   for (let x = bounds.minX; x <= bounds.maxX + 1; x += 2) {
-    try {
-     dimension.spawnParticle(particle, { x: x, y: baseY + 0.2, z: bounds.minZ });
-     dimension.spawnParticle(particle, { x: x, y: baseY + 0.2, z: bounds.maxZ + 1 });
-    } catch {}
-   }
-   for (let z = bounds.minZ; z <= bounds.maxZ + 1; z += 2) {
-    try {
-     dimension.spawnParticle(particle, { x: bounds.minX, y: baseY + 0.2, z: z });
-     dimension.spawnParticle(particle, { x: bounds.maxX + 1, y: baseY + 0.2, z: z });
-    } catch {}
-   }
+   this.spawnBoundsFrame(dimension, bounds, Math.floor(player.location.y), kind);
   }, 10);
 
-  Utils.actionbar(player, "§a[领地] 已为你高亮显示当前区块边界粒子！");
+  Utils.actionbar(player, kind === "guild" ? "§6[公会领地] 已高亮显示公会领地三层边界与四角光柱！" : "§a[领地] 已高亮显示三层边界与四角光柱！");
+ }
+
+ static toggleContinuousBorder(player, bounds, kind = "personal") {
+  const existing = this.continuousBorders.get(player.id);
+  if (existing) {
+   system.clearRun(existing.runId);
+   this.continuousBorders.delete(player.id);
+   Utils.tell(player, "§8[领地] 已关闭持续边界粒子显示。");
+   return false;
+  }
+  const dimId = player.dimension.id;
+  const runId = system.runInterval(() => {
+   if (!Utils.isValid(player) || player.dimension.id !== dimId) {
+    system.clearRun(runId);
+    this.continuousBorders.delete(player.id);
+    return;
+   }
+   this.spawnBoundsFrame(player.dimension, bounds, Math.floor(player.location.y), kind);
+  }, 12);
+  this.continuousBorders.set(player.id, { runId });
+  this.spawnBoundsFrame(player.dimension, bounds, Math.floor(player.location.y), kind);
+  Utils.tell(player, "§a[领地] 已开启持续边界粒子显示（再次点击可关闭）。");
+  return true;
+ }
+
+ /**
+  * 高亮显示领地区块边界粒子 (支持个人 16x16 或公会矩形)
+  * @param {import("@minecraft/server").Player} player 
+  * @param {number} chunkX 
+  * @param {number} chunkZ 
+  */
+ static showPlotBoundary(player, chunkX, chunkZ) {
+  const plot = this.getPlot(player.dimension.id, chunkX, chunkZ);
+  if (plot?.isGuildPlot) {
+   this.showBoundsParticles(player, this.getGuildPlotBounds(plot), { kind: "guild" });
+   return;
+  }
+  this.showBoundsParticles(player, Utils.getChunkBounds(chunkX, chunkZ), { kind: "personal" });
  }
 
  /**
@@ -267,11 +480,12 @@ export class LandManager {
    form.button("§l§c出售当前领地\n§r§8按 70% 比例返还金币", "textures/ui/trade_icon");
   }
 
-  form.button("§l§e我的领地列表\n§r§8查看并快速传送", "textures/ui/map_icon");
-  form.button("§l§b显示领地边界\n§r§8以绿色粒子高亮当前区块", "textures/ui/visible");
+  form.button("§l§e我的领地列表\n§r§8查看并快速传送", "textures/items/compass_item");
+  form.button("§l§b显示领地边界 (15秒)\n§r§8三层高亮围栏 + 四角光柱", "textures/items/blaze_powder");
+  form.button("§l§e持续边界显示开关\n§r§8开启或关闭常驻边框粒子", "textures/items/glowstone_dust");
 
   if (onBack) {
-   form.button("§l§c返回上级\n§r§8返回主菜单", "textures/ui/cancel");
+   form.button("§l§c返回上级\n§r§8返回主菜单", "textures/items/oak_door");
   }
 
   Utils.showForm(player, form, (res) => {
@@ -309,6 +523,11 @@ export class LandManager {
    }
    if (res.selection === btnIndex++) {
     this.showPlotBoundary(player, chunkX, chunkZ);
+    return;
+   }
+   if (res.selection === btnIndex++) {
+    const bounds = currentPlot?.isGuildPlot ? this.getGuildPlotBounds(currentPlot) : Utils.getChunkBounds(chunkX, chunkZ);
+    this.toggleContinuousBorder(player, bounds, currentPlot?.isGuildPlot ? "guild" : "personal");
     return;
    }
    if (onBack) {
@@ -553,8 +772,8 @@ export class LandManager {
 
    if (!plot) return;
 
-   // 拥有权限或领地开启允许破坏
-   if (this.hasPermission(player, plot) || plot.flags?.allowBreak) return;
+   // 拥有权限、领地开启允许破坏、或处于公会宣战相互掠夺期
+   if (this.hasPermission(player, plot) || plot.flags?.allowBreak || this.canRaid(player, plot)) return;
 
    event.cancel = true;
    Utils.actionbar(player, `§c[领地保护] 此区域属于 §e${plot.ownerName}§c，禁止破坏！`);
@@ -570,7 +789,7 @@ export class LandManager {
 
    if (!plot) return;
 
-   if (this.hasPermission(player, plot) || plot.flags?.allowPlace) return;
+   if (this.hasPermission(player, plot) || plot.flags?.allowPlace || this.canRaid(player, plot)) return;
 
    if (canCancel) {
     event.cancel = true;
@@ -621,7 +840,7 @@ export class LandManager {
 
    if (!plot) return;
 
-   if (this.hasPermission(player, plot) || plot.flags?.allowInteract) return;
+   if (this.hasPermission(player, plot) || plot.flags?.allowInteract || this.canRaid(player, plot)) return;
 
    // 常见容器与红石交互拦截
    const typeId = block.typeId;
@@ -655,7 +874,8 @@ export class LandManager {
    for (const block of impactedBlocks) {
     const { chunkX, chunkZ } = Utils.getChunkCoords(block.location);
     const plot = this.getPlot(dimension.id, chunkX, chunkZ);
-    if (plot && !plot.flags?.allowExplosion) {
+    const warExplosionAllowed = plot?.isGuildPlot && GuildWarManager.isGuildInActiveWar(plot.guildId);
+    if (plot && !plot.flags?.allowExplosion && !warExplosionAllowed) {
      // 受保护，不允许爆炸摧毁该方块
      continue;
     }
@@ -673,7 +893,7 @@ export class LandManager {
    const plot = this.getPlot(dimension.id, chunkX, chunkZ);
 
    if (!plot) return;
-   if (this.hasPermission(player, plot) || plot.flags?.allowInteract) return;
+   if (this.hasPermission(player, plot) || plot.flags?.allowInteract || this.canRaid(player, plot)) return;
 
    if (target.typeId === "minecraft:item_frame" || target.typeId === "minecraft:armor_stand") {
     event.cancel = true;

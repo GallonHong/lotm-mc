@@ -37,7 +37,7 @@ export class TemperatureManager {
   * 获取玩家当前体温值 (0 ~ 100, 50 为健康标准体温 36.5℃)
   */
  static getPlayerTemp(player) {
-  if (!player || !player.isValid()) return 50;
+  if (!player || !player.isValid) return 50;
   try {
    const val = player.getDynamicProperty(TEMP_PROP_KEY);
    if (typeof val === "number" && !isNaN(val)) {
@@ -51,7 +51,7 @@ export class TemperatureManager {
   * 保存玩家当前体温值
   */
  static setPlayerTemp(player, val) {
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
   try {
    player.setDynamicProperty(TEMP_PROP_KEY, Math.max(0, Math.min(100, val)));
   } catch {}
@@ -61,7 +61,7 @@ export class TemperatureManager {
   * 判断玩家当前处于哪类区域 (safe, law, outlaw)
   */
  static resolvePlayerZoneType(player) {
-  if (!player || !player.isValid()) return "outlaw";
+  if (!player || !player.isValid) return "outlaw";
   if (isPlotSafe(player)) return "safe";
   const loc = player.location;
   const x = loc.x;
@@ -111,7 +111,7 @@ export class TemperatureManager {
   * 检测玩家是否处于封闭载具车厢内 (皮卡、救护车、直升机)
   */
  static isInsideEnclosedVehicle(player) {
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   try {
    const loc = player.location;
    const dim = player.dimension;
@@ -140,7 +140,7 @@ export class TemperatureManager {
   * 检测玩家是否处于室内 / 建筑物屋顶掩体下方
   */
  static isSheltered(player) {
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   try {
    const dim = player.dimension;
    const loc = player.location;
@@ -156,7 +156,7 @@ export class TemperatureManager {
   * 检测附近火源 / 熔炉 / 岩浆辐射以及手持火把
   */
  static getNearbyHeatSourceBonus(player) {
-  if (!player || !player.isValid()) return 0;
+  if (!player || !player.isValid) return 0;
   let bonus = 0;
 
   try {
@@ -211,7 +211,7 @@ export class TemperatureManager {
 
   for (const player of world.getAllPlayers()) {
    if (participant(player)) continue;
-   if (!player || !player.isValid()) continue;
+   if (!player || !player.isValid) continue;
 
    const zoneType = this.resolvePlayerZoneType(player);
    let currentTemp = this.getPlayerTemp(player);
@@ -346,14 +346,14 @@ export class TemperatureManager {
      } catch {}
     }
     if (temp < 35 && currentTick % 160 === 0) {
-     try { player.runCommandAsync("playsound random.shiver @s ~~~ 0.5 1.0"); } catch {}
+     try { player.runCommand("playsound random.shiver @s ~~~ 0.5 1.0"); } catch {}
     }
    }
    // 阶段 3 (< 20)：严重失温，渐进惩罚期 (每 6 秒扣 1 点血，绝不秒杀)
    else {
     if (zoneType === "law") {
      // 法制区高容错：仅给予虚弱，完全免疫致死冻伤
-     try { player.runCommandAsync("effect @s weakness 3 0 true"); } catch {}
+     try { player.runCommand("effect @s weakness 3 0 true"); } catch {}
     } else {
      // 荒原区：每 6 秒 (120 Ticks) 扣除 1 点真实伤害
      if (currentTick - lastDmg >= 120) {
@@ -362,7 +362,7 @@ export class TemperatureManager {
        const healthComp = player.getComponent(EntityComponentTypes.Health);
        if (healthComp && healthComp.currentValue > 1) {
         player.applyDamage(1);
-        player.runCommandAsync("playsound mob.player.hurt_freeze @s ~~~ 0.7 1.0");
+        player.runCommand("playsound mob.player.hurt_freeze @s ~~~ 0.7 1.0");
        }
       } catch {}
      }
@@ -375,14 +375,14 @@ export class TemperatureManager {
    // 阶段 2 (65 ~ 80)：明显闷热，低频粗重喘息音效，耐力消耗加快，无粒子负载
    if (temp <= 80) {
     if (temp > 65 && currentTick % 160 === 0) {
-     try { player.runCommandAsync("playsound mob.player.hurt_drown @s ~~~ 0.25 1.2"); } catch {}
+     try { player.runCommand("playsound mob.player.hurt_drown @s ~~~ 0.25 1.2"); } catch {}
     }
    }
    // 阶段 3 (> 80)：重度中暑脱水，渐进惩罚期 (每 6 秒扣 1 点血)
    else {
     if (zoneType === "law") {
      // 法制区高容错：仅给予轻微挖掘疲劳，不扣血
-     try { player.runCommandAsync("effect @s mining_fatigue 3 0 true"); } catch {}
+     try { player.runCommand("effect @s mining_fatigue 3 0 true"); } catch {}
     } else {
      if (currentTick - lastDmg >= 120) {
       this.lastDamageTicks.set(player.id, currentTick);
@@ -390,7 +390,7 @@ export class TemperatureManager {
        const healthComp = player.getComponent(EntityComponentTypes.Health);
        if (healthComp && healthComp.currentValue > 1) {
         player.applyDamage(1);
-        player.runCommandAsync("playsound mob.player.hurt_on_fire @s ~~~ 0.6 1.0");
+        player.runCommand("playsound mob.player.hurt_on_fire @s ~~~ 0.6 1.0");
        }
       } catch {}
      }

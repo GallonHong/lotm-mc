@@ -17,6 +17,7 @@ import { OperationsManager } from "./modules/operations.js";
 import { SafeManager } from "./modules/safe.js";
 import { ItemCleanupManager } from "./modules/item_cleanup.js";
 import { SocialManager } from "./modules/social.js";
+import { GuildWarManager } from "./modules/guild_war.js";
 import { CombatManager } from "./modules/combat.js";
 import { WantedManager } from "./modules/wanted.js";
 import { PlayerVendingManager } from "./modules/player_vending.js";
@@ -98,6 +99,7 @@ function initServerSystem() {
  PlotSafeZone.start();
 	LandManager.registerProtectionEvents();
 	TeleportManager.registerEvents();
+	GuildWarManager.init();
 	Integration.startServerHeartbeat();
 	ItemCleanupManager.start();
 	system.runInterval(() => WantedManager.tickDecay(), 200);
@@ -140,7 +142,12 @@ world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
 
 const playerDie = world.afterEvents?.entityDie;
 if (playerDie?.subscribe) playerDie.subscribe(event => {
-	if (event.deadEntity?.typeId === "minecraft:player" && !PvPManager.isParticipant(event.deadEntity)) CombatManager.onPlayerDeath(event.deadEntity);
+	if (event.deadEntity?.typeId === "minecraft:player" && !PvPManager.isParticipant(event.deadEntity)) {
+		CombatManager.onPlayerDeath(event.deadEntity);
+		if (event.damageSource?.damagingEntity?.typeId === "minecraft:player") {
+			GuildWarManager.onPlayerKilled(event.deadEntity, event.damageSource.damagingEntity);
+		}
+	}
 });
 
 const playerLeave = world.afterEvents?.playerLeave;

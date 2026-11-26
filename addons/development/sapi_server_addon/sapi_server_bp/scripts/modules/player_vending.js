@@ -253,7 +253,7 @@ export class PlayerVendingManager {
   );
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
   add("§l§a上架背包商品", "textures/ui/plus", () => this.openAddListing(player, current));
-  for (const listing of current.listings) add(`§e${MarketManager.getDisplayName(listing)} ×${listing.amount}\n§r§f单价 ${listing.unitPrice}，点击下架`, "textures/items/chest", () => this.confirmRemoveListing(player, current, listing.id));
+  for (const listing of current.listings) add(`§e${MarketManager.getDisplayName(listing)} ×${listing.amount}\n§r§f单价 ${listing.unitPrice}，点击下架`, "textures/items/chest_minecart", () => this.confirmRemoveListing(player, current, listing.id));
   add(`§l§6领取营业额\n§r§f${current.pendingCoins} 金币`, "textures/items/gold_ingot", () => this.collect(player, current));
   add("§l§e修改店铺名称\n§r§f费用 1,000 金币", "textures/ui/icon_book_writable", () => this.openRename(player, current, false));
   if (!current.insured) add(`§l§b购买联盟保险\n§r§f${this.settings().insurancePrice || 10000} 金币，赔偿遇袭丢失的库存`, "textures/ui/icon_lock", () => this.buyInsurance(player, current));
@@ -340,7 +340,7 @@ export class PlayerVendingManager {
   const actions = [];
   const form = new ActionFormData().title(`§l§6${current.shopName}`).body(`§e店主：§e${current.ownerName}\n§e你的金币：${Utils.formatCurrency(EconomyManager.getBalance(player))}\n§f通缉玩家仍可在其他玩家的实体店购物。`);
   for (const listing of current.listings) {
-   form.button(`§e${MarketManager.getDisplayName(listing)} ×${listing.amount}\n§r§e${listing.unitPrice} 金币/件`, "textures/items/chest");
+   form.button(`§e${MarketManager.getDisplayName(listing)} ×${listing.amount}\n§r§e${listing.unitPrice} 金币/件`, "textures/items/chest_minecart");
    actions.push(() => this.openPurchase(player, current, listing.id));
   }
   if (!current.listings.length) form.body(`§e店主：§e${current.ownerName}\n§f这台贩卖机暂时没有商品。`);
@@ -372,6 +372,7 @@ export class PlayerVendingManager {
    latest.pendingCoins = Math.max(0, Number(latest.pendingCoins || 0)) + total;
    this.save(latest);
    Integration.recordDailySale(latest.ownerName, total);
+   try { player.runCommand("scriptevent daily:vending_buy"); } catch {}
    AuditManager.log("vending_sale", player, latest.id, `${selected.typeId} x${amount} total=${total} seller=${latest.ownerName}`);
    Utils.tell(player, `§a购买成功，共支付 ${Utils.formatCurrency(total)}。`);
    Utils.sound.buy(player);

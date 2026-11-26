@@ -72,6 +72,16 @@ export const MOB_TARGETS = Object.freeze({
 });
 
 export const CRAFT_GROUPS = Object.freeze({
- ammo: ["test_gun:ammo_45acp", "test_gun:ammo_rifle", "test_gun:ammo_shotgun", "test_gun:ammo_belt_100", "test_gun:ammo_50cal", "test_gun:ammo_battery", "test_gun:ammo_40mm", "test_gun:ammo_rocket"],
- weapon: ["test_gun:ak47", "test_gun:ak74u", "test_gun:glock", "test_gun:deagle", "test_gun:scarh", "test_gun:arx", "test_gun:svd", "test_gun:m82", "test_gun:shotgun", "test_gun:m1897", "test_gun:m1014", "test_gun:m1014_ward", "test_gun:usas12", "test_gun:vector", "test_gun:p90", "test_gun:bizon", "test_gun:pkm", "test_gun:rpg", "test_gun:m79", "test_gun:mgl", "test_gun:arc_emitter"]
+ ammo: ["test_gun:ammo_45acp", "test_gun:ammo_rifle", "test_gun:ammo_shotgun", "test_gun:ammo_belt_100", "test_gun:ammo_50cal", "test_gun:ammo_battery", "test_gun:ammo_40mm", "test_gun:ammo_rocket", "test_gun:high_pressure_fuel"],
+ weapon: [
+  "test_gun:ak47", "test_gun:ak47_commander", "test_gun:ak74u", "test_gun:glock", "test_gun:deagle", "test_gun:python_finale",
+  "test_gun:scarh", "test_gun:scarh_stripper", "test_gun:arx", "test_gun:svd", "test_gun:m82",
+  "test_gun:shotgun", "test_gun:m1897", "test_gun:m1014", "test_gun:m1014_ward", "test_gun:usas12", "test_gun:dbss",
+  "test_gun:vector", "test_gun:p90", "test_gun:bizon", "test_gun:mp5k_relay",
+  "test_gun:rpk", "test_gun:pkm", "test_gun:baizhan", "test_gun:liegui", "test_gun:flamethrower",
+  "test_gun:rpg", "test_gun:m79", "test_gun:mgl", "test_gun:arc_emitter",
+  "test_gun:riot_shield", "test_gun:flash_shield",
+  "test_gun:katana", "test_gun:kukri_machete", "test_gun:breach_hammer", "test_gun:combat_knife",
+  "test_gun:pulse_spear", "test_gun:salvage_cleaver", "test_gun:tactical_axe", "test_gun:tactical_shovel"
+ ]
 });

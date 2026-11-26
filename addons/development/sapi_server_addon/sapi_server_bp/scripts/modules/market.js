@@ -219,7 +219,7 @@ export class MarketManager {
     `§e成交手续费: §c${Math.round(this.feeRate * 100)}%\n` +
     `§8卖家实收成交价的 ${Math.round((1 - this.feeRate) * 100)}%，离线成交款上线自动到账。`
    )
-   .button("§l§a浏览寄卖商品\n§r§8购买其他玩家上架的物品", "textures/ui/MCStore_Gold_large")
+   .button("§l§a浏览寄卖商品\n§r§8购买其他玩家上架的物品", "textures/items/gold_ingot")
    .button("§l§e上架背包物品\n§r§8选择物品、数量与单价", "textures/items/chest_minecart")
    .button("§l§b我的寄卖\n§r§8查看或撤回尚未售出的商品", "textures/items/book_writable");
   if (onBack) form.button("§l§8返回服务器菜单", "textures/ui/undo");

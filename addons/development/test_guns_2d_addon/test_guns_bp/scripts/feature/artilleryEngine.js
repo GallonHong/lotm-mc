@@ -21,7 +21,7 @@ export class ArtilleryEngine {
   */
  static openMenu(player) {
   if (!pvpCanAttack(player)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
   if (this.isMenuOpen.has(player.id)) return;
 
   const now = Date.now();
@@ -114,7 +114,7 @@ export class ArtilleryEngine {
   * 轰炸技能消耗 10 点枪械耐久
   */
  static deductSkillDurability(player, amount = 10) {
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
   try {
    const equippable = player.getComponent('minecraft:equippable');
    if (!equippable) return;
@@ -147,7 +147,7 @@ export class ArtilleryEngine {
   */
  static startBarrage(player, centerLoc, modeName) {
   if (!pvpCanAttack(player)) return;
-  if (!player || !player.isValid() || !centerLoc) return;
+  if (!player || !player.isValid || !centerLoc) return;
 
   // 弹窗确认时再次检查，避免重复回调或切枪后无耐久成本释放。
   if ((this.cooldowns.get(player.id) || 0) > 0) return;
@@ -215,7 +215,7 @@ export class ArtilleryEngine {
     this.cooldowns.delete(pId);
     try {
      const p = world.getAllPlayers().find(x => x.id === pId);
-     if (p && p.isValid()) {
+     if (p && p.isValid) {
       p.onScreenDisplay?.setActionBar?.('§a【火炮阵地】集束迫击炮装填就绪!§r');
      }
     } catch {}
@@ -355,7 +355,7 @@ export class ArtilleryEngine {
    });
 
    for (const ent of entities) {
-    if (!ent || !ent.isValid()) continue;
+    if (!ent || !ent.isValid) continue;
     if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
     if (isProtectedTeammate(shooter, ent)) continue;
     // 无差别地毯轰炸：自身进入轰炸区同样受到迫击炮溅射伤害与击退
@@ -376,7 +376,7 @@ export class ArtilleryEngine {
     try {
      EquipmentWear.apply(ent, finalDmg, {
       cause: EntityDamageCause.override,
-      damagingEntity: (shooter && shooter.isValid()) ? shooter : undefined
+      damagingEntity: (shooter && shooter.isValid) ? shooter : undefined
      });
     } catch {
      // Do not retry a failed hit without its source/protection metadata.
@@ -387,14 +387,15 @@ export class ArtilleryEngine {
      if (kbRes >= 1.0) {
       ent.clearVelocity();
       system.run(() => {
-       if (ent.isValid()) ent.clearVelocity();
+       if (ent.isValid) ent.clearVelocity();
       });
      } else {
       const remainingFactor = Math.max(0, 1.0 - kbRes);
       const el = ent.location;
       const kx = (el.x - impactLoc.x) * 0.25;
       const kz = (el.z - impactLoc.z) * 0.25;
-      ent.applyKnockback(kx * remainingFactor, kz * remainingFactor, 0.4 * remainingFactor, 0.15 * remainingFactor);
+      const kl = Math.hypot(kx, kz);
+      if (kl > 1e-6) ent.applyKnockback({ x: (kx / kl) * 0.4 * remainingFactor, z: (kz / kl) * 0.4 * remainingFactor }, 0.15 * remainingFactor);
      }
     } catch {}
    }

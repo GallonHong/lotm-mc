@@ -5,7 +5,7 @@ import { world } from "@minecraft/server";
 const TYPE = "makercamp_dr:inventory_drone";
 const key = ownerId => `ab_dr:cargo_owner:${ownerId}`;
 function live(entity) {
- try { return !!entity && (typeof entity.isValid === "function" ? entity.isValid() : entity.isValid === true); }
+ try { return !!entity && (typeof entity.isValid === "function" ? entity.isValid : entity.isValid === true); }
  catch { return false; }
 }
 export class DroneCargoGuard {

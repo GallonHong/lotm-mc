@@ -17,7 +17,7 @@ export class FuelManager {
    }
   } catch {}
   try {
-   player.runCommandAsync(`title @s actionbar ${text}`);
+   player.runCommand(`title @s actionbar ${text}`);
   } catch {}
  }
 
@@ -25,7 +25,7 @@ export class FuelManager {
   * 获取载具当前燃油量 (0 ~ 100)
   */
  static getFuel(vehicle) {
-  if (!vehicle || !vehicle.isValid()) return 0;
+  if (!vehicle || !vehicle.isValid) return 0;
   try {
    const fuel = vehicle.getDynamicProperty("fuel");
    if (typeof fuel === "number") {
@@ -44,7 +44,7 @@ export class FuelManager {
   * 设置载具燃油量
   */
  static setFuel(vehicle, amount) {
-  if (!vehicle || !vehicle.isValid()) return;
+  if (!vehicle || !vehicle.isValid) return;
   const clamped = Math.max(0, Math.min(Config.fuel.maxFuel, amount));
   try {
    vehicle.setDynamicProperty("fuel", clamped);
@@ -55,7 +55,7 @@ export class FuelManager {
   * 为载具加油 (手持满装汽油桶交互)
   */
  static tryRefuel(vehicle, player) {
-  if (!vehicle || !vehicle.isValid() || !player) return false;
+  if (!vehicle || !vehicle.isValid || !player) return false;
 
   const equippable = player.getComponent("minecraft:equippable");
   if (!equippable) return false;
@@ -68,7 +68,7 @@ export class FuelManager {
   const currentFuel = this.getFuel(vehicle);
   if (currentFuel >= Config.fuel.maxFuel) {
    this.sendActionBar(player, "§e[油量提示] 载具油箱已满 (100%)，无需加注！");
-   player.runCommandAsync("playsound note.bell @s ~~~ 0.3");
+   player.runCommand("playsound note.bell @s ~~~ 0.3");
    return true;
   }
 
@@ -87,7 +87,7 @@ export class FuelManager {
   }
 
   // 播放音效与提示
-  player.runCommandAsync("playsound bucket.empty_water @a ~~~ 0.8 1.2");
+  player.runCommand("playsound bucket.empty_water @a ~~~ 0.8 1.2");
   this.sendActionBar(player, "§a[加注完成] 燃油已注满 (100%)！获得空汽油桶。");
   return true;
  }
@@ -97,7 +97,7 @@ export class FuelManager {
   * @returns {boolean} 发动机是否正常运行 (true 为有油运行，false 为缺油熄火)
   */
  static updateFuelAndHud(vehicle, player, isMoving) {
-  if (!vehicle || !vehicle.isValid() || !player) return false;
+  if (!vehicle || !vehicle.isValid || !player) return false;
 
   let fuel = this.getFuel(vehicle);
   const typeId = vehicle.typeId;

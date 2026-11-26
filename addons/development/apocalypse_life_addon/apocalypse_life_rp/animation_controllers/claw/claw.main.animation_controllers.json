@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.claw.drag": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "blend_transition": 0.2,
+          "transitions": [{ "move": "v.speed > 3" }]
+        },
+        "move": {
+          "animations": ["drag"],
+          "blend_transition": 0.15,
+          "transitions": [{ "settle": "v.speed < 1.5" }]
+        },
+        "settle": {
+          "animations": ["settle"],
+          "blend_transition": 0.15,
+          "transitions": [{ "move": "v.speed > 3" }, { "idle": "q.all_animations_finished" }]
+        }
+      }
+    },
+    "controller.animation.vol_arcade.claw.lift": {
+      "initial_state": "up",
+      "states": {
+        "up": {
+          "transitions": [{ "lowering": "q.property('vol_arcade:extend')" }]
+        },
+        "lowering": {
+          "animations": ["lower_down"],
+          "blend_transition": 0.1,
+          "transitions": [{ "raising": "!q.property('vol_arcade:extend')" }]
+        },
+        "raising": {
+          "animations": ["lower_up"],
+          "blend_transition": 0.15,
+          "transitions": [{ "lowering": "q.property('vol_arcade:extend')" }, { "up": "q.all_animations_finished" }]
+        }
+      }
+    },
+    "controller.animation.vol_arcade.claw.shute": {
+      "initial_state": "closed",
+      "states": {
+        "closed": {
+          "transitions": [{ "opening": "q.property('vol_arcade:dispense')" }]
+        },
+        "opening": {
+          "animations": ["open_shute"],
+          "transitions": [{ "closed": "q.all_animations_finished" }]
+        }
+      }
+    },
+    "controller.animation.vol_arcade.claw.grip": {
+      "initial_state": "relaxed",
+      "states": {
+        "relaxed": {
+          "animations": ["claw_relaxed"],
+          "blend_transition": 0.15,
+          "transitions": [{ "clasping": "q.property('vol_arcade:grip')" }]
+        },
+        "clasping": {
+          "animations": ["claw_clasping"],
+          "blend_transition": 0.15,
+          "transitions": [{ "relaxed": "!q.property('vol_arcade:grip')" }]
+        }
+      }
+    }
+  }
+}

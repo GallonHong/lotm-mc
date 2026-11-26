@@ -14,7 +14,7 @@ export class ShieldEngine {
   */
  static triggerFlash(player, item) {
   if (!pvpCanAttack(player)) return;
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   if (!item || item.typeId !== 'test_gun:flash_shield') return false;
 
   const cd = this.flashCooldowns.get(player.id) || 0;
@@ -48,7 +48,7 @@ export class ShieldEngine {
    dim.spawnParticle('test_gun:flash_particle_white', flashPos);
    dim.spawnParticle('minecraft:sonic_explosion', flashPos);
    dim.spawnParticle('minecraft:basic_flame_particle', flashPos);
-   player.runCommandAsync('camerashake add @s 0.20 0.25 rotational');
+   player.runCommand('camerashake add @s 0.20 0.25 rotational');
   } catch {}
 
   player.onScreenDisplay?.setActionBar?.('§5【G52 战术超能闪光】§e强光致盲已释放!§r');
@@ -62,7 +62,7 @@ export class ShieldEngine {
    });
 
    for (const target of nearby) {
-    if (!target || !target.isValid() || target.id === player.id) continue;
+    if (!target || !target.isValid || target.id === player.id) continue;
     if (isProtectedTeammate(player, target)) continue;
     if (target.typeId === 'minecraft:item' || target.typeId === 'minecraft:xp_orb') continue;
 
@@ -102,7 +102,7 @@ export class ShieldEngine {
 
       // 3. 剥夺怪物仇恨与清除目标
       try {
-       target.runCommandAsync('event entity @s minecraft:stop_aggro');
+       target.runCommand('event entity @s minecraft:stop_aggro');
       } catch {}
 
       // 4. 注册到持续 3.5 秒 (70 ticks) 的致盲眩晕瘫痪队列
@@ -116,13 +116,14 @@ export class ShieldEngine {
      // 物理击退与致盲火花
      try {
       dim.spawnParticle('minecraft:critical_hit_emitter', tLoc);
-      target.applyKnockback(toTargetX * 0.5, toTargetZ * 0.5, 0.5, 0.1);
+      const kl = Math.hypot(toTargetX, toTargetZ);
+      if (kl > 1e-6) target.applyKnockback({ x: (toTargetX / kl) * 0.5, z: (toTargetZ / kl) * 0.5 }, 0.1);
      } catch {}
 
      // 如果是玩家目标，给予震屏与提示
      try {
       if (target.typeId === 'minecraft:player') {
-       target.runCommandAsync('camerashake add @s 0.25 0.30 rotational');
+       target.runCommand('camerashake add @s 0.25 0.30 rotational');
        target.onScreenDisplay?.setActionBar?.('§c你被 G52 战术闪盾致盲! 视野与行动力丧失!§r');
       }
      } catch {}
@@ -142,7 +143,7 @@ export class ShieldEngine {
     this.flashCooldowns.delete(pId);
     try {
      const p = world.getAllPlayers().find(x => x.id === pId);
-     if (p && p.isValid()) {
+     if (p && p.isValid) {
       p.onScreenDisplay?.setActionBar?.('§a【G52 战术闪盾】高压电容充能完毕!§r');
      }
     } catch {}
@@ -156,7 +157,7 @@ export class ShieldEngine {
    for (const [mId, info] of this.blindedMobs.entries()) {
     try {
      const mob = info.entity;
-     if (!mob || !mob.isValid()) {
+     if (!mob || !mob.isValid) {
       this.blindedMobs.delete(mId);
       continue;
      }

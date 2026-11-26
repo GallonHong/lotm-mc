@@ -46,7 +46,7 @@ export class VehicleMenu {
   * 打开载具改装菜单
   */
  static openMenu(vehicle, player) {
-  if (!vehicle || !vehicle.isValid() || !player) return;
+  if (!vehicle || !vehicle.isValid || !player) return;
 
   const typeId = vehicle.typeId;
   const money = this.getPlayerMoney(player);
@@ -142,7 +142,7 @@ export class VehicleMenu {
  static handleUpgrade(vehicle, player, propKey, nextConfig, title) {
   if (!nextConfig) {
    player.sendMessage("§e[改装提示] 该项目已升级至最高等级！");
-   player.runCommandAsync("playsound note.bell @s ~~~ 0.5");
+   player.runCommand("playsound note.bell @s ~~~ 0.5");
    return;
   }
 
@@ -151,7 +151,7 @@ export class VehicleMenu {
 
   if (currentMoney < cost) {
    player.sendMessage(`§c[改装失败] 金币不足！升级【${title}】需要 §e${cost} ${Config.economy.currencySymbol}§c，当前仅有 §e${currentMoney} ${Config.economy.currencySymbol}。`);
-   player.runCommandAsync("playsound note.bass @s ~~~ 0.8");
+   player.runCommand("playsound note.bass @s ~~~ 0.8");
    return;
   }
 
@@ -173,7 +173,7 @@ export class VehicleMenu {
    } catch {}
 
    player.sendMessage(`§a[改装成功] 消耗 §e${cost} ${Config.economy.currencySymbol}§a，已将【${title}】成功升级至 Lv.${nextConfig.level}！`);
-   player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.2");
+   player.runCommand("playsound random.levelup @s ~~~ 0.8 1.2");
   } else {
    player.sendMessage("§c[改装异常] 扣费失败，请重试。");
   }

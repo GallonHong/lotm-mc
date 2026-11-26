@@ -12,7 +12,7 @@ export class GrenadeEngine {
 
  static launchGrenade(player, gun) {
   if (!pvpCanAttack(player)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   try {
    const dim = player.dimension;
@@ -118,7 +118,7 @@ export class GrenadeEngine {
      if (entityHits && entityHits.length > 0) {
       for (const hit of entityHits) {
        const ent = hit.entity;
-       if (!ent || !ent.isValid() || ent.id === g.shooterId) continue;
+       if (!ent || !ent.isValid || ent.id === g.shooterId) continue;
        if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
 
        hasCollided = true;
@@ -209,7 +209,7 @@ export class GrenadeEngine {
   const isM79 = (gun && gun.id === 'test_gun:m79');
   const stats = gun?.stats || { damage: 28, heSplashDamage: 30, heRadius: 4.5 };
 
-  if (directHitEntity && directHitEntity.isValid()) {
+  if (directHitEntity && directHitEntity.isValid) {
    DamageHandler.handleHit(null, shooter, directHitEntity, gun, validLoc);
   }
 
@@ -252,7 +252,7 @@ export class GrenadeEngine {
    });
 
    for (const ent of nearby) {
-    if (!ent || !ent.isValid()) continue;
+    if (!ent || !ent.isValid) continue;
     if (shooter && ent.id === shooter.id) continue;
     if (directHitEntity && ent.id === directHitEntity.id) continue;
     if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
@@ -280,7 +280,7 @@ export class GrenadeEngine {
     try {
      EquipmentWear.apply(ent, finalDmg, {
       cause: EntityDamageCause.override,
-      damagingEntity: (shooter && shooter.isValid()) ? shooter : undefined
+      damagingEntity: (shooter && shooter.isValid) ? shooter : undefined
      });
     } catch {
      // Do not retry a failed hit without its source/protection metadata.
@@ -293,13 +293,14 @@ export class GrenadeEngine {
      if (kbRes >= 1.0) {
       ent.clearVelocity();
       system.run(() => {
-       if (ent.isValid()) ent.clearVelocity();
+       if (ent.isValid) ent.clearVelocity();
       });
      } else {
       const remainingFactor = Math.max(0, 1.0 - kbRes);
       const kx = (el.x - validLoc.x) / (dist + 0.1);
       const kz = (el.z - validLoc.z) / (dist + 0.1);
-      ent.applyKnockback(kx * 0.7 * remainingFactor, kz * 0.7 * remainingFactor, 0.7 * remainingFactor, 0.35 * remainingFactor);
+      const kl = Math.hypot(kx, kz);
+      if (kl > 1e-6) ent.applyKnockback({ x: (kx / kl) * 0.7 * remainingFactor, z: (kz / kl) * 0.7 * remainingFactor }, 0.35 * remainingFactor);
      }
     } catch {}
 

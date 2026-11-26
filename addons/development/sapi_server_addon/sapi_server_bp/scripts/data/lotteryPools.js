@@ -153,7 +153,23 @@ export const BAIZHAN_LOTTERY_POOL = Object.freeze({
  ],
 });
 
-export const BUILT_IN_LOTTERY_POOLS = Object.freeze([...STANDARD_LOTTERY_POOLS, LIEGUI_LOTTERY_POOL, BAIZHAN_LOTTERY_POOL]);
+// 深渊机械神话限定奖池：神话外骨骼蓝图仅限抽奖获得（不可合成），第 40 抽必出。
+export const OCTO_MYTHIC_LOTTERY_POOL = Object.freeze({
+ id: "mythic_octo",
+ name: "§l§c神话军备箱·深渊机械",
+ icon: "textures/items/nether_star",
+ description: "深渊·四臂机械外骨骼神话蓝图仅限本池抽奖获得（不可合成）；第 40 抽必出。",
+ singleCost: 2500,
+ tenCost: 25000,
+ pityThreshold: 40,
+ pityMode: "random_target",
+ items: [
+  { key: "mythic_octo_arreio", id: "test_gun:blueprint_octo_arreio", amount: 1, name: "§c深渊·四臂机械外骨骼设计图 [神话·限定]", weight: 2, rarity: "mythic", isPityTarget: true },
+  ...LIEGUI_LOTTERY_POOL.items.filter(item => item.key !== LIEGUI_LOTTERY_POOL.pityPrizeKey),
+ ],
+});
+
+export const BUILT_IN_LOTTERY_POOLS = Object.freeze([...STANDARD_LOTTERY_POOLS, LIEGUI_LOTTERY_POOL, BAIZHAN_LOTTERY_POOL, OCTO_MYTHIC_LOTTERY_POOL]);
 
 // 战术无人机限定奖池定义 (默认未开启，需管理员在控制台手动开)
 export const DRONE_EPIC_LIMITED_POOL = Object.freeze({

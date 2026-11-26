@@ -2,10 +2,10 @@ import { hasInfinitePvpReserve } from './pvpRules.js';
 import { EquipmentSlot, system } from '@minecraft/server';
 
 export function isCreativePlayer(player) {
- if (!player || !player.isValid()) return false;
+ if (!player || !player.isValid) return false;
  try {
   if (typeof player.getGameMode === 'function') {
-   return player.getGameMode() === 'creative';
+   return String(player.getGameMode()).toLowerCase() === 'creative';
   }
  } catch {}
  try {

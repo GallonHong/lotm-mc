@@ -13,7 +13,7 @@ export class DroneMenu {
   * 打开无人机机库主菜单
   */
  static openMainMenu(player) {
-  if (!player || !player.isValid() || locked(player, true)) return;
+  if (!player || !player.isValid || locked(player, true)) return;
   const hangar = DroneGarageManager.getHangarData(player);
   const droneKeys = Object.keys(hangar.drones || {});
 
@@ -80,7 +80,7 @@ export class DroneMenu {
   * 单机整备与详细管理页面
   */
  static openDroneManageMenu(player, droneId) {
-  if (!player || !player.isValid() || locked(player, true)) return;
+  if (!player || !player.isValid || locked(player, true)) return;
   const hangar = DroneGarageManager.getHangarData(player);
   const data = hangar.drones[droneId];
   const conf = DRONE_REGISTRY[droneId];

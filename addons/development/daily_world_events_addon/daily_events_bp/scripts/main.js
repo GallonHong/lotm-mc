@@ -409,6 +409,8 @@ subscribe(system.afterEvents?.scriptEventReceive, "scriptEventReceive", event =>
   else player.sendMessage("§c[副本] 创建失败：副本不存在、你已在副本中，或当前没有空闲实例槽位。");
  }, 2);
  else if (id === "daily:crate") handleCrateCommand(player, message || "give");
+ else if (id === "daily:arcade_play") DailyQuestManager.onArcadePlayed(player);
+ else if (id === "daily:vending_buy") DailyQuestManager.onVendingBuy(player);
  else if (id === "daily:admin" && isAdmin(player)) DailyAdminMenu.open(player);
  else if (id === "daily:reset" && isAdmin(player)) { DailyQuestManager.ensureState(player, true); player.sendMessage("§a日常已重置。"); }
  else if (id === "daily:event" && isAdmin(player)) handleCommand(player, `!event ${message || ""}`);

@@ -66,12 +66,12 @@ export class SeasonalEnvironment {
    if (seasonInfo.id === SEASONS.WINTER) {
     // 凛冬时节：高概率维持降水 (在低温下表现为暴风雪)
     if (Math.random() < 0.70) {
-     overworld.runCommandAsync("weather rain 1200");
+     overworld.runCommand("weather rain 1200");
     }
    } else if (seasonInfo.id === SEASONS.SUMMER) {
     // 盛夏酷暑：多维持艳阳晴空
     if (Math.random() < 0.85) {
-     overworld.runCommandAsync("weather clear 1200");
+     overworld.runCommand("weather clear 1200");
     }
    }
   } catch {}
@@ -85,7 +85,7 @@ export class SeasonalEnvironment {
   const seasonId = seasonInfo.id;
 
   for (const player of world.getAllPlayers()) {
-   if (!player || !player.isValid()) continue;
+   if (!player || !player.isValid) continue;
 
    const dim = player.dimension;
    if (dim.id !== "minecraft:overworld") continue;
@@ -105,7 +105,7 @@ export class SeasonalEnvironment {
 
     try {
      const topBlock = dim.getTopmostBlock({ x: sampleX, z: sampleZ });
-     if (!topBlock || !topBlock.isValid()) continue;
+     if (!topBlock || !topBlock.isValid) continue;
 
      // ---------------- 凛冬：露天积雪与水面结冰 ----------------
      if (seasonId === SEASONS.WINTER) {
@@ -166,7 +166,7 @@ export class SeasonalEnvironment {
 
     // 罕见远方寒风微音效 (5% 概率)
     if (Math.random() < 0.05) {
-     player.runCommandAsync("playsound ambient.weather.rain @s ~~~ 0.1 0.5");
+     player.runCommand("playsound ambient.weather.rain @s ~~~ 0.1 0.5");
     }
    }
    // ---------------- 金秋：近距树叶下方偶发单颗落叶 (15% 概率) ----------------

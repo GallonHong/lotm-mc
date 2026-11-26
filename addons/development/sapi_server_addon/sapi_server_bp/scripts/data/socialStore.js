@@ -168,7 +168,11 @@ export class SocialStore {
  static getGuild(id) {
   if (!id) return null;
   const value = readJson(guildPropertyKey(id), null);
-  return value && typeof value === "object" ? value : null;
+  if (!value || typeof value !== "object") return null;
+  value.treasury = Math.max(0, Math.floor(Number(value.treasury || 0)));
+  value.donations = Array.isArray(value.donations) ? value.donations : [];
+  value.plot = value.plot && typeof value.plot === "object" ? value.plot : null;
+  return value;
  }
 
  static getGuilds() {

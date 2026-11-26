@@ -10,7 +10,7 @@ export function updateActionBar(player, text) {
 }
 
 export function getWeaponDurability(player, gun) {
- if (!player || !player.isValid() || !gun) return null;
+ if (!player || !player.isValid || !gun) return null;
  try {
   const equippable = player.getComponent('minecraft:equippable');
   if (!equippable) return null;
@@ -49,7 +49,9 @@ function formatDurabilityString(player, gun) {
 
 export function showAmmoHUD(player, gun, currentAmmo, status = '') {
  const isCreative = isCreativePlayer(player) || hasInfinitePvpReserve(player);
- const reserveStr = isCreative ? '§b∞§r' : ('§f' + countAmmoForHUD(player, gun.ammoTypeId) + '§r');
+ const reserveCount = isCreative ? 9999 : countAmmoForHUD(player, gun.ammoTypeId);
+ const reserveSuffix = gun.ammoTypeId === 'test_gun:ammo_belt_100' ? '箱' : '';
+ const reserveStr = isCreative ? '§b∞§r' : ('§f' + reserveCount + reserveSuffix + '§r');
  const ammoRatio = currentAmmo / gun.maxAmmo;
  
  let ammoColor = '§a';
@@ -79,7 +81,9 @@ export function showReloadingHUD(player, gun, progressRatio) {
 
 export function showOutOfAmmoHUD(player, gun) {
  const isCreative = isCreativePlayer(player) || hasInfinitePvpReserve(player);
- const reserveStr = isCreative ? '§b∞§r' : countAmmoForHUD(player, gun.ammoTypeId);
+ const reserveCount = isCreative ? 9999 : countAmmoForHUD(player, gun.ammoTypeId);
+ const reserveSuffix = gun.ammoTypeId === 'test_gun:ammo_belt_100' ? '箱' : '';
+ const reserveStr = isCreative ? '§b∞§r' : (reserveCount + reserveSuffix);
  const durStr = formatDurabilityString(player, gun);
  updateActionBar(player, `§c[弹夹打空 0/${gun.maxAmmo}]§r潜行+右键换弹 §f(备弹: ${reserveStr})§r${durStr}`);
 }

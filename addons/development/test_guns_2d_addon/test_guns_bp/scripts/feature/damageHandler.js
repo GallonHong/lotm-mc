@@ -7,7 +7,7 @@ import { EpicGunPassives } from './epicGunPassives.js';
 import { PkmBurn } from './pkmBurn.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { EntityDamageCause, EquipmentSlot, system } from '@minecraft/server';
-import { MathUtils } from './utils/mathUtils.js';
+import { MathUtils, applyKnockback2D, isEntityValid } from './utils/mathUtils.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
 import { isCombatDowned } from './utils/pvpRules.js';
 import { DamageIndicator } from './damageIndicator.js';
@@ -74,6 +74,7 @@ export const ARMOR_PIECE_VALUES = {
  armor_titan_chest: 14,    // 泰坦动力胸甲 (原 12 -> 14)
  armor_epic_titan_vest: 14,  // 史诗泰坦背心 (原 12 -> 14)
  armor_mob_chest: 12,     // 堡垒重装胸甲 (原 9 -> 12)
+ arreio: 16,              // 深渊·四臂机械外骨骼 (神话级 16点护甲)
  armor_assault_vest: 9,    // 重装突击背心 (原 7 -> 9)
  armor_vest_heavy: 9,     // 重型防弹背心 (原 7 -> 9)
  armor_police_vest: 7,     // 警用防弹衣 (原 5 -> 7)
@@ -146,7 +147,7 @@ export class DamageHandler {
   * 估算目标实体的综合护甲点数 (0 ~ 24+)
   */
  static estimateArmorPoints(entity, ignoreShields = false) {
-  if (!entity || !entity.isValid()) return 0;
+  if (!entity || !isEntityValid(entity)) return 0;
   // Apocalypse Life drones carry intrinsic chassis armor instead of equipment.
   const intrinsic = intrinsicArmorPoints(entity.typeId);
   if (intrinsic > 0) return intrinsic;
@@ -203,7 +204,7 @@ export class DamageHandler {
   * 判断是否命中头部 (爆头判定)
   */
  static isHeadshot(hitLocation, target) {
-  if (!hitLocation || !target || !target.isValid()) return false;
+  if (!hitLocation || !target || !isEntityValid(target)) return false;
   try {
    const targetLoc = target.location;
    const heightDiff = hitLocation.y - targetLoc.y;
@@ -239,7 +240,7 @@ export class DamageHandler {
   * 唤醒生物仇恨锁定攻击者
   */
  static triggerMobAggro(target, attacker) {
-  if (!target || !target.isValid() || !attacker || !attacker.isValid()) return;
+  if (!target || !isEntityValid(target) || !attacker || !isEntityValid(attacker)) return;
   try {
    if (typeof target.setTarget === 'function') {
     target.setTarget(attacker);
@@ -281,7 +282,7 @@ export class DamageHandler {
     // managed melee or a perfect parry, which never reflected before.
     const reflect = item.typeId === 'test_gun:riot_shield' && gun.category !== 'melee' && !gun.techniqueParried;
     let reflectDmg = 0;
-    if (reflect && shooter?.isValid?.() && shooter.id !== target.id) {
+    if (reflect && isEntityValid(shooter) && shooter.id !== target.id) {
      reflectDmg = incoming * 0.50;
      try { shooter.applyDamage(reflectDmg, { cause: EntityDamageCause.thorns, damagingEntity: target });
       shooter.dimension.spawnParticle('minecraft:critical_hit_emitter', shooter.location); } catch {}
@@ -300,7 +301,7 @@ export class DamageHandler {
   * 执行综合伤害结算
   */
  static handleHit(projectile, shooter, target, gun, impactLocation, directShot = null) {
-  if (!target || !target.isValid()) return;
+  if (!target || !isEntityValid(target)) return;
   if (shooter && target.id === shooter.id) return;
   if (isProtectedTeammate(shooter, target)) return;
   if (!gun) return;
@@ -309,7 +310,7 @@ export class DamageHandler {
   const stats = gun.stats || { damage: 10, armorPenetration: 0.25, maxRange: 60 };
 
   // 1. 距离衰减计算
-  const shooterLoc = (shooter && shooter.isValid()) ? shooter.location : (impactLocation || target.location);
+  const shooterLoc = (shooter && isEntityValid(shooter)) ? shooter.location : (impactLocation || target.location);
   const targetLoc = target.location;
   const distance = MathUtils.distance(shooterLoc, targetLoc);
 
@@ -324,7 +325,7 @@ export class DamageHandler {
   let critMultiplier = 1.5; // 基础 1.5x 暴击伤害倍率
   let dmgMultiplier = 1.0; // 武器基础伤害修正
 
-  const shooterEquip = (shooter && shooter.isValid()) ? shooter.getComponent?.('minecraft:equippable') : undefined;
+  const shooterEquip = (shooter && isEntityValid(shooter)) ? shooter.getComponent?.('minecraft:equippable') : undefined;
   const sHead = (shooterEquip?.getEquipment(EquipmentSlot.Head)?.typeId || '').toLowerCase();
   const sChest = (shooterEquip?.getEquipment(EquipmentSlot.Chest)?.typeId || '').toLowerCase();
   const sLegs = (shooterEquip?.getEquipment(EquipmentSlot.Legs)?.typeId || '').toLowerCase();
@@ -373,7 +374,11 @@ export class DamageHandler {
   }
 
   // 胸甲攻击被动
-  if (sChest === 'test_gun:jetpack' || sChest === 'apex:jetpack') {
+  if (sChest === 'octo:arreio') {
+   critRate += 0.28; // 深渊·四臂机械外骨骼：+28% 暴击率
+   critMultiplier = Math.max(critMultiplier, 1.95); // 暴击倍率 1.95x
+   dmgMultiplier += 0.25; // 全武器伤害 +25%
+  } else if (sChest === 'test_gun:jetpack' || sChest === 'apex:jetpack') {
    critRate += JETPACK_COMBAT.critChanceBonus;
    dmgMultiplier += JETPACK_COMBAT.damageBonus;
   } else if (sChest.includes('armor_killa_6b13')) {
@@ -525,7 +530,7 @@ export class DamageHandler {
   // Resolve offense completely, then shield, then defender armor/passives.
   // 3.1 M1014 泰坦壁垒：【重装过载 / Armor-Scale Dynamic Damage】(自身护甲越厚伤害越高)
   if (gun.id === 'test_gun:m1014_ward' || gun.isArmorScaled) {
-   const shooterArmor = (shooter && shooter.isValid()) ? this.estimateArmorPoints(shooter) : 0;
+   const shooterArmor = (shooter && isEntityValid(shooter)) ? this.estimateArmorPoints(shooter) : 0;
    // 每点自身护甲增伤 3.0% (满护甲 20点增伤 60%，泰坦套24点增伤 72%)
    const armorBonusRatio = 1.0 + Math.min(1.0, shooterArmor * 0.03);
    currentDamage *= armorBonusRatio;
@@ -636,7 +641,7 @@ export class DamageHandler {
   try {
    const damageOptions = {
     cause: EntityDamageCause.override,
-    damagingEntity: (shooter && shooter.isValid()) ? shooter : undefined
+    damagingEntity: (shooter && isEntityValid(shooter)) ? shooter : undefined
    };
    if (isCritHit) DamageIndicator.markCritical(target.id);
    if (headshot) DamageIndicator.markHeadshot(target.id);
@@ -699,7 +704,7 @@ export class DamageHandler {
     } catch {}
    }
   // USAS-12「嗜血狂潮」专属吸血被动结算 (Life-Steal & Overheal Barrier)
-  if (gun && (gun.isLifeSteal || gun.id === 'test_gun:usas12') && shooter && shooter.isValid() && shooter.typeId === 'minecraft:player' && !isCombatDowned(shooter)) {
+  if (gun && (gun.isLifeSteal || gun.id === 'test_gun:usas12') && shooter && isEntityValid(shooter) && shooter.typeId === 'minecraft:player' && !isCombatDowned(shooter)) {
    try {
     const ratio = gun.lifeStealRatio || 0.18;
     const healAmount = Math.max(0.5, Math.round(finalDamage * ratio * 10) / 10);
@@ -759,20 +764,15 @@ export class DamageHandler {
    try {
     target.clearVelocity();
     system.run(() => {
-     if (target.isValid()) target.clearVelocity();
+     if (isEntityValid(target)) target.clearVelocity();
     });
    } catch {}
-  } else if (stats.knockback && shooter && shooter.isValid()) {
+  } else if (stats.knockback && shooter && isEntityValid(shooter)) {
    try {
     const remainingFactor = Math.max(0, 1.0 - kbResistance);
     if (remainingFactor > 0.02) {
      const dir = shooter.getViewDirection();
-     target.applyKnockback(
-      dir.x * (stats.knockback.x || 0.3) * remainingFactor,
-      dir.z * (stats.knockback.x || 0.3) * remainingFactor,
-      (stats.knockback.x || 0.3) * remainingFactor,
-      (stats.knockback.y || 0.15) * remainingFactor
-     );
+     applyKnockback2D(target, dir.x, dir.z, (stats.knockback.x || 0.3) * remainingFactor, (stats.knockback.y || 0.15) * remainingFactor);
     }
    } catch {}
   }

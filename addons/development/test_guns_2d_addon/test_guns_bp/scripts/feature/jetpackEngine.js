@@ -19,7 +19,7 @@ export class JetpackEngine {
   const allPlayers = world.getAllPlayers();
 
   for (const player of allPlayers) {
-   if (!player || !player.isValid()) continue;
+   if (!player || !player.isValid) continue;
    if (!pvpCanOperate(player)) { this.playerJumpStates.delete(player.id); continue; }
 
    let isJetpackEquipped = false;

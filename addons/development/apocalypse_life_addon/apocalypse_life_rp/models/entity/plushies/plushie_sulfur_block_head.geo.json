@@ -1,0 +1,77 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.vol_arcade.plushie_sulfur_block_head",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 7,
+				"visible_bounds_offset": [0, 3.5, 0]
+			},
+			"bones": [
+				{
+					"name": "head",
+					"pivot": [0, 32, 0],
+					"cubes": [
+						{
+							"origin": [-4, 32, -4],
+							"size": [8, 8, 8],
+							"inflate": 0.55,
+							"uv": {
+								"north": {"uv": [10, 20], "uv_size": [10, 10]},
+								"east": {"uv": [10, 20], "uv_size": [10, 10]},
+								"south": {"uv": [10, 20], "uv_size": [10, 10]},
+								"west": {"uv": [10, 20], "uv_size": [10, 10]},
+								"up": {"uv": [30, 0], "uv_size": [10, 10]},
+								"down": {"uv": [10, 40], "uv_size": [10, -10]}
+							}
+						},
+						{
+							"origin": [-4.44444, 33.52777, -5.03888],
+							"size": [3.08333, 3.08333, 0],
+							"uv": {
+								"north": {"uv": [20, 37], "uv_size": [3, 3]}
+							}
+						},
+						{
+							"origin": [1.36111, 33.52777, -5.03888],
+							"size": [3.08333, 3.08333, 0],
+							"uv": {
+								"north": {"uv": [26, 37], "uv_size": [3, 3]}
+							}
+						},
+						{
+							"origin": [-1.36111, 31.30556, -5.03888],
+							"size": [2.72223, 1.36111, 0],
+							"uv": {
+								"north": {"uv": [33, 28], "uv_size": [2, 1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "transparent",
+					"parent": "head",
+					"pivot": [0, 32, 0],
+					"cubes": [
+						{
+							"origin": [-4, 32, -4],
+							"size": [8, 8, 8],
+							"inflate": 1,
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [10, 10], "material_instance": "transparent"},
+								"east": {"uv": [0, 0], "uv_size": [10, 10], "material_instance": "transparent"},
+								"south": {"uv": [0, 0], "uv_size": [10, 10], "material_instance": "transparent"},
+								"west": {"uv": [0, 0], "uv_size": [10, 10], "material_instance": "transparent"},
+								"up": {"uv": [0, 0], "uv_size": [10, 10], "material_instance": "transparent"},
+								"down": {"uv": [0, 10], "uv_size": [10, -10], "material_instance": "transparent"}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

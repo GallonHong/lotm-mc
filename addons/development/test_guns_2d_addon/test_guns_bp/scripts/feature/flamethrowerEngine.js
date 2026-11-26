@@ -12,7 +12,7 @@ import { FlamethrowerWear } from './flamethrowerWear.js';
 import { showAmmoHUD, showReloadingHUD } from './ui.js';
 
 const KEY='tg_flamethrower_identity', ID='FT_ID:', SESSION='tg_flamethrower_session:';
-function valid(e){try{return !!e?.isValid();}catch{return false;}}
+function valid(e){try{return !!e?.isValid;}catch{return false;}}
 function canOperate(p){try{return valid(p)&&p.getComponent('minecraft:health')?.currentValue>0&&pvpCanAttack(p)&&
  !['apoc:downed','apoc:downed_pending','apoc_downed','apoc:true_death'].some(t=>p.hasTag(t))&&String(p.getGameMode?.())!=='spectator';}catch{return false;}}
 function message(p,text){try{const held=getHeldGun(p);if(held?.gun.isFlamethrower)showAmmoHUD(p,held.gun,getCurrentAmmo(p,held.gun),`§7${text}§r`);}catch{}}

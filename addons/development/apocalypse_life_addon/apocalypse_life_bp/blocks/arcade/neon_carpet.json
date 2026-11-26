@@ -1,0 +1,56 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:block": {
+    "description": {
+      "identifier": "vol_arcade:neon_carpet",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": { "vol_arcade:lit": [false, true] },
+      "traits": {
+        "minecraft:placement_direction": { "enabled_states": ["minecraft:facing_direction"] }
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.vol_arcade.decor.arcade_carpet1",
+      "minecraft:material_instances": {
+        "*": { "texture": "arcade_carpet1", "render_method": "alpha_test" }
+      },
+      "minecraft:collision_box": { "origin": [-8, 0, -8], "size": [16, 4, 16] },
+      "minecraft:selection_box": { "origin": [-8, 0, -8], "size": [16, 4, 16] },
+      "minecraft:light_emission": 15,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0.4 },
+      "vol_arcade:neon_carpet": {}
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('minecraft:facing_direction') == 'up'",
+        "components": { "minecraft:transformation": { "rotation": [180, 0, 0] } }
+      },
+      {
+        "condition": "query.block_state('minecraft:facing_direction') == 'north'",
+        "components": { "minecraft:transformation": { "rotation": [90, 0, 0] } }
+      },
+      {
+        "condition": "query.block_state('minecraft:facing_direction') == 'south'",
+        "components": { "minecraft:transformation": { "rotation": [-90, 0, 0] } }
+      },
+      {
+        "condition": "query.block_state('minecraft:facing_direction') == 'west'",
+        "components": { "minecraft:transformation": { "rotation": [0, 0, -90] } }
+      },
+      {
+        "condition": "query.block_state('minecraft:facing_direction') == 'east'",
+        "components": { "minecraft:transformation": { "rotation": [0, 0, 90] } }
+      },
+      {
+        "condition": "query.block_state('vol_arcade:lit')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": { "texture": "arcade_carpet2", "render_method": "alpha_test" }
+          }
+        }
+      }
+    ]
+  }
+}

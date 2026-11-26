@@ -25,7 +25,7 @@ export class MeleeEngine {
    if (info.ticks % 20 === 0) {
     try {
      const entity = world.getEntity(entId);
-     if (entity && entity.isValid()) {
+     if (entity && entity.isValid) {
       const attacker = info.attackerId ? world.getEntity(info.attackerId) : null;
       if (isProtectedTeammate(attacker, entity)) { this.bleedingTargets.delete(entId); continue; }
       if(!attacker||!LegacyMeleeBridge.hit(attacker,entity,'bleed')){this.bleedingTargets.delete(entId);continue;}
@@ -50,7 +50,7 @@ export class MeleeEngine {
   */
  static handleEntityHit(player, target) {
   if (!pvpCanAttack(player)) return;
-  if (!player || !player.isValid() || !target || !target.isValid()) return;
+  if (!player || !player.isValid || !target || !target.isValid) return;
   if (isProtectedTeammate(player, target)) return;
 
   try {
@@ -129,7 +129,7 @@ export class MeleeEngine {
    };
    player.dimension.spawnParticle('minecraft:sweep_attack', sweepLoc);
 
-   if (applyBleed && primaryTarget && primaryTarget.isValid()) {
+   if (applyBleed && primaryTarget && primaryTarget.isValid) {
     this.bleedingTargets.set(primaryTarget.id, { attackerId: player.id, ticks: 60 });
    }
 
@@ -139,7 +139,7 @@ export class MeleeEngine {
    });
 
    for (const ent of nearby) {
-    if (!ent || !ent.isValid() || ent.id === player.id || ent.id === primaryTarget?.id) continue;
+    if (!ent || !ent.isValid || ent.id === player.id || ent.id === primaryTarget?.id) continue;
     if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
     if (isProtectedTeammate(player, ent)) continue;
 
@@ -170,7 +170,7 @@ export class MeleeEngine {
   */
  static handleSkillUse(player, item) {
   if (!pvpCanAttack(player)) return;
-  if (!player || !player.isValid() || !item) return;
+  if (!player || !player.isValid || !item) return;
 
   const typeId = item.typeId;
   const pId = player.id;
@@ -196,7 +196,8 @@ export class MeleeEngine {
     player.dimension.playSound('random.explode', pLoc, { volume: 0.5, pitch: 2.0 });
 
     // 前冲突进
-    player.applyKnockback(viewDir.x, viewDir.z, 1.4, 0.15);
+    const vl1 = Math.hypot(viewDir.x, viewDir.z);
+    if (vl1 > 1e-6) player.applyKnockback({ x: (viewDir.x / vl1) * 1.4, z: (viewDir.z / vl1) * 1.4 }, 0.15);
 
     // 360° 周身横扫刀光粒子环
     for (let a = 0; a < 360; a += 45) {
@@ -212,7 +213,7 @@ export class MeleeEngine {
     });
 
     for (const ent of targets) {
-     if (!ent || !ent.isValid() || ent.id === player.id) continue;
+     if (!ent || !ent.isValid || ent.id === player.id) continue;
      if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
      if (isProtectedTeammate(player, ent)) continue;
 
@@ -236,7 +237,8 @@ export class MeleeEngine {
     player.dimension.playSound('random.anvil_land', pLoc, { volume: 0.6, pitch: 2.2 });
 
     // 极速向前闪刺突进 7 格
-    player.applyKnockback(viewDir.x, viewDir.z, 2.8, 0.1);
+    const vl2 = Math.hypot(viewDir.x, viewDir.z);
+    if (vl2 > 1e-6) player.applyKnockback({ x: (viewDir.x / vl2) * 2.8, z: (viewDir.z / vl2) * 2.8 }, 0.1);
 
     // 沿突刺轨迹生成残影与剑芒粒子
     for (let d = 1; d <= 7; d += 1) {
@@ -261,7 +263,7 @@ export class MeleeEngine {
     });
 
     for (const ent of targets) {
-     if (!ent || !ent.isValid() || ent.id === player.id) continue;
+     if (!ent || !ent.isValid || ent.id === player.id) continue;
      if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
      if (isProtectedTeammate(player, ent)) continue;
 

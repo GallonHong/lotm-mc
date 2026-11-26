@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.vol_arcade.ball_drop.bucket": {
+      "geometry": "Array.geos[q.property('vol_arcade:filled')]",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"],
+      "arrays": {
+        "geometries": {
+          "Array.geos": ["geometry.default", "geometry.filled"]
+        }
+      }
+    }
+  }
+}

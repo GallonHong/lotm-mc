@@ -97,7 +97,7 @@ export class DroneClass {
  static enterManualControl(player) {
   if (!canControlDrone(player, this.getActiveDrone(player.id))) return;
   const drone = this.getActiveDrone(player.id);
-  if (!drone || !drone.entity || !drone.entity.isValid()) {
+  if (!drone || !drone.entity || !drone.entity.isValid) {
    player.sendMessage("§c[战术机库] 当前无出战伴飞的无人机！");
    return;
   }
@@ -156,7 +156,7 @@ export class DroneClass {
   } catch {}
 
   // 5. 提示音效与指引
-  player.runCommandAsync("playsound beacon.activate @s ~~~ 0.8 1.4");
+  player.runCommand("playsound beacon.activate @s ~~~ 0.8 1.4");
   player.sendMessage("§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   player.sendMessage(`§a[战术接管] 已接入 ${drone.config.name} §a第一人称火控视角！`);
   player.sendMessage("§e【飞行操控】WASD 移动飞行 │ 空格(Jump) 爬升 │ 潜行(Shift) 下降");
@@ -180,7 +180,7 @@ export class DroneClass {
    player.camera.clear();
   } catch {
    try {
-    player.runCommandAsync("camera @s clear");
+    player.runCommand("camera @s clear");
    } catch {}
   }
 
@@ -197,7 +197,7 @@ export class DroneClass {
 
   // 4. 重置无人机实体状态
   try {
-   if (drone.entity && drone.entity.isValid()) {
+   if (drone.entity && drone.entity.isValid) {
     drone.entity.setProperty("makercamp_dr:controlled_by_player", false);
     drone.entity.setProperty("makercamp_dr:is_shooting", false);
     drone.entity.setProperty("makercamp_dr:state", "passive");
@@ -207,7 +207,7 @@ export class DroneClass {
   // 5. 反馈
   try { player.onScreenDisplay.clearTitle(); } catch {}
   try {
-   player.runCommandAsync("playsound random.pop @s ~~~ 0.8 1.0");
+   player.runCommand("playsound random.pop @s ~~~ 0.8 1.0");
    player.sendMessage("§b[战术网络] 已退出手动火控视角，无人机恢复自主协同伴飞。");
   } catch {}
  }
@@ -220,7 +220,7 @@ export class DroneClass {
    entity.setProperty("makercamp_dr:is_shooting", true);
    system.runTimeout(() => {
     try {
-     if (entity && entity.isValid()) {
+     if (entity && entity.isValid) {
       entity.setProperty("makercamp_dr:is_shooting", false);
      }
     } catch {}
@@ -247,7 +247,7 @@ export class DroneClass {
     pitch = 1.05;
    }
 
-   entity.runCommandAsync(`playsound ${soundId} @a[r=40] ~~~ ${volume * 0.7} ${pitch + ((system.currentTick % 5) - 2) * 0.012}`).catch(() => {});
+   entity.runCommand(`playsound ${soundId} @a[r=40] ~~~ ${volume * 0.7} ${pitch + ((system.currentTick % 5) - 2) * 0.012}`).catch(() => {});
   } catch {}
  }
 
@@ -264,7 +264,7 @@ export class DroneClass {
  static fireManualBullet(player) {
   if (!canControlDrone(player, this.getActiveDrone(player.id))) return;
   const drone = this.getActiveDrone(player.id);
-  if (!drone?.manualMode || !drone.entity?.isValid() || !ManualControlSession.held(player, drone.controlSession)) return;
+  if (!drone?.manualMode || !drone.entity?.isValid || !ManualControlSession.held(player, drone.controlSession)) return;
 
   if (drone.fuel <= 0) {
    player.sendMessage("§c[战术遥控] 无人机能量耗尽，无法射击！");
@@ -307,7 +307,7 @@ export class DroneClass {
 
    if (hit && hit.length > 0) {
     const target = hit[0].entity;
-    if (target && target.isValid() && canDamage(player, target)) {
+    if (target && target.isValid && canDamage(player, target)) {
      endLoc = {
       x: target.location.x,
       y: target.location.y + 0.8,
@@ -369,11 +369,11 @@ export class DroneClass {
      this.crashDrone(playerId, drone); // World journal survives unavailable player data.
     }
    } catch {}
-   if (DroneCargoGuard.isCargo(drone?.entity) && drone.entity?.isValid()) {
+   if (DroneCargoGuard.isCargo(drone?.entity) && drone.entity?.isValid) {
     try { DroneCargoGuard.save(playerId, drone, true); } catch (error) { console.warn(`[DroneCargo] Preserve disconnected original: ${error}`); }
     // The real entity and its native inventory survive disconnect. Reconnect
     // resolves the persistent owner+entity ID, never a player name or loose tag.
-   } else try { if (drone?.entity?.isValid()) drone.entity.remove(); } catch {}
+   } else try { if (drone?.entity?.isValid) drone.entity.remove(); } catch {}
    this.unregisterActiveDrone(playerId);
   });
   system.run(() => {
@@ -452,7 +452,7 @@ export class DroneClass {
    DroneGarageManager.onDroneCrash(ownerId, drone.droneId, drone);
   } finally {
    this.unregisterActiveDrone(ownerId);
-   try { if (entity?.isValid()) entity.remove(); } catch {}
+   try { if (entity?.isValid) entity.remove(); } catch {}
   }
  }
 
@@ -474,19 +474,19 @@ export class DroneClass {
    // Native first-death respawn can briefly invalidate the player handle. The
    // explicit playerLeave handler still cleans up disconnects; do not turn this
    // short window into a final drone recall before the core resolves downed.
-   if (!player?.isValid() && drone.pvpMatchId && entity?.isValid()) {
+   if (!player?.isValid && drone.pvpMatchId && entity?.isValid) {
     const current = world.getAllPlayers().find(p => p.id === ownerId);
-    if (!current?.isValid()) continue;
+    if (!current?.isValid) continue;
     drone.player = player = current;
    }
 
    // 1. 基础有效性检测
-   if (!player || !player.isValid() || !entity || !entity.isValid()) {
-    if (player?.isValid()) DroneGarageManager.recallDrone(player, false);
+   if (!player || !player.isValid || !entity || !entity.isValid) {
+    if (player?.isValid) DroneGarageManager.recallDrone(player, false);
     else {
-     if (DroneCargoGuard.isCargo(entity) && entity?.isValid()) {
+     if (DroneCargoGuard.isCargo(entity) && entity?.isValid) {
       try { DroneCargoGuard.save(ownerId, drone, true); } catch (error) { console.warn(`[DroneCargo] Preserve unavailable owner: ${error}`); }
-     } else try { if (entity?.isValid()) entity.remove(); } catch {}
+     } else try { if (entity?.isValid) entity.remove(); } catch {}
      this.unregisterActiveDrone(ownerId);
     }
     continue;
@@ -607,9 +607,9 @@ export class DroneClass {
       drone.lastFlightSoundTick = currentTick;
       try {
        if (isMoving) {
-        entity.runCommandAsync("playsound makercamp_dr.drone.active.fly @a ~~~ 0.35 1.1");
+        entity.runCommand("playsound makercamp_dr.drone.active.fly @a ~~~ 0.35 1.1");
        } else {
-        entity.runCommandAsync("playsound makercamp_dr.drone.passive.fly @a ~~~ 0.20 0.95");
+        entity.runCommand("playsound makercamp_dr.drone.passive.fly @a ~~~ 0.20 0.95");
        }
       } catch {}
      }
@@ -757,9 +757,9 @@ export class DroneClass {
    drone.lastFlightSoundTick = currentTick;
    try {
     if (isMoving) {
-     entity.runCommandAsync("playsound makercamp_dr.drone.active.fly @a ~~~ 0.35 1.1");
+     entity.runCommand("playsound makercamp_dr.drone.active.fly @a ~~~ 0.35 1.1");
     } else {
-     entity.runCommandAsync("playsound makercamp_dr.drone.passive.fly @a ~~~ 0.20 0.95");
+     entity.runCommand("playsound makercamp_dr.drone.passive.fly @a ~~~ 0.20 0.95");
     }
    } catch {}
   }
@@ -788,7 +788,7 @@ export class DroneClass {
   if (nearbyMonsters.length === 0) return;
 
   const target = nearbyMonsters[0];
-  if (!target || !target.isValid()) return;
+  if (!target || !target.isValid) return;
 
   drone.lastFireTick = currentTick;
 
@@ -860,7 +860,7 @@ export class DroneClass {
      hpComp.setCurrentValue(Math.min(hpComp.effectiveMax, hpComp.currentValue + healAmount));
      player.addEffect("regeneration", 120, { amplifier: skill.id === "high_aid" ? 1 : 0, showParticles: false });
      player.sendMessage(`§a[机载急救] ${drone.config.name} §a紧急注射医疗针！生命瞬间回复 §e+${healAmount}§a。`);
-     try { entity.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.4"); } catch {}
+     try { entity.runCommand("playsound random.levelup @s ~~~ 0.8 1.4"); } catch {}
     }
    }
 
@@ -943,7 +943,7 @@ export class DroneClass {
   const ticks = Math.max(1, Math.floor(durationTicks || 0));
   system.runTimeout(() => {
    try {
-    if (!player.isValid()) return;
+    if (!player.isValid) return;
     for (const tag of applied) player.removeTag(tag);
    } catch {}
   }, ticks);

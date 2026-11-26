@@ -1,0 +1,136 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.vol_arcade.core.ticket_dispenser",
+				"texture_width": 8,
+				"texture_height": 8,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [0, 0, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 3.85, -8]
+				},
+				{
+					"name": "root2",
+					"parent": "root",
+					"pivot": [0, 3.75, -8]
+				},
+				{
+					"name": "tickets",
+					"parent": "root2",
+					"pivot": [0, 0.625, -0.4]
+				},
+				{
+					"name": "ticket1",
+					"parent": "tickets",
+					"pivot": [0, 0.625, -0.4]
+				},
+				{
+					"name": "s_ticket1",
+					"parent": "ticket1",
+					"pivot": [0, -3.5, -2],
+					"cubes": [
+						{
+							"origin": [-1.5, -5.52132, -6.12868],
+							"size": [3, 4, 0],
+							"pivot": [0, -3.5, -2],
+							"rotation": [-90, 0, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [6, 8]}
+							}
+						}
+					]
+				},
+				{
+					"name": "ticket2",
+					"parent": "ticket1",
+					"pivot": [0, 0.625, -3.625]
+				},
+				{
+					"name": "s_ticket2",
+					"parent": "ticket2",
+					"pivot": [0, -3.5, -2],
+					"cubes": [
+						{
+							"origin": [-1.5, -5.52132, -9.32868],
+							"size": [3, 4, 0],
+							"pivot": [0, -3.5, -5.2],
+							"rotation": [-90, 0, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [6, 8]}
+							}
+						}
+					]
+				},
+				{
+					"name": "ticket3",
+					"parent": "ticket2",
+					"pivot": [0, 0.625, -6.875]
+				},
+				{
+					"name": "s_ticket3",
+					"parent": "ticket3",
+					"pivot": [0, -3.5, -2],
+					"cubes": [
+						{
+							"origin": [-1.5, -5.52132, -12.57868],
+							"size": [3, 4, 0],
+							"pivot": [0, -3.5, -8.45],
+							"rotation": [-90, 0, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [6, 8]}
+							}
+						}
+					]
+				},
+				{
+					"name": "ticket4",
+					"parent": "ticket3",
+					"pivot": [0, 0.625, -10.125]
+				},
+				{
+					"name": "s_ticket4",
+					"parent": "ticket4",
+					"pivot": [0, -3.5, -2],
+					"cubes": [
+						{
+							"origin": [-1.5, -5.52132, -15.82868],
+							"size": [3, 4, 0],
+							"pivot": [0, -3.5, -11.7],
+							"rotation": [-90, 0, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [6, 8]}
+							}
+						}
+					]
+				},
+				{
+					"name": "ticket5",
+					"parent": "ticket4",
+					"pivot": [0, 0.625, -13.375]
+				},
+				{
+					"name": "s_ticket5",
+					"parent": "ticket5",
+					"pivot": [0, -3.5, -2],
+					"cubes": [
+						{
+							"origin": [-1.5, -5.52132, -19.07868],
+							"size": [3, 4, 0],
+							"pivot": [0, -3.5, -14.95],
+							"rotation": [-90, 0, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [6, 8]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

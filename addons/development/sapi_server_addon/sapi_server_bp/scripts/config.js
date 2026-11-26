@@ -20,6 +20,19 @@ export const Config = {
  audit: { maxEntries: 200 },
  itemCleanup: { enabled: true, intervalMinutes: 10, warningSeconds: [60, 30, 10] },
  social: { maxFriends: 50, teamMaxPlayers: 4, guildCreateCost: 15000, guildMaxMembers: 30 },
+ guildLand: {
+  pricePerChunk: 20000,
+  areaPremiumPerChunk: 5000,
+  minWidth: 2,
+  maxWidth: 6,
+  minLength: 2,
+  maxLength: 6,
+  sellRefundRate: 0.5,
+  warPrepSeconds: 300,
+  warDurationSeconds: 7200,
+  warDeclineCooldownSeconds: 600,
+  warKillTreasuryStealRate: 0.02,
+ },
  operations: {
   tpaEnabled: true, tpaToEnabled: true, tpaHereEnabled: true, dailyEnabled: true, redeemEnabled: true,
   timezoneOffsetMinutes: 480,
@@ -44,7 +57,7 @@ export const Config = {
  vending: { buyPrice: 15000, cityPlacementFee: 5000, maxMachinesPerPlayer: 2, maxListings: 9, maxUnitPrice: 100000000, insurancePrice: 10000 },
  land: {
   pricePerChunk: 3000, sellRefundRate: 0.7, maxPlotsPerPlayer: 5, maxPlotsForAdmin: 999,
-  particleBorderType: "minecraft:villager_happy", borderParticleSeconds: 8,
+  particleBorderType: "minecraft:villager_happy", borderParticleSeconds: 15,
   defaultFlags: {
    allowBreak: false, allowPlace: false, allowInteract: false, allowAttackEntity: false, allowExplosion: false,
   },

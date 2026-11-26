@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:claw_plushie",
+      "geometry": {
+        "panda": "geometry.vol_arcade.block.plushies.panda",
+        "alien_kitty": "geometry.vol_arcade.plushie.alien_kitty",
+        "allay": "geometry.vol_arcade.plushie.allay",
+        "axolotl": "geometry.vol_arcade.plushie.axolotl",
+        "capybara": "geometry.vol_arcade.plushie.capybara",
+        "dolphin": "geometry.vol_arcade.plushie.dolphin",
+        "mushroom": "geometry.vol_arcade.plushie.mushroom",
+        "pink_kitty": "geometry.vol_arcade.plushie.pink_kitty",
+        "sulfur_block": "geometry.vol_arcade.plushie.sulfur_block",
+        "decor_bag": "geometry.vol_arcade.plushie.decor_bag"
+      },
+      "textures": {
+        "panda": "textures/volcano/arcade/entity/plushies/plushie_panda",
+        "alien_kitty": "textures/volcano/arcade/entity/plushies/plushie_alien_kitty",
+        "allay": "textures/volcano/arcade/entity/plushies/plushie_allay",
+        "axolotl": "textures/volcano/arcade/entity/plushies/plushie_axolotl",
+        "capybara": "textures/volcano/arcade/entity/plushies/plushie_capybara",
+        "dolphin": "textures/volcano/arcade/entity/plushies/plushie_dolphin",
+        "mushroom": "textures/volcano/arcade/entity/plushies/plushie_mushroom",
+        "pink_kitty": "textures/volcano/arcade/entity/plushies/plushie_pink_kitty",
+        "sulfur_block": "textures/volcano/arcade/entity/plushies/plushie_sulfur_block",
+        "decor_bag": "textures/volcano/arcade/entity/plushies/decor_bag"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "blend": "entity_alphablend"
+      },
+      "render_controllers": [
+        "controller.render.vol_arcade.claw_plushie_field"
+      ],
+      "animations": {
+        "scale": "animation.vol_arcade.plushie.scale",
+        "pose_0": "animation.vol_arcade.plushie.pose_0",
+        "pose_1": "animation.vol_arcade.plushie.pose_1",
+        "pose_2": "animation.vol_arcade.plushie.pose_2",
+        "pose_3": "animation.vol_arcade.plushie.pose_3",
+        "pose_4": "animation.vol_arcade.plushie.pose_4",
+        "pose_5": "animation.vol_arcade.plushie.pose_5",
+        "pose_6": "animation.vol_arcade.plushie.pose_6",
+        "pose_7": "animation.vol_arcade.plushie.pose_7",
+        "pose_8": "animation.vol_arcade.plushie.pose_8",
+        "pose_9": "animation.vol_arcade.plushie.pose_9",
+        "pose_10": "animation.vol_arcade.plushie.pose_10",
+        "grab_initial": "animation.vol_arcade.plushie.grab_initial",
+        "grab_success": "animation.vol_arcade.plushie.grab_success",
+        "grab_fail": "animation.vol_arcade.plushie.grab_fail",
+        "grab_nudge": "animation.vol_arcade.plushie.grab_nudge",
+        "grab_nudge2": "animation.vol_arcade.plushie.grab_nudge2",
+        "ctrl_grab": "controller.animation.vol_arcade.plushie.grab"
+      },
+      "scripts": {
+        "animate": [
+          "scale",
+          {
+            "pose_0": "q.property('vol_arcade:pose') == 0"
+          },
+          {
+            "pose_1": "q.property('vol_arcade:pose') == 1"
+          },
+          {
+            "pose_2": "q.property('vol_arcade:pose') == 2"
+          },
+          {
+            "pose_3": "q.property('vol_arcade:pose') == 3"
+          },
+          {
+            "pose_4": "q.property('vol_arcade:pose') == 4"
+          },
+          {
+            "pose_5": "q.property('vol_arcade:pose') == 5"
+          },
+          {
+            "pose_6": "q.property('vol_arcade:pose') == 6"
+          },
+          {
+            "pose_7": "q.property('vol_arcade:pose') == 7"
+          },
+          {
+            "pose_8": "q.property('vol_arcade:pose') == 8"
+          },
+          {
+            "pose_9": "q.property('vol_arcade:pose') == 9"
+          },
+          {
+            "pose_10": "q.property('vol_arcade:pose') == 10"
+          },
+          "ctrl_grab"
+        ]
+      }
+    }
+  }
+}

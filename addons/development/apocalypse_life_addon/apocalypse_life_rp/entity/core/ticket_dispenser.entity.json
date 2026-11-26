@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:ticket_dispenser",
+      "geometry": {
+        "default": "geometry.vol_arcade.core.ticket_dispenser"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/core/ticket_dispenser"
+      },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.vol_arcade.core.ticket_dispenser"],
+      "sound_effects": {
+        "print": "vol_arcade.reward"
+      },
+      "animations": {
+        "spawn": "animation.vol_arcade.core.ticket_dispenser.spawn"
+      },
+      "scripts": {
+        "scale": "1.1",
+        "animate": ["spawn"]
+      }
+    }
+  }
+}

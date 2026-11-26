@@ -276,6 +276,12 @@ export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.ent
   "slot": "Chest",
   "rarity": "rare",
   "healthBonus": 24
+ },
+ "octo:arreio": {
+  "slot": "Chest",
+  "rarity": "mythic",
+  "healthBonus": 60,
+  "firearmReduction": 0.30
  }
 }).map(([id, profile]) => [id, Object.freeze(profile)])));
 

@@ -103,6 +103,90 @@ export class EconomyManager {
  }
 
  /**
+  * 获取或初始化街机游戏券计分板对象 ("arcade_tickets")
+  * @returns {import("@minecraft/server").ScoreboardObjective}
+  */
+ static getTicketObjective() {
+  const objName = "arcade_tickets";
+  let objective = world.scoreboard.getObjective(objName);
+  if (!objective) {
+   objective = world.scoreboard.addObjective(objName, "§d游戏券§r");
+  }
+  return objective;
+ }
+
+ /**
+  * 获取玩家账户当前游戏券数量
+  * @param {import("@minecraft/server").Player} player
+  * @returns {number}
+  */
+ static getTicketBalance(player) {
+  if (!player) return 0;
+  const objective = this.getTicketObjective();
+  try {
+   const currentScore = objective.getScore(player);
+   if (typeof currentScore === "number") return Math.max(0, currentScore);
+   objective.setScore(player, 0);
+   return 0;
+  } catch {
+   try {
+    objective.setScore(player, 0);
+   } catch {}
+   return 0;
+  }
+ }
+
+ /**
+  * 设置玩家账户游戏券数量
+  * @param {import("@minecraft/server").Player} player
+  * @param {number} amount
+  */
+ static setTicketBalance(player, amount) {
+  if (!player) return;
+  const objective = this.getTicketObjective();
+  const value = Math.max(0, Math.floor(amount));
+  objective.setScore(player, value);
+ }
+
+ /**
+  * 增加玩家账户游戏券
+  * @param {import("@minecraft/server").Player} player
+  * @param {number} amount
+  * @returns {number}
+  */
+ static addTicketBalance(player, amount) {
+  if (!player || amount <= 0) return this.getTicketBalance(player);
+  const next = this.getTicketBalance(player) + Math.floor(amount);
+  this.setTicketBalance(player, next);
+  return next;
+ }
+
+ /**
+  * 扣除玩家账户游戏券
+  * @param {import("@minecraft/server").Player} player
+  * @param {number} amount
+  * @returns {boolean}
+  */
+ static removeTicketBalance(player, amount) {
+  if (!player || amount <= 0) return false;
+  const current = this.getTicketBalance(player);
+  const val = Math.floor(amount);
+  if (current < val) return false;
+  this.setTicketBalance(player, current - val);
+  return true;
+ }
+
+ /**
+  * 检查玩家账户游戏券是否充足
+  * @param {import("@minecraft/server").Player} player
+  * @param {number} amount
+  * @returns {boolean}
+  */
+ static hasTicketBalance(player, amount) {
+  return this.getTicketBalance(player) >= Math.floor(amount);
+ }
+
+ /**
   * 执行玩家之间的金币转账
   * @param {import("@minecraft/server").Player} fromPlayer 
   * @param {import("@minecraft/server").Player} toPlayer 

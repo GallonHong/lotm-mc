@@ -1,0 +1,67 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.memory.main.state": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "animations": ["offline"],
+          "transitions": [{ "on": "query.property('vol_arcade:state') == 1" }]
+        },
+        "on": {
+          "animations": ["on"],
+          "transitions": [{ "off": "query.property('vol_arcade:state') == 0" }]
+        }
+      }
+    },
+    "controller.animation.vol_arcade.memory.main.flash": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            { "red": "query.property('vol_arcade:flash') == 1" },
+            { "blue": "query.property('vol_arcade:flash') == 2" },
+            { "green": "query.property('vol_arcade:flash') == 3" },
+            { "yellow": "query.property('vol_arcade:flash') == 4" }
+          ]
+        },
+        "red": { "animations": ["show_red"], "transitions": [{ "idle": "query.property('vol_arcade:flash') == 0" }] },
+        "blue": { "animations": ["show_blue"], "transitions": [{ "idle": "query.property('vol_arcade:flash') == 0" }] },
+        "green": { "animations": ["show_green"], "transitions": [{ "idle": "query.property('vol_arcade:flash') == 0" }] },
+        "yellow": { "animations": ["show_yellow"], "transitions": [{ "idle": "query.property('vol_arcade:flash') == 0" }] }
+      }
+    },
+    "controller.animation.vol_arcade.memory.main.press": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            { "red": "query.property('vol_arcade:press') == 1" },
+            { "blue": "query.property('vol_arcade:press') == 2" },
+            { "green": "query.property('vol_arcade:press') == 3" },
+            { "yellow": "query.property('vol_arcade:press') == 4" }
+          ]
+        },
+        "red": { "animations": ["press_red"], "transitions": [{ "idle": "query.property('vol_arcade:press') == 0" }] },
+        "blue": { "animations": ["press_blue"], "transitions": [{ "idle": "query.property('vol_arcade:press') == 0" }] },
+        "green": { "animations": ["press_green"], "transitions": [{ "idle": "query.property('vol_arcade:press') == 0" }] },
+        "yellow": { "animations": ["press_yellow"], "transitions": [{ "idle": "query.property('vol_arcade:press') == 0" }] }
+      }
+    },
+    "controller.animation.vol_arcade.memory.main.lift": {
+      "initial_state": "down",
+      "states": {
+        "down": {
+          "animations": ["buttons_down"],
+          "blend_transition": 0.1,
+          "transitions": [{ "up": "query.property('vol_arcade:raised') == 1" }]
+        },
+        "up": {
+          "animations": ["buttons_up"],
+          "blend_transition": 0.1,
+          "transitions": [{ "down": "query.property('vol_arcade:raised') == 0" }]
+        }
+      }
+    }
+  }
+}

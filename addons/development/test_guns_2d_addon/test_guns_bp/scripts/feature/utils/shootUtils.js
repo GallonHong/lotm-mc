@@ -144,7 +144,7 @@ function processBulletRay(player, gun, dir, muzzle, maxRange, directShot = null)
   if (entityHits && entityHits.length > 0) {
    for (const hit of entityHits) {
     const ent = hit.entity;
-    if (!ent || !ent.isValid() || ent.id === player.id) continue;
+    if (!ent || !ent.isValid || ent.id === player.id) continue;
     if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
 
     hitEntity = ent;
@@ -199,7 +199,7 @@ function processBulletRay(player, gun, dir, muzzle, maxRange, directShot = null)
    dimension.playSound('random.explode', blastLoc, { volume: 2.5, pitch: 1.1 });
    dimension.playSound('ambient.weather.thunder', blastLoc, { volume: 1.8, pitch: 1.8 });
 
-   if (player && player.isValid()) {
+   if (player && player.isValid) {
     try { player.onScreenDisplay?.setActionBar?.('§e【巴雷特·高爆穿甲弹触发!】§r'); } catch {}
    }
 
@@ -208,7 +208,7 @@ function processBulletRay(player, gun, dir, muzzle, maxRange, directShot = null)
     maxDistance: 4.5
    });
    for (const vic of victims) {
-    if (!vic || !vic.isValid() || (player && vic.id === player.id)) continue;
+    if (!vic || !vic.isValid || (player && vic.id === player.id)) continue;
     if (vic.typeId === 'minecraft:item' || vic.typeId === 'minecraft:xp_orb') continue;
     if (hitEntity && vic.id === hitEntity.id) continue;
     if (isProtectedTeammate(player, vic)) continue;
@@ -221,7 +221,7 @@ function processBulletRay(player, gun, dir, muzzle, maxRange, directShot = null)
     try {
      EquipmentWear.apply(vic, splashDmg, {
       cause: EntityDamageCause.override,
-      damagingEntity: (player && player.isValid()) ? player : undefined
+      damagingEntity: (player && player.isValid) ? player : undefined
      });
      vic.setOnFire(3, true);
     } catch {}

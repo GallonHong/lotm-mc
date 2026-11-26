@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:dino_object",
+      "geometry": {
+        "default": "geometry.vol_arcade.dino.objects"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/dino/dino_main"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": ["controller.render.default"],
+      "sound_effects":{
+        "dino_picked": "vol_arcade.picked"
+      },
+      "animations": {
+        "type": "animation.vol_arcade.dino.main.type",
+        "object_move": "animation.vol_arcade.dino.main.object_move",
+        "picked": "animation.vol_arcade.dino.main.picked"
+      },
+      "scripts": {
+        "scale": "1.25",
+        "animate": ["object_move", "type", {"picked": "query.property('vol_arcade:picked')"}]
+      }
+    }
+  }
+}

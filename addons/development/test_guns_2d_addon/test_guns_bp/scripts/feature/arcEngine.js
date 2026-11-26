@@ -9,7 +9,7 @@ import { pvpCanAttack } from './utils/pvpRules.js';
 
 export class ArcEngine {
  static fireArc(player, gun) {
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
   if (!pvpCanAttack(player)) return;
 
   try {
@@ -60,7 +60,7 @@ export class ArcEngine {
     if (entHits && entHits.length > 0) {
      for (const eh of entHits) {
       const ent = eh.entity;
-      if (!ent || !ent.isValid() || ent.id === player.id) continue;
+      if (!ent || !ent.isValid || ent.id === player.id) continue;
       if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
 
       primaryTarget = ent;
@@ -86,7 +86,7 @@ export class ArcEngine {
 
    let currentSourcePos = primaryHitPos;
 
-   if (primaryTarget && primaryTarget.isValid()) {
+   if (primaryTarget && primaryTarget.isValid) {
     hitSet.add(primaryTarget.id);
     this.applyElectricDamage(player, primaryTarget, primaryHitPos, baseDamage, gun);
    }
@@ -106,7 +106,7 @@ export class ArcEngine {
      });
 
      for (const cand of candidates) {
-      if (!cand || !cand.isValid() || hitSet.has(cand.id)) continue;
+      if (!cand || !cand.isValid || hitSet.has(cand.id)) continue;
       if (cand.typeId === 'minecraft:item' || cand.typeId === 'minecraft:xp_orb') continue;
 
       const cl = cand.location;
@@ -135,7 +135,7 @@ export class ArcEngine {
  }
 
  static applyElectricDamage(attacker, target, hitLoc, damage, gun) {
-  if (!target || !target.isValid()) return;
+  if (!target || !target.isValid) return;
   if (isProtectedTeammate(attacker, target)) return;
 
   try {
@@ -150,7 +150,7 @@ export class ArcEngine {
   try {
    EquipmentWear.apply(target, finalDmg, {
     cause: EntityDamageCause.override,
-    damagingEntity: (attacker && attacker.isValid()) ? attacker : undefined
+    damagingEntity: (attacker && attacker.isValid) ? attacker : undefined
    });
   } catch {
    // Do not retry a failed hit without its source/protection metadata.

@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.plushie.grab": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            { "initial": "q.property('vol_arcade:grab') == 5" },
+            { "nudge": "q.property('vol_arcade:grab') == 3" },
+            { "nudge2": "q.property('vol_arcade:grab') == 4" }
+          ]
+        },
+        "initial": {
+          "animations": ["grab_initial"],
+          "blend_transition": 0.1,
+          "transitions": [
+            { "success": "q.property('vol_arcade:grab') == 1" },
+            { "fail": "q.property('vol_arcade:grab') == 2" },
+            { "idle": "q.property('vol_arcade:grab') == 0" }
+          ]
+        },
+        "success": {
+          "animations": ["grab_success"],
+          "blend_transition": 0.1,
+          "transitions": [{ "idle": "q.property('vol_arcade:grab') == 0" }]
+        },
+        "fail": {
+          "animations": ["grab_fail"],
+          "blend_transition": 0.1,
+          "transitions": [{ "idle": "q.property('vol_arcade:grab') == 0" }]
+        },
+        "nudge": {
+          "animations": ["grab_nudge"],
+          "blend_transition": 0.1,
+          "transitions": [{ "idle": "q.property('vol_arcade:grab') == 0" }]
+        },
+        "nudge2": {
+          "animations": ["grab_nudge2"],
+          "blend_transition": 0.1,
+          "transitions": [{ "idle": "q.property('vol_arcade:grab') == 0" }]
+        }
+      }
+    }
+  }
+}

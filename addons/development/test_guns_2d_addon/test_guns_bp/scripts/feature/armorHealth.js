@@ -148,7 +148,7 @@ export class ArmorHealth {
  }
 
  static tick(player) {
-  if (!player?.isValid?.()) return;
+  if (!player?.isValid) return;
   try {
    const state = this.state(player);
    this.restoreHUD(player); // Upgrade cleanup only: always use the native heart HUD.

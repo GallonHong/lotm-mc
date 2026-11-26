@@ -6,6 +6,7 @@ import { guardEquipment } from '../data/guardEquipment.js';
 import { SURVIVAL_MELEE, meleeDamageProfile } from '../data/survivalMelee.js';
 import { DamageHandler } from './damageHandler.js';
 import { combatAuthority } from './utils/combatAuthority.js';
+import { applyKnockback2D } from './utils/mathUtils.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
 import { pvpCanAttack, isPvpParticipant, pvpMatch, pvpWeaponAllowed } from './utils/pvpRules.js';
 import { distance, traceCover, unit } from '../data/baizhan.js';
@@ -16,7 +17,7 @@ export const TECHNIQUES=Object.freeze({doubleSneak:7,rollTicks:8,dodgeTicks:4,ro
  parryTicks:5,clashTicks:1,poise:5,breakTicks:24,parryStaggerTicks:12,
  sprintMultiplier:1.2,jumpMultiplier:1.35,maxStates:256,maxAttacks:512,guardTicks:20});
 const STATE_KEY='tg_local_melee_techniques_v1';
-const live=e=>{try{return e?.isValid()&&e.getComponent('minecraft:health')?.currentValue>0;}catch{return false;}};
+const live=e=>{try{return e?.isValid&&e.getComponent('minecraft:health')?.currentValue>0;}catch{return false;}};
 const blocked=e=>['pvp:downed','pvp:dead','pvp:protected','apoc:downed','apoc:downed_pending','apoc_downed','apoc:true_death','tg:rail_stunned'].some(t=>e.hasTag(t));
 const held=e=>e.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Mainhand);
 const equipment=p=>guardEquipment(held(p),p.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Offhand));
@@ -160,7 +161,7 @@ export class LocalMeleeTechniques {
    const scale=spec.damage>0?amount/spec.damage:1;
    if(spec.slow)t.addEffect('slowness',Math.max(1,Math.round(spec.slow*scale)),{amplifier:1,showParticles:true});
    if(spec.weakness)t.addEffect('weakness',Math.max(1,Math.round(spec.weakness*scale)),{amplifier:1,showParticles:true});
-   if(spec.knockback){const resist=ArmorEngine.getKnockbackResistance(t);if(resist>=1)t.clearVelocity();else{const d=unit({x:t.location.x-p.location.x,y:0,z:t.location.z-p.location.z});if(d)t.applyKnockback(d.x*(1-resist),d.z*(1-resist),spec.knockback*(1-resist)*scale,(q.kind==='axe'?.2:.35)*(1-resist));}}
+   if(spec.knockback){const resist=ArmorEngine.getKnockbackResistance(t);if(resist>=1)t.clearVelocity();else{const d=unit({x:t.location.x-p.location.x,y:0,z:t.location.z-p.location.z});if(d)applyKnockback2D(t,d.x,d.z,spec.knockback*(1-resist)*scale,(q.kind==='axe'?.2:.35)*(1-resist));}}
    if(spec.bleed&&this.legacyBleeds.size<512)this.legacyBleeds.set(p.id+'|'+t.id,{packet:q,next:system.currentTick+20,remaining:3});
   }catch{}
  }
@@ -207,7 +208,7 @@ export class LocalMeleeTechniques {
    const sneak=!!p.isSneaking;
    if(sneak&&!s.sneaking){if(now-s.lastSneak<=7)this.startRoll(s);s.lastSneak=now;s.guardStart=now;}
    s.sneaking=sneak;s.guard=sneak&&now>=s.rollUntil&&now>=s.attackUntil&&s.staggerMs<=Date.now();
-   if(now<s.rollUntil){if(!this.rollClear(p,s.rollDirection)){s.rollUntil=now;s.dodgeUntil=now;}else try{p.applyKnockback(s.rollDirection.x,s.rollDirection.z,.28,0);}catch{s.rollUntil=now;s.dodgeUntil=now;}}
+   if(now<s.rollUntil){if(!this.rollClear(p,s.rollDirection)){s.rollUntil=now;s.dodgeUntil=now;}else try{applyKnockback2D(p,s.rollDirection.x,s.rollDirection.z,.28,0);}catch{s.rollUntil=now;s.dodgeUntil=now;}}
    if(s.rollUntil>=0&&now>=s.rollUntil){clearRollVisual(p);s.rollUntil=-1;}
    if(s.staggerMs<=Date.now()){try{p.removeTag('tg_melee_staggered');}catch{}if(s.poise<=0)s.poise=1;}
    if(now-s.lastRegen>=20){s.lastRegen=now;if(now-s.lastHit>=40)s.poise=Math.min(5,s.poise+1);this.persist(s);}

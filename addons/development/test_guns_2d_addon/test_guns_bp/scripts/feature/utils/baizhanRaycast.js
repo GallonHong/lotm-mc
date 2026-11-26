@@ -1,4 +1,4 @@
-import { BAIZHAN, traceCover, unit, point, distance } from '../../data/baizhan.js';
+import { BAIZHAN, PASSABLE_PLANTS, traceCover, unit, point, distance } from '../../data/baizhan.js';
 
 function valid(entity) {
  try { return typeof entity?.isValid === 'function' ? entity.isValid() : entity?.isValid === true; }
@@ -47,7 +47,7 @@ export function resolveBaizhanRay({ dimension, shooterId, head, origin, directio
   return { origin, direction, trace, end: origin, target: undefined, contact: false };
  }
 
- const sight = traceCover(dimension, head, direction, BAIZHAN.range, maxBlocks);
+ const sight = traceCover(dimension, head, direction, BAIZHAN.range, maxBlocks, PASSABLE_PLANTS);
  const sightHit = firstHit(dimension, shooterId, head, direction, sight);
  const aim = sightHit ? point(head, direction, sightHit.distance) : sight.end;
  const offset = { x: aim.x - origin.x, y: aim.y - origin.y, z: aim.z - origin.z };
@@ -63,14 +63,14 @@ export function resolveBaizhanRay({ dimension, shooterId, head, origin, directio
   // again in case a block was placed around the gun after deployment.
   if (mounted) {
    const connection = { x: origin.x - head.x, y: origin.y - head.y, z: origin.z - head.z };
-   const cover = traceCover(dimension, head, unit(connection) || direction, distance(head, origin), 0);
+   const cover = traceCover(dimension, head, unit(connection) || direction, distance(head, origin), 0, PASSABLE_PLANTS);
    if (cover.blocked) return { origin: head, direction, trace: cover, end: cover.end, target: undefined, contact: false };
   }
   return { origin: head, direction, trace: sight, end: aim, target: sightHit.entity, contact: true };
  }
 
  const barrelDirection = unit(offset) || direction;
- const trace = traceCover(dimension, origin, barrelDirection, BAIZHAN.range, maxBlocks);
+ const trace = traceCover(dimension, origin, barrelDirection, BAIZHAN.range, maxBlocks, PASSABLE_PLANTS);
  const barrelHit = firstHit(dimension, shooterId, origin, barrelDirection, trace);
  const aimDistance = distance(origin, aim);
 

@@ -17,7 +17,7 @@ function attackerPlayer(damageSource) {
 function resetHealth(target) {
  system.run(() => {
   try {
-   if (!target.isValid()) return;
+   if (!target.isValid) return;
    const health = target.getComponent("minecraft:health");
    if (health) health.setCurrentValue(health.effectiveMax ?? health.defaultValue ?? 1000000);
   } catch {}

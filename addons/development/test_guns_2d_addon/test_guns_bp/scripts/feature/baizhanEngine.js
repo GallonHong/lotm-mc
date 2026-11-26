@@ -6,9 +6,9 @@ import { world, system, EquipmentSlot, ScriptEventSource } from '@minecraft/serv
 import { BAIZHAN, chooseRound, unit, point, distance, machineDamageMultiplier } from '../data/baizhan.js';
 import { intrinsicBlastReduction } from '../data/droneArmor.js';
 import { getHeldGun, getCurrentAmmo, setCurrentAmmo } from './utils/gunUtils.js';
-import { pvpCanAttack } from './utils/pvpRules.js';
+import { pvpCanAttack, hasInfinitePvpReserve } from './utils/pvpRules.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
-import { consumeAmmoFromInventory, countAmmoInInventory } from './utils/inventoryUtils.js';
+import { consumeAmmoFromInventory, countAmmoInInventory, isCreativePlayer } from './utils/inventoryUtils.js';
 import { getMuzzle, clipSegment } from './utils/muzzleUtils.js';
 import { resolveBaizhanRay } from './utils/baizhanRaycast.js';
 import { drawBaizhanTracer } from './baizhanFeedback.js';
@@ -24,7 +24,7 @@ const SESSION_PREFIX = 'tg_baizhan_session:';
 function sharedIdentity(item,token){
  try{const markers=(item?.getLore?.()||[]).filter(line=>line.startsWith(SHARED_ID_PREFIX));return markers.length===1&&markers[0]===SHARED_ID_PREFIX+token;}catch{return false;}
 }
-function valid(entity) { try { return typeof entity?.isValid === 'function' ? entity.isValid() : entity?.isValid === true; } catch { return false; } }
+function valid(entity) { try { return typeof entity?.isValid === 'function' ? entity.isValid : entity?.isValid === true; } catch { return false; } }
 function alive(entity) { try { return valid(entity) && entity.getComponent('minecraft:health')?.currentValue > 0; } catch { return false; } }
 function body(entity) { try { return entity.getHeadLocation(); } catch { return { ...entity.location, y: entity.location.y + 0.8 }; } }
 function canOperate(player) {
@@ -255,14 +255,24 @@ export class BaizhanEngine {
   }catch{this.guardHint(state,'raycast');return;}
   const {trace,end,target,contact}=resolved;
   origin=resolved.origin;direction=resolved.direction;
-  // Reserve exactly once, before emission. Mount never reads or changes the
-  // loaded magazine; creative/PvP helpers intentionally use virtual reserve.
-  if((mounted?countAmmoInInventory(player,BAIZHAN.ammoId):getCurrentAmmo(player,gun))<1) {
+  // Reserve exactly once, before emission. Mount draws from opened 100-round belt reserve first;
+  // creative/PvP helpers intentionally use virtual reserve without consuming inventory boxes.
+  const freeMounted = isCreativePlayer(player) || hasInfinitePvpReserve(player);
+  const MOUNT_BELT_PROP = 'tg_baizhan_mounted_belt_rounds';
+  const mountedBeltRounds = mounted && !freeMounted ? Math.max(0, Math.floor(Number(player.getDynamicProperty?.(MOUNT_BELT_PROP) || 0))) : 0;
+  if((mounted?(freeMounted?9999:(mountedBeltRounds>0?mountedBeltRounds:countAmmoInInventory(player,BAIZHAN.ammoId))):getCurrentAmmo(player,gun))<1) {
    this.stop(player);if(!mounted)ReloadManager.startReload(player,gun);else tell(player,'背包没有机枪弹药。');return;
   }
   if(!BaizhanWear.reserve(player,state.token)){this.stop(player);return;}
   if(mounted) {
-   if(consumeAmmoFromInventory(player,BAIZHAN.ammoId,1)!==1){BaizhanWear.cancelReservation(player,state.token);this.stop(player);tell(player,'背包没有机枪弹药。');return;}
+   if(!freeMounted) {
+    let rounds = mountedBeltRounds;
+    if(rounds<=0) {
+     if(consumeAmmoFromInventory(player,BAIZHAN.ammoId,1)!==1){BaizhanWear.cancelReservation(player,state.token);this.stop(player);tell(player,'背包没有机枪弹药。');return;}
+     rounds = 100;
+    }
+    try { player.setDynamicProperty?.(MOUNT_BELT_PROP, rounds - 1); } catch {}
+   }
   } else {
    const ammo=getCurrentAmmo(player,gun);
    if(ammo<1){BaizhanWear.cancelReservation(player,state.token);this.stop(player);ReloadManager.startReload(player,gun);return;}

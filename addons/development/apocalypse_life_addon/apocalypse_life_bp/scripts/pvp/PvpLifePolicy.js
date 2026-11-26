@@ -18,7 +18,7 @@ export function weeklyRoom(entity) {
 }
 function live(entity) {
  try {
-  if (!entity || (typeof entity.isValid === "function" ? !entity.isValid() : entity.isValid === false)) return false;
+  if (!entity || (typeof entity.isValid === "function" ? !entity.isValid : entity.isValid === false)) return false;
   return (entity.getComponent?.("minecraft:health")?.currentValue ?? 1) > 0;
  } catch { return false; }
 }

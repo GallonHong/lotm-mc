@@ -21,7 +21,7 @@ export class DroneGarageManager {
   * 获取玩家无人机机库数据
   */
  static getHangarData(player) {
-  if (!player || !player.isValid()) return { currentDrone: null, drones: {} };
+  if (!player || !player.isValid) return { currentDrone: null, drones: {} };
   try {
    const raw = player.getDynamicProperty(HANGAR_PROP_KEY);
    if (typeof raw === "string" && raw.startsWith("{")) {
@@ -38,7 +38,7 @@ export class DroneGarageManager {
   * 保存玩家机库数据
   */
  static saveHangarData(player, data) {
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   try {
    player.setDynamicProperty(HANGAR_PROP_KEY, JSON.stringify(data));
    return true;
@@ -53,7 +53,7 @@ export class DroneGarageManager {
   */
  static bindDroneFromItem(player, item, droneId) {
   if (locked(player, true)) return false;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
   const config = DRONE_REGISTRY[droneId];
   if (!config) {
    player.sendMessage("§c[战术机库] 未知的无人机机型数据！");
@@ -108,7 +108,7 @@ export class DroneGarageManager {
   player.sendMessage(`§e机身耐久: §f${config.maxDurability}/${config.maxDurability} §e│ 满电储量: §f100%`);
   player.sendMessage(`§6可在指南针便携终端【战术无人机】中随时启动伴飞。`);
   player.sendMessage("§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.4");
+  player.runCommand("playsound random.levelup @s ~~~ 0.8 1.4");
  }
 
  /**
@@ -116,7 +116,7 @@ export class DroneGarageManager {
   */
  static summonDrone(player, droneId) {
   if (locked(player, true)) return false;
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   const config = DRONE_REGISTRY[droneId];
   if (!config) return false;
 
@@ -185,7 +185,7 @@ export class DroneGarageManager {
    this.lastAlertedFuelDecile.set(player.id, Math.floor(latestData.fuel / 10) * 10);
 
    player.sendMessage(`§a[战术机载网络] ${config.tier.color}${config.name} §a已成功部署起飞，进入自动巡航伴飞状态！`);
-   player.runCommandAsync("playsound makercamp_dr.drone.summon @a ~~~ 0.8 1.0");
+   player.runCommand("playsound makercamp_dr.drone.summon @a ~~~ 0.8 1.0");
    return true;
   } catch (e) {
    console.error(`[DroneGarageManager] Spawn error: ${e}`);
@@ -198,14 +198,14 @@ export class DroneGarageManager {
   * 召回场上的无人机进入机库
   */
  static recallDrone(player, showMsg = true) {
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   if (!DroneClass.getActiveDrone(player.id) && !this.restoreCargoDrone(player, showMsg)) return false;
   const active = DroneClass.getActiveDrone(player.id);
   if (active) {
    try {
     if (active.removedByRecall) {
      DroneCargoGuard.clear(player.id, active.entityId);
-    } else if (active.entity?.isValid()) {
+    } else if (active.entity?.isValid) {
      // Cargo moves as original stacks into empty player slots; on insufficient
      // space or failed save we retain the original entity, never delete cargo.
      DroneCargoGuard.unloadToOwner(player, active.entity);
@@ -230,7 +230,7 @@ export class DroneGarageManager {
   DroneClass.unregisterActiveDrone(player.id);
   if (showMsg) {
    player.sendMessage("§6[战术机载网络] 无人机已安全返航进入机库待机。");
-   player.runCommandAsync("playsound makercamp_dr.drone.standby_start @s ~~~ 0.8 1.0");
+   player.runCommand("playsound makercamp_dr.drone.standby_start @s ~~~ 0.8 1.0");
   }
   return true;
  }
@@ -238,7 +238,7 @@ export class DroneGarageManager {
  // Reconnect/reload attaches only the saved entity ID owned by this player.
  // Missing/unloaded entities fail closed instead of duplicating a cargo hold.
  static restoreCargoDrone(player, notify = false) {
-  if (!player?.isValid() || locked(player)) return false;
+  if (!player?.isValid || locked(player)) return false;
   try {
    const initialHangar = this.getHangarData(player);
    DroneCargoGuard.adoptLegacy(player, initialHangar.drones.camel);
@@ -268,7 +268,7 @@ export class DroneGarageManager {
   */
  static refuelDrone(player, droneId, method = "gold") {
   if (weeklyLocked(player) && method !== "jerrycan") { player.sendMessage("§e周本内只能使用自带汽油桶补给，不能金币充值。"); return false; }
-  if (locked(player, true) || !player || !player.isValid()) return false;
+  if (locked(player, true) || !player || !player.isValid) return false;
   const hangar = this.getHangarData(player), drone = hangar.drones[droneId];
   if (!drone) return false;
   const active = DroneClass.getActiveDrone(player.id);
@@ -317,7 +317,7 @@ export class DroneGarageManager {
   }
   this.lastAlertedFuelDecile.set(player.id, 100);
   player.sendMessage("§a[战术机库] 成功加注！无人机燃油已恢复至100%。");
-  player.runCommandAsync("playsound random.pop @s ~~~ 0.8 1.5");
+  player.runCommand("playsound random.pop @s ~~~ 0.8 1.5");
   return true;
  }
 
@@ -327,7 +327,7 @@ export class DroneGarageManager {
  static upgradeDrone(player, droneId, statType) {
   if (weeklyLocked(player)) { player.sendMessage("§e周本内不能金币改装，请先退出周本。"); return false; }
   if (locked(player, true)) return false;
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   const hangar = this.getHangarData(player);
   const drone = hangar.drones[droneId];
   if (!drone) return false;
@@ -373,7 +373,7 @@ export class DroneGarageManager {
 
   const statNames = { hp: "机体装甲(血量)", atk: "武器火控(攻击力)", skill: "超频芯片(技能增幅)" };
   player.sendMessage(`§a[战术改装] ${statNames[statType]} 成功升级至 §eLV${drone[key]}§a！性能已即时生效。`);
-  player.runCommandAsync("playsound random.anvil_use @s ~~~ 0.7 1.2");
+  player.runCommand("playsound random.anvil_use @s ~~~ 0.7 1.2");
   return true;
  }
 
@@ -382,7 +382,7 @@ export class DroneGarageManager {
   */
  static cleanScrappedDrone(player, droneId) {
   if (locked(player, true)) return false;
-  if (!player || !player.isValid()) return false;
+  if (!player || !player.isValid) return false;
   const hangar = this.getHangarData(player);
   const drone = hangar.drones[droneId];
   if (!drone) return false;
@@ -412,7 +412,7 @@ export class DroneGarageManager {
   player.sendMessage("§f机库机位已腾空，回收获得: §6废金属 x2§f（蓝图与核心芯片已随损毁蒸发）。");
   player.sendMessage("§6可在全球商店或幸运抽奖中获取新蓝图与芯片重新装配。");
   player.sendMessage("§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  player.runCommandAsync("playsound random.break @s ~~~ 0.8 1.0");
+  player.runCommand("playsound random.break @s ~~~ 0.8 1.0");
   return true;
  }
 
@@ -429,12 +429,12 @@ export class DroneGarageManager {
     durability: Math.max(0, runtime.durability - 70), fuel: runtime.fuel };
    world.setDynamicProperty(`pvp:drone_crash:${ownerId}`, JSON.stringify(pending));
    const player = world.getAllPlayers().find(p => p.id === ownerId);
-   if (player?.isValid()) this.recoverPvpCrash(player);
+   if (player?.isValid) this.recoverPvpCrash(player);
    DroneClass.unregisterActiveDrone(ownerId);
    return;
   }
   const player = world.getAllPlayers().find(p => p.id === ownerId);
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const hangar = this.getHangarData(player);
   const drone = hangar.drones[droneId];
@@ -481,7 +481,7 @@ export class DroneGarageManager {
  }
 
  static notifyFuelDecile(player, currentFuel) {
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
   const currentDecile = Math.floor(currentFuel / 10) * 10;
   const lastDecile = this.lastAlertedFuelDecile.get(player.id) ?? 100;
 
@@ -492,10 +492,10 @@ export class DroneGarageManager {
     player.sendMessage(`§b[战术机载网络] 机载能量已降至 §f${currentDecile}% §b│ 伴飞巡航正常`);
    } else if (currentDecile >= 20) {
     player.sendMessage(`§e[战术机载网络] 机载能量降至 §f${currentDecile}% §e│ 建议适时返航或加注燃油`);
-    player.runCommandAsync("playsound random.pop @s ~~~ 0.6 1.2");
+    player.runCommand("playsound random.pop @s ~~~ 0.6 1.2");
    } else if (currentDecile === 10) {
     player.sendMessage(`§c[战术机载网络] 机载能量严重告急 (10%) │ 即将进入低功耗强制休眠！`);
-    player.runCommandAsync("playsound random.orb @s ~~~ 0.8 0.6");
+    player.runCommand("playsound random.orb @s ~~~ 0.8 0.6");
    } else if (currentDecile <= 0) {
     player.sendMessage(`§c[战术机载网络] 机载能量耗尽，无人机已紧急迫降并收拢！`);
     this.recallDrone(player, false);

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.bonk.mole": {
+      "initial_state": "up",
+      "states": {
+        "up": {
+          "animations": ["spawn"],
+          "transitions": [
+            { "bonk_normal": "query.property('vol_arcade:state') == 2 && query.property('vol_arcade:mole_type') == 0" },
+            { "bonk_gold": "query.property('vol_arcade:state') == 2 && query.property('vol_arcade:mole_type') == 1" },
+            { "bonk_angry": "query.property('vol_arcade:state') == 2 && query.property('vol_arcade:mole_type') == 2" },
+            { "fail": "query.property('vol_arcade:state') == 3" }
+          ]
+        },
+        "bonk_normal": { "animations": ["bonk"] },
+        "bonk_gold": { "animations": ["bonk_gold"] },
+        "bonk_angry": { "animations": ["bonk_angry"] },
+        "fail": { "animations": ["despawn"] }
+      }
+    }
+  }
+}

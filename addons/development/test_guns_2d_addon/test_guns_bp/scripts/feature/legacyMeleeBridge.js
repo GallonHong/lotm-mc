@@ -8,7 +8,7 @@ export class LegacyMeleeBridge {
   try{
    const authority=combatAuthority();if(authority==='blocked')return false;
    const item=player.getComponent('minecraft:equippable')?.getEquipment('Mainhand');
-   if(!item||!target?.isValid())return false;
+   if(!item||!target?.isValid)return false;
    const packet={nonce:`legacy_${system.currentTick}_${++this.serial}`,issuedTick:system.currentTick,
     shooterId:player.id,targetId:target.id,typeId:item.typeId,selectedSlot:player.selectedSlotIndex,
     sourceContext:JSON.stringify([player.dimension.id,player.getTags().filter(t=>t.startsWith('pvp:')||t.startsWith('sapi_team_')||t.startsWith('apoc')).sort()]),

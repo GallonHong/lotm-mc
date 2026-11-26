@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:ball_drop_bucket",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "vol_arcade:speed": { "type": "float", "range": [0.1, 8.0], "default": 1.0, "client_sync": true },
+        "vol_arcade:filled": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:damage_sensor": { "triggers": [{ "deals_damage": "no" }] },
+      "minecraft:type_family": { "family": ["inv"] },
+      "minecraft:collision_box": { "width": 0.0, "height": 0.0 },
+      "minecraft:health": { "value": 100, "max": 100 },
+      "minecraft:physics": { "has_collision": false, "has_gravity": false },
+      "minecraft:knockback_resistance": { "value": 1 }
+    }
+  }
+}

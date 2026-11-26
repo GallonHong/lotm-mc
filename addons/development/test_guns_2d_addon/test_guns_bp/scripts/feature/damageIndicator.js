@@ -87,7 +87,7 @@ export class DamageIndicator {
    const after = target.getComponent('minecraft:health')?.currentValue;
    // Invalid/dead/unreadable targets, absorption-only damage and downing are
    // not guessed. Native event data can still display these accurately.
-   if (applied && target.isValid() && Number.isFinite(before) && Number.isFinite(after) && after >= 0 && before > after &&
+   if (applied && target.isValid && Number.isFinite(before) && Number.isFinite(after) && after >= 0 && before > after &&
        !target.hasTag?.('pvp:downed') && !target.hasTag?.('apoc:downed') && !target.hasTag?.('apoc_downed')) {
     const record = this.pending.get(nonce);
     feedback = { shooterId: shooter.id, targetId: target.id, dimension: record?.dimension.id,

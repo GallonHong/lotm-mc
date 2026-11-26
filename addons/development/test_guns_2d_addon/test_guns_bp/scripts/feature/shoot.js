@@ -45,7 +45,7 @@ export class ShootManager {
   try {
    const item = player.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Mainhand);
    const health = player.getComponent('minecraft:health');
-   valid = player.isValid() && (!health || health.currentValue > 0) &&
+   valid = player.isValid && (!health || health.currentValue > 0) &&
     item?.typeId === hold.gunId && gun?.id === hold.gunId &&
     player.selectedSlotIndex === hold.slot && system.currentTick <= hold.deadline;
   } catch {}
@@ -112,7 +112,7 @@ export class ShootManager {
  static playerShotCounts = new Map();
 
  static deductDurability(player, gun) {
-  if (!player || !player.isValid() || !gun) return;
+  if (!player || !player.isValid || !gun) return;
   try {
    const equippable = player.getComponent('minecraft:equippable');
    if (!equippable) return;

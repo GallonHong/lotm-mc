@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:dance_arrow",
+      "geometry": { "default": "geometry.vol_arcade.dance.arrow" },
+      "textures": { "default": "textures/volcano/arcade/entity/dance/dance_main" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.default"],
+      "animations": {
+        "spawn": "animation.vol_arcade.dance.arrow.spawn",
+        "noted": "animation.vol_arcade.dance.arrow.noted"
+      },
+      "scripts": {
+        "animate": [
+          { "spawn": "!query.property('vol_arcade:noted')" },
+          { "noted": "query.property('vol_arcade:noted')" }
+        ]
+      }
+    }
+  }
+}

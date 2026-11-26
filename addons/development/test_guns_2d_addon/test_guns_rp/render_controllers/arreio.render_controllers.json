@@ -1,0 +1,71 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.octo.arreio": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "query.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.octo.fp": {
+   "geometry": "Geometry.octo_fp",
+   "materials": [
+    {
+     "*": "Material.octo"
+    }
+   ],
+   "textures": [
+    "Texture.octo"
+   ]
+  },
+  "controller.render.octo.mundo": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.octo.casaco": {
+   "geometry": "Geometry.casaco",
+   "materials": [
+    {
+     "*": "query.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.casaco",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.octo.calca": {
+   "arrays": {
+    "textures": {
+     "Array.calca": [
+      "Texture.default",
+      "Texture.pants"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "query.is_enchanted ? Material.enchanted : Material.default"
+    }
+   ],
+   "textures": [
+    "Array.calca[v.ock_c]",
+    "Texture.enchanted"
+   ]
+  }
+ }
+}

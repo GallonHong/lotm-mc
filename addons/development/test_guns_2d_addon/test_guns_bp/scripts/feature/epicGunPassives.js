@@ -5,7 +5,7 @@ import { isProtectedTeammate } from './utils/teamRules.js';
 import { isPvpParticipant, isPvpDowned, pvpCanAttack, pvpMatch } from './utils/pvpRules.js';
 
 const EPIC_IDS = new Set([EPIC_GUNS.scar, EPIC_GUNS.relay, EPIC_GUNS.finale]);
-function valid(entity) { try { return !!entity?.isValid(); } catch { return false; } }
+function valid(entity) { try { return !!entity?.isValid; } catch { return false; } }
 function health(entity) {
  try {
   const hp = entity?.getComponent('minecraft:health');

@@ -5,7 +5,7 @@ import { DamageHandler } from './damageHandler.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
 import { combatAuthority } from './utils/combatAuthority.js';
 
-const living=e=>{try{return e?.isValid()&&e.getComponent('minecraft:health')?.currentValue>0;}catch{return false;}};
+const living=e=>{try{return e?.isValid&&e.getComponent('minecraft:health')?.currentValue>0;}catch{return false;}};
 const body=e=>{try{return e.getHeadLocation();}catch{return {...e.location,y:e.location.y+0.8};}};
 const finite=p=>p&&['x','y','z'].every(a=>Number.isFinite(p[a]));
 export function inLocalFlameCone(origin,direction,target){

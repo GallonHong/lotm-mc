@@ -95,10 +95,22 @@ export class ReloadManager {
 
   const currentAmmo = getCurrentAmmo(player, gun);
   const needAmmo = gun.maxAmmo - currentAmmo;
-  const consumed = consumeAmmoFromInventory(player, gun.ammoTypeId, needAmmo);
+  const isCreative = isCreativePlayer(player) || hasInfinitePvpReserve(player);
+  let newAmmo = currentAmmo;
 
-  const newAmmo = currentAmmo + consumed;
-  setCurrentAmmo(player, gun, newAmmo);
+  if (needAmmo > 0) {
+   if (isCreative) {
+    newAmmo = gun.maxAmmo;
+   } else if (gun.ammoTypeId === 'test_gun:ammo_belt_100') {
+    // 重机枪单链箱一箱即可直接补满整个重机枪弹匣
+    const consumedBoxes = consumeAmmoFromInventory(player, gun.ammoTypeId, 1);
+    if (consumedBoxes >= 1) newAmmo = gun.maxAmmo;
+   } else {
+    const consumed = consumeAmmoFromInventory(player, gun.ammoTypeId, needAmmo);
+    newAmmo = Math.min(gun.maxAmmo, currentAmmo + consumed);
+   }
+   setCurrentAmmo(player, gun, newAmmo);
+  }
 
   showAmmoHUD(player, gun, newAmmo);
   updateActionBar(player, `§a[换弹完成]§r§6[${gun.name}]§r(§e${newAmmo}/${gun.maxAmmo}§r)`);

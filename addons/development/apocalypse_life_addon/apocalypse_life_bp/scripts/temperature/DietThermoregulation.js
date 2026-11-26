@@ -24,7 +24,7 @@ export class DietThermoregulation {
   * 处理具体食物与饮品的体温调节
   */
  static handleConsumption(player, typeId) {
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const cleanType = typeId.replace(/^[^:]+:/, "");
   const currentData = this.getBuffData(player);
@@ -34,7 +34,7 @@ export class DietThermoregulation {
    currentData.warmingTicks = Math.max(currentData.warmingTicks, 20 * 180); // 3 分钟御寒 Buff
    currentData.tempOffset += 15;
    player.sendMessage("§6【暖流驱寒】烈酒入喉！全身血液沸腾，获得 3 分钟【暖身御寒】状态，抵御严寒侵袭。");
-   try { player.runCommandAsync("playsound random.burp @s ~~~ 0.8 1.1"); } catch {}
+   try { player.runCommand("playsound random.burp @s ~~~ 0.8 1.1"); } catch {}
    this.setBuffData(player, currentData);
    return;
   }
@@ -43,7 +43,7 @@ export class DietThermoregulation {
    currentData.warmingTicks = Math.max(currentData.warmingTicks, 20 * 120); // 2 分钟御寒
    currentData.tempOffset += 10;
    player.sendMessage("§e【热汤暖胃】热气腾腾的泡面下肚，寒意尽散！体温上升并持续御寒 2 分钟。");
-   try { player.runCommandAsync("playsound random.burp @s ~~~ 0.8 1.2"); } catch {}
+   try { player.runCommand("playsound random.burp @s ~~~ 0.8 1.2"); } catch {}
    this.setBuffData(player, currentData);
    return;
   }
@@ -68,7 +68,7 @@ export class DietThermoregulation {
    currentData.coolingTicks = Math.max(currentData.coolingTicks, 20 * 180); // 3 分钟消暑
    currentData.tempOffset -= 15;
    player.sendMessage("§b【冰爽消暑】畅饮冰镇百事可乐！燥热尽褪，获得 3 分钟【清凉消暑】状态，抵御高温酷暑。");
-   try { player.runCommandAsync("playsound random.burp @s ~~~ 0.8 1.3"); } catch {}
+   try { player.runCommand("playsound random.burp @s ~~~ 0.8 1.3"); } catch {}
    this.setBuffData(player, currentData);
    return;
   }
@@ -121,7 +121,7 @@ export class DietThermoregulation {
   * 每秒更新 Buff 衰减与体温偏移衰减
   */
  static updatePlayerBuffs(player) {
-  if (!player || !player.isValid()) return { hasWarming: false, hasCooling: false, tempOffset: 0 };
+  if (!player || !player.isValid) return { hasWarming: false, hasCooling: false, tempOffset: 0 };
 
   const data = this.getBuffData(player);
 

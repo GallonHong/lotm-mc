@@ -17,7 +17,7 @@ const CD_KEY='tg_liegui_skill_until', ITEM_KEY='tg_rail_identity', ID_PREFIX='RA
 const add=(a,b,s=1)=>({x:a.x+b.x*s,y:a.y+b.y*s,z:a.z+b.z*s});
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const body=e=>{try{return e.getHeadLocation();}catch{return add(e.location,{x:0,y:0.8,z:0});}};
-const valid=e=>{try{return (typeof e?.isValid==='function'?e.isValid():e?.isValid===true)&&e.getComponent('minecraft:health')?.currentValue>0;}catch{return false;}};
+const valid=e=>{try{return (typeof e?.isValid==='function'?e.isValid:e?.isValid===true)&&e.getComponent('minecraft:health')?.currentValue>0;}catch{return false;}};
 function tell(p,s){try{p.sendMessage(`§b[裂轨] §r${s}`);}catch{}}
 function particle(d,id,p){try{d.spawnParticle(id,p);}catch{}}
 function eligible(p,t){return valid(t)&&t.id!==p.id&&!isProtectedTeammate(p,t)&&!t.typeId.includes('hud')&&!t.typeId.includes('armor_stand')&&!['creative','spectator'].includes(t.getGameMode?.());}

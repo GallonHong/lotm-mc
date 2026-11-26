@@ -23,7 +23,7 @@ export class FoodManager {
   subscribeAfterEvent("itemCompleteUse", (event) => {
    const player = event.source;
    const item = event.itemStack;
-   if (!player || !player.isValid() || player.typeId !== "minecraft:player" || !item) return;
+   if (!player || !player.isValid || player.typeId !== "minecraft:player" || !item) return;
 
    if (!canPlayerAct(player)) return;
    const marked = item.getLore().some(line => line.startsWith("PVP_MATCH:"));

@@ -122,7 +122,7 @@ export class PvpLifeManager {
  }
 
  static requestSurrender(player, id) {
-  if (!player?.isValid() || player.typeId !== "minecraft:player" || !participant(player) || !player.hasTag("pvp:active") ||
+  if (!player?.isValid || player.typeId !== "minecraft:player" || !participant(player) || !player.hasTag("pvp:active") ||
    !player.hasTag("pvp:downed") || player.hasTag("pvp:downed_waiting") || player.hasTag("pvp:dead") || !id || matchId(player) !== id) return false;
   player.runCommand(`scriptevent pvp:surrender ${JSON.stringify({ matchId: id })}`);
   return true;
@@ -130,7 +130,7 @@ export class PvpLifeManager {
 
  static async showSurrenderMenu(player) {
   const id = matchId(player);
-  if (!player?.isValid() || !participant(player) || !player.hasTag("pvp:downed") || !player.hasTag("pvp:active") ||
+  if (!player?.isValid || !participant(player) || !player.hasTag("pvp:downed") || !player.hasTag("pvp:active") ||
    player.hasTag("pvp:dead") || player.hasTag("pvp:downed_waiting") || !id || this.surrenderMenus.has(player.id)) return;
   let hold = this.jumpHolds.get(player.id);
   if (!hold || hold.matchId !== id) {
@@ -169,7 +169,7 @@ export class PvpLifeManager {
   }
   DroneClass.exitManualControl(player);
   if (!ManualControlSession.recover(player)) { player.addTag("pvp:life_rejected"); return; }
-  if (drone && (!drone.entity?.isValid() || drone.crashHandled || drone.entity.getComponent("minecraft:health")?.currentValue <= 0)) {
+  if (drone && (!drone.entity?.isValid || drone.crashHandled || drone.entity.getComponent("minecraft:health")?.currentValue <= 0)) {
    player.addTag("pvp:life_rejected"); return;
   }
   const state = { version: 1, matchId: id, status: "prepared", disabled: !drone,
@@ -186,7 +186,7 @@ export class PvpLifeManager {
   if (!state || state.matchId !== id || !player.hasTag("pvp:active")) return;
   const drone = DroneClass.getActiveDrone(player.id);
   if (!state.disabled && state.status === "prepared") {
-   if (drone?.entity?.isValid() && (drone.entityId || drone.entity.id) === state.entityId) {
+   if (drone?.entity?.isValid && (drone.entityId || drone.entity.id) === state.entityId) {
     drone.entity.teleport({ x: player.location.x, y: player.location.y + 2, z: player.location.z }, { dimension: player.dimension });
     this.syncEntityTags(player, drone.entity);
    } else {
@@ -224,7 +224,7 @@ export class PvpLifeManager {
  }
 
  static syncEntityTags(player, entity) {
-  if (!entity?.isValid()) return;
+  if (!entity?.isValid) return;
   for (const tag of entity.getTags().filter(t => t.startsWith("pvp:"))) entity.removeTag(tag);
   entity.addTag("pvp:participant"); entity.addTag("pvp:drone");
   entity.addTag(`pvp:match:${matchId(player)}`);
@@ -243,13 +243,13 @@ export class PvpLifeManager {
   DroneClass.exitManualControl(player);
   if (!ManualControlSession.recover(player)) throw new Error("manual recovery pending");
   if (active && !active.crashHandled) {
-   const hp = active.entity?.isValid() ? active.entity.getComponent("minecraft:health")?.currentValue : undefined;
-   if (!active.entity?.isValid() || (hp !== undefined && hp <= 0)) DroneClass.crashDrone(player.id, active);
+   const hp = active.entity?.isValid ? active.entity.getComponent("minecraft:health")?.currentValue : undefined;
+   if (!active.entity?.isValid || (hp !== undefined && hp <= 0)) DroneClass.crashDrone(player.id, active);
    else { this.persistDrone(player, active); DroneGarageManager.recallDrone(player, false); }
   }
   // On reload the runtime map is gone but the real entity may still be loaded.
   const orphan = state.entityId ? world.getEntity(state.entityId) : undefined;
-  if (orphan?.isValid()) orphan.remove();
+  if (orphan?.isValid) orphan.remove();
  }
 
  static finish(player, id) {

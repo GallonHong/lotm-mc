@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:memory_starter",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:interact": { "interactions": [{ "swing": true }] },
+      "minecraft:damage_sensor": { "triggers": [{ "deals_damage": "no" }] },
+      "minecraft:type_family": { "family": ["inv"] },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [{ "height": 2.0, "width": 2.5, "pivot": [0.0, 1.0, 0.0] }]
+      },
+      "minecraft:collision_box": { "width": 0.0, "height": 0.0 },
+      "minecraft:health": { "value": 100, "max": 100 },
+      "minecraft:physics": { "has_collision": false, "has_gravity": false },
+      "minecraft:knockback_resistance": { "value": 1 }
+    }
+  }
+}

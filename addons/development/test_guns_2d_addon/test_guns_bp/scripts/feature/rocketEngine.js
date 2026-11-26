@@ -12,7 +12,7 @@ export class RocketEngine {
 
  static launchRocket(player, gun) {
   if (!pvpCanAttack(player)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   try {
    const dim = player.dimension;
@@ -119,7 +119,7 @@ export class RocketEngine {
      if (entityHits && entityHits.length > 0) {
       for (const hit of entityHits) {
        const ent = hit.entity;
-       if (!ent || !ent.isValid() || ent.id === r.shooterId) continue;
+       if (!ent || !ent.isValid || ent.id === r.shooterId) continue;
        if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
 
        hasCollided = true;
@@ -229,14 +229,14 @@ export class RocketEngine {
    if (!isPvpParticipant(shooter) && !dim.getEntities({ location: validLoc, maxDistance: 16 }).some(isPvpParticipant)) dim.createExplosion(validLoc, 3.2, {
     breaksBlocks: true,
     causesFire: true,
-    source: (shooter && shooter.isValid()) ? shooter : undefined
+    source: (shooter && shooter.isValid) ? shooter : undefined
    });
   } catch (err) {
    console.warn('createExplosion error:', err);
   }
 
   // 4. 单体直接命中高额穿甲杀伤
-  if (directHitEntity && directHitEntity.isValid()) {
+  if (directHitEntity && directHitEntity.isValid) {
    DamageHandler.handleHit(null, shooter, directHitEntity, gun, validLoc);
   }
 
@@ -251,7 +251,7 @@ export class RocketEngine {
    });
 
    for (const ent of nearby) {
-    if (!ent || !ent.isValid()) continue;
+    if (!ent || !ent.isValid) continue;
     if (shooter && ent.id === shooter.id) continue;
     if (directHitEntity && ent.id === directHitEntity.id) continue;
     if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
@@ -279,7 +279,7 @@ export class RocketEngine {
     try {
      EquipmentWear.apply(ent, finalDmg, {
       cause: EntityDamageCause.override,
-      damagingEntity: (shooter && shooter.isValid()) ? shooter : undefined
+      damagingEntity: (shooter && shooter.isValid) ? shooter : undefined
      });
     } catch {
      // Do not retry a failed hit without its source/protection metadata.
@@ -292,13 +292,14 @@ export class RocketEngine {
      if (kbRes >= 1.0) {
       ent.clearVelocity();
       system.run(() => {
-       if (ent.isValid()) ent.clearVelocity();
+       if (ent.isValid) ent.clearVelocity();
       });
      } else {
       const remainingFactor = Math.max(0, 1.0 - kbRes);
       const kx = (el.x - validLoc.x) / (dist + 0.1);
       const kz = (el.z - validLoc.z) / (dist + 0.1);
-      ent.applyKnockback(kx * 1.5 * remainingFactor, kz * 1.5 * remainingFactor, 1.2 * remainingFactor, 0.6 * remainingFactor);
+      const kl = Math.hypot(kx, kz);
+      if (kl > 1e-6) ent.applyKnockback({ x: (kx / kl) * 1.2 * remainingFactor, z: (kz / kl) * 1.2 * remainingFactor }, 0.6 * remainingFactor);
      }
     } catch {}
 

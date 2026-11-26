@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:bonk_main",
+      "geometry": { "default": "geometry.vol_arcade.bonk.main" },
+      "textures": { "default": "textures/volcano/arcade/entity/bonk/bonk_main" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.default"],
+      "animations": {
+        "score": "animation.vol_arcade.core.screen.score",
+        "time_ctrl": "controller.animation.vol_arcade.bonk.time",
+        "time": "animation.vol_arcade.bonk.main.time"
+      },
+      "scripts": { "scale": "0.9", "animate": ["score", "time_ctrl"] }
+    }
+  }
+}

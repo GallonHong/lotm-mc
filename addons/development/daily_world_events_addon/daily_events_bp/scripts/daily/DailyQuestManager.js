@@ -178,6 +178,14 @@ export class DailyQuestManager {
   this.advance(player, quest => quest.type === "craft_group" && this.matchesTarget(quest, itemId), amount);
  }
 
+ static onArcadePlayed(player) {
+  this.advance(player, quest => quest.type === "arcade_play", 1, "游玩游乐机");
+ }
+
+ static onVendingBuy(player) {
+  this.advance(player, quest => quest.type === "vending_buy", 1, "贩卖机购物");
+ }
+
  static pollSales(player) {
   if (isPvpPlayer(player)) return false;
   const state = this.ensureState(player);

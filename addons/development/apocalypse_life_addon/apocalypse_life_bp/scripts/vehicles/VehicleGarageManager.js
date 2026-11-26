@@ -102,7 +102,7 @@ export class VehicleGarageManager {
 
   if (garage[entityType]) {
    player.sendMessage(`§e[车库提示] 您已绑定过【${meta.displayName}】！同一型号每位幸存者仅可绑定一辆。\n§f可在指南针便携终端中随时召唤与管理。`);
-   try { player.runCommandAsync("playsound note.bass @s ~~~ 0.8"); } catch {}
+   try { player.runCommand("playsound note.bass @s ~~~ 0.8"); } catch {}
    return;
   }
 
@@ -163,7 +163,7 @@ export class VehicleGarageManager {
   this.savePlayerGarage(player, garage);
 
   try {
-   player.runCommandAsync("playsound random.levelup @s ~~~ 0.9 1.3");
+   player.runCommand("playsound random.levelup @s ~~~ 0.9 1.3");
   } catch {}
 
   player.sendMessage(`§a━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
@@ -180,7 +180,7 @@ export class VehicleGarageManager {
   */
  static openGarageMenu(player) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const money = VehicleMenu.getPlayerMoney(player);
@@ -252,7 +252,7 @@ export class VehicleGarageManager {
   */
  static openVehicleControlPanel(player, typeId) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const v = garage[typeId];
@@ -305,7 +305,7 @@ export class VehicleGarageManager {
     form.button("§l§c无法召唤 (载具已损毁)\n§r§f请先在下方点击【维修载具】", "textures/ui/cancel");
     actions.push(() => {
      player.sendMessage("§c[车库系统] 该载具已严重损毁，无法启动引擎！请点击【维修载具】恢复耐久度。");
-     try { player.runCommandAsync("playsound note.bass @s ~~~ 0.8"); } catch {}
+     try { player.runCommand("playsound note.bass @s ~~~ 0.8"); } catch {}
      this.openVehicleControlPanel(player, typeId);
     });
    } else {
@@ -370,7 +370,7 @@ export class VehicleGarageManager {
   */
  static summonVehicle(player, typeId) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const v = garage[typeId];
@@ -378,7 +378,7 @@ export class VehicleGarageManager {
 
   if (v.durability <= 0) {
    player.sendMessage("§c[车库系统] 载具处于损毁状态，无法召唤！请先在菜单中进行维修。");
-   try { player.runCommandAsync("playsound note.bass @s ~~~ 0.8"); } catch {}
+   try { player.runCommand("playsound note.bass @s ~~~ 0.8"); } catch {}
    return;
   }
 
@@ -396,14 +396,14 @@ export class VehicleGarageManager {
     existingEntity = world.getEntity(v.entityId);
    } catch {}
 
-   if (existingEntity && existingEntity.isValid()) {
+   if (existingEntity && existingEntity.isValid) {
     try {
      existingEntity.teleport(spawnLoc, {
       dimension: player.dimension,
       rotation: player.getRotation()
      });
      player.sendMessage(`§a[车库系统] 已将您世界中的【${v.displayName}】重定位传送到您面前！`);
-     try { player.runCommandAsync("playsound random.pop @s ~~~ 0.8 1.2"); } catch {}
+     try { player.runCommand("playsound random.pop @s ~~~ 0.8 1.2"); } catch {}
      return;
     } catch (e) {
      console.warn(`[VehicleGarage] Teleport existing entity failed, will respawn: ${e}`);
@@ -450,7 +450,7 @@ export class VehicleGarageManager {
    this.savePlayerGarage(player, garage);
 
    player.sendMessage(`§a[车库系统] 成功召唤【${v.displayName}】！同一时间仅存在此一辆。`);
-   try { player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.4"); } catch {}
+   try { player.runCommand("playsound random.levelup @s ~~~ 0.8 1.4"); } catch {}
   } catch (e) {
    console.error(`[VehicleGarage] Summon error: ${e}`);
    player.sendMessage(`§c[车库系统] 召唤失败，请确认面前有足够空地放置载具。`);
@@ -465,7 +465,7 @@ export class VehicleGarageManager {
   */
  static recallVehicle(player, typeId, forceReset = false) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const v = garage[typeId];
@@ -478,7 +478,7 @@ export class VehicleGarageManager {
    } catch {}
   }
 
-  if (foundEntity && foundEntity.isValid()) {
+  if (foundEntity && foundEntity.isValid) {
    // 同步燃油
    try {
     v.fuel = Math.floor(FuelManager.getFuel(foundEntity));
@@ -503,7 +503,7 @@ export class VehicleGarageManager {
     const rideComp = foundEntity.getComponent("minecraft:rideable");
     if (rideComp) {
      for (const rider of rideComp.getRiders()) {
-      try { rider.runCommandAsync("dismount"); } catch {}
+      try { rider.runCommand("dismount"); } catch {}
      }
     }
    } catch {}
@@ -533,7 +533,7 @@ export class VehicleGarageManager {
   this.savePlayerGarage(player, garage);
 
   try {
-   player.runCommandAsync("playsound beacon.deactivate @s ~~~ 0.8 1.5");
+   player.runCommand("playsound beacon.deactivate @s ~~~ 0.8 1.5");
   } catch {}
 
   player.sendMessage(`§a[车库系统] 成功将【${v.displayName}】安全召回车库！状态与燃油已保存。`);
@@ -544,7 +544,7 @@ export class VehicleGarageManager {
   */
  static refuelVehicle(player, typeId) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const v = garage[typeId];
@@ -586,7 +586,7 @@ export class VehicleGarageManager {
    v.fuel = 100;
    this.syncEntityStatsIfSpawned(v);
    this.savePlayerGarage(player, garage);
-   try { player.runCommandAsync("playsound bucket.empty_water @a ~~~ 0.8 1.2"); } catch {}
+   try { player.runCommand("playsound bucket.empty_water @a ~~~ 0.8 1.2"); } catch {}
    player.sendMessage(`§a[加油成功] 消耗 1 桶汽油，已将【${v.displayName}】燃油注满 (100%)！获得空汽油桶。`);
    this.openVehicleControlPanel(player, typeId);
    return;
@@ -596,7 +596,7 @@ export class VehicleGarageManager {
   const money = VehicleMenu.getPlayerMoney(player);
   if (money < REFUEL_GOLD_COST) {
    player.sendMessage(`§c[加油失败] 背包中没有满装汽油桶，且金币不足！加满油需要 §e${REFUEL_GOLD_COST}§c金币，当前仅有 §e${money}§c金币。`);
-   try { player.runCommandAsync("playsound note.bass @s ~~~ 0.8"); } catch {}
+   try { player.runCommand("playsound note.bass @s ~~~ 0.8"); } catch {}
    this.openVehicleControlPanel(player, typeId);
    return;
   }
@@ -605,7 +605,7 @@ export class VehicleGarageManager {
    v.fuel = 100;
    this.syncEntityStatsIfSpawned(v);
    this.savePlayerGarage(player, garage);
-   try { player.runCommandAsync("playsound bucket.empty_water @a ~~~ 0.8 1.2"); } catch {}
+   try { player.runCommand("playsound bucket.empty_water @a ~~~ 0.8 1.2"); } catch {}
    player.sendMessage(`§a[加油成功] 消耗 §e${REFUEL_GOLD_COST}§a金币通过后勤部加注，已将【${v.displayName}】燃油注满 (100%)！`);
   } else {
    player.sendMessage(`§c[加油失败] 扣费异常，请重试。`);
@@ -618,7 +618,7 @@ export class VehicleGarageManager {
   */
  static repairVehicle(player, typeId, cost) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const v = garage[typeId];
@@ -633,7 +633,7 @@ export class VehicleGarageManager {
   const money = VehicleMenu.getPlayerMoney(player);
   if (money < cost) {
    player.sendMessage(`§c[维修失败] 金币不足！全面修缮【${v.displayName}】需要 §e${cost}§c金币，当前仅有 §e${money}§c金币。`);
-   try { player.runCommandAsync("playsound note.bass @s ~~~ 0.8"); } catch {}
+   try { player.runCommand("playsound note.bass @s ~~~ 0.8"); } catch {}
    this.openVehicleControlPanel(player, typeId);
    return;
   }
@@ -644,8 +644,8 @@ export class VehicleGarageManager {
    this.savePlayerGarage(player, garage);
 
    try {
-    player.runCommandAsync("playsound random.anvil_use @s ~~~ 0.8 1.2");
-    player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.4");
+    player.runCommand("playsound random.anvil_use @s ~~~ 0.8 1.2");
+    player.runCommand("playsound random.levelup @s ~~~ 0.8 1.4");
    } catch {}
 
    player.sendMessage(`§a━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
@@ -665,7 +665,7 @@ export class VehicleGarageManager {
   */
  static openUpgradeMenu(player, typeId) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const v = garage[typeId];
@@ -753,7 +753,7 @@ export class VehicleGarageManager {
   if (locked(player, true)) return;
   if (!nextConfig) {
    player.sendMessage("§e[改装提示] 该改装项目已升至最高等级！");
-   try { player.runCommandAsync("playsound note.bell @s ~~~ 0.5"); } catch {}
+   try { player.runCommand("playsound note.bell @s ~~~ 0.5"); } catch {}
    this.openUpgradeMenu(player, typeId);
    return;
   }
@@ -763,7 +763,7 @@ export class VehicleGarageManager {
 
   if (currentMoney < cost) {
    player.sendMessage(`§c[改装失败] 金币不足！升级【${title}】需要 §e${cost} 金币§c，当前仅有 §e${currentMoney} 金币。`);
-   try { player.runCommandAsync("playsound note.bass @s ~~~ 0.8"); } catch {}
+   try { player.runCommand("playsound note.bass @s ~~~ 0.8"); } catch {}
    this.openUpgradeMenu(player, typeId);
    return;
   }
@@ -776,7 +776,7 @@ export class VehicleGarageManager {
     this.savePlayerGarage(player, garage);
    }
    player.sendMessage(`§a[改装成功] 消耗 §e${cost} 金币§a，已将【${title}】成功升级至 Lv.${nextConfig.level}！`);
-   try { player.runCommandAsync("playsound random.levelup @s ~~~ 0.8 1.2"); } catch {}
+   try { player.runCommand("playsound random.levelup @s ~~~ 0.8 1.2"); } catch {}
   } else {
    player.sendMessage("§c[改装异常] 扣费失败，请重试。");
   }
@@ -788,7 +788,7 @@ export class VehicleGarageManager {
   */
  static openColorSelectMenu(player, typeId) {
   if (locked(player, true)) return;
-  if (!player || !player.isValid()) return;
+  if (!player || !player.isValid) return;
 
   const garage = this.getPlayerGarage(player);
   const v = garage[typeId];
@@ -820,7 +820,7 @@ export class VehicleGarageManager {
    this.savePlayerGarage(player, garage);
 
    player.sendMessage(`§a[涂装喷绘] 成功将车身喷涂更换为【${VC.VEHICLE_COLORS[chosenColor].name}】！`);
-   try { player.runCommandAsync("playsound random.orb @s ~~~ 0.8 1.2"); } catch {}
+   try { player.runCommand("playsound random.orb @s ~~~ 0.8 1.2"); } catch {}
    this.openUpgradeMenu(player, typeId);
   });
  }
@@ -832,7 +832,7 @@ export class VehicleGarageManager {
   if (!v || !v.isSpawned || !v.entityId) return;
   try {
    const ent = world.getEntity(v.entityId);
-   if (ent && ent.isValid()) {
+   if (ent && ent.isValid) {
     if (typeof v.maxSpeedLevel === "number") ent.setProperty("ab_ve:max_speed", v.maxSpeedLevel);
     if (typeof v.accelerationLevel === "number") ent.setProperty("ab_ve:acceleration", v.accelerationLevel);
     if (typeof v.specialLevel === "number") ent.setProperty("ab_ve:special", v.specialLevel);
@@ -878,7 +878,7 @@ export class VehicleGarageManager {
     owner.sendMessage(`§c车况耐久已归零（损毁状态），暂时无法再次召唤。`);
     owner.sendMessage(`§e请使用指南针打开【便携终端 -> 末日载具】，通过金币维修即可恢复出库！`);
     owner.sendMessage(`§c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-    try { owner.runCommandAsync("playsound random.explode @s ~~~ 1.5 0.7"); } catch {}
+    try { owner.runCommand("playsound random.explode @s ~~~ 1.5 0.7"); } catch {}
    }
   }
  }

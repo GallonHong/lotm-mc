@@ -1,0 +1,17 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.bonk.time": {
+      "initial_state": "stop",
+      "states": {
+        "stop": {
+          "transitions": [{ "start": "query.property('vol_arcade:started')" }]
+        },
+        "start": {
+          "animations": ["time"],
+          "transitions": [{ "stop": "!query.property('vol_arcade:started')" }]
+        }
+      }
+    }
+  }
+}

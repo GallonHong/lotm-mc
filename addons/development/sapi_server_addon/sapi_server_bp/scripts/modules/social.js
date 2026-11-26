@@ -8,6 +8,7 @@ import { EconomyManager } from "./economy.js";
 import { LandManager } from "./land.js";
 import { Integration } from "./integration.js";
 import { AuditManager } from "./audit.js";
+import { GuildWarManager } from "./guild_war.js";
 
 const TEAM_TAG_PREFIX = "sapi_team_";
 const TEAM_LEADER_TAG_PREFIX = "sapi_party_leader:";
@@ -82,14 +83,14 @@ export class SocialManager {
    `§e公会：§e${guild ? `[${guild.tag}] ${guild.name}` : "未加入"}`
   );
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add(`§l§c我的好友\n§r§8${onlineFriends}/${friends.length} 在线`, "textures/ui/FriendsIcon", () => this.openFriends(player, () => this.openSocialMenu(player, onBack)));
-  add(`§l§b在线玩家\n§r§8当前 ${world.getAllPlayers().length} 人在线`, "textures/ui/World", () => this.openOnlinePlayers(player, () => this.openSocialMenu(player, onBack)));
-  add(`§l§a我的队伍\n§r§8${team ? `${team.members.length}/${this.settings.teamMaxPlayers || 4} 人` : "尚未加入队伍"}`, "textures/ui/icon_multiplayer", () => this.openTeam(player, () => this.openSocialMenu(player, onBack)));
-  add(`§l§6公会\n§r§8${guild ? `[${guild.tag}] ${guild.name}` : "创建或申请加入公会"}`, "textures/ui/icon_steve", () => this.openGuild(player, () => this.openSocialMenu(player, onBack)));
+  add(`§l§c我的好友\n§r§8${onlineFriends}/${friends.length} 在线`, "textures/items/name_tag", () => this.openFriends(player, () => this.openSocialMenu(player, onBack)));
+  add(`§l§b在线玩家\n§r§8当前 ${world.getAllPlayers().length} 人在线`, "textures/items/compass_item", () => this.openOnlinePlayers(player, () => this.openSocialMenu(player, onBack)));
+  add(`§l§a我的队伍\n§r§8${team ? `${team.members.length}/${this.settings.teamMaxPlayers || 4} 人` : "尚未加入队伍"}`, "textures/items/iron_sword", () => this.openTeam(player, () => this.openSocialMenu(player, onBack)));
+  add(`§l§6公会\n§r§8${guild ? `[${guild.tag}] ${guild.name}` : "创建或申请加入公会"}`, "textures/items/iron_helmet", () => this.openGuild(player, () => this.openSocialMenu(player, onBack)));
   if (profile.friendRequests?.length) {
-   add(`§l§e好友申请\n§r§8${profile.friendRequests.length} 条待处理`, "textures/ui/invite_base", () => this.openFriendRequests(player, () => this.openSocialMenu(player, onBack)));
+   add(`§l§e好友申请\n§r§8${profile.friendRequests.length} 条待处理`, "textures/items/paper", () => this.openFriendRequests(player, () => this.openSocialMenu(player, onBack)));
   }
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+  add("§l§8返回", "textures/items/oak_door", () => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -101,10 +102,10 @@ export class SocialManager {
   const form = new ActionFormData().title("§l§c我的好友").body(`§e我的好友：§e${friends.length}/${this.settings.maxFriends || 50}`);
   for (const name of friends) {
    const target = onlinePlayer(name);
-   form.button(`${target ? "§a●" : "§8○"} §e${name}\n§r§8${target ? `在线 · ${dimensionStatus(target)}` : "离线"}`, "textures/ui/FriendsIcon");
+   form.button(`${target ? "§a●" : "§8○"} §e${name}\n§r§8${target ? `在线 · ${dimensionStatus(target)}` : "离线"}`, "textures/items/name_tag");
    actions.push(() => this.openPlayerCard(player, name, () => this.openFriends(player, onBack)));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -116,10 +117,10 @@ export class SocialManager {
   const actions = [];
   const form = new ActionFormData().title("§l§e好友申请").body(`§e待处理：§e${requests.length}`);
   for (const request of requests) {
-   form.button(`§e${request.from}\n§r§8申请添加你为好友`, "textures/ui/invite_base");
+   form.button(`§e${request.from}\n§r§8申请添加你为好友`, "textures/items/paper");
    actions.push(() => this.openFriendRequestDecision(player, request.from, onBack));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -150,10 +151,10 @@ export class SocialManager {
   const form = new ActionFormData().title("§l§b在线玩家").body(`§e当前在线：§e${players.length}`);
   for (const target of players) {
    const guild = SocialStore.guildForPlayer(target.name);
-   form.button(`§e${target.name}${guild ? ` §6[${guild.tag}]` : ""}\n§r§8${dimensionStatus(target)}`, "textures/ui/icon_steve");
+   form.button(`§e${target.name}${guild ? ` §6[${guild.tag}]` : ""}\n§r§8${dimensionStatus(target)}`, "textures/items/iron_helmet");
    actions.push(() => this.openPlayerCard(player, target.name, () => this.openOnlinePlayers(player, onBack)));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -173,19 +174,19 @@ export class SocialManager {
    `§e通缉：§a${targetProfile.wanted || "正常"}`
   );
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  if (!self && target) add("§l§b私聊", "textures/ui/icon_book_writable", () => this.openPrivateMessage(viewer, targetProfile.name, onBack));
-  if (!self && !friends) add("§l§a添加好友", "textures/ui/plus", () => {
+  if (!self && target) add("§l§b私聊", "textures/items/book_writable", () => this.openPrivateMessage(viewer, targetProfile.name, onBack));
+  if (!self && !friends) add("§l§a添加好友", "textures/items/emerald", () => {
    const result = SocialStore.requestFriend(viewer.name, targetProfile.name, this.settings.maxFriends || 50);
    Utils.tell(viewer, result.ok ? `§a已向 §e${targetProfile.name} §a发送好友申请。` : `§c${result.reason}`);
    if (result.ok && target) Utils.tell(target, `§e${viewer.name} §a向你发送了好友申请，请从社交菜单处理。`);
    onBack?.();
   });
-  if (!self && target && !sameTeam) add("§l§a邀请组队", "textures/ui/invite_base", () => { this.inviteToTeam(viewer, target); onBack?.(); });
-  if (!self && target && friends) add("§l§6邀请领地观光", "textures/ui/map_icon", () => this.openLandVisitInvite(viewer, target, onBack));
-  if (sameTeam) add("§l§a查看队伍", "textures/ui/icon_multiplayer", () => this.openTeam(viewer, onBack));
-  if (guild) add("§l§6查看公会", "textures/ui/icon_steve", () => this.openGuildDetail(viewer, guild, onBack));
-  if (!self && friends) add("§l§c删除好友", "textures/ui/minus", () => this.confirmRemoveFriend(viewer, targetProfile.name, onBack));
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+  if (!self && target && !sameTeam) add("§l§a邀请组队", "textures/items/paper", () => { this.inviteToTeam(viewer, target); onBack?.(); });
+  if (!self && target && friends) add("§l§6邀请领地观光", "textures/items/ender_pearl", () => this.openLandVisitInvite(viewer, target, onBack));
+  if (sameTeam) add("§l§a查看队伍", "textures/items/iron_sword", () => this.openTeam(viewer, onBack));
+  if (guild) add("§l§6查看公会", "textures/items/iron_helmet", () => this.openGuildDetail(viewer, guild, onBack));
+  if (!self && friends) add("§l§c删除好友", "textures/items/redstone", () => this.confirmRemoveFriend(viewer, targetProfile.name, onBack));
+  add("§l§8返回", "textures/items/oak_door", () => onBack?.());
   Utils.showForm(viewer, form, response => actions[response.selection]?.());
  }
 
@@ -236,10 +237,10 @@ export class SocialManager {
   const actions = [];
   const form = new ActionFormData().title("§l§6邀请领地观光").body(`§e选择邀请 §e${target.name} §e参观的领地。观光不会授予建造、容器或保险箱权限。`);
   for (const plot of plots) {
-   form.button(`§e${plot.name}\n§r§8访客点已设置`, "textures/ui/map_icon");
+   form.button(`§e${plot.name}\n§r§8访客点已设置`, "textures/items/ender_pearl");
    actions.push(() => this.sendLandVisitInvite(owner, target, plot, onBack));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => onBack?.());
   Utils.showForm(owner, form, response => actions[response.selection]?.());
  }
@@ -383,16 +384,16 @@ export class SocialManager {
   const memberLines = team.members.map(name => `${name === team.leaderName ? "§6" : "§8•"} §e${name}${onlinePlayer(name) ? " §a在线" : " §8离线"}`).join("\n");
   const form = new ActionFormData().title("§l§a我的队伍").body(`§e队伍人数：§e${team.members.length}/${this.settings.teamMaxPlayers || 4}\n${memberLines}`);
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  if (leader) add("§l§a邀请在线玩家", "textures/ui/plus", () => this.openTeamInviteList(player, team, onBack));
-  add("§l§b队伍聊天", "textures/ui/icon_book_writable", () => this.openTeamChat(player, team, onBack));
-  add("§l§c进入副本\n§r§8队长发起全队 Ready", "textures/ui/warning_alex", () => this.openDungeon(player));
-  add("§l§5围剿顶级突变体\n§r§8周本独立房间支持 1–8 人", "textures/ui/warning_alex", () => this.openWeeklyRaid(player));
+  if (leader) add("§l§a邀请在线玩家", "textures/items/emerald", () => this.openTeamInviteList(player, team, onBack));
+  add("§l§b队伍聊天", "textures/items/book_writable", () => this.openTeamChat(player, team, onBack));
+  add("§l§c进入副本\n§r§8队长发起全队 Ready", "textures/items/diamond_sword", () => this.openDungeon(player));
+  add("§l§5围剿顶级突变体\n§r§8周本独立房间支持 1–8 人", "textures/items/diamond_sword", () => this.openWeeklyRaid(player));
   if (leader && team.members.length > 1) {
-   add("§l§6移交队长", "textures/ui/trade_icon", () => this.openTransferLeader(player, team, onBack));
-   add("§l§c移除成员", "textures/ui/minus", () => this.openRemoveTeamMember(player, team, onBack));
+   add("§l§6移交队长", "textures/items/gold_ingot", () => this.openTransferLeader(player, team, onBack));
+   add("§l§c移除成员", "textures/items/redstone", () => this.openRemoveTeamMember(player, team, onBack));
   }
-  add(leader ? "§l§4解散队伍" : "§l§c离开队伍", "textures/ui/cancel", () => this.confirmLeaveTeam(player, team, onBack));
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+  add(leader ? "§l§4解散队伍" : "§l§c离开队伍", "textures/items/barrier", () => this.confirmLeaveTeam(player, team, onBack));
+  add("§l§8返回", "textures/items/oak_door", () => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -402,10 +403,10 @@ export class SocialManager {
   const actions = [];
   const form = new ActionFormData().title("§l邀请组队").body(candidates.length ? "§e选择在线玩家。" : "§8没有可邀请的在线玩家。");
   for (const target of candidates) {
-   form.button(`§e${target.name}\n§r§8${dimensionStatus(target)}`, "textures/ui/invite_base");
+   form.button(`§e${target.name}\n§r§8${dimensionStatus(target)}`, "textures/items/paper");
    actions.push(() => { this.inviteToTeam(player, target); this.openTeam(player, onBack); });
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => this.openTeam(player, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -499,10 +500,10 @@ export class SocialManager {
   const applications = SocialStore.getGuilds().filter(value => value.applications?.some(entry => normalizePlayerName(entry.name) === normalizePlayerName(player.name)));
   const form = new ActionFormData().title("§l§6公会").body("§e你当前没有加入公会。");
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add(`§l§6创建公会\n§r§8花费 ${Utils.formatCurrency(this.settings.guildCreateCost || 15000)}`, "textures/ui/plus", () => this.openCreateGuild(player, onBack));
-  add("§l§b查找公会", "textures/ui/magnifyingGlass", () => this.openGuildBrowser(player, onBack));
-  add(`§l§e我的申请\n§r§8${applications.length} 个待审核`, "textures/ui/invite_base", () => this.openMyGuildApplications(player, onBack));
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+  add(`§l§6创建公会\n§r§8花费 ${Utils.formatCurrency(this.settings.guildCreateCost || 15000)}`, "textures/items/emerald", () => this.openCreateGuild(player, onBack));
+  add("§l§b查找公会", "textures/items/spyglass", () => this.openGuildBrowser(player, onBack));
+  add(`§l§e我的申请\n§r§8${applications.length} 个待审核`, "textures/items/paper", () => this.openMyGuildApplications(player, onBack));
+  add("§l§8返回", "textures/items/oak_door", () => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -550,13 +551,13 @@ export class SocialManager {
    .sort((a, b) => (b.members?.length || 0) - (a.members?.length || 0));
   const actions = [];
   const form = new ActionFormData().title("§l§b查找公会").body(`§e找到 §e${guilds.length} §e个公会。`);
-  form.button("§l§b按名称搜索", "textures/ui/magnifyingGlass");
+  form.button("§l§b按名称搜索", "textures/items/spyglass");
   actions.push(() => this.openGuildSearch(player, onBack));
   for (const guild of guilds.slice(0, 50)) {
-   form.button(`§6[${guild.tag}] §e${guild.name}\n§r§8${guild.members?.length || 0}/${this.settings.guildMaxMembers || 30} · 会长 ${guild.leaderName}`, "textures/ui/icon_steve");
+   form.button(`§6[${guild.tag}] §e${guild.name}\n§r§8${guild.members?.length || 0}/${this.settings.guildMaxMembers || 30} · 会长 ${guild.leaderName}`, "textures/items/iron_helmet");
    actions.push(() => this.openGuildDetail(player, guild, () => this.openGuildBrowser(player, onBack, filter)));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => this.openGuild(player, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -596,7 +597,7 @@ export class SocialManager {
   if (!allowOrdinaryAction(player)) return false;
   const guilds = SocialStore.getGuilds().filter(guild => guild.applications?.some(entry => normalizePlayerName(entry.name) === normalizePlayerName(player.name)));
   const form = new ActionFormData().title("§l§e我的公会申请").body(guilds.length ? guilds.map(guild => `§6[${guild.tag}] §e${guild.name}`).join("\n") : "§8当前没有待审核申请。");
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   Utils.showForm(player, form, () => this.openGuild(player, onBack));
  }
 
@@ -609,20 +610,371 @@ export class SocialManager {
   }
   const leader = normalizePlayerName(current.leaderName) === normalizePlayerName(player.name);
   const onlineCount = current.members.filter(member => onlinePlayer(member.name)).length;
+  const war = GuildWarManager.getActiveWar(current.id);
+  const pendingWars = GuildWarManager.getPendingRequestsFor(current.id);
+  let warLine = "§a和平";
+  if (war) {
+   if (war.status === "prep") {
+    warLine = `§e备战中（剩余 ${GuildWarManager.formatRemaining(war.prepEndsAt - Date.now())}）`;
+   } else {
+    warLine = `§c交战中（剩余 ${GuildWarManager.formatRemaining(war.endsAt - Date.now())}）`;
+   }
+  } else if (pendingWars.length) {
+   warLine = `§c收到 ${pendingWars.length} 封宣战书！`;
+  }
+  const plotLine = current.plot
+   ? `§a${current.plot.width}×${current.plot.length} 区块（${current.plot.width * 16}×${current.plot.length * 16} 格）`
+   : "§8尚未购买";
+
   const actions = [];
   const form = new ActionFormData().title(`§l§6[${current.tag}] ${current.name}`).body(
-   `§e会长：§e${current.leaderName}\n§e成员：§e${current.members.length}/${this.settings.guildMaxMembers || 30}\n§e在线：§a${onlineCount}\n§e职位：§e${leader ? "Leader" : "Member"}`
+   `§e会长：§e${current.leaderName}\n` +
+   `§e成员：§e${current.members.length}/${this.settings.guildMaxMembers || 30}（在线 §a${onlineCount}§e）\n` +
+   `§e职位：§e${leader ? "会长" : "成员"}\n` +
+   `§e公会资金：§6${Utils.formatCurrency(current.treasury)}\n` +
+   `§e公会地皮：${plotLine}\n` +
+   `§e外交状态：${warLine}`
   );
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add(`§l§d公会频道\n§r§8查看消息或发送信息`, "textures/ui/chat_send", () => this.openGuildChat(player, current, onBack));
-  add("§l§b公会成员", "textures/ui/FriendsIcon", () => this.openGuildMembers(player, current, onBack));
-  add(`§l§a公会基地\n§r§8${current.baseLocation ? "传送或查看位置" : "尚未设置"}`, "textures/ui/map_icon", () => this.openGuildBase(player, current, onBack));
-  add("§l§6公会信息", "textures/ui/icon_book_writable", () => this.openGuildInfo(player, current, onBack));
+  add(`§l§d公会频道\n§r§8查看消息或发送信息`, "textures/items/feather", () => this.openGuildChat(player, current, onBack));
+  add(`§l§6公会资金与捐助\n§r§8当前资金 ${current.treasury} 金币`, "textures/items/gold_ingot", () => this.openGuildTreasury(player, current, onBack));
+  add(`§l§a公会地皮\n§r§8${current.plot ? "一键传送 / 边界显示 / 管理" : "自定义大小圈地（非法制区）"}`, "textures/items/compass_item", () => this.openGuildPlotMenu(player, current, onBack));
+  add(`§l§c公会战争\n§r§8${war ? "查看战况 / 停战" : pendingWars.length ? `有 ${pendingWars.length} 封待回应战书` : "向其他公会宣战"}`, "textures/items/diamond_sword", () => this.openGuildWarMenu(player, current, onBack));
+  add("§l§b公会成员", "textures/items/iron_helmet", () => this.openGuildMembers(player, current, onBack));
+  add(`§l§a公会基地\n§r§8${current.baseLocation ? "传送或查看位置" : "尚未设置"}`, "textures/items/ender_pearl", () => this.openGuildBase(player, current, onBack));
+  add("§l§6公会信息", "textures/items/book_writable", () => this.openGuildInfo(player, current, onBack));
   if (leader) {
-   add(`§l§e申请列表\n§r§8${current.applications?.length || 0} 条`, "textures/ui/invite_base", () => this.openGuildApplications(player, current, onBack));
-   add("§l§c管理成员与公会", "textures/ui/gear", () => this.openGuildManagement(player, current, onBack));
-  } else add("§l§c退出公会", "textures/ui/cancel", () => this.confirmLeaveGuild(player, current, onBack));
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+   add(`§l§e申请列表\n§r§8${current.applications?.length || 0} 条`, "textures/items/paper", () => this.openGuildApplications(player, current, onBack));
+   add("§l§c管理成员与公会", "textures/items/redstone", () => this.openGuildManagement(player, current, onBack));
+  } else add("§l§c退出公会", "textures/items/barrier", () => this.confirmLeaveGuild(player, current, onBack));
+  add("§l§8返回", "textures/items/oak_door", () => onBack?.());
+  Utils.showForm(player, form, response => actions[response.selection]?.());
+ }
+
+ static openGuildTreasury(player, guild, onBack) {
+  if (!allowOrdinaryAction(player)) return false;
+  const current = SocialStore.getGuild(guild.id);
+  if (!current) return this.openGuild(player, onBack);
+  const donations = [...(current.donations || [])].sort((a, b) => Number(b.total || 0) - Number(a.total || 0)).slice(0, 10);
+  const donorText = donations.length
+   ? donations.map((d, idx) => `§e${idx + 1}. §f${d.name} §7- §6${d.total} 金币`).join("\n")
+   : "§8暂无捐助记录。";
+  const balance = EconomyManager.getBalance(player);
+  const actions = [];
+  const form = new ActionFormData()
+   .title(`§l§6[${current.tag}] 公会资金与捐助`)
+   .body(
+    `§e当前公会资金：§6${Utils.formatCurrency(current.treasury)}\n` +
+    `§e你的个人余额：§6${Utils.formatCurrency(balance)}\n` +
+    `§8说明：公会资金用于购买公会地皮，成员捐助后不可私人提现。\n\n` +
+    `§l§e捐助贡献榜（前10）：\n§r${donorText}`
+   );
+  const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
+  add("§l§a捐助 1,000 金币", "textures/items/gold_nugget", () => this.donateToGuild(player, current, 1000, onBack));
+  add("§l§a捐助 5,000 金币", "textures/items/gold_ingot", () => this.donateToGuild(player, current, 5000, onBack));
+  add("§l§6捐助 20,000 金币", "textures/items/emerald", () => this.donateToGuild(player, current, 20000, onBack));
+  add("§l§e自定义捐助金额", "textures/items/paper", () => {
+   const modal = new ModalFormData().title("§l自定义公会捐助").textField("输入捐助金币数量", "例如：10000");
+   Utils.showForm(player, modal, res => {
+    if (!allowOrdinaryAction(player) || res.canceled) return this.openGuildTreasury(player, current, onBack);
+    const amount = Math.floor(Number(String(res.formValues?.[0] || "").trim()));
+    if (!Number.isFinite(amount) || amount <= 0) {
+     Utils.tell(player, "§c请输入有效的正整数金额。");
+     return this.openGuildTreasury(player, current, onBack);
+    }
+    this.donateToGuild(player, current, amount, onBack);
+   });
+  });
+  add("§l§8返回", "textures/items/oak_door", () => this.openGuildHome(player, current, onBack));
+  Utils.showForm(player, form, response => actions[response.selection]?.());
+ }
+
+ static donateToGuild(player, guild, amount, onBack) {
+  if (!allowOrdinaryAction(player)) return;
+  const current = SocialStore.getGuild(guild.id);
+  if (!current || !current.members?.some(m => normalizePlayerName(m.name) === normalizePlayerName(player.name))) {
+   Utils.tell(player, "§c你不是该公会成员。");
+   return;
+  }
+  const value = Math.floor(Number(amount));
+  if (!Number.isFinite(value) || value <= 0) return;
+  if (!EconomyManager.hasBalance(player, value)) {
+   Utils.tell(player, `§c你的金币不足 ${Utils.formatCurrency(value)}！`);
+   Utils.sound.fail(player);
+   return this.openGuildTreasury(player, current, onBack);
+  }
+  EconomyManager.removeBalance(player, value);
+  current.treasury = Math.max(0, Number(current.treasury || 0)) + value;
+  current.donations = Array.isArray(current.donations) ? current.donations : [];
+  const idx = current.donations.findIndex(d => normalizePlayerName(d.name) === normalizePlayerName(player.name));
+  if (idx >= 0) {
+   current.donations[idx].total = Number(current.donations[idx].total || 0) + value;
+   current.donations[idx].lastAmount = value;
+   current.donations[idx].lastAt = Date.now();
+  } else {
+   current.donations.push({ name: player.name, total: value, lastAmount: value, lastAt: Date.now() });
+  }
+  SocialStore.saveGuild(current);
+  AuditManager.log("guild_donate", player, current.name, `amount=${value} treasury=${current.treasury}`);
+  Utils.sound.buy(player);
+  for (const m of current.members) {
+   const target = onlinePlayer(m.name);
+   if (target) Utils.tell(target, `§a[公会捐助] §e${player.name} §a向公会捐助了 §6${value} 金币§a！（当前资金：§6${current.treasury}§a）`);
+  }
+  this.openGuildTreasury(player, current, onBack);
+ }
+
+ static openGuildPlotMenu(player, guild, onBack) {
+  if (!allowOrdinaryAction(player)) return false;
+  const current = SocialStore.getGuild(guild.id);
+  if (!current) return this.openGuild(player, onBack);
+  const leader = normalizePlayerName(current.leaderName) === normalizePlayerName(player.name);
+  const warLocked = GuildWarManager.isWarLocked(current.id);
+  const plot = current.plot;
+  const actions = [];
+
+  let body = "";
+  if (!plot) {
+   body =
+    `§e当前公会尚未购买公会地皮（每个公会限 1 块）。\n` +
+    `§e公会资金：§6${Utils.formatCurrency(current.treasury)}\n\n` +
+    `§f规则说明：\n` +
+    `§71. 只能在§c非法制区§7购买，且不能与个人地皮/安全区重叠。\n` +
+    `§72. 可自定义矩形大小（2×2 ~ 6×6 区块），价格远高于个人地皮。\n` +
+    `§73. 领地及其小范围周边自动变为安全区，所有公会成员可建造、互通普通箱子（贵重物请用密码保险箱）。`;
+  } else {
+   body =
+    `§a公会地皮已激活\n` +
+    `§e维度：§f${plot.dimension}\n` +
+    `§e大小：§b${plot.width}×${plot.length} 区块（${plot.width * 16}×${plot.length * 16} 格）\n` +
+    `§e范围：§8[${plot.minChunkX},${plot.minChunkZ}] ~ [${plot.maxChunkX},${plot.maxChunkZ}]\n` +
+    `§e购入花费：§6${Utils.formatCurrency(plot.cost || 0)}\n` +
+    `§e安全状态：${warLocked ? "§c战争锁定中（不可释放）" : "§a领地及周边已受保护"}`;
+  }
+
+  const form = new ActionFormData().title(`§l§a[${current.tag}] 公会地皮`).body(body);
+  const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
+
+  if (!plot) {
+   if (leader) {
+    add("§l§a购买公会地皮（自定义大小）\n§r§8以当前脚下区块为中心圈地", "textures/items/emerald", () => this.openBuyGuildPlotForm(player, current, onBack));
+   }
+  } else {
+   add("§l§a传送至公会地皮\n§r§8直接传回公会家园中心", "textures/items/ender_pearl", () => {
+    try {
+     const dim = world.getDimension(plot.dimension);
+     const cx = Math.floor(plot.center?.x ?? ((plot.minChunkX * 16 + plot.maxChunkX * 16 + 16) / 2));
+     const cz = Math.floor(plot.center?.z ?? ((plot.minChunkZ * 16 + plot.maxChunkZ * 16 + 16) / 2));
+     let ty = Math.floor(plot.center?.y ?? 70);
+     try {
+      const top = dim.getTopmostBlock({ x: cx, z: cz });
+      if (top) ty = top.location.y + 1;
+     } catch {}
+     player.teleport({ x: cx + 0.5, y: ty, z: cz + 0.5 }, { dimension: dim });
+     Utils.sound.teleport(player);
+     Utils.tell(player, "§a已传送至公会地皮！");
+    } catch {
+     Utils.tell(player, "§c传送失败，请确认目标维度可用。");
+    }
+   });
+   add("§l§6显示公会地皮边界 (15秒)\n§r§8三层火焰围栏 + 四角光柱", "textures/items/blaze_powder", () => {
+    if (player.dimension.id !== plot.dimension) {
+     Utils.tell(player, `§c请先前往公会地皮所在维度（${plot.dimension}）。`);
+    } else {
+     LandManager.showBoundsParticles(player, LandManager.getGuildPlotBounds(plot), { kind: "guild" });
+    }
+   });
+   add("§l§e持续边界显示开关\n§r§8开启或关闭常驻边框粒子", "textures/items/glowstone_dust", () => {
+    if (player.dimension.id !== plot.dimension) {
+     Utils.tell(player, `§c请先前往公会地皮所在维度（${plot.dimension}）。`);
+    } else {
+     LandManager.toggleContinuousBorder(player, LandManager.getGuildPlotBounds(plot), "guild");
+    }
+   });
+   if (leader) {
+    const refund = Math.floor(Number(plot.cost || 0) * Number(Config.guildLand?.sellRefundRate ?? 0.5));
+    add(
+     warLocked ? "§l§8释放公会地皮（战争锁定中）" : `§l§c释放公会地皮\n§r§8返还 ${refund} 金币至公会资金`,
+     "textures/items/barrier",
+     () => {
+      if (warLocked) {
+       Utils.tell(player, "§c备战或交战期间已锁定地皮释放操作！");
+       Utils.sound.fail(player);
+       return this.openGuildPlotMenu(player, current, onBack);
+      }
+      const confirm = new MessageFormData()
+       .title("§l§c确认释放公会地皮？")
+       .body(`§e确定释放公会地皮吗？\n\n§7释放后将失去领地保护，并返还 §6${Utils.formatCurrency(refund)} §7至公会资金。`)
+       .button1("§c确认释放")
+       .button2("§8取消");
+      Utils.showForm(player, confirm, res => {
+       if (!allowOrdinaryAction(player) || res.selection !== 0) return this.openGuildPlotMenu(player, current, onBack);
+       const result = LandManager.releaseGuildPlot(player, current);
+       if (!result.ok) {
+        Utils.tell(player, `§c${result.reason}`);
+        Utils.sound.fail(player);
+       } else {
+        Utils.tell(player, `§a已释放公会地皮，返还 §6${Utils.formatCurrency(result.refund)} §a至公会资金！`);
+        Utils.sound.success(player);
+       }
+       this.openGuildPlotMenu(player, result.guild || current, onBack);
+      });
+     }
+    );
+   }
+  }
+  add("§l§8返回", "textures/items/oak_door", () => this.openGuildHome(player, current, onBack));
+  Utils.showForm(player, form, response => actions[response.selection]?.());
+ }
+
+ static openBuyGuildPlotForm(player, guild, onBack) {
+  if (!allowOrdinaryAction(player)) return false;
+  const minW = Config.guildLand?.minWidth || 2;
+  const maxW = Config.guildLand?.maxWidth || 6;
+  const minL = Config.guildLand?.minLength || 2;
+  const maxL = Config.guildLand?.maxLength || 6;
+  const form = new ModalFormData()
+   .title("§l§a自定义公会地皮大小")
+   .slider(`宽度（区块数，每区块16格，2x2=${LandManager.calculateGuildPlotPrice(2, 2)} 金币）`, minW, maxW, 1, minW)
+   .slider(`长度（区块数，每区块16格，3x3=${LandManager.calculateGuildPlotPrice(3, 3)} 金币）`, minL, maxL, 1, minL);
+  Utils.showForm(player, form, res => {
+   if (!allowOrdinaryAction(player) || res.canceled) return this.openGuildPlotMenu(player, guild, onBack);
+   const w = Math.floor(Number(res.formValues?.[0] || minW));
+   const l = Math.floor(Number(res.formValues?.[1] || minL));
+   const price = LandManager.calculateGuildPlotPrice(w, l);
+   const fresh = SocialStore.getGuild(guild.id);
+   if (!fresh) return;
+   const confirm = new MessageFormData()
+    .title("§l§6确认购买公会地皮")
+    .body(
+     `§e大小：§b${w} × ${l} 区块（${w * 16} × ${l * 16} 格）\n` +
+     `§e所需公会资金：§6${Utils.formatCurrency(price)}\n` +
+     `§e当前公会资金：§6${Utils.formatCurrency(fresh.treasury)}\n\n` +
+     `§7将以你当前所在位置为中心划定领地，确认购买吗？`
+    )
+    .button1("§a确认购买")
+    .button2("§8取消");
+   Utils.showForm(player, confirm, cRes => {
+    if (!allowOrdinaryAction(player) || cRes.selection !== 0) return this.openGuildPlotMenu(player, fresh, onBack);
+    const result = LandManager.claimGuildPlot(player, fresh, w, l);
+    if (!result.ok) {
+     Utils.tell(player, `§c购买失败：${result.reason}`);
+     Utils.sound.fail(player);
+     return this.openGuildPlotMenu(player, fresh, onBack);
+    }
+    Utils.tell(player, `§a公会地皮购买成功！已扣除公会资金 §6${Utils.formatCurrency(result.plot.cost)}§a。`);
+    Utils.sound.rareWin(player);
+    this.openGuildPlotMenu(player, result.guild, onBack);
+   });
+  });
+ }
+
+ static openGuildWarMenu(player, guild, onBack) {
+  if (!allowOrdinaryAction(player)) return false;
+  const current = SocialStore.getGuild(guild.id);
+  if (!current) return this.openGuild(player, onBack);
+  const leader = normalizePlayerName(current.leaderName) === normalizePlayerName(player.name);
+  const war = GuildWarManager.getActiveWar(current.id);
+  const incoming = GuildWarManager.getPendingRequestsFor(current.id);
+  const outgoing = GuildWarManager.getOutgoingRequestsFrom(current.id);
+  const actions = [];
+
+  let body = "";
+  if (war) {
+   const enemyId = war.attackerId === current.id ? war.defenderId : war.attackerId;
+   const enemy = SocialStore.getGuild(enemyId);
+   const myKills = war.kills?.[current.id] || 0;
+   const enemyKills = war.kills?.[enemyId] || 0;
+   const myLoot = war.lootedCoins?.[current.id] || 0;
+   body =
+    `§c交战对手：§6[${enemy?.tag || "?"}] ${enemy?.name || "敌对公会"}\n` +
+    `§e当前阶段：${war.status === "prep" ? `§e5分钟备战中（还剩 ${GuildWarManager.formatRemaining(war.prepEndsAt - Date.now())}）` : `§c正式交战（还剩 ${GuildWarManager.formatRemaining(war.endsAt - Date.now())}）`}\n` +
+    `§e本会击杀：§a${myKills} §7| 对方击杀：§c${enemyKills}\n` +
+    `§e掠夺敌方资金：§6${myLoot} 金币\n` +
+    `§8交战期可破门、破坏并打开对方公会地皮内的普通箱子（个人保险箱仍受保护）；锁定地皮释放与解散公会。`;
+   if (war.peaceRequestedBy === enemyId) body += `\n\n§a对方会长已申请停战，点击下方按钮即可达成停战！`;
+   else if (war.peaceRequestedBy === current.id) body += `\n\n§e本会已发起停战申请，等待对方会长同意。`;
+  } else {
+   body =
+    `§a当前处于和平状态。\n` +
+    `§7规则：向敌对公会宣战需对方会长承认；确认后先进入 §e5分钟备战§7，随后开启 §c2小时相互掠夺§7。` +
+    (outgoing.length ? `\n\n§e已发出战书：${outgoing.map(r => `[${r.targetTag}] ${r.targetName}`).join("、")}` : "");
+  }
+
+  const form = new ActionFormData().title(`§l§c[${current.tag}] 公会战争`).body(body);
+  const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
+
+  if (war) {
+   if (leader) {
+    const enemyId = war.attackerId === current.id ? war.defenderId : war.attackerId;
+    const peaceLabel = war.peaceRequestedBy === enemyId
+     ? "§l§a同意对方停战申请"
+     : war.peaceRequestedBy === current.id
+     ? "§l§8取消停战申请"
+     : "§l§e发起提前停战申请";
+    add(peaceLabel, "textures/items/paper", () => {
+     const res = GuildWarManager.togglePeaceRequest(current, player);
+     if (!res.ok) Utils.tell(player, `§c${res.reason}`);
+     else if (res.ended) Utils.tell(player, "§a已达成停战协议！");
+     else if (res.canceled) Utils.tell(player, "§8已取消停战申请。");
+     else Utils.tell(player, "§e已向对方发送停战申请。");
+     this.openGuildWarMenu(player, current, onBack);
+    });
+   }
+  } else {
+   if (leader && incoming.length) {
+    for (const req of incoming) {
+     add(`§l§c[待回应战书] [${req.fromTag}] ${req.fromName}\n§r§8点击选择承认开战或拒绝`, "textures/items/diamond_sword", () => {
+      const m = new MessageFormData()
+       .title("§l§c公会宣战书")
+       .body(`§6[${req.fromTag}] ${req.fromName} §e向本公会发起宣战！\n\n§c承认后将进入 5分钟备战 + 2小时正式交战，期间双方可相互掠夺公会地皮物资，且锁定释放地皮与解散公会。`)
+       .button1("§c承认宣战")
+       .button2("§8拒绝");
+      Utils.showForm(player, m, r => {
+       if (!allowOrdinaryAction(player)) return;
+       if (r.selection === 0) {
+        const res = GuildWarManager.acceptWar(current, req.id, player);
+        if (!res.ok) Utils.tell(player, `§c${res.reason}`);
+       } else {
+        GuildWarManager.declineWar(current, req.id, player);
+        Utils.tell(player, "§8已拒绝对方的宣战请求。");
+       }
+       this.openGuildWarMenu(player, current, onBack);
+      });
+     });
+    }
+   }
+   if (leader) {
+    add("§l§c向其他公会宣战\n§r§8需要对方会长承认才会开战", "textures/items/iron_sword", () => this.openDeclareWarTargetList(player, current, onBack));
+   }
+  }
+  add("§l§8返回", "textures/items/oak_door", () => this.openGuildHome(player, current, onBack));
+  Utils.showForm(player, form, response => actions[response.selection]?.());
+ }
+
+ static openDeclareWarTargetList(player, guild, onBack) {
+  if (!allowOrdinaryAction(player)) return false;
+  const targets = SocialStore.getGuilds().filter(g => g.id !== guild.id);
+  const actions = [];
+  const form = new ActionFormData()
+   .title("§l§c选择宣战目标公会")
+   .body(targets.length ? "§e选择一个公会发送宣战书（需对方会长承认）。" : "§8当前没有其他可宣战的公会。");
+  for (const target of targets) {
+   form.button(`§6[${target.tag}] §e${target.name}\n§r§8成员 ${target.members?.length || 0} · 会长 ${target.leaderName}`, "textures/items/diamond_sword");
+   actions.push(() => {
+    const res = GuildWarManager.declareWar(guild, target, player);
+    if (!res.ok) {
+     Utils.tell(player, `§c宣战失败：${res.reason}`);
+     Utils.sound.fail(player);
+    } else {
+     Utils.tell(player, `§a已向 §6[${target.tag}] ${target.name} §a发送宣战书，等待对方会长回应！`);
+     Utils.sound.success(player);
+    }
+    this.openGuildWarMenu(player, guild, onBack);
+   });
+  }
+  form.button("§l§8返回", "textures/items/oak_door");
+  actions.push(() => this.openGuildWarMenu(player, guild, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -637,8 +989,8 @@ export class SocialManager {
    ? messages.map(message => `§8${new Date(message.createdAt).toLocaleTimeString()} §e${message.sender}§8：§e${message.message}`).join("\n")
    : "§8公会频道还没有消息。";
   const form = new ActionFormData().title(`§l§d[${current.tag}] 公会频道`).body(body)
-   .button("§l§a发送消息", "textures/ui/chat_send")
-   .button("§l§8返回", "textures/ui/undo");
+   .button("§l§a发送消息", "textures/items/feather")
+   .button("§l§8返回", "textures/items/oak_door");
   Utils.showForm(player, form, response => {
    if (!allowOrdinaryAction(player)) return;
    if (response.selection === 0) this.openGuildChatCompose(player, current, onBack);
@@ -682,10 +1034,10 @@ export class SocialManager {
   const form = new ActionFormData().title(`§l§b${guild.name} · 成员`).body(`§e成员：§e${members.length}`);
   for (const member of members) {
    const online = onlinePlayer(member.name);
-   form.button(`${member.role === "leader" ? "§6" : "§8•"} §e${member.name}\n§r§8${member.role === "leader" ? "Leader" : "Member"} · ${online ? "§a在线" : "§8离线"}`, "textures/ui/icon_steve");
+   form.button(`${member.role === "leader" ? "§6" : "§8•"} §e${member.name}\n§r§8${member.role === "leader" ? "Leader" : "Member"} · ${online ? "§a在线" : "§8离线"}`, "textures/items/iron_helmet");
    actions.push(() => this.openPlayerCard(player, member.name, () => this.openGuildMembers(player, guild, onBack)));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => this.openGuildHome(player, guild, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -727,21 +1079,21 @@ export class SocialManager {
    : "§8公会尚未设置基地位置。基地位置只是传送点，不会自动创建公会领地。"
   );
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  if (location) add("§l§a前往公会基地", "textures/ui/map_icon", () => {
+  if (location) add("§l§a前往公会基地", "textures/items/ender_pearl", () => {
    try {
     player.teleport({ x: location.x, y: location.y, z: location.z }, { dimension: world.getDimension(location.dimension) });
     Utils.sound.teleport(player);
     AuditManager.log("guild_base_visit", player, guild.name, location.dimension);
    } catch { Utils.tell(player, "§c公会基地传送失败。"); }
   });
-  if (leader) add("§l§6设置当前位置为基地", "textures/ui/plus", () => {
+  if (leader) add("§l§6设置当前位置为基地", "textures/items/emerald", () => {
    guild.baseLocation = { dimension: player.dimension.id, x: player.location.x, y: player.location.y, z: player.location.z };
    SocialStore.saveGuild(guild);
    AuditManager.log("guild_base_set", player, guild.name, `${guild.baseLocation.dimension} ${Math.floor(guild.baseLocation.x)},${Math.floor(guild.baseLocation.y)},${Math.floor(guild.baseLocation.z)}`);
    Utils.tell(player, "§a公会基地位置已更新；没有自动生成领地保护。");
    this.openGuildHome(player, guild, onBack);
   });
-  add("§l§8返回", "textures/ui/undo", () => this.openGuildHome(player, guild, onBack));
+  add("§l§8返回", "textures/items/oak_door", () => this.openGuildHome(player, guild, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -751,10 +1103,10 @@ export class SocialManager {
   const actions = [];
   const form = new ActionFormData().title("§l§e公会申请").body(`§e待审核：§e${applications.length}`);
   for (const application of applications) {
-   form.button(`§e${application.name}\n§r§8申请加入公会`, "textures/ui/invite_base");
+   form.button(`§e${application.name}\n§r§8申请加入公会`, "textures/items/paper");
    actions.push(() => this.openGuildApplicationDecision(player, guild, application.name, onBack));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => this.openGuildHome(player, guild, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -788,13 +1140,13 @@ export class SocialManager {
   const actions = [];
   const form = new ActionFormData().title("§l§c公会管理").body("§cLeader 操作会立即影响持久化公会数据。");
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add("§l§a邀请在线玩家", "textures/ui/plus", () => this.openGuildInviteList(player, guild, onBack));
+  add("§l§a邀请在线玩家", "textures/items/emerald", () => this.openGuildInviteList(player, guild, onBack));
   if (guild.members.length > 1) {
-   add("§l§c移除成员", "textures/ui/minus", () => this.openGuildRemoveMember(player, guild, onBack));
-   add("§l§6移交会长", "textures/ui/trade_icon", () => this.openGuildTransferLeader(player, guild, onBack));
+   add("§l§c移除成员", "textures/items/redstone", () => this.openGuildRemoveMember(player, guild, onBack));
+   add("§l§6移交会长", "textures/items/gold_ingot", () => this.openGuildTransferLeader(player, guild, onBack));
   }
-  add("§l§4解散公会", "textures/ui/trash", () => this.confirmDisbandGuild(player, guild, onBack));
-  add("§l§8返回", "textures/ui/undo", () => this.openGuildHome(player, guild, onBack));
+  add("§l§4解散公会", "textures/items/barrier", () => this.confirmDisbandGuild(player, guild, onBack));
+  add("§l§8返回", "textures/items/oak_door", () => this.openGuildHome(player, guild, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -804,10 +1156,10 @@ export class SocialManager {
   const actions = [];
   const form = new ActionFormData().title("§l邀请加入公会").body(candidates.length ? "§e选择在线玩家。" : "§8没有可邀请的在线玩家。");
   for (const target of candidates) {
-   form.button(`§e${target.name}\n§r§8${dimensionStatus(target)}`, "textures/ui/invite_base");
+   form.button(`§e${target.name}\n§r§8${dimensionStatus(target)}`, "textures/items/paper");
    actions.push(() => this.sendGuildInvite(player, target, guild, onBack));
   }
-  form.button("§l§8返回", "textures/ui/undo");
+  form.button("§l§8返回", "textures/items/oak_door");
   actions.push(() => this.openGuildManagement(player, guild, onBack));
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
@@ -890,11 +1242,21 @@ export class SocialManager {
  }
 
  static confirmDisbandGuild(player, guild, onBack) {
+  if (GuildWarManager.isWarLocked(guild?.id)) {
+   Utils.tell(player, "§c备战或交战期间已锁定解散公会操作！");
+   Utils.sound.fail(player);
+   return this.openGuildManagement(player, guild, onBack);
+  }
   const form = new MessageFormData().title("§l§4解散公会").body(`§c公会成员、申请和基地位置将永久删除，创建费用不会返还。确定解散 ${guild.name}？`).button1("§4永久解散").button2("§8取消");
   Utils.showForm(player, form, response => {
    if (!allowOrdinaryAction(player)) return;
    const current = SocialStore.getGuild(guild.id);
+   if (GuildWarManager.isWarLocked(current?.id)) {
+    Utils.tell(player, "§c备战或交战期间已锁定解散公会操作！");
+    return this.openGuildManagement(player, current || guild, onBack);
+   }
    if (response.selection === 0 && current?.leaderName === player.name) {
+    if (current.plot) LandManager.releaseGuildPlot(player, current);
     for (const member of current.members) {
      SocialStore.setPlayerGuild(member.name, "");
      const online = onlinePlayer(member.name);
