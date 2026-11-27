@@ -1361,8 +1361,7 @@ import {
   ItemStack as ItemStack4,
   Player as Player9,
   CommandPermissionLevel as CommandPermissionLevel3,
-  CustomCommandStatus as CustomCommandStatus3,
-  CustomCommandParamType
+  CustomCommandStatus as CustomCommandStatus3
 } from "@minecraft/server";
 
 // scripts/core/tickets.ts

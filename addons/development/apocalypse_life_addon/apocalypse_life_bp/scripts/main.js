@@ -11,7 +11,6 @@ import { VehicleGarageManager } from "./vehicles/VehicleGarageManager.js";
 import { FoodManager } from "./food/FoodManager.js";
 import { VendingMachine } from "./vending/VendingMachine.js";
 import { PianoSystem } from "./piano/PianoSystem.js";
-// import { initArcadeSystem } from "./arcade/ArcadeSystem.js"; (loaded dynamically below to prevent blocking core systems)
 import { MedicalStation } from "./furniture/MedicalStation.js";
 import { TrainingTarget } from "./furniture/TrainingTarget.js";
 import { SeasonManager } from "./seasons/SeasonManager.js";
@@ -23,24 +22,25 @@ import { Config } from "./config.js";
 
 console.warn("[ApocalypseLife] Addon initializing with Vehicles, Foods, Medics, Vending Machines & Piano...");
 
-// 初始化食物与医疗品、自动售货机系统
-FoodManager.init();
-VendingMachine.init();
-PianoSystem.init();
-TrainingTarget.init();
-import("./arcade/ArcadeSystem.js").then((m) => m.initArcadeSystem?.()).catch((e) => console.error("[ApocalypseLife] ArcadeSystem load failed:", e));
+// Isolate synchronous subsystem failures without moving startup registrations to a later tick.
+function initSubsystem(name, initialize) {
+ try { initialize(); }
+ catch (error) { console.error(`[ApocalypseLife] ${name} init failed: ${error?.stack || error}`); }
+}
 
-// 初始化末日时令与体温求生系统
-SeasonManager.init();
-TemperatureManager.init();
-SeasonalEnvironment.init();
-
-// 初始化末日倒地救援系统
-DownedRescueManager.init();
-// 初始化战术无人机伴飞与火控系统
-DroneClass.init();
-PvpLifeManager.init();
-
+initSubsystem("FoodManager", () => FoodManager.init());
+initSubsystem("VendingMachine", () => VendingMachine.init());
+initSubsystem("PianoSystem", () => PianoSystem.init());
+initSubsystem("TrainingTarget", () => TrainingTarget.init());
+import("./arcade/ArcadeSystem.js")
+ .then(({ initArcadeSystem }) => initSubsystem("ArcadeSystem", initArcadeSystem))
+ .catch(error => console.error(`[ApocalypseLife] ArcadeSystem load failed: ${error?.stack || error}`));
+initSubsystem("SeasonManager", () => SeasonManager.init());
+initSubsystem("TemperatureManager", () => TemperatureManager.init());
+initSubsystem("SeasonalEnvironment", () => SeasonalEnvironment.init());
+initSubsystem("DownedRescueManager", () => DownedRescueManager.init());
+initSubsystem("DroneClass", () => DroneClass.init());
+initSubsystem("PvpLifeManager", () => PvpLifeManager.init());
 
 /**
  * 健壮的事件订阅方法 (遵循 for-gemini.md 规范)
@@ -437,6 +437,13 @@ subscribeAfterEvent("itemUse", (event) => {
 // 9. 跨包车载终端菜单联动 (从 SAPI Server 便捷终端唤起)
 if (system.afterEvents?.scriptEventReceive) {
  system.afterEvents.scriptEventReceive.subscribe((event) => {
+  // Chat confirmation tests the receiver without opening a form over chat.
+  if (event.id === "drone:probe") {
+   if (event.sourceEntity?.typeId === "minecraft:player") {
+    event.sourceEntity.sendMessage("§a[ApocalypseLife 1.4.17] 无人机事件监听正常。");
+   }
+   return;
+  }
   if (event.id === "vehicle:open_garage") {
    let targetPlayer = null;
    if (event.sourceEntity && event.sourceEntity.typeId === "minecraft:player") {

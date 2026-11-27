@@ -5,6 +5,47 @@ import { DRONE_REGISTRY } from "./DroneConstants.js";
 import { DroneGarageManager } from "./DroneGarageManager.js";
 import { DroneClass } from "./DroneClass.js";
 
+// Older requests must not reopen the hangar after a later request or disconnect.
+const hangarRequests = new Map();
+const HANGAR_BUSY_RETRIES = 5;
+
+function showHangarForm(player, form, onResponse) {
+ const id = player.id;
+ const request = {};
+ hangarRequests.set(id, request);
+
+ function finish() {
+  if (hangarRequests.get(id) === request) hangarRequests.delete(id);
+ }
+
+ async function attempt(retries) {
+  try {
+   if (hangarRequests.get(id) !== request) return;
+   if (!player.isValid || locked(player)) { finish(); return; }
+   const response = await form.show(player);
+   if (hangarRequests.get(id) !== request) return;
+   if (!player.isValid || locked(player)) { finish(); return; }
+   const reason = response.cancelationReason ?? response.cancellationReason;
+   if (response.canceled && reason === "UserBusy") {
+    if (retries > 0) system.runTimeout(() => { void attempt(retries - 1); }, 3);
+    else {
+     finish();
+     player.sendMessage("§e[战术机库] 请先关闭聊天或其他菜单，再打开机库。");
+    }
+    return;
+   }
+   finish();
+   onResponse(response);
+  } catch (error) {
+   if (hangarRequests.get(id) === request) finish();
+   console.error(`[ApocalypseLife] Drone hangar form failed: ${error?.stack || error}`);
+  }
+ }
+
+ // Move presentation out of the event that just closed the previous screen.
+ system.run(() => { void attempt(HANGAR_BUSY_RETRIES); });
+}
+
 /**
  * 战术无人机终端全彩菜单界面 (严格执行零灰色字，全彩高对比度)
  */
@@ -33,7 +74,7 @@ export class DroneMenu {
   if (droneKeys.length === 0) {
    form.button("§l§a装配新机指南\n§r§f可在商店购买或工作台制造蓝图", "textures/ui/info");
    form.button("§l§c关闭终端", "textures/ui/cancel");
-   form.show(player).then((res) => {
+   showHangarForm(player, form, (res) => {
    if (locked(player, true)) return;
     if (res.canceled) return;
     if (res.selection === 0) {
@@ -69,7 +110,7 @@ export class DroneMenu {
   form.button("§l§c关闭终端", "textures/ui/cancel");
   actions.push(() => {});
 
-  form.show(player).then((res) => {
+  showHangarForm(player, form, (res) => {
    if (locked(player, true)) return;
    if (res.canceled || res.selection === undefined) return;
    actions[res.selection]?.();
