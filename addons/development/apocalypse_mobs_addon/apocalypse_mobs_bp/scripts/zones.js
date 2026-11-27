@@ -78,6 +78,27 @@ export const PRESET_ZONES = Object.freeze([
  }
 ]);
 
+const PLOT_SAFE_TAG_PREFIX = "sapi_plot_safe:";
+
+function containsPlotSafeTag(dimensionId, location) {
+ const now = Date.now();
+ for (const player of world.getAllPlayers()) {
+  try {
+   for (const tag of player.getTags()) {
+    if (!tag.startsWith(PLOT_SAFE_TAG_PREFIX)) continue;
+    const b = JSON.parse(tag.slice(PLOT_SAFE_TAG_PREFIX.length));
+    if (!b || (b.expires && now > b.expires)) continue;
+    if (dimensionMatches(b.dimension, dimensionId) &&
+        location.x >= b.minX && location.x <= b.maxX &&
+        location.z >= b.minZ && location.z <= b.maxZ) {
+     return true;
+    }
+   }
+  } catch {}
+ }
+ return false;
+}
+
 export class ZoneRegistry {
  static selections = new Map();
 
@@ -115,6 +136,10 @@ export class ZoneRegistry {
  }
 
  static resolve(dimensionId, location) {
+  if (containsPlotSafeTag(dimensionId, location)) {
+   return { type: "safe", name: "领地安全区", source: "plot", data: null };
+  }
+
   const local = this.getLocalZones()
    .filter(zone => contains(zone, dimensionId, location))
    .sort((a, b) => (b.priority || 0) - (a.priority || 0))[0];

@@ -136,7 +136,7 @@ export class VehicleGarageManager {
       held.amount -= 1;
       equippable.setEquipment("Mainhand", held);
      } else {
-      equippable.setEquipment("Mainhand", null);
+      equippable.setEquipment("Mainhand", undefined);
      }
     }
    }

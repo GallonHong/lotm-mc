@@ -128,6 +128,14 @@ function closeEnoughForTeamCredit(player, dead, deadDimId, deadLoc) {
 function handleNpcInteraction(player, target) {
  if (isPvpPlayer(player)) return false;
  if (!player || !target) return false;
+ const loreScene = target.typeId === "daily:lore_npc_101" ? "lore_101_main"
+  : target.typeId === "daily:lore_npc_forest" ? "lore_forest_main"
+  : target.typeId === "daily:lore_npc_swamp" ? "lore_swamp_main"
+  : null;
+ if (loreScene) {
+  NpcDialogue.open(player, target, loreScene);
+  return true;
+ }
  let commissioner = target.typeId === "daily:commissioner";
  try { commissioner ||= target.hasTag("daily_commissioner"); } catch {}
  if (commissioner) {

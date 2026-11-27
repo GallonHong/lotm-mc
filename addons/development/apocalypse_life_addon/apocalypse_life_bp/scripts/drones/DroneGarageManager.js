@@ -78,7 +78,7 @@ export class DroneGarageManager {
      held.amount -= 1;
      eq.setEquipment(EquipmentSlot.Mainhand, held);
     } else {
-     eq.setEquipment(EquipmentSlot.Mainhand, null);
+     eq.setEquipment(EquipmentSlot.Mainhand, undefined);
     }
    }
   }

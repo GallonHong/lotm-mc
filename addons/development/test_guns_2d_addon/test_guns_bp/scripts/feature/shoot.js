@@ -309,6 +309,7 @@ export class ShootManager {
    SkillManager.executeSmartAimShot(player, gun);
   } else {
    fireBullet(player, gun);
+   SkillManager.consumeMinigunShot(player, gun);
   }
 
   GunVisuals.fire(player, gun);
@@ -326,7 +327,7 @@ export class ShootManager {
   if (gun.type !== 'pistol') this.refreshTriggerHeartbeat(player);
 
   showAmmoHUD(player, gun, getCurrentAmmo(player, gun)); // Direct-kill refills may change the magazine.
-  this.playerCooldowns.set(player.id, gun.fireRate || 4);
+  this.playerCooldowns.set(player.id, gun.fireRate ?? 4);
 
   if ((gun.mode === FireMode.SEMI && !this.pistolHolds.has(player.id)) ||
       (gun.type === 'pistol' && getCurrentAmmo(player, gun) <= 0)) {

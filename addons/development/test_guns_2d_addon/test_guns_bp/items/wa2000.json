@@ -1,0 +1,50 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "test_gun:wa2000",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:hand_equipped": {
+        "value": true
+      },
+      "minecraft:icon": "test_gun_wa2000",
+      "minecraft:display_name": {
+        "value": "§5WA2000「精密连狙」 [史诗]§r\n§7特点: 无托结构半自动狙击步枪，潜行开镜连射极稳§r\n§8§o“精密机械与高倍光学瞄具的结合，连发依旧稳如磐石。”§r"
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 3200,
+        "movement_modifier": 0.9
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      },
+      "minecraft:durability": {
+        "max_durability": 1600
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "test_gun:part_heavy_barrel",
+              "test_gun:part_receiver",
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": 800
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_crossbow"
+        ]
+      }
+    }
+  }
+}

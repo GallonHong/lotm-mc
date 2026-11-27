@@ -1,0 +1,50 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "test_gun:mp7",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:hand_equipped": {
+        "value": true
+      },
+      "minecraft:icon": "test_gun_mp7",
+      "minecraft:display_name": {
+        "value": "§5MP7「潜行突击」 [史诗]§r\n§7特点: 高射速近战冲锋枪，高穿甲高机动弹道密集§r\n§8§o“轻量化导轨与高射速枪机，近距离交火的绝对压制。”§r"
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 3200,
+        "movement_modifier": 0.9
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      },
+      "minecraft:durability": {
+        "max_durability": 1800
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "test_gun:part_heavy_barrel",
+              "test_gun:part_receiver",
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": 900
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_crossbow"
+        ]
+      }
+    }
+  }
+}

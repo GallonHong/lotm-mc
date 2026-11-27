@@ -124,14 +124,19 @@ export class BattlePassManager {
       let remaining = entry.amount;
       while (remaining > 0) {
         const stackSize = Math.min(64, remaining);
-        const item = new ItemStack(entry.id, stackSize);
-        if (inv) {
-          const leftover = inv.addItem(item);
-          if (leftover) {
-            player.dimension.spawnItem(leftover, player.location);
+        try {
+          const item = new ItemStack(entry.id, stackSize);
+          if (inv) {
+            const leftover = inv.addItem(item);
+            if (leftover) {
+              player.dimension.spawnItem(leftover, player.location);
+            }
+          } else {
+            player.dimension.spawnItem(item, player.location);
           }
-        } else {
-          player.dimension.spawnItem(item, player.location);
+        } catch (err) {
+          console.warn(`[BattlePass] Invalid reward item '${entry.id}': ${err}`);
+          break;
         }
         remaining -= stackSize;
       }

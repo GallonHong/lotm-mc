@@ -6,13 +6,44 @@ import { updateActionBar } from './ui.js';
 import { fireBullet } from './utils/shootUtils.js';
 import { GrenadeEngine } from './grenadeEngine.js';
 import { ArcEngine } from './arcEngine.js';
-import { EntityDamageCause } from '@minecraft/server';
+import { EntityDamageCause, system, world } from '@minecraft/server';
 import { isProtectedTeammate } from './utils/teamRules.js';
 
 export class SkillManager {
  static skillCooldowns = new Map();
  static activeOverdrive = new Map();
  static activeSmartAim = new Map();
+ static activeMinigunBuff = new Map();
+ static javelinLocks = new Map();
+
+ static hasMinigunBuff(player, gun) {
+  if (!player || gun?.id !== 'test_gun:m134') return false;
+  const buff = this.activeMinigunBuff.get(player.id);
+  if (!buff) return false;
+  if (buff.remainingShots > 0) return true;
+  if (buff.graceUntilTick && system.currentTick <= buff.graceUntilTick) return true;
+  this.activeMinigunBuff.delete(player.id);
+  return false;
+ }
+
+ static consumeMinigunShot(player, gun) {
+  if (!player || gun?.id !== 'test_gun:m134') return;
+  const buff = this.activeMinigunBuff.get(player.id);
+  if (!buff || buff.remainingShots <= 0) return;
+  buff.remainingShots--;
+  if (buff.remainingShots <= 0) {
+   buff.graceUntilTick = system.currentTick + 20;
+   updateActionBar(player, '§7[火神过载] 50 发强化弹药已打完。§r');
+  } else {
+   updateActionBar(player, `§6【火神过载】§e强化弹药剩余: ${buff.remainingShots}/50 §c(100%暴击 | 10%吸血 | +20%伤害)§r`);
+  }
+ }
+
+ static getJavelinTarget(player) {
+  const lock = player ? this.javelinLocks.get(player.id) : null;
+  if (!lock || !lock.locked || !lock.targetId) return null;
+  return lock.targetId;
+ }
 
  static isOverdriveActive(player) {
   return this.activeOverdrive.has(player.id);
@@ -72,6 +103,19 @@ export class SkillManager {
     });
    } catch {}
    updateActionBar(player, '§4【暴走狂潮 OVERDRIVE】5秒无限子弹激光极速扫射开启!');
+   return true;
+  }
+
+  // Skill: M134 Minigun Overload (强化后 50 发子弹: 100% 暴击 + 10% 吸血 + 20% 伤害)
+  if (gun.id === 'test_gun:m134') {
+   this.activeMinigunBuff.set(player.id, { remainingShots: 50, graceUntilTick: 0 });
+   try {
+    const pLoc = player.location;
+    player.dimension.playSound('beacon.power', pLoc, { volume: 1.5, pitch: 1.2 });
+    player.dimension.playSound('respawn_anchor.charge', pLoc, { volume: 1.4, pitch: 1.1 });
+    player.dimension.spawnParticle('minecraft:lava_particle', { x: pLoc.x, y: pLoc.y + 1, z: pLoc.z });
+   } catch {}
+   updateActionBar(player, '§6【火神过载】§e后 50 发子弹获得 100%暴击 + 10%吸血 + 20%伤害加成！§r');
    return true;
   }
 
@@ -280,6 +324,65 @@ export class SkillManager {
   const cd = this.skillCooldowns.get(player.id) || 0;
   if (cd > 0) {
    this.skillCooldowns.set(player.id, cd - 1);
+  }
+
+  // Javelin 潜行瞄准与锁定进度（潜行即是瞄准也是释放技能，锁定需 24 ticks = 1.2s）
+  if (currentGun?.isJavelin && player.isSneaking) {
+   const dim = player.dimension;
+   const head = player.getHeadLocation();
+   const view = player.getViewDirection();
+   let best = null;
+   let bestScore = -1;
+   try {
+    const candidates = dim.getEntities({ location: head, maxDistance: 90, excludeTypes: ['minecraft:player', 'minecraft:item', 'minecraft:xp_orb', 'minecraft:armor_stand'] });
+    for (const ent of candidates) {
+     if (!ent?.isValid || ent.id === player.id) continue;
+     if (ent.typeId?.startsWith('daily:lore_npc_')) continue;
+     if (isProtectedTeammate(player, ent)) continue;
+     if (!ent.getComponent('minecraft:health')) continue;
+     const dx = ent.location.x - head.x, dy = (ent.location.y + 0.9) - head.y, dz = ent.location.z - head.z;
+     const dist = Math.hypot(dx, dy, dz);
+     if (dist < 2 || dist > 90) continue;
+     const dot = (dx * view.x + dy * view.y + dz * view.z) / dist;
+     if (dot < 0.85) continue;
+     const score = dot * 100 - dist * 0.2;
+     if (score > bestScore) { bestScore = score; best = ent; }
+    }
+   } catch {}
+   if (best) {
+    let lock = this.javelinLocks.get(player.id);
+    if (!lock || lock.targetId !== best.id) {
+     lock = { targetId: best.id, ticks: 0, locked: false };
+     this.javelinLocks.set(player.id, lock);
+    }
+    if (!lock.locked) {
+     lock.ticks++;
+     if (lock.ticks >= 24) {
+      lock.locked = true;
+      try { player.dimension.playSound('random.orb', player.location, { volume: 1.0, pitch: 1.6 }); } catch {}
+     } else if (lock.ticks % 4 === 0) {
+      try { player.dimension.playSound('random.click', player.location, { volume: 0.4, pitch: 1.2 + lock.ticks * 0.02 }); } catch {}
+     }
+    }
+    if (system.currentTick % 4 === 0) {
+     try {
+      const dim = player.dimension;
+      const el = best.location;
+      dim.spawnParticle(lock.locked ? 'test_gun:enemy_locked_mark' : 'test_gun:enemy_mark', { x: el.x, y: el.y + 2.2, z: el.z });
+      if (lock.locked && system.currentTick % 12 === 0) {
+       dim.spawnParticle('test_gun:enemy_mark_beacon', { x: el.x, y: el.y + 2.4, z: el.z });
+      }
+     } catch {}
+    }
+    const pct = Math.min(100, Math.floor((lock.ticks / 24) * 100));
+    const tName = best.nameTag || best.typeId?.split(':').pop() || '目标';
+    updateActionBar(player, lock.locked ? `§a【标枪已锁定】§f${tName} §e- 右键发射自瞄追踪导弹！§r` : `§e【标枪锁定中 ${pct}%】§f${tName}§r`);
+   } else {
+    this.javelinLocks.delete(player.id);
+    updateActionBar(player, '§7【标枪瞄准】请将准星对准前方 90 格内目标并保持潜行...§r');
+   }
+  } else if (this.javelinLocks.has(player.id)) {
+   this.javelinLocks.delete(player.id);
   }
 
   const overdrive = this.activeOverdrive.get(player.id);

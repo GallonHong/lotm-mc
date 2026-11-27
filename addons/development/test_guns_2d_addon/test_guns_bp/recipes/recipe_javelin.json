@@ -1,0 +1,45 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "test_gun:recipe_javelin"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PB ",
+      "CRS",
+      "III"
+    ],
+    "key": {
+      "P": {
+        "item": "test_gun:blueprint_javelin"
+      },
+      "B": {
+        "item": "test_gun:part_heavy_barrel"
+      },
+      "C": {
+        "item": "test_gun:part_military_fcu"
+      },
+      "R": {
+        "item": "test_gun:part_ion_thruster"
+      },
+      "S": {
+        "item": "test_gun:part_plasma_core"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "test_gun:blueprint_javelin"
+      }
+    ],
+    "result": {
+      "item": "test_gun:javelin",
+      "count": 1
+    }
+  }
+}

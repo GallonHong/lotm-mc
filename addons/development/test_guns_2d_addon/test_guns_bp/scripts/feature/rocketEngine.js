@@ -5,6 +5,7 @@ import { getMuzzle } from './utils/muzzleUtils.js';
 import { world, EntityDamageCause, system } from '@minecraft/server';
 import { ArmorEngine } from './armorEngine.js';
 import { DamageHandler } from './damageHandler.js';
+import { SkillManager } from './skillManager.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
 
 export class RocketEngine {
@@ -41,15 +42,17 @@ export class RocketEngine {
     return;
    }
 
+   const homingTargetId = gun?.isJavelin ? SkillManager.getJavelinTarget(player) : null;
    this.activeRockets.push({
     shooterId: player.id,
     dim: dim,
     pos: startPos,
     velocity: launchVel,
-    gravity: 0.015,
+    gravity: homingTargetId ? 0 : 0.015,
     drag: 0.999,
     age: 0,
     maxAge: 100,
+    homingTargetId,
     gun
    });
 
@@ -94,7 +97,25 @@ export class RocketEngine {
     const moveDist = Math.hypot(moveVec.x, moveVec.y, moveVec.z);
 
     if (moveDist < 0.01) {
-     r.pos = nextPos;
+     if (r.homingTargetId) {
+     try {
+      const targetEnt = world.getEntity(r.homingTargetId);
+      if (targetEnt?.isValid) {
+       const tx = targetEnt.location.x - r.pos.x;
+       const ty = (targetEnt.location.y + 1.0) - r.pos.y;
+       const tz = targetEnt.location.z - r.pos.z;
+       const tLen = Math.hypot(tx, ty, tz);
+       if (tLen > 0.1) {
+        const spd = 2.2;
+        r.velocity.x = r.velocity.x * 0.45 + (tx / tLen) * spd * 0.55;
+        r.velocity.y = r.velocity.y * 0.45 + (ty / tLen) * spd * 0.55;
+        r.velocity.z = r.velocity.z * 0.45 + (tz / tLen) * spd * 0.55;
+       }
+      }
+     } catch {}
+    }
+
+    r.pos = nextPos;
      remaining.push(r);
      continue;
     }
@@ -177,6 +198,24 @@ export class RocketEngine {
      dim.spawnParticle('minecraft:basic_flame_particle', nextPos);
     } catch {}
 
+    if (r.homingTargetId) {
+     try {
+      const targetEnt = world.getEntity(r.homingTargetId);
+      if (targetEnt?.isValid) {
+       const tx = targetEnt.location.x - r.pos.x;
+       const ty = (targetEnt.location.y + 1.0) - r.pos.y;
+       const tz = targetEnt.location.z - r.pos.z;
+       const tLen = Math.hypot(tx, ty, tz);
+       if (tLen > 0.1) {
+        const spd = 2.2;
+        r.velocity.x = r.velocity.x * 0.45 + (tx / tLen) * spd * 0.55;
+        r.velocity.y = r.velocity.y * 0.45 + (ty / tLen) * spd * 0.55;
+        r.velocity.z = r.velocity.z * 0.45 + (tz / tLen) * spd * 0.55;
+       }
+      }
+     } catch {}
+    }
+
     r.pos = nextPos;
     r.velocity.y -= r.gravity;
     r.velocity.x *= r.drag;
@@ -224,15 +263,17 @@ export class RocketEngine {
    dim.playSound('ambient.weather.thunder', validLoc, { volume: 2.5, pitch: 1.2 });
   } catch {}
 
-  // 3. 破坏方块 (Block Destruction) - 真实炸毁周围掩体与方块
-  try {
-   if (!isPvpParticipant(shooter) && !dim.getEntities({ location: validLoc, maxDistance: 16 }).some(isPvpParticipant)) dim.createExplosion(validLoc, 3.2, {
-    breaksBlocks: true,
-    causesFire: true,
-    source: (shooter && shooter.isValid) ? shooter : undefined
-   });
-  } catch (err) {
-   console.warn('createExplosion error:', err);
+  // 3. 破坏方块 (Block Destruction) - Javelin 标记不破坏地形
+  if (!gun?.noBlockBreak) {
+   try {
+    if (!isPvpParticipant(shooter) && !dim.getEntities({ location: validLoc, maxDistance: 16 }).some(isPvpParticipant)) dim.createExplosion(validLoc, 3.2, {
+     breaksBlocks: true,
+     causesFire: true,
+     source: (shooter && shooter.isValid) ? shooter : undefined
+    });
+   } catch (err) {
+    console.warn('createExplosion error:', err);
+   }
   }
 
   // 4. 单体直接命中高额穿甲杀伤

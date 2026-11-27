@@ -87,42 +87,76 @@ export const LOOT_CRATE_POOLS = Object.freeze({
  common: {
   resetMinutes: 15, rolls: 2, coins: [100, 300],
   entries: [
-   { weight: 30, id: "minecraft:bread", min: 1, max: 3 },
-   { weight: 25, id: "minecraft:coal", min: 2, max: 6 },
-   { weight: 20, id: "minecraft:iron_nugget", min: 3, max: 9 },
-   { weight: 15, id: "minecraft:arrow", min: 4, max: 12 },
-   { weight: 10, id: "minecraft:string", min: 1, max: 4 }
+   { weight: 22, id: "minecraft:bread", min: 1, max: 3 },
+   { weight: 18, id: "minecraft:coal", min: 2, max: 6 },
+   { weight: 16, id: "minecraft:iron_nugget", min: 3, max: 9 },
+   { weight: 12, id: "minecraft:arrow", min: 4, max: 12 },
+   { weight: 8, id: "minecraft:string", min: 1, max: 4 },
+   { weight: 14, id: "test_gun:part_fabric_rag", min: 1, max: 2 },
+   { weight: 12, id: "test_gun:part_sewing_kit", min: 1, max: 2 },
+   { weight: 12, id: "test_gun:part_barrel", min: 1, max: 1 },
+   { weight: 12, id: "test_gun:part_receiver", min: 1, max: 1 },
+   { weight: 12, id: "test_gun:part_stock", min: 1, max: 1 },
+   { weight: 12, id: "survival_vehicle:scrap_metal", min: 1, max: 2 },
+   { weight: 8, id: "ab_dr:frame", min: 1, max: 1 }
   ]
  },
  rare: {
   resetMinutes: 30, rolls: 3, coins: [300, 700],
   entries: [
-   { weight: 28, id: "minecraft:iron_ingot", min: 1, max: 4 },
-   { weight: 22, id: "minecraft:redstone", min: 3, max: 10 },
-   { weight: 20, id: "minecraft:gold_ingot", min: 1, max: 3 },
-   { weight: 18, id: "minecraft:cooked_beef", min: 2, max: 5 },
-   { weight: 12, id: "minecraft:amethyst_shard", min: 1, max: 3 }
+   { weight: 20, id: "minecraft:iron_ingot", min: 1, max: 4 },
+   { weight: 16, id: "minecraft:redstone", min: 3, max: 10 },
+   { weight: 14, id: "minecraft:gold_ingot", min: 1, max: 3 },
+   { weight: 12, id: "minecraft:cooked_beef", min: 2, max: 5 },
+   { weight: 10, id: "minecraft:amethyst_shard", min: 1, max: 3 },
+   { weight: 12, id: "test_gun:part_drum_mag", min: 1, max: 1 },
+   { weight: 12, id: "test_gun:part_heavy_barrel", min: 1, max: 1 },
+   { weight: 12, id: "test_gun:part_ceramic_plate", min: 1, max: 2 },
+   { weight: 12, id: "test_gun:part_kevlar_sheet", min: 1, max: 2 },
+   { weight: 10, id: "test_gun:part_shield_frame", min: 1, max: 1 },
+   { weight: 8, id: "survival_vehicle:vehicle_tire", min: 1, max: 1 },
+   { weight: 8, id: "survival_vehicle:vehicle_battery", min: 1, max: 1 },
+   { weight: 10, id: "ab_dr:battery", min: 1, max: 2 },
+   { weight: 10, id: "ab_dr:rotor_motor", min: 1, max: 1 },
+   { weight: 8, id: "ab_dr:chip_t1", min: 1, max: 1 }
   ]
  },
  epic: {
   resetMinutes: 60, rolls: 4, coins: [700, 1500], bonusKeyChance: 0.02,
   entries: [
-   { weight: 28, id: "minecraft:iron_block", min: 1, max: 2 },
-   { weight: 24, id: "minecraft:gold_ingot", min: 2, max: 5 },
-   { weight: 20, id: "minecraft:diamond", min: 1, max: 2 },
-   { weight: 18, id: "minecraft:amethyst_shard", min: 3, max: 7 },
-   { weight: 10, id: "minecraft:enchanted_golden_apple", min: 1, max: 1 }
+   { weight: 18, id: "minecraft:iron_block", min: 1, max: 2 },
+   { weight: 16, id: "minecraft:gold_ingot", min: 2, max: 5 },
+   { weight: 14, id: "minecraft:diamond", min: 1, max: 2 },
+   { weight: 12, id: "minecraft:amethyst_shard", min: 3, max: 7 },
+   { weight: 8, id: "minecraft:enchanted_golden_apple", min: 1, max: 1 },
+   { weight: 14, id: "test_gun:part_tungsten_bolt", min: 1, max: 2 },
+   { weight: 12, id: "test_gun:part_exo_core", min: 1, max: 1 },
+   { weight: 12, id: "test_gun:part_ion_thruster", min: 1, max: 1 },
+   { weight: 12, id: "test_gun:part_deflection_generator", min: 1, max: 1 },
+   { weight: 12, id: "test_gun:part_tech_data", min: 1, max: 2 },
+   { weight: 10, id: "test_gun:part_iit", min: 1, max: 1 },
+   { weight: 10, id: "survival_vehicle:vehicle_engine", min: 1, max: 1 },
+   { weight: 8, id: "survival_vehicle:vehicle_chassis", min: 1, max: 1 },
+   { weight: 10, id: "ab_dr:chip_t2", min: 1, max: 1 },
+   { weight: 8, id: "ab_dr:drone_fire_control", min: 1, max: 1 }
   ]
  },
  legendary: {
   resetMinutes: 120, rolls: 5, coins: [1500, 3500], bonusKeyChance: 0.08,
   entries: [
-   { weight: 26, id: "minecraft:diamond", min: 2, max: 5 },
-   { weight: 25, id: "minecraft:emerald_block", min: 1, max: 2 },
-   { weight: 20, id: "minecraft:golden_apple", min: 2, max: 5 },
-   { weight: 15, id: "minecraft:netherite_scrap", min: 1, max: 2 },
-   { weight: 10, id: "minecraft:nether_star", min: 1, max: 1 },
-   { weight: 4, id: "test_gun:part_plasma_core", min: 1, max: 1, name: "§5特殊等离子核心" }
+   { weight: 18, id: "minecraft:diamond", min: 2, max: 5 },
+   { weight: 16, id: "minecraft:emerald_block", min: 1, max: 2 },
+   { weight: 14, id: "minecraft:golden_apple", min: 2, max: 5 },
+   { weight: 12, id: "minecraft:netherite_scrap", min: 1, max: 2 },
+   { weight: 8, id: "minecraft:nether_star", min: 1, max: 1 },
+   { weight: 14, id: "test_gun:part_military_fcu", min: 1, max: 2 },
+   { weight: 12, id: "test_gun:part_plasma_core", min: 1, max: 1, name: "§5特殊等离子核心" },
+   { weight: 12, id: "test_gun:part_exo_core", min: 1, max: 2 },
+   { weight: 12, id: "test_gun:part_ion_thruster", min: 1, max: 2 },
+   { weight: 10, id: "test_gun:part_deflection_generator", min: 1, max: 2 },
+   { weight: 10, id: "test_gun:high_pressure_fuel", min: 1, max: 2 },
+   { weight: 12, id: "ab_dr:chip_t3", min: 1, max: 1 },
+   { weight: 8, id: "survival_vehicle:boat_propeller", min: 1, max: 1 }
   ]
  },
  mythic: {

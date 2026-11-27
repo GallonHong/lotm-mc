@@ -1,34 +1,15 @@
 {
-  "format_version": "1.21.120",
+  "format_version": "1.21.70",
   "minecraft:client_biome": {
     "description": {
-      "identifier": "minecraft:ice_mountains"
+      "identifier": "ice_mountains"
     },
     "components": {
-      "minecraft:fog_appearance": {
-        "fog_identifier": "faded_wasteland:fog_ice_mountains"
-      },
-      "minecraft:water_appearance": {
-        "surface_color": "#5A737C"
-      },
       "minecraft:atmosphere_identifier": {
-        "atmosphere_identifier": "faded_wasteland:atmosphere"
+        "atmosphere_identifier": "faded_wasteland:cold_atmospherics"
       },
-      "minecraft:color_grading_identifier": {
-        "color_grading_identifier": "faded_wasteland:grading"
-      },
-      "minecraft:lighting_identifier": {
-        "lighting_identifier": "faded_wasteland:lighting"
-      },
-      "minecraft:water_identifier": {
-        "water_identifier": "faded_wasteland:snowy_water"
-      },
-      "minecraft:ambient_sounds": {
-        "underwater_addition": {
-          "asset": "ambient.underwater.additions",
-          "chance": 0.01
-        },
-        "underwater_loop": "ambient.underwater.loop"
+      "minecraft:sky_color": {
+        "sky_color": "#9dc4df"
       }
     }
   }

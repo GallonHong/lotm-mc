@@ -61,7 +61,7 @@ export class WantedManager {
  }
 
  static isTradeRestricted(player) {
-  return !Utils.isAdmin(player) && this.points(player) >= Number(Config.wanted?.tradeRestrictionPoints || 20);
+  return this.points(player) >= Number(Config.wanted?.tradeRestrictionPoints || 20);
  }
 
  static requireOfficialTrade(player) {

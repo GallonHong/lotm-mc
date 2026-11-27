@@ -4,6 +4,7 @@ import { getArmorHealthProfile } from '../data/armorHealth.js';
 import { getEquipmentCombatBonuses } from '../data/equipmentCombat.js';
 import { intrinsicArmorPoints } from '../data/droneArmor.js';
 import { EpicGunPassives } from './epicGunPassives.js';
+import { SkillManager } from './skillManager.js';
 import { PkmBurn } from './pkmBurn.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { EntityDamageCause, EquipmentSlot, system } from '@minecraft/server';
@@ -482,6 +483,11 @@ export class DamageHandler {
   }
 
   // Probability only is clamped; no new cap reduces any pre-existing damage/passive.
+  const minigunBuff = gun?.id === 'test_gun:m134' && SkillManager.hasMinigunBuff(shooter, gun);
+  if (minigunBuff) {
+   critRate = 1.0;
+   dmgMultiplier += 0.20;
+  }
   critRate = Math.max(0, Math.min(1, critRate));
   currentDamage *= dmgMultiplier;
 
@@ -718,10 +724,11 @@ export class DamageHandler {
      target.clearVelocity();
     } catch {}
    }
-  // USAS-12「嗜血狂潮」专属吸血被动结算 (Life-Steal & Overheal Barrier)
-  if (gun && (gun.isLifeSteal || gun.id === 'test_gun:usas12') && shooter && isEntityValid(shooter) && shooter.typeId === 'minecraft:player' && !isCombatDowned(shooter)) {
+  // USAS-12「嗜血狂潮」& M134「火神过载」吸血结算
+  const minigunLifeSteal = gun?.id === 'test_gun:m134' && SkillManager.hasMinigunBuff(shooter, gun);
+  if (gun && (gun.isLifeSteal || gun.id === 'test_gun:usas12' || minigunLifeSteal) && shooter && isEntityValid(shooter) && shooter.typeId === 'minecraft:player' && !isCombatDowned(shooter)) {
    try {
-    const ratio = gun.lifeStealRatio || 0.18;
+    const ratio = minigunLifeSteal ? 0.10 : (gun.lifeStealRatio || 0.18);
     const healAmount = Math.max(0.5, Math.round(finalDamage * ratio * 10) / 10);
     
     const healthComp = shooter.getComponent('minecraft:health');

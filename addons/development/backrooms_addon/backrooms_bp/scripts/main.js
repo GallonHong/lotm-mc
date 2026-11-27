@@ -175,12 +175,12 @@ The third part fills the air gaps with structure voids to ensure a seamless stru
   const lootedLockers = new Map();
   const LOCKER_COOLDOWN_TICKS = 36000;
   const LOCKER_LOOT = [
-    {id:"xp_backrooms:almond_water", min:1, max:2, w:30},
-    {id:"ab_ve:granola_bar", min:1, max:2, w:25},
-    {id:"test_gun:ammo_smg", min:15, max:30, w:15},
+    {id:"xp_backrooms:almond_water", min:1, max:1, w:10},
+    {id:"ab_ve:granola_bar", min:1, max:1, w:25},
+    {id:"test_gun:ammo_smg", min:6, max:12, w:15},
     {id:"xp_backrooms:mysterious_jelly", min:1, max:1, w:12},
-    {id:"ab_ve:scrap_metal", min:1, max:3, w:12},
-    {id:"minecraft:diamond", min:1, max:2, w:5},
+    {id:"ab_ve:scrap_metal", min:1, max:1, w:12},
+    {id:"minecraft:diamond", min:1, max:1, w:5},
     {id:"xp_backrooms:bottle_of_pain", min:1, max:1, w:3},
   ];
   function rollLockerItem(){

@@ -491,7 +491,7 @@ export class DownedPlayerInstance {
       const it = eq.getEquipment(slot);
       if (it) {
        this.dimension.spawnItem(it, this.player.location);
-       eq.setEquipment(slot, null);
+       eq.setEquipment(slot, undefined);
       }
      }
     }
@@ -749,7 +749,7 @@ export class DownedRescueManager {
           item.amount -= 1;
           eq.setEquipment(EquipmentSlot.Mainhand, item);
          } else {
-          eq.setEquipment(EquipmentSlot.Mainhand, null);
+          eq.setEquipment(EquipmentSlot.Mainhand, undefined);
          }
         }
        }

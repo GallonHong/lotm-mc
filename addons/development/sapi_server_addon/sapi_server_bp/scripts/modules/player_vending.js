@@ -277,13 +277,15 @@ export class PlayerVendingManager {
   const form = new ModalFormData().title("§l上架贩卖机商品")
    .dropdown("选择背包物品", entries.map(entry => `槽位${entry.slot + 1} | ${MarketManager.getDisplayName(entry.item)} ×${entry.item.amount}`))
    .textField("上架数量", "请输入 1～当前持有数量", "1")
-   .textField("每件售价", "请输入金币单价", "100");
+   .textField("每件售价", "请输入金币单价", "100")
+   .textField("自定义商品名称（可选）", "留空保留原名，最多 18 字", "");
   Utils.showForm(player, form, response => {
    if (!allowOrdinaryAction(player)) return;
    if (response.canceled) return this.openOwner(player, current);
    const entry = entries[Number(response.formValues?.[0])];
    const amount = Math.floor(Number(response.formValues?.[1]));
    const unitPrice = Math.floor(Number(response.formValues?.[2]));
+   const customName = cleanName(response.formValues?.[3], "");
    const latestState = this.requireOwnerAccess(player, current);
    const latestItem = entry ? container.getItem(entry.slot) : null;
    if (!latestState || !latestItem || latestItem.typeId !== entry.item.typeId || amount < 1 || amount > latestItem.amount) {
@@ -300,6 +302,7 @@ export class PlayerVendingManager {
     return this.openOwner(player, latestState);
    }
    const snapshot = MarketManager.snapshotItem(latestItem);
+   if (customName) snapshot.nameTag = customName;
    if (!MarketManager.removeFromSlot(player, entry.slot, amount, latestItem.typeId)) return Utils.tell(player, "§c物品托管失败，背包未变化。");
    const listing = { id: `item_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`, ...snapshot, amount, unitPrice };
    const nextState = { ...latestState, listings: [...latestState.listings, listing] };

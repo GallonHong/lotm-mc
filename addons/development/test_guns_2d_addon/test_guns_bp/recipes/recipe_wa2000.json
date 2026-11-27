@@ -1,0 +1,45 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "test_gun:recipe_wa2000"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PB ",
+      "CRS",
+      "III"
+    ],
+    "key": {
+      "P": {
+        "item": "test_gun:blueprint_wa2000"
+      },
+      "B": {
+        "item": "test_gun:part_heavy_barrel"
+      },
+      "C": {
+        "item": "test_gun:part_tungsten_bolt"
+      },
+      "R": {
+        "item": "test_gun:part_receiver"
+      },
+      "S": {
+        "item": "test_gun:part_tech_data"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "test_gun:blueprint_wa2000"
+      }
+    ],
+    "result": {
+      "item": "test_gun:wa2000",
+      "count": 1
+    }
+  }
+}

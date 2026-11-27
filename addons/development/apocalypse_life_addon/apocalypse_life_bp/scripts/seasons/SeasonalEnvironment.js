@@ -153,40 +153,67 @@ export class SeasonalEnvironment {
  static handleAtmosphericEffects(player, seasonId, isSafeZone) {
   const dim = player.dimension;
   const pLoc = player.location;
+  if (dim.id !== "minecraft:overworld") return;
 
   try {
-   // ---------------- 凛冬：室外稀疏飘雪 (25% 概率单颗微粒) ----------------
-   if (seasonId === SEASONS.WINTER && !isSafeZone) {
-    if (Math.random() < 0.25) {
-     const sx = pLoc.x + (Math.random() - 0.5) * 8;
-     const sy = pLoc.y + 1.2 + Math.random() * 1.5;
-     const sz = pLoc.z + (Math.random() - 0.5) * 8;
-     dim.spawnParticle("minecraft:snowflake_particle", { x: sx, y: sy, z: sz });
-    }
+   const px = Math.floor(pLoc.x), py = Math.floor(pLoc.y), pz = Math.floor(pLoc.z);
+   const topBlock = dim.getTopmostBlock({ x: px, z: pz });
+   const isOutdoors = !topBlock || pLoc.y >= topBlock.y - 2;
+   const groundBlock = dim.getBlock({ x: px, y: py - 1, z: pz });
+   const gid = groundBlock?.typeId || "";
+   const isSnowGround = gid.includes("snow") || gid.includes("ice");
+   const isSandGround = gid.includes("sand");
+   const isSnowEnv = isSnowGround || (seasonId === SEASONS.WINTER && !isSafeZone);
+   const tod = world.getTimeOfDay();
+   const isDay = tod < 12500 || tod > 23000;
+   const isNight = tod >= 13000 && tod <= 22800;
 
-    // 罕见远方寒风微音效 (5% 概率)
-    if (Math.random() < 0.05) {
+   const randOffset = (rangeX, minY, maxY) => ({
+    x: pLoc.x + (Math.random() - 0.5) * rangeX,
+    y: pLoc.y + minY + Math.random() * (maxY - minY),
+    z: pLoc.z + (Math.random() - 0.5) * rangeX
+   });
+
+   // ---------------- 1. 雪地 / 凛冬：吹雪微粒 + 人物呼吸白气 ----------------
+   if (isSnowEnv) {
+    if (isOutdoors && Math.random() < 0.55) {
+     dim.spawnParticle("faded_wasteland:snow_drift", randOffset(10, 0.4, 2.6));
+     if (Math.random() < 0.45) dim.spawnParticle("minecraft:snowflake_particle", randOffset(8, 1.2, 2.8));
+    }
+    if (Math.random() < 0.50) {
+     const view = player.getViewDirection?.() || { x: 0, y: 0, z: 1 };
+     dim.spawnParticle("faded_wasteland:cold_breath", {
+      x: pLoc.x + view.x * 0.42,
+      y: pLoc.y + 1.48 + view.y * 0.25,
+      z: pLoc.z + view.z * 0.42
+     });
+    }
+    if (isOutdoors && Math.random() < 0.05) {
      player.runCommand("playsound ambient.weather.rain @s ~~~ 0.1 0.5");
     }
    }
-   // ---------------- 金秋：近距树叶下方偶发单颗落叶 (15% 概率) ----------------
-   else if (seasonId === SEASONS.FALL) {
-    if (Math.random() < 0.15) {
-     const headBlock = dim.getBlock({ 
-      x: Math.floor(pLoc.x), 
-      y: Math.floor(pLoc.y + 2.5), 
-      z: Math.floor(pLoc.z) 
-     });
-     if (headBlock && headBlock.typeId.includes("leaves")) {
-      dim.spawnParticle("minecraft:falling_dust", {
-       x: pLoc.x,
-       y: pLoc.y + 2.0,
-       z: pLoc.z
-      });
-     }
+   // ---------------- 2. 沙漠：贴地扬沙 ----------------
+   else if (isOutdoors && isSandGround) {
+    if (Math.random() < 0.65) {
+     dim.spawnParticle("faded_wasteland:desert_sand", randOffset(10, 0.15, 1.1));
     }
    }
-   // ---------------- 春夏：零粒子发射，完全依赖原生天气与光照，极大提升流畅度 ----------------
+   // ---------------- 3. 草地 / 林地：落叶微粒 ----------------
+   else if (isOutdoors) {
+    if (Math.random() < (seasonId === SEASONS.FALL ? 0.65 : 0.35)) {
+     dim.spawnParticle("faded_wasteland:wind_leaves", randOffset(10, 1.0, 3.2));
+    }
+   }
+
+   // ---------------- 4. 白天露天：丁达尔暖光浮尘 ----------------
+   if (isOutdoors && isDay && Math.random() < 0.55) {
+    dim.spawnParticle("faded_wasteland:sun_dust", randOffset(8, 0.6, 2.8));
+   }
+
+   // ---------------- 5. 夜晚草地/林间：萤火虫 ----------------
+   if (isOutdoors && isNight && !isSnowEnv && !isSandGround && Math.random() < 0.55) {
+    dim.spawnParticle("faded_wasteland:firefly", randOffset(10, 0.4, 2.2));
+   }
   } catch {}
  }
 }

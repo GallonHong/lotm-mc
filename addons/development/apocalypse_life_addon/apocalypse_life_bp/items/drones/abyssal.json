@@ -1,25 +1,28 @@
 {
  "format_version": "1.21.40",
  "minecraft:item": {
- "description": {
-  "identifier": "ab_dr:spawner_abyssal",
-  "menu_category": {
-  "category": "items"
-  }
- },
- "components": {
-  "minecraft:display_name": {
-  "value": "「深渊主宰」典藏矩阵"
+  "description": {
+   "identifier": "ab_dr:spawner_abyssal",
+   "menu_category": {
+    "category": "items"
+   }
   },
-  "minecraft:max_stack_size": 1,
-  "minecraft:custom_components": [
-  "ab_ve:entity_spawner"
-  ],
-  "minecraft:icon": {
-  "textures": {
-   "default": "ab_dr:abyssal"
+  "components": {
+   "minecraft:display_name": {
+    "value": "「深渊主宰」典藏矩阵"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:custom_components": [
+    "ab_ve:entity_spawner"
+   ],
+   "minecraft:icon": {
+    "textures": {
+     "default": "ab_dr:abyssal"
+    }
+   },
+   "minecraft:use_modifiers": {
+    "use_duration": 0.05
+   }
   }
-  }
- }
  }
 }

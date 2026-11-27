@@ -461,12 +461,12 @@ export const GUNS = [
   stats: { damage: 150, headshotMultiplier: 1, armorPenetration: 0.35, damageDropOff: 0, maxRange: 56, knockback: { x: 0.4, y: 0.1 } }
  }
  ,{
-  id: 'test_gun:baizhan', name: '百战', tier: 'legendary', type: 'lmg',
-  mode: FireMode.AUTO, maxAmmo: 100, initialAmmo: 0, fireRate: 2, shootPower: 14,
-  recoil: 0.42, reloadTime: 80, shootSound: 'test_gun.pkm_shoot',
+  id: 'test_gun:baizhan', name: '百战', tier: 'mythic', type: 'lmg',
+  mode: FireMode.AUTO, maxAmmo: 120, initialAmmo: 0, fireRate: 2, shootPower: 15,
+  recoil: 0.36, reloadTime: 75, shootSound: 'test_gun.pkm_shoot',
   ammoTypeId: 'test_gun:ammo_belt_100', projectileTypeId: 'test_gun:bullet_rifle',
   isBaizhan: true, hasSkill: false,
-  stats: { damage: 27, headshotMultiplier: 1.5, armorPenetration: 0.42, damageDropOff: 0.008, maxRange: 80, knockback: { x: 0.3, y: 0.1 } }
+  stats: { damage: 32, headshotMultiplier: 1.6, armorPenetration: 0.48, damageDropOff: 0.006, maxRange: 85, knockback: { x: 0.35, y: 0.12 } }
  } ,
  // New epic variants are appended: preserve every existing visual gun index.
  {
@@ -505,6 +505,36 @@ export const GUNS = [
   ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg', hasSkill: false,
   sprintFire: true,
   stats: { damage: 17.5, headshotMultiplier: 1.65, armorPenetration: 0.32, damageDropOff: 0.022, maxRange: 60, knockback: { x: 0.22, y: 0.12 } }
+ },
+ {
+  id: 'test_gun:m134', visualIndex: 32, name: 'M134「火神加特林」', tier: 'legendary', type: 'lmg',
+  mode: FireMode.AUTO, maxAmmo: 200, fireRate: 0, shootPower: 13.0,
+  recoil: 0.28, reloadTime: 75, shootSound: 'test_gun.pkm_shoot',
+  ammoTypeId: 'test_gun:ammo_belt_100', projectileTypeId: 'test_gun:bullet_rifle',
+  hasSkill: true, skillName: '火神过载', skillCooldownSec: 30,
+  stats: { damage: 16, headshotMultiplier: 1.5, armorPenetration: 0.36, damageDropOff: 0.01, maxRange: 75, knockback: { x: 0.22, y: 0.08 } }
+ },
+ {
+  id: 'test_gun:javelin', visualIndex: 33, name: 'Javelin「标枪导弹」', tier: 'legendary', type: 'special',
+  mode: FireMode.SEMI, maxAmmo: 1, fireRate: 20, shootPower: 2.0,
+  recoil: 0.60, reloadTime: 55, shootSound: 'test_gun.rpg_shoot',
+  ammoTypeId: 'test_gun:ammo_rocket', projectileTypeId: 'test_gun:bullet_rocket',
+  isRocketLauncher: true, isJavelin: true, noBlockBreak: true, hasSkill: false,
+  stats: { damage: 130, heSplashDamage: 110, heRadius: 6.5, armorPenetration: 0.85, maxRange: 100, knockback: { x: 1.2, y: 0.5 } }
+ },
+ {
+  id: 'test_gun:mp7', visualIndex: 34, name: 'MP7「潜行突击」', tier: 'epic', type: 'smg',
+  mode: FireMode.AUTO, maxAmmo: 40, fireRate: 2, shootPower: 11.5,
+  recoil: 0.11, reloadTime: 34, shootSound: 'test_gun.vector_shoot',
+  ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg', hasSkill: false,
+  stats: { damage: 16.5, headshotMultiplier: 1.65, armorPenetration: 0.38, damageDropOff: 0.022, maxRange: 60, knockback: { x: 0.18, y: 0.1 } }
+ },
+ {
+  id: 'test_gun:wa2000', visualIndex: 35, name: 'WA2000「精密连狙」', tier: 'epic', type: 'sniper',
+  mode: FireMode.SEMI, maxAmmo: 10, fireRate: 6, shootPower: 16.0,
+  recoil: 0.16, reloadTime: 46, shootSound: 'test_gun.svd_shoot',
+  ammoTypeId: 'test_gun:ammo_50cal', projectileTypeId: 'test_gun:bullet_sniper', hasSkill: false,
+  stats: { damage: 56, headshotMultiplier: 2.1, armorPenetration: 0.50, damageDropOff: 0.005, maxRange: 130, knockback: { x: 0.4, y: 0.15 } }
  }
 ];
 

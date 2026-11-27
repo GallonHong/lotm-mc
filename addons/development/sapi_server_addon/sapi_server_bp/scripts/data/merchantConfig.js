@@ -144,6 +144,7 @@ export const MERCHANT_CATEGORIES = Object.freeze([
   id: "advanced_armory", name: "§5高级军备商", icon: "textures/items/nether_star", description: "限定 G52 战术闪光盾蓝图与高级防暴半成品；抽奖从主菜单进入。",
   items: [
    { id: "test_gun:blueprint_flash_shield", name: "G52 闪光盾蓝图", buyPrice: 26000, dailyLimit: 1 },
+   { id: "test_gun:blueprint_wa2000", name: "WA2000「精密连狙」蓝图", buyPrice: 28000, dailyLimit: 1 },
    { id: "test_gun:part_heavy_barrel", name: "重型加固合金枪管", buyPrice: 1200, sellPrice: 500, sellGroup: "controlled" },
    { id: "test_gun:part_ceramic_plate", name: "复合陶瓷插板", buyPrice: 1000, sellPrice: 450, sellGroup: "controlled" },
    { id: "test_gun:part_kevlar_sheet", name: "军规凯夫拉", buyPrice: 900, sellPrice: 400, sellGroup: "controlled" },

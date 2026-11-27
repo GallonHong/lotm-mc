@@ -12,13 +12,9 @@ export const BATTLE_PASS_CONFIG = {
   /** 普通/稀有无人机蓝图池（严格低于高级） */
   lowTierDroneBlueprints: [
     { id: "ab_dr:blueprint_hummingbird", name: "蜂鸟无人机蓝图 (普通)" },
-    { id: "ab_dr:blueprint_item_collector", name: "拾荒无人机蓝图 (普通)" },
-    { id: "ab_dr:blueprint_ore_finder", name: "探矿无人机蓝图 (普通)" },
     { id: "ab_dr:blueprint_camel", name: "骆驼无人机蓝图 (稀有)" },
     { id: "ab_dr:blueprint_gale", name: "疾风无人机蓝图 (稀有)" },
     { id: "ab_dr:blueprint_lifeline", name: "生命线无人机蓝图 (稀有)" },
-    { id: "ab_dr:blueprint_mining", name: "采矿无人机蓝图 (稀有)" },
-    { id: "ab_dr:blueprint_water", name: "净水无人机蓝图 (稀有)" },
   ],
   /** 40级终极自选蓝图（可重复获取） */
   finalChoiceBlueprints: [

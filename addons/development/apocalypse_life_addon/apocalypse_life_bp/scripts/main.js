@@ -11,7 +11,7 @@ import { VehicleGarageManager } from "./vehicles/VehicleGarageManager.js";
 import { FoodManager } from "./food/FoodManager.js";
 import { VendingMachine } from "./vending/VendingMachine.js";
 import { PianoSystem } from "./piano/PianoSystem.js";
-import { initArcadeSystem } from "./arcade/ArcadeSystem.js";
+// import { initArcadeSystem } from "./arcade/ArcadeSystem.js"; (loaded dynamically below to prevent blocking core systems)
 import { MedicalStation } from "./furniture/MedicalStation.js";
 import { TrainingTarget } from "./furniture/TrainingTarget.js";
 import { SeasonManager } from "./seasons/SeasonManager.js";
@@ -28,7 +28,7 @@ FoodManager.init();
 VendingMachine.init();
 PianoSystem.init();
 TrainingTarget.init();
-initArcadeSystem();
+import("./arcade/ArcadeSystem.js").then((m) => m.initArcadeSystem?.()).catch((e) => console.error("[ApocalypseLife] ArcadeSystem load failed:", e));
 
 // 初始化末日时令与体温求生系统
 SeasonManager.init();
@@ -57,6 +57,28 @@ function subscribeAfterEvent(eventName, handler) {
  }
 }
 
+const spawnerUseTick = new Map();
+function tryBindSpawnerItem(player, item) {
+ const itemId = item?.typeId;
+ if (!itemId) return false;
+ if (spawnerUseTick.get(player.id) === system.currentTick) return true;
+ if (itemId.startsWith("ab_dr:spawner_")) {
+  spawnerUseTick.set(player.id, system.currentTick);
+  const droneId = itemId.replace("ab_dr:spawner_", "");
+  DroneGarageManager.bindDroneFromItem(player, item, droneId);
+  return true;
+ }
+ if (itemId.endsWith("_spawner") && itemId.startsWith("ab_ve:")) {
+  const entityType = itemId.replace("_spawner", "");
+  if (allVehicleTypeIds.includes(entityType)) {
+   spawnerUseTick.set(player.id, system.currentTick);
+   VehicleGarageManager.bindVehicleFromItem(player, item, entityType);
+   return true;
+  }
+ }
+ return false;
+}
+
 // 1. 载具生成蛋自定义组件：合成后右键绑定至个人车库
 const EntitySpawner = {
  onUse(event) {
@@ -68,19 +90,11 @@ const EntitySpawner = {
    system.runTimeout(() => {
     try {
      player.runCommand("scriptevent sapi:open");
-    } catch {}
+    } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
    }, 1);
    return;
   }
-  if (itemId.startsWith("ab_dr:spawner_")) {
-   const droneId = itemId.replace("ab_dr:spawner_", "");
-   DroneGarageManager.bindDroneFromItem(player, item, droneId);
-   return;
-  }
-  const entityType = itemId.replace("_spawner", "");
-  if (allVehicleTypeIds.includes(entityType)) {
-   VehicleGarageManager.bindVehicleFromItem(player, item, entityType);
-  }
+  if (tryBindSpawnerItem(player, item)) return;
  },
  onUseOn(event) {
   const player = event.source;
@@ -94,15 +108,11 @@ const EntitySpawner = {
    system.runTimeout(() => {
     try {
      player.runCommand("scriptevent sapi:open");
-    } catch {}
+    } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
    }, 1);
    return;
   }
-  if (itemId.startsWith("ab_dr:spawner_")) {
-   const droneId = itemId.replace("ab_dr:spawner_", "");
-   DroneGarageManager.bindDroneFromItem(player, item, droneId);
-   return;
-  }
+  if (tryBindSpawnerItem(player, item)) return;
   const entityType = itemId.replace("_spawner", "");
 
   if (!entityType.startsWith("ab_ve:")) {
@@ -132,7 +142,7 @@ const EntitySpawner = {
 
    const equippable = player.getComponent("minecraft:equippable");
    if (equippable) {
-    equippable.setEquipment(EquipmentSlot.Mainhand, null);
+    equippable.setEquipment(EquipmentSlot.Mainhand, undefined);
    }
 
    player.runCommand("playsound random.pop @a ~~~ 0.8");
@@ -150,7 +160,7 @@ try {
    EntitySpawner
   );
  });
-} catch {}
+} catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
 
 // 2. 载具右键加注燃油 (手持满装汽油桶)
 subscribeAfterEvent("playerInteractWithEntity", (event) => {
@@ -212,12 +222,12 @@ function explodeVehicle(vehicle) {
      inventory.setItem(i, null);
     }
    }
-  } catch {}
+  } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
 
   // 立即从世界中移除载具，杜绝任何残骸掉落
   try {
    vehicle.remove();
-  } catch {}
+  } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
 
   // 触发剧烈真实爆炸冲击波 (威力 4.5，带烈火与震荡伤害)
   dim.createExplosion(loc, 4.5, {
@@ -231,14 +241,14 @@ function explodeVehicle(vehicle) {
   } catch {
    try {
     dim.runCommand(`playsound random.explode @a ${loc.x} ${loc.y} ${loc.z} 2.5 0.8`);
-   } catch {}
+   } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
   }
   try {
    dim.spawnParticle("minecraft:huge_explosion_emitter", loc);
   } catch {
    try {
     dim.runCommand(`particle minecraft:huge_explosion_emitter ${loc.x} ${loc.y + 0.5} ${loc.z}`);
-   } catch {}
+   } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
   }
 
   console.warn(`[ApocalypseLife] Vehicle ${vehicle.typeId} exploded into ash at ${Math.round(loc.x)}, ${Math.round(loc.y)}, ${Math.round(loc.z)}!`);
@@ -270,14 +280,14 @@ function syncVehicleDamage(vehicle, newHp, maxHp) {
    crackState = 2; // 严重损坏，冒出黑烟粒子
    try {
     vehicle.runCommand("particle minecraft:basic_smoke_particle ~~~");
-   } catch {}
+   } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
   } else if (ratio <= 0.66) {
    crackState = 1; // 轻度破损
   }
   try {
    vehicle.setProperty("ab_ve:crack_state", crackState);
-  } catch {}
- } catch {}
+  } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
+ } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
 }
 
 // 4. 枪械弹药/抛射物直接命中判定 (Projectile Hit)
@@ -303,7 +313,7 @@ subscribeAfterEvent("projectileHitEntity", (event) => {
    const newHp = Math.max(0, healthComp.currentValue - damage);
    try {
     healthComp.setCurrentValue(newHp);
-   } catch {}
+   } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
 
    if (newHp <= 0) {
     VehicleClass.explodeVehicle(vehicle);
@@ -335,7 +345,7 @@ subscribeAfterEvent("entityHitEntity", (event) => {
    const newHp = Math.max(0, healthComp.currentValue - 8);
    try {
     healthComp.setCurrentValue(newHp);
-   } catch {}
+   } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
 
    if (newHp <= 0) {
     VehicleClass.explodeVehicle(vehicle);
@@ -356,7 +366,7 @@ subscribeAfterEvent("entityHurt", (event) => {
  // 若处于手动操控无人机状态下自身受到伤害，紧急切回人体视角
  if (entity.typeId === "minecraft:player" && DroneClass.isPlayerInManualControl(entity)) {
   DroneClass.exitManualControl(entity);
-  try { entity.sendMessage("§c[战术预警] 你的身体正在遭受攻击，已紧急切回人体视角！"); } catch {}
+  try { entity.sendMessage("§c[战术预警] 你的身体正在遭受攻击，已紧急切回人体视角！"); } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
  }
 
  if (!allVehicleTypeIds.includes(entity.typeId)) return;
@@ -379,7 +389,7 @@ subscribeAfterEvent("entityHurt", (event) => {
    newHp = Math.max(0, newHp - extraDamage);
    try {
     healthComp.setCurrentValue(newHp);
-   } catch {}
+   } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
   }
 
   if (newHp <= 0) {
@@ -408,7 +418,7 @@ subscribeAfterEvent("itemUse", (event) => {
    system.runTimeout(() => {
     try {
      player.runCommand("scriptevent sapi:open");
-    } catch {}
+    } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
    }, 1);
    return;
   }
@@ -421,17 +431,7 @@ subscribeAfterEvent("itemUse", (event) => {
   }
   return;
  }
- if (itemId.startsWith("ab_dr:spawner_")) {
-  const droneId = itemId.replace("ab_dr:spawner_", "");
-  DroneGarageManager.bindDroneFromItem(player, item, droneId);
-  return;
- }
- if (itemId.endsWith("_spawner") && itemId.startsWith("ab_ve:")) {
-  const entityType = itemId.replace("_spawner", "");
-  if (allVehicleTypeIds.includes(entityType)) {
-   VehicleGarageManager.bindVehicleFromItem(player, item, entityType);
-  }
- }
+ if (tryBindSpawnerItem(player, item)) return;
 });
 
 // 9. 跨包车载终端菜单联动 (从 SAPI Server 便捷终端唤起)
@@ -448,7 +448,7 @@ if (system.afterEvents?.scriptEventReceive) {
       const name = decodeURIComponent(match[1]);
       targetPlayer = world.getAllPlayers().find(p => p.name === name);
      }
-    } catch {}
+    } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
    }
    if (targetPlayer) {
     VehicleGarageManager.openGarageMenu(targetPlayer);
@@ -465,7 +465,7 @@ if (system.afterEvents?.scriptEventReceive) {
       const name = decodeURIComponent(match[1]);
       targetPlayer = world.getAllPlayers().find(p => p.name === name);
      }
-    } catch {}
+    } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
    }
    if (targetPlayer) {
     DroneMenu.openMainMenu(targetPlayer);
@@ -528,6 +528,15 @@ if (world.beforeEvents?.playerInteractWithBlock) {
    return;
   }
 
+  // 无人机与载具生成物品：右键方块时直接触发绑定兜底
+  if (heldItem?.typeId && (heldItem.typeId.startsWith("ab_dr:spawner_") || (heldItem.typeId.endsWith("_spawner") && allVehicleTypeIds.includes(heldItem.typeId.replace("_spawner", ""))))) {
+   if (participant(player)) return;
+   event.cancel = true;
+   const itemSnap = heldItem;
+   system.run(() => tryBindSpawnerItem(player, itemSnap));
+   return;
+  }
+
   // 交互类方块优先：售货机、物资箱、钢琴、工作台等交给方块自身处理，避免被火控吞掉
   if (isInteractiveBlock(event.block)) return;
 
@@ -560,7 +569,7 @@ if (world.beforeEvents?.playerInteractWithEntity) {
 
   if (heldItem?.typeId === "minecraft:compass" || heldItem?.typeId === "sapi:menu_compass") {
    system.runTimeout(() => {
-    try { player.runCommand("scriptevent sapi:open"); } catch {}
+    try { player.runCommand("scriptevent sapi:open"); } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
    }, 1);
    return;
   }

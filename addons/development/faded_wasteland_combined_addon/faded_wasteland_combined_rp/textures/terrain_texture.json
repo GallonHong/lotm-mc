@@ -2,5 +2,5047 @@
   "resource_pack_name": "faded_wasteland",
   "texture_name": "atlas.terrain",
   "padding": 8,
-  "num_mip_levels": 2
+  "num_mip_levels": 2,
+  "texture_data": {
+    "grass_carried_top": {
+      "textures": "textures/blocks/grass_carried_dd"
+    },
+    "barrier": {
+      "textures": "textures/blocks/barrier_dd"
+    },
+    "coral_block": {
+      "textures": [
+        "textures/blocks/coral_blue_dd",
+        "textures/blocks/coral_pink_dd",
+        "textures/blocks/coral_purple_dd",
+        "textures/blocks/coral_red_dd",
+        "textures/blocks/coral_yellow_dd",
+        "textures/blocks/coral_blue_dead_dd",
+        "textures/blocks/coral_pink_dead_dd",
+        "textures/blocks/coral_purple_dead_dd",
+        "textures/blocks/coral_red_dead_dd",
+        "textures/blocks/coral_yellow_dead_dd"
+      ]
+    },
+    "chorus_plant": {
+      "textures": "textures/blocks/chorus_plant_dd"
+    },
+    "chorus_flower": {
+      "textures": [
+        "textures/blocks/chorus_flower_dd",
+        "textures/blocks/chorus_flower_dead_dd"
+      ]
+    },
+    "stone_slab": {
+      "textures": [
+        "textures/blocks/stone_slab_top_dd",
+        "textures/blocks/stone_slab_side_dd"
+      ]
+    },
+    "tnt_top": {
+      "textures": "textures/blocks/tnt_top"
+    },
+    "tnt_bottom": {
+      "textures": "textures/blocks/tnt_bottom"
+    },
+    "tnt_side": {
+      "textures": "textures/blocks/tnt_side"
+    },
+    "bookshelf": {
+      "textures": "textures/blocks/bookshelf_dd"
+    },
+    "web": {
+      "textures": "textures/blocks/web_dd"
+    },
+    "yellow_flower": {
+      "textures": "textures/blocks/flower_dandelion_dd"
+    },
+    "red_flower": {
+      "textures": [
+        "textures/blocks/flower_rose_dd",
+        "textures/blocks/flower_blue_orchid_dd",
+        "textures/blocks/flower_allium_dd",
+        "textures/blocks/flower_houstonia_dd",
+        "textures/blocks/flower_tulip_red_dd",
+        "textures/blocks/flower_tulip_orange_dd",
+        "textures/blocks/flower_tulip_white_dd",
+        "textures/blocks/flower_tulip_pink_dd",
+        "textures/blocks/flower_oxeye_daisy_dd",
+        "textures/blocks/flower_cornflower_dd",
+        "textures/blocks/flower_lily_of_the_valley_dd"
+      ]
+    },
+    "wither_rose": {
+      "textures": "textures/blocks/flower_wither_rose_dd"
+    },
+    "double_plant_bottom": {
+      "textures": [
+        "textures/blocks/double_plant_sunflower_bottom_dd",
+        "textures/blocks/double_plant_syringa_bottom_dd",
+        "textures/blocks/double_plant_grass_bottom_dd",
+        "textures/blocks/double_plant_fern_bottom_dd",
+        "textures/blocks/double_plant_rose_bottom_dd",
+        "textures/blocks/double_plant_paeonia_bottom_dd"
+      ]
+    },
+    "double_plant_top": {
+      "textures": [
+        "textures/blocks/double_plant_sunflower_top_dd",
+        "textures/blocks/double_plant_syringa_top_dd",
+        "textures/blocks/double_plant_grass_top_dd",
+        "textures/blocks/double_plant_fern_top_dd",
+        "textures/blocks/double_plant_rose_top_dd",
+        "textures/blocks/double_plant_paeonia_top_dd"
+      ]
+    },
+    "double_plant_carried": {
+      "textures": [
+        "textures/blocks/double_plant_sunflower_front_dd",
+        "textures/blocks/double_plant_syringa_top_dd",
+        "textures/blocks/double_plant_grass_carried_dd",
+        "textures/blocks/double_plant_fern_carried_dd",
+        "textures/blocks/double_plant_rose_top_dd",
+        "textures/blocks/double_plant_paeonia_top_dd"
+      ]
+    },
+    "sunflower_additional": {
+      "textures": [
+        "textures/blocks/double_plant_sunflower_front_dd",
+        "textures/blocks/double_plant_sunflower_back_dd"
+      ]
+    },
+    "sapling": {
+      "textures": [
+        "textures/blocks/sapling_oak_dd",
+        "textures/blocks/sapling_spruce_dd",
+        "textures/blocks/sapling_birch_dd",
+        "textures/blocks/sapling_jungle_dd",
+        "textures/blocks/sapling_acacia_dd",
+        "textures/blocks/sapling_roofed_oak_dd"
+      ]
+    },
+    "log_top2": {
+      "textures": [
+        "textures/blocks/log_acacia_top_dd",
+        "textures/blocks/log_big_oak_top_dd"
+      ]
+    },
+    "stripped_oak_log_top": {
+      "textures": "textures/blocks/stripped_oak_log_top_dd"
+    },
+    "stripped_oak_log_side": {
+      "textures": "textures/blocks/stripped_oak_log_dd"
+    },
+    "stripped_birch_log_top": {
+      "textures": "textures/blocks/stripped_birch_log_top_dd"
+    },
+    "stripped_birch_log_side": {
+      "textures": "textures/blocks/stripped_birch_log_dd"
+    },
+    "stripped_dark_oak_log_top": {
+      "textures": "textures/blocks/stripped_dark_oak_log_top_dd"
+    },
+    "stripped_dark_oak_log_side": {
+      "textures": "textures/blocks/stripped_dark_oak_log_dd"
+    },
+    "stripped_acacia_log_top": {
+      "textures": "textures/blocks/stripped_acacia_log_top_dd"
+    },
+    "stripped_acacia_log_side": {
+      "textures": "textures/blocks/stripped_acacia_log_dd"
+    },
+    "stripped_jungle_log_top": {
+      "textures": "textures/blocks/stripped_jungle_log_top_dd"
+    },
+    "stripped_jungle_log_side": {
+      "textures": "textures/blocks/stripped_jungle_log_dd"
+    },
+    "stripped_spruce_log_top": {
+      "textures": "textures/blocks/stripped_spruce_log_top_dd"
+    },
+    "stripped_spruce_log_side": {
+      "textures": "textures/blocks/stripped_spruce_log_dd"
+    },
+    "lapis_block": {
+      "textures": "textures/blocks/lapis_block_dd"
+    },
+    "emerald_block": {
+      "textures": "textures/blocks/emerald_block_dd"
+    },
+    "redstone_block": {
+      "textures": "textures/blocks/redstone_block_dd"
+    },
+    "purpur_block_top": {
+      "textures": [
+        "textures/blocks/purpur_block_dd",
+        "textures/blocks/purpur_block_dd",
+        "textures/blocks/purpur_pillar_top_dd"
+      ]
+    },
+    "purpur_block_bottom": {
+      "textures": [
+        "textures/blocks/purpur_block_dd",
+        "textures/blocks/purpur_block_dd",
+        "textures/blocks/purpur_pillar_top_dd"
+      ]
+    },
+    "purpur_block_side": {
+      "textures": [
+        "textures/blocks/purpur_block_dd",
+        "textures/blocks/purpur_block_dd",
+        "textures/blocks/purpur_pillar_dd"
+      ]
+    },
+    "stair_purpur_block": {
+      "textures": "textures/blocks/purpur_block_dd"
+    },
+    "structure_block": {
+      "textures": [
+        "textures/blocks/structure_block_dd",
+        "textures/blocks/structure_block_data_dd",
+        "textures/blocks/structure_block_save_dd",
+        "textures/blocks/structure_block_load_dd",
+        "textures/blocks/structure_block_corner_dd",
+        "textures/blocks/structure_block_export_dd"
+      ]
+    },
+    "jigsaw_side": {
+      "textures": "textures/blocks/jigsaw_side_dd"
+    },
+    "jigsaw_front": {
+      "textures": "textures/blocks/jigsaw_front_dd"
+    },
+    "jigsaw_back": {
+      "textures": "textures/blocks/jigsaw_back_dd"
+    },
+    "structure_void": {
+      "textures": [
+        "textures/blocks/structure_void_dd",
+        "textures/blocks/structure_air_dd"
+      ]
+    },
+    "mushroom_red": {
+      "textures": "textures/blocks/mushroom_red_dd"
+    },
+    "mushroom_brown": {
+      "textures": "textures/blocks/mushroom_brown_dd"
+    },
+    "quartz_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/quartz_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/quartz_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tallgrass": {
+      "textures": [
+        "textures/blocks/tallgrass_dd",
+        "textures/blocks/tallgrass_dd",
+        "textures/blocks/fern_dd",
+        "textures/blocks/fern_dd"
+      ]
+    },
+    "tallgrass_carried": {
+      "textures": [
+        "textures/blocks/tallgrass_carried_dd",
+        "textures/blocks/tallgrass_carried_dd",
+        "textures/blocks/fern_carried_dd",
+        "textures/blocks/fern_carried_dd"
+      ]
+    },
+    "seagrass_carried": {
+      "textures": "textures/blocks/seagrass_carried_dd"
+    },
+    "seagrass_short": {
+      "textures": "textures/blocks/seagrass_dd"
+    },
+    "seagrass_tall_bot_a": {
+      "textures": "textures/blocks/seagrass_doubletall_bottom_a_dd"
+    },
+    "seagrass_tall_bot_b": {
+      "textures": "textures/blocks/seagrass_doubletall_bottom_b_dd"
+    },
+    "seagrass_tall_top_a": {
+      "textures": "textures/blocks/seagrass_doubletall_top_a_dd"
+    },
+    "seagrass_tall_top_b": {
+      "textures": "textures/blocks/seagrass_doubletall_top_b_dd"
+    },
+    "coral": {
+      "textures": [
+        "textures/blocks/coral_plant_blue_dd",
+        "textures/blocks/coral_plant_pink_dd",
+        "textures/blocks/coral_plant_purple_dd",
+        "textures/blocks/coral_plant_red_dd",
+        "textures/blocks/coral_plant_yellow_dd",
+        "textures/blocks/coral_plant_blue_dead_dd",
+        "textures/blocks/coral_plant_pink_dead_dd",
+        "textures/blocks/coral_plant_purple_dead_dd",
+        "textures/blocks/coral_plant_red_dead_dd",
+        "textures/blocks/coral_plant_yellow_dead_dd"
+      ]
+    },
+    "coral_fan": {
+      "textures": [
+        "textures/blocks/coral_fan_blue_dd",
+        "textures/blocks/coral_fan_pink_dd",
+        "textures/blocks/coral_fan_purple_dd",
+        "textures/blocks/coral_fan_red_dd",
+        "textures/blocks/coral_fan_yellow_dd"
+      ]
+    },
+    "coral_fan_dead": {
+      "textures": [
+        "textures/blocks/coral_fan_blue_dead_dd",
+        "textures/blocks/coral_fan_pink_dead_dd",
+        "textures/blocks/coral_fan_purple_dead_dd",
+        "textures/blocks/coral_fan_red_dead_dd",
+        "textures/blocks/coral_fan_yellow_dead_dd"
+      ]
+    },
+    "coral_fan_hang_a": {
+      "textures": [
+        "textures/blocks/coral_fan_blue_dd",
+        "textures/blocks/coral_fan_pink_dd",
+        "textures/blocks/coral_fan_blue_dead_dd",
+        "textures/blocks/coral_fan_pink_dead_dd"
+      ]
+    },
+    "coral_fan_hang_b": {
+      "textures": [
+        "textures/blocks/coral_fan_purple_dd",
+        "textures/blocks/coral_fan_red_dd",
+        "textures/blocks/coral_fan_purple_dead_dd",
+        "textures/blocks/coral_fan_red_dead_dd"
+      ]
+    },
+    "coral_fan_hang_c": {
+      "textures": [
+        "textures/blocks/coral_fan_yellow_dd",
+        "textures/blocks/coral_fan_yellow_dd",
+        "textures/blocks/coral_fan_yellow_dead_dd",
+        "textures/blocks/coral_fan_yellow_dead_dd"
+      ]
+    },
+    "deadbush": {
+      "textures": "textures/blocks/deadbush_dd"
+    },
+    "crafting_table_top": {
+      "textures": "textures/blocks/crafting_table_top_dd"
+    },
+    "crafting_table_side": {
+      "textures": "textures/blocks/crafting_table_side_dd"
+    },
+    "crafting_table_front": {
+      "textures": "textures/blocks/crafting_table_front_dd"
+    },
+    "furnace": {
+      "textures": [
+        "textures/blocks/furnace_front_off_dd",
+        "textures/blocks/furnace_front_on_dd",
+        "textures/blocks/furnace_side_dd",
+        "textures/blocks/furnace_top_dd"
+      ]
+    },
+    "furnace_front": {
+      "textures": [
+        "textures/blocks/furnace_front_off_dd",
+        "textures/blocks/furnace_front_on_dd"
+      ]
+    },
+    "furnace_front_off": {
+      "textures": "textures/blocks/furnace_front_off_dd"
+    },
+    "furnace_front_on": {
+      "textures": "textures/blocks/furnace_front_on_dd"
+    },
+    "furnace_top": {
+      "textures": [
+        "textures/blocks/furnace_top_dd",
+        "textures/blocks/furnace_top_dd"
+      ]
+    },
+    "furnace_side": {
+      "textures": [
+        "textures/blocks/furnace_side_dd",
+        "textures/blocks/furnace_side_dd"
+      ]
+    },
+    "stonecutter_top": {
+      "textures": "textures/blocks/stonecutter_top_dd"
+    },
+    "stonecutter_bottom": {
+      "textures": "textures/blocks/stonecutter_bottom_dd"
+    },
+    "stonecutter_side": {
+      "textures": "textures/blocks/stonecutter_side_dd"
+    },
+    "stonecutter_other_side": {
+      "textures": "textures/blocks/stonecutter_other_side_dd"
+    },
+    "stonecutter2_top": {
+      "textures": "textures/blocks/stonecutter2_top_dd"
+    },
+    "stonecutter2_bottom": {
+      "textures": "textures/blocks/stonecutter2_bottom_dd"
+    },
+    "stonecutter2_side": {
+      "textures": "textures/blocks/stonecutter2_side_dd"
+    },
+    "stonecutter2_saw": {
+      "textures": "textures/blocks/stonecutter2_saw_dd"
+    },
+    "sponge": {
+      "textures": [
+        "textures/blocks/sponge_dd",
+        "textures/blocks/sponge_wet_dd"
+      ]
+    },
+    "leaves": {
+      "textures": [
+        "textures/blocks/leaves_oak_dd",
+        "textures/blocks/leaves_spruce_dd",
+        "textures/blocks/leaves_birch_dd",
+        "textures/blocks/leaves_jungle_dd",
+        "textures/blocks/leaves_oak_opaque_dd",
+        "textures/blocks/leaves_spruce_opaque_dd",
+        "textures/blocks/leaves_birch_opaque_dd",
+        "textures/blocks/leaves_jungle_opaque_dd"
+      ]
+    },
+    "leaves_carried": {
+      "textures": [
+        "textures/blocks/leaves_oak_carried_dd",
+        "textures/blocks/leaves_spruce_carried_dd",
+        "textures/blocks/leaves_birch_carried_dd",
+        "textures/blocks/leaves_jungle_carried_dd",
+        "textures/blocks/leaves_oak_carried_dd",
+        "textures/blocks/leaves_spruce_carried_dd",
+        "textures/blocks/leaves_birch_carried_dd",
+        "textures/blocks/leaves_jungle_carried_dd"
+      ]
+    },
+    "leaves2": {
+      "textures": [
+        "textures/blocks/leaves_acacia_dd",
+        "textures/blocks/leaves_big_oak_dd",
+        "textures/blocks/leaves_acacia_opaque_dd",
+        "textures/blocks/leaves_big_oak_opaque_dd"
+      ]
+    },
+    "leaves_carried2": {
+      "textures": [
+        "textures/blocks/leaves_acacia_carried_dd",
+        "textures/blocks/leaves_big_oak_carried_dd",
+        "textures/blocks/leaves_acacia_carried_dd",
+        "textures/blocks/leaves_big_oak_carried_dd"
+      ]
+    },
+    "mob_spawner": {
+      "textures": "textures/blocks/mob_spawner_dd"
+    },
+    "blue_ice": {
+      "textures": "textures/blocks/blue_ice_dd"
+    },
+    "cactus_top": {
+      "textures": "textures/blocks/cactus_top_dd"
+    },
+    "cactus_side": {
+      "textures": "textures/blocks/cactus_side_dd"
+    },
+    "cactus_bottom": {
+      "textures": "textures/blocks/cactus_bottom_dd"
+    },
+    "reeds": {
+      "textures": "textures/blocks/reeds_dd"
+    },
+    "jukebox_side": {
+      "textures": "textures/blocks/jukebox_side_dd"
+    },
+    "jukebox_top": {
+      "textures": "textures/blocks/jukebox_top_dd"
+    },
+    "waterlily": {
+      "textures": [
+        {
+          "path": "textures/blocks/waterlily_dd",
+          "tint_color": "#208030"
+        }
+      ]
+    },
+    "waterlily_carried": {
+      "textures": "textures/blocks/carried_waterlily_dd"
+    },
+    "mycelium_top": {
+      "textures": [
+        "textures/blocks/mycelium_top_dd",
+        "textures/blocks/mycelium_top_dd"
+      ]
+    },
+    "torch_on": {
+      "textures": "textures/blocks/torch_on_dd"
+    },
+    "redstone_torch_on": {
+      "textures": "textures/blocks/redstone_torch_on_dd"
+    },
+    "redstone_torch_off": {
+      "textures": "textures/blocks/redstone_torch_off_dd"
+    },
+    "door_lower": {
+      "textures": [
+        "textures/blocks/door_wood_lower_dd",
+        "textures/blocks/door_spruce_lower_dd",
+        "textures/blocks/door_birch_lower_dd",
+        "textures/blocks/door_jungle_lower_dd",
+        "textures/blocks/door_acacia_lower_dd",
+        "textures/blocks/door_dark_oak_lower_dd",
+        "textures/blocks/door_iron_lower_dd"
+      ]
+    },
+    "door_upper": {
+      "textures": [
+        "textures/blocks/door_wood_upper_dd",
+        "textures/blocks/door_spruce_upper_dd",
+        "textures/blocks/door_birch_upper_dd",
+        "textures/blocks/door_jungle_upper_dd",
+        "textures/blocks/door_acacia_upper_dd",
+        "textures/blocks/door_dark_oak_upper_dd",
+        "textures/blocks/door_iron_upper_dd"
+      ]
+    },
+    "ladder": {
+      "textures": "textures/blocks/ladder_dd"
+    },
+    "trapdoor": {
+      "textures": "textures/blocks/trapdoor_dd"
+    },
+    "acacia_trapdoor": {
+      "textures": "textures/blocks/acacia_trapdoor_dd"
+    },
+    "birch_trapdoor": {
+      "textures": "textures/blocks/birch_trapdoor_dd"
+    },
+    "dark_oak_trapdoor": {
+      "textures": "textures/blocks/dark_oak_trapdoor_dd"
+    },
+    "jungle_trapdoor": {
+      "textures": "textures/blocks/jungle_trapdoor_dd"
+    },
+    "spruce_trapdoor": {
+      "textures": "textures/blocks/spruce_trapdoor_dd"
+    },
+    "iron_trapdoor": {
+      "textures": "textures/blocks/iron_trapdoor_dd"
+    },
+    "iron_bars": {
+      "textures": "textures/blocks/iron_bars_dd"
+    },
+    "iron_bars_edge": {
+      "textures": "textures/blocks/iron_bars_dd"
+    },
+    "farmland": {
+      "textures": [
+        "textures/blocks/farmland_wet_dd",
+        "textures/blocks/farmland_dry_dd"
+      ]
+    },
+    "wheat": {
+      "textures": [
+        "textures/blocks/wheat_stage_0_dd",
+        "textures/blocks/wheat_stage_1_dd",
+        "textures/blocks/wheat_stage_2_dd",
+        "textures/blocks/wheat_stage_3_dd",
+        "textures/blocks/wheat_stage_4_dd",
+        "textures/blocks/wheat_stage_5_dd",
+        "textures/blocks/wheat_stage_6_dd",
+        "textures/blocks/wheat_stage_7_dd"
+      ]
+    },
+    "grass_path_top": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/grass_path_top_dd",
+              "weight": 180
+            },
+            {
+              "path": "textures/blocks/grass_path_top2_dd",
+              "weight": 80
+            },
+            {
+              "path": "textures/blocks/grass_path_top3_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/grass_path_top4_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "grass_path_side": {
+      "textures": [
+        "textures/blocks/grass_path_side_dd"
+      ]
+    },
+    "lever": {
+      "textures": "textures/blocks/lever_dd"
+    },
+    "pumpkin_top": {
+      "textures": [
+        "textures/blocks/pumpkin_top_dd",
+        "textures/blocks/pumpkin_top_dd",
+        "textures/blocks/pumpkin_top_dd"
+      ]
+    },
+    "pumpkin_side": {
+      "textures": [
+        "textures/blocks/pumpkin_side_dd",
+        "textures/blocks/pumpkin_side_dd",
+        "textures/blocks/pumpkin_side_dd"
+      ]
+    },
+    "pumpkin_face": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/pumpkin_face_off_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/pumpkin_face_off2_dd",
+              "weight": 8
+            },
+            {
+              "path": "textures/blocks/pumpkin_face_off3_dd",
+              "weight": 35
+            }
+          ]
+        },
+        "textures/blocks/pumpkin_face_on_dd",
+        "textures/blocks/pumpkin_side_dd"
+      ]
+    },
+    "nether_wart": {
+      "textures": [
+        "textures/blocks/nether_wart_stage_0_dd",
+        "textures/blocks/nether_wart_stage_1_dd",
+        "textures/blocks/nether_wart_stage_1_dd",
+        "textures/blocks/nether_wart_stage_2_dd"
+      ]
+    },
+    "magma": {
+      "textures": "textures/blocks/magma_dd"
+    },
+    "bubble_column_outer": {
+      "textures": [
+        "textures/blocks/bubble_column_outer_a_dd",
+        "textures/blocks/bubble_column_outer_b_dd",
+        "textures/blocks/bubble_column_outer_c_dd",
+        "textures/blocks/bubble_column_outer_d_dd",
+        "textures/blocks/bubble_column_outer_e_dd",
+        "textures/blocks/bubble_column_outer_f_dd",
+        "textures/blocks/bubble_column_outer_g_dd",
+        "textures/blocks/bubble_column_outer_h_dd"
+      ]
+    },
+    "bubble_column_mid": {
+      "textures": [
+        "textures/blocks/bubble_column_inner_a_dd",
+        "textures/blocks/bubble_column_inner_b_dd"
+      ]
+    },
+    "bubble_column_up_top": {
+      "textures": [
+        "textures/blocks/bubble_column_up_top_a_dd",
+        "textures/blocks/bubble_column_up_top_b_dd",
+        "textures/blocks/bubble_column_up_top_c_dd",
+        "textures/blocks/bubble_column_up_top_d_dd"
+      ]
+    },
+    "bubble_column_down_top": {
+      "textures": [
+        "textures/blocks/bubble_column_down_top_a_dd",
+        "textures/blocks/bubble_column_down_top_b_dd",
+        "textures/blocks/bubble_column_down_top_c_dd",
+        "textures/blocks/bubble_column_down_top_d_dd"
+      ]
+    },
+    "nether_wart_block": {
+      "textures": "textures/blocks/nether_wart_block_dd"
+    },
+    "piston_top": {
+      "textures": [
+        "textures/blocks/piston_inner_dd"
+      ]
+    },
+    "piston_top_sticky": {
+      "textures": [
+        "textures/blocks/piston_top_sticky_dd"
+      ]
+    },
+    "piston_top_normal": {
+      "textures": [
+        "textures/blocks/piston_top_normal_dd"
+      ]
+    },
+    "piston_side": {
+      "textures": [
+        "textures/blocks/piston_side_dd"
+      ]
+    },
+    "piston_bottom": {
+      "textures": [
+        "textures/blocks/piston_bottom_dd"
+      ]
+    },
+    "observer_north": {
+      "textures": [
+        "textures/blocks/observer_front_dd",
+        "textures/blocks/observer_front_dd"
+      ]
+    },
+    "observer_south": {
+      "textures": [
+        "textures/blocks/observer_back_dd",
+        "textures/blocks/observer_back_lit_dd"
+      ]
+    },
+    "observer_east": {
+      "textures": [
+        "textures/blocks/observer_side_dd",
+        "textures/blocks/observer_side_dd"
+      ]
+    },
+    "observer_west": {
+      "textures": [
+        "textures/blocks/observer_side_dd",
+        "textures/blocks/observer_side_dd"
+      ]
+    },
+    "observer_top": {
+      "textures": [
+        "textures/blocks/observer_top_dd",
+        "textures/blocks/observer_top_dd"
+      ]
+    },
+    "observer_bottom": {
+      "textures": [
+        "textures/blocks/observer_top_dd",
+        "textures/blocks/observer_top_dd"
+      ]
+    },
+    "melon_top": {
+      "textures": "textures/blocks/melon_top_dd"
+    },
+    "melon_side": {
+      "textures": "textures/blocks/melon_side_dd"
+    },
+    "melon_stem": {
+      "textures": [
+        "textures/blocks/melon_stem_disconnected_dd",
+        "textures/blocks/melon_stem_connected_dd"
+      ]
+    },
+    "pumpkin_stem": {
+      "textures": [
+        "textures/blocks/pumpkin_stem_disconnected_dd",
+        "textures/blocks/pumpkin_stem_connected_dd"
+      ]
+    },
+    "rail_normal": {
+      "textures": "textures/blocks/rail_normal_dd"
+    },
+    "rail_normal_turned": {
+      "textures": "textures/blocks/rail_normal_turned_dd"
+    },
+    "rail_golden": {
+      "textures": "textures/blocks/rail_golden_dd"
+    },
+    "rail_golden_powered": {
+      "textures": "textures/blocks/rail_golden_powered_dd"
+    },
+    "rail_detector": {
+      "textures": "textures/blocks/rail_detector_dd"
+    },
+    "rail_detector_powered": {
+      "textures": "textures/blocks/rail_detector_powered_dd"
+    },
+    "rail_activator": {
+      "textures": "textures/blocks/rail_activator_dd"
+    },
+    "rail_activator_powered": {
+      "textures": "textures/blocks/rail_activator_powered_dd"
+    },
+    "cauldron_top": {
+      "textures": "textures/blocks/cauldron_top_dd"
+    },
+    "cauldron_inner": {
+      "textures": "textures/blocks/cauldron_inner_dd"
+    },
+    "cauldron_side": {
+      "textures": "textures/blocks/cauldron_side_dd"
+    },
+    "cauldron_bottom": {
+      "textures": "textures/blocks/cauldron_bottom_dd"
+    },
+    "brewing_stand_base": {
+      "textures": "textures/blocks/brewing_stand_base_dd"
+    },
+    "brewing_stand": {
+      "textures": "textures/blocks/brewing_stand_dd"
+    },
+    "cake_top": {
+      "textures": [
+        "textures/blocks/cake_top_dd",
+        "textures/blocks/cake_top_dd"
+      ]
+    },
+    "cake_bottom": {
+      "textures": [
+        "textures/blocks/cake_bottom_dd",
+        "textures/blocks/cake_bottom_dd"
+      ]
+    },
+    "cake_west": {
+      "textures": [
+        "textures/blocks/cake_side_dd",
+        "textures/blocks/cake_inner_dd"
+      ]
+    },
+    "cake_side": {
+      "textures": [
+        "textures/blocks/cake_side_dd",
+        "textures/blocks/cake_side_dd"
+      ]
+    },
+    "mushroom_block": {
+      "textures": [
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_red_top": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_red_bottom": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_red_north": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_red_south": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_red_west": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_red_east": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_red_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_brown_top": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_brown_bottom": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_brown_north": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_brown_south": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_brown_west": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_brown_east": {
+      "textures": [
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_brown_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "vine": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/vine_dd",
+              "weight": 50
+            },
+            {
+              "path": "textures/blocks/vine2_dd",
+              "weight": 5
+            }
+          ]
+        }
+      ]
+    },
+    "vine_carried": {
+      "textures": "textures/blocks/vine_carried_dd"
+    },
+    "repeater_torch": {
+      "textures": [
+        "textures/blocks/redstone_torch_off_dd",
+        "textures/blocks/redstone_torch_on_dd"
+      ]
+    },
+    "repeater_up": {
+      "textures": [
+        "textures/blocks/repeater_off_dd",
+        "textures/blocks/repeater_on_dd"
+      ]
+    },
+    "repeater_floor": {
+      "textures": [
+        "textures/blocks/stone_slab_top_dd",
+        "textures/blocks/stone_slab_top_dd"
+      ]
+    },
+    "end_bricks": {
+      "textures": "textures/blocks/end_bricks_dd"
+    },
+    "end_gateway": {
+      "textures": "textures/blocks/end_gateway_dd"
+    },
+    "end_portal": {
+      "textures": "textures/blocks/end_portal_dd"
+    },
+    "end_rod": {
+      "textures": "textures/blocks/end_rod_dd"
+    },
+    "endframe_top": {
+      "textures": "textures/blocks/endframe_top_dd"
+    },
+    "endframe_side": {
+      "textures": "textures/blocks/endframe_side_dd"
+    },
+    "endframe_eye": {
+      "textures": "textures/blocks/endframe_eye_dd"
+    },
+    "redstone_dust_cross": {
+      "textures": "textures/blocks/redstone_dust_cross_dd"
+    },
+    "redstone_dust_line": {
+      "textures": "textures/blocks/redstone_dust_line_dd"
+    },
+    "redstone_lamp_off": {
+      "textures": "textures/blocks/redstone_lamp_off_dd"
+    },
+    "redstone_lamp_on": {
+      "textures": "textures/blocks/redstone_lamp_on_dd"
+    },
+    "enchanting_table_bottom": {
+      "textures": "textures/blocks/enchanting_table_bottom_dd"
+    },
+    "enchanting_table_side": {
+      "textures": "textures/blocks/enchanting_table_side_dd"
+    },
+    "enchanting_table_top": {
+      "textures": "textures/blocks/enchanting_table_top_dd"
+    },
+    "dragon_egg": {
+      "textures": "textures/blocks/dragon_egg_dd"
+    },
+    "hayblock_top": {
+      "textures": "textures/blocks/hay_block_top_dd"
+    },
+    "hayblock_side": {
+      "textures": "textures/blocks/hay_block_side_dd"
+    },
+    "bone_block_top": {
+      "textures": "textures/blocks/bone_block_top_dd"
+    },
+    "bone_block_side": {
+      "textures": "textures/blocks/bone_block_side_dd"
+    },
+    "cocoa": {
+      "textures": [
+        "textures/blocks/cocoa_stage_0_dd",
+        "textures/blocks/cocoa_stage_1_dd",
+        "textures/blocks/cocoa_stage_2_dd"
+      ]
+    },
+    "trip_wire": {
+      "textures": "textures/blocks/trip_wire_dd"
+    },
+    "trip_wire_source": {
+      "textures": "textures/blocks/trip_wire_source_dd"
+    },
+    "command_block": {
+      "textures": "textures/blocks/command_block"
+    },
+    "itemframe_background": {
+      "textures": "textures/blocks/itemframe_background_dd"
+    },
+    "flower_pot": {
+      "textures": "textures/blocks/flower_pot_dd"
+    },
+    "carrots": {
+      "textures": [
+        "textures/blocks/carrots_stage_0_dd",
+        "textures/blocks/carrots_stage_1_dd",
+        "textures/blocks/carrots_stage_2_dd",
+        "textures/blocks/carrots_stage_3_dd"
+      ]
+    },
+    "potatoes": {
+      "textures": [
+        "textures/blocks/potatoes_stage_0_dd",
+        "textures/blocks/potatoes_stage_1_dd",
+        "textures/blocks/potatoes_stage_2_dd",
+        "textures/blocks/potatoes_stage_3_dd"
+      ]
+    },
+    "beetroot": {
+      "textures": [
+        "textures/blocks/beetroots_stage_0_dd",
+        "textures/blocks/beetroots_stage_1_dd",
+        "textures/blocks/beetroots_stage_2_dd",
+        "textures/blocks/beetroots_stage_3_dd"
+      ]
+    },
+    "anvil_base": {
+      "textures": [
+        "textures/blocks/anvil_base_dd",
+        "textures/blocks/anvil_base_dd",
+        "textures/blocks/anvil_base_dd",
+        "textures/blocks/anvil_base_dd"
+      ]
+    },
+    "anvil_top_damaged_x": {
+      "textures": [
+        "textures/blocks/anvil_top_damaged_0_dd",
+        "textures/blocks/anvil_top_damaged_1_dd",
+        "textures/blocks/anvil_top_damaged_2_dd",
+        "textures/blocks/anvil_base_dd"
+      ]
+    },
+    "reactor_core": {
+      "textures": [
+        "textures/blocks/reactor_core_stage_0_dd",
+        "textures/blocks/reactor_core_stage_1_dd",
+        "textures/blocks/reactor_core_stage_2_dd"
+      ]
+    },
+    "glowing_obsidian": {
+      "textures": "textures/blocks/glowing_obsidian_dd"
+    },
+    "chest_inventory": {
+      "textures": [
+        "textures/blocks/chest_top_dd",
+        "textures/blocks/chest_side_dd",
+        "textures/blocks/chest_front_dd"
+      ]
+    },
+    "chest_inventory_top": {
+      "textures": [
+        "textures/blocks/chest_top_dd"
+      ]
+    },
+    "chest_inventory_side": {
+      "textures": [
+        "textures/blocks/chest_side_dd"
+      ]
+    },
+    "chest_inventory_front": {
+      "textures": [
+        "textures/blocks/chest_front_dd"
+      ]
+    },
+    "trapped_chest_inventory_front": {
+      "textures": [
+        "textures/blocks/trapped_chest_front_dd"
+      ]
+    },
+    "ender_chest_inventory_top": {
+      "textures": [
+        "textures/blocks/ender_chest_top_dd"
+      ]
+    },
+    "ender_chest_inventory_side": {
+      "textures": [
+        "textures/blocks/ender_chest_side_dd"
+      ]
+    },
+    "ender_chest_inventory_front": {
+      "textures": [
+        "textures/blocks/ender_chest_front_dd"
+      ]
+    },
+    "missing_tile": {
+      "textures": "textures/blocks/missing_tile_dd"
+    },
+    "flowing_water_grey": {
+      "quad": 1,
+      "textures": "textures/blocks/water_flow_grey_dd"
+    },
+    "flowing_water": {
+      "quad": 1,
+      "textures": "textures/blocks/water_flow_dd"
+    },
+    "flowing_lava": {
+      "quad": 1,
+      "textures": "textures/blocks/lava_flow_dd"
+    },
+    "fire_0": {
+      "textures": "textures/blocks/fire_0_dd"
+    },
+    "fire_1": {
+      "textures": "textures/blocks/fire_1_dd"
+    },
+    "still_water": {
+      "textures": "textures/blocks/water_still_dd"
+    },
+    "still_lava": {
+      "textures": "textures/blocks/lava_still_dd"
+    },
+    "cauldron_water": {
+      "textures": "textures/blocks/cauldron_water_dd"
+    },
+    "portal": {
+      "textures": "textures/blocks/portal_dd"
+    },
+    "kelp_a": {
+      "textures": "textures/blocks/kelp_a_dd"
+    },
+    "kelp_b": {
+      "textures": "textures/blocks/kelp_b_dd"
+    },
+    "kelp_c": {
+      "textures": "textures/blocks/kelp_c_dd"
+    },
+    "kelp_d": {
+      "textures": "textures/blocks/kelp_d_dd"
+    },
+    "kelp_top": {
+      "textures": "textures/blocks/kelp_top_dd"
+    },
+    "kelp_top_bulb": {
+      "textures": "textures/blocks/kelp_top_bulb_dd"
+    },
+    "dried_kelp_block_top": {
+      "textures": "textures/blocks/dried_kelp_top_dd"
+    },
+    "dried_kelp_block_side_a": {
+      "textures": "textures/blocks/dried_kelp_side_a_dd"
+    },
+    "dried_kelp_block_side_b": {
+      "textures": "textures/blocks/dried_kelp_side_b_dd"
+    },
+    "daylight_detector_side": {
+      "textures": [
+        "textures/blocks/daylight_detector_side_dd",
+        "textures/blocks/daylight_detector_side_dd"
+      ]
+    },
+    "daylight_detector_top": {
+      "textures": [
+        "textures/blocks/daylight_detector_top_dd",
+        "textures/blocks/daylight_detector_inverted_top_dd"
+      ]
+    },
+    "noteblock": {
+      "textures": "textures/blocks/noteblock_dd"
+    },
+    "comparator_up": {
+      "textures": [
+        "textures/blocks/comparator_off_dd",
+        "textures/blocks/comparator_on_dd"
+      ]
+    },
+    "comparator_torch": {
+      "textures": [
+        "textures/blocks/redstone_torch_off_dd",
+        "textures/blocks/redstone_torch_on_dd"
+      ]
+    },
+    "comparator_stone_slab": {
+      "textures": "textures/blocks/stone_slab_top_dd"
+    },
+    "command_block_front": {
+      "textures": "textures/blocks/command_block_front_mipmap"
+    },
+    "command_block_back": {
+      "textures": "textures/blocks/command_block_back_mipmap"
+    },
+    "command_block_side": {
+      "textures": "textures/blocks/command_block_side_mipmap"
+    },
+    "command_block_conditional_side": {
+      "textures": "textures/blocks/command_block_conditional_mipmap"
+    },
+    "command_block_chain_front": {
+      "textures": "textures/blocks/chain_command_block_front_mipmap"
+    },
+    "command_block_chain_back": {
+      "textures": "textures/blocks/chain_command_block_back_mipmap"
+    },
+    "command_block_chain_side": {
+      "textures": "textures/blocks/chain_command_block_side_mipmap"
+    },
+    "command_block_chain_conditional_side": {
+      "textures": "textures/blocks/chain_command_block_conditional_mipmap"
+    },
+    "command_block_repeating_front": {
+      "textures": "textures/blocks/repeating_command_block_front_mipmap"
+    },
+    "command_block_repeating_back": {
+      "textures": "textures/blocks/repeating_command_block_back_mipmap"
+    },
+    "command_block_repeating_side": {
+      "textures": "textures/blocks/repeating_command_block_side_mipmap"
+    },
+    "command_block_repeating_conditional_side": {
+      "textures": "textures/blocks/repeating_command_block_conditional_mipmap"
+    },
+    "dispenser_front_horizontal": {
+      "textures": "textures/blocks/dispenser_front_horizontal_dd"
+    },
+    "dispenser_front_vertical": {
+      "textures": "textures/blocks/dispenser_front_vertical_dd"
+    },
+    "dispenser_top": {
+      "textures": "textures/blocks/furnace_top_dd"
+    },
+    "dispenser_side": {
+      "textures": "textures/blocks/furnace_side_dd"
+    },
+    "dropper_front_horizontal": {
+      "textures": "textures/blocks/dropper_front_horizontal_dd"
+    },
+    "dropper_front_vertical": {
+      "textures": "textures/blocks/dropper_front_vertical_dd"
+    },
+    "dropper_top": {
+      "textures": "textures/blocks/furnace_top_dd"
+    },
+    "dropper_side": {
+      "textures": "textures/blocks/furnace_side_dd"
+    },
+    "hopper_inside": {
+      "textures": "textures/blocks/hopper_inside"
+    },
+    "hopper_outside": {
+      "textures": "textures/blocks/hopper_outside"
+    },
+    "hopper_top": {
+      "textures": "textures/blocks/hopper_top"
+    },
+    "slime_block": {
+      "textures": "textures/blocks/slime_dd"
+    },
+    "camera_top": {
+      "textures": "textures/blocks/camera_top_dd"
+    },
+    "camera_side": {
+      "textures": "textures/blocks/camera_side_dd"
+    },
+    "camera_front": {
+      "textures": "textures/blocks/camera_front_dd"
+    },
+    "camera_back": {
+      "textures": "textures/blocks/camera_back_dd"
+    },
+    "border_block": {
+      "textures": "textures/blocks/border_dd"
+    },
+    "build_allow": {
+      "textures": "textures/blocks/build_allow_dd"
+    },
+    "build_deny": {
+      "textures": "textures/blocks/build_deny_dd"
+    },
+    "prismarine": {
+      "textures": [
+        "textures/blocks/prismarine_rough_dd",
+        "textures/blocks/prismarine_dark_dd",
+        "textures/blocks/prismarine_bricks_dd"
+      ]
+    },
+    "dark_prismarine": {
+      "textures": "textures/blocks/prismarine_dark_dd"
+    },
+    "prismarine_bricks": {
+      "textures": "textures/blocks/prismarine_bricks_dd"
+    },
+    "sea_lantern": {
+      "textures": "textures/blocks/sea_lantern_dd"
+    },
+    "sea_pickle": {
+      "textures": "textures/blocks/sea_pickle_dd"
+    },
+    "turtle_egg": {
+      "textures": [
+        "textures/blocks/turtle_egg_not_cracked_dd",
+        "textures/blocks/turtle_egg_slightly_cracked_dd",
+        "textures/blocks/turtle_egg_very_cracked_dd"
+      ]
+    },
+    "beacon": {
+      "textures": "textures/blocks/beacon_dd"
+    },
+    "beacon_core": {
+      "textures": "textures/blocks/beacon_dd"
+    },
+    "conduit": {
+      "textures": "textures/blocks/conduit_base"
+    },
+    "stained_glass": {
+      "textures": [
+        "textures/blocks/glass_white_dd",
+        "textures/blocks/glass_orange_dd",
+        "textures/blocks/glass_magenta_dd",
+        "textures/blocks/glass_light_blue_dd",
+        "textures/blocks/glass_yellow_dd",
+        "textures/blocks/glass_lime_dd",
+        "textures/blocks/glass_pink_dd",
+        "textures/blocks/glass_gray_dd",
+        "textures/blocks/glass_silver_dd",
+        "textures/blocks/glass_cyan_dd",
+        "textures/blocks/glass_purple_dd",
+        "textures/blocks/glass_blue_dd",
+        "textures/blocks/glass_brown_dd",
+        "textures/blocks/glass_green_dd",
+        "textures/blocks/glass_red_dd",
+        "textures/blocks/glass_black_dd"
+      ]
+    },
+    "stained_glass_pane_top": {
+      "textures": [
+        "textures/blocks/glass_pane_top_white_dd",
+        "textures/blocks/glass_pane_top_orange_dd",
+        "textures/blocks/glass_pane_top_magenta_dd",
+        "textures/blocks/glass_pane_top_light_blue_dd",
+        "textures/blocks/glass_pane_top_yellow_dd",
+        "textures/blocks/glass_pane_top_lime_dd",
+        "textures/blocks/glass_pane_top_pink_dd",
+        "textures/blocks/glass_pane_top_gray_dd",
+        "textures/blocks/glass_pane_top_silver_dd",
+        "textures/blocks/glass_pane_top_cyan_dd",
+        "textures/blocks/glass_pane_top_purple_dd",
+        "textures/blocks/glass_pane_top_blue_dd",
+        "textures/blocks/glass_pane_top_brown_dd",
+        "textures/blocks/glass_pane_top_green_dd",
+        "textures/blocks/glass_pane_top_red_dd",
+        "textures/blocks/glass_pane_top_black_dd"
+      ]
+    },
+    "shulker_box_top": {
+      "textures": [
+        "textures/blocks/shulker_top_white_dd",
+        "textures/blocks/shulker_top_orange_dd",
+        "textures/blocks/shulker_top_magenta_dd",
+        "textures/blocks/shulker_top_light_blue_dd",
+        "textures/blocks/shulker_top_yellow_dd",
+        "textures/blocks/shulker_top_lime_dd",
+        "textures/blocks/shulker_top_pink_dd",
+        "textures/blocks/shulker_top_gray_dd",
+        "textures/blocks/shulker_top_silver_dd",
+        "textures/blocks/shulker_top_cyan_dd",
+        "textures/blocks/shulker_top_purple_dd",
+        "textures/blocks/shulker_top_blue_dd",
+        "textures/blocks/shulker_top_brown_dd",
+        "textures/blocks/shulker_top_green_dd",
+        "textures/blocks/shulker_top_red_dd",
+        "textures/blocks/shulker_top_black_dd",
+        "textures/blocks/shulker_top_undyed_dd"
+      ]
+    },
+    "undyed_shulker_box_top": {
+      "textures": "textures/blocks/shulker_top_undyed_dd"
+    },
+    "concretePowder": {
+      "textures": [
+        "textures/blocks/concrete_powder_white_dd",
+        "textures/blocks/concrete_powder_orange_dd",
+        "textures/blocks/concrete_powder_magenta_dd",
+        "textures/blocks/concrete_powder_light_blue_dd",
+        "textures/blocks/concrete_powder_yellow_dd",
+        "textures/blocks/concrete_powder_lime_dd",
+        "textures/blocks/concrete_powder_pink_dd",
+        "textures/blocks/concrete_powder_gray_dd",
+        "textures/blocks/concrete_powder_silver_dd",
+        "textures/blocks/concrete_powder_cyan_dd",
+        "textures/blocks/concrete_powder_purple_dd",
+        "textures/blocks/concrete_powder_blue_dd",
+        "textures/blocks/concrete_powder_brown_dd",
+        "textures/blocks/concrete_powder_green_dd",
+        "textures/blocks/concrete_powder_red_dd",
+        "textures/blocks/concrete_powder_black_dd"
+      ]
+    },
+    "black_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_black_dd"
+    },
+    "blue_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_blue_dd"
+    },
+    "brown_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_brown_dd"
+    },
+    "cyan_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_cyan_dd"
+    },
+    "gray_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_gray_dd"
+    },
+    "green_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_green_dd"
+    },
+    "light_blue_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_light_blue_dd"
+    },
+    "lime_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_lime_dd"
+    },
+    "magenta_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_magenta_dd"
+    },
+    "orange_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_orange_dd"
+    },
+    "pink_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_pink_dd"
+    },
+    "purple_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_purple_dd"
+    },
+    "red_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_red_dd"
+    },
+    "silver_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_silver_dd"
+    },
+    "white_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_white_dd"
+    },
+    "yellow_glazed_terracotta": {
+      "textures": "textures/blocks/glazed_terracotta_yellow_dd"
+    },
+    "frosted_ice": {
+      "textures": [
+        "textures/blocks/frosted_ice_0_dd",
+        "textures/blocks/frosted_ice_1_dd",
+        "textures/blocks/frosted_ice_2_dd",
+        "textures/blocks/frosted_ice_3_dd"
+      ]
+    },
+    "bamboo_stem": {
+      "textures": "textures/blocks/bamboo_stem_dd"
+    },
+    "bamboo_leaf": {
+      "textures": "textures/blocks/bamboo_leaf_dd"
+    },
+    "bamboo_small_leaf": {
+      "textures": "textures/blocks/bamboo_small_leaf_dd"
+    },
+    "bamboo_singleleaf": {
+      "textures": "textures/blocks/bamboo_singleleaf_dd"
+    },
+    "bamboo_sapling": {
+      "textures": "textures/blocks/bamboo_sapling_dd"
+    },
+    "scaffolding_top": {
+      "textures": "textures/blocks/scaffolding_top_dd"
+    },
+    "scaffolding_bottom": {
+      "textures": "textures/blocks/scaffolding_bottom_dd"
+    },
+    "scaffolding_side": {
+      "textures": "textures/blocks/scaffolding_side_dd"
+    },
+    "polished_diorite": {
+      "textures": "textures/blocks/stone_diorite_smooth_dd"
+    },
+    "polished_andesite": {
+      "textures": "textures/blocks/stone_andesite_smooth_dd"
+    },
+    "polished_granite": {
+      "textures": "textures/blocks/stone_granite_smooth_dd"
+    },
+    "smooth_stone": {
+      "textures": "textures/blocks/stone_slab_top_dd"
+    },
+    "grindstone_pivot": {
+      "textures": "textures/blocks/grindstone_pivot_dd"
+    },
+    "grindstone_round": {
+      "textures": "textures/blocks/grindstone_round_dd"
+    },
+    "grindstone_side": {
+      "textures": "textures/blocks/grindstone_side_dd"
+    },
+    "bell_top": {
+      "textures": "textures/blocks/bell_top_dd"
+    },
+    "bell_bottom": {
+      "textures": "textures/blocks/bell_bottom_dd"
+    },
+    "bell_side": {
+      "textures": "textures/blocks/bell_side_dd"
+    },
+    "cartography_table_side1": {
+      "textures": "textures/blocks/cartography_table_side1_dd"
+    },
+    "cartography_table_side2": {
+      "textures": "textures/blocks/cartography_table_side2_dd"
+    },
+    "cartography_table_side3": {
+      "textures": "textures/blocks/cartography_table_side3_dd"
+    },
+    "cartography_table_top": {
+      "textures": "textures/blocks/cartography_table_top_dd"
+    },
+    "fletching_table_top": {
+      "textures": "textures/blocks/fletcher_table_top_dd"
+    },
+    "fletching_table_side1": {
+      "textures": "textures/blocks/fletcher_table_side1_dd"
+    },
+    "fletching_table_side2": {
+      "textures": "textures/blocks/fletcher_table_side2_dd"
+    },
+    "barrel_top": {
+      "textures": [
+        "textures/blocks/barrel_top_dd",
+        "textures/blocks/barrel_top_open_dd"
+      ]
+    },
+    "barrel_bottom": {
+      "textures": [
+        "textures/blocks/barrel_bottom_dd",
+        "textures/blocks/barrel_bottom_dd"
+      ]
+    },
+    "barrel_side": {
+      "textures": [
+        "textures/blocks/barrel_side_dd",
+        "textures/blocks/barrel_side_dd"
+      ]
+    },
+    "smithing_table_bottom": {
+      "textures": "textures/blocks/smithing_table_bottom_dd"
+    },
+    "smithing_table_front": {
+      "textures": "textures/blocks/smithing_table_front_dd"
+    },
+    "smithing_table_side": {
+      "textures": "textures/blocks/smithing_table_side_dd"
+    },
+    "smithing_table_top": {
+      "textures": "textures/blocks/smithing_table_top_dd"
+    },
+    "smoker": {
+      "textures": [
+        "textures/blocks/smoker_front_off_dd",
+        "textures/blocks/smoker_front_on_dd",
+        "textures/blocks/smoker_side_dd",
+        "textures/blocks/smoker_top_dd"
+      ]
+    },
+    "smoker_front_off": {
+      "textures": "textures/blocks/smoker_front_off_dd"
+    },
+    "smoker_front_on": {
+      "textures": "textures/blocks/smoker_front_on_dd"
+    },
+    "smoker_top": {
+      "textures": [
+        "textures/blocks/smoker_top_dd",
+        "textures/blocks/smoker_top_dd"
+      ]
+    },
+    "smoker_bottom": {
+      "textures": [
+        "textures/blocks/smoker_bottom_dd",
+        "textures/blocks/smoker_bottom_dd"
+      ]
+    },
+    "smoker_side": {
+      "textures": [
+        "textures/blocks/smoker_side_dd",
+        "textures/blocks/smoker_side_dd"
+      ]
+    },
+    "blast_furnace": {
+      "textures": [
+        "textures/blocks/blast_furnace_front_off_dd",
+        "textures/blocks/blast_furnace_front_on_dd",
+        "textures/blocks/blast_furnace_side_dd",
+        "textures/blocks/blast_furnace_top_dd"
+      ]
+    },
+    "blast_furnace_front": {
+      "textures": [
+        "textures/blocks/blast_furnace_front_off_dd",
+        "textures/blocks/blast_furnace_front_on_dd"
+      ]
+    },
+    "blast_furnace_front_off": {
+      "textures": "textures/blocks/blast_furnace_front_off_dd"
+    },
+    "blast_furnace_front_on": {
+      "textures": "textures/blocks/blast_furnace_front_on_dd"
+    },
+    "blast_furnace_top": {
+      "textures": [
+        "textures/blocks/blast_furnace_top_dd",
+        "textures/blocks/blast_furnace_top_dd"
+      ]
+    },
+    "blast_furnace_side": {
+      "textures": [
+        "textures/blocks/blast_furnace_side_dd",
+        "textures/blocks/blast_furnace_side_dd"
+      ]
+    },
+    "lantern": {
+      "textures": "textures/blocks/lantern_dd"
+    },
+    "campfire_fire": {
+      "textures": "textures/blocks/campfire_dd"
+    },
+    "campfire_log": {
+      "textures": "textures/blocks/campfire_log_dd"
+    },
+    "campfire_log_lit": {
+      "textures": "textures/blocks/campfire_log_lit_dd"
+    },
+    "loom_top": {
+      "textures": "textures/blocks/loom_top_dd"
+    },
+    "loom_bottom": {
+      "textures": "textures/blocks/loom_bottom_dd"
+    },
+    "loom_side": {
+      "textures": "textures/blocks/loom_side_dd"
+    },
+    "loom_front": {
+      "textures": "textures/blocks/loom_front_dd"
+    },
+    "lectern_top": {
+      "textures": "textures/blocks/lectern_top_dd"
+    },
+    "lectern_front": {
+      "textures": "textures/blocks/lectern_front_dd"
+    },
+    "lectern_sides": {
+      "textures": "textures/blocks/lectern_sides_dd"
+    },
+    "lectern_base": {
+      "textures": "textures/blocks/lectern_base_dd"
+    },
+    "sweet_berry_bush_0": {
+      "textures": "textures/blocks/sweet_berry_bush_stage0_dd"
+    },
+    "sweet_berry_bush_1": {
+      "textures": "textures/blocks/sweet_berry_bush_stage1_dd"
+    },
+    "sweet_berry_bush_2": {
+      "textures": "textures/blocks/sweet_berry_bush_stage2_dd"
+    },
+    "sweet_berry_bush_3": {
+      "textures": "textures/blocks/sweet_berry_bush_stage3_dd"
+    },
+    "composter_top": {
+      "textures": [
+        "textures/blocks/composter_top_dd",
+        "textures/blocks/compost_dd",
+        "textures/blocks/compost_ready_dd"
+      ]
+    },
+    "composter_side": {
+      "textures": "textures/blocks/composter_side_dd"
+    },
+    "composter_bottom": {
+      "textures": "textures/blocks/composter_bottom_dd"
+    },
+    "bee_nest_top": {
+      "textures": [
+        "textures/blocks/bee_nest_top_dd"
+      ]
+    },
+    "bee_nest_front": {
+      "textures": [
+        "textures/blocks/bee_nest_front_dd",
+        "textures/blocks/bee_nest_front_honey_dd"
+      ]
+    },
+    "bee_nest_side": {
+      "textures": [
+        "textures/blocks/bee_nest_side_dd"
+      ]
+    },
+    "bee_nest_bottom": {
+      "textures": [
+        "textures/blocks/bee_nest_bottom_dd"
+      ]
+    },
+    "beehive_top": {
+      "textures": [
+        "textures/blocks/beehive_top_dd"
+      ]
+    },
+    "beehive_side": {
+      "textures": [
+        "textures/blocks/beehive_side_dd"
+      ]
+    },
+    "beehive_front": {
+      "textures": [
+        "textures/blocks/beehive_front_dd",
+        "textures/blocks/beehive_front_honey_dd"
+      ]
+    },
+    "honey_side": {
+      "textures": [
+        "textures/blocks/honey_side_dd"
+      ]
+    },
+    "honey_top": {
+      "textures": [
+        "textures/blocks/honey_top_dd"
+      ]
+    },
+    "honey_bottom": {
+      "textures": [
+        "textures/blocks/honey_bottom_dd"
+      ]
+    },
+    "honeycomb_block": {
+      "textures": [
+        "textures/blocks/honeycomb_dd"
+      ]
+    },
+    "lodestone_top": {
+      "textures": [
+        "textures/blocks/lodestone_top_dd"
+      ]
+    },
+    "lodestone_side": {
+      "textures": [
+        "textures/blocks/lodestone_side_dd"
+      ]
+    },
+    "crimson_roots": {
+      "textures": "textures/blocks/crimson_roots_dd"
+    },
+    "crimson_roots_pot": {
+      "textures": "textures/blocks/crimson_roots_pot_dd"
+    },
+    "warped_roots": {
+      "textures": "textures/blocks/warped_roots_dd"
+    },
+    "warped_roots_pot": {
+      "textures": "textures/blocks/warped_roots_pot_dd"
+    },
+    "nether_shroom_red": {
+      "textures": "textures/blocks/crimson_fungus_dd"
+    },
+    "nether_shroom_blue": {
+      "textures": "textures/blocks/warped_fungus_dd"
+    },
+    "warped_wart_block": {
+      "textures": [
+        "textures/blocks/warped_wart_block_dd"
+      ]
+    },
+    "crimson_log_side": {
+      "textures": "textures/blocks/huge_fungus/crimson_log_side_dd"
+    },
+    "crimson_log_top": {
+      "textures": "textures/blocks/huge_fungus/crimson_log_top_dd"
+    },
+    "warped_stem_side": {
+      "textures": "textures/blocks/huge_fungus/warped_stem_side_dd"
+    },
+    "warped_stem_top": {
+      "textures": "textures/blocks/huge_fungus/warped_stem_top_dd"
+    },
+    "stripped_crimson_stem_side": {
+      "textures": "textures/blocks/huge_fungus/stripped_crimson_stem_side_dd"
+    },
+    "stripped_crimson_stem_top": {
+      "textures": "textures/blocks/huge_fungus/stripped_crimson_stem_top_dd"
+    },
+    "stripped_warped_stem_side": {
+      "textures": "textures/blocks/huge_fungus/stripped_warped_stem_side_dd"
+    },
+    "stripped_warped_stem_top": {
+      "textures": "textures/blocks/huge_fungus/stripped_warped_stem_top_dd"
+    },
+    "shroomlight": {
+      "textures": "textures/blocks/shroomlight_dd"
+    },
+    "crimson_nylium_side": {
+      "textures": "textures/blocks/crimson_nylium_side_dd"
+    },
+    "crimson_nylium_top": {
+      "textures": "textures/blocks/crimson_nylium_top_dd"
+    },
+    "warped_nylium_side": {
+      "textures": "textures/blocks/warped_nylium_side_dd"
+    },
+    "warped_nylium_top": {
+      "textures": "textures/blocks/warped_nylium_top_dd"
+    },
+    "basalt_side": {
+      "textures": "textures/blocks/basalt_side_dd"
+    },
+    "basalt_top": {
+      "textures": "textures/blocks/basalt_top_dd"
+    },
+    "polished_basalt_side": {
+      "textures": "textures/blocks/polished_basalt_side_dd"
+    },
+    "polished_basalt_top": {
+      "textures": "textures/blocks/polished_basalt_top_dd"
+    },
+    "soul_fire_0": {
+      "textures": "textures/blocks/soul_fire_0_dd"
+    },
+    "soul_fire_1": {
+      "textures": "textures/blocks/soul_fire_1_dd"
+    },
+    "weeping_vines_base": {
+      "textures": [
+        "textures/blocks/weeping_vines_base_dd"
+      ]
+    },
+    "weeping_vines_bottom": {
+      "textures": [
+        "textures/blocks/weeping_vines_bottom_dd"
+      ]
+    },
+    "twisting_vines_base": {
+      "textures": [
+        "textures/blocks/twisting_vines_base_dd"
+      ]
+    },
+    "twisting_vines_bottom": {
+      "textures": [
+        "textures/blocks/twisting_vines_bottom_dd"
+      ]
+    },
+    "nether_sprouts": {
+      "textures": [
+        "textures/blocks/nether_sprouts_dd"
+      ]
+    },
+    "target_top": {
+      "textures": "textures/blocks/target_top_dd"
+    },
+    "target_side": {
+      "textures": "textures/blocks/target_side_dd"
+    },
+    "soul_torch": {
+      "textures": "textures/blocks/soul_torch_dd"
+    },
+    "soul_lantern": {
+      "textures": "textures/blocks/soul_lantern_dd"
+    },
+    "ancient_debris_top": {
+      "textures": "textures/blocks/ancient_debris_top_dd"
+    },
+    "ancient_debris_side": {
+      "textures": "textures/blocks/ancient_debris_side_dd"
+    },
+    "warped_sign": {
+      "textures": "textures/blocks/huge_fungus/warped_planks_dd"
+    },
+    "crimson_sign": {
+      "textures": "textures/blocks/huge_fungus/crimson_planks_dd"
+    },
+    "crimson_door_top": {
+      "textures": "textures/blocks/huge_fungus/crimson_door_top_dd"
+    },
+    "warped_door_top": {
+      "textures": "textures/blocks/huge_fungus/warped_door_top_dd"
+    },
+    "crimson_door_lower": {
+      "textures": "textures/blocks/huge_fungus/crimson_door_lower_dd"
+    },
+    "warped_door_lower": {
+      "textures": "textures/blocks/huge_fungus/warped_door_lower_dd"
+    },
+    "crimson_planks": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/huge_fungus/crimson_planks_dd",
+              "weight": 25
+            },
+            {
+              "path": "textures/blocks/huge_fungus/crimson_planks2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/huge_fungus/crimson_planks3_dd",
+              "weight": 15
+            }
+          ]
+        }
+      ]
+    },
+    "warped_planks": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/huge_fungus/warped_planks_dd",
+              "weight": 25
+            },
+            {
+              "path": "textures/blocks/huge_fungus/warped_planks2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/huge_fungus/warped_planks3_dd",
+              "weight": 15
+            }
+          ]
+        }
+      ]
+    },
+    "crimson_trapdoor": {
+      "textures": "textures/blocks/huge_fungus/crimson_trapdoor_dd"
+    },
+    "warped_trapdoor": {
+      "textures": "textures/blocks/huge_fungus/warped_trapdoor_dd"
+    },
+    "stair_smooth_quartz_block": {
+      "textures": "textures/blocks/quartz_block_bottom_dd"
+    },
+    "jigsaw_lock": {
+      "textures": "textures/blocks/jigsaw_lock_dd"
+    },
+    "blackstone": {
+      "textures": "textures/blocks/blackstone_dd"
+    },
+    "nether_gold_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/nether_gold_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/nether_gold_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "respawn_anchor_bottom": {
+      "textures": [
+        "textures/blocks/respawn_anchor_bottom_dd",
+        "textures/blocks/respawn_anchor_bottom_dd",
+        "textures/blocks/respawn_anchor_bottom_dd",
+        "textures/blocks/respawn_anchor_bottom_dd",
+        "textures/blocks/respawn_anchor_bottom_dd"
+      ]
+    },
+    "respawn_anchor_top": {
+      "textures": [
+        "textures/blocks/respawn_anchor_top_off_dd",
+        "textures/blocks/respawn_anchor_top_dd",
+        "textures/blocks/respawn_anchor_top_dd",
+        "textures/blocks/respawn_anchor_top_dd",
+        "textures/blocks/respawn_anchor_top_dd"
+      ]
+    },
+    "respawn_anchor_side": {
+      "textures": [
+        "textures/blocks/respawn_anchor_side0_dd",
+        "textures/blocks/respawn_anchor_side1_dd",
+        "textures/blocks/respawn_anchor_side2_dd",
+        "textures/blocks/respawn_anchor_side3_dd",
+        "textures/blocks/respawn_anchor_side4_dd"
+      ]
+    },
+    "blackstone_top": {
+      "textures": "textures/blocks/blackstone_top_dd"
+    },
+    "chiseled_polished_blackstone": {
+      "textures": "textures/blocks/chiseled_polished_blackstone_dd"
+    },
+    "polished_blackstone_bricks": {
+      "textures": "textures/blocks/polished_blackstone_bricks_dd"
+    },
+    "cracked_polished_blackstone_bricks": {
+      "textures": "textures/blocks/cracked_polished_blackstone_bricks_dd"
+    },
+    "gilded_blackstone": {
+      "textures": "textures/blocks/gilded_blackstone_dd"
+    },
+    "chain1": {
+      "textures": "textures/blocks/chain1_dd"
+    },
+    "chain2": {
+      "textures": "textures/blocks/chain2_dd"
+    },
+    "polished_blackstone": {
+      "textures": "textures/blocks/polished_blackstone_dd"
+    },
+    "soul_campfire_fire": {
+      "textures": "textures/blocks/soul_campfire_dd"
+    },
+    "soul_campfire_log_lit": {
+      "textures": "textures/blocks/soul_campfire_log_lit_dd"
+    },
+    "chiseled_nether_bricks": {
+      "textures": "textures/blocks/chiseled_nether_bricks_dd"
+    },
+    "cracked_nether_bricks": {
+      "textures": "textures/blocks/cracked_nether_bricks_dd"
+    },
+    "quartz_bricks": {
+      "textures": "textures/blocks/quartz_bricks_dd"
+    },
+    "powder_snow": {
+      "textures": "textures/blocks/powder_snow_dd"
+    },
+    "glow_item_frame": {
+      "textures": "textures/blocks/glow_item_frame_dd"
+    },
+    "glow_lichen": {
+      "textures": "textures/blocks/glow_lichen_dd"
+    },
+    "amethyst_block": {
+      "textures": "textures/blocks/amethyst_block_dd"
+    },
+    "amethyst_cluster": {
+      "textures": "textures/blocks/amethyst_cluster_dd"
+    },
+    "large_amethyst_bud": {
+      "textures": "textures/blocks/large_amethyst_bud_dd"
+    },
+    "medium_amethyst_bud": {
+      "textures": "textures/blocks/medium_amethyst_bud_dd"
+    },
+    "small_amethyst_bud": {
+      "textures": "textures/blocks/small_amethyst_bud_dd"
+    },
+    "budding_amethyst": {
+      "textures": "textures/blocks/budding_amethyst_dd"
+    },
+    "calcite": {
+      "textures": "textures/blocks/calcite_dd"
+    },
+    "tinted_glass": {
+      "textures": "textures/blocks/tinted_glass_dd"
+    },
+    "tuff": {
+      "textures": "textures/blocks/tuff_dd"
+    },
+    "smooth_basalt": {
+      "textures": "textures/blocks/smooth_basalt_dd"
+    },
+    "chiseled_deepslate": {
+      "textures": "textures/blocks/deepslate/chiseled_deepslate_dd"
+    },
+    "pointed_dripstone_base": {
+      "textures": [
+        "textures/blocks/pointed_dripstone_down_base_dd",
+        "textures/blocks/pointed_dripstone_up_base_dd"
+      ]
+    },
+    "pointed_dripstone_tip": {
+      "textures": [
+        "textures/blocks/pointed_dripstone_down_tip_dd",
+        "textures/blocks/pointed_dripstone_up_tip_dd"
+      ]
+    },
+    "pointed_dripstone_frustum": {
+      "textures": [
+        "textures/blocks/pointed_dripstone_down_frustum_dd",
+        "textures/blocks/pointed_dripstone_up_frustum_dd"
+      ]
+    },
+    "pointed_dripstone_middle": {
+      "textures": [
+        "textures/blocks/pointed_dripstone_down_middle_dd",
+        "textures/blocks/pointed_dripstone_up_middle_dd"
+      ]
+    },
+    "pointed_dripstone_merge": {
+      "textures": [
+        "textures/blocks/pointed_dripstone_down_merge_dd",
+        "textures/blocks/pointed_dripstone_up_merge_dd"
+      ]
+    },
+    "dripstone_block": {
+      "textures": "textures/blocks/dripstone_block_dd"
+    },
+    "big_dripleaf_side1": {
+      "textures": "textures/blocks/big_dripleaf_side1_dd"
+    },
+    "big_dripleaf_side2": {
+      "textures": "textures/blocks/big_dripleaf_side2_dd"
+    },
+    "big_dripleaf_stem": {
+      "textures": "textures/blocks/big_dripleaf_stem_dd"
+    },
+    "big_dripleaf_top": {
+      "textures": "textures/blocks/big_dripleaf_top_dd"
+    },
+    "small_dripleaf_top": {
+      "textures": "textures/blocks/small_dripleaf_top_dd"
+    },
+    "small_dripleaf_side": {
+      "textures": "textures/blocks/small_dripleaf_side_dd"
+    },
+    "small_dripleaf_stem_top": {
+      "textures": "textures/blocks/small_dripleaf_stem_top_dd"
+    },
+    "small_dripleaf_stem_bottom": {
+      "textures": "textures/blocks/small_dripleaf_stem_bottom_dd"
+    },
+    "dirt_with_roots": {
+      "textures": "textures/blocks/dirt_with_roots_dd"
+    },
+    "hanging_roots": {
+      "textures": "textures/blocks/hanging_roots_dd"
+    },
+    "spore_blossom": {
+      "textures": "textures/blocks/spore_blossom_dd"
+    },
+    "spore_blossom_base": {
+      "textures": "textures/blocks/spore_blossom_base_dd"
+    },
+    "azalea_leaves": {
+      "textures": [
+        "textures/blocks/azalea_leaves_dd",
+        "textures/blocks/azalea_leaves_opaque_dd"
+      ]
+    },
+    "azalea_leaves_flowered": {
+      "textures": [
+        "textures/blocks/azalea_leaves_flowers_dd",
+        "textures/blocks/azalea_leaves_flowers_opaque_dd"
+      ]
+    },
+    "azalea_plant": {
+      "textures": "textures/blocks/azalea_plant_dd"
+    },
+    "azalea_side": {
+      "textures": "textures/blocks/azalea_side_dd"
+    },
+    "azalea_top": {
+      "textures": "textures/blocks/azalea_top_dd"
+    },
+    "flowering_azalea_side": {
+      "textures": "textures/blocks/flowering_azalea_side_dd"
+    },
+    "flowering_azalea_top": {
+      "textures": "textures/blocks/flowering_azalea_top_dd"
+    },
+    "cave_vines_head": {
+      "textures": [
+        "textures/blocks/cave_vines_head_dd",
+        "textures/blocks/cave_vines_head_berries_dd"
+      ]
+    },
+    "cave_vines_body": {
+      "textures": [
+        "textures/blocks/cave_vines_body_dd",
+        "textures/blocks/cave_vines_body_berries_dd"
+      ]
+    },
+    "moss_block": {
+      "textures": "textures/blocks/moss_block_dd"
+    },
+    "deepslate_diamond_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_diamond_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_diamond_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "deepslate_gold_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_gold_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_gold_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "deepslate_iron_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_iron_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_iron_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "deepslate_lapis_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_lapis_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_lapis_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "deepslate_redstone_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_redstone_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_redstone_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "deepslate_tiles": {
+      "textures": "textures/blocks/deepslate/deepslate_tiles_dd"
+    },
+    "polished_deepslate": {
+      "textures": "textures/blocks/deepslate/polished_deepslate_dd"
+    },
+    "deepslate_coal_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_coal_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_coal_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "deepslate_emerald_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_emerald_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_emerald_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "deepslate_copper_ore": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/deepslate/deepslate_copper_ore_dd",
+              "weight": 3
+            },
+            {
+              "path": "textures/blocks/deepslate/deepslate_copper_ore2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "cracked_deepslate_tiles": {
+      "textures": "textures/blocks/deepslate/cracked_deepslate_tiles_dd"
+    },
+    "cracked_deepslate_bricks": {
+      "textures": "textures/blocks/deepslate/cracked_deepslate_bricks_dd"
+    },
+    "exposed_copper": {
+      "textures": "textures/blocks/exposed_copper_dd"
+    },
+    "weathered_copper": {
+      "textures": "textures/blocks/weathered_copper_dd"
+    },
+    "oxidized_copper": {
+      "textures": "textures/blocks/oxidized_copper_dd"
+    },
+    "cut_copper": {
+      "textures": "textures/blocks/cut_copper_dd"
+    },
+    "exposed_cut_copper": {
+      "textures": "textures/blocks/exposed_cut_copper_dd"
+    },
+    "weathered_cut_copper": {
+      "textures": "textures/blocks/weathered_cut_copper_dd"
+    },
+    "oxidized_cut_copper": {
+      "textures": "textures/blocks/oxidized_cut_copper_dd"
+    },
+    "lightning_rod": {
+      "textures": [
+        "textures/blocks/lightning_rod_dd",
+        "textures/blocks/lightning_rod_powered_dd"
+      ]
+    },
+    "raw_copper_block": {
+      "textures": "textures/blocks/raw_copper_block_dd"
+    },
+    "raw_iron_block": {
+      "textures": "textures/blocks/raw_iron_block_dd"
+    },
+    "raw_gold_block": {
+      "textures": "textures/blocks/raw_gold_block_dd"
+    },
+    "potted_azalea_bush_plant": {
+      "textures": "textures/blocks/potted_azalea_bush_plant_dd"
+    },
+    "potted_azalea_bush_side": {
+      "textures": "textures/blocks/potted_azalea_bush_side_dd"
+    },
+    "potted_azalea_bush_top": {
+      "textures": "textures/blocks/potted_azalea_bush_top_dd"
+    },
+    "potted_flowering_azalea_bush_plant": {
+      "textures": "textures/blocks/potted_flowering_azalea_bush_plant_dd"
+    },
+    "potted_flowering_azalea_bush_side": {
+      "textures": "textures/blocks/potted_flowering_azalea_bush_side_dd"
+    },
+    "potted_flowering_azalea_bush_top": {
+      "textures": "textures/blocks/potted_flowering_azalea_bush_top_dd"
+    },
+    "candle": {
+      "textures": [
+        "textures/blocks/candles/candle_dd",
+        "textures/blocks/candles/candle_lit_dd"
+      ]
+    },
+    "white_candle": {
+      "textures": [
+        "textures/blocks/candles/white_candle_dd",
+        "textures/blocks/candles/white_candle_lit_dd"
+      ]
+    },
+    "orange_candle": {
+      "textures": [
+        "textures/blocks/candles/orange_candle_dd",
+        "textures/blocks/candles/orange_candle_lit_dd"
+      ]
+    },
+    "magenta_candle": {
+      "textures": [
+        "textures/blocks/candles/magenta_candle_dd",
+        "textures/blocks/candles/magenta_candle_lit_dd"
+      ]
+    },
+    "light_blue_candle": {
+      "textures": [
+        "textures/blocks/candles/light_blue_candle_dd",
+        "textures/blocks/candles/light_blue_candle_lit_dd"
+      ]
+    },
+    "yellow_candle": {
+      "textures": [
+        "textures/blocks/candles/yellow_candle_dd",
+        "textures/blocks/candles/yellow_candle_lit_dd"
+      ]
+    },
+    "lime_candle": {
+      "textures": [
+        "textures/blocks/candles/lime_candle_dd",
+        "textures/blocks/candles/lime_candle_lit_dd"
+      ]
+    },
+    "pink_candle": {
+      "textures": [
+        "textures/blocks/candles/pink_candle_dd",
+        "textures/blocks/candles/pink_candle_lit_dd"
+      ]
+    },
+    "gray_candle": {
+      "textures": [
+        "textures/blocks/candles/gray_candle_dd",
+        "textures/blocks/candles/gray_candle_lit_dd"
+      ]
+    },
+    "light_gray_candle": {
+      "textures": [
+        "textures/blocks/candles/light_gray_candle_dd",
+        "textures/blocks/candles/light_gray_candle_lit_dd"
+      ]
+    },
+    "cyan_candle": {
+      "textures": [
+        "textures/blocks/candles/cyan_candle_dd",
+        "textures/blocks/candles/cyan_candle_lit_dd"
+      ]
+    },
+    "purple_candle": {
+      "textures": [
+        "textures/blocks/candles/purple_candle_dd",
+        "textures/blocks/candles/purple_candle_lit_dd"
+      ]
+    },
+    "blue_candle": {
+      "textures": [
+        "textures/blocks/candles/blue_candle_dd",
+        "textures/blocks/candles/blue_candle_lit_dd"
+      ]
+    },
+    "brown_candle": {
+      "textures": [
+        "textures/blocks/candles/brown_candle_dd",
+        "textures/blocks/candles/brown_candle_lit_dd"
+      ]
+    },
+    "green_candle": {
+      "textures": [
+        "textures/blocks/candles/green_candle_dd",
+        "textures/blocks/candles/green_candle_lit_dd"
+      ]
+    },
+    "red_candle": {
+      "textures": [
+        "textures/blocks/candles/red_candle_dd",
+        "textures/blocks/candles/red_candle_lit_dd"
+      ]
+    },
+    "black_candle": {
+      "textures": [
+        "textures/blocks/candles/black_candle_dd",
+        "textures/blocks/candles/black_candle_lit_dd"
+      ]
+    },
+    "sculk_sensor_top": {
+      "textures": "textures/blocks/sculk_sensor_top_dd"
+    },
+    "sculk_sensor_side": {
+      "textures": "textures/blocks/sculk_sensor_side_dd"
+    },
+    "sculk_sensor_bottom": {
+      "textures": "textures/blocks/sculk_sensor_bottom_dd"
+    },
+    "sculk_sensor_tendril_inactive": {
+      "textures": "textures/blocks/sculk_sensor_tendril_inactive_dd"
+    },
+    "sculk_sensor_tendril_active": {
+      "textures": "textures/blocks/sculk_sensor_tendril_active_dd"
+    },
+    "sculk": {
+      "textures": "textures/blocks/sculk_dd"
+    },
+    "sculk_vein": {
+      "textures": "textures/blocks/sculk_vein_dd"
+    },
+    "sculk_catalyst_bottom": {
+      "textures": [
+        "textures/blocks/sculk_catalyst_bottom_dd",
+        "textures/blocks/sculk_catalyst_bottom_dd"
+      ]
+    },
+    "sculk_catalyst_side": {
+      "textures": [
+        "textures/blocks/sculk_catalyst_side_dd",
+        "textures/blocks/sculk_catalyst_side_bloom_dd"
+      ]
+    },
+    "sculk_catalyst_top": {
+      "textures": [
+        "textures/blocks/sculk_catalyst_top_dd",
+        "textures/blocks/sculk_catalyst_top_bloom_dd"
+      ]
+    },
+    "sculk_shrieker_bottom": {
+      "textures": "textures/blocks/sculk_shrieker_bottom_dd"
+    },
+    "sculk_shrieker_inner_top": {
+      "textures": [
+        "textures/blocks/sculk_shrieker_inner_top_dd",
+        "textures/blocks/sculk_shrieker_can_summon_inner_top_dd"
+      ]
+    },
+    "sculk_shrieker_side": {
+      "textures": "textures/blocks/sculk_shrieker_side_dd"
+    },
+    "sculk_shrieker_top": {
+      "textures": "textures/blocks/sculk_shrieker_top_dd"
+    },
+    "frog_spawn": {
+      "textures": "textures/blocks/frogspawn_dd"
+    },
+    "pearlescent_froglight_top": {
+      "textures": "textures/blocks/pearlescent_froglight_top_dd"
+    },
+    "pearlescent_froglight_side": {
+      "textures": "textures/blocks/pearlescent_froglight_side_dd"
+    },
+    "verdant_froglight_top": {
+      "textures": "textures/blocks/verdant_froglight_top_dd"
+    },
+    "verdant_froglight_side": {
+      "textures": "textures/blocks/verdant_froglight_side_dd"
+    },
+    "ochre_froglight_top": {
+      "textures": "textures/blocks/ochre_froglight_top_dd"
+    },
+    "ochre_froglight_side": {
+      "textures": "textures/blocks/ochre_froglight_side_dd"
+    },
+    "mud": {
+      "textures": "textures/blocks/mud_dd"
+    },
+    "packed_mud": {
+      "textures": "textures/blocks/packed_mud_dd"
+    },
+    "mud_bricks": {
+      "textures": "textures/blocks/mud_bricks_dd"
+    },
+    "reinforced_deepslate_top": {
+      "textures": "textures/blocks/reinforced_deepslate_top_dd"
+    },
+    "reinforced_deepslate_bottom": {
+      "textures": "textures/blocks/reinforced_deepslate_bottom_dd"
+    },
+    "reinforced_deepslate_side": {
+      "textures": "textures/blocks/reinforced_deepslate_side_dd"
+    },
+    "mangrove_leaves": {
+      "textures": [
+        "textures/blocks/mangrove_leaves_dd",
+        "textures/blocks/mangrove_leaves_opaque_dd"
+      ]
+    },
+    "mangrove_leaves_carried": {
+      "textures": [
+        "textures/blocks/mangrove_leaves_carried_dd",
+        "textures/blocks/mangrove_leaves_carried_dd"
+      ]
+    },
+    "mangrove_propagule": {
+      "textures": [
+        "textures/blocks/mangrove_propagule_dd",
+        "textures/blocks/mangrove_propagule_hanging_dd"
+      ]
+    },
+    "mangrove_roots_side": {
+      "textures": "textures/blocks/mangrove_roots_side_dd"
+    },
+    "mangrove_roots_top": {
+      "textures": "textures/blocks/mangrove_roots_top_dd"
+    },
+    "muddy_mangrove_roots_side": {
+      "textures": "textures/blocks/muddy_mangrove_roots_side_dd"
+    },
+    "muddy_mangrove_roots_top": {
+      "textures": "textures/blocks/muddy_mangrove_roots_top_dd"
+    },
+    "mangrove_log_side": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/mangrove_log_side_dd",
+              "weight": 300
+            },
+            {
+              "path": "textures/blocks/mangrove_log_side2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "mangrove_log_top": {
+      "textures": "textures/blocks/mangrove_log_top_dd"
+    },
+    "stripped_mangrove_log_side": {
+      "textures": "textures/blocks/stripped_mangrove_log_side_dd"
+    },
+    "stripped_mangrove_log_top": {
+      "textures": "textures/blocks/stripped_mangrove_log_top_dd"
+    },
+    "mangrove_planks": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/mangrove_planks_dd",
+              "weight": 25
+            },
+            {
+              "path": "textures/blocks/mangrove_planks2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/mangrove_planks3_dd",
+              "weight": 15
+            }
+          ]
+        }
+      ]
+    },
+    "mangrove_door_top": {
+      "textures": "textures/blocks/mangrove_door_top_dd"
+    },
+    "mangrove_door_bottom": {
+      "textures": "textures/blocks/mangrove_door_bottom_dd"
+    },
+    "mangrove_sign": {
+      "textures": "textures/blocks/mangrove_planks_dd"
+    },
+    "mangrove_trapdoor": {
+      "textures": "textures/blocks/mangrove_trapdoor_dd"
+    },
+    "wool_colored_orange": {
+      "textures": "textures/blocks/wool_colored_orange_dd"
+    },
+    "wool_colored_magenta": {
+      "textures": "textures/blocks/wool_colored_magenta_dd"
+    },
+    "wool_colored_light_blue": {
+      "textures": "textures/blocks/wool_colored_light_blue_dd"
+    },
+    "wool_colored_yellow": {
+      "textures": "textures/blocks/wool_colored_yellow_dd"
+    },
+    "wool_colored_lime": {
+      "textures": "textures/blocks/wool_colored_lime_dd"
+    },
+    "wool_colored_pink": {
+      "textures": "textures/blocks/wool_colored_pink_dd"
+    },
+    "wool_colored_silver": {
+      "textures": "textures/blocks/wool_colored_silver_dd"
+    },
+    "wool_colored_cyan": {
+      "textures": "textures/blocks/wool_colored_cyan_dd"
+    },
+    "wool_colored_purple": {
+      "textures": "textures/blocks/wool_colored_purple_dd"
+    },
+    "wool_colored_blue": {
+      "textures": "textures/blocks/wool_colored_blue_dd"
+    },
+    "wool_colored_brown": {
+      "textures": "textures/blocks/wool_colored_brown_dd"
+    },
+    "wool_colored_green": {
+      "textures": "textures/blocks/wool_colored_green_dd"
+    },
+    "wool_colored_red": {
+      "textures": "textures/blocks/wool_colored_red_dd"
+    },
+    "poplar_log_side": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/poplar_log_side_dd",
+              "weight": 300
+            },
+            {
+              "path": "textures/blocks/poplar_log_side2_dd",
+              "weight": 2
+            }
+          ]
+        }
+      ]
+    },
+    "acacia_log_top": {
+      "textures": "textures/blocks/log_acacia_top_dd"
+    },
+    "dark_oak_log_top": {
+      "textures": "textures/blocks/log_big_oak_top_dd"
+    },
+    "poplar_planks": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/poplar_planks_dd",
+              "weight": 25
+            },
+            {
+              "path": "textures/blocks/poplar_planks2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/poplar_planks3_dd",
+              "weight": 15
+            }
+          ]
+        }
+      ]
+    },
+    "tube_coral": {
+      "textures": "textures/blocks/coral_plant_blue_dd"
+    },
+    "brain_coral": {
+      "textures": "textures/blocks/coral_plant_pink_dd"
+    },
+    "bubble_coral": {
+      "textures": "textures/blocks/coral_plant_purple_dd"
+    },
+    "fire_coral": {
+      "textures": "textures/blocks/coral_plant_red_dd"
+    },
+    "horn_coral": {
+      "textures": "textures/blocks/coral_plant_yellow_dd"
+    },
+    "dead_tube_coral": {
+      "textures": "textures/blocks/coral_plant_blue_dead_dd"
+    },
+    "dead_brain_coral": {
+      "textures": "textures/blocks/coral_plant_pink_dead_dd"
+    },
+    "dead_bubble_coral": {
+      "textures": "textures/blocks/coral_plant_purple_dead_dd"
+    },
+    "dead_fire_coral": {
+      "textures": "textures/blocks/coral_plant_red_dead_dd"
+    },
+    "dead_horn_coral": {
+      "textures": "textures/blocks/coral_plant_yellow_dead_dd"
+    },
+    "pitcher_crop_top": {
+      "textures": "textures/blocks/pitcher_crop_top_dd"
+    },
+    "pitcher_crop_bottom": {
+      "textures": "textures/blocks/pitcher_crop_bottom_dd"
+    },
+    "pitcher_crop_side": {
+      "textures": "textures/blocks/pitcher_crop_side_dd"
+    },
+    "pitcher_crop_lower_flower": {
+      "textures": [
+        "textures/blocks/pitcher_crop_bottom_stage_1_dd",
+        "textures/blocks/pitcher_crop_bottom_stage_2_dd",
+        "textures/blocks/pitcher_crop_bottom_stage_3_dd",
+        "textures/blocks/pitcher_crop_bottom_stage_4_dd"
+      ]
+    },
+    "pitcher_crop_upper_flower": {
+      "textures": [
+        "textures/blocks/pitcher_crop_top_stage_3_dd",
+        "textures/blocks/pitcher_crop_top_stage_4_dd"
+      ]
+    },
+    "pitcher_plant_top": {
+      "textures": "textures/blocks/pitcher_crop_top_stage_4_dd"
+    },
+    "pitcher_plant_bottom": {
+      "textures": "textures/blocks/pitcher_crop_bottom_stage_4_dd"
+    },
+    "pitcher_plant_carried": {
+      "textures": "textures/blocks/pitcher_crop_top_stage_4_dd"
+    },
+    "torchflower_crop": {
+      "textures": [
+        "textures/blocks/torchflower_crop_stage_0_dd",
+        "textures/blocks/torchflower_crop_stage_1_dd"
+      ]
+    },
+    "torchflower": {
+      "textures": "textures/blocks/torchflower_dd"
+    },
+    "sniffer_egg_north": {
+      "textures": [
+        "textures/blocks/sniffer_egg_not_cracked_north_dd",
+        "textures/blocks/sniffer_egg_slightly_cracked_north_dd",
+        "textures/blocks/sniffer_egg_very_cracked_north_dd"
+      ]
+    },
+    "sniffer_egg_south": {
+      "textures": [
+        "textures/blocks/sniffer_egg_not_cracked_south_dd",
+        "textures/blocks/sniffer_egg_slightly_cracked_south_dd",
+        "textures/blocks/sniffer_egg_very_cracked_south_dd"
+      ]
+    },
+    "sniffer_egg_east": {
+      "textures": [
+        "textures/blocks/sniffer_egg_not_cracked_east_dd",
+        "textures/blocks/sniffer_egg_slightly_cracked_east_dd",
+        "textures/blocks/sniffer_egg_very_cracked_east_dd"
+      ]
+    },
+    "sniffer_egg_west": {
+      "textures": [
+        "textures/blocks/sniffer_egg_not_cracked_west_dd",
+        "textures/blocks/sniffer_egg_slightly_cracked_west_dd",
+        "textures/blocks/sniffer_egg_very_cracked_west_dd"
+      ]
+    },
+    "sniffer_egg_top": {
+      "textures": [
+        "textures/blocks/sniffer_egg_not_cracked_top_dd",
+        "textures/blocks/sniffer_egg_slightly_cracked_top_dd",
+        "textures/blocks/sniffer_egg_very_cracked_top_dd"
+      ]
+    },
+    "sniffer_egg_bottom": {
+      "textures": [
+        "textures/blocks/sniffer_egg_not_cracked_bottom_dd",
+        "textures/blocks/sniffer_egg_slightly_cracked_bottom_dd",
+        "textures/blocks/sniffer_egg_very_cracked_bottom_dd"
+      ]
+    },
+    "bamboo_mosaic": {
+      "textures": "textures/blocks/bamboo_mosaic_dd"
+    },
+    "bamboo_block": {
+      "textures": "textures/blocks/bamboo_block_dd"
+    },
+    "bamboo_block_top": {
+      "textures": "textures/blocks/bamboo_block_top_dd"
+    },
+    "stripped_bamboo_block": {
+      "textures": "textures/blocks/stripped_bamboo_block_dd"
+    },
+    "stripped_bamboo_block_top": {
+      "textures": "textures/blocks/stripped_bamboo_block_top_dd"
+    },
+    "bamboo_planks": {
+      "textures": "textures/blocks/bamboo_planks_dd"
+    },
+    "bamboo_sign": {
+      "textures": "textures/blocks/bamboo_planks_dd"
+    },
+    "bamboo_fence": {
+      "textures": "textures/blocks/bamboo_fence_dd"
+    },
+    "bamboo_fence_gate": {
+      "textures": "textures/blocks/bamboo_fence_gate_dd"
+    },
+    "bamboo_door_top": {
+      "textures": "textures/blocks/bamboo_door_top_dd"
+    },
+    "bamboo_door_bottom": {
+      "textures": "textures/blocks/bamboo_door_bottom_dd"
+    },
+    "bamboo_trapdoor": {
+      "textures": "textures/blocks/bamboo_trapdoor_dd"
+    },
+    "chiseled_bookshelf_side": {
+      "textures": "textures/blocks/chiseled_bookshelf_side_dd"
+    },
+    "chiseled_bookshelf_front": {
+      "textures": [
+        "textures/blocks/chiseled_bookshelf_empty_dd",
+        "textures/blocks/chiseled_bookshelf_occupied_dd"
+      ]
+    },
+    "chiseled_bookshelf_top": {
+      "textures": "textures/blocks/chiseled_bookshelf_top_dd"
+    },
+    "suspicious_sand": {
+      "textures": [
+        "textures/blocks/suspicious_sand_0_dd",
+        "textures/blocks/suspicious_sand_1_dd",
+        "textures/blocks/suspicious_sand_2_dd",
+        "textures/blocks/suspicious_sand_3_dd"
+      ]
+    },
+    "suspicious_gravel": {
+      "textures": [
+        "textures/blocks/suspicious_gravel_0_dd",
+        "textures/blocks/suspicious_gravel_1_dd",
+        "textures/blocks/suspicious_gravel_2_dd",
+        "textures/blocks/suspicious_gravel_3_dd"
+      ]
+    },
+    "decorated_pot": {
+      "textures": [
+        "textures/blocks/decorated_pot_side_dd",
+        "textures/blocks/decorated_pot_base_dd"
+      ]
+    },
+    "cherry_door_bottom": {
+      "textures": "textures/blocks/cherry_door_bottom_dd"
+    },
+    "cherry_door_top": {
+      "textures": "textures/blocks/cherry_door_top_dd"
+    },
+    "cherry_log_side": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/cherry_log_side_dd",
+              "weight": 300
+            },
+            {
+              "path": "textures/blocks/cherry_log_side2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "cherry_log_top": {
+      "textures": "textures/blocks/cherry_log_top_dd"
+    },
+    "cherry_planks": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/cherry_planks_dd",
+              "weight": 25
+            },
+            {
+              "path": "textures/blocks/cherry_planks2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/cherry_planks3_dd",
+              "weight": 15
+            }
+          ]
+        }
+      ]
+    },
+    "cherry_trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor_dd"
+    },
+    "stripped_cherry_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side_dd"
+    },
+    "stripped_cherry_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top_dd"
+    },
+    "cherry_sapling": {
+      "textures": "textures/blocks/cherry_sapling_dd"
+    },
+    "cherry_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves_dd",
+        "textures/blocks/cherry_leaves_opaque_dd"
+      ]
+    },
+    "pink_petals": {
+      "textures": [
+        "textures/blocks/pink_petals_dd",
+        "textures/blocks/pink_petals_stem_dd"
+      ]
+    },
+    "calibrated_sculk_sensor_top": {
+      "textures": "textures/blocks/calibrated_sculk_sensor_top_dd"
+    },
+    "calibrated_sculk_sensor_input_side": {
+      "textures": "textures/blocks/calibrated_sculk_sensor_input_side_dd"
+    },
+    "calibrated_sculk_sensor_amethyst": {
+      "textures": "textures/blocks/calibrated_sculk_sensor_amethyst_dd"
+    },
+    "white_shulker_box": {
+      "textures": "textures/blocks/shulker_top_white_dd"
+    },
+    "orange_shulker_box": {
+      "textures": "textures/blocks/shulker_top_orange_dd"
+    },
+    "magenta_shulker_box": {
+      "textures": "textures/blocks/shulker_top_magenta_dd"
+    },
+    "light_blue_shulker_box": {
+      "textures": "textures/blocks/shulker_top_light_blue_dd"
+    },
+    "yellow_shulker_box": {
+      "textures": "textures/blocks/shulker_top_yellow_dd"
+    },
+    "lime_shulker_box": {
+      "textures": "textures/blocks/shulker_top_lime_dd"
+    },
+    "pink_shulker_box": {
+      "textures": "textures/blocks/shulker_top_pink_dd"
+    },
+    "gray_shulker_box": {
+      "textures": "textures/blocks/shulker_top_gray_dd"
+    },
+    "light_gray_shulker_box": {
+      "textures": "textures/blocks/shulker_top_silver_dd"
+    },
+    "cyan_shulker_box": {
+      "textures": "textures/blocks/shulker_top_cyan_dd"
+    },
+    "purple_shulker_box": {
+      "textures": "textures/blocks/shulker_top_purple_dd"
+    },
+    "blue_shulker_box": {
+      "textures": "textures/blocks/shulker_top_blue_dd"
+    },
+    "brown_shulker_box": {
+      "textures": "textures/blocks/shulker_top_brown_dd"
+    },
+    "green_shulker_box": {
+      "textures": "textures/blocks/shulker_top_green_dd"
+    },
+    "red_shulker_box": {
+      "textures": "textures/blocks/shulker_top_red_dd"
+    },
+    "black_shulker_box": {
+      "textures": "textures/blocks/shulker_top_black_dd"
+    },
+    "orange_concrete": {
+      "textures": "textures/blocks/concrete_orange_dd"
+    },
+    "magenta_concrete": {
+      "textures": "textures/blocks/concrete_magenta_dd"
+    },
+    "lime_concrete": {
+      "textures": "textures/blocks/concrete_lime_dd"
+    },
+    "pink_concrete": {
+      "textures": "textures/blocks/concrete_pink_dd"
+    },
+    "light_gray_concrete": {
+      "textures": "textures/blocks/concrete_silver_dd"
+    },
+    "cyan_concrete": {
+      "textures": "textures/blocks/concrete_cyan_dd"
+    },
+    "purple_concrete": {
+      "textures": "textures/blocks/concrete_purple_dd"
+    },
+    "blue_concrete": {
+      "textures": "textures/blocks/concrete_blue_dd"
+    },
+    "brown_concrete": {
+      "textures": "textures/blocks/concrete_brown_dd"
+    },
+    "green_concrete": {
+      "textures": "textures/blocks/concrete_green_dd"
+    },
+    "white_stained_glass": {
+      "textures": "textures/blocks/glass_white_dd"
+    },
+    "orange_stained_glass": {
+      "textures": "textures/blocks/glass_orange_dd"
+    },
+    "magenta_stained_glass": {
+      "textures": "textures/blocks/glass_magenta_dd"
+    },
+    "light_blue_stained_glass": {
+      "textures": "textures/blocks/glass_light_blue_dd"
+    },
+    "yellow_stained_glass": {
+      "textures": "textures/blocks/glass_yellow_dd"
+    },
+    "lime_stained_glass": {
+      "textures": "textures/blocks/glass_lime_dd"
+    },
+    "pink_stained_glass": {
+      "textures": "textures/blocks/glass_pink_dd"
+    },
+    "gray_stained_glass": {
+      "textures": "textures/blocks/glass_gray_dd"
+    },
+    "light_gray_stained_glass": {
+      "textures": "textures/blocks/glass_silver_dd"
+    },
+    "cyan_stained_glass": {
+      "textures": "textures/blocks/glass_cyan_dd"
+    },
+    "purple_stained_glass": {
+      "textures": "textures/blocks/glass_purple_dd"
+    },
+    "blue_stained_glass": {
+      "textures": "textures/blocks/glass_blue_dd"
+    },
+    "brown_stained_glass": {
+      "textures": "textures/blocks/glass_brown_dd"
+    },
+    "green_stained_glass": {
+      "textures": "textures/blocks/glass_green_dd"
+    },
+    "red_stained_glass": {
+      "textures": "textures/blocks/glass_red_dd"
+    },
+    "black_stained_glass": {
+      "textures": "textures/blocks/glass_black_dd"
+    },
+    "white_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_white_dd"
+    },
+    "orange_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_orange_dd"
+    },
+    "magenta_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_magenta_dd"
+    },
+    "light_blue_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_light_blue_dd"
+    },
+    "yellow_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_yellow_dd"
+    },
+    "lime_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_lime_dd"
+    },
+    "pink_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_pink_dd"
+    },
+    "gray_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_gray_dd"
+    },
+    "light_gray_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_silver_dd"
+    },
+    "cyan_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_cyan_dd"
+    },
+    "purple_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_purple_dd"
+    },
+    "blue_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_blue_dd"
+    },
+    "brown_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_brown_dd"
+    },
+    "green_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_green_dd"
+    },
+    "red_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_red_dd"
+    },
+    "black_stained_glass_pane_top": {
+      "textures": "textures/blocks/glass_pane_top_black_dd"
+    },
+    "white_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_white_dd"
+    },
+    "orange_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_orange_dd"
+    },
+    "magenta_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_magenta_dd"
+    },
+    "light_blue_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_light_blue_dd"
+    },
+    "yellow_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_yellow_dd"
+    },
+    "lime_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_lime_dd"
+    },
+    "pink_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_pink_dd"
+    },
+    "gray_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_gray_dd"
+    },
+    "light_gray_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_silver_dd"
+    },
+    "cyan_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_cyan_dd"
+    },
+    "purple_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_purple_dd"
+    },
+    "blue_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_blue_dd"
+    },
+    "brown_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_brown_dd"
+    },
+    "green_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_green_dd"
+    },
+    "red_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_red_dd"
+    },
+    "black_concrete_powder": {
+      "textures": "textures/blocks/concrete_powder_black_dd"
+    },
+    "orange_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_orange_dd"
+    },
+    "magenta_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_magenta_dd"
+    },
+    "light_blue_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_light_blue_dd"
+    },
+    "yellow_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_yellow_dd"
+    },
+    "lime_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_lime_dd"
+    },
+    "pink_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_pink_dd"
+    },
+    "light_gray_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_silver_dd"
+    },
+    "cyan_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_cyan_dd"
+    },
+    "purple_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_purple_dd"
+    },
+    "blue_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_blue_dd"
+    },
+    "brown_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_brown_dd"
+    },
+    "green_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_green_dd"
+    },
+    "red_terracotta": {
+      "textures": "textures/blocks/hardened_clay_stained_red_dd"
+    },
+    "oak_leaves": {
+      "textures": [
+        "textures/blocks/leaves_oak_dd",
+        "textures/blocks/leaves_oak_opaque_dd"
+      ]
+    },
+    "oak_leaves_carried": {
+      "textures": [
+        "textures/blocks/leaves_oak_carried_dd",
+        "textures/blocks/leaves_oak_carried_dd"
+      ]
+    },
+    "birch_leaves": {
+      "textures": [
+        "textures/blocks/leaves_birch_dd",
+        "textures/blocks/leaves_birch_opaque_dd"
+      ]
+    },
+    "birch_leaves_carried": {
+      "textures": [
+        "textures/blocks/leaves_birch_carried_dd",
+        "textures/blocks/leaves_birch_carried_dd"
+      ]
+    },
+    "jungle_leaves": {
+      "textures": [
+        "textures/blocks/leaves_jungle_dd",
+        "textures/blocks/leaves_jungle_opaque_dd"
+      ]
+    },
+    "jungle_leaves_carried": {
+      "textures": [
+        "textures/blocks/leaves_jungle_carried_dd",
+        "textures/blocks/leaves_jungle_carried_dd"
+      ]
+    },
+    "spruce_leaves": {
+      "textures": [
+        "textures/blocks/leaves_spruce_dd",
+        "textures/blocks/leaves_spruce_opaque_dd"
+      ]
+    },
+    "spruce_leaves_carried": {
+      "textures": [
+        "textures/blocks/leaves_spruce_carried_dd",
+        "textures/blocks/leaves_spruce_carried_dd"
+      ]
+    },
+    "acacia_leaves": {
+      "textures": [
+        "textures/blocks/leaves_acacia_dd",
+        "textures/blocks/leaves_acacia_opaque_dd"
+      ]
+    },
+    "acacia_leaves_carried": {
+      "textures": [
+        "textures/blocks/leaves_acacia_carried_dd",
+        "textures/blocks/leaves_acacia_carried_dd"
+      ]
+    },
+    "big_oak_leaves": {
+      "textures": [
+        "textures/blocks/leaves_big_oak_dd",
+        "textures/blocks/leaves_big_oak_opaque_dd"
+      ]
+    },
+    "big_oak_leaves_carried": {
+      "textures": [
+        "textures/blocks/leaves_big_oak_carried_dd",
+        "textures/blocks/leaves_big_oak_carried_dd"
+      ]
+    },
+    "stripped_oak_wood": {
+      "textures": "textures/blocks/stripped_oak_log_dd"
+    },
+    "stripped_spruce_wood": {
+      "textures": "textures/blocks/stripped_spruce_log_dd"
+    },
+    "stripped_birch_wood": {
+      "textures": "textures/blocks/stripped_birch_log_dd"
+    },
+    "stripped_jungle_wood": {
+      "textures": "textures/blocks/stripped_jungle_log_dd"
+    },
+    "stripped_acacia_wood": {
+      "textures": "textures/blocks/stripped_acacia_log_dd"
+    },
+    "stripped_dark_oak_wood": {
+      "textures": "textures/blocks/stripped_dark_oak_log_dd"
+    },
+    "oak_sapling": {
+      "textures": "textures/blocks/sapling_oak_dd"
+    },
+    "spruce_sapling": {
+      "textures": "textures/blocks/sapling_spruce_dd"
+    },
+    "birch_sapling": {
+      "textures": "textures/blocks/sapling_birch_dd"
+    },
+    "jungle_sapling": {
+      "textures": "textures/blocks/sapling_jungle_dd"
+    },
+    "acacia_sapling": {
+      "textures": "textures/blocks/sapling_acacia_dd"
+    },
+    "dark_oak_sapling": {
+      "textures": "textures/blocks/sapling_roofed_oak_dd"
+    },
+    "tube_coral_fan": {
+      "textures": "textures/blocks/coral_fan_blue_dd"
+    },
+    "brain_coral_fan": {
+      "textures": "textures/blocks/coral_fan_pink_dd"
+    },
+    "bubble_coral_fan": {
+      "textures": "textures/blocks/coral_fan_purple_dd"
+    },
+    "fire_coral_fan": {
+      "textures": "textures/blocks/coral_fan_red_dd"
+    },
+    "horn_coral_fan": {
+      "textures": "textures/blocks/coral_fan_yellow_dd"
+    },
+    "dead_tube_coral_fan": {
+      "textures": "textures/blocks/coral_fan_blue_dead_dd"
+    },
+    "dead_brain_coral_fan": {
+      "textures": "textures/blocks/coral_fan_pink_dead_dd"
+    },
+    "dead_bubble_coral_fan": {
+      "textures": "textures/blocks/coral_fan_purple_dead_dd"
+    },
+    "dead_fire_coral_fan": {
+      "textures": "textures/blocks/coral_fan_red_dead_dd"
+    },
+    "dead_horn_coral_fan": {
+      "textures": "textures/blocks/coral_fan_yellow_dead_dd"
+    },
+    "poppy": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_rose_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_rose2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "blue_orchid": {
+      "textures": "textures/blocks/flower_blue_orchid_dd"
+    },
+    "allium": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_allium_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_allium2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "azure_bluet": {
+      "textures": "textures/blocks/flower_houstonia_dd"
+    },
+    "red_tulip": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_tulip_red_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_tulip_red2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "orange_tulip": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_tulip_orange_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_tulip_orange2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "white_tulip": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_tulip_white_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_tulip_white2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "pink_tulip": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_tulip_pink_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_tulip_pink2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "oxeye_daisy": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_oxeye_daisy_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_oxeye_daisy2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "cornflower": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_cornflower_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/flower_cornflower2_dd",
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "lily_of_the_valley": {
+      "textures": "textures/blocks/flower_lily_of_the_valley_dd"
+    },
+    "short_grass": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/tallgrass_dd",
+              "weight": 8
+            },
+            {
+              "path": "textures/blocks/tallgrass2_dd",
+              "weight": 12
+            },
+            {
+              "path": "textures/blocks/tallgrass3_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/tallgrass4_dd",
+              "weight": 14
+            },
+            {
+              "path": "textures/blocks/tallgrass5_dd",
+              "weight": 4
+            },
+            {
+              "path": "textures/blocks/tallgrass6_dd",
+              "weight": 7
+            }
+          ]
+        }
+      ]
+    },
+    "short_grass_carried": {
+      "textures": "textures/blocks/tallgrass_carried_dd"
+    },
+    "fern": {
+      "textures": "textures/blocks/fern_dd"
+    },
+    "fern_carried": {
+      "textures": "textures/blocks/fern_carried_dd"
+    },
+    "tube_coral_block": {
+      "textures": "textures/blocks/coral_blue_dd"
+    },
+    "brain_coral_block": {
+      "textures": "textures/blocks/coral_pink_dd"
+    },
+    "bubble_coral_block": {
+      "textures": "textures/blocks/coral_purple_dd"
+    },
+    "fire_coral_block": {
+      "textures": "textures/blocks/coral_red_dd"
+    },
+    "horn_coral_block": {
+      "textures": "textures/blocks/coral_yellow_dd"
+    },
+    "dead_tube_coral_block": {
+      "textures": "textures/blocks/coral_blue_dead_dd"
+    },
+    "dead_brain_coral_block": {
+      "textures": "textures/blocks/coral_pink_dead_dd"
+    },
+    "dead_bubble_coral_block": {
+      "textures": "textures/blocks/coral_purple_dead_dd"
+    },
+    "dead_fire_coral_block": {
+      "textures": "textures/blocks/coral_red_dead_dd"
+    },
+    "dead_horn_coral_block": {
+      "textures": "textures/blocks/coral_yellow_dead_dd"
+    },
+    "sunflower_top": {
+      "textures": "textures/blocks/double_plant_sunflower_top_dd"
+    },
+    "sunflower_bottom": {
+      "textures": "textures/blocks/double_plant_sunflower_bottom_dd"
+    },
+    "sunflower_carried": {
+      "textures": "textures/blocks/double_plant_sunflower_front_dd"
+    },
+    "lilac_top": {
+      "textures": "textures/blocks/double_plant_syringa_top_dd"
+    },
+    "lilac_bottom": {
+      "textures": "textures/blocks/double_plant_syringa_bottom_dd"
+    },
+    "lilac_carried": {
+      "textures": "textures/blocks/double_plant_syringa_top_dd"
+    },
+    "lilac_additional": {
+      "textures": "textures/blocks/double_plant_sunflower_back_dd"
+    },
+    "tall_grass_top": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/double_plant_grass_top_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_top2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_top3_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_top4_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_top5_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_top6_dd",
+              "weight": 10
+            }
+          ]
+        }
+      ]
+    },
+    "tall_grass_bottom": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/double_plant_grass_bottom_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_bottom2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_bottom3_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_bottom4_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_bottom5_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/double_plant_grass_bottom6_dd",
+              "weight": 10
+            }
+          ]
+        }
+      ]
+    },
+    "tall_grass_carried": {
+      "textures": "textures/blocks/double_plant_grass_carried_dd"
+    },
+    "large_fern_top": {
+      "textures": "textures/blocks/double_plant_fern_top_dd"
+    },
+    "large_fern_bottom": {
+      "textures": "textures/blocks/double_plant_fern_bottom_dd"
+    },
+    "large_fern_carried": {
+      "textures": "textures/blocks/double_plant_fern_carried_dd"
+    },
+    "rose_bush_top": {
+      "textures": "textures/blocks/double_plant_rose_top_dd"
+    },
+    "rose_bush_bottom": {
+      "textures": "textures/blocks/double_plant_rose_bottom_dd"
+    },
+    "rose_bush_carried": {
+      "textures": "textures/blocks/double_plant_rose_top_dd"
+    },
+    "peony_top": {
+      "textures": "textures/blocks/double_plant_paeonia_top_dd"
+    },
+    "peony_bottom": {
+      "textures": "textures/blocks/double_plant_paeonia_bottom_dd"
+    },
+    "peony_carried": {
+      "textures": "textures/blocks/double_plant_paeonia_top_dd"
+    },
+    "crafter_bottom": {
+      "textures": [
+        "textures/blocks/crafter_bottom_dd",
+        "textures/blocks/crafter_bottom_dd",
+        "textures/blocks/crafter_bottom_dd"
+      ]
+    },
+    "crafter_top": {
+      "textures": [
+        "textures/blocks/crafter_top_dd",
+        "textures/blocks/crafter_top_triggered_dd",
+        "textures/blocks/crafter_top_crafting_dd"
+      ]
+    },
+    "crafter_north": {
+      "textures": [
+        "textures/blocks/crafter_north_dd",
+        "textures/blocks/crafter_north_dd",
+        "textures/blocks/crafter_north_crafting_dd"
+      ]
+    },
+    "crafter_south": {
+      "textures": [
+        "textures/blocks/crafter_south_dd",
+        "textures/blocks/crafter_south_triggered_dd",
+        "textures/blocks/crafter_south_triggered_dd"
+      ]
+    },
+    "crafter_west": {
+      "textures": [
+        "textures/blocks/crafter_west_dd",
+        "textures/blocks/crafter_west_triggered_dd",
+        "textures/blocks/crafter_west_crafting_dd"
+      ]
+    },
+    "crafter_east": {
+      "textures": [
+        "textures/blocks/crafter_east_dd",
+        "textures/blocks/crafter_east_triggered_dd",
+        "textures/blocks/crafter_east_crafting_dd"
+      ]
+    },
+    "chiseled_copper": {
+      "textures": "textures/blocks/chiseled_copper_dd"
+    },
+    "exposed_chiseled_copper": {
+      "textures": "textures/blocks/exposed_chiseled_copper_dd"
+    },
+    "oxidized_chiseled_copper": {
+      "textures": "textures/blocks/oxidized_chiseled_copper_dd"
+    },
+    "weathered_chiseled_copper": {
+      "textures": "textures/blocks/weathered_chiseled_copper_dd"
+    },
+    "chiseled_tuff": {
+      "textures": "textures/blocks/chiseled_tuff_dd"
+    },
+    "chiseled_tuff_top": {
+      "textures": "textures/blocks/chiseled_tuff_top_dd"
+    },
+    "chiseled_tuff_bricks": {
+      "textures": "textures/blocks/chiseled_tuff_bricks_dd"
+    },
+    "chiseled_tuff_bricks_top": {
+      "textures": "textures/blocks/chiseled_tuff_bricks_top_dd"
+    },
+    "polished_tuff": {
+      "textures": "textures/blocks/polished_tuff_dd"
+    },
+    "tuff_bricks": {
+      "textures": "textures/blocks/tuff_bricks_dd"
+    },
+    "copper_grate": {
+      "textures": "textures/blocks/copper_grate_dd"
+    },
+    "exposed_copper_grate": {
+      "textures": "textures/blocks/exposed_copper_grate_dd"
+    },
+    "weathered_copper_grate": {
+      "textures": "textures/blocks/weathered_copper_grate_dd"
+    },
+    "oxidized_copper_grate": {
+      "textures": "textures/blocks/oxidized_copper_grate_dd"
+    },
+    "copper_bulb": {
+      "textures": [
+        "textures/blocks/copper_bulb_dd",
+        "textures/blocks/copper_bulb_lit_dd",
+        "textures/blocks/copper_bulb_powered_dd",
+        "textures/blocks/copper_bulb_lit_powered_dd"
+      ]
+    },
+    "exposed_copper_bulb": {
+      "textures": [
+        "textures/blocks/exposed_copper_bulb_dd",
+        "textures/blocks/exposed_copper_bulb_lit_dd",
+        "textures/blocks/exposed_copper_bulb_powered_dd",
+        "textures/blocks/exposed_copper_bulb_lit_powered_dd"
+      ]
+    },
+    "oxidized_copper_bulb": {
+      "textures": [
+        "textures/blocks/oxidized_copper_bulb_dd",
+        "textures/blocks/oxidized_copper_bulb_lit_dd",
+        "textures/blocks/oxidized_copper_bulb_powered_dd",
+        "textures/blocks/oxidized_copper_bulb_lit_powered_dd"
+      ]
+    },
+    "weathered_copper_bulb": {
+      "textures": [
+        "textures/blocks/weathered_copper_bulb_dd",
+        "textures/blocks/weathered_copper_bulb_lit_dd",
+        "textures/blocks/weathered_copper_bulb_powered_dd",
+        "textures/blocks/weathered_copper_bulb_lit_powered_dd"
+      ]
+    },
+    "copper_door_top": {
+      "textures": "textures/blocks/copper_door_top_dd"
+    },
+    "copper_door_bottom": {
+      "textures": "textures/blocks/copper_door_bottom_dd"
+    },
+    "exposed_copper_door_top": {
+      "textures": "textures/blocks/exposed_copper_door_top_dd"
+    },
+    "exposed_copper_door_bottom": {
+      "textures": "textures/blocks/exposed_copper_door_bottom_dd"
+    },
+    "weathered_copper_door_top": {
+      "textures": "textures/blocks/weathered_copper_door_top_dd"
+    },
+    "weathered_copper_door_bottom": {
+      "textures": "textures/blocks/weathered_copper_door_bottom_dd"
+    },
+    "oxidized_copper_door_top": {
+      "textures": "textures/blocks/oxidized_copper_door_top_dd"
+    },
+    "oxidized_copper_door_bottom": {
+      "textures": "textures/blocks/oxidized_copper_door_bottom_dd"
+    },
+    "copper_trapdoor": {
+      "textures": "textures/blocks/copper_trapdoor_dd"
+    },
+    "exposed_copper_trapdoor": {
+      "textures": "textures/blocks/exposed_copper_trapdoor_dd"
+    },
+    "weathered_copper_trapdoor": {
+      "textures": "textures/blocks/weathered_copper_trapdoor_dd"
+    },
+    "oxidized_copper_trapdoor": {
+      "textures": "textures/blocks/oxidized_copper_trapdoor_dd"
+    },
+    "trial_spawner_top": {
+      "textures": [
+        "textures/blocks/trial_spawner_top_inactive_dd",
+        "textures/blocks/trial_spawner_top_active_dd",
+        "textures/blocks/trial_spawner_top_active_dd",
+        "textures/blocks/trial_spawner_top_ejecting_reward_dd",
+        "textures/blocks/trial_spawner_top_ejecting_reward_dd",
+        "textures/blocks/trial_spawner_top_inactive_dd",
+        "textures/blocks/trial_spawner_top_inactive_ominous_dd",
+        "textures/blocks/trial_spawner_top_active_ominous_dd",
+        "textures/blocks/trial_spawner_top_active_ominous_dd",
+        "textures/blocks/trial_spawner_top_ejecting_reward_ominous_dd",
+        "textures/blocks/trial_spawner_top_ejecting_reward_ominous_dd",
+        "textures/blocks/trial_spawner_top_inactive_ominous_dd"
+      ]
+    },
+    "trial_spawner_bottom": {
+      "textures": [
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd",
+        "textures/blocks/trial_spawner_bottom_dd"
+      ]
+    },
+    "trial_spawner_side": {
+      "textures": [
+        "textures/blocks/trial_spawner_side_inactive_dd",
+        "textures/blocks/trial_spawner_side_active_dd",
+        "textures/blocks/trial_spawner_side_active_dd",
+        "textures/blocks/trial_spawner_side_active_dd",
+        "textures/blocks/trial_spawner_side_active_dd",
+        "textures/blocks/trial_spawner_side_inactive_dd",
+        "textures/blocks/trial_spawner_side_inactive_ominous_dd",
+        "textures/blocks/trial_spawner_side_active_ominous_dd",
+        "textures/blocks/trial_spawner_side_active_ominous_dd",
+        "textures/blocks/trial_spawner_side_active_ominous_dd",
+        "textures/blocks/trial_spawner_side_active_ominous_dd",
+        "textures/blocks/trial_spawner_side_inactive_ominous_dd"
+      ]
+    },
+    "vault_top": {
+      "textures": [
+        "textures/blocks/vault_top_dd",
+        "textures/blocks/vault_top_dd",
+        "textures/blocks/vault_top_dd",
+        "textures/blocks/vault_top_ejecting_dd",
+        "textures/blocks/vault_top_ominous_dd",
+        "textures/blocks/vault_top_ominous_dd",
+        "textures/blocks/vault_top_ominous_dd",
+        "textures/blocks/vault_top_ejecting_ominous_dd"
+      ]
+    },
+    "vault_bottom": {
+      "textures": [
+        "textures/blocks/vault_bottom_dd",
+        "textures/blocks/vault_bottom_dd",
+        "textures/blocks/vault_bottom_dd",
+        "textures/blocks/vault_bottom_dd",
+        "textures/blocks/vault_bottom_ominous_dd",
+        "textures/blocks/vault_bottom_ominous_dd",
+        "textures/blocks/vault_bottom_ominous_dd",
+        "textures/blocks/vault_bottom_ominous_dd"
+      ]
+    },
+    "vault_side": {
+      "textures": [
+        "textures/blocks/vault_side_off_dd",
+        "textures/blocks/vault_side_on_dd",
+        "textures/blocks/vault_side_on_dd",
+        "textures/blocks/vault_side_on_dd",
+        "textures/blocks/vault_side_off_ominous_dd",
+        "textures/blocks/vault_side_on_ominous_dd",
+        "textures/blocks/vault_side_on_ominous_dd",
+        "textures/blocks/vault_side_on_ominous_dd"
+      ]
+    },
+    "vault_front": {
+      "textures": [
+        "textures/blocks/vault_front_off_dd",
+        "textures/blocks/vault_front_on_dd",
+        "textures/blocks/vault_front_ejecting_dd",
+        "textures/blocks/vault_front_ejecting_dd",
+        "textures/blocks/vault_front_off_ominous_dd",
+        "textures/blocks/vault_front_on_ominous_dd",
+        "textures/blocks/vault_front_ejecting_ominous_dd",
+        "textures/blocks/vault_front_ejecting_ominous_dd"
+      ]
+    },
+    "heavy_core": {
+      "textures": "textures/blocks/heavy_core_dd"
+    },
+    "smooth_stone_slab_top": {
+      "textures": "textures/blocks/stone_slab_top_dd"
+    },
+    "smooth_stone_slab_bottom": {
+      "textures": "textures/blocks/stone_slab_top_dd"
+    },
+    "smooth_stone_slab_side": {
+      "textures": "textures/blocks/stone_slab_side_dd"
+    },
+    "purpur_slab": {
+      "textures": "textures/blocks/purpur_block_dd"
+    },
+    "prismarine_slab": {
+      "textures": "textures/blocks/prismarine_rough_dd"
+    },
+    "dark_prismarine_slab": {
+      "textures": "textures/blocks/prismarine_dark_dd"
+    },
+    "prismarine_brick_slab": {
+      "textures": "textures/blocks/prismarine_bricks_dd"
+    },
+    "end_stone_brick_slab": {
+      "textures": "textures/blocks/end_bricks_dd"
+    },
+    "polished_andesite_slab": {
+      "textures": "textures/blocks/stone_andesite_smooth_dd"
+    },
+    "polished_diorite_slab": {
+      "textures": "textures/blocks/stone_diorite_smooth_dd"
+    },
+    "polished_granite_slab": {
+      "textures": "textures/blocks/stone_granite_smooth_dd"
+    },
+    "smooth_quartz_slab": {
+      "textures": "textures/blocks/quartz_block_bottom_dd"
+    },
+    "cut_red_sandstone_slab_side": {
+      "textures": "textures/blocks/red_sandstone_smooth_dd"
+    },
+    "tube_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_blue_dd"
+    },
+    "brain_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_pink_dd"
+    },
+    "bubble_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_purple_dd"
+    },
+    "fire_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_red_dd"
+    },
+    "horn_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_yellow_dd"
+    },
+    "dead_tube_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_blue_dead_dd"
+    },
+    "dead_brain_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_pink_dead_dd"
+    },
+    "dead_bubble_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_purple_dead_dd"
+    },
+    "dead_fire_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_red_dead_dd"
+    },
+    "dead_horn_coral_wall_fan": {
+      "textures": "textures/blocks/coral_fan_yellow_dead_dd"
+    },
+    "flattened_prismarine": {
+      "textures": "textures/blocks/prismarine_rough_dd"
+    },
+    "copper_chest_inventory_top": {
+      "textures": [
+        "textures/blocks/copper_chest_inventory_top_dd"
+      ]
+    },
+    "copper_chest_inventory_side": {
+      "textures": [
+        "textures/blocks/copper_chest_inventory_side_dd"
+      ]
+    },
+    "copper_chest_inventory_front": {
+      "textures": [
+        "textures/blocks/copper_chest_inventory_front_dd"
+      ]
+    },
+    "exposed_copper_chest_inventory_top": {
+      "textures": [
+        "textures/blocks/exposed_copper_chest_inventory_top_dd"
+      ]
+    },
+    "exposed_copper_chest_inventory_side": {
+      "textures": [
+        "textures/blocks/exposed_copper_chest_inventory_side_dd"
+      ]
+    },
+    "exposed_copper_chest_inventory_front": {
+      "textures": [
+        "textures/blocks/exposed_copper_chest_inventory_front_dd"
+      ]
+    },
+    "weathered_copper_chest_inventory_top": {
+      "textures": [
+        "textures/blocks/weathered_copper_chest_inventory_top_dd"
+      ]
+    },
+    "weathered_copper_chest_inventory_side": {
+      "textures": [
+        "textures/blocks/weathered_copper_chest_inventory_side_dd"
+      ]
+    },
+    "weathered_copper_chest_inventory_front": {
+      "textures": [
+        "textures/blocks/weathered_copper_chest_inventory_front_dd"
+      ]
+    },
+    "oxidized_copper_chest_inventory_top": {
+      "textures": [
+        "textures/blocks/oxidized_copper_chest_inventory_top_dd"
+      ]
+    },
+    "oxidized_copper_chest_inventory_side": {
+      "textures": [
+        "textures/blocks/oxidized_copper_chest_inventory_side_dd"
+      ]
+    },
+    "oxidized_copper_chest_inventory_front": {
+      "textures": [
+        "textures/blocks/oxidized_copper_chest_inventory_front_dd"
+      ]
+    },
+    "acacia_shelf": {
+      "textures": [
+        "textures/blocks/acacia_shelf_dd"
+      ]
+    },
+    "bamboo_shelf": {
+      "textures": [
+        "textures/blocks/bamboo_shelf_dd"
+      ]
+    },
+    "birch_shelf": {
+      "textures": [
+        "textures/blocks/birch_shelf_dd"
+      ]
+    },
+    "cherry_shelf": {
+      "textures": [
+        "textures/blocks/cherry_shelf_dd"
+      ]
+    },
+    "crimson_shelf": {
+      "textures": [
+        "textures/blocks/crimson_shelf_dd"
+      ]
+    },
+    "dark_oak_shelf": {
+      "textures": [
+        "textures/blocks/dark_oak_shelf_dd"
+      ]
+    },
+    "jungle_shelf": {
+      "textures": [
+        "textures/blocks/jungle_shelf_dd"
+      ]
+    },
+    "mangrove_shelf": {
+      "textures": [
+        "textures/blocks/mangrove_shelf_dd"
+      ]
+    },
+    "oak_shelf": {
+      "textures": [
+        "textures/blocks/oak_shelf_dd"
+      ]
+    },
+    "pale_oak_shelf": {
+      "textures": [
+        "textures/blocks/pale_oak_shelf_dd"
+      ]
+    },
+    "spruce_shelf": {
+      "textures": [
+        "textures/blocks/spruce_shelf_dd"
+      ]
+    },
+    "warped_shelf": {
+      "textures": [
+        "textures/blocks/warped_shelf_dd"
+      ]
+    },
+    "exposed_lightning_rod": {
+      "textures": [
+        "textures/blocks/exposed_lightning_rod_dd",
+        "textures/blocks/lightning_rod_powered_dd"
+      ]
+    },
+    "weathered_lightning_rod": {
+      "textures": [
+        "textures/blocks/weathered_lightning_rod_dd",
+        "textures/blocks/lightning_rod_powered_dd"
+      ]
+    },
+    "oxidized_lightning_rod": {
+      "textures": [
+        "textures/blocks/oxidized_lightning_rod_dd",
+        "textures/blocks/lightning_rod_powered_dd"
+      ]
+    },
+    "copper_torch": {
+      "textures": "textures/blocks/copper_torch_dd"
+    },
+    "copper_lantern": {
+      "textures": "textures/blocks/copper_lantern_dd"
+    },
+    "exposed_copper_lantern": {
+      "textures": "textures/blocks/exposed_copper_lantern_dd"
+    },
+    "weathered_copper_lantern": {
+      "textures": "textures/blocks/weathered_copper_lantern_dd"
+    },
+    "oxidized_copper_lantern": {
+      "textures": "textures/blocks/oxidized_copper_lantern_dd"
+    },
+    "copper_chain1": {
+      "textures": "textures/blocks/copper_chain1_dd"
+    },
+    "copper_chain2": {
+      "textures": "textures/blocks/copper_chain2_dd"
+    },
+    "exposed_copper_chain1": {
+      "textures": "textures/blocks/exposed_copper_chain1_dd"
+    },
+    "exposed_copper_chain2": {
+      "textures": "textures/blocks/exposed_copper_chain2_dd"
+    },
+    "weathered_copper_chain1": {
+      "textures": "textures/blocks/weathered_copper_chain1_dd"
+    },
+    "weathered_copper_chain2": {
+      "textures": "textures/blocks/weathered_copper_chain2_dd"
+    },
+    "oxidized_copper_chain1": {
+      "textures": "textures/blocks/oxidized_copper_chain1_dd"
+    },
+    "oxidized_copper_chain2": {
+      "textures": "textures/blocks/oxidized_copper_chain2_dd"
+    },
+    "copper_bars": {
+      "textures": "textures/blocks/copper_bars_dd"
+    },
+    "exposed_copper_bars": {
+      "textures": "textures/blocks/exposed_copper_bars_dd"
+    },
+    "weathered_copper_bars": {
+      "textures": "textures/blocks/weathered_copper_bars_dd"
+    },
+    "oxidized_copper_bars": {
+      "textures": "textures/blocks/oxidized_copper_bars_dd"
+    },
+    "chiseled_sandstone": {
+      "textures": "textures/blocks/sandstone_carved_dd"
+    },
+    "chiseled_red_sandstone": {
+      "textures": "textures/blocks/red_sandstone_carved_dd"
+    },
+    "cut_red_sandstone": {
+      "textures": "textures/blocks/red_sandstone_smooth_dd"
+    },
+    "dandelion": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/flower_dandelion_dd",
+              "weight": 50
+            },
+            {
+              "path": "textures/blocks/flower_dandelion2_dd",
+              "weight": 100
+            }
+          ]
+        }
+      ]
+    },
+    "chiseled_quartz_block_top": {
+      "textures": "textures/blocks/quartz_block_chiseled_top_dd"
+    },
+    "chiseled_quartz_block_side": {
+      "textures": "textures/blocks/quartz_block_chiseled_dd"
+    },
+    "quartz_pillar_top": {
+      "textures": "textures/blocks/quartz_block_lines_top_dd"
+    },
+    "quartz_pillar_side": {
+      "textures": "textures/blocks/quartz_block_lines_dd"
+    },
+    "smooth_quartz": {
+      "textures": "textures/blocks/quartz_block_bottom_dd"
+    },
+    "flattened_anvil_base": {
+      "textures": "textures/blocks/anvil_base_dd"
+    },
+    "flattened_anvil_top": {
+      "textures": "textures/blocks/anvil_top_damaged_0_dd"
+    },
+    "chipped_anvil_top": {
+      "textures": "textures/blocks/anvil_top_damaged_1_dd"
+    },
+    "damaged_anvil_top": {
+      "textures": "textures/blocks/anvil_top_damaged_2_dd"
+    },
+    "flattened_structure_void": {
+      "textures": "textures/blocks/structure_void_dd"
+    },
+    "flattened_purpur_block": {
+      "textures": "textures/blocks/purpur_block_dd"
+    },
+    "purpur_pillar_top": {
+      "textures": "textures/blocks/purpur_pillar_top_dd"
+    },
+    "purpur_pillar_side": {
+      "textures": "textures/blocks/purpur_pillar_dd"
+    },
+    "end_stone_brick_wall": {
+      "textures": "textures/blocks/end_bricks_dd"
+    },
+    "prismarine_wall": {
+      "textures": "textures/blocks/prismarine_rough_dd"
+    },
+    "flattened_sponge": {
+      "textures": "textures/blocks/sponge_dd"
+    },
+    "wet_sponge": {
+      "textures": "textures/blocks/sponge_wet_dd"
+    },
+    "flattened_tnt_top": {
+      "textures": "textures/blocks/tnt_top"
+    },
+    "flattened_tnt_bottom": {
+      "textures": "textures/blocks/tnt_bottom"
+    },
+    "flattened_tnt_side": {
+      "textures": "textures/blocks/tnt_side"
+    },
+    "mushroom_stem_top": {
+      "textures": [
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_stem_bottom": {
+      "textures": [
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_inside_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd",
+        "textures/blocks/mushroom_block_skin_stem_dd"
+      ]
+    },
+    "mushroom_stem_north": {
+      "textures": "textures/blocks/mushroom_block_skin_stem_dd"
+    },
+    "mushroom_stem_south": {
+      "textures": "textures/blocks/mushroom_block_skin_stem_dd"
+    },
+    "mushroom_stem_west": {
+      "textures": "textures/blocks/mushroom_block_skin_stem_dd"
+    },
+    "mushroom_stem_east": {
+      "textures": "textures/blocks/mushroom_block_skin_stem_dd"
+    },
+    "pale_oak_door_bottom": {
+      "textures": "textures/blocks/pale_oak_door_bottom_dd"
+    },
+    "pale_oak_door_top": {
+      "textures": "textures/blocks/pale_oak_door_top_dd"
+    },
+    "pale_oak_log_side": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/pale_oak_log_side_dd",
+              "weight": 300
+            },
+            {
+              "path": "textures/blocks/pale_oak_log_side2_dd",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "pale_oak_log_top": {
+      "textures": "textures/blocks/pale_oak_log_top_dd"
+    },
+    "pale_oak_planks": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/pale_oak_planks_dd",
+              "weight": 25
+            },
+            {
+              "path": "textures/blocks/pale_oak_planks2_dd",
+              "weight": 10
+            },
+            {
+              "path": "textures/blocks/pale_oak_planks3_dd",
+              "weight": 15
+            }
+          ]
+        }
+      ]
+    },
+    "pale_oak_trapdoor": {
+      "textures": "textures/blocks/pale_oak_trapdoor_dd"
+    },
+    "stripped_pale_oak_log_side": {
+      "textures": "textures/blocks/stripped_pale_oak_log_side_dd"
+    },
+    "stripped_pale_oak_log_top": {
+      "textures": "textures/blocks/stripped_pale_oak_log_top_dd"
+    },
+    "pale_oak_sapling": {
+      "textures": "textures/blocks/pale_oak_sapling_dd"
+    },
+    "pale_oak_leaves": {
+      "textures": [
+        "textures/blocks/pale_oak_leaves_dd",
+        "textures/blocks/pale_oak_leaves_opaque_dd"
+      ]
+    },
+    "pale_hanging_moss": {
+      "textures": [
+        "textures/blocks/pale_hanging_moss_middle_dd",
+        "textures/blocks/pale_hanging_moss_tip_dd"
+      ]
+    },
+    "pale_moss_block": {
+      "textures": "textures/blocks/pale_moss_block_dd"
+    },
+    "pale_moss_carpet_side": {
+      "textures": [
+        "textures/blocks/pale_moss_carpet_side_base_dd",
+        "textures/blocks/pale_moss_carpet_side_tip_dd"
+      ]
+    },
+    "creaking_heart_top": {
+      "textures": [
+        "textures/blocks/creaking_heart_top_inactive_dd",
+        "textures/blocks/creaking_heart_top_dormant_dd",
+        "textures/blocks/creaking_heart_top_active_dd"
+      ]
+    },
+    "creaking_heart_side": {
+      "textures": [
+        "textures/blocks/creaking_heart_side_inactive_dd",
+        "textures/blocks/creaking_heart_side_dormant_dd",
+        "textures/blocks/creaking_heart_side_active_dd"
+      ]
+    },
+    "resin_bricks": {
+      "textures": "textures/blocks/resin_bricks_dd"
+    },
+    "chiseled_resin_bricks": {
+      "textures": "textures/blocks/chiseled_resin_bricks_dd"
+    },
+    "resin_block": {
+      "textures": "textures/blocks/resin_block_dd"
+    },
+    "resin_clump": {
+      "textures": "textures/blocks/resin_clump_dd"
+    },
+    "open_eyeblossom": {
+      "textures": [
+        "textures/blocks/eyeblossom_stem_blooming_dd",
+        "textures/blocks/eyeblossom_eyes_blooming_dd"
+      ]
+    },
+    "open_eyeblossom_carried": {
+      "textures": [
+        "textures/blocks/eyeblossom_blooming_dd"
+      ]
+    },
+    "closed_eyeblossom": {
+      "textures": [
+        "textures/blocks/eyeblossom_dormant_dd"
+      ]
+    },
+    "wildflowers": {
+      "textures": [
+        "textures/blocks/wildflowers_dd",
+        "textures/blocks/wildflowers_stem_dd"
+      ]
+    },
+    "firefly_bush": {
+      "textures": [
+        "textures/blocks/firefly_bush_dd",
+        "textures/blocks/firefly_bush_firefly_dd"
+      ]
+    },
+    "bush": {
+      "textures": "textures/blocks/bush_dd"
+    },
+    "leaf_litter": {
+      "textures": [
+        "textures/blocks/leaf_litter_dd"
+      ]
+    },
+    "cactus_flower": {
+      "textures": "textures/blocks/cactus_flower_dd"
+    },
+    "short_dry_grass": {
+      "textures": [
+        "textures/blocks/short_dry_grass_dd"
+      ]
+    },
+    "tall_dry_grass": {
+      "textures": [
+        "textures/blocks/tall_dry_grass_dd"
+      ]
+    },
+    "dried_ghast_back": {
+      "textures": [
+        "textures/blocks/dried_ghast_state_1_back_dd",
+        "textures/blocks/dried_ghast_state_2_back_dd",
+        "textures/blocks/dried_ghast_state_3_back_dd",
+        "textures/blocks/dried_ghast_state_4_back_dd"
+      ]
+    },
+    "dried_ghast_front": {
+      "textures": [
+        "textures/blocks/dried_ghast_state_1_front_dd",
+        "textures/blocks/dried_ghast_state_2_front_dd",
+        "textures/blocks/dried_ghast_state_3_front_dd",
+        "textures/blocks/dried_ghast_state_4_front_dd"
+      ]
+    },
+    "dried_ghast_left": {
+      "textures": [
+        "textures/blocks/dried_ghast_state_1_left_dd",
+        "textures/blocks/dried_ghast_state_2_left_dd",
+        "textures/blocks/dried_ghast_state_3_left_dd",
+        "textures/blocks/dried_ghast_state_4_left_dd"
+      ]
+    },
+    "dried_ghast_right": {
+      "textures": [
+        "textures/blocks/dried_ghast_state_1_right_dd",
+        "textures/blocks/dried_ghast_state_2_right_dd",
+        "textures/blocks/dried_ghast_state_3_right_dd",
+        "textures/blocks/dried_ghast_state_4_right_dd"
+      ]
+    },
+    "dried_ghast_top": {
+      "textures": [
+        "textures/blocks/dried_ghast_state_1_top_dd",
+        "textures/blocks/dried_ghast_state_2_top_dd",
+        "textures/blocks/dried_ghast_state_3_top_dd",
+        "textures/blocks/dried_ghast_state_4_top_dd"
+      ]
+    },
+    "dried_ghast_bottom": {
+      "textures": [
+        "textures/blocks/dried_ghast_state_1_bottom_dd",
+        "textures/blocks/dried_ghast_state_2_bottom_dd",
+        "textures/blocks/dried_ghast_state_3_bottom_dd",
+        "textures/blocks/dried_ghast_state_4_bottom_dd"
+      ]
+    },
+    "dried_ghast_tentacles": {
+      "textures": [
+        "textures/blocks/dried_ghast_state_1_tentacles_dd",
+        "textures/blocks/dried_ghast_state_2_tentacles_dd",
+        "textures/blocks/dried_ghast_state_3_tentacles_dd",
+        "textures/blocks/dried_ghast_state_4_tentacles_dd"
+      ]
+    },
+    "double_plant": {
+      "textures": [
+        "textures/blocks/double_plant_fern_top_dd",
+        "textures/blocks/double_plant_fern_bottom_dd",
+        "textures/blocks/double_plant_paeonia_top_dd",
+        "textures/blocks/double_plant_paeonia_bottom_dd",
+        "textures/blocks/double_plant_rose_top_dd",
+        "textures/blocks/double_plant_rose_bottom_dd",
+        "textures/blocks/double_plant_syringa_top_dd",
+        "textures/blocks/double_plant_syringa_bottom_dd"
+      ]
+    },
+    "sulfur": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/sulfur_dd",
+              "weight": 134
+            },
+            {
+              "path": "textures/blocks/sulfur2_dd",
+              "weight": 4
+            },
+            {
+              "path": "textures/blocks/sulfur3_dd",
+              "weight": 11
+            }
+          ]
+        }
+      ]
+    },
+    "polished_sulfur": {
+      "textures": "textures/blocks/polished_sulfur_dd"
+    },
+    "sulfur_bricks": {
+      "textures": "textures/blocks/sulfur_bricks_dd"
+    },
+    "chiseled_sulfur": {
+      "textures": "textures/blocks/chiseled_sulfur_dd"
+    },
+    "potent_sulfur": {
+      "textures": "textures/blocks/potent_sulfur_dd"
+    },
+    "cinnabar": {
+      "textures": [
+        {
+          "variations": [
+            {
+              "path": "textures/blocks/cinnabar_dd",
+              "weight": 100
+            },
+            {
+              "path": "textures/blocks/cinnabar2_dd",
+              "weight": 4
+            },
+            {
+              "path": "textures/blocks/cinnabar3_dd",
+              "weight": 4
+            }
+          ]
+        }
+      ]
+    },
+    "polished_cinnabar": {
+      "textures": "textures/blocks/polished_cinnabar_dd"
+    },
+    "cinnabar_bricks": {
+      "textures": "textures/blocks/cinnabar_bricks_dd"
+    },
+    "chiseled_cinnabar": {
+      "textures": "textures/blocks/chiseled_cinnabar_dd"
+    },
+    "sulfur_spike_base": {
+      "textures": [
+        "textures/blocks/sulfur_spike_down_base_dd",
+        "textures/blocks/sulfur_spike_up_base_dd"
+      ]
+    },
+    "sulfur_spike_tip": {
+      "textures": [
+        "textures/blocks/sulfur_spike_down_tip_dd",
+        "textures/blocks/sulfur_spike_up_tip_dd"
+      ]
+    },
+    "sulfur_spike_frustum": {
+      "textures": [
+        "textures/blocks/sulfur_spike_down_frustum_dd",
+        "textures/blocks/sulfur_spike_up_frustum_dd"
+      ]
+    },
+    "sulfur_spike_middle": {
+      "textures": [
+        "textures/blocks/sulfur_spike_down_middle_dd",
+        "textures/blocks/sulfur_spike_up_middle_dd"
+      ]
+    },
+    "sulfur_spike_merge": {
+      "textures": [
+        "textures/blocks/sulfur_spike_down_tip_merge_dd",
+        "textures/blocks/sulfur_spike_up_tip_merge_dd"
+      ]
+    },
+    "poplar_door_bottom": {
+      "textures": "textures/blocks/poplar_door_bottom_dd"
+    },
+    "poplar_door_top": {
+      "textures": "textures/blocks/poplar_door_top_dd"
+    },
+    "poplar_log_top": {
+      "textures": "textures/blocks/poplar_log_top_dd"
+    },
+    "poplar_trapdoor": {
+      "textures": "textures/blocks/poplar_trapdoor_dd"
+    },
+    "stripped_poplar_log_side": {
+      "textures": "textures/blocks/stripped_poplar_log_side_dd"
+    },
+    "stripped_poplar_log_top": {
+      "textures": "textures/blocks/stripped_poplar_log_top_dd"
+    },
+    "poplar_sapling": {
+      "textures": "textures/blocks/poplar_sapling_dd"
+    },
+    "orange_poplar_leaves": {
+      "textures": [
+        "textures/blocks/orange_poplar_leaves_dd",
+        "textures/blocks/orange_poplar_leaves_opaque_dd"
+      ]
+    },
+    "red_poplar_leaves": {
+      "textures": [
+        "textures/blocks/red_poplar_leaves_dd",
+        "textures/blocks/red_poplar_leaves_opaque_dd"
+      ]
+    },
+    "yellow_poplar_leaves": {
+      "textures": [
+        "textures/blocks/yellow_poplar_leaves_dd",
+        "textures/blocks/yellow_poplar_leaves_opaque_dd"
+      ]
+    },
+    "poplar_shelf": {
+      "textures": [
+        "textures/blocks/poplar_shelf_dd"
+      ]
+    },
+    "red_shrub": {
+      "textures": "textures/blocks/red_shrub_dd"
+    },
+    "red_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_red_dd"
+    },
+    "blue_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_blue_dd"
+    },
+    "orange_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_orange_dd"
+    },
+    "magenta_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_magenta_dd"
+    },
+    "light_blue_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_light_blue_dd"
+    },
+    "yellow_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_yellow_dd"
+    },
+    "lime_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_lime_dd"
+    },
+    "pink_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_pink_dd"
+    },
+    "light_gray_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_silver_dd"
+    },
+    "cyan_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_cyan_dd"
+    },
+    "purple_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_purple_dd"
+    },
+    "green_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_green_dd"
+    },
+    "brown_wool_stairs": {
+      "textures": "textures/blocks/wool_colored_brown_dd"
+    },
+    "light_gray_wool_slab": {
+      "textures": "textures/blocks/wool_colored_silver_dd"
+    },
+    "brown_wool_slab": {
+      "textures": "textures/blocks/wool_colored_brown_dd"
+    },
+    "red_wool_slab": {
+      "textures": "textures/blocks/wool_colored_red_dd"
+    },
+    "orange_wool_slab": {
+      "textures": "textures/blocks/wool_colored_orange_dd"
+    },
+    "yellow_wool_slab": {
+      "textures": "textures/blocks/wool_colored_yellow_dd"
+    },
+    "lime_wool_slab": {
+      "textures": "textures/blocks/wool_colored_lime_dd"
+    },
+    "green_wool_slab": {
+      "textures": "textures/blocks/wool_colored_green_dd"
+    },
+    "cyan_wool_slab": {
+      "textures": "textures/blocks/wool_colored_cyan_dd"
+    },
+    "light_blue_wool_slab": {
+      "textures": "textures/blocks/wool_colored_light_blue_dd"
+    },
+    "blue_wool_slab": {
+      "textures": "textures/blocks/wool_colored_blue_dd"
+    },
+    "purple_wool_slab": {
+      "textures": "textures/blocks/wool_colored_purple_dd"
+    },
+    "magenta_wool_slab": {
+      "textures": "textures/blocks/wool_colored_magenta_dd"
+    },
+    "pink_wool_slab": {
+      "textures": "textures/blocks/wool_colored_pink_dd"
+    },
+    "light_gray_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_silver_dd"
+    },
+    "brown_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_brown_dd"
+    },
+    "red_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_red_dd"
+    },
+    "orange_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_orange_dd"
+    },
+    "yellow_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_yellow_dd"
+    },
+    "lime_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_lime_dd"
+    },
+    "green_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_green_dd"
+    },
+    "cyan_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_cyan_dd"
+    },
+    "light_blue_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_light_blue_dd"
+    },
+    "blue_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_blue_dd"
+    },
+    "purple_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_purple_dd"
+    },
+    "magenta_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_magenta_dd"
+    },
+    "pink_wool_double_slab": {
+      "textures": "textures/blocks/wool_colored_pink_dd"
+    },
+    "shelf_mushroom_small": {
+      "textures": "textures/blocks/shelf_mushroom_small_dd"
+    },
+    "shelf_mushroom_large": {
+      "textures": "textures/blocks/shelf_mushroom_large_dd"
+    },
+    "straw_bed": {
+      "textures": "textures/blocks/straw_bed_dd"
+    }
+  }
 }

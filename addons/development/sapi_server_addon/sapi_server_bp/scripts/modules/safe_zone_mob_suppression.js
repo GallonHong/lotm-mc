@@ -170,14 +170,19 @@ export class SafeZoneMobSuppression {
 
 	static startWanderCleanup() {
 		system.runInterval(() => {
+			const scannedCells = new Set();
 			for (const player of world.getAllPlayers()) {
 				try {
 					const dim = player.dimension;
-					const pZone = Integration.resolveCurrentZone(dim.id, player.location);
+					const loc = player.location;
+					const cellKey = `${dim.id}:${Math.floor(loc.x / 16)}:${Math.floor(loc.z / 16)}`;
+					if (scannedCells.has(cellKey)) continue;
+					const pZone = Integration.resolveCurrentZone(dim.id, loc);
 					if (pZone.type !== "safe") continue;
+					scannedCells.add(cellKey);
 					const monsters = dim.getEntities({
-						location: player.location,
-						maxDistance: 36,
+						location: loc,
+						maxDistance: 24,
 						families: ["monster"],
 					});
 					for (const mob of monsters) {
@@ -191,7 +196,7 @@ export class SafeZoneMobSuppression {
 					}
 				} catch {}
 			}
-		}, 100);
+		}, 200);
 	}
 
 	static registerListeners() {

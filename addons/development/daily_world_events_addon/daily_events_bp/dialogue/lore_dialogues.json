@@ -1,0 +1,129 @@
+{
+ "format_version": "1.17",
+ "minecraft:npc_dialogue": {
+  "scenes": [
+   {
+    "scene_tag": "lore_101_main",
+    "npc_name": "快乐101 · 档案线人",
+    "text": "别站在风口发呆，幸存者。快乐 101 每天都有新消息传进来——想打听点什么？",
+    "buttons": [
+     { "name": "关于快乐 101", "commands": ["/dialogue open @s @initiator lore_101_city"] },
+     { "name": "关于都市传说", "commands": ["/dialogue open @s @initiator lore_101_backrooms"] },
+     { "name": "自动贩卖机的商品", "commands": ["/dialogue open @s @initiator lore_101_vending"] },
+     { "name": "关于街机城", "commands": ["/dialogue open @s @initiator lore_101_arcade"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_101_city",
+    "npc_name": "快乐101 · 档案线人",
+    "text": "这片营地是几支幸存商队联合清出来的安全区。周围有重重防线和禁武令，没有自然灾害，也没人敢在这儿动枪。\n\n想在废土活得久，记得先把这儿当成你的大本营，补给、修枪、寄卖都能在这儿解决。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_101_backrooms",
+    "npc_name": "快乐101 · 档案线人",
+    "text": "在市政府三楼，总有人听见奇怪的声音，然后再也没回来……",
+    "buttons": [
+     { "name": "继续追问细节", "commands": ["/dialogue open @s @initiator lore_101_backrooms_detail"] },
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_101_backrooms_detail",
+    "npc_name": "快乐101 · 档案线人",
+    "text": "逃出来的人语无伦次，只说墙面会变成潮湿发黄的旧壁纸，空气里有股甜腻的杏仁水味。\n\n真要撞进那个鬼地方，记得带上光谱面罩、杏仁水和闪光盾；遇到没有脸的家伙别掉以轻心，用枪清理掉细菌和笑魇还能捡到街机游戏券。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_101_vending",
+    "npc_name": "快乐101 · 档案线人",
+    "text": "广场旁边的自动贩卖机你试过没？别看外壳锈得厉害，里面卖的日用补给和基础弹药都是商队压过利润的，性价比比外头黑市高多了。\n\n赶着出门摸金或者跑图前，顺手投几个币比自己现搓划算得多。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_101_arcade",
+    "npc_name": "快乐101 · 档案线人",
+    "text": "说起来也邪门，没人知道街机城那批机子最早是从哪搞来的——有人说是灾变前地下仓库翻出来的，也有人发誓看见它们像后室的墙一样凭空冒出来。\n\n反正只要玩小游戏能吐出游戏券，能在商城里换到史诗危险品防护服和光谱面罩，管它什么来头呢。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
+    ]
+   },
+
+   {
+    "scene_tag": "lore_forest_main",
+    "npc_name": "秋日森林 · 老守林人",
+    "text": "林子里的雾又重了，外乡人。别在树影里走太深，有事就直说。",
+    "buttons": [
+     { "name": "关于秋日森林", "commands": ["/dialogue open @s @initiator lore_forest_lore"] },
+     { "name": "如果我有一块地就好了", "commands": ["/dialogue open @s @initiator lore_forest_land"] },
+     { "name": "林中异常与四季", "commands": ["/dialogue open @s @initiator lore_forest_seasons"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_forest_lore",
+    "npc_name": "秋日森林 · 老守林人",
+    "text": "灾变前这片林区是城里人周末露营的地方。后来第一波感染顺着公路蔓延进来，伐木队和游客没能全撤出去，林子里至今还留着抛锚的废车和旧营地。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_forest_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_forest_land",
+    "npc_name": "秋日森林 · 老守林人",
+    "text": "总睡在荒郊野外可不行，夜里雨一淋、冷风一吹，命都要掉半条。\n\n想安稳落脚，打开背包里的指南针，进「地皮 / 家园」系统就能圈一块属于自己的地。圈好后既能防外人乱拆乱拿，还能在指南针里设好 Home 传送点，随时传回家休整。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_forest_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_forest_seasons",
+    "npc_name": "秋日森林 · 老守林人",
+    "text": "别只防着树后的感染者——这片林子会跟着四季变天。赶上极寒夜或者酸雨天，没穿防寒防护装备千万别在外面硬扛。\n\n另外要是听见天上有动静，多半是突发事件或空投落林子里了，想去抢物资记得先看清周围有多少突变体。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_forest_main"] }
+    ]
+   },
+
+   {
+    "scene_tag": "lore_swamp_main",
+    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+    "text": "踩稳木板再迈步，沼泽底下的黑泥可不会把人吐出来。找我打听什么？",
+    "buttons": [
+     { "name": "关于茅斯沼泽", "commands": ["/dialogue open @s @initiator lore_swamp_lore"] },
+     { "name": "沼泽里的怪物", "commands": ["/dialogue open @s @initiator lore_swamp_combat"] },
+     { "name": "毒雾、水下与退路", "commands": ["/dialogue open @s @initiator lore_swamp_survival"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_swamp_lore",
+    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+    "text": "灾变前这儿是一片排水系统塌掉的工业湿地，化工厂和旧医院全沉在黑泥底下。毒水渗进地下水之后，树林烂透了，连虫子和感染者都泡出了怪病，空气里永远带着一股腐臭。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_swamp_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_swamp_combat",
+    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+    "text": "越往沼泽深处走，突变体的皮越厚。被一群怪围住别慌，先拿 G52 闪光盾右键定住它们几秒，再拉开距离点射。\n\n要是听见水底下有重物翻腾，八成是高危精英，弹药和护甲没凑齐前千万别硬闯。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_swamp_main"] }
+    ]
+   },
+   {
+    "scene_tag": "lore_swamp_survival",
+    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+    "text": "沼泽常年湿冷，真想潜进积水废墟或河道摸物资，最好凑齐一套史诗深海潜水服——水下呼吸、夜视、加速全都有。\n\n包里常备几瓶杏仁水，中毒、反胃或虚弱时喝一口就能净化回血。真在泥里迷了路，趁没被战斗锁死，赶紧掏指南针传回快乐 101 保命。",
+    "buttons": [
+     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_swamp_main"] }
+    ]
+   }
+  ]
+ }
+}

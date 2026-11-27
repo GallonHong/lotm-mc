@@ -17,6 +17,16 @@ export class PlotSafeZone {
      const plot = JSON.parse(raw);
      if (!plot?.ownerId || plot.chunkX !== cx || plot.chunkZ !== cz ||
          String(plot.dimension).replace("minecraft:", "") !== dim) continue;
+     if (plot.isGuildPlot && Number.isFinite(plot.minChunkX) && Number.isFinite(plot.maxChunkX) &&
+         Number.isFinite(plot.minChunkZ) && Number.isFinite(plot.maxChunkZ)) {
+      return {
+       dimension: dim,
+       minX: plot.minChunkX * 16 - 30,
+       maxX: plot.maxChunkX * 16 + 45,
+       minZ: plot.minChunkZ * 16 - 30,
+       maxZ: plot.maxChunkZ * 16 + 45
+      };
+     }
      return { dimension: dim, minX: cx * 16 - 30, maxX: cx * 16 + 45,
       minZ: cz * 16 - 30, maxZ: cz * 16 + 45 };
     } catch { /* Ignore malformed/unavailable claims. */ }

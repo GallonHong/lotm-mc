@@ -462,6 +462,7 @@ function replaceRandSMarkers(dimension, x, z, footprint, structureName, district
   }
  }
  // Clean up jigsaw / structure markers so none remain exposed on streets or walls
+ const cleanMinY = Math.max(4, structureY - 8);
  for (let cellX = 0; cellX < footprint.xCells; cellX++) {
   for (let cellZ = 0; cellZ < footprint.zCells; cellZ++) {
    const minX = x + cellX * CONFIG.districtCellSize;
@@ -470,9 +471,15 @@ function replaceRandSMarkers(dimension, x, z, footprint, structureName, district
    const maxZ = minZ + CONFIG.districtCellSize - 1;
    const maxY = structureY + Math.max(56, footprint.height + 2);
    try { dimension.runCommand(`fill ${minX} ${CONFIG.cityBaseY + 1} ${minZ} ${maxX} ${CONFIG.cityBaseY + 1} ${maxZ} minecraft:deepslate_tiles replace minecraft:jigsaw`); } catch {}
-   try { dimension.runCommand(`fill ${minX} ${CONFIG.cityBaseY + 2} ${minZ} ${maxX} ${maxY} ${maxZ} minecraft:air replace minecraft:jigsaw`); } catch {}
-   try { dimension.runCommand(`fill ${minX} ${structureY} ${minZ} ${maxX} ${maxY} ${maxZ} minecraft:air replace minecraft:structure_block`); } catch {}
-   try { dimension.runCommand(`fill ${minX} ${structureY} ${minZ} ${maxX} ${maxY} ${maxZ} daily:loot_crate_common replace minecraft:mob_spawner`); } catch {}
+   for (let y0 = cleanMinY; y0 <= maxY; y0 += 64) {
+    const y1 = Math.min(maxY, y0 + 63);
+    const airMinY = Math.max(CONFIG.cityBaseY + 2, y0);
+    if (airMinY <= y1) {
+     try { dimension.runCommand(`fill ${minX} ${airMinY} ${minZ} ${maxX} ${y1} ${maxZ} minecraft:air replace minecraft:jigsaw`); } catch {}
+    }
+    try { dimension.runCommand(`fill ${minX} ${y0} ${minZ} ${maxX} ${y1} ${maxZ} minecraft:air replace minecraft:structure_block`); } catch {}
+    try { dimension.runCommand(`fill ${minX} ${y0} ${minZ} ${maxX} ${y1} ${maxZ} daily:loot_crate_common replace minecraft:mob_spawner`); } catch {}
+   }
   }
  }
  // Lightweight Overgrown touch (2 blocks per structure, zero runtime overhead)
@@ -482,19 +489,6 @@ function replaceRandSMarkers(dimension, x, z, footprint, structureName, district
   const topBlock = dimension.getBlock({ x: ox, y: CONFIG.cityBaseY + 1, z: oz });
   if (topBlock && topBlock.typeId === "minecraft:air") topBlock.setType("minecraft:moss_carpet");
  } catch {}
- for (let cellX = 0; cellX < footprint.xCells; cellX++) {
-  for (let cellZ = 0; cellZ < footprint.zCells; cellZ++) {
-   const minX = x + cellX * CONFIG.districtCellSize;
-   const minZ = z + cellZ * CONFIG.districtCellSize;
-   const maxX = minX + CONFIG.districtCellSize - 1;
-   const maxZ = minZ + CONFIG.districtCellSize - 1;
-   const maxY = structureY + Math.max(25, footprint.height) + 1;
-   // A future RandS asset may add an unlisted marker. Convert it to an
-   // inert chest instead of leaving an active vanilla spawner behind.
-   try { dimension.runCommand(`fill ${minX} ${structureY} ${minZ} ${maxX} ${maxY} ${maxZ} minecraft:chest replace minecraft:mob_spawner`); } catch {}
-   try { dimension.runCommand(`fill ${minX} ${structureY} ${minZ} ${maxX} ${maxY} ${maxZ} minecraft:air replace minecraft:jigsaw`); } catch {}
-  }
- }
 }
 
 async function repairDistrictRoadCross(dimension, gridOriginX, gridOriginZ) {
@@ -853,15 +847,24 @@ async function buildExtractionMarker(dimension, point) {
  const x = Math.floor(point.x), z = Math.floor(point.z);
  const floorY = CONFIG.cityBaseY + 1;
  const markerY = floorY + 1;
- await dimension.runCommand(`fill ${x - 3} ${markerY} ${z - 3} ${x + 3} ${markerY + 8} ${z + 3} minecraft:air`);
- await dimension.runCommand(`fill ${x - 3} ${floorY} ${z - 3} ${x + 3} ${floorY} ${z + 3} minecraft:black_concrete`);
- await dimension.runCommand(`fill ${x - 2} ${floorY} ${z - 2} ${x + 2} ${floorY} ${z + 2} minecraft:lime_concrete`);
- await dimension.runCommand(`fill ${x - 1} ${floorY} ${z - 1} ${x + 1} ${floorY} ${z + 1} minecraft:iron_block`);
- await dimension.runCommand(`setblock ${x} ${markerY} ${z} minecraft:beacon`);
- for (const [lightX, lightZ] of [[x - 3, z - 3], [x + 3, z - 3], [x - 3, z + 3], [x + 3, z + 3]]) {
-  await dimension.runCommand(`setblock ${lightX} ${markerY} ${lightZ} minecraft:sea_lantern`);
+ for (let wait = 0; wait < 20; wait++) {
+  if (dimension.getBlock({ x, y: markerY, z })) break;
+  await waitTicks(1);
  }
- const marker = dimension.getBlock({ x, y: markerY, z });
+ dimension.runCommand(`fill ${x - 3} ${markerY} ${z - 3} ${x + 3} ${markerY + 8} ${z + 3} minecraft:air`);
+ dimension.runCommand(`fill ${x - 3} ${floorY} ${z - 3} ${x + 3} ${floorY} ${z + 3} minecraft:black_concrete`);
+ dimension.runCommand(`fill ${x - 2} ${floorY} ${z - 2} ${x + 2} ${floorY} ${z + 2} minecraft:lime_concrete`);
+ dimension.runCommand(`fill ${x - 1} ${floorY} ${z - 1} ${x + 1} ${floorY} ${z + 1} minecraft:iron_block`);
+ dimension.runCommand(`setblock ${x} ${markerY} ${z} minecraft:beacon`);
+ for (const [lightX, lightZ] of [[x - 3, z - 3], [x + 3, z - 3], [x - 3, z + 3], [x + 3, z + 3]]) {
+  dimension.runCommand(`setblock ${lightX} ${markerY} ${lightZ} minecraft:sea_lantern`);
+ }
+ await waitTicks(1);
+ let marker = dimension.getBlock({ x, y: markerY, z });
+ if (marker && marker.typeId !== "minecraft:beacon") {
+  try { marker.setType("minecraft:beacon"); } catch {}
+  marker = dimension.getBlock({ x, y: markerY, z });
+ }
  if (marker?.typeId !== "minecraft:beacon") throw new Error(`verification expected beacon, got ${marker?.typeId || "missing block"}`);
 }
 
@@ -1678,10 +1681,54 @@ system.runInterval(() => {
 
 system.runInterval(enforceKeepInventory, 200);
 
+const spawnerScanState = new Map();
+
+function pickProbabilisticCrateBlock() {
+ const r = Math.random();
+ if (r < 0.25) return "minecraft:air";
+ if (r < 0.70) return CRATE_BLOCK_BY_TIER.common;
+ if (r < 0.88) return CRATE_BLOCK_BY_TIER.rare;
+ if (r < 0.97) return CRATE_BLOCK_BY_TIER.epic;
+ return CRATE_BLOCK_BY_TIER.legendary;
+}
+
+function scanNearbySpawnersStep(player) {
+ if (!player?.isValid || player.dimension?.id !== CONFIG.dimensionId) return;
+ const loc = player.location;
+ const px = Math.floor(loc.x), py = Math.floor(loc.y), pz = Math.floor(loc.z);
+ let state = spawnerScanState.get(player.id);
+ if (!state) {
+  state = { x: px, y: py, z: pz, dy: -2, active: true };
+  spawnerScanState.set(player.id, state);
+ } else if (!state.active) {
+  const distSq = (px - state.x) ** 2 + (py - state.y) ** 2 + (pz - state.z) ** 2;
+  if (distSq < 36) return;
+  state.x = px; state.y = py; state.z = pz; state.dy = -2; state.active = true;
+ }
+ const dim = player.dimension;
+ const y = state.y + state.dy;
+ if (y >= 4 && y <= 319) {
+  for (let dx = -6; dx <= 6; dx++) {
+   for (let dz = -6; dz <= 6; dz++) {
+    let block;
+    try { block = dim.getBlock({ x: state.x + dx, y, z: state.z + dz }); } catch { continue; }
+    if (block?.typeId === "minecraft:mob_spawner") {
+     try { block.setType(pickProbabilisticCrateBlock()); } catch {}
+    }
+   }
+  }
+ }
+ state.dy++;
+ if (state.dy > 4) state.active = false;
+}
+
 system.runInterval(() => {
  const players = world.getAllPlayers().filter(player => !pvpParticipant(player) && player.dimension.id === CONFIG.dimensionId);
  if (players.length) cleanupVanillaHostiles(players[0].dimension);
- for (const player of players) try { spawnExtractionMob(player); } catch {}
+ for (const player of players) {
+  try { scanNearbySpawnersStep(player); } catch {}
+  try { spawnExtractionMob(player); } catch {}
+ }
 }, CONFIG.hostileSpawnIntervalTicks);
 
 system.runInterval(() => {

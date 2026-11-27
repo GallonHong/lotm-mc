@@ -8,6 +8,8 @@ export const LOTTERY_RARITIES = Object.freeze({
 
 export const LEGENDARY_FEATURED_CANDIDATES = Object.freeze([
  { key: "legendary_mp7", id: "test_gun:blueprint_mp7", amount: 1, name: "§6HK MP7 暴走狂潮核心设计图", rarity: "legendary" },
+ { key: "legendary_m134", id: "test_gun:blueprint_m134", amount: 1, name: "§6M134「火神加特林」设计图 [传说]", rarity: "legendary" },
+ { key: "legendary_javelin", id: "test_gun:blueprint_javelin", amount: 1, name: "§6Javelin「标枪导弹」设计图 [传说]", rarity: "legendary" },
  { key: "legendary_mgl", id: "test_gun:blueprint_mgl", amount: 1, name: "§6MGL 自动榴弹炮核心设计图", rarity: "legendary" },
  { key: "legendary_arc", id: "test_gun:blueprint_arc", amount: 1, name: "§6特斯拉高能电弧风暴核心图纸", rarity: "legendary" },
  { key: "legendary_jetpack", id: "test_gun:blueprint_jetpack", amount: 1, name: "§6战术离子喷气背包结构图", rarity: "legendary" },
@@ -18,6 +20,7 @@ const LIMITED_EPIC_BLUEPRINTS = [
  { key: "epic_pkm", id: "test_gun:blueprint_pkm", amount: 1, name: "§5PKM 烈焰重机枪设计图", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_usas12", id: "test_gun:blueprint_usas12", amount: 1, name: "§5USAS-12 嗜血狂潮设计图", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_m1014_ward", id: "test_gun:blueprint_m1014_ward", amount: 1, name: "§5M1014 泰坦壁垒设计图", weight: 1, rarity: "epic", isPityTarget: true },
+ { key: "epic_mp7_new", id: "test_gun:blueprint_mp7_epic", amount: 1, name: "§5MP7「潜行突击」设计图 [史诗]", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_flash_shield", id: "test_gun:blueprint_flash_shield", amount: 1, name: "§5G52 战术闪光盾图纸", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_titan", id: "test_gun:blueprint_titan_chest", amount: 1, name: "§5泰坦动力外骨骼装甲蓝图", weight: 1, rarity: "epic", isPityTarget: true },
 ];
@@ -140,15 +143,15 @@ export const LIEGUI_LOTTERY_POOL = Object.freeze({
  ],
 });
 
-// 百战沿用裂轨的独立传说奖池规则，不改变已有奖池或 UP 候选。
+// 百战升级为神话限定奖池。
 export const BAIZHAN_LOTTERY_POOL = Object.freeze({
  ...LIEGUI_LOTTERY_POOL,
  id: "legendary_baizhan",
- name: "§6限定军备箱·百战",
- description: "百战传说蓝图仅限本池抽奖获得，基础概率 2%；最多 30 抽必出，抽中后保底重置。",
+ name: "§l§c神话军备箱·百战",
+ description: "百战神话蓝图仅限本池抽奖获得，基础概率 2%；最多 30 抽必出，抽中后保底重置。",
  pityPrizeKey: "legendary_baizhan_blueprint",
  items: [
-  { key: "legendary_baizhan_blueprint", id: "test_gun:blueprint_baizhan", amount: 1, name: "§6百战设计图 [传说]", weight: 2, rarity: "legendary", isPityTarget: true },
+  { key: "legendary_baizhan_blueprint", id: "test_gun:blueprint_baizhan", amount: 1, name: "§c百战设计图 [神话]", weight: 2, rarity: "mythic", isPityTarget: true },
   ...LIEGUI_LOTTERY_POOL.items.filter(item => item.key !== LIEGUI_LOTTERY_POOL.pityPrizeKey),
  ],
 });
@@ -503,6 +506,18 @@ export const LEGENDARY_PRESET_POOLS = Object.freeze([
   "单目标典藏无人机池（深渊主宰）；第 30 抽必出。",
   DRONE_LEGENDARY_LIMITED_POOL.items.filter(i => i.rarity !== "legendary"),
   []
+ ),
+ makeLegSinglePool(
+  "preset_leg_m134", "§6传说限定·M134 火神加特林", "textures/items/vep_m134",
+  "200发重型弹链！主动技能强化后50发子弹 100%暴击 + 10%吸血 + 20%伤害，30抽必出！",
+  [{ key: "leg_m134", id: "test_gun:blueprint_m134", amount: 1, name: "§6M134「火神加特林」设计图 [传说]" }],
+  "单目标传说池（M134 火神加特林）；第 30 抽必出。"
+ ),
+ makeLegSinglePool(
+  "preset_leg_javelin", "§6传说限定·Javelin 标枪导弹", "textures/items/vep_javelin",
+  "潜行锁定自瞄！高爆穿甲追踪导弹（不破坏地形），30抽必出！",
+  [{ key: "leg_javelin", id: "test_gun:blueprint_javelin", amount: 1, name: "§6Javelin「标枪导弹」设计图 [传说]" }],
+  "单目标传说池（Javelin 标枪导弹）；第 30 抽必出。"
  ),
 ]);
 

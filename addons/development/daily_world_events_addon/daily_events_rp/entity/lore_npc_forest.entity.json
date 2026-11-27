@@ -1,0 +1,13 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": { "description": {
+  "identifier": "daily:lore_npc_forest",
+  "materials": { "default": "entity_alphatest" },
+  "textures": { "default": "textures/entity/lore_npc_forest" },
+  "geometry": { "default": "geometry.humanoid.custom" },
+  "animations": { "base": "animation.humanoid.base_pose", "look": "animation.humanoid.look_at_target.default" },
+  "scripts": { "animate": ["base", "look"] },
+  "render_controllers": ["controller.render.default"],
+  "spawn_egg": { "base_color": "#2D6A4F", "overlay_color": "#D8A444" }
+ } }
+}
