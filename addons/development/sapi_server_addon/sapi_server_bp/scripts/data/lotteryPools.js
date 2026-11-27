@@ -230,3 +230,287 @@ export const DRONE_LEGENDARY_LIMITED_POOL = Object.freeze({
   { id: "daily:mythic_supply_key", amount: 2, name: "§d神话补给密钥 x2", weight: 3, rarity: "epic" }
  ]
 });
+
+const FILLERS_HEAVY_GUN = [
+ { id: "test_gun:part_heavy_barrel", amount: 1, name: "重型加固合金枪管", weight: 3, rarity: "rare" },
+ { id: "test_gun:part_drum_mag", amount: 1, name: "大容量弹鼓", weight: 4, rarity: "rare" },
+ { id: "test_gun:ammo_rifle", amount: 48, name: "步枪弹药 x48", weight: 7, rarity: "common" },
+ { id: "test_gun:ammo_50cal", amount: 16, name: ".50 重型弹药 x16", weight: 5, rarity: "rare" },
+ { id: "test_gun:part_barrel", amount: 2, name: "枪管 x2", weight: 6, rarity: "common" },
+ { id: "test_gun:part_receiver", amount: 2, name: "机匣 x2", weight: 6, rarity: "common" },
+ { id: "minecraft:iron_ingot", amount: 16, name: "铁锭 x16", weight: 5, rarity: "common" },
+ { id: "minecraft:diamond", amount: 3, name: "钻石 x3", weight: 4, rarity: "rare" },
+];
+
+const FILLERS_SHOTGUN = [
+ { id: "test_gun:ammo_shotgun", amount: 24, name: "霰弹药包 x24", weight: 7, rarity: "common" },
+ { id: "test_gun:part_drum_mag", amount: 1, name: "连发弹鼓", weight: 4, rarity: "rare" },
+ { id: "test_gun:part_barrel", amount: 2, name: "加厚枪管 x2", weight: 6, rarity: "common" },
+ { id: "test_gun:part_stock", amount: 2, name: "防震枪托 x2", weight: 6, rarity: "common" },
+ { id: "test_gun:part_kevlar_sheet", amount: 2, name: "军规凯夫拉 x2", weight: 4, rarity: "rare" },
+ { id: "minecraft:golden_apple", amount: 2, name: "金苹果 x2", weight: 4, rarity: "rare" },
+ { id: "minecraft:emerald", amount: 6, name: "绿宝石 x6", weight: 5, rarity: "rare" },
+];
+
+const FILLERS_SMG = [
+ { id: "test_gun:ammo_45acp", amount: 64, name: "冲锋枪弹药 x64", weight: 7, rarity: "common" },
+ { id: "test_gun:part_receiver", amount: 2, name: "精密机匣 x2", weight: 6, rarity: "common" },
+ { id: "test_gun:part_stock", amount: 2, name: "折叠枪托 x2", weight: 6, rarity: "common" },
+ { id: "test_gun:part_military_fcu", amount: 1, name: "军规火控芯片", weight: 3, rarity: "epic" },
+ { id: "test_gun:part_tungsten_bolt", amount: 1, name: "钨钢枪机", weight: 3, rarity: "epic" },
+ { id: "minecraft:emerald", amount: 8, name: "绿宝石 x8", weight: 5, rarity: "rare" },
+ { id: "minecraft:diamond", amount: 3, name: "钻石 x3", weight: 4, rarity: "rare" },
+];
+
+const FILLERS_ENERGY = [
+ { id: "test_gun:ammo_battery", amount: 24, name: "高能电池 x24", weight: 6, rarity: "rare" },
+ { id: "test_gun:high_pressure_fuel", amount: 6, name: "高压燃料罐 x6", weight: 5, rarity: "rare" },
+ { id: "test_gun:part_plasma_core", amount: 1, name: "特殊等离子核心", weight: 4, rarity: "rare" },
+ { id: "minecraft:blaze_rod", amount: 6, name: "烈焰棒 x6", weight: 5, rarity: "rare" },
+ { id: "minecraft:amethyst_shard", amount: 12, name: "紫水晶碎片 x12", weight: 6, rarity: "common" },
+ { id: "minecraft:obsidian", amount: 8, name: "黑曜石 x8", weight: 5, rarity: "common" },
+ { id: "minecraft:redstone", amount: 16, name: "红石 x16", weight: 6, rarity: "common" },
+];
+
+const FILLERS_SHIELD_ARMOR = [
+ { id: "test_gun:part_ceramic_plate", amount: 2, name: "复合陶瓷插板 x2", weight: 5, rarity: "rare" },
+ { id: "test_gun:part_kevlar_sheet", amount: 3, name: "军规凯夫拉 x3", weight: 5, rarity: "rare" },
+ { id: "test_gun:part_shield_frame", amount: 2, name: "防暴盾牌框架 x2", weight: 6, rarity: "common" },
+ { id: "minecraft:iron_block", amount: 2, name: "铁块 x2", weight: 5, rarity: "common" },
+ { id: "minecraft:netherite_scrap", amount: 1, name: "下界合金碎片", weight: 3, rarity: "epic" },
+ { id: "minecraft:golden_apple", amount: 2, name: "金苹果 x2", weight: 4, rarity: "rare" },
+ { id: "minecraft:diamond", amount: 4, name: "钻石 x4", weight: 4, rarity: "rare" },
+];
+
+const PRESET_COMMON_FILLERS = FILLERS_HEAVY_GUN;
+
+function makeEpicSinglePool(id, name, icon, adCopy, targetItem, fillers = FILLERS_HEAVY_GUN) {
+ return {
+  id,
+  presetCategory: "epic",
+  name,
+  icon,
+  adCopy,
+  description: `单目标史诗限定池（${targetItem.name.replace(/§./g, "")}）；第 20 抽必出。`,
+  singleCost: 1200,
+  tenCost: 12000,
+  pityThreshold: 20,
+  pityMode: "random_target",
+  items: [{ ...targetItem, weight: 2, rarity: "epic", isPityTarget: true }, ...fillers],
+ };
+}
+
+function makeLegSinglePool(id, name, icon, adCopy, targetItems, desc, extraFillers = [], baseFillers = FILLERS_HEAVY_GUN) {
+ return {
+  id,
+  presetCategory: "legendary",
+  name,
+  icon,
+  adCopy,
+  description: desc,
+  singleCost: 2000,
+  tenCost: 20000,
+  pityThreshold: 30,
+  pityMode: "random_target",
+  items: [
+   ...targetItems.map(t => ({ ...t, weight: 2, rarity: "legendary", isPityTarget: true })),
+   ...extraFillers,
+   ...baseFillers,
+  ],
+ };
+}
+
+/** 史诗预设奖池（一武器/一装备一个奖池，仅含非副本产出的 Epic 物品，一次只开放一个） */
+export const EPIC_PRESET_POOLS = Object.freeze([
+ makeEpicSinglePool(
+  "preset_epic_pkm", "§5史诗限定·PKM 烈焰重机枪", "textures/items/amethyst_shard",
+  "101商会重火力配给！PKM 烈焰重机枪史诗蓝图独立卡池限时开放，20抽必得！",
+  { key: "epic_pkm", id: "test_gun:blueprint_pkm", amount: 1, name: "§5PKM 烈焰重机枪设计图 [史诗]" },
+  FILLERS_HEAVY_GUN
+ ),
+ makeEpicSinglePool(
+  "preset_epic_usas12", "§5史诗限定·USAS-12 嗜血狂潮", "textures/items/amethyst_shard",
+  "近战清潮神器！USAS-12 嗜血狂潮全自动霰弹史诗蓝图独立卡池开放，20抽必得！",
+  { key: "epic_usas12", id: "test_gun:blueprint_usas12", amount: 1, name: "§5USAS-12 嗜血狂潮设计图 [史诗]" },
+  FILLERS_SHOTGUN
+ ),
+ makeEpicSinglePool(
+  "preset_epic_m1014_ward", "§5史诗限定·M1014 泰坦壁垒", "textures/items/amethyst_shard",
+  "重装护甲联动增伤！M1014 泰坦壁垒史诗蓝图限时开放，20抽必得！",
+  { key: "epic_m1014_ward", id: "test_gun:blueprint_m1014_ward", amount: 1, name: "§5M1014 泰坦壁垒设计图 [史诗]" },
+  FILLERS_SHOTGUN
+ ),
+ makeEpicSinglePool(
+  "preset_epic_flamethrower", "§5史诗限定·喷火器「热蚀」", "textures/items/blaze_rod",
+  "地下通道清剿利器！喷火器「热蚀」史诗蓝图独立卡池限时开启，20抽必得！",
+  { key: "epic_flamethrower", id: "test_gun:blueprint_flamethrower", amount: 1, name: "§5喷火器「热蚀」蓝图 [史诗]" },
+  FILLERS_ENERGY
+ ),
+ makeEpicSinglePool(
+  "preset_epic_flash_shield", "§5史诗限定·G52 战术闪光盾", "textures/items/iron_ingot",
+  "突击破点必备！G52 战术闪光盾史诗图纸独立卡池限时开放，20抽必得！",
+  { key: "epic_flash_shield", id: "test_gun:blueprint_flash_shield", amount: 1, name: "§5G52 战术闪光盾图纸 [史诗]" },
+  FILLERS_SHIELD_ARMOR
+ ),
+ makeEpicSinglePool(
+  "preset_epic_riot_shield", "§5史诗限定·战术反甲防暴盾", "textures/items/iron_ingot",
+  "前排坚盾配给！战术反甲防暴盾史诗结构图限时开放，20抽必得！",
+  { key: "epic_riot_shield", id: "test_gun:blueprint_riot_shield", amount: 1, name: "§5战术反甲防暴盾结构图 [史诗]" },
+  FILLERS_SHIELD_ARMOR
+ ),
+ makeEpicSinglePool(
+  "preset_epic_titan", "§5史诗限定·泰坦动力外骨骼", "textures/items/iron_chestplate",
+  "动力防护升级！泰坦动力外骨骼装甲史诗蓝图独立卡池限时开放，20抽必得！",
+  { key: "epic_titan", id: "test_gun:blueprint_titan_chest", amount: 1, name: "§5泰坦动力外骨骼装甲蓝图 [史诗]" },
+  FILLERS_SHIELD_ARMOR
+ ),
+ {
+  id: "preset_epic_armor_tac",
+  presetCategory: "epic",
+  name: "§5史诗限定·特战夜视护甲套",
+  icon: "textures/items/iron_chestplate",
+  adCopy: "特战夜视与战术背心！MICH 2000、AirFrame 夜视盔与 JPC 2.0 史诗蓝图限时开放，20抽保底！",
+  description: "非副本产出 Epic 特战护甲蓝图；第 20 抽必出其中之一。",
+  singleCost: 1200,
+  tenCost: 12000,
+  pityThreshold: 20,
+  pityMode: "random_target",
+  items: [
+   { key: "epic_mch_fc", id: "test_gun:blueprint_armor_mch_fc", amount: 1, name: "§5MICH 2000 防弹面罩头盔图纸 [史诗]", weight: 1, rarity: "epic", isPityTarget: true },
+   { key: "epic_ca_pvs31", id: "test_gun:blueprint_armor_ca_pvs31", amount: 1, name: "§5Crye AirFrame 双目夜视盔图纸 [史诗]", weight: 1, rarity: "epic", isPityTarget: true },
+   { key: "epic_jpc_2", id: "test_gun:blueprint_armor_jpc_2", amount: 1, name: "§5Crye JPC 2.0 战术背心图纸 [史诗]", weight: 1, rarity: "epic", isPityTarget: true },
+   ...FILLERS_SHIELD_ARMOR,
+  ],
+ },
+ makeEpicSinglePool(
+  "preset_epic_drone_guardian", "§5高级无人机·守护天使", "textures/drones/items/healing_drone",
+  "战地医疗伴飞！高级无人机「守护天使」蓝图独立卡池开放，20抽必得！",
+  { key: "epic_guardian_angel", id: "ab_dr:blueprint_guardian_angel", amount: 1, name: "§5「守护天使」特战医疗机蓝图 [高级]" },
+  DRONE_EPIC_LIMITED_POOL.items.filter(i => i.rarity !== "epic")
+ ),
+ makeEpicSinglePool(
+  "preset_epic_drone_destroyer", "§5高级无人机·毁灭者", "textures/drones/items/crossbow_drone",
+  "重装火力僚机！高级无人机「毁灭者」蓝图独立卡池开放，20抽必得！",
+  { key: "epic_destroyer", id: "ab_dr:blueprint_destroyer", amount: 1, name: "§5「毁灭者」重装突击机蓝图 [高级]" },
+  DRONE_EPIC_LIMITED_POOL.items.filter(i => i.rarity !== "epic")
+ ),
+ makeEpicSinglePool(
+  "preset_epic_drone_reaper", "§5高级无人机·死神", "textures/drones/items/poison_drone",
+  "腐蚀自爆支援！高级无人机「死神」蓝图独立卡池开放，20抽必得！",
+  { key: "epic_reaper", id: "ab_dr:blueprint_reaper", amount: 1, name: "§5「死神」腐蚀自爆机蓝图 [高级]" },
+  DRONE_EPIC_LIMITED_POOL.items.filter(i => i.rarity !== "epic")
+ ),
+]);
+
+/** 传说预设奖池（一武器/一装备一个奖池，严格排除特斯拉与 MGL，一次只开放一个） */
+export const LEGENDARY_PRESET_POOLS = Object.freeze([
+ makeLegSinglePool(
+  "preset_leg_mp7", "§6传说限定·HK MP7 暴走狂潮", "textures/items/nether_star",
+  "极速狂潮冲锋！HK MP7 暴走狂潮传说蓝图独立卡池限时开启，30抽必出！",
+  [{ key: "leg_mp7", id: "test_gun:blueprint_mp7", amount: 1, name: "§6HK MP7 暴走狂潮核心设计图 [传说]" }],
+  "单目标传说池（HK MP7）；第 30 抽必出。",
+  [{ id: "test_gun:part_tungsten_bolt", amount: 2, name: "钨钢枪机 x2", weight: 4, rarity: "epic" }],
+  FILLERS_SMG
+ ),
+ makeLegSinglePool(
+  "preset_leg_commander", "§6传说限定·AK-47 战术指挥官", "textures/items/nether_star",
+  "战场统帅降临！AK-47 战术指挥官传说蓝图独立卡池限时开启，30抽必出！",
+  [{ key: "leg_commander", id: "test_gun:blueprint_ak47_commander", amount: 1, name: "§6AK-47 战术指挥官设计图 [传说]" }],
+  "单目标传说池（AK-47 指挥官）；第 30 抽必出。",
+  [{ id: "test_gun:part_military_fcu", amount: 2, name: "军规火控芯片 x2", weight: 4, rarity: "epic" }],
+  FILLERS_HEAVY_GUN
+ ),
+ makeLegSinglePool(
+  "preset_leg_liegui", "§6传说限定·裂轨 电磁重炮", "textures/items/nether_star",
+  "高能电磁破甲！裂轨电磁重炮传说蓝图独立卡池限时开启，30抽必出！",
+  [{ key: "leg_liegui", id: "test_gun:blueprint_liegui", amount: 1, name: "§6裂轨 电磁重炮设计图 [传说]" }],
+  "单目标传说池（裂轨）；第 30 抽必出。",
+  [{ id: "test_gun:part_plasma_core", amount: 2, name: "特殊等离子核心 x2", weight: 4, rarity: "epic" }],
+  FILLERS_ENERGY
+ ),
+ makeLegSinglePool(
+  "preset_leg_baizhan", "§6传说限定·百战 重机枪", "textures/items/nether_star",
+  "百发狂风压制！百战传说重机枪独立卡池限时开启，30抽必出！",
+  [{ key: "leg_baizhan", id: "test_gun:blueprint_baizhan", amount: 1, name: "§6百战 重机枪设计图 [传说]" }],
+  "单目标传说池（百战）；第 30 抽必出。",
+  [{ id: "test_gun:part_heavy_barrel", amount: 2, name: "重型合金枪管 x2", weight: 4, rarity: "epic" }],
+  FILLERS_HEAVY_GUN
+ ),
+ makeLegSinglePool(
+  "preset_leg_dbss", "§6传说限定·DBSS 裁决者", "textures/items/nether_star",
+  "双管毁灭风暴！DBSS 裁决者传说霰弹蓝图独立卡池限时开启，30抽必出！",
+  [{ key: "leg_dbss", id: "test_gun:blueprint_dbss", amount: 1, name: "§6DBSS 裁决者设计图 [传说]" }],
+  "单目标传说池（DBSS 裁决者）；第 30 抽必出。",
+  [{ id: "test_gun:ammo_shotgun", amount: 32, name: "霰弹药包 x32", weight: 4, rarity: "epic" }],
+  FILLERS_SHOTGUN
+ ),
+ makeLegSinglePool(
+  "preset_leg_jetpack", "§6传说限定·战术离子喷气背包", "textures/items/nether_star",
+  "立体机动制空！战术离子喷气背包传说蓝图独立卡池限时开启，30抽必出！",
+  [{ key: "leg_jetpack", id: "test_gun:blueprint_jetpack", amount: 1, name: "§6战术离子喷气背包结构图 [传说]" }],
+  "单目标传说池（离子喷气背包）；第 30 抽必出。",
+  [],
+  FILLERS_ENERGY
+ ),
+ makeLegSinglePool(
+  "preset_leg_hg2", "§6传说限定·军用科技 HG2 重甲", "textures/items/diamond_chestplate",
+  "绝对防御降临！军用科技 HG2 全身重甲传说蓝图独立卡池开启，30抽必出！",
+  [{ key: "leg_hg2", id: "test_gun:blueprint_armor_mlt_hg2", amount: 1, name: "§6军用科技 HG2 全身重甲图纸 [传说]" }],
+  "单目标传说池（HG2 重甲）；第 30 抽必出。",
+  [],
+  FILLERS_SHIELD_ARMOR
+ ),
+ makeLegSinglePool(
+  "preset_leg_killa", "§6传说限定·6B13「基拉」防弹衣", "textures/items/diamond_chestplate",
+  "突击重甲配给！6B13「基拉」突击防弹衣传说蓝图独立卡池开启，30抽必出！",
+  [{ key: "leg_killa", id: "test_gun:blueprint_armor_killa_6b13", amount: 1, name: "§66B13「基拉」突击防弹衣图纸 [传说]" }],
+  "单目标传说池（6B13 基拉）；第 30 抽必出。",
+  [],
+  FILLERS_SHIELD_ARMOR
+ ),
+ makeLegSinglePool(
+  "preset_leg_gpnvg", "§6传说限定·Ops-Core 四目夜视盔", "textures/items/diamond_helmet",
+  "夜间全域视野！Ops-Core 四目全景夜视盔传说蓝图独立卡池开启，30抽必出！",
+  [{ key: "leg_gpnvg", id: "test_gun:blueprint_armor_ocf_gpnvg18", amount: 1, name: "§6Ops-Core FAST 四目全景夜视盔图纸 [传说]" }],
+  "单目标传说池（四目夜视盔）；第 30 抽必出。",
+  [],
+  FILLERS_SHIELD_ARMOR
+ ),
+ makeLegSinglePool(
+  "preset_leg_fortress", "§6传说限定·堡垒重型防暴套装", "textures/items/diamond_chestplate",
+  "重装堡垒防线！堡垒重型防暴护甲套装传说蓝图限时开启，30抽必出！",
+  [
+   { key: "leg_mob_chest", id: "test_gun:blueprint_armor_mob_chest", amount: 1, name: "§6堡垒重型防暴护甲设计图 [传说]" },
+   { key: "leg_mob_pants", id: "test_gun:blueprint_armor_mob_pants", amount: 1, name: "§6堡垒重型防暴腿甲设计图 [传说]" },
+   { key: "leg_mob_mask", id: "test_gun:blueprint_armor_mob_mask", amount: 1, name: "§6堡垒重装全覆式头盔设计图 [传说]" },
+  ],
+  "堡垒重型防暴套装传说池；第 30 抽必出。",
+  [],
+  FILLERS_SHIELD_ARMOR
+ ),
+ makeLegSinglePool(
+  "preset_leg_drone_aurora", "§6典藏无人机·极光天灾", "textures/drones/items/laser_drone",
+  "典藏母机巡航！极光天灾典藏无人机蓝图独立卡池限时开启，30抽必出！",
+  [{ key: "drone_aurora", id: "ab_dr:blueprint_aurora", amount: 1, name: "§6「极光天灾」典藏战术母机蓝图 [典藏]" }],
+  "单目标典藏无人机池（极光天灾）；第 30 抽必出。",
+  DRONE_LEGENDARY_LIMITED_POOL.items.filter(i => i.rarity !== "legendary"),
+  []
+ ),
+ makeLegSinglePool(
+  "preset_leg_drone_abyssal", "§6典藏无人机·深渊主宰", "textures/drones/items/laser_drone",
+  "深渊矩阵降临！深渊主宰典藏无人机蓝图独立卡池限时开启，30抽必出！",
+  [{ key: "drone_abyssal", id: "ab_dr:blueprint_abyssal", amount: 1, name: "§6「深渊主宰」典藏战术矩阵蓝图 [典藏]" }],
+  "单目标典藏无人机池（深渊主宰）；第 30 抽必出。",
+  DRONE_LEGENDARY_LIMITED_POOL.items.filter(i => i.rarity !== "legendary"),
+  []
+ ),
+]);
+
+/** 神话限定奖池（章鱼博士，由管理员手动开启/关闭） */
+export const MYTHIC_PRESET_POOL = Object.freeze({
+ ...OCTO_MYTHIC_LOTTERY_POOL,
+ id: "preset_mythic_octo",
+ presetCategory: "mythic",
+ name: "§l§c神话限定·章鱼博士深渊机械",
+ adCopy: "【全服通告·神话降临】章鱼博士四臂机械外骨骼神话限定卡池已由管理员手动开启！40抽必出唯一神话蓝图！",
+});

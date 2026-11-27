@@ -282,6 +282,27 @@ export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.ent
   "rarity": "mythic",
   "healthBonus": 60,
   "firearmReduction": 0.30
+ },
+ "apoc_island:diving_helmet": {
+  "slot": "Head",
+  "rarity": "epic",
+  "healthBonus": 16
+ },
+ "apoc_island:diving_chestplate": {
+  "slot": "Chest",
+  "rarity": "epic",
+  "healthBonus": 32,
+  "firearmReduction": 0.2
+ },
+ "apoc_island:diving_leggings": {
+  "slot": "Legs",
+  "rarity": "epic",
+  "healthBonus": 20
+ },
+ "apoc_island:diving_boots": {
+  "slot": "Feet",
+  "rarity": "epic",
+  "healthBonus": 16
  }
 }).map(([id, profile]) => [id, Object.freeze(profile)])));
 

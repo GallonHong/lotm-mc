@@ -25,22 +25,23 @@ export const BATTLE_PASS_CONFIG = {
     {
       id: "test_gun:blueprint_arc",
       name: "特斯拉电弧发射器蓝图",
-      icon: "textures/items/blueprints/blueprint_arc",
+      icon: "textures/items/arc_emitter",
       desc: "链式电弧群伤武器蓝图",
     },
     {
       id: "test_gun:blueprint_mgl",
       name: "MGL 榴弹发射器蓝图",
-      icon: "textures/items/blueprints/blueprint_mgl",
+      icon: "textures/items/blueprint_liegui",
       desc: "高爆连发榴弹发射器蓝图",
     },
   ],
   /** 满级后每 1000 EXP 溢出补给 */
   overflowReward: {
     name: "满级溢出补给",
-    currency: 300,
+    currency: 1500,
     items: [
-      { id: "daily:loot_crate_rare", amount: 1 },
+      { id: "minecraft:diamond", amount: 3 },
+      { id: "minecraft:golden_apple", amount: 2 },
       { id: "vol_arcade:core_ticket", amount: 5 },
     ],
   },
@@ -236,19 +237,19 @@ export const BATTLE_PASS_LEVELS = (() => {
     let reward;
     if (lv === 1) {
       reward = {
-        name: "启程补给箱",
-        icon: "textures/items/loot_crate_common",
-        currency: 300,
+        name: "启程物资",
+        icon: "textures/items/emerald",
+        currency: 2000,
         items: [
-          { id: "daily:loot_crate_common", amount: 1 },
+          { id: "minecraft:golden_apple", amount: 2 },
           { id: "test_gun:ammo_45acp", amount: 64 },
         ],
       };
     } else if (lv === 5) {
       reward = {
         name: "街机狂欢礼",
-        icon: "textures/items/core_ticket",
-        currency: 400,
+        icon: "textures/ui/gift_square",
+        currency: 2500,
         items: [
           { id: "vol_arcade:core_ticket", amount: 10 },
           { id: "test_gun:part_barrel", amount: 2 },
@@ -256,11 +257,11 @@ export const BATTLE_PASS_LEVELS = (() => {
       };
     } else if (lv === 10) {
       reward = {
-        name: "精良补给与零件",
-        icon: "textures/items/loot_crate_rare",
-        currency: 600,
+        name: "精良零件补给",
+        icon: "textures/items/iron_ingot",
+        currency: 3500,
         items: [
-          { id: "daily:loot_crate_rare", amount: 1 },
+          { id: "minecraft:diamond", amount: 4 },
           { id: "test_gun:part_receiver", amount: 2 },
           { id: "test_gun:part_stock", amount: 2 },
         ],
@@ -268,8 +269,8 @@ export const BATTLE_PASS_LEVELS = (() => {
     } else if (lv === 15) {
       reward = {
         name: "护甲与重型弹药",
-        icon: "textures/items/ammo_rifle",
-        currency: 600,
+        icon: "textures/ui/strength_effect",
+        currency: 4000,
         items: [
           { id: "test_gun:part_kevlar_sheet", amount: 4 },
           { id: "test_gun:ammo_rifle", amount: 64 },
@@ -279,16 +280,16 @@ export const BATTLE_PASS_LEVELS = (() => {
     } else if (lv === 20) {
       reward = {
         name: "普通/稀有无人机随机蓝图",
-        icon: "textures/items/blueprints/blueprint_camel",
-        currency: 800,
+        icon: "textures/drones/items/crossbow_drone",
+        currency: 5000,
         randomLowDroneBlueprint: true,
-        items: [{ id: "daily:loot_crate_rare", amount: 1 }],
+        items: [{ id: "minecraft:diamond", amount: 4 }],
       };
     } else if (lv === 25) {
       reward = {
         name: "进阶军备材料",
-        icon: "textures/items/loot_crate_rare",
-        currency: 800,
+        icon: "textures/items/gold_ingot",
+        currency: 6000,
         items: [
           { id: "test_gun:part_ceramic_plate", amount: 4 },
           { id: "test_gun:part_heavy_barrel", amount: 2 },
@@ -297,11 +298,11 @@ export const BATTLE_PASS_LEVELS = (() => {
       };
     } else if (lv === 30) {
       reward = {
-        name: "史诗战备礼盒",
-        icon: "textures/items/loot_crate_epic",
-        currency: 1000,
+        name: "史诗战备物资",
+        icon: "textures/items/nether_star",
+        currency: 8000,
         items: [
-          { id: "daily:loot_crate_epic", amount: 1 },
+          { id: "minecraft:diamond", amount: 6 },
           { id: "vol_arcade:core_ticket", amount: 15 },
           { id: "test_gun:part_military_fcu", amount: 2 },
         ],
@@ -309,8 +310,8 @@ export const BATTLE_PASS_LEVELS = (() => {
     } else if (lv === 35) {
       reward = {
         name: "特种武器补给",
-        icon: "textures/items/ammo_40mm",
-        currency: 1200,
+        icon: "textures/items/gold_ingot",
+        currency: 10000,
         items: [
           { id: "test_gun:part_tungsten_bolt", amount: 2 },
           { id: "test_gun:ammo_40mm", amount: 12 },
@@ -320,16 +321,19 @@ export const BATTLE_PASS_LEVELS = (() => {
     } else if (lv === 40) {
       reward = {
         name: "终极武器蓝图二选一 (特斯拉 / MGL)",
-        icon: "textures/items/blueprints/blueprint_arc",
-        currency: 2000,
+        icon: "textures/items/arc_emitter",
+        currency: 15000,
         finalBlueprintChoice: true,
-        items: [{ id: "daily:loot_crate_epic", amount: 2 }],
+        items: [
+          { id: "minecraft:diamond", amount: 8 },
+          { id: "minecraft:golden_apple", amount: 4 },
+        ],
       };
     } else if (lv % 4 === 0) {
       reward = {
         name: "战术零件包",
-        icon: "textures/items/part_barrel",
-        currency: 350,
+        icon: "textures/items/iron_ingot",
+        currency: 2000,
         items: [
           { id: "test_gun:part_barrel", amount: 1 },
           { id: "test_gun:part_kevlar_sheet", amount: 2 },
@@ -339,8 +343,8 @@ export const BATTLE_PASS_LEVELS = (() => {
     } else if (lv % 2 === 0) {
       reward = {
         name: "废土弹药箱",
-        icon: "textures/items/ammo_shotgun",
-        currency: 300,
+        icon: "textures/items/apple_golden",
+        currency: 1600,
         items: [
           { id: "test_gun:ammo_rifle", amount: 32 },
           { id: "test_gun:ammo_shotgun", amount: 24 },
@@ -351,7 +355,7 @@ export const BATTLE_PASS_LEVELS = (() => {
       reward = {
         name: "幸存者日常补给",
         icon: "textures/items/diamond",
-        currency: 250,
+        currency: 1200,
         items: [
           { id: "minecraft:diamond", amount: 2 },
           { id: "minecraft:emerald", amount: 4 },

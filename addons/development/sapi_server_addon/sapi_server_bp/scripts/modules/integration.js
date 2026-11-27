@@ -1,4 +1,4 @@
-import { allowOrdinaryAction, isWeeklyLocked, isMatchLocked } from "./match_access.js";
+import { allowOrdinaryAction, isExtractionLocked, isWeeklyLocked, isMatchLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { PlotSafeZone } from "./plot_safe_zone.js";
 import { RegionManager } from "./region.js";
@@ -20,6 +20,8 @@ const HEARTBEAT_MAX_AGE_MS = 15000;
 // player is fighting. Do not route it through a user-facing operation denial.
 function lockIndependentEvent(player, eventId) {
  return String(eventId).startsWith("pvp:") || eventId === "daily:weekly" || eventId === "sapi:daily_probe" ||
+  (eventId === "extract:menu" && isExtractionLocked(player) && !player?.hasTag("extract:admission")) ||
+  ((eventId === "drone:open_hangar" || eventId === "vehicle:open_garage") && isExtractionLocked(player) && !isMatchLocked(player)) ||
   (eventId === "drone:open_hangar" && isWeeklyLocked(player) && !isMatchLocked(player));
 }
 const APOCALYPSE_FALLBACK_SAFE_RADIUS = 64;
@@ -42,9 +44,15 @@ function parseArray(raw) {
  }
 }
 
+const _worldArrayCache = new Map();
 function readWorldArray(key) {
  try {
-  return parseArray(world.getDynamicProperty(key));
+  const now = system.currentTick;
+  const cached = _worldArrayCache.get(key);
+  if (cached && now < cached.exp) return cached.data;
+  const data = parseArray(world.getDynamicProperty(key));
+  _worldArrayCache.set(key, { data, exp: now + 60 });
+  return data;
  } catch {
   return [];
  }
@@ -63,6 +71,12 @@ export class Integration {
  static pendingExtractionRequests = new Map();
  static pendingDailyProbes = new Map();
  static dailyEventsPongAt = 0;
+ static _zoneCache = new Map();
+
+ static invalidateZoneCache() {
+  this._zoneCache.clear();
+  _worldArrayCache.clear();
+ }
 
  static readHeartbeat(key) {
   try {
@@ -170,6 +184,18 @@ export class Integration {
  static resolveCurrentZone(dimensionId, location) {
   const dim = normalizeDimension(dimensionId);
   const pt = { x: Number(location.x), y: Number(location.y), z: Number(location.z) };
+  const now = system.currentTick;
+  const cacheKey = `${dim}:${Math.floor(pt.x / 8)}:${Math.floor(pt.y / 16)}:${Math.floor(pt.z / 8)}`;
+  const cached = this._zoneCache.get(cacheKey);
+  if (cached && now < cached.exp) return cached.zone;
+
+  const zone = this._computeCurrentZone(dim, pt);
+  if (this._zoneCache.size > 1024) this._zoneCache.clear();
+  this._zoneCache.set(cacheKey, { zone, exp: now + 60 });
+  return zone;
+ }
+
+ static _computeCurrentZone(dim, pt) {
 
   if (PlotSafeZone.find(dim, pt)) return { type: "safe", name: "地皮周边安全区", color: "§a", source: "plot" };
 

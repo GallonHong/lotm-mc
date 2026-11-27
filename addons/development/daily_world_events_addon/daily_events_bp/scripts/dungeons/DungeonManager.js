@@ -622,6 +622,7 @@ export class DungeonManager {
  }
 
  static tick() {
+  if (!this.active.size) return;
   for (const instance of [...this.active.values()]) this.tickInstance(instance);
  }
 

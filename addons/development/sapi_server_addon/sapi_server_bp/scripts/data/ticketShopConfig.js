@@ -474,5 +474,15 @@ export const TICKET_SHOP_ITEMS = Object.freeze({
 			limitType: "unlimited",
 			description: "不限量 · 街机纪念摆件（也可在抓娃娃机赢取）",
 		},
+		{
+			key: "unlim_bp_diving_suit",
+			id: "apoc_island:diving_suit_blueprint",
+			name: "§5深海潜水服制造蓝图 [史诗]",
+			icon: "textures/mythicus/blp/items/armor/deep_sea_enchantment_book",
+			ticketCost: 220,
+			bundleAmount: 1,
+			limitType: "unlimited",
+			description: "游戏券商城专属兑换 · 可在工作台合成史诗深海潜水服四件套",
+		},
 	],
 });

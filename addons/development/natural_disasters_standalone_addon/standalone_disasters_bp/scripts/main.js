@@ -487,14 +487,6 @@ function startDisaster() {
   ensurePlayerScores(p);
   safeCmd(p, "fog @s push sando_standalone:apocalypse_fog sando_standalone_disaster");
   safeCmd(p, "playsound ambient.weather.thunder @s ~ ~ ~ 0.8 0.8");
-  try {
-   p.onScreenDisplay.setTitle(disaster.name, {
-    subtitle: `§f难度 ${disasterLevel}`,
-    fadeInDuration: 5,
-    stayDuration: 35,
-    fadeOutDuration: 10
-   });
-  } catch (_) {}
  }
  publishState();
 }
@@ -524,27 +516,9 @@ function finishDisaster() {
   if (!failed) {
    addScore(p, "ds_streak", 1);
    updateBest(p);
-
-   const streak = score(p, "ds_streak");
    safeCmd(p, "playsound random.levelup @s ~ ~ ~ 0.8 1.2");
-   try {
-    p.onScreenDisplay.setTitle("§a灾害幸存", {
-     subtitle: `§3连续幸存 ${streak} 次 §8| §6最佳 ${score(p, "ds_best")} 次`,
-     fadeInDuration: 5,
-     stayDuration: 30,
-     fadeOutDuration: 10
-    });
-   } catch (_) {}
   } else {
    setScore(p, "ds_streak", 0);
-   try {
-    p.onScreenDisplay.setTitle("§c灾害挑战失败", {
-     subtitle: "§8连续幸存记录已重置。",
-     fadeInDuration: 5,
-     stayDuration: 30,
-     fadeOutDuration: 10
-    });
-   } catch (_) {}
   }
  }
 

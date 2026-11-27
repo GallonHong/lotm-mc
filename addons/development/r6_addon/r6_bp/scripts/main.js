@@ -195,12 +195,12 @@ function init() {
         `(map: ${State.map?.name ?? "-"})`);
 
     system.runInterval(() => safe(() => Match.tick(), "match.tick"), 1);
-    system.runInterval(() => safe(() => Dbno.tick(), "dbno.tick"), 1);
-    system.runInterval(() => safe(() => Bomb.tick(), "bomb.tick"), 1);
-    system.runInterval(() => safe(() => Guns.tick(), "guns.tick"), 1);
-    system.runInterval(() => safe(() => Deployables.tick(), "devices.tick"), 2);
-    system.runInterval(() => safe(() => Projectiles.tick(), "projectiles.tick"), 1);
-    system.runInterval(() => safe(() => Projectiles.tickClouds(), "clouds.tick"), 1);
+    system.runInterval(() => { if (State.match) safe(() => Dbno.tick(), "dbno.tick"); }, 1);
+    system.runInterval(() => { if (State.match) safe(() => Bomb.tick(), "bomb.tick"); }, 1);
+    system.runInterval(() => { if (State.match) safe(() => Guns.tick(), "guns.tick"); }, 1);
+    system.runInterval(() => { if (State.match) safe(() => Deployables.tick(), "devices.tick"); }, 2);
+    system.runInterval(() => { if (State.match) safe(() => Projectiles.tick(), "projectiles.tick"); }, 1);
+    system.runInterval(() => { if (State.match) safe(() => Projectiles.tickClouds(), "clouds.tick"); }, 1);
     system.runInterval(() => {
         if (!State.match) return;
         for (const p of matchPlayers()) safe(() => Hud.update(p));

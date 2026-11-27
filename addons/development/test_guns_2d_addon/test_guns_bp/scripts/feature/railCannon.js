@@ -112,7 +112,7 @@ export class RailCannon {
   this.cooling.set(player.id,system.currentTick+12);
   const muzzle=getMuzzle(player,c.gun);const dir=spreadDirection(player.getViewDirection(),profile.spread);
   GunVisuals.fire(player,c.gun);this.wear(player);RailFeedback.fire(player,muzzle.location);
-  try{player.dimension.playSound(c.gun.shootSound,muzzle.location,{volume:1.5,pitch:0.65});}catch{}
+  try{player.dimension.playSound(c.gun.shootSound,muzzle.location,{volume:1.35,pitch:0.85});player.dimension.playSound('test_gun.rpg_shoot',muzzle.location,{volume:0.65,pitch:1.3});}catch{}
   const shot={...snapshot(player),authority:c.authority,shooter:player,gun:c.gun,profile,position:muzzle.location,dir,velocity:{x:dir.x*RAIL.projectileSpeed,y:dir.y*RAIL.projectileSpeed,z:dir.z*RAIL.projectileSpeed},age:0,travel:0,skill:false,hit:new Set()};
   if(muzzle.reason!=='unavailable'&&this.launch(shot,held)){if(!muzzle.blocked)this.waves.push(shot);else if(shot.authority==='local')this.impact(shot,muzzle.location);}
  }

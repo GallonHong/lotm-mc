@@ -349,11 +349,11 @@ export class PvPManager {
   sub(world.beforeEvents,'playerInteractWithEntity',e=>{if(this.isParticipant(e.player)||this.isArenaLocation(e.target?.dimension?.id,e.target?.location)||this.isVaultLocation(e.target?.dimension?.id,e.target?.location))e.cancel=true;});
   sub(world.beforeEvents,'explosion',e=>{try{e.setImpactedBlocks(e.getImpactedBlocks().filter(b=>!this.isArenaLocation(b.dimension.id,b.location)&&!this.isVaultLocation(b.dimension.id,b.location)));}catch{if(this.isArenaLocation(e.dimension?.id,e.source?.location))e.cancel=true;}});
   // Stable fallback when chatSend is unavailable: hold sneak with an empty hand for two seconds.
-  system.runInterval(()=>{for(const p of world.getAllPlayers())try{
+  system.runInterval(()=>{if(!this.match)return;for(const p of world.getAllPlayers())try{
    const holding=this.isParticipant(p)&&p.hasTag('pvp:active')&&!p.hasTag('pvp:dead')&&p.isSneaking&&!p.getComponent('minecraft:inventory')?.container?.getItem(p.selectedSlotIndex);
    if(!holding){this.menuHold.delete(p.id);continue;}const n=(this.menuHold.get(p.id)||0)+1;this.menuHold.set(p.id,n);if(n===8)this.openMenu(p);
   }catch(e){console.warn(`[PVP menu] ${e}`);}},5);
-  system.runInterval(()=>{try{for(const p of world.getAllPlayers())if(this.match&&this.isArenaLocation(p.dimension.id,p.location)&&!this.isParticipant(p)){p.teleport(world.getDefaultSpawnLocation(),{dimension:dimension()});tell(p,'赛场进行中，仅本场参赛者可进入。');}}catch(e){console.warn(`[PVP boundary] ${e}`);}},5);
+  system.runInterval(()=>{if(!this.match)return;try{for(const p of world.getAllPlayers())if(this.isArenaLocation(p.dimension.id,p.location)&&!this.isParticipant(p)){p.teleport(world.getDefaultSpawnLocation(),{dimension:dimension()});tell(p,'赛场进行中，仅本场参赛者可进入。');}}catch(e){console.warn(`[PVP boundary] ${e}`);}},5);
   system.runInterval(()=>{try{this.tick();}catch(e){console.warn(`[PVP tick] ${e}`);this.finish('比赛异常，安全结束');}},20);
  }
 }

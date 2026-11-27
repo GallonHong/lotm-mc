@@ -1,5 +1,5 @@
 import { PvPManager } from "./pvp.js";
-import { allowOrdinaryAction, isMatchLocked, isWeeklyLocked } from "./match_access.js";
+import { allowOrdinaryAction, isExtractionLocked, isMatchLocked, isWeeklyLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
 import { Config } from "../config.js";
@@ -63,6 +63,11 @@ export class ServerMenuManager {
   if (isWeeklyLocked(player)) {
    this.clearPendingMenu(player.id);
    return Integration.send(player, "daily:weekly");
+  }
+  if (isExtractionLocked(player)) {
+   this.clearPendingMenu(player.id);
+   if (player.hasTag("extract:admission")) return allowOrdinaryAction(player, true);
+   return Integration.send(player, "extract:menu");
   }
   const isCurrent = this.menuGuard(player, () => this.openMainMenu(player));
   const preparing = isMatchLocked(player);
@@ -133,6 +138,11 @@ export class ServerMenuManager {
   if (isWeeklyLocked(player)) {
    this.clearPendingMenu(player.id);
    return Integration.send(player, "daily:weekly");
+  }
+  if (isExtractionLocked(player)) {
+   this.clearPendingMenu(player.id);
+   if (player.hasTag("extract:admission")) return allowOrdinaryAction(player, true);
+   return Integration.send(player, "extract:menu");
   }
   const isCurrent = this.menuGuard(player, () => this.openBattleMenu(player));
   const form = new ActionFormData().title("§l§4战斗玩法")
@@ -217,6 +227,10 @@ export class ServerMenuManager {
   add("§l§e发布全服公告", "textures/ui/accessibility_glyph_color", () => this.openBroadcastModal(player, onBack));
   add("§l§a全服发放福利金币", "textures/ui/gift_square", () => this.openGiftAllModal(player, onBack));
   add("§l§d自定义奖池与保底", "textures/ui/gift_square", () => LotteryManager.openAdminPoolManager(player, () => this.openAdminPanel(player, onBack)));
+  add("§l§6一键战令满级\n§r§f将自己设为 Lv.40 满级通行证（测试用）", "textures/items/nether_star", () => {
+   BattlePassManager.setMaxLevel(player);
+   this.openAdminPanel(player, onBack);
+  });
   if (Integration.isLotmAvailable()) {
    add("§l§5LOTM 调试控制台", "textures/items/potion_magician", () => Integration.send(player, "lotm:admin"));
   }

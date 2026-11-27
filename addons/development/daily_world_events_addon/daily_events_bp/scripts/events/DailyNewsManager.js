@@ -34,14 +34,22 @@ function timeText(timestamp) {
 }
 
 export class DailyNewsManager {
+ static _archiveCache = null;
+
  static getArchive() {
-  try { return parseArchive(world.getDynamicProperty(CONFIG.newsArchiveKey)).filter(entry => entry?.id && entry?.publishedAt); }
+  if (this._archiveCache) return this._archiveCache;
+  try {
+   this._archiveCache = parseArchive(world.getDynamicProperty(CONFIG.newsArchiveKey)).filter(entry => entry?.id && entry?.publishedAt);
+   return this._archiveCache;
+  }
   catch { return []; }
  }
 
  static saveArchive(entries) {
   try {
-   world.setDynamicProperty(CONFIG.newsArchiveKey, JSON.stringify(entries.slice(-Number(CONFIG.newsArchiveLimit || 60))));
+   const sliced = entries.slice(-Number(CONFIG.newsArchiveLimit || 60));
+   world.setDynamicProperty(CONFIG.newsArchiveKey, JSON.stringify(sliced));
+   this._archiveCache = sliced;
    return true;
   } catch (error) {
    console.warn(`[DailyEvents][News] 新闻保存失败: ${error}`);

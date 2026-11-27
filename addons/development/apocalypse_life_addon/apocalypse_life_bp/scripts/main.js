@@ -175,11 +175,6 @@ subscribeAfterEvent("playerInteractWithEntity", (event) => {
 
  const heldItem = equippable.getEquipment(EquipmentSlot.Mainhand);
  if (!heldItem) return;
-
- if (heldItem.typeId === "ab_ve:wrench") {
-  VehicleMenu.openMenu(target, player);
-  return;
- }
 });
 
 const allVehicleTypeIds = [

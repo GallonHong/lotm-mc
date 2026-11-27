@@ -1,0 +1,50 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "test_gun:ump45",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:hand_equipped": {
+        "value": true
+      },
+      "minecraft:icon": "test_gun_ump45",
+      "minecraft:display_name": {
+        "value": "§5UMP45「惊心动魄」 [史诗]§r\n§7被动: 可以边跑边射，疾跑射击无扩散惩罚§r\n§8§o“高机动战术冲锋枪，全速冲锋时枪口依旧稳如磐石。”§r"
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 3200,
+        "movement_modifier": 0.92
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      },
+      "minecraft:durability": {
+        "max_durability": 1750
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "test_gun:part_receiver",
+              "test_gun:part_heavy_barrel",
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": 875
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_crossbow"
+        ]
+      }
+    }
+  }
+}

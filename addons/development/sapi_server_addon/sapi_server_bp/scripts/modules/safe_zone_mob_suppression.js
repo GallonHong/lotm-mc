@@ -213,9 +213,14 @@ export class SafeZoneMobSuppression {
 
 		spawnSignal.subscribe((event) => {
 			const entity = event.entity;
-			if (!entity) return;
-			const typeId = entity.typeId;
-			const dimension = entity.dimension;
+			let typeId, dimension;
+			try {
+				if (!entity || !entity.isValid()) return;
+				typeId = entity.typeId;
+				dimension = entity.dimension;
+			} catch {
+				return;
+			}
 			if (!dimension) return;
 
 			// 若判定为玩家手动放置、繁殖或脚本事件生成，直接放行

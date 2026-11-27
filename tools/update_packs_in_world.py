@@ -58,6 +58,10 @@ PACKS = {
     "extraction_bootstrap": {
         "bp": ("extraction_dimension_bootstrap_bp", "apocalypse_extraction_addon/extraction_dimension_bootstrap_bp"),
     },
+    "island": {
+        "bp": ("island_bp", "apocalypse_island_addon/island_bp"),
+        "rp": ("island_rp", "apocalypse_island_addon/island_rp"),
+    },
     "daily_events": {
         "bp": ("daily_events_bp", "daily_world_events_addon/daily_events_bp"),
         "rp": ("daily_events_rp", "daily_world_events_addon/daily_events_rp"),

@@ -250,7 +250,7 @@ export const GUNS = [
   isGrenadeLauncher: true,
   misfireChance: 0.10,
   hasSkill: false,
-  stats: { damage: 28.0, heSplashDamage: 30.0, heRadius: 4.2, armorPenetration: 0.35, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
+  stats: { damage: 48.0, heSplashDamage: 50.0, heRadius: 4.2, armorPenetration: 0.35, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
  },
 
  // Epic Quality
@@ -455,7 +455,7 @@ export const GUNS = [
  ,{
   id: 'test_gun:liegui', name: '裂轨', tier: 'legendary', type: 'energy',
   mode: FireMode.SEMI, maxAmmo: 4, fireRate: 12, shootPower: 10,
-  recoil: 0.08, reloadTime: 52, shootSound: 'test_gun.m82_shoot',
+  recoil: 0.08, reloadTime: 52, shootSound: 'test_gun.arc_shoot',
   ammoTypeId: 'test_gun:ammo_battery', projectileTypeId: 'test_gun:liegui_slug',
   isRailCannon: true, hasSkill: true, skillName: '裂空音波', skillCooldownSec: 30,
   stats: { damage: 150, headshotMultiplier: 1, armorPenetration: 0.35, damageDropOff: 0, maxRange: 56, knockback: { x: 0.4, y: 0.1 } }
@@ -463,7 +463,7 @@ export const GUNS = [
  ,{
   id: 'test_gun:baizhan', name: '百战', tier: 'legendary', type: 'lmg',
   mode: FireMode.AUTO, maxAmmo: 100, initialAmmo: 0, fireRate: 2, shootPower: 14,
-  recoil: 0.08, reloadTime: 80, shootSound: 'test_gun.pkm_shoot',
+  recoil: 0.42, reloadTime: 80, shootSound: 'test_gun.pkm_shoot',
   ammoTypeId: 'test_gun:ammo_belt_100', projectileTypeId: 'test_gun:bullet_rifle',
   isBaizhan: true, hasSkill: false,
   stats: { damage: 27, headshotMultiplier: 1.5, armorPenetration: 0.42, damageDropOff: 0.008, maxRange: 80, knockback: { x: 0.3, y: 0.1 } }
@@ -497,6 +497,14 @@ export const GUNS = [
   ammoTypeId:'test_gun:high_pressure_fuel', isFlamethrower:true, hasSkill:false,
   disableCritical:false, disableHeadshot:true, fixedArmorPenetration:0.15,
   stats:{damage:10,headshotMultiplier:1,armorPenetration:0.15,damageDropOff:0,maxRange:10}
+ },
+ {
+  id: 'test_gun:ump45', visualIndex: 31, name: 'UMP45「惊心动魄」', tier: 'epic', type: 'smg',
+  mode: FireMode.AUTO, maxAmmo: 35, fireRate: 3, shootPower: 11.5,
+  recoil: 0.14, reloadTime: 38, shootSound: 'test_gun.vector_shoot',
+  ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg', hasSkill: false,
+  sprintFire: true,
+  stats: { damage: 17.5, headshotMultiplier: 1.65, armorPenetration: 0.32, damageDropOff: 0.022, maxRange: 60, knockback: { x: 0.22, y: 0.12 } }
  }
 ];
 

@@ -2,6 +2,7 @@ import { world, system, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { CONFIG } from "./config.js";
 import { assignMobArmor } from "./mobArmor.js";
+import { RANDS_ALL_SMALL_HOUSES, RANDS_ALL_CARS, RANDS_ALL_SIZES, RANDS_ALL_SPAWNERS } from "./data/randsCityData.js";
 
 console.warn(`[ExtractionCity] v${CONFIG.version} initializing...`);
 
@@ -288,13 +289,21 @@ function waitTicks(ticks) {
  return new Promise(resolve => system.runTimeout(resolve, ticks));
 }
 
-function placePackStructure(dimension, structureId, location) {
+const ROTATIONS = Object.freeze(["0_degrees", "90_degrees", "180_degrees", "270_degrees"]);
+function rotateMarker(dx, dy, dz, sx, sz, rotation) {
+ if (rotation === "90_degrees") return [sz - 1 - dz, dy, dx];
+ if (rotation === "180_degrees") return [sx - 1 - dx, dy, sz - 1 - dz];
+ if (rotation === "270_degrees") return [dz, dy, sx - 1 - dx];
+ return [dx, dy, dz];
+}
+
+function placePackStructure(dimension, structureId, location, rotation = "0_degrees") {
  const id = String(structureId || "");
  if (!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/i.test(id)) throw new Error(`invalid structure id: ${id}`);
  try {
   // Nested ids must be quoted or the Bedrock command parser treats `/` as
   // an unexpected token.
-  dimension.runCommand(`structure load "${id}" ${location.x} ${location.y} ${location.z}`);
+  dimension.runCommand(`structure load "${id}" ${location.x} ${location.y} ${location.z} ${rotation} none`);
  } catch (commandError) {
   throw new Error(`structure ${id}: command=${commandError}`);
  }
@@ -308,6 +317,7 @@ async function withTickingArea(dimension, areaId, from, to, action) {
    dimension.runCommand(`tickingarea add ${from.x} ${from.y} ${from.z} ${to.x} ${to.y} ${to.z} ${areaId} true`);
    created = true;
   } catch (error) { console.warn(`[ExtractionCity] ticking area ${areaId} unavailable: ${error}`); }
+  if (created) await waitTicks(1);
   return await action();
  } finally {
   if (created) try { dimension.runCommand(`tickingarea remove ${areaId}`); } catch {}
@@ -431,21 +441,47 @@ function mixedStructureCrateTiers(districtIndex, row, column, markerCount) {
  return tiers;
 }
 
-function replaceRandSMarkers(dimension, x, z, footprint, structureName, districtIndex, row, column) {
+function replaceRandSMarkers(dimension, x, z, footprint, structureName, districtIndex, row, column, rotation = "0_degrees") {
  const structureY = CONFIG.cityBaseY + 1 - Number(footprint.groundOffset || 0);
- const markers = RANDS_SPAWNER_MARKERS[structureName] || [];
+ const markers = RANDS_ALL_SPAWNERS[structureName] || RANDS_SPAWNER_MARKERS[structureName] || [];
+ const sz = RANDS_ALL_SIZES[structureName] || [footprint.xCells * 16, footprint.height || 16, footprint.zCells * 16];
  const tiers = mixedStructureCrateTiers(districtIndex, row, column, markers.length);
+ const floorPromote = { common: "rare", rare: "epic", epic: "legendary", legendary: "legendary", mythic: "mythic" };
  for (let markerIndex = 0; markerIndex < markers.length; markerIndex++) {
-  const [dx, dy, dz] = markers[markerIndex];
+  const [rawDx, rawDy, rawDz] = markers[markerIndex];
+  const [dx, dy, dz] = rotateMarker(rawDx, rawDy, rawDz, sz[0], sz[2], rotation);
   const block = dimension.getBlock({ x: x + dx, y: structureY + dy, z: z + dz });
   if (!block || block.typeId !== "minecraft:mob_spawner") continue;
-  const crateBlock = CRATE_BLOCK_BY_TIER[tiers[markerIndex]] || CRATE_BLOCK_BY_TIER.common;
+  let tier = tiers[markerIndex];
+  if (dy >= 8) tier = floorPromote[tier] || tier;
+  const crateBlock = CRATE_BLOCK_BY_TIER[tier] || CRATE_BLOCK_BY_TIER.common;
   try { block.setType(crateBlock); }
   catch {
    try { block.setType("apoc:loot_crate"); }
    catch { try { block.setType("minecraft:chest"); } catch {} }
   }
  }
+ // Clean up jigsaw / structure markers so none remain exposed on streets or walls
+ for (let cellX = 0; cellX < footprint.xCells; cellX++) {
+  for (let cellZ = 0; cellZ < footprint.zCells; cellZ++) {
+   const minX = x + cellX * CONFIG.districtCellSize;
+   const minZ = z + cellZ * CONFIG.districtCellSize;
+   const maxX = minX + CONFIG.districtCellSize - 1;
+   const maxZ = minZ + CONFIG.districtCellSize - 1;
+   const maxY = structureY + Math.max(56, footprint.height + 2);
+   try { dimension.runCommand(`fill ${minX} ${CONFIG.cityBaseY + 1} ${minZ} ${maxX} ${CONFIG.cityBaseY + 1} ${maxZ} minecraft:deepslate_tiles replace minecraft:jigsaw`); } catch {}
+   try { dimension.runCommand(`fill ${minX} ${CONFIG.cityBaseY + 2} ${minZ} ${maxX} ${maxY} ${maxZ} minecraft:air replace minecraft:jigsaw`); } catch {}
+   try { dimension.runCommand(`fill ${minX} ${structureY} ${minZ} ${maxX} ${maxY} ${maxZ} minecraft:air replace minecraft:structure_block`); } catch {}
+   try { dimension.runCommand(`fill ${minX} ${structureY} ${minZ} ${maxX} ${maxY} ${maxZ} daily:loot_crate_common replace minecraft:mob_spawner`); } catch {}
+  }
+ }
+ // Lightweight Overgrown touch (2 blocks per structure, zero runtime overhead)
+ try {
+  const ox = x + deterministicIndex(districtIndex, row, column, 12, 0x31a1) + 2;
+  const oz = z + deterministicIndex(districtIndex, row, column, 12, 0x72b3) + 2;
+  const topBlock = dimension.getBlock({ x: ox, y: CONFIG.cityBaseY + 1, z: oz });
+  if (topBlock && topBlock.typeId === "minecraft:air") topBlock.setType("minecraft:moss_carpet");
+ } catch {}
  for (let cellX = 0; cellX < footprint.xCells; cellX++) {
   for (let cellZ = 0; cellZ < footprint.zCells; cellZ++) {
    const minX = x + cellX * CONFIG.districtCellSize;
@@ -510,7 +546,7 @@ async function repairDistrictRoadCross(dimension, gridOriginX, gridOriginZ) {
  }
 }
 
-async function placeDistrict(dimension, center, index) {
+async function placeDistrict(dimension, center, index, clearExisting = false) {
  const areaId = `extract_district_${index}`;
  return withTickingArea(
   dimension,
@@ -521,20 +557,20 @@ async function placeDistrict(dimension, center, index) {
    const gridOriginX = center.x + CONFIG.districtGridOrigin;
    const gridOriginZ = center.z + CONFIG.districtGridOrigin;
 
-   // Remove remnants of the old nine-tower layout. 32x32x32 is exactly the
-   // vanilla /fill volume limit and prevents upper floors from floating over
-   // the new RandS blocks after an in-place upgrade.
-   let clearCommands = 0;
-   for (let x = gridOriginX; x < gridOriginX + 128; x += 32) {
-    for (let z = gridOriginZ; z < gridOriginZ + 128; z += 32) {
-     for (let y = CONFIG.cityBaseY + 1; y <= CONFIG.cityBaseY + 64; y += 32) {
-      dimension.runCommand(`fill ${x} ${y} ${z} ${x + 31} ${y + 31} ${z + 31} minecraft:air`);
-      if (++clearCommands % 4 === 0) await waitTicks(1);
+   if (clearExisting) {
+    let clearCommands = 0;
+    for (let x = gridOriginX; x < gridOriginX + 128; x += 32) {
+     for (let z = gridOriginZ; z < gridOriginZ + 128; z += 32) {
+      for (let y = CONFIG.cityBaseY + 1; y <= CONFIG.cityBaseY + 64; y += 32) {
+       dimension.runCommand(`fill ${x} ${y} ${z} ${x + 31} ${y + 31} ${z + 31} minecraft:air`);
+       if (++clearCommands % 8 === 0) await waitTicks(1);
+      }
      }
     }
    }
 
    const occupied = Array.from({ length: 8 }, () => Array(8).fill(false));
+   const placedStructures = [];
    let buildingsLoaded = 0;
 
    // One differently positioned tall landmark per district keeps the skyline
@@ -546,7 +582,7 @@ async function placeDistrict(dimension, center, index) {
    const landmarkZ = gridOriginZ + anchor.row * CONFIG.districtCellSize;
    const landmarkY = CONFIG.cityBaseY + 1 - footprint.groundOffset;
    placePackStructure(dimension, `village:custom/houses/${landmark}`, { x: landmarkX, y: landmarkY, z: landmarkZ });
-   replaceRandSMarkers(dimension, landmarkX, landmarkZ, footprint, landmark, index, anchor.row, anchor.column);
+   placedStructures.push({ x: landmarkX, z: landmarkZ, footprint, name: landmark, row: anchor.row, column: anchor.column, rot: "0_degrees" });
    for (let dx = 0; dx < footprint.xCells; dx++) {
     for (let dz = 0; dz < footprint.zCells; dz++) {
      occupied[anchor.row + dz][anchor.column + dx] = true;
@@ -562,17 +598,30 @@ async function placeDistrict(dimension, center, index) {
      const x = gridOriginX + column * CONFIG.districtCellSize;
      const z = gridOriginZ + row * CONFIG.districtCellSize;
      if (isDistrictRoadCell(row, column)) {
-      const variant = RANDS_STREET_STRUCTURES[deterministicIndex(index, row, column, RANDS_STREET_STRUCTURES.length, 0x51f15e)];
-      placePackStructure(dimension, `village:custom/streets/${variant}`, { x, y: CONFIG.cityBaseY + 1, z });
-      replaceRandSMarkers(dimension, x, z, { xCells: 1, zCells: 1, height: 25 }, variant, index, row, column);
+      const isIntersection = (row === 3 || row === 4) && (column === 3 || column === 4);
+      const isNS = (column === 3 || column === 4) && !(row === 3 || row === 4);
+      const roadPool = isIntersection ? ["cross1", "cross2", "cross3", "cross4", "cross5", "cross6"] : ["road1", "road2", "road3", "road4"];
+      const variant = roadPool[deterministicIndex(index, row, column, roadPool.length, 0x51f15e)];
+      const roadRot = isIntersection ? ROTATIONS[deterministicIndex(index, row, column, 4, 0x29e1)] : (isNS ? "90_degrees" : "0_degrees");
+      placePackStructure(dimension, `village:custom/streets/${variant}`, { x, y: CONFIG.cityBaseY + 1, z }, roadRot);
+      placedStructures.push({ x, z, footprint: { xCells: 1, zCells: 1, height: 25 }, name: variant, row, column, rot: roadRot });
+      if (!isIntersection && deterministicIndex(index, row, column, 5, 0x99d1) === 0 && RANDS_ALL_CARS.length) {
+       const car = RANDS_ALL_CARS[deterministicIndex(index, row, column, RANDS_ALL_CARS.length, 0x44b2)];
+       try { placePackStructure(dimension, `village:custom/cars/${car}`, { x: x + 4, y: CONFIG.cityBaseY + 2, z: z + 4 }, roadRot); } catch {}
+      }
       streetsLoaded++;
      } else {
-      const house = RANDS_SMALL_HOUSES[deterministicIndex(index, row, column, RANDS_SMALL_HOUSES.length, 0x19a4c3)];
-      placePackStructure(dimension, `village:custom/houses/${house}`, { x, y: CONFIG.cityBaseY + 1, z });
-      replaceRandSMarkers(dimension, x, z, { xCells: 1, zCells: 1, height: house === "house11" ? 19 : 16 }, house, index, row, column);
+      const housePool = RANDS_ALL_SMALL_HOUSES.length ? RANDS_ALL_SMALL_HOUSES : RANDS_SMALL_HOUSES;
+      const house = housePool[deterministicIndex(index, row, column, housePool.length, 0x19a4c3)];
+      const houseRot = ROTATIONS[deterministicIndex(index, row, column, 4, 0x77c9)];
+      const sz = RANDS_ALL_SIZES[house] || [16, 16, 16];
+      const houseOffset = Number(RANDS_BUILDING_FOOTPRINTS[house]?.groundOffset || 0);
+      const houseY = CONFIG.cityBaseY + 1 - houseOffset;
+      placePackStructure(dimension, `village:custom/houses/${house}`, { x, y: houseY, z }, houseRot);
+      placedStructures.push({ x, z, footprint: { xCells: 1, zCells: 1, height: Math.max(16, sz[1] || 16), groundOffset: houseOffset }, name: house, row, column, rot: houseRot });
       buildingsLoaded++;
      }
-     if ((buildingsLoaded + streetsLoaded) % 4 === 0) await waitTicks(1);
+     if ((buildingsLoaded + streetsLoaded) % 8 === 0) await waitTicks(1);
     }
    }
 
@@ -580,6 +629,11 @@ async function placeDistrict(dimension, center, index) {
    // visible in old worlds and is repaired while the district is tick-loaded.
    dimension.runCommand(`fill ${gridOriginX} ${CONFIG.cityBaseY - 1} ${gridOriginZ} ${gridOriginX + 127} ${CONFIG.cityBaseY} ${gridOriginZ + 127} minecraft:deepslate_tiles`);
    await waitTicks(1);
+   for (let i = 0; i < placedStructures.length; i++) {
+    const item = placedStructures[i];
+    replaceRandSMarkers(dimension, item.x, item.z, item.footprint, item.name, index, item.row, item.column, item.rot);
+    if ((i + 1) % 16 === 0) await waitTicks(1);
+   }
    await repairDistrictRoadCross(dimension, gridOriginX, gridOriginZ);
    dimension.runCommand(`setblock ${center.x} ${CONFIG.cityBaseY - 1} ${center.z} minecraft:bedrock`);
    return { buildingsLoaded, streetsLoaded };
@@ -832,6 +886,7 @@ async function cleanupLegacyExtractionOutposts(dimension) {
 
 async function buildCity(dimension) {
  console.warn("[ExtractionCity] building persistent 5x5 mixed RandS districts, continuous roads and reinforced foundation...");
+ const hasExistingCity = cityPhysicallyPresent(dimension);
  await buildCityFoundation(dimension);
 
  let generated = 0;
@@ -839,7 +894,7 @@ async function buildCity(dimension) {
  for (let index = 0; index < CONFIG.districtCenters.length; index++) {
   const center = CONFIG.districtCenters[index];
   try {
-   const result = await placeDistrict(dimension, center, index);
+   const result = await placeDistrict(dimension, center, index, hasExistingCity);
    generated += result.buildingsLoaded;
    streets += result.streetsLoaded;
   } catch (error) {
@@ -861,8 +916,7 @@ async function buildCity(dimension) {
  // writing saved air. Existing non-air building floors remain untouched.
  await repairCitySurfaceVoids(dimension);
  const exits = await placeExtractionMarkers(dimension);
- const structureCrates = await refreshStructureCrateDistribution(dimension);
- const crates = await placeLootCrates(dimension, structureCrates);
+ const crates = await placeLootCrates(dimension, []);
  try {
   world.setDynamicProperty(CONFIG.cityReadyKey, true);
   world.setDynamicProperty(CONFIG.cityReadyBackupKey, Date.now());
@@ -1189,15 +1243,30 @@ function openMenu(player) {
  if (pvpParticipant(player)) { player.sendMessage("§c比赛期间不能进入城市摸金。"); return; }
  const inside = player.dimension.id === CONFIG.dimensionId;
  const point = inside ? nearestExit(player) : null;
- const form = new ActionFormData().title("§l§6末日摸金都市")
+ const form = new ActionFormData().title(inside ? "§l§6摸金战备终端" : "§l§6末日摸金都市")
   .body(inside
    ? `§e快捷栏 1-9 与穿戴装备受保险保护。\n§4背包槽位 10-36 死亡时全部掉落。\n\n§e最近撤离点：§e${point?.name || "无"} §e(${Math.floor(point?.distance || 0)}格)\n§e进入 ${CONFIG.extractionRadius} 格范围会自动开始撤离；下方按钮与命令仅作为备用。\n§e/scriptevent extract:exit`
-   : "§e这是持续开放的最高风险区域，不需要创建战局。\n§e25 个密集城区组成约 768×768 的废弃都市；首次升级只生成一次。\n§e都市传说 Boss 会低概率出现。")
-  .button(inside ? "§a开始撤离" : "§6随机进入都市", inside ? "textures/ui/confirm" : "textures/ui/World")
-  .button("§c关闭", "textures/ui/cancel");
+   : "§e这是持续开放的最高风险区域，不需要创建战局。\n§e25 个密集城区组成约 768×768 的废弃都市；首次升级只生成一次。\n§e都市传说 Boss 会低概率出现。");
+ if (inside) {
+  form
+   .button("§b战术无人机\n§r§7召唤或管理伴飞无人机", "textures/drones/items/laser_drone")
+   .button("§6末日载具\n§r§7召唤或管理个人载具", "textures/items/minecart_normal")
+   .button("§a开始撤离", "textures/ui/confirm")
+   .button("§c关闭", "textures/ui/cancel");
+ } else {
+  form
+   .button("§6随机进入都市", "textures/ui/World")
+   .button("§c关闭", "textures/ui/cancel");
+ }
  form.show(player).then(result => {
-  if (result.canceled || result.selection !== 0 || pvpParticipant(player)) return;
-  if (inside) startExtraction(player); else enter(player);
+  if (result.canceled || pvpParticipant(player)) return;
+  if (inside) {
+   if (result.selection === 0) { try { player.runCommand("scriptevent drone:open_hangar"); } catch {} }
+   else if (result.selection === 1) { try { player.runCommand("scriptevent vehicle:open_garage"); } catch {} }
+   else if (result.selection === 2) startExtraction(player);
+  } else if (result.selection === 0) {
+   enter(player);
+  }
  }).catch(error => {
   console.warn(`[ExtractionCity] menu failed for ${player.name}: ${error}`);
   try { player.sendMessage(`§c摸金都市菜单打开失败，请直接执行 /scriptevent extract:enter；若仍无响应，请确认行为包 v${CONFIG.version} 已启用。`); } catch {}
@@ -1620,10 +1689,12 @@ system.runInterval(() => {
 }, CONFIG.bossCheckIntervalTicks);
 
 system.runInterval(() => {
+ if (!world.getAllPlayers().some(p => !pvpParticipant(p) && p.dimension.id === CONFIG.dimensionId)) return;
  try { tickHorde(true); } catch (error) { console.warn(`[ExtractionCity] horde start check failed: ${error}`); }
 }, CONFIG.hordeCheckIntervalTicks);
 
 system.runInterval(() => {
+ if (!world.getAllPlayers().some(p => !pvpParticipant(p) && p.dimension.id === CONFIG.dimensionId)) return;
  try { tickHorde(false); } catch (error) { console.warn(`[ExtractionCity] active horde tick failed: ${error}`); }
 }, 40);
 

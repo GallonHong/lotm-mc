@@ -215,6 +215,7 @@ export class LandManager {
   }
 
   SocialStore.saveGuild(freshGuild);
+  Integration.invalidateZoneCache();
   AuditManager.log("guild_land_claim", player, freshGuild.name, `${dimensionId} ${w}x${l} cost=${price}`);
   this.showBoundsParticles(player, this.getGuildPlotBounds(plotInfo), { kind: "guild" });
   return { ok: true, guild: freshGuild, plot: plotInfo };
@@ -313,6 +314,7 @@ export class LandManager {
   }
 
   SocialStore.saveGuild(freshGuild);
+  Integration.invalidateZoneCache();
   AuditManager.log("guild_land_expand", player, freshGuild.name, `${dimId} ${oldPlot.width}x${oldPlot.length}->${newW}x${newL} diff=${diffPrice}`);
   this.showBoundsParticles(player, this.getGuildPlotBounds(updatedPlot), { kind: "guild" });
   return { ok: true, guild: freshGuild, plot: updatedPlot, diffPrice };

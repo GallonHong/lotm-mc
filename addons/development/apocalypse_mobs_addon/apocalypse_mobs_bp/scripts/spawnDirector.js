@@ -336,8 +336,11 @@ export class SpawnDirector {
    if (zone.type === "safe") continue;
    const setting = ZONE_POOLS[zone.type] || ZONE_POOLS.law;
    const nearby = player.dimension.getEntities({ location: player.location, maxDistance: 48, tags: ["apoc_hostile"] });
-   if (nearby.length >= setting.maxPerPlayer) continue;
-   const count = nearby.length < Math.floor(setting.maxPerPlayer / 2) ? 2 : 1;
+   const cap = Math.min(setting.maxPerPlayer, 16);
+   if (nearby.length >= cap) continue;
+   const totalMonsters = player.dimension.getEntities({ location: player.location, maxDistance: 48, families: ["monster"] });
+   if (totalMonsters.length >= 24) continue;
+   const count = nearby.length < Math.floor(cap / 2) ? 2 : 1;
    for (let i = 0; i < count; i++) this.spawnNearPlayer(player);
   }
  }

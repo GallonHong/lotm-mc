@@ -1,4 +1,5 @@
 import { PvPManager } from './modules/pvp.js';
+import { allowOrdinaryAction, isExtractionLocked } from './modules/match_access.js';
 import { world, system, EquipmentSlot } from "@minecraft/server";
 import { Config } from "./config.js";
 import { Utils } from "./utils.js";
@@ -22,7 +23,6 @@ import { CombatManager } from "./modules/combat.js";
 import { WantedManager } from "./modules/wanted.js";
 import { PlayerVendingManager } from "./modules/player_vending.js";
 import { CombatAttributesManager } from "./modules/combat_attributes.js";
-import { SafeZoneMobSuppression } from "./modules/safe_zone_mob_suppression.js";
 import { BattlePassManager } from "./modules/battle_pass.js";
 
 const compassMenuTicks = new Map();
@@ -95,7 +95,7 @@ function initServerSystem() {
 	try { EconomyManager.getObjective(); } catch (error) { console.warn(`[Economy] ${error}`); }
 	CombatManager.registerEvents();
 	CombatAttributesManager.init();
-	SafeZoneMobSuppression.init();
+	// SafeZoneMobSuppression 已移除：允许玩家手动在安全区放置生物
 	RegionManager.registerProtectionEvents();
  PlotSafeZone.start();
 	LandManager.registerProtectionEvents();
@@ -168,6 +168,10 @@ if (playerLeave && typeof playerLeave.subscribe === "function") {
 
 function requestCompassMenu(player) {
 	if (!Utils.isValid(player)) return;
+	if (isExtractionLocked(player) && player.hasTag("extract:admission")) {
+		allowOrdinaryAction(player, true);
+		return;
+	}
 	const lastTick = Number(compassMenuTicks.get(player.id) ?? -1000);
 	if (system.currentTick - lastTick < 6) return;
 	compassMenuTicks.set(player.id, system.currentTick);
@@ -241,6 +245,7 @@ function handleChat(event) {
  const message = event.message.trim().toLowerCase();
  if (message === "!pvp") { if ("cancel" in event) event.cancel=true; system.run(()=>PvPManager.openMenu(player)); return; }
  if (PvPManager.isParticipant(player) && message.startsWith("!")) { if ("cancel" in event) event.cancel=true; system.run(()=>PvPManager.openMenu(player)); return; }
+ if (isExtractionLocked(player) && message.startsWith("!")) { if ("cancel" in event) event.cancel=true; system.run(()=>allowOrdinaryAction(player, true)); return; }
  const routes = {
   "!menu": () => ServerMenuManager.openMainMenu(player),
   "!bp": () => BattlePassManager.openMenu(player),
@@ -299,6 +304,7 @@ if (scriptEvents?.subscribe) {
   if (!sourceEntity || sourceEntity.typeId !== "minecraft:player") return;
   const player = sourceEntity;
   if (PvPManager.isParticipant(player) && !id.startsWith("pvp:")) return;
+  if (isExtractionLocked(player) && !id.startsWith("extract:") && id !== "sapi:bp_event") return;
   if (id === "sapi:hope_lottery_request") {
    LotteryManager.sendHopePostSnapshot(player, message);
    return;

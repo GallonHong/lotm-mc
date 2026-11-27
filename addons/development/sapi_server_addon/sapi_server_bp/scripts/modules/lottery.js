@@ -5,7 +5,14 @@ import { Config } from "../config.js";
 import { Utils } from "../utils.js";
 import { EconomyManager } from "./economy.js";
 import { Integration } from "./integration.js";
-import { DRONE_EPIC_LIMITED_POOL, DRONE_LEGENDARY_LIMITED_POOL, DRONE_LEGENDARY_FEATURED_CANDIDATES } from "../data/lotteryPools.js";
+import {
+ DRONE_EPIC_LIMITED_POOL,
+ DRONE_LEGENDARY_LIMITED_POOL,
+ DRONE_LEGENDARY_FEATURED_CANDIDATES,
+ EPIC_PRESET_POOLS,
+ LEGENDARY_PRESET_POOLS,
+ MYTHIC_PRESET_POOL,
+} from "../data/lotteryPools.js";
 
 const CUSTOM_POOLS_KEY = "sapi:lottery:custom_pools:v1";
 const PLAYER_PITY_KEY = "sapi:lottery:pity:v1";
@@ -13,6 +20,9 @@ const FEATURED_LEGENDARY_KEY = "sapi:lottery:legendary_featured:v1";
 const DRONE_EPIC_OPEN_KEY = "sapi:lottery:drone_epic_open";
 const DRONE_LEGENDARY_OPEN_KEY = "sapi:lottery:drone_leg_open";
 const DRONE_LEGENDARY_FEATURED_KEY = "sapi:lottery:drone_leg_featured";
+const ACTIVE_EPIC_PRESET_KEY = "sapi:lottery:active_epic_preset";
+const ACTIVE_LEG_PRESET_KEY = "sapi:lottery:active_leg_preset";
+const MYTHIC_OCTO_OPEN_KEY = "sapi:lottery:mythic_octo_open";
 const RARITY_IDS = ["common", "rare", "epic", "legendary", "mythic"];
 
 /**
@@ -23,26 +33,58 @@ export class LotteryManager {
  
  static sendHopePostSnapshot(player, nonce) {
   if (!/^hp_[a-z0-9]+_[a-z0-9]+$/.test(String(nonce)) || nonce.length > 64) return;
-  // Derive advertisement from the same live pool list shown by the lottery UI.
   const pools = this.getPools();
-  const text = value => String(value || "").replace(/§./g, "").replace(/[\r\n]/g, " ").slice(0, 100);
-  const featured = pools.filter(pool => pool.activeFeatured).map(pool => text(pool.activeFeatured.name));
-  let body = "§l§6【101商会 · 当前开放奖池】§r\n\n";
+  const text = value => String(value || "").replace(/§./g, "").replace(/[\r\n]/g, " ").slice(0, 120);
+  const poolNames = pools.map(pool => text(pool.name));
+  let body = "§l§6【101商会 · 当期开放军备卡池】§r\n\n";
   for (const pool of pools) {
    const name = text(pool.name);
    body += `§6${name}§r\n`;
-   if (pool.activeFeatured) body += `§e当前 UP：${text(pool.activeFeatured.name)}\n`;
-   body += `§7单抽 ${pool.singleCost} 金币 / 十连 ${pool.tenCost} 金币\n`;
-   if (pool.pityThreshold > 0) body += `§7本池保底：${pool.pityThreshold} 抽（详见奖池规则）\n`;
-   body += "\n";
+   if (pool.adCopy) body += `§e${text(pool.adCopy)}\n`;
+   else if (pool.activeFeatured) body += `§e当前 UP：${text(pool.activeFeatured.name)}\n`;
+   body += `§7单抽 ${pool.singleCost} 金币 / 十连 ${pool.tenCost} 金币`;
+   if (pool.pityThreshold > 0) body += ` | 保底 ${pool.pityThreshold} 抽`;
+   body += "\n\n";
    if (body.length > 1250) { body += "§8更多奖池请进入抽奖大厅查看。\n"; break; }
   }
+  if (!pools.length) body += "§7当前暂无开放奖池，请等待管理员发布。\n\n";
   body += "§8各奖池保底分别累计；概率与完整奖励请以抽奖终端为准。";
-  const packet = { version: 1, nonce, subtitle: (featured.join(" / ") || "查看当前开放奖池").slice(0, 100), body: body.slice(0, 1600) };
+  const packet = { version: 1, nonce, subtitle: (poolNames.join(" / ") || "查看当前开放奖池").slice(0, 100), body: body.slice(0, 1600) };
   system.run(() => {
    try { player.runCommand(`scriptevent daily:hope_lottery_snapshot ${JSON.stringify(packet)}`); }
    catch (error) { console.warn(`[SAPI] Hope Post snapshot failed: ${error}`); }
   });
+ }
+
+ static getActiveEpicPresetId() {
+  try {
+   const val = world.getDynamicProperty(ACTIVE_EPIC_PRESET_KEY);
+   if (val === "") return "";
+   if (typeof val === "string" && EPIC_PRESET_POOLS.some(p => p.id === val)) return val;
+  } catch {}
+  return EPIC_PRESET_POOLS[0]?.id || "";
+ }
+ static setActiveEpicPresetId(id) {
+  try { world.setDynamicProperty(ACTIVE_EPIC_PRESET_KEY, String(id || "")); return true; } catch { return false; }
+ }
+
+ static getActiveLegPresetId() {
+  try {
+   const val = world.getDynamicProperty(ACTIVE_LEG_PRESET_KEY);
+   if (val === "") return "";
+   if (typeof val === "string" && LEGENDARY_PRESET_POOLS.some(p => p.id === val)) return val;
+  } catch {}
+  return LEGENDARY_PRESET_POOLS[0]?.id || "";
+ }
+ static setActiveLegPresetId(id) {
+  try { world.setDynamicProperty(ACTIVE_LEG_PRESET_KEY, String(id || "")); return true; } catch { return false; }
+ }
+
+ static isMythicOctoOpen() {
+  try { return world.getDynamicProperty(MYTHIC_OCTO_OPEN_KEY) === true; } catch { return false; }
+ }
+ static setMythicOctoOpen(open) {
+  try { world.setDynamicProperty(MYTHIC_OCTO_OPEN_KEY, Boolean(open)); return true; } catch { return false; }
  }
 
  static isDroneEpicOpen() {
@@ -90,33 +132,22 @@ export class LotteryManager {
  }
 
  static getPools() {
-  const builtIn = Config.lottery.pools.map(pool => {
-   if (pool.pityMode !== "featured") return { ...pool, builtIn: true };
-   const featured = this.getFeaturedLegendary(pool);
-   return {
-    ...pool,
-    builtIn: true,
-    activeFeatured: featured,
-    items: [{ ...featured, weight: Number(pool.featuredWeight || 2), isPityTarget: true }, ...pool.items],
-    name: `§6限定军备箱·${featured.name.replace(/§./g, "")}`,
-   };
-  });
-  const dronePools = [];
-  if (this.isDroneEpicOpen()) {
-   dronePools.push({ ...DRONE_EPIC_LIMITED_POOL, builtIn: true });
+  const presets = [];
+  const activeEpicId = this.getActiveEpicPresetId();
+  if (activeEpicId) {
+   const ep = EPIC_PRESET_POOLS.find(p => p.id === activeEpicId);
+   if (ep) presets.push({ ...ep, builtIn: true });
   }
-  if (this.isDroneLegendaryOpen()) {
-   const featured = this.getDroneFeaturedLegendary();
-   dronePools.push({
-    ...DRONE_LEGENDARY_LIMITED_POOL,
-    builtIn: true,
-    activeFeatured: featured,
-    items: [{ ...featured, weight: Number(DRONE_LEGENDARY_LIMITED_POOL.featuredWeight || 2), isPityTarget: true }, ...DRONE_LEGENDARY_LIMITED_POOL.items],
-    name: `§6限定战术母机·${featured.name.replace(/§./g, "")}`
-   });
+  const activeLegId = this.getActiveLegPresetId();
+  if (activeLegId) {
+   const lp = LEGENDARY_PRESET_POOLS.find(p => p.id === activeLegId);
+   if (lp) presets.push({ ...lp, builtIn: true });
+  }
+  if (this.isMythicOctoOpen()) {
+   presets.push({ ...MYTHIC_PRESET_POOL, builtIn: true });
   }
   const custom = this.getCustomPools().filter(pool => pool.enabled !== false && Array.isArray(pool.items) && pool.items.length > 0);
-  return [...builtIn, ...dronePools, ...custom];
+  return [...presets, ...custom];
  }
 
  static getPityMap(player) {
@@ -438,51 +469,39 @@ export class LotteryManager {
   }
   const pools = this.getCustomPools();
   const actions = [];
+  const activeEpic = EPIC_PRESET_POOLS.find(p => p.id === this.getActiveEpicPresetId());
+  const activeLeg = LEGENDARY_PRESET_POOLS.find(p => p.id === this.getActiveLegPresetId());
+  const mythicOpen = this.isMythicOctoOpen();
+
   const form = new ActionFormData()
-   .title("§l§d自定义奖池管理")
-   .body(`§e自定义奖池: §e${pools.length}/20\n§8可在这里切换 Legendary 当期 UP；自定义奖池仍可独立配置。`);
+   .title("§l§d奖池预设与自定义管理")
+   .body(
+    `§5Epic 奖池（单开）：${activeEpic ? activeEpic.name : "§c已关闭"}\n` +
+    `§6传说奖池（单开）：${activeLeg ? activeLeg.name : "§c已关闭"}\n` +
+    `§c神话奖池（章鱼博士）：${mythicOpen ? "§a已开启" : "§8未开启"}\n` +
+    `§e自定义奖池: §e${pools.length}/20`
+   );
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  const featuredPool = Config.lottery.pools.find(value => value.pityMode === "featured");
-  const featured = this.getFeaturedLegendary(featuredPool);
-  add(`§l§6切换 Legendary 当期蓝图\n§r§8当前：${featured?.name || "未配置"}`, "textures/items/nether_star", () => this.openFeaturedLegendaryAdmin(player, () => this.openAdminPoolManager(player, onBack)));
-  const epicDroneOpen = this.isDroneEpicOpen();
-  add(
-   `§l§5【管理】史诗高级无人机限定池\n§r§8当前: ${epicDroneOpen ? "§a已开启 (点击关闭)" : "§8未开启 (点击发布)"}`,
-   "textures/drones/items/healing_drone",
-   () => {
-    const nextState = !epicDroneOpen;
-    this.setDroneEpicOpen(nextState);
-    if (nextState) {
-     Utils.broadcast("§6[限定军备] 史诗高级战术无人机限定卡池现已开启！");
-    } else {
-     Utils.broadcast("§6[限定军备] 史诗高级战术无人机限定卡池已被管理员暂时关闭。");
-    }
-    this.openAdminPoolManager(player, onBack);
-   }
-  );
-
-  const legDroneOpen = this.isDroneLegendaryOpen();
-  const curDroneUp = this.getDroneFeaturedLegendary();
-  add(
-   `§l§6【管理】典藏传说无人机限定池\n§r§8当前: ${legDroneOpen ? "§a已开启 (点击关闭)" : "§8未开启 (点击发布)"}`,
-   "textures/drones/items/laser_drone",
-   () => {
-    const nextState = !legDroneOpen;
-    this.setDroneLegendaryOpen(nextState);
-    if (nextState) {
-     Utils.broadcast(`§6[限定军备] 典藏战术母机限定卡池现已开启！当期 UP: ${curDroneUp.name}`);
-    } else {
-     Utils.broadcast("§6[限定军备] 典藏战术母机限定卡池已被管理员暂时关闭。");
-    }
-    this.openAdminPoolManager(player, onBack);
-   }
-  );
 
   add(
-   `§l§6【管理】切换典藏无人机当期 UP\n§r§8当前: ${curDroneUp.name}`,
-   "textures/drones/items/laser_drone",
+   `§l§5【Epic 奖池预设】切换开放\n§r§f当前：${activeEpic ? activeEpic.name : "已关闭"}`,
+   "textures/items/amethyst_shard",
+   () => this.openPresetSelectorAdmin(player, "epic", () => this.openAdminPoolManager(player, onBack))
+  );
+  add(
+   `§l§6【传说奖池预设】切换开放\n§r§f当前：${activeLeg ? activeLeg.name : "已关闭"}`,
+   "textures/items/nether_star",
+   () => this.openPresetSelectorAdmin(player, "legendary", () => this.openAdminPoolManager(player, onBack))
+  );
+  add(
+   `§l§c【神话奖池】章鱼博士·深渊机械\n§r§f状态：${mythicOpen ? "§a已开启（点击关闭）" : "§f未开启（点击手动开启）"}`,
+   "textures/items/nether_star",
    () => {
-    this.openDroneFeaturedAdmin(player, () => this.openAdminPoolManager(player, onBack));
+    const next = !mythicOpen;
+    this.setMythicOctoOpen(next);
+    if (next) Utils.broadcast("§l§c[神话军备] §e管理员已手动开启「神话限定·章鱼博士深渊机械」卡池！40抽必出唯一神话蓝图！");
+    else Utils.broadcast("§c[神话军备] 「神话限定·章鱼博士深渊机械」卡池已关闭。");
+    this.openAdminPoolManager(player, onBack);
    }
   );
   for (const pool of pools) {
@@ -496,6 +515,41 @@ export class LotteryManager {
   if (pools.length < 20) add("§l§a＋ 创建自定义奖池", "textures/ui/gift_square", () => this.openCreatePoolUI(player, () => this.openAdminPoolManager(player, onBack)));
   add("§l§8返回管理员菜单", "textures/ui/undo", () => onBack?.());
   Utils.showForm(player, form, (res) => actions[res.selection]?.());
+ }
+
+ static openPresetSelectorAdmin(player, category, onBack = null) {
+  if (!allowOrdinaryAction(player) || !Utils.isAdmin(player)) return;
+  const isEpic = category === "epic";
+  const candidates = isEpic ? EPIC_PRESET_POOLS : LEGENDARY_PRESET_POOLS;
+  const currentId = isEpic ? this.getActiveEpicPresetId() : this.getActiveLegPresetId();
+  const actions = [];
+  const form = new ActionFormData()
+   .title(isEpic ? "§l§5选择开放 Epic 奖池" : "§l§6选择开放 传说 奖池")
+   .body("§f同类型奖池一次仅开放 1 个，切换后将自动关闭同类型其余预设并同步更新希望报广告。");
+  const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
+
+  for (const preset of candidates) {
+   const active = preset.id === currentId;
+   add(
+    `${active ? "§a[当前开放] " : ""}${preset.name}\n§r§f${preset.description}`,
+    preset.icon || "textures/ui/gift_square",
+    () => {
+     if (isEpic) this.setActiveEpicPresetId(preset.id);
+     else this.setActiveLegPresetId(preset.id);
+     Utils.broadcast(`§6[101商会] §e当期 ${isEpic ? "§5史诗" : "§6传说"} 军备卡池已轮替为：${preset.name}§e！`);
+     Utils.sound.rareWin(player);
+     onBack?.();
+    }
+   );
+  }
+  add("§l§c关闭此类预设奖池", "textures/ui/cancel", () => {
+   if (isEpic) this.setActiveEpicPresetId("");
+   else this.setActiveLegPresetId("");
+   Utils.broadcast(`§e[101商会] ${isEpic ? "史诗" : "传说"}预设奖池已暂时关闭。`);
+   onBack?.();
+  });
+  add("§l§f返回", "textures/ui/undo", () => onBack?.());
+  Utils.showForm(player, form, res => actions[res.selection]?.());
  }
 
  static openFeaturedLegendaryAdmin(player, onBack = null) {

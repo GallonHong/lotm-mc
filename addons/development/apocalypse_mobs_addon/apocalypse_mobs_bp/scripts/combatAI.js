@@ -248,15 +248,22 @@ export class CombatAI {
  }
 
  static tick() {
-  const dimensions = new Map();
+  const seenSpitters = new Set();
+  const seenRaiders = new Set();
+  const seenGuards = new Set();
   for (const player of world.getAllPlayers()) {
    if (isCombatExcluded(player)) continue;
-   try { dimensions.set(player.dimension.id, player.dimension); } catch {}
-  }
-  for (const dimension of dimensions.values()) {
-   for (const entity of dimension.getEntities({ type: "apoc:infected_spitter" })) this.tickSpitter(entity);
-   for (const entity of dimension.getEntities({ type: "apoc:raider_rifleman" })) this.tickRaider(entity);
-   for (const entity of dimension.getEntities({ type: "apoc:shelter_guard" })) this.tickGuard(entity);
+   let dim, loc;
+   try { dim = player.dimension; loc = player.location; } catch { continue; }
+   for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: "apoc:infected_spitter" })) {
+    if (!seenSpitters.has(entity.id)) { seenSpitters.add(entity.id); this.tickSpitter(entity); }
+   }
+   for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: "apoc:raider_rifleman" })) {
+    if (!seenRaiders.has(entity.id)) { seenRaiders.add(entity.id); this.tickRaider(entity); }
+   }
+   for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: "apoc:shelter_guard" })) {
+    if (!seenGuards.has(entity.id)) { seenGuards.add(entity.id); this.tickGuard(entity); }
+   }
   }
   if (system.currentTick % 200 === 0) this.prune();
  }

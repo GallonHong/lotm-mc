@@ -179,6 +179,22 @@ export const EQUIPMENT_COMBAT = Object.freeze(Object.fromEntries(Object.entries(
   "rarity": "civilian",
   "critBonus": 0.02,
   "damageBonus": 0.02
+ },
+ "apoc_island:diving_helmet": {
+  "slot": "Head",
+  "rarity": "epic"
+ },
+ "apoc_island:diving_chestplate": {
+  "slot": "Chest",
+  "rarity": "epic"
+ },
+ "apoc_island:diving_leggings": {
+  "slot": "Legs",
+  "rarity": "epic"
+ },
+ "apoc_island:diving_boots": {
+  "slot": "Feet",
+  "rarity": "epic"
  }
 }).map(([id, profile]) => [id, Object.freeze(profile)])));
 

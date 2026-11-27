@@ -10,7 +10,9 @@ export function spreadProfile(rawRecoil, count, stance = {}) {
  const recoil = Number.isFinite(number) && number >= 0 ? number : 0.20;
  const heat = 1 + Math.min(1.2, Math.max(0, count) * 0.12);
  const stability = stance.sneaking ? 0.55 * (stance.mobPants ? 0.65 : 1)
-  : stance.sprinting ? 1.4 : stance.falling || stance.climbing ? 1.6 : 1;
+  : (stance.sprinting && !stance.sprintFire) ? 1.4
+  : (stance.sprinting && stance.sprintFire) ? 0.85
+  : stance.falling || stance.climbing ? 1.6 : 1;
  // Former upward pitch kick and half-width yaw drift become symmetric
  // angular limits. The old tiny world-axis offset is replaced, not added.
  return {

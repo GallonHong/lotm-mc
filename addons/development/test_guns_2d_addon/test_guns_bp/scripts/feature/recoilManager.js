@@ -17,6 +17,7 @@ export class RecoilManager {
   }
   return spreadProfile(gun.recoil, state.count, {
    sneaking: player.isSneaking, sprinting: player.isSprinting,
+   sprintFire: Boolean(gun?.sprintFire),
    falling: player.isFalling, climbing: player.isClimbing, mobPants
   });
  }

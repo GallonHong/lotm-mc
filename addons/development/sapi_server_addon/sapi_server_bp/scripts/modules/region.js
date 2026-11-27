@@ -11,12 +11,15 @@ const REGIONS_KEY = "sapi:server:regions:v1";
 export class RegionManager {
  static selections = new Map();
  static playerRegions = new Map();
+ static _regionsCache = null;
 
  static getRegions() {
+  if (this._regionsCache) return this._regionsCache;
   try {
    const raw = world.getDynamicProperty(REGIONS_KEY);
    const regions = typeof raw === "string" ? JSON.parse(raw) : [];
-   return Array.isArray(regions) ? regions.filter(region => region?.id && region?.dimension) : [];
+   this._regionsCache = Array.isArray(regions) ? regions.filter(region => region?.id && region?.dimension) : [];
+   return this._regionsCache;
   } catch (error) {
    console.warn(`[Regions] Failed to read regions: ${error}`);
    return [];
@@ -26,7 +29,9 @@ export class RegionManager {
  static saveRegions(regions) {
   try {
    const limit = Math.max(1, Number(Config.regions?.maxRegions) || 50);
-   world.setDynamicProperty(REGIONS_KEY, JSON.stringify(regions.slice(0, limit)));
+   const trimmed = regions.slice(0, limit);
+   world.setDynamicProperty(REGIONS_KEY, JSON.stringify(trimmed));
+   this._regionsCache = trimmed.filter(region => region?.id && region?.dimension);
    return true;
   } catch (error) {
    console.warn(`[Regions] Failed to save regions: ${error}`);
@@ -171,6 +176,7 @@ export class RegionManager {
 
 
   system.runInterval(() => {
+   if (!this.getRegions().length) return;
    for (const player of world.getAllPlayers()) {
     const region = this.getRegionAt(player.dimension.id, player.location);
     const previous = this.playerRegions.get(player.id) || null;

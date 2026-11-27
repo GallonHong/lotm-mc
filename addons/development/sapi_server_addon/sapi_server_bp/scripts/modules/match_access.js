@@ -8,6 +8,15 @@ export function isWeeklyLocked(player) {
  try { return !!player && (player.hasTag("weekly:participant") || player.hasTag("weekly:admission")); }
  catch { return true; }
 }
+export function isExtractionLocked(player) {
+ try {
+  return !!player && (
+   player.dimension?.id === "apoc_extract:city" ||
+   player.hasTag("apoc_extraction_active") ||
+   player.hasTag("extract:admission")
+  );
+ } catch { return true; }
+}
 // This guards out-of-activity services (teleport, storage, commerce), not
 // weapon use, attacks, healing, movement, or cross-pack health probes.
 const lastBlockedNotice = new WeakMap();
@@ -17,11 +26,12 @@ function blockedActionMessage(player) {
   if (player.hasTag("weekly:admission")) return "§c你已加入周本候场，暂不能传送、交易或操作外部仓储。请先从周本菜单退出候场。";
   if (player.hasTag("pvp:participant")) return "§c比赛或装备恢复期间不能进行此操作，请从比赛菜单退出并完成装备恢复。";
   if (player.hasTag("extract:admission")) return "§c摸金都市正在准备入场，请稍后再试。";
+  if (isExtractionLocked(player)) return "§c摸金都市内禁止使用指南针或外部服务，请前往绿色信标撤离点撤离。";
  } catch {}
  return "§c正在准备入场或恢复装备，暂不能进行此操作。";
 }
 export function allowOrdinaryAction(player, notify = true) {
- if (!isMatchLocked(player) && !isWeeklyLocked(player)) {
+ if (!isMatchLocked(player) && !isWeeklyLocked(player) && !isExtractionLocked(player)) {
   if (player) lastBlockedNotice.delete(player);
   return true;
  }

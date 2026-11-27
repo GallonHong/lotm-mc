@@ -484,7 +484,7 @@
       },
       {
        "binding_type": "view",
-       "source_property_name": "(not ((#title_text = '§l§2幸存者联盟§r') or (#title_text = '§l§2快乐101·贸易联盟§r') or (#title_text = '§l§2末日生存联盟§r') or (#title_text = '§l§6希望报') or (#title_text = '§l§6幸存者通行证§r')))",
+       "source_property_name": "(not ((#title_text = '§l§2幸存者联盟§r') or (#title_text = '§l§2快乐101·贸易联盟§r') or (#title_text = '§l§2末日生存联盟§r') or (#title_text = '§l§6希望报') or (#title_text = '§l§6幸存者通行证§r') or (#title_text = '§l§6幸存者通行证 · 任务§r')))",
        "target_property_name": "#visible"
       }
      ]
@@ -557,7 +557,7 @@
      ],
      "$text_name": "#title_text",
      "$title_text_binding_type": "none",
-     "$child_control": "server_form.battle_pass_panel",
+     "$child_control": "server_form.battle_pass_rail_panel",
      "layer": 5,
      "bindings": [
       {
@@ -566,6 +566,33 @@
       {
        "binding_type": "view",
        "source_property_name": "(#title_text = '§l§6幸存者通行证§r')",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "battle_pass_tasks_form@common_dialogs.main_panel_no_buttons": {
+     "$title_panel": "common_dialogs.standard_title_label",
+     "$title_size": [
+      "100% - 14px",
+      14
+     ],
+     "size": [
+      380,
+      248
+     ],
+     "$text_name": "#title_text",
+     "$title_text_binding_type": "none",
+     "$child_control": "server_form.battle_pass_panel",
+     "layer": 5,
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#title_text = '§l§6幸存者通行证 · 任务§r')",
        "target_property_name": "#visible"
       }
      ]
@@ -2388,6 +2415,424 @@
   "controls": [
    {
     "bp_buttons@server_form.long_form_dynamic_buttons_panel": {}
+   }
+  ]
+ },
+ "bp_nav_btn": {
+  "type": "panel",
+  "size": [
+   "fill",
+   24
+  ],
+  "controls": [
+   {
+    "nav_bg": {
+     "type": "image",
+     "texture": "textures/ui/apocalypse/highlight",
+     "size": [
+      "100% - 4px",
+      "100% - 2px"
+     ],
+     "keep_ratio": false,
+     "color": [
+      0.24,
+      0.21,
+      0.16
+     ],
+     "layer": 1
+    }
+   },
+   {
+    "nav_text": {
+     "type": "label",
+     "text": "#form_button_text",
+     "size": [
+      "100% - 8px",
+      14
+     ],
+     "anchor_from": "center",
+     "anchor_to": "center",
+     "text_alignment": "center",
+     "font_size": "small",
+     "shadow": true,
+     "layer": 3,
+     "bindings": [
+      {
+       "binding_name": "#form_button_text",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   },
+   {
+    "nav_click@common.button": {
+     "size": [
+      "100% - 4px",
+      "100% - 2px"
+     ],
+     "$pressed_button_name": "button.form_button_click",
+     "$button_content": "common.empty_panel",
+     "$default_button_texture": "textures/ui/apocalypse/scrim",
+     "alpha": 0.2,
+     "layer": 4,
+     "bindings": [
+      {
+       "binding_type": "collection_details",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "bp_rail_card": {
+  "type": "panel",
+  "size": [
+   "fill",
+   96
+  ],
+  "controls": [
+   {
+    "card_bg": {
+     "type": "image",
+     "texture": "textures/ui/apocalypse/highlight",
+     "size": [
+      "100% - 4px",
+      "100%"
+     ],
+     "keep_ratio": false,
+     "color": [
+      0.16,
+      0.14,
+      0.11
+     ],
+     "layer": 1
+    }
+   },
+   {
+    "card_icon": {
+     "type": "image",
+     "size": [
+      26,
+      26
+     ],
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "offset": [
+      0,
+      8
+     ],
+     "layer": 3,
+     "bindings": [
+      {
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      },
+      {
+       "binding_name": "#form_button_texture_file_system",
+       "binding_name_override": "#texture_file_system",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   },
+   {
+    "card_text": {
+     "type": "label",
+     "text": "#form_button_text",
+     "size": [
+      "100% - 10px",
+      50
+     ],
+     "anchor_from": "bottom_middle",
+     "anchor_to": "bottom_middle",
+     "offset": [
+      0,
+      -6
+     ],
+     "text_alignment": "center",
+     "font_size": "small",
+     "shadow": true,
+     "layer": 3,
+     "bindings": [
+      {
+       "binding_name": "#form_button_text",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   },
+   {
+    "card_btn@common.button": {
+     "size": [
+      "100% - 4px",
+      "100%"
+     ],
+     "$pressed_button_name": "button.form_button_click",
+     "$button_content": "common.empty_panel",
+     "$default_button_texture": "textures/ui/apocalypse/scrim",
+     "alpha": 0.15,
+     "layer": 4,
+     "bindings": [
+      {
+       "binding_type": "collection_details",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "battle_pass_rail_panel": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "controls": [
+   {
+    "bp_bg": {
+     "type": "image",
+     "texture": "textures/ui/apocalypse/highlight",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "keep_ratio": false,
+     "color": [
+      0.11,
+      0.1,
+      0.08
+     ],
+     "layer": 1
+    }
+   },
+   {
+    "bp_rail_layout": {
+     "type": "stack_panel",
+     "size": [
+      "100% - 12px",
+      "100% - 8px"
+     ],
+     "offset": [
+      6,
+      4
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "orientation": "vertical",
+     "layer": 2,
+     "controls": [
+      {
+       "bp_banner_box": {
+        "type": "panel",
+        "size": [
+         "100%",
+         38
+        ],
+        "controls": [
+         {
+          "banner_img": {
+           "type": "image",
+           "texture": "textures/ui/apocalypse/bp_banner",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "keep_ratio": false,
+           "layer": 1
+          }
+         },
+         {
+          "banner_title": {
+           "type": "label",
+           "text": "§l§6幸存者通行证",
+           "size": [
+            "60%",
+            16
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "offset": [
+            10,
+            5
+           ],
+           "shadow": true,
+           "font_size": "large",
+           "layer": 3
+          }
+         },
+         {
+          "banner_sub": {
+           "type": "label",
+           "text": "§eLv.40 领特斯拉 / MGL · 蓝图可重复获取",
+           "size": [
+            "90%",
+            12
+           ],
+           "anchor_from": "bottom_left",
+           "anchor_to": "bottom_left",
+           "offset": [
+            10,
+            -4
+           ],
+           "shadow": true,
+           "font_size": "small",
+           "layer": 3
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bp_summary_box": {
+        "type": "panel",
+        "size": [
+         "100%",
+         34
+        ],
+        "controls": [
+         {
+          "summary_bg": {
+           "type": "image",
+           "texture": "textures/ui/apocalypse/highlight",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "keep_ratio": false,
+           "color": [
+            0.16,
+            0.14,
+            0.11
+           ],
+           "layer": 1
+          }
+         },
+         {
+          "summary_text": {
+           "type": "label",
+           "text": "#form_text",
+           "size": [
+            "100% - 12px",
+            "default"
+           ],
+           "offset": [
+            6,
+            3
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "color": [
+            0.92,
+            0.94,
+            0.98
+           ],
+           "shadow": true,
+           "font_size": "small",
+           "layer": 3
+          }
+         }
+        ]
+       }
+      },
+      {
+       "nav_row": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": [
+         "100%",
+         26
+        ],
+        "collection_name": "form_buttons",
+        "controls": [
+         { "nav_0@server_form.bp_nav_btn": { "collection_index": 0 } },
+         { "nav_1@server_form.bp_nav_btn": { "collection_index": 1 } },
+         { "nav_2@server_form.bp_nav_btn": { "collection_index": 2 } },
+         { "nav_3@server_form.bp_nav_btn": { "collection_index": 3 } }
+        ]
+       }
+      },
+      {
+       "rail_track_wrap": {
+        "type": "panel",
+        "size": [
+         "100%",
+         100
+        ],
+        "controls": [
+         {
+          "rail_line": {
+           "type": "image",
+           "texture": "textures/ui/apocalypse/highlight",
+           "size": [
+            "100% - 16px",
+            4
+           ],
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            8,
+            -28
+           ],
+           "keep_ratio": false,
+           "color": [
+            0.78,
+            0.56,
+            0.18
+           ],
+           "layer": 2
+          }
+         },
+         {
+          "rail_cards": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            "100%",
+            96
+           ],
+           "offset": [
+            0,
+            2
+           ],
+           "collection_name": "form_buttons",
+           "controls": [
+            { "node_4@server_form.bp_rail_card": { "collection_index": 4 } },
+            { "node_5@server_form.bp_rail_card": { "collection_index": 5 } },
+            { "node_6@server_form.bp_rail_card": { "collection_index": 6 } },
+            { "node_7@server_form.bp_rail_card": { "collection_index": 7 } },
+            { "node_8@server_form.bp_rail_card": { "collection_index": 8 } }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "pager_row": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": [
+         "100%",
+         26
+        ],
+        "collection_name": "form_buttons",
+        "controls": [
+         { "prev_9@server_form.bp_nav_btn": { "collection_index": 9 } },
+         { "next_10@server_form.bp_nav_btn": { "collection_index": 10 } }
+        ]
+       }
+      }
+     ]
+    }
    }
   ]
  }

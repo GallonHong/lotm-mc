@@ -173,8 +173,8 @@ function tryBuild(entity, now) {
 export class SpecialInfectedAI {
  static tick() {
   const now = system.currentTick;
-  const dimensions = new Map();
-  for (const player of world.getAllPlayers()) try { dimensions.set(player.dimension.id, player.dimension); } catch {}
+  const players = world.getAllPlayers();
+  if (!players.length) return;
   const handlers = {
    "apoc:infected_shrieker": tickShrieker,
    "apoc:infected_charger": tickCharger,
@@ -182,10 +182,16 @@ export class SpecialInfectedAI {
    "apoc:infected_tyrant": tickTyrant,
    "apoc:infected_broodmother": tickBroodmother
   };
-  for (const dimension of dimensions.values()) {
+  const seen = new Set();
+  const seenBuild = new Set();
+  const doBuild = now % CONFIG.builderCheckInterval === 0;
+  for (const player of players) {
+   let dim, loc;
+   try { dim = player.dimension; loc = player.location; } catch { continue; }
    for (const [typeId, handler] of Object.entries(handlers)) {
-    for (const entity of dimension.getEntities({ type: typeId })) {
-     if (!valid(entity)) continue;
+    for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: typeId })) {
+     if (seen.has(entity.id) || !valid(entity)) continue;
+     seen.add(entity.id);
      if (isFlashDisabled(entity)) {
       setState(entity, { phase: "stunned", nextTick: now + 12 });
       continue;
@@ -193,8 +199,12 @@ export class SpecialInfectedAI {
      handler(entity, now);
     }
    }
-   if (now % CONFIG.builderCheckInterval === 0) {
-    for (const entity of dimension.getEntities({ tags: ["apoc_hostile"] })) tryBuild(entity, now);
+   if (doBuild) {
+    for (const entity of dim.getEntities({ location: loc, maxDistance: 48, tags: ["apoc_hostile"] })) {
+     if (seenBuild.has(entity.id)) continue;
+     seenBuild.add(entity.id);
+     tryBuild(entity, now);
+    }
    }
   }
   if (now % 600 === 0) {
