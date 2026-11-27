@@ -1,0 +1,202 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:the_bloop",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "properties": {
+                "mythicus_blp:rel_x": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-1000000.0, 1000000.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:rel_y": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-1000.0, 1000.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:rel_z": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-1000000.0, 1000000.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:world_x": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-1000000.0, 1000000.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:world_y": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-1000.0, 1000.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:world_z": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-1000000.0, 1000000.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:yaw": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-180.0, 180.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:pitch": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-90.0, 90.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:yaw_speed": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-30.0, 30.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:pitch_speed": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-30.0, 30.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:surface_depth": {
+                    "type": "float",
+                    "default": 100.0,
+                    "range": [0.0, 100.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:fade": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [0.0, 1.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:aggression": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [0.0, 100.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:is_visible": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:is_attacking": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:haunt_type": {
+                    "type": "int",
+                    "default": 0,
+                    "range": [0, 4],
+                    "client_sync": true
+                },
+                "mythicus_blp:state_time": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [0.0, 3600.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:visibility_state": {
+                    "type": "enum",
+                    "values": ["invisible", "fade_in", "visible", "fade_out"],
+                    "default": "invisible",
+                    "client_sync": true
+                },
+                "mythicus_blp:spline_state": {
+                    "type": "enum",
+                    "values": ["none", "emerging", "swimming", "submerging"],
+                    "default": "none",
+                    "client_sync": true
+                },
+                "mythicus_blp:spline_phase_timer": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [0.0, 60.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:movement_speed": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [0.0, 10.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:is_breaching": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:breach_time": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [0.0, 60.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:is_roaring": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:bloop_mode": {
+                    "type": "enum",
+                    "values": ["none", "haunt", "audio", "mirage", "grumble", "villager", "village", "hunt", "cinematic"],
+                    "default": "none",
+                    "client_sync": true
+                },
+                "mythicus_blp:is_owner": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {},
+        "components": {
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:collision_box": {
+                "height": 0,
+                "width": 0
+            },
+            "minecraft:type_family": {
+                "family": [
+                  "mythicus_wa_do_not_hit",
+                  "mythicus",
+                  "mythicus_blp"
+                ]
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1.0
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:friction_modifier": {
+                "value": 1.0
+            },
+            "minecraft:transient": {}
+        },
+        "events": {}
+    }
+}

@@ -1,0 +1,49 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.bacteria.printer_nearby": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "printer_nearby": "q.property('xp_backrooms:printer_nearby')"
+                        }
+                    ]
+                },
+                "printer_nearby": {
+                    "transitions": [
+                        {
+                            "reset_printer_nearby": "q.state_time > 5"
+                        }
+                    ]
+                },
+                "reset_printer_nearby": {
+                    "on_entry": [
+                        "/execute unless entity @e[family=itemPrinterLoud,r=10] run event entity @s xp_backrooms:reset_printer_nearby"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.bacteria.on_target": {
+            "states": {
+                "default": {
+                    "transitions": [{ "has_initial_target": "q.has_target" }]
+                },
+                "has_initial_target": {
+                    "on_entry": [
+                        "/scriptevent xp_backrooms:bacteria.detect_target"
+                    ],
+                    "on_exit": [
+                        "/scriptevent xp_backrooms:bacteria.lost_target"
+                    ],
+                    "transitions": [{ "default": "!q.has_target" }]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "aranha:teia_chao",
+   "materials": {
+    "default": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/aranha/web_24"
+   },
+   "geometry": {
+    "default": "geometry.aranha.teia_y"
+   },
+   "render_controllers": [
+    "controller.render.aranha.teia_fade"
+   ],
+   "animations": {
+    "pose": "animation.aranha.teia_chao_y"
+   },
+   "scripts": {
+    "initialize": [
+     "v.ar_giro = math.random(0, 360);",
+     "v.ar_alpha = 1;"
+    ],
+    "pre_animation": [
+     "v.ar_alpha = math.clamp(1 - (q.life_time - 1) / 5, 0, 1);"
+    ],
+    "animate": [
+     "pose"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xp_backrooms.note.handheld.fp": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": [-288.3625, -61.16476, -230.88821],
+					"position": [4, 25, -10]
+				},
+				"note": {
+					"rotation": ["math.lerp(-45, 20, variable.note_focus)", 0, 0],
+					"position": [-1.1, "-8+variable.note_focus*6", "5+variable.note_focus*-3"],
+					"scale": 1.25
+				}
+			}
+		},
+		"animation.xp_backrooms.note.handheld.fp_single": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": [-288.3625, -61.16476, -230.88821],
+					"position": [4, 25, -10]
+				},
+				"note": {
+					"rotation": ["math.lerp(-45, 20, variable.note_focus)", 0, 0],
+					"position": [5.9, "-7.25+variable.note_focus*6", "5+variable.note_focus*-3"],
+					"scale": 1
+				}
+			}
+		},
+		"animation.xp_backrooms.note.handheld.tp": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": [84.83365, 15.37714, -176.35443],
+					"position": [0, 22, -2],
+					"scale": 0.5
+				}
+			}
+		}
+	}
+}

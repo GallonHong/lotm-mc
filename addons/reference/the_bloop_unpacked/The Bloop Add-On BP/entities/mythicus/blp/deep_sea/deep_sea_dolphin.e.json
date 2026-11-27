@@ -1,0 +1,585 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:deep_sea_dolphin",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                "mythicus_blp:is_attacking": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:has_target": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": false
+                }
+            }
+        },
+        "component_groups": {
+            "mythicus_blp:dolphin_adult": {
+                "minecraft:experience_reward": {
+                    "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0"
+                },
+                "minecraft:loot": {
+                    "table": "loot_tables/mythicus/blp/entities/creatures/deep_sea/deep_sea_dolphin.json"
+                }
+            },
+            "mythicus_blp:dolphin_swimming": {
+                "minecraft:behavior.look_at_player": {
+                    "priority": 8,
+                    "look_distance": 6
+                },
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": true,
+                    "can_walk": false,
+                    "can_breach": false,
+                    "can_sink": false
+                },
+                "minecraft:behavior.random_swim": {
+                    "priority": 5,
+                    "speed_multiplier": 0.9,
+                    "xz_dist": 14,
+                    "y_dist": 4,
+                    "interval": 4,
+                    "avoid_surface": true
+                },
+                "minecraft:behavior.swim_wander": {
+                    "priority": 6,
+                    "interval": 1.0,
+                    "speed_multiplier": 0.9,
+                    "look_ahead": 3,
+                    "wander_time": 3
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.25
+                },
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "on_ground",
+                                        "operator": "==",
+                                        "value": true
+                                    },
+                                    {
+                                        "test": "in_water",
+                                        "operator": "!=",
+                                        "value": true
+                                    }
+                                ]
+                            },
+                            "event": "mythicus_blp:navigation_on_land"
+                        }
+                    ]
+                }
+            },
+            "mythicus_blp:dolphin_on_land": {
+                "minecraft:movement": {
+                    "value": 0.1
+                },
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": true,
+                    "can_swim": true,
+                    "can_walk": true,
+                    "can_breach": false,
+                    "can_jump": false
+                },
+                "minecraft:drying_out_timer": {
+                    "total_time": 10,
+                    "water_bottle_refill_time": 0,
+                    "dried_out_event": {
+                        "event": "mythicus_blp:dried_out"
+                    },
+                    "stopped_drying_out_event": {
+                        "event": "mythicus_blp:stop_drying_out"
+                    },
+                    "recover_after_dried_out_event": {
+                        "event": "mythicus_blp:recover_after_dried_out"
+                    }
+                }
+            },
+            "mythicus_blp:dolphin_on_land_in_rain": {
+                "minecraft:movement": {
+                    "value": 0.1
+                },
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": true,
+                    "can_swim": true,
+                    "can_walk": true,
+                    "can_breach": false,
+                    "can_jump": false
+                },
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "filters": {
+                                "test": "in_water",
+                                "operator": "==",
+                                "value": true
+                            },
+                            "event": "mythicus_blp:navigation_off_land"
+                        },
+                        {
+                            "filters": {
+                                "test": "in_water_or_rain",
+                                "operator": "!=",
+                                "value": true
+                            },
+                            "event": "mythicus_blp:start_drying_out"
+                        }
+                    ]
+                }
+            },
+            "mythicus_blp:dolphin_dried": {
+                "minecraft:damage_over_time": {
+                    "damage_per_hurt": 1,
+                    "time_between_hurt": 0
+                }
+            },
+            "mythicus_blp:dolphin_hostile": {
+                "minecraft:angry": {
+                    "duration": 25,
+                    "broadcast_anger": true,
+                    "broadcast_range": 16,
+                    "calm_event": {
+                        "event": "mythicus_blp:on_calm",
+                        "target": "self"
+                    }
+                },
+                "minecraft:on_target_acquired": {}
+            },
+            "mythicus_blp:dolphin_aggro_intro": {
+                "minecraft:timer": {
+                    "looping": false,
+                    "time": 1.0,
+                    "time_down_event": {
+                        "event": "mythicus_blp:start_dolphin_attack"
+                    }
+                }
+            },
+            "mythicus_blp:dolphin_attacking": {
+                "minecraft:underwater_movement": {
+                    "value": 0.15
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 2,
+                    "track_target": true,
+                    "speed_multiplier": 1.5
+                },
+                "minecraft:timer": {
+                    "looping": true,
+                    "time": 1.0,
+                    "time_down_event": {
+                        "event": "mythicus_blp:check_attack_state"
+                    }
+                }
+            },
+            "mythicus_blp:dolphin_targeting": {
+                "minecraft:behavior.nearest_attackable_target": {
+                    "priority": 1,
+                    "within_radius": 20.0,
+                    "must_see": true,
+                    "reselect_targets": true,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "in_water",
+                                        "subject": "other",
+                                        "operator": "==",
+                                        "value": true
+                                    },
+                                    {
+                                        "test": "has_ability",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "instabuild"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "mythicus_blp:perfumed"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "mythicus_blp:in_submarine"
+                                    }
+                                ]
+                            },
+                            "max_dist": 20
+                        }
+                    ]
+                },
+                "minecraft:on_target_acquired": {
+                    "event": "mythicus_blp:become_hostile",
+                    "target": "self"
+                }
+            },
+            "mythicus_blp:dolphin_surface_sink": {
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": true,
+                    "can_walk": false,
+                    "can_breach": false,
+                    "can_sink": true
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.35
+                },
+                "minecraft:behavior.random_swim": {
+                    "priority": 4,
+                    "speed_multiplier": 1.0,
+                    "xz_dist": 6,
+                    "y_dist": 0,
+                    "interval": 20,
+                    "avoid_surface": true
+                },
+                "minecraft:behavior.swim_wander": {
+                    "priority": 5,
+                    "interval": 1.0,
+                    "speed_multiplier": 0.45,
+                    "look_ahead": 2,
+                    "wander_time": 2
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": ["mythicus_blp_mob", "monster"]
+            },
+            "minecraft:is_hidden_when_invisible": {},
+            "minecraft:nameable": {},
+            "minecraft:collision_box": {
+	"width": 1,
+	"height": 0.5
+},
+            "minecraft:health": {
+                "value": 35,
+                "max": 35
+            },
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "cause": "lava",
+                        "damage_per_tick": 4
+                    }
+                ]
+            },
+            "minecraft:follow_range": {
+                "value": 48
+            },
+            "minecraft:breathable": {
+                "total_supply": 240,
+                "suffocate_time": 0,
+                "breathes_air": true,
+                "breathes_water": false,
+                "generates_bubbles": false
+            },
+            "minecraft:attack": {
+                "damage": 3
+            },
+            "minecraft:movement": {
+                "value": 0.2
+            },
+            "minecraft:underwater_movement": {
+                "value": 0.25
+            },
+            "minecraft:navigation.generic": {
+                "is_amphibious": true,
+                "can_path_over_water": true,
+                "can_swim": true,
+                "can_walk": false,
+                "can_breach": false,
+                "can_sink": false
+            },
+            "minecraft:movement.generic": {},
+            "minecraft:jump.static": {
+                "jump_power": 0.6
+            },
+            "minecraft:can_climb": {},
+            "minecraft:physics": {
+                "has_gravity": true,
+                "has_collision": true,
+                "push_towards_closest_space": true
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:pushable_by_entity": {},
+            "minecraft:leashable": {},
+            "minecraft:balloonable": {},
+            "minecraft:despawn": {
+                "despawn_from_distance": {}
+            },
+            "minecraft:on_target_escape": {
+                "event": "mythicus_blp:on_calm",
+                "target": "self"
+            },
+            "minecraft:behavior.swim_up_for_breath": {
+                "priority": 1
+            },
+            "minecraft:behavior.avoid_mob_type": {
+                "priority": 3,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "any_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "guardian"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "guardian_elder"
+                                }
+                            ]
+                        },
+                        "max_dist": 8,
+                        "walk_speed_multiplier": 1.0,
+                        "sprint_speed_multiplier": 1.0
+                    }
+                ],
+                "probability_per_strength": 0.14
+            },
+            "minecraft:behavior.move_to_water": {
+                "priority": 1,
+                "search_range": 15,
+                "search_height": 5
+            },
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 1,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "any_of": [
+                                { "test": "is_family", "subject": "other", "operator": "not", "value": "player" },
+                                {
+                                    "all_of": [
+                                        { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:perfumed" },
+                                        { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:in_submarine" }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "minecraft:flocking": {
+                "in_water": true,
+                "match_variants": false,
+                "use_center_of_mass": false,
+                "low_flock_limit": 4,
+                "high_flock_limit": 8,
+                "goal_weight": 2.0,
+                "loner_chance": 0.1,
+                "influence_radius": 6.0,
+                "breach_influence": 0.0,
+                "separation_weight": 1.75,
+                "separation_threshold": 3.0,
+                "cohesion_weight": 1.85,
+                "cohesion_threshold": 6.5,
+                "innner_cohesion_threshold": 3.5,
+                "min_height": 4.0,
+                "max_height": 4.0,
+                "block_distance": 2.0,
+                "block_weight": 0.85
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:dolphin_adult",
+                        "mythicus_blp:dolphin_swimming",
+                        "mythicus_blp:dolphin_targeting"
+                    ]
+                },
+                "set_property": {
+                    "mythicus_blp:is_attacking": false,
+                    "mythicus_blp:has_target": false
+                }
+            },
+            "mythicus_blp:navigation_on_land": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:dolphin_swimming"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:dolphin_on_land"]
+                }
+            },
+            "mythicus_blp:navigation_off_land": {
+                "remove": {
+                    "component_groups": [
+                        "mythicus_blp:dolphin_on_land",
+                        "mythicus_blp:dolphin_on_land_in_rain",
+                        "mythicus_blp:dolphin_dried"
+                    ]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:dolphin_swimming"]
+                }
+            },
+            "mythicus_blp:start_drying_out": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:dolphin_on_land_in_rain"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:dolphin_on_land"]
+                }
+            },
+            "mythicus_blp:stop_drying_out": {
+                "remove": {
+                    "component_groups": [
+                        "mythicus_blp:dolphin_on_land",
+                        "mythicus_blp:dolphin_dried"
+                    ]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:dolphin_on_land_in_rain"]
+                }
+            },
+            "mythicus_blp:dried_out": {
+                "add": {
+                    "component_groups": ["mythicus_blp:dolphin_dried"]
+                }
+            },
+            "mythicus_blp:recover_after_dried_out": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:dolphin_dried"]
+                }
+            },
+            "mythicus_blp:start_surface_sink": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:dolphin_swimming"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:dolphin_surface_sink"]
+                }
+            },
+            "mythicus_blp:stop_surface_sink": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:dolphin_surface_sink"]
+                },
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "has_target",
+                            "value": false
+                        },
+                        "add": {
+                            "component_groups": ["mythicus_blp:dolphin_swimming"]
+                        }
+                    }
+                ]
+            },
+            "mythicus_blp:become_hostile": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "in_water",
+                            "value": true
+                        },
+                        "remove": {
+                            "component_groups": ["mythicus_blp:dolphin_attacking", "mythicus_blp:dolphin_targeting"]
+                        },
+                        "add": {
+                            "component_groups": [
+                                "mythicus_blp:dolphin_hostile",
+                                "mythicus_blp:dolphin_aggro_intro"
+                            ]
+                        },
+                        "set_property": {
+                            "mythicus_blp:is_attacking": false,
+                            "mythicus_blp:has_target": true
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "in_water",
+                            "value": false
+                        },
+                        "trigger": "mythicus_blp:on_calm"
+                    }
+                ]
+            },
+            "mythicus_blp:start_dolphin_attack": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "has_target",
+                            "value": true
+                        },
+                        "remove": {
+                            "component_groups": ["mythicus_blp:dolphin_aggro_intro"]
+                        },
+                        "add": {
+                            "component_groups": ["mythicus_blp:dolphin_attacking"]
+                        },
+                        "set_property": {
+                            "mythicus_blp:is_attacking": true
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "has_target",
+                            "value": false
+                        },
+                        "trigger": "mythicus_blp:on_calm"
+                    }
+                ]
+            },
+            "mythicus_blp:check_attack_state": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "has_target",
+                            "value": false
+                        },
+                        "trigger": "mythicus_blp:on_calm"
+                    }
+                ]
+            },
+            "mythicus_blp:on_calm": {
+                "remove": {
+                    "component_groups": [
+                        "mythicus_blp:dolphin_hostile",
+                        "mythicus_blp:dolphin_aggro_intro",
+                        "mythicus_blp:dolphin_attacking"
+                    ]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:dolphin_targeting"]
+                },
+                "set_property": {
+                    "mythicus_blp:is_attacking": false,
+                    "mythicus_blp:has_target": false
+                }
+            }
+        }
+    }
+}

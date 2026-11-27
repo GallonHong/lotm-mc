@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:bowling_roller",
+      "geometry": { "default": "geometry.vol_arcade.bowling.roller" },
+      "textures": { "default": "textures/volcano/arcade/entity/bowling/bowl_ball" },
+      "materials": { "default": "entity_alphatest" },
+      "animations": {
+        "roll": "animation.vol_arcade.bowling.roller.roll",
+        "gutter": "animation.vol_arcade.bowling.roller.gutter",
+        "controller": "controller.animation.vol_arcade.bowling.roller"
+      },
+      "scripts": { "animate": ["controller"] },
+      "render_controllers": ["controller.render.vol_arcade.bowling.common"]
+    }
+  }
+}

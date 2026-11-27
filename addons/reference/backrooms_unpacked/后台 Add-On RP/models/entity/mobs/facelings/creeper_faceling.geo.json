@@ -1,0 +1,82 @@
+{
+	"format_version": "1.8.0",
+	"geometry.xp_backrooms.creeper_faceling": {
+		"texturewidth": 64,
+		"textureheight": 32,
+		"visible_bounds_width": 2,
+		"visible_bounds_height": 3.25,
+		"visible_bounds_offset": [0, 1.375, 0],
+		"bones": [
+			{
+				"name": "body",
+				"pivot": [0, 0, 0]
+			},
+			{
+				"name": "torso",
+				"parent": "body",
+				"pivot": [0, 10, 0],
+				"cubes": [
+					{"origin": [-4, 6, -2], "size": [8, 12, 4], "uv": [16, 16]}
+				],
+				"locators": {
+					"phasing_body": [0, 12, 0]
+				}
+			},
+			{
+				"name": "head",
+				"parent": "body",
+				"pivot": [0, 18, 0],
+				"cubes": [
+					{"origin": [-4, 18, -4], "size": [8, 8, 8], "uv": [0, 0]}
+				],
+				"locators": {
+					"phasing_head": [0, 22, 0]
+				}
+			},
+			{
+				"name": "leg0",
+				"parent": "body",
+				"pivot": [-2, 6, 4],
+				"cubes": [
+					{"origin": [-4, 0, 2], "size": [4, 6, 4], "uv": [0, 16]}
+				],
+				"locators": {
+					"phasing_leg0": [-2, 3, 4]
+				}
+			},
+			{
+				"name": "leg1",
+				"parent": "body",
+				"pivot": [2, 6, 4],
+				"cubes": [
+					{"origin": [0, 0, 2], "size": [4, 6, 4], "uv": [0, 16]}
+				],
+				"locators": {
+					"phasing_leg1": [2, 3, 4]
+				}
+			},
+			{
+				"name": "leg2",
+				"parent": "body",
+				"pivot": [-2, 6, -4],
+				"cubes": [
+					{"origin": [-4, 0, -6], "size": [4, 6, 4], "uv": [0, 16]}
+				],
+				"locators": {
+					"phasing_leg2": [-2, 3, -4]
+				}
+			},
+			{
+				"name": "leg3",
+				"parent": "body",
+				"pivot": [2, 6, -4],
+				"cubes": [
+					{"origin": [0, 0, -6], "size": [4, 6, 4], "uv": [0, 16]}
+				],
+				"locators": {
+					"phasing_leg3": [2, 3, -4]
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "finearts_island_dimension:pirate_ship"
+		},
+		"tags": ["crafting_table"],
+		"pattern": [
+			"#B#",
+			"###"
+		],
+		"key": {
+			"B": { "tag": "minecraft:boats" },
+			"#": { "tag": "minecraft:planks" }
+		},
+		"unlock": [
+			{ "tag": "minecraft:boats" },
+			{ "tag": "minecraft:planks" }
+		],
+		"result": {
+			"item": "finearts_island_dimension:pirate_ship_item",
+			"count": 1
+		}
+	}
+}

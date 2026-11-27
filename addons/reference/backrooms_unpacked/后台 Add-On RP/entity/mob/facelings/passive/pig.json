@@ -1,0 +1,80 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:pig_faceling",
+            "materials": {
+                "default": "entity_alphatest",
+                "phasing": "xp_backrooms_phasing_entity"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/facelings/pig_faceling",
+                "warm": "textures/xp/backrooms/entity/facelings/pig_warm_faceling",
+                "cold": "textures/xp/backrooms/entity/facelings/pig_cold_faceling",
+
+                "phasing_default": "textures/xp/backrooms/entity/facelings/phasing/pig",
+                "phasing_warm": "textures/xp/backrooms/entity/facelings/phasing/pig_warm",
+                "phasing_cold": "textures/xp/backrooms/entity/facelings/phasing/pig_cold",
+
+                "default_saddled": "textures/xp/backrooms/entity/facelings/pig_faceling_saddle",
+                "warm_saddled": "textures/xp/backrooms/entity/facelings/pig_warm_faceling_saddle",
+                "cold_saddled": "textures/xp/backrooms/entity/facelings/pig_cold_faceling_saddle"
+            },
+            "geometry": {
+                "default": "geometry.xp_backrooms.pig_faceling"
+            },
+            "animations": {
+                "look_at_target": "animation.common.look_at_target",
+                "walk": "animation.pig_faceling.walk",
+                "baby_transform": "animation.pig.baby_transform",
+
+                "phasing.root.0": "controller.animation.xp_backrooms.phasing.0",
+                "phasing.root.1": "controller.animation.xp_backrooms.phasing.1",
+                "phasing.root.2": "controller.animation.xp_backrooms.phasing.2",
+                "phasing.0": "animation.pig_faceling.phasing_1",
+                "phasing.1": "animation.pig_faceling.phasing_2",
+                "phasing.2": "animation.pig_faceling.phasing_3"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.xp_backrooms_random_phasing_time_0 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_1 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_2 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_0 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_1 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_2 = math.random_integer(1,5);",
+
+                    "v.xp_backrooms_phasing_head = 0;",
+                    "v.xp_backrooms_phasing_body = 0;",
+                    "v.xp_backrooms_phasing_legs = 0;",
+                    "v.xp_backrooms_phasing_arms = 0;",
+
+                    "v.xp_backrooms_climate_variant = q.property('xp_backrooms:climate_variant') == 'cold' ? 2 : q.property('xp_backrooms:climate_variant') == 'warm' ? 1 : 0;"
+                ],
+                "animate": [
+                    { "walk": "q.modified_move_speed" },
+                    { "baby_transform": "q.is_baby" },
+                    "look_at_target",
+                    "phasing.root.0",
+                    "phasing.root.1",
+                    "phasing.root.2"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.xp_backrooms.pig_faceling",
+                "controller.render.xp_backrooms.faceling.phasing_climate_based"
+            ],
+            "spawn_egg": {
+                "texture": "xp_backrooms:pig_faceling_spawn_egg"
+            },
+            "particle_effects": {
+                "phasing.head": "xp_backrooms:faceling.phasing.head.1",
+                "phasing.body": "xp_backrooms:faceling.phasing.body.1",
+                "phasing.limb": "xp_backrooms:faceling.phasing.limb.1"
+            },
+            "sound_effects": {
+                "phasing": "xp_backrooms:faceling.phasing"
+            }
+        }
+    }
+}

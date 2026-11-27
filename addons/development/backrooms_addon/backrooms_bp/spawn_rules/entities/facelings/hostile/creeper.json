@@ -1,0 +1,94 @@
+{
+    "format_version": "1.8.0",
+    "minecraft:spawn_rules": {
+        "description": {
+            "identifier": "xp_backrooms:creeper_faceling",
+            "population_control": "monster"
+        },
+        "conditions": [
+            {
+                "minecraft:spawns_on_surface": {},
+                "minecraft:spawns_underground": {},
+                "minecraft:spawns_on_block_prevented_filter": [
+                    "xp_backrooms:faceling_carpet",
+                    "xp_backrooms:damp_carpet"
+                ],
+                "minecraft:biome_filter": {
+                    "test": "has_biome_tag",
+                    "value": "monster"
+                },
+                "minecraft:brightness_filter": {
+                    "min": 0,
+                    "max": 7,
+                    "adjust_for_weather": true
+                },
+                "minecraft:difficulty_filter": {
+                    "min": "easy",
+                    "max": "hard"
+                },
+                "minecraft:weight": {
+                    "default": 2
+                },
+                "minecraft:herd": {
+                    "min_size": 1,
+                    "max_size": 1,
+                    "event": "xp_backrooms:overworld_spawn"
+                }
+            },
+            {
+                "minecraft:spawns_underground": {},
+                "minecraft:spawns_on_block_filter": [
+                    "xp_backrooms:faceling_carpet"
+                ],
+                "minecraft:brightness_filter": {
+                    "min": 0,
+                    "max": 15,
+                    "adjust_for_weather": false
+                },
+                "minecraft:difficulty_filter": {
+                    "min": "easy",
+                    "max": "hard"
+                },
+                "minecraft:weight": {
+                    "default": 1
+                },
+                "minecraft:herd": {
+                    "min_size": 1,
+                    "max_size": 1,
+                    "event": "xp_backrooms:lobby_spawn"
+                },
+                "minecraft:density_limit": {
+                    "surface": 1,
+                    "underground": 1
+                }
+            },
+            {
+                "minecraft:spawns_underground": {},
+                "minecraft:spawns_on_block_filter": [
+                    "xp_backrooms:damp_carpet"
+                ],
+                "minecraft:brightness_filter": {
+                    "min": 0,
+                    "max": 15,
+                    "adjust_for_weather": false
+                },
+                "minecraft:difficulty_filter": {
+                    "min": "easy",
+                    "max": "hard"
+                },
+                "minecraft:weight": {
+                    "default": 1
+                },
+                "minecraft:herd": {
+                    "min_size": 1,
+                    "max_size": 1,
+                    "event": "xp_backrooms:lobby_spawn"
+                },
+                "minecraft:density_limit": {
+                    "surface": 1,
+                    "underground": 1
+                }
+            }
+        ]
+    }
+}

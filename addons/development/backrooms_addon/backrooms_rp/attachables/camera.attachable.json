@@ -1,0 +1,49 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "xp_backrooms:camera",
+            "materials": {
+                "default": "entity_emissive_alpha",
+                "flash": "xp_camera_flash_new"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/attachables/camera",
+                "flashing": "textures/xp/backrooms/attachables/camera_flashing",
+                "flash": "textures/xp/backrooms/attachables/camera_flash"
+            },
+            "geometry": {
+                "default": "geometry.xp_backrooms.camera",
+                "flash": "geometry.xp_backrooms.camera.flash"
+            },
+
+            "animations": {
+                "hold.fp": "animation.xp_backrooms.camera.hold.fp",
+                "hold.tp": "animation.xp_backrooms.camera.hold.tp",
+                "take_picture.fp": "animation.xp_backrooms.camera.take_picture.fp",
+                "take_picture.tp": "animation.xp_backrooms.camera.take_picture.tp",
+                "take_picture": "controller.animation.xp_backrooms.camera.take_picture",
+                "take_picture.flash": "controller.animation.xp_backrooms.camera.take_picture.flash"
+            },
+
+            "scripts": {
+                "parent_setup": "t.xp_backrooms_use_camera = v.xp_backrooms_use_camera ?? 0;",
+                "initialize": ["v.is_flashing = false;"],
+                "pre_animation": [
+                    "v.xp_backrooms_use_camera = t.xp_backrooms_use_camera ?? 0;"
+                ],
+                "animate": [
+                    { "hold.fp": "c.is_first_person" },
+                    { "hold.tp": "!c.is_first_person" },
+                    "take_picture",
+                    "take_picture.flash"
+                ]
+            },
+
+            "render_controllers": [
+                "controller.render.xp_backrooms.camera",
+                "controller.render.xp_backrooms.camera.flash"
+            ]
+        }
+    }
+}

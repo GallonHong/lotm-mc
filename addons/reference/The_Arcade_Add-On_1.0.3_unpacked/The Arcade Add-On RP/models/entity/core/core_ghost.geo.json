@@ -1,0 +1,36 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.vol_arcade.core.ghost",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-8, 0, -8],
+							"size": [16, 16, 16],
+							"inflate": -0.5,
+							"uv": {
+								"north": {"uv": [16, 16], "uv_size": [-16, -16], "uv_rotation": 180},
+								"east": {"uv": [16, 16], "uv_size": [-16, -16], "uv_rotation": 180},
+								"south": {"uv": [16, 16], "uv_size": [-16, -16], "uv_rotation": 180},
+								"west": {"uv": [16, 16], "uv_size": [-16, -16], "uv_rotation": 180},
+								"up": {"uv": [0, 0], "uv_size": [16, 16]},
+								"down": {"uv": [0, 0], "uv_size": [16, 16]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

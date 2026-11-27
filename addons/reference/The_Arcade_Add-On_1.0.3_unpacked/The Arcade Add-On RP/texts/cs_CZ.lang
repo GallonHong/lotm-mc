@@ -1,0 +1,307 @@
+pack.description=Postav funkční arkádové automaty a opravdu si na nich zahraj.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Arkádové předměty
+vol_arcade:itemGroup.name.arcade_blocks=Arkádové bloky
+vol_arcade:itemGroup.name.arcade_plushies=Arkádové plyšáky
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Bowling
+entity.vol_arcade:hockey_main.name=Vzduchový hokej
+entity.vol_arcade:hockey_puck.name=Držadlo vzduchového hokeje
+entity.vol_arcade:hockey_disc.name=Puk vzduchového hokeje
+entity.vol_arcade:ball_drop_main.name=Padání míčků
+entity.vol_arcade:memory_main.name=Paměť
+entity.vol_arcade:claw_main.name=Automat s drápem
+entity.vol_arcade:claw_plushie.name=Plyšák
+entity.vol_arcade:portal_main.name=Portál Kapesní arkády
+tile.vol_arcade:steel_trapdoor.name=Ocelové padací dveře
+tile.vol_arcade:arcade_exit.name=Východ z arkády
+tile.vol_arcade:dance_pad_up.name=Taneční podložka (nahoru)
+tile.vol_arcade:dance_pad_down.name=Taneční podložka (dolů)
+tile.vol_arcade:dance_pad_left.name=Taneční podložka (vlevo)
+tile.vol_arcade:dance_pad_right.name=Taneční podložka (vpravo)
+tile.vol_arcade:dance_pad_blank.name=Taneční podložka
+tile.vol_arcade:dance_base.name=Taneční podstavec
+tile.vol_arcade:bowling_lane.name=Bowlingová dráha
+tile.vol_arcade:bowling_gutter.name=Bowlingový žlab
+tile.vol_arcade:bowling_pindeck.name=Plocha s kuželkami
+tile.vol_arcade:cabinet_tube.name=Trubice automatu
+tile.vol_arcade:plushie_panda.name=Plyšová panda
+tile.vol_arcade:plushie_teddy_bear.name=Plyšový medvídek
+tile.vol_arcade:plushie_sulfur_block.name=Plyšový blok síry
+tile.vol_arcade:plushie_pink_kitty.name=Plyšová růžová kočička
+tile.vol_arcade:plushie_mushroom.name=Plyšová houba
+tile.vol_arcade:plushie_dolphin.name=Plyšový delfín
+tile.vol_arcade:plushie_capybara.name=Plyšová kapybara
+tile.vol_arcade:plushie_axolotl.name=Plyšový axolotl
+tile.vol_arcade:plushie_allay.name=Plyšový allay
+tile.vol_arcade:plushie_alien_kitty.name=Plyšová mimozemská kočička
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Jádro automatu
+tile.vol_arcade:cabinet_screen.name=Obrazovka automatu
+tile.vol_arcade:cartridge_dino.name=Kazeta Billy The Jogger
+tile.vol_arcade:cartridge_dance.name=Kazeta Beat Rush
+tile.vol_arcade:cartridge_bonk.name=Kazeta Bonk-a-Mole
+tile.vol_arcade:cartridge_bowling.name=Bowlingová kazeta
+tile.vol_arcade:cartridge_hockey.name=Kazeta vzduchového hokeje
+tile.vol_arcade:cartridge_balldrop.name=Kazeta padání míčků
+tile.vol_arcade:cartridge_claw.name=Kazeta automatu s drápem
+tile.vol_arcade:cartridge_memory.name=Kazeta paměti
+tile.vol_arcade:cartridge_pocket_arcade.name=Kazeta Kapesní arkády
+entity.vol_arcade:core_ghost.name=Stavební vodítko
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Umístit Billy The Jogger
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Umístit Beat Rush
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Umístit Bonk-a-Mole
+
+## Economy
+item.vol_arcade:core_ticket=Arkádový lístek
+item.vol_arcade:guide_book=Průvodce The Arcade Add-On
+item.vol_arcade:bowling_ball=Bowlingová koule
+item.vol_arcade:bowling_ball_idle=Bowlingová koule
+item.vol_arcade:plushie_panda=Plyšová panda
+item.vol_arcade:plushie_teddy_bear=Plyšový medvídek
+item.vol_arcade:plushie_sulfur_block=Plyšový blok síry
+item.vol_arcade:plushie_pink_kitty=Plyšová růžová kočička
+item.vol_arcade:plushie_mushroom=Plyšová houba
+item.vol_arcade:plushie_dolphin=Plyšový delfín
+item.vol_arcade:plushie_capybara=Plyšová kapybara
+item.vol_arcade:plushie_axolotl=Plyšový axolotl
+item.vol_arcade:plushie_allay=Plyšový allay
+item.vol_arcade:plushie_alien_kitty=Plyšová mimozemská kočička
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Světle modrý neonový blok
+tile.vol_arcade:lime_neon_block.name=Limetkový neonový blok
+tile.vol_arcade:yellow_neon_block.name=Žlutý neonový blok
+tile.vol_arcade:red_neon_block.name=Červený neonový blok
+tile.vol_arcade:purple_neon_block.name=Fialový neonový blok
+tile.vol_arcade:step.name=Neonový panel
+tile.vol_arcade:animated_neon_block.name=Animovaný neonový blok
+tile.vol_arcade:black_neon_block.name=Černý neonový blok
+tile.vol_arcade:neon_carpet.name=Neonový schod
+tile.vol_arcade:light_blue_neon_rod.name=Světle modrá neonová trubice
+tile.vol_arcade:lime_neon_rod.name=Limetková neonová trubice
+tile.vol_arcade:yellow_neon_rod.name=Žlutá neonová trubice
+tile.vol_arcade:red_neon_rod.name=Červená neonová trubice
+tile.vol_arcade:purple_neon_rod.name=Fialová neonová trubice
+tile.vol_arcade:black_neon_rod.name=Černá neonová trubice
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Právě probíhá hra.
+vol_arcade.hockey.challenger=§ePřipojil se vyzyvatel!
+vol_arcade.hockey.press_start=§eStiskni držadlo a začni hrát!
+vol_arcade.hockey.join_blue=§eStiskni §9modré§e držadlo a připoj se!
+vol_arcade.hockey.join_red=§eStiskni §cčervené§e držadlo a připoj se!
+vol_arcade.hockey.win_blue=§9§lVYHRÁVAJÍ MODŘÍ!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lVYHRÁVAJÍ ČERVENÍ!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Hra skončila.
+vol_arcade.hockey.left=§7%s odešel.
+vol_arcade.hockey.left_cpu=§7%s odešel, řízení převzal počítač.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Je puk příliš rychlý nebo pomalý? Uprav citlivost interakcí s automatem při plížení!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r právě hraje na tomto automatu. Počkej, až budeš na řadě!
+vol_arcade.arcade.enter=§b>>§r Vítej v The Arcade Add-On! Dobrou zábavu.
+vol_arcade.arcade.rebuilt=§b>>§r Kapesní arkáda byla aktualizována!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lPERFEKTNÍ!§r §7+%s
+vol_arcade.dance.good=§a§lDOBŘE§r §7+%s
+vol_arcade.dance.okay=§e§lUJDE§r §7+%s
+vol_arcade.dance.miss=§c§lMIMO
+vol_arcade.dance.over=§dKonec hry!§r Skóre: §l%s§r
+vol_arcade.dance.over_tickets=§dKonec hry!§r Skóre: §l%s§r   §7+§e%s§7 lístků
+## Memory
+vol_arcade.memory.win=§dVyřešeno!§r Celá sekvence §l%s§r   §7+§e%s§7 lístků
+vol_arcade.memory.over=§dKonec hry!§r Dosažená délka §l%s§r   §7+§e%s§7 lístků
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fStiskni :_input_key.sneak: pro ukončení §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aBowlingová dráha je připravená (délka %s) · vezmi si kouli z vracečky
+vol_arcade.bowling.empty_hand=§7Uvolni ruku, abys mohl vzít kouli
+vol_arcade.bowling.grabbed=§eVzal sis bowlingovou kouli · podrž pro nabití, pusť pro hod
+vol_arcade.bowling.over=§aKonec hry! Skóre %s
+vol_arcade.bowling.over_tickets=§aKonec hry! Skóre %s · +%s lístků
+vol_arcade.bowling.abandon=§eSkóre %s
+vol_arcade.bowling.abandon_tickets=§eSkóre %s · +%s lístků
+vol_arcade.bowling.lane_busy=§7Dráha je obsazená · počkej, až se koule vrátí
+vol_arcade.bowling.lane_game=§7Na této dráze probíhá hra
+vol_arcade.bowling.lane_other=§7Tuto dráhu používá jiný hráč
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Vezmi Billyho na nekonečný běh! Každé stisknutí je skok: přeskakuj kaktusy, uhýbej mouchám a sbírej mince a srdíčka, abys běžel dál.
+vol_arcade.bonk.desc=Bouchej krtky, kteří vylezou, než vyprší čas, ale ty naštvané červené nech být!
+vol_arcade.dance.desc=Šlápni na odpovídající podložku, jakmile šipka dorazí k čáře. Postav se na horní podložku a začni.
+vol_arcade.bowling.desc=Nabij a pusť, aby se koule rozjela po dráze. Sraz všech deset kuželek pro nejvyšší skóre!
+vol_arcade.hockey.desc=Stiskni držadlo, abys obsadil svou stranu, a pak ho řiď pohledem. Vyhrává ten, kdo první dá 7 gólů. Vyzyvatel se může připojit z druhé strany!
+vol_arcade.balldrop.desc=Interaguj, abys upustil míček a trefil kbelík, který zrovna projíždí. Míčků i času je málo, tak dobře miř a chyť jich co nejvíc!
+vol_arcade.claw.desc=Chyť joystick a najeď drápem nad plyšáka. Plížením ho pustíš a můžeš obejít automat a mířit z libovolného úhlu, pak interakcí spustíš dráp dolů!
+vol_arcade.portal.desc=§7Chceš si jen odpočinout a zahrát si s kamarády? Pojď dál!\n\n§7- §fRežim dobrodružství§7: nedá se stavět ani ničit, jen hrát.\n§7- Když budeš chtít odejít, najdi ceduli §fEXIT§7 a prostě vyjdi ven.\n§7- Sdílená všemi v tomto světě!
+
+vol_arcade.memory.desc=Sleduj blikající sekvenci barev a pak ji zopakuj stisky tlačítek. Každé kolo se prodlouží o jednu a tlačítka se pokaždé zamíchají. Tři chyby a končíš!
+vol_arcade.claw.needtickets=§e>>§r Ke hře potřebuješ §6%s lístků§r. Vyhraj je v ostatních hrách!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aChytit§r     :_input_key.sneak: §7Odejít
+vol_arcade.claw.released=§7Pustil jsi joystick. :_input_key.use: pro opětovné chycení
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Kamera shora
+vol_arcade.hockey.pref_sens=Citlivost ovládání (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Tip: zesil hlasitost hudby v nastavení, ať si to pořádně užiješ!
+vol_arcade.dance.intro_play=Jdeme tančit!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Interakcí při plížení nastavíš kterýkoli herní automat!
+vol_arcade.tip.title=Arkádový tip
+vol_arcade.tip.ok=Rozumím!
+vol_arcade.build.machine=Arkádová hra
+vol_arcade.build.no_machine=§cPro tuto kazetu není žádná hra
+vol_arcade.build.wrong_dim=§cArkádové hry lze stavět jen v Přesvětě.
+vol_arcade.build.place_blocks=§ePostav zvýrazněné bloky · interakcí s jádrem otevřeš možnosti
+vol_arcade.build.built=§aHra postavena!
+vol_arcade.build.ejected=§7Kazeta vysunuta
+vol_arcade.build.core_empty=§7Vezmi herní kazetu a použij ji na tomto Jádru automatu, aby ses pustil do stavby.
+vol_arcade.build.built_core=§7Tato hra je postavená a připravená ke hraní.\n\n§7Rozbij §fJádro automatu§7, aby ses jí zbavil.
+vol_arcade.build.needed=§7Ke stavbě ještě chybí:
+vol_arcade.build.place_hint=\n§8Umísti bloky výše k jejich zářícím vodítkům nebo do tohoto Jádra automatu.
+vol_arcade.build.rotate_cw=Otočit po směru hodin
+vol_arcade.build.rotate_ccw=Otočit proti směru hodin
+vol_arcade.build.guides_show=Zobrazit vodítka
+vol_arcade.build.guides_hide=Skrýt vodítka
+vol_arcade.build.eject=Vysunout kazetu
+vol_arcade.build.no_rotate=§cPo umístění bloků oblasti už nejde otáčet. Nejdřív je rozbij.
+vol_arcade.build.fill_need=§7Drž %s §f%s§7 pro vyplnění této oblasti
+vol_arcade.build.fill_short=§cDrž %s §f%s§c pro vyplnění této oblasti · máš %s
+vol_arcade.build.hold_place=§7Drž §f%s§7 pro umístění sem
+vol_arcade.build.any_planks=Prkna (jakýkoli druh)
+vol_arcade.build.leaderboard=Žebříček
+vol_arcade.build.destroy=Zbourat
+vol_arcade.build.lb_header=§lGlobální žebříček
+vol_arcade.build.lb_empty=§7Zatím žádná skóre. Buď první, kdo zapíše rekord!
+vol_arcade.build.lb_best=§7Tvé nejlepší: §a%s
+vol_arcade.build.lb_wins=§7Tvá vítězství: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bPrůvodce The Arcade Add-On
+vol_arcade.guide.pick=§7Vyber si téma ke čtení:
+vol_arcade.guide.back=§8< Zpět
+vol_arcade.guide.added=§bPrůvodce The Arcade Add-On§7 byl přidán do tvého inventáře. Použij ho a začni číst.
+vol_arcade.guide.start.title=Začínáme
+vol_arcade.guide.start.body=§7Vítej v §bThe Arcade Add-On§7!\n§7Hraj arkádové hry, abys získal §elístky§7, a pak je utrať u §bAutomatu s drápem§7 za §dvýhry§7. Čím lepší skóre, tím víc §elístků§7 dostaneš!\n\n§7Začít můžeš dvěma způsoby:\n\n§e§l1. Postav si to sám§r\n§7Vyrob §fJádro automatu§7 a herní §fKazetu§7, vlož kazetu do jádra a vyplň stavební vodítka. Začni jednou hrou a svou arkádu pak rozšiřuj.\nVšechny kroky a náklady najdeš v:\n§f>> Postavit hru§7\n\n§e§l2. Hraj hned§r\n§7Vyrob jednu §fKazetu Kapesní arkády§7, vlož ji do §fJádra automatu§7, vyplň vodítka §fObrazovkami automatu§7 a projdi do Kapesní arkády, kde na tebe a tvé kamarády už čekají všechny hry.\nVíce podrobností v:\n§f>> Kapesní arkáda§7\n\n§8Nevíš, kterou hru postavit první? Mrkni na Hry!
+vol_arcade.guide.build.title=Postavit hru
+vol_arcade.guide.build.body=§71. Umísti blok §fJádra automatu§7 otočený tam, kam má hra směřovat.\n§72. Použij na jádro herní §fKazetu§7. Zářící §bmodrá§7 vodítka ukážou, kam patří bloky.\n§73. Interaguj s každým vodítkem, zatímco držíš blok, který si žádá, a umístí se automaticky. Nebo prostě interaguj s §fJádrem§7 s potřebným blokem v ruce a blok skočí na své místo.\n§74. Jakmile je každé vodítko vyplněné, hra se postaví sama.\n\n§7Během stavby můžeš interakcí s §fJádrem§7 stavbu §fotočit§7 nebo §fvysunout§7 §fKazetu§7.\n\n§7Až bude hotová, plíž se a interaguj s hrou, abys viděl §fžebříček§7 nebo ji §fzboural§7. Rozbití ji také odstraní a vrátí ti §fKazetu§7.
+vol_arcade.guide.games.title=Hry
+vol_arcade.guide.games.body=§7Vyber si hru a podívej se, jak se hraje:
+vol_arcade.guide.craft.core=§e§lJádro automatu§r
+vol_arcade.guide.craft.cartridge=§e§lKazeta§r
+vol_arcade.guide.craft.build=§b§lBloky na stavbu§r
+vol_arcade.guide.craft.note=§8Umísti §7Jádro automatu§8, použij na něj §7Kazetu§8 a pak vyplň zářící vodítka.
+vol_arcade.guide.tickets.title=Plyšáci a lístky
+vol_arcade.guide.tickets.body=§7Získej dobré skóre v kterékoli hře, abys vydělal §elístky§7, a pak je utrať u §bAutomatu s drápem§7 a chyť si §dplyšáky§7.\n\n§7§bAutomat s drápem§7 postavíš tak, že vyrobíš jeho §fKazetu§7 a vložíš ji do bloku §fJádra automatu§7.
+vol_arcade.guide.decor.title=Dekorační bloky
+vol_arcade.guide.decor.body=§7Vyzdob svou arkádu §fSadou neonových bloků§7: bloky, panely, trubice a animovaný blok v několika barvách.\n\n§7Chyť si §fSadu neonových bloků§7 u §bAutomatu s drápem§7. Každá je §fRanec§7 plný namíchaných neonových bloků, takže každá sada je jiná!
+vol_arcade.guide.pocket.title=Kapesní arkáda
+vol_arcade.guide.pocket.body=§7Nechce se ti stavět každou hru zvlášť? §bKapesní arkáda§7 je celý podnik, který už stojí a čeká!\n\n§7Vyrob §fKazetu Kapesní arkády§7, použij ji na §fJádru automatu§7 a vyplň vodítka §fObrazovkami automatu§7. Projdi portálem a jsi tam!\n\n§7Skvělá volba, když si chceš jen odpočinout a zahrát si s kamarády.\n\n§e§lDobré vědět§r\n§7- Uvnitř nemůžeš stavět ani ničit bloky. Kapesní arkáda je na hraní, ne na stavění.\n§7- Když budeš chtít odejít, najdi ceduli §fEXIT§7 a prostě vyjdi ven.
+vol_arcade.guide.socials.title=§d§lPřidej se ke komunitě!
+vol_arcade.guide.socials.body=§9§l» PŘIDEJ SE NA NÁŠ DISCORD «§r\n§7Ukaž svou arkádu komunitě a nakoukni exkluzivně do našich připravovaných Add-Ons! Stav se pozdravit!\n§bvolcanomc.net/discord§r\n\n§7Sleduj §e@VolcanoSMC§7 všude:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Odkaz otevřeš tak, že ho napíšeš do prohlížeče.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

@@ -1,0 +1,48 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.finearts_island_dimension.pirate_skeleton.root": {
+			"initial_state": "idle",
+			"states": {
+				"idle": {
+					"animations": ["idle"],
+					"transitions": [
+						{"preparing": "q.is_delayed_attacking && !q.is_moving"},
+						{"walking": "q.is_moving"}
+					],
+					"blend_transition": 0.15,
+					"blend_via_shortest_path": true
+				},
+				"walking": {
+					"animations": ["walk"],
+					"transitions": [
+						{"preparing": "q.is_delayed_attacking && !q.is_moving"},
+						{"idle": "!q.is_moving"}
+					],
+					"blend_transition": 0.15,
+					"blend_via_shortest_path": true
+				},
+				"preparing": {
+					"animations": ["preparing"],
+					"transitions": [
+						{"hit": "q.all_animations_finished && !q.is_moving"},
+						{"walking": "q.is_moving"},
+						{"idle": "!q.is_delayed_attacking"}
+					],
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true
+				},
+				"hit": {
+					"animations": ["hit"],
+					"transitions": [
+						{"walking": "q.is_moving"},
+						{"idle": "q.all_animations_finished && !q.is_delayed_attacking"},
+						{"preparing": "q.all_animations_finished && q.is_delayed_attacking && !q.is_moving"}
+					],
+					"blend_transition": 0.05,
+					"blend_via_shortest_path": true
+				}
+			}
+		}
+	}
+}

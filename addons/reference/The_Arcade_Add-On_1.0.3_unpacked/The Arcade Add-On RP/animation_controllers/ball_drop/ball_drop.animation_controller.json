@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.ball_drop.ball": {
+      "initial_state": "fall",
+      "states": {
+        "fall": {
+          "animations": ["initial_fall"],
+          "transitions": [
+            { "react_fall": "query.property('vol_arcade:reaction') == 0 && query.all_animations_finished" },
+            { "react_left": "query.property('vol_arcade:reaction') == 1 && query.all_animations_finished" },
+            { "react_right": "query.property('vol_arcade:reaction') == 2 && query.all_animations_finished" },
+            { "react_bucket": "query.property('vol_arcade:reaction') == 3 && query.all_animations_finished" }
+          ]
+        },
+        "react_fall": { "animations": ["fall_through"] },
+        "react_left": { "animations": ["fail_left"] },
+        "react_right": { "animations": ["fail_right"] },
+        "react_bucket": { "animations": ["fall_bucket"] }
+      }
+    },
+    "controller.animation.vol_arcade.ball_drop.main": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [{ "press": "query.property('vol_arcade:press')" }]
+        },
+        "press": {
+          "animations": ["button_press"],
+          "transitions": [{ "idle": "!query.property('vol_arcade:press')" }]
+        }
+      }
+    },
+    "controller.animation.vol_arcade.ball_drop.gameover": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [{ "over": "query.property('vol_arcade:game_over')" }]
+        },
+        "over": {
+          "animations": ["game_over"],
+          "transitions": [{ "idle": "!query.property('vol_arcade:game_over')" }]
+        }
+      }
+    }
+  }
+}

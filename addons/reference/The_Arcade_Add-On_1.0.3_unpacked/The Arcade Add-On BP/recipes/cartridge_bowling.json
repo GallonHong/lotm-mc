@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "vol_arcade:cartridge_bowling"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["RRR", "CBC", "CCC"],
+    "key": {
+      "R": { "item": "minecraft:redstone" },
+      "C": { "item": "minecraft:copper_ingot" },
+      "B": { "item": "vol_arcade:bowling_pindeck" }
+    },
+    "unlock": [{ "item": "vol_arcade:cabinet_core" }],
+    "result": { "item": "vol_arcade:cartridge_bowling" }
+  }
+}

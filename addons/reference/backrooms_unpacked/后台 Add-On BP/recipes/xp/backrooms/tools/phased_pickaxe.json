@@ -1,0 +1,26 @@
+{
+    "format_version": "1.12",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "xp_backrooms:phased_pickaxe"
+        },
+        "tags": ["crafting_table"],
+        "pattern": ["XXX", " # ", " # "],
+        "unlock": [
+            {
+                "item": "xp_backrooms:phased_diamond"
+            }
+        ],
+        "key": {
+            "#": {
+                "item": "minecraft:stick"
+            },
+            "X": {
+                "item": "xp_backrooms:phased_diamond"
+            }
+        },
+        "result": {
+            "item": "xp_backrooms:phased_pickaxe"
+        }
+    }
+}

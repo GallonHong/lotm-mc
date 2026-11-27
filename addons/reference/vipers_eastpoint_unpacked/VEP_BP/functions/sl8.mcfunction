@@ -1,0 +1,1 @@
+scoreboard objectives add sl8 dummy sl8

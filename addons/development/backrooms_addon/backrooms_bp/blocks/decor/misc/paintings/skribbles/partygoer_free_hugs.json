@@ -1,0 +1,133 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:block": {
+    "description": {
+      "menu_category": {
+        "category": "none"
+      },
+      "identifier": "xp_backrooms:scribble.partygoer_free_hugs",
+      "states": {
+        "xp_backrooms:block.naturally_placed": [
+          false,
+          true
+        ]
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('xp_backrooms:block.naturally_placed') == true",
+        "components": {
+          "minecraft:destructible_by_explosion": false,
+          "minecraft:destructible_by_mining": false
+        }
+      },
+      {
+        "condition": "query.block_state('xp_backrooms:block.naturally_placed') == false",
+        "components": {
+          "minecraft:destructible_by_mining": {
+            "seconds_to_destroy": 0.3
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              -180,
+              0,
+              -180
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          7.45
+        ],
+        "size": [
+          16,
+          16,
+          0.5
+        ]
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.xp_backrooms.note.1x1"
+      },
+      "tag:xp_backrooms:scribble_block": {
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "render_method": "blend",
+          "texture": "xp_backrooms:scribble.partygoer_free_hugs"
+        }
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "block_filter": [
+              {
+                "tags": "!q.any_tag('xp_backrooms:scribble_block')"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:loot": "loot_tables/empty.json"
+    }
+  }
+}

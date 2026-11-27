@@ -1,0 +1,116 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.plushie.pose_0": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [0, 0, 0]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_1": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [0, 40, 0]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_2": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [4, -65, -3]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_3": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [-90, -30, 0],
+					"position": [2.51059, 3, -5.24264]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_4": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [-90, 45, 0],
+					"position": [-3.89949, 3, -4.24264]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_5": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [-90, 0, 0],
+					"position": [0, 3, -6]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.allay_head": {
+			"loop": true,
+			"animation_length": 4,
+			"bones": {
+				"allay_root": {
+					"position": [0, "math.sin(q.anim_time*90)", 0]
+				},
+				"allay_wing_r": {
+					"rotation": [0, "-math.cos(q.anim_time*360)*3", 0]
+				},
+				"allay_wing_l": {
+					"rotation": [0, "math.cos(q.anim_time*360)*3", 0]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_6": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [-132.5, 0, 0],
+					"position": [0, 8.75, -4]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_7": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [-45, 0, 90],
+					"position": [-3.75, 5.25, -1.75]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_8": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [-45, 0, -90],
+					"position": [3.75, 5.25, -1.75]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_9": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [5, -45, -180],
+					"position": [0.75, 5.25, 1.25]
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.pose_10": {
+			"loop": true,
+			"bones": {
+				"plushie_offset": {
+					"rotation": [-160, -180, 0],
+					"position": [0, 4.75, 1]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,156 @@
+{
+    "format_version": "1.21.51",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:death_entity",
+            "is_spawnable": false,
+            "is_summonable": true,
+
+            "properties": {
+                //* Determines if the entity is set up properly
+                "xp_backrooms:is_setup": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* Current movement state of the entity
+                "xp_backrooms:movement": {
+                    "client_sync": true,
+                    "type": "enum",
+                    "default": "none",
+                    "values": ["none", "straight", "left", "right", "kill"]
+                },
+
+                //* Body yaw rotation value
+                "xp_backrooms:rotation": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 270],
+                    "default": 0
+                },
+
+                //* Returns true if the entity is attacking
+                //* The entity will attack if it is within range of the player
+                "xp_backrooms:is_attacking": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* Whether to enable particles or not from emitting in the client-side
+                "xp_backrooms:enable_particles": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* Difficulty for this death entity, 0 being easy, 1 hard
+                "xp_backrooms:difficulty": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 1],
+                    "default": 0
+                }
+            }
+        },
+
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:body_rotation_axis_aligned": {},
+            "minecraft:collision_box": { "height": 0, "width": 0 },
+            "minecraft:attack": { "damage": 0 },
+            "minecraft:health": { "min": 1, "value": 1 },
+            "minecraft:type_family": {
+                "family": ["deathEntity", "backroomsMonster", "monster", "mob"]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": { "cause": "all", "deals_damage": "no" }
+            },
+            "minecraft:fire_immune": {},
+            "minecraft:reflect_projectiles": {
+                "azimuth_angle": "180.0 + Math.random(-20.0, 20.0)",
+                "reflection_scale": "0.125",
+                "reflected_projectiles": [
+                    "xp_bottle",
+                    "thrown_trident",
+                    "shulker_bullet",
+                    "dragon_fireball",
+                    "arrow",
+                    "snowball",
+                    "egg",
+                    "fireball",
+                    "splash_potion",
+                    "ender_pearl",
+                    "wither_skull",
+                    "wither_skull_dangerous",
+                    "small_fireball",
+                    "lingering_potion",
+                    "llama_spit",
+                    "fireworks_rocket",
+                    "fishing_hook"
+                ]
+            },
+            "minecraft:follow_range": { "value": 64 },
+
+            // Entity Core //
+            "minecraft:tick_world": {
+                "never_despawn": true,
+                "radius": 2
+            },
+            "minecraft:timer": {
+                "time": 1,
+                "looping": true,
+                "time_down_event": {
+                    "event": "xp_backrooms:check_to_despawn",
+                    "target": "self"
+                }
+            },
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": {},
+            "minecraft:pushable": {},
+            "minecraft:persistent": {}
+        },
+
+        "component_groups": {
+            "xp_backrooms:instant_despawn": {
+                "minecraft:instant_despawn": {
+                    "remove_child_entities": false
+                }
+            }
+        },
+
+        "events": {
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": {
+                    "component_groups": ["xp_backrooms:instant_despawn"]
+                }
+            },
+
+            "xp_backrooms:check_to_despawn": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "xp_backrooms:is_setup",
+                            "value": false
+                        },
+                        "add": {
+                            "component_groups": ["xp_backrooms:instant_despawn"]
+                        }
+                    }
+                ]
+            },
+
+            "xp_backrooms:is_doing_takedown": {
+                "set_property": { "xp_backrooms:movement": "kill" }
+            },
+            "xp_backrooms:is_done_takedown": {
+                "set_property": { "xp_backrooms:movement": "none" }
+            }
+        }
+    }
+}

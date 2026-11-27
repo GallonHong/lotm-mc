@@ -1,0 +1,22 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:item": {
+        "description": {
+            "identifier": "mythicus_blp:harpoon_ammo",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": "mythicus_blp:harpoon_projectile",
+            "minecraft:max_stack_size": 16,
+            "minecraft:projectile": {
+                "minimum_critical_power": 1.25,
+                "projectile_entity": "mythicus_blp:harpoon_projectile"
+            },
+            "minecraft:display_name": {
+                "value": "item.mythicus_blp:harpoon_ammo.name"
+            }
+        }
+    }
+}

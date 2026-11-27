@@ -1,0 +1,17 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.bowling.roller": {
+      "initial_state": "roll",
+      "states": {
+        "roll": {
+          "animations": ["roll"],
+          "transitions": [{ "gutter": "query.property('vol_arcade:gutter')" }]
+        },
+        "gutter": {
+          "animations": ["gutter"]
+        }
+      }
+    }
+  }
+}

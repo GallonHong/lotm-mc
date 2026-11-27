@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "finearts_island_dimension:crab",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/finearts/island_dimension/entity/crab"
+			},
+			"geometry": {
+				"default": "geometry.finearts_island_dimension.crab"
+			},
+			"animations": {
+				"idle": "animation.finearts_island_dimension.crab.idle",
+				"walk": "animation.finearts_island_dimension.crab.walk",
+				"attack": "animation.finearts_island_dimension.crab.attack",
+				"attack2": "animation.finearts_island_dimension.crab.attack2",
+				"attack_controller": "controller.animation.finearts_island_dimension.crab.attack",
+				"movement_controller": "controller.animation.finearts_island_dimension.crab.movement"
+			},
+			"scripts": {
+				"initialize": [
+					"variable.attack_choice = 0;"
+				],
+				"animate": [
+					"movement_controller",
+					"attack_controller"
+				]
+			},
+			"particle_effects": {
+				"attack_bubbles": "finearts_island_dimension:bubbles_attack_crab"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"spawn_egg": {
+				"base_color": "#9e4615",
+				"overlay_color": "#f27936"
+			}
+		}
+	}
+}

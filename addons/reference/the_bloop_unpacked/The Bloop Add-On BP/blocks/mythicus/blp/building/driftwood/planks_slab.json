@@ -1,0 +1,135 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:driftwood_planks_slab",
+            "menu_category": {
+                "category": "none"
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:vertical_half"]
+                }
+            },
+            "states": {
+                "mythicus_blp:double": [false, true]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'bottom' && !q.block_state('mythicus_blp:double')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 8, 16]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 8, 16]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('mythicus_blp:double')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [-8, 8, -8],
+                        "size": [16, 8, 16]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [-8, 8, -8],
+                        "size": [16, 8, 16]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('mythicus_blp:double')",
+                "components": {
+                    "minecraft:geometry": "minecraft:geometry.full_block",
+                    "minecraft:light_dampening": 15,
+                    "minecraft:loot": "loot_tables/mythicus/blp/blocks/building/driftwood_planks_slab_double.json"
+                }
+            }
+        ],
+        "components": {
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 6
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": true,
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            },
+            "tag:mythicus_blp:custom_slab": {},
+            "minecraft:geometry": {
+                "identifier": "geometry.mythicus_blp.slab",
+                "bone_visibility": {
+                    "bottom_slab": "q.block_state('minecraft:vertical_half') == 'bottom'",
+                    "top_slab": "q.block_state('minecraft:vertical_half') == 'top'"
+                }
+            },
+            "minecraft:loot": "loot_tables/mythicus/blp/blocks/building/driftwood_planks_slab_single.json",
+            "minecraft:flammable": {
+                "destroy_chance_modifier": 20,
+                "catch_chance_modifier": 5
+            },
+            "tag:mythicus:is_axe_item_destructible": {},
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2.0,
+                "item_specific_speeds": [
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:wooden_tier')"
+                        },
+                        "destroy_speed": 1.5
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:stone_tier')"
+                        },
+                        "destroy_speed": 0.75
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:iron_tier')"
+                        },
+                        "destroy_speed": 0.5
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:golden_tier')"
+                        },
+                        "destroy_speed": 0.25
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:diamond_tier')"
+                        },
+                        "destroy_speed": 0.4
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:netherite_tier')"
+                        },
+                        "destroy_speed": 0.35
+                    }
+                ]
+            },
+            "mythicus_blp:slab_on_interact": {},
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:driftwood_planks",
+                    "render_method": "opaque"
+                }
+            },
+            "minecraft:map_color": "#bfbb94",
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "obstruct_rain"
+            }
+        }
+    }
+}

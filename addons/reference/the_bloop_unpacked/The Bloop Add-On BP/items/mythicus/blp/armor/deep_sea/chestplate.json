@@ -1,0 +1,29 @@
+{
+    "format_version": "1.21.50",
+    "minecraft:item": {
+        "description": {
+            "identifier": "mythicus_blp:deep_sea_chestplate",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:max_stack_size": 1,
+            "minecraft:icon": {
+                "textures": {
+                    "default": "mythicus_blp:deep_sea_chestplate"
+                }
+            },
+            "minecraft:display_name": {
+                "value": "item.mythicus_blp:deep_sea_chestplate.name"
+            },
+            "minecraft:durability": {
+                "max_durability": 320
+            },
+            "minecraft:wearable": {
+                "slot": "slot.armor.chest",
+                "protection": 6
+            }
+        }
+    }
+}

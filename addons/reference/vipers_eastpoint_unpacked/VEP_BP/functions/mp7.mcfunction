@@ -1,0 +1,1 @@
+scoreboard objectives add mp7 dummy mp7

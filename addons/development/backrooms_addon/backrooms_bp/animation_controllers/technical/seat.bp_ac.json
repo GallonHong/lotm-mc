@@ -1,0 +1,22 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.bed": {
+            "initial_state": "init",
+            "states": {
+                "init": {
+                    "transitions": [{ "default": "1" }]
+                },
+
+                "default": {
+                    "transitions": [{ "has_rider": "q.has_rider" }]
+                },
+
+                "has_rider": {
+                    "transitions": [{ "default": "!q.has_rider" }],
+                    "on_entry": ["/scriptevent xp_backrooms_bed:sleep"]
+                }
+            }
+        }
+    }
+}

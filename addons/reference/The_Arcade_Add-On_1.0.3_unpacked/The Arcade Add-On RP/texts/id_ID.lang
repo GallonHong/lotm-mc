@@ -1,0 +1,307 @@
+pack.description=Bangun mesin arcade yang benar-benar bisa dimainkan.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Barang arcade
+vol_arcade:itemGroup.name.arcade_blocks=Blok arcade
+vol_arcade:itemGroup.name.arcade_plushies=Boneka arcade
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Boling
+entity.vol_arcade:hockey_puck.name=Pemukul air hockey
+entity.vol_arcade:hockey_disc.name=Keping air hockey
+entity.vol_arcade:ball_drop_main.name=Jatuh Bola
+entity.vol_arcade:memory_main.name=Memori
+entity.vol_arcade:claw_main.name=Mesin capit
+entity.vol_arcade:claw_plushie.name=Boneka
+entity.vol_arcade:portal_main.name=Portal Arcade Saku
+tile.vol_arcade:steel_trapdoor.name=Pintu jebakan baja
+tile.vol_arcade:arcade_exit.name=Pintu keluar arcade
+tile.vol_arcade:dance_pad_up.name=Papan dansa (atas)
+tile.vol_arcade:dance_pad_down.name=Papan dansa (bawah)
+tile.vol_arcade:dance_pad_left.name=Papan dansa (kiri)
+tile.vol_arcade:dance_pad_right.name=Papan dansa (kanan)
+tile.vol_arcade:dance_pad_blank.name=Papan dansa
+tile.vol_arcade:dance_base.name=Alas dansa
+tile.vol_arcade:bowling_lane.name=Lintasan boling
+tile.vol_arcade:bowling_gutter.name=Selokan boling
+tile.vol_arcade:bowling_pindeck.name=Landasan pin
+tile.vol_arcade:cabinet_tube.name=Tabung mesin
+tile.vol_arcade:plushie_panda.name=Boneka panda
+tile.vol_arcade:plushie_teddy_bear.name=Boneka beruang
+tile.vol_arcade:plushie_sulfur_block.name=Boneka blok belerang
+tile.vol_arcade:plushie_pink_kitty.name=Boneka kucing merah muda
+tile.vol_arcade:plushie_mushroom.name=Boneka jamur
+tile.vol_arcade:plushie_dolphin.name=Boneka lumba-lumba
+tile.vol_arcade:plushie_capybara.name=Boneka kapibara
+tile.vol_arcade:plushie_axolotl.name=Boneka axolotl
+tile.vol_arcade:plushie_allay.name=Boneka allay
+tile.vol_arcade:plushie_alien_kitty.name=Boneka kucing alien
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Inti mesin
+tile.vol_arcade:cabinet_screen.name=Layar mesin
+tile.vol_arcade:cartridge_dino.name=Kartrid Billy The Jogger
+tile.vol_arcade:cartridge_dance.name=Kartrid Beat Rush
+tile.vol_arcade:cartridge_bonk.name=Kartrid Bonk-a-Mole
+tile.vol_arcade:cartridge_bowling.name=Kartrid boling
+tile.vol_arcade:cartridge_hockey.name=Kartrid air hockey
+tile.vol_arcade:cartridge_balldrop.name=Kartrid jatuh bola
+tile.vol_arcade:cartridge_claw.name=Kartrid mesin capit
+tile.vol_arcade:cartridge_memory.name=Kartrid memori
+tile.vol_arcade:cartridge_pocket_arcade.name=Kartrid Arcade Saku
+entity.vol_arcade:core_ghost.name=Panduan bangun
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Tempatkan Billy The Jogger
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Tempatkan Beat Rush
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Tempatkan Bonk-a-Mole
+
+## Economy
+item.vol_arcade:core_ticket=Tiket arcade
+item.vol_arcade:guide_book=Panduan The Arcade Add-On
+item.vol_arcade:bowling_ball=Bola boling
+item.vol_arcade:bowling_ball_idle=Bola boling
+item.vol_arcade:plushie_panda=Boneka panda
+item.vol_arcade:plushie_teddy_bear=Boneka beruang
+item.vol_arcade:plushie_sulfur_block=Boneka blok belerang
+item.vol_arcade:plushie_pink_kitty=Boneka kucing merah muda
+item.vol_arcade:plushie_mushroom=Boneka jamur
+item.vol_arcade:plushie_dolphin=Boneka lumba-lumba
+item.vol_arcade:plushie_capybara=Boneka kapibara
+item.vol_arcade:plushie_axolotl=Boneka axolotl
+item.vol_arcade:plushie_allay=Boneka allay
+item.vol_arcade:plushie_alien_kitty=Boneka kucing alien
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Blok neon biru muda
+tile.vol_arcade:lime_neon_block.name=Blok neon hijau limau
+tile.vol_arcade:yellow_neon_block.name=Blok neon kuning
+tile.vol_arcade:red_neon_block.name=Blok neon merah
+tile.vol_arcade:purple_neon_block.name=Blok neon ungu
+tile.vol_arcade:step.name=Panel neon
+tile.vol_arcade:animated_neon_block.name=Blok neon animasi
+tile.vol_arcade:black_neon_block.name=Blok neon hitam
+tile.vol_arcade:neon_carpet.name=Anak tangga neon
+tile.vol_arcade:light_blue_neon_rod.name=Tabung neon biru muda
+tile.vol_arcade:lime_neon_rod.name=Tabung neon hijau limau
+tile.vol_arcade:yellow_neon_rod.name=Tabung neon kuning
+tile.vol_arcade:red_neon_rod.name=Tabung neon merah
+tile.vol_arcade:purple_neon_rod.name=Tabung neon ungu
+tile.vol_arcade:black_neon_rod.name=Tabung neon hitam
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Sedang ada permainan berlangsung.
+vol_arcade.hockey.challenger=§eSeorang penantang bergabung!
+vol_arcade.hockey.press_start=§eTekan pemukul untuk bermain!
+vol_arcade.hockey.join_blue=§eTekan pemukul §9biru§e untuk bergabung!
+vol_arcade.hockey.join_red=§eTekan pemukul §cmerah§e untuk bergabung!
+vol_arcade.hockey.win_blue=§9§lBIRU MENANG!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lMERAH MENANG!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Permainan selesai.
+vol_arcade.hockey.left=§7%s keluar.
+vol_arcade.hockey.left_cpu=§7%s keluar, CPU mengambil alih.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Keping terlalu cepat atau lambat? Atur sensitivitas dengan berinteraksi dengan mesin sambil merunduk!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r sedang bermain di sini. Tunggu giliranmu!
+vol_arcade.arcade.enter=§b>>§r Selamat datang di The Arcade Add-On! Selamat bersenang-senang.
+vol_arcade.arcade.rebuilt=§b>>§r Arcade Saku telah diperbarui!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lSEMPURNA!§r §7+%s
+vol_arcade.dance.good=§a§lBAGUS§r §7+%s
+vol_arcade.dance.okay=§e§lLUMAYAN§r §7+%s
+vol_arcade.dance.miss=§c§lMELESET
+vol_arcade.dance.over=§dPermainan selesai!§r Skor: §l%s§r
+vol_arcade.dance.over_tickets=§dPermainan selesai!§r Skor: §l%s§r   §7+§e%s§7 tiket
+## Memory
+vol_arcade.memory.win=§dTerpecahkan!§r Urutan penuh §l%s§r   §7+§e%s§7 tiket
+vol_arcade.memory.over=§dPermainan selesai!§r Panjang tercapai §l%s§r   §7+§e%s§7 tiket
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fTekan :_input_key.sneak: untuk keluar §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aLintasan boling siap (panjang %s) · ambil bola dari pengembali
+vol_arcade.bowling.empty_hand=§7Kosongkan tanganmu untuk mengambil bola
+vol_arcade.bowling.grabbed=§eBola boling diambil · tahan untuk mengisi tenaga, lepas untuk melempar
+vol_arcade.bowling.over=§aPermainan selesai! Skor %s
+vol_arcade.bowling.over_tickets=§aPermainan selesai! Skor %s · +%s tiket
+vol_arcade.bowling.abandon=§eSkor %s
+vol_arcade.bowling.abandon_tickets=§eSkor %s · +%s tiket
+vol_arcade.bowling.lane_busy=§7Lintasan sibuk · tunggu bolanya kembali
+vol_arcade.bowling.lane_game=§7Ada permainan berlangsung di lintasan ini
+vol_arcade.bowling.lane_other=§7Pemain lain sedang memakai lintasan ini
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Ajak Billy berlari tanpa henti! Setiap tekan adalah lompatan: lompati kaktus, hindari lalat, dan ambil koin serta hati agar tetap berlari.
+vol_arcade.bonk.desc=Pukul tikus tanah yang muncul sebelum waktu habis, tapi jangan sentuh yang merah dan marah!
+vol_arcade.dance.desc=Injak papan yang sesuai saat panah mencapai garis. Berdiri di papan atas untuk memulai.
+vol_arcade.bowling.desc=Isi tenaga lalu lepas untuk menggelindingkan bola di lintasan. Jatuhkan sepuluh pin untuk skor tertinggi!
+vol_arcade.hockey.desc=Tekan pemukul untuk memilih sisimu, lalu kendalikan dengan arah pandang. Yang lebih dulu mencetak 7 gol menang. Penantang bisa bergabung dari ujung lain!
+vol_arcade.balldrop.desc=Berinteraksi untuk menjatuhkan bola ke ember yang sedang lewat. Bola dan waktu terbatas, jadi atur waktumu dan tangkap sebanyak mungkin!
+vol_arcade.claw.desc=Pegang joystick dan arahkan capit ke atas boneka. Merunduk untuk melepas dan berjalanlah agar bisa membidik dari segala sudut, lalu berinteraksi untuk menurunkan capit!
+vol_arcade.portal.desc=§7Cuma ingin santai dan main bareng teman? Silakan masuk!\n\n§7- §fMode petualangan§7: tidak bisa memecah atau menaruh blok, hanya bermain.\n§7- Untuk keluar, cari papan §fEXIT§7 lalu tinggal berjalan keluar.\n§7- Dipakai bersama semua orang di dunia ini!
+
+vol_arcade.memory.desc=Perhatikan urutan warna berkedip, lalu tekan tombolnya untuk mengulanginya. Setiap ronde bertambah satu dan tombolnya diacak setiap giliran. Tiga kali salah, selesai!
+vol_arcade.claw.needtickets=§e>>§r Kamu butuh §6%s tiket§r untuk bermain. Menangkan di permainan lain!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aAmbil§r     :_input_key.sneak: §7Keluar
+vol_arcade.claw.released=§7Kamu melepas joystick. :_input_key.use: untuk memegangnya lagi
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Kamera dari atas
+vol_arcade.hockey.pref_sens=Sensitivitas kontrol (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Tips: naikkan volume musik di pengaturan untuk pengalaman penuh!
+vol_arcade.dance.intro_play=Ayo menari!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Berinteraksi sambil merunduk untuk mengatur mesin permainan mana pun!
+vol_arcade.tip.title=Tips arcade
+vol_arcade.tip.ok=Paham!
+vol_arcade.build.machine=Permainan arcade
+vol_arcade.build.no_machine=§cTidak ada permainan untuk kartrid itu
+vol_arcade.build.wrong_dim=§cPermainan arcade hanya bisa dibangun di Dunia Atas.
+vol_arcade.build.place_blocks=§eTaruh blok yang disorot untuk membangun · berinteraksi dengan inti untuk opsi
+vol_arcade.build.built=§aPermainan selesai dibangun!
+vol_arcade.build.ejected=§7Kartrid dikeluarkan
+vol_arcade.build.core_empty=§7Pegang Kartrid permainan dan gunakan pada Inti mesin ini untuk mulai membangun.
+vol_arcade.build.built_core=§7Permainan ini sudah dibangun dan siap dimainkan.\n\n§7Pecahkan §fInti mesin§7 untuk membongkarnya.
+vol_arcade.build.needed=§7Masih dibutuhkan untuk membangun:
+vol_arcade.build.place_hint=\n§8Taruh blok di atas pada panduan yang menyala atau ke dalam Inti mesin ini.
+vol_arcade.build.rotate_cw=Putar searah jarum jam
+vol_arcade.build.rotate_ccw=Putar berlawanan jarum jam
+vol_arcade.build.guides_show=Tampilkan panduan
+vol_arcade.build.guides_hide=Sembunyikan panduan
+vol_arcade.build.eject=Keluarkan kartrid
+vol_arcade.build.no_rotate=§cTidak bisa diputar setelah blok area dipasang. Pecahkan dulu.
+vol_arcade.build.fill_need=§7Pegang %s §f%s§7 untuk mengisi area ini
+vol_arcade.build.fill_short=§cPegang %s §f%s§c untuk mengisi area ini · kamu punya %s
+vol_arcade.build.hold_place=§7Pegang §f%s§7 untuk menaruhnya di sini
+vol_arcade.build.any_planks=Papan (jenis apa pun)
+vol_arcade.build.leaderboard=Papan peringkat
+vol_arcade.build.destroy=Hancurkan
+vol_arcade.build.lb_header=§lPapan peringkat global
+vol_arcade.build.lb_empty=§7Belum ada skor. Jadilah yang pertama mencetak rekor!
+vol_arcade.build.lb_best=§7Terbaikmu: §a%s
+vol_arcade.build.lb_wins=§7Kemenanganmu: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bPanduan The Arcade Add-On
+vol_arcade.guide.pick=§7Pilih topik untuk dibaca:
+vol_arcade.guide.back=§8< Kembali
+vol_arcade.guide.added=§bPanduan The Arcade Add-On§7 ditambahkan ke inventarismu. Gunakan untuk mulai membaca.
+vol_arcade.guide.start.title=Cara memulai
+vol_arcade.guide.start.body=§7Selamat datang di §bThe Arcade Add-On§7!\n§7Mainkan permainan arcade untuk mendapat §etiket§7, lalu tukarkan di §bMesin capit§7 untuk memenangkan §dhadiah§7. Makin bagus skormu, makin banyak §etiket§7 yang kamu dapat!\n\n§7Ada dua cara untuk memulai:\n\n§e§l1. Bangun sendiri§r\n§7Buat §fInti mesin§7 dan §fKartrid§7 permainan, masukkan kartrid ke inti, lalu isi panduan bangunnya. Mulai dari satu permainan dan kembangkan arcademu dari situ.\nSemua langkah dan biayanya ada di:\n§f>> Membangun permainan§7\n\n§e§l2. Langsung main§r\n§7Buat satu §fKartrid Arcade Saku§7 dan masukkan ke §fInti mesin§7, isi panduannya dengan §fLayar mesin§7, lalu melangkahlah ke Arcade Saku tempat semua permainan sudah siap menunggu kamu dan teman-temanmu.\nDetail lebih lanjut di:\n§f>> Arcade Saku§7\n\n§8Bingung mau bangun yang mana dulu? Lihat Permainan!
+vol_arcade.guide.build.title=Membangun permainan
+vol_arcade.guide.build.body=§71. Taruh blok §fInti mesin§7, menghadap ke arah yang kamu inginkan untuk permainannya.\n§72. Gunakan §fKartrid§7 permainan pada inti. Panduan §bbiru§7 yang menyala menunjukkan letak blok-bloknya.\n§73. Berinteraksi dengan tiap panduan sambil memegang blok yang diminta agar terpasang otomatis. Atau cukup berinteraksi dengan §fInti§7 sambil memegang blok yang dibutuhkan, dan blok itu langsung ke tempatnya.\n§74. Setelah semua panduan terisi, permainannya akan terbangun sendiri.\n\n§7Saat membangun, berinteraksi dengan §fInti§7 untuk §fmemutar§7 susunannya atau §fmengeluarkan§7 §fKartrid§7.\n\n§7Setelah jadi, merunduk dan berinteraksi dengan permainannya untuk melihat §fpapan peringkat§7 atau §fmenghancurkannya§7. Memecahkannya juga membongkarnya dan mengembalikan §fKartridmu§7.
+vol_arcade.guide.games.title=Permainan
+vol_arcade.guide.games.body=§7Pilih permainan untuk melihat cara mainnya:
+vol_arcade.guide.craft.core=§e§lInti mesin§r
+vol_arcade.guide.craft.cartridge=§e§lKartrid§r
+vol_arcade.guide.craft.build=§b§lBlok untuk membangunnya§r
+vol_arcade.guide.craft.note=§8Taruh §7Inti mesin§8, gunakan §7Kartrid§8 padanya, lalu isi panduan yang menyala.
+vol_arcade.guide.tickets.title=Boneka dan tiket
+vol_arcade.guide.tickets.body=§7Dapatkan skor bagus di permainan mana pun untuk mengumpulkan §etiket§7, lalu tukarkan di §bMesin capit§7 untuk menangkap §dboneka§7.\n\n§7Bangun §bMesin capit§7 dengan membuat §fKartridnya§7 dan memasukkannya ke blok §fInti mesin§7.
+vol_arcade.guide.decor.title=Blok dekorasi
+vol_arcade.guide.decor.body=§7Hias arcademu dengan §fSet Blok Neon§7: blok, panel, tabung, dan satu blok animasi, dalam beberapa warna.\n\n§7Tangkap §fSet Blok Neon§7 di §bMesin capit§7. Tiap set berupa §fBundel§7 berisi campuran blok neon, jadi setiap set yang kamu dapat selalu berbeda!
+vol_arcade.guide.pocket.title=Arcade Saku
+vol_arcade.guide.pocket.body=§7Malas membangun tiap permainan sendiri? §bArcade Saku§7 adalah satu tempat utuh yang sudah jadi dan siap!\n\n§7Buat §fKartrid Arcade Saku§7, gunakan pada §fInti mesin§7, dan isi panduannya dengan §fLayar mesin§7. Melangkahlah lewat portalnya dan kamu sampai!\n\n§7Pilihan bagus kalau kamu cuma ingin santai dan main bareng teman.\n\n§e§lPerlu diketahui§r\n§7- Di dalam kamu tidak bisa menaruh atau memecah blok. Arcade Saku untuk bermain, bukan membangun.\n§7- Untuk keluar, cari papan §fEXIT§7 lalu tinggal berjalan keluar.
+vol_arcade.guide.socials.title=§d§lGabung ke komunitas!
+vol_arcade.guide.socials.body=§9§l» GABUNG KE DISCORD KAMI «§r\n§7Pamerkan arcademu ke komunitas dan intip lebih dulu Add-Ons kami berikutnya! Mampir dan sapa kami!\n§bvolcanomc.net/discord§r\n\n§7Ikuti §e@VolcanoSMC§7 di mana saja:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Ketik tautannya di peramban untuk membukanya.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+entity.vol_arcade:hockey_main.name=Air Hockey
+vol_arcade.dance.intro_title=Beat Rush

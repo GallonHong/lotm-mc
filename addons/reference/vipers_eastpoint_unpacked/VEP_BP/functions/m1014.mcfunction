@@ -1,0 +1,1 @@
+scoreboard objectives add m1014 dummy m1014

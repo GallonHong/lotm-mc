@@ -1,0 +1,1 @@
+scoreboard objectives add ar57 dummy ar57

@@ -1,0 +1,34 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "xp_backrooms:flare_used",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/attachables/flare"
+            },
+            "geometry": {
+                "lit": "geometry.xp_backrooms.flare_lit",
+                "unlit": "geometry.xp_backrooms.flare_unlit",
+                "used": "geometry.xp_backrooms.flare_used"
+            },
+
+            "animations": {
+                "root": "controller.animation.xp_backrooms.attachables",
+                "hold.fp": "animation.xp_backrooms.flare.hold.fp",
+                "hold.off_hand.fp": "animation.xp_backrooms.flare.hold.off_hand.fp",
+                "hold.tp": "animation.xp_backrooms.flare.hold.tp",
+                "hold.off_hand.tp": "animation.xp_backrooms.flare.hold.off_hand.tp"
+            },
+
+            "scripts": {
+                "initialize": ["v.is_lit = false;", "v.is_used = true;"],
+                "animate": ["root"]
+            },
+
+            "render_controllers": ["controller.render.xp_backrooms.flare"]
+        }
+    }
+}

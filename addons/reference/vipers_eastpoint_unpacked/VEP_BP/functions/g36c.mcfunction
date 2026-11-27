@@ -1,0 +1,1 @@
+scoreboard objectives add g36c dummy g36c

@@ -1,0 +1,42 @@
+{
+    "format_version": "1.21.80",
+    "minecraft:item": {
+        "description": {
+            "identifier": "xp_backrooms:camera",
+            "menu_category": { "category": "equipment" }
+        },
+        "components": {
+            "minecraft:icon": "xp_backrooms:camera",
+            "minecraft:max_stack_size": 1,
+            "minecraft:food": {
+                "can_always_eat": true
+            },
+            "minecraft:use_modifiers": {
+                "use_duration": 9999999,
+                "movement_modifier": 0.5
+            },
+            "minecraft:use_animation": "bow",
+            "minecraft:cooldown": {
+                "category": "xp_backrooms_camera",
+                "duration": 1.5
+            },
+            "minecraft:durability": {
+                "max_durability": 20,
+                "damage_chance": {
+                    "min": 1,
+                    "max": 1
+                }
+            },
+            "minecraft:repairable": {
+                "repair_items": [
+                    {
+                        "items": [
+                            "xp_backrooms:lens"
+                        ],
+                        "repair_amount": 20
+                    }
+                ]
+            }
+        }
+    }
+}

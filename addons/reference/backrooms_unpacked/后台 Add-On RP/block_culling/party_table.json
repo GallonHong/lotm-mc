@@ -1,0 +1,46 @@
+{
+    "format_version": "1.20.60",
+    "minecraft:block_culling_rules": {
+        "description": {
+            "identifier": "xp_backrooms:party_table"
+        },
+        "rules": [
+            {
+                "geometry_part": { "bone": "bone", "cube": 2, "face": "up" },
+                "direction": "up"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 2, "face": "east" },
+                "direction": "east"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 2, "face": "west" },
+                "direction": "west"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 2, "face": "south" },
+                "direction": "south"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 2, "face": "north" },
+                "direction": "north"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 0, "face": "down" },
+                "direction": "down"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 1, "face": "down" },
+                "direction": "down"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 3, "face": "down" },
+                "direction": "down"
+            },
+            {
+                "geometry_part": { "bone": "bone", "cube": 4, "face": "down" },
+                "direction": "down"
+            }
+        ]
+    }
+}

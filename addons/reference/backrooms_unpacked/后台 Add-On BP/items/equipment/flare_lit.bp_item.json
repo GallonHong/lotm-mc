@@ -1,0 +1,30 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:item": {
+        "description": {
+            "identifier": "xp_backrooms:flare_lit",
+            "menu_category": { "category": "none" }
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": { "default": "xp_backrooms:flare_lit" }
+            },
+            "minecraft:projectile": {
+                "minimum_critical_power": 1.25,
+                "projectile_entity": "xp_backrooms:flare"
+            },
+            "minecraft:throwable": {
+                "do_swing_animation": true
+            },
+            "minecraft:use_modifiers": {
+                "use_duration": 3600
+            },
+            "minecraft:stacked_by_data": true,
+            "minecraft:max_stack_size": 1,
+            "minecraft:fuel": {
+                "duration": 160
+            },
+            "minecraft:allow_off_hand": true
+        }
+    }
+}

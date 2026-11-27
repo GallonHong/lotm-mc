@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:cultist_villager_elder_guardian",
+            "materials": { "default": "entity_alphatest" },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/villagers/cultist_villager_elder_guardian"
+            },
+            "geometry": { "default": "geometry.mythicus_blp.bloop_villager" },
+            "animations": {
+                "look_at_target": "animation.common.look_at_target",
+                "move": "animation.mythicus_blp.cultist_villager.move"
+            },
+            "scripts": {
+                "animate": [
+                    "look_at_target",
+                    { "move": "query.modified_move_speed" }
+                ]
+            },
+            "render_controllers": [
+                "controller.render.mythicus_blp.cultist_villager_base"
+            ],
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_villager_elder_guardian"
+            }
+        }
+    }
+}

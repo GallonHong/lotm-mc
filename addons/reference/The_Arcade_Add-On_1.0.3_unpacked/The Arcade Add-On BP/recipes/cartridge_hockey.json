@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "vol_arcade:cartridge_hockey"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["RRR", "DIB", "CCC"],
+    "key": {
+      "R": { "item": "minecraft:redstone" },
+      "C": { "item": "minecraft:copper_ingot" },
+      "I": { "item": "minecraft:iron_bars" },
+      "D": { "item": "minecraft:red_dye" },
+      "B": { "item": "minecraft:blue_dye" }
+    },
+    "unlock": [
+      {
+        "item": "vol_arcade:cabinet_core"
+      }
+    ],
+    "result": { "item": "vol_arcade:cartridge_hockey" }
+  }
+}

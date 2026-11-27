@@ -1,0 +1,112 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:player.interaction_test",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false
+        },
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:collision_box": {
+                "height": 1,
+                "width": 0.67
+            },
+            "minecraft:health": {
+                "min": 1,
+                "value": 1
+            },
+            "minecraft:movement": {
+                "min": 0.0,
+                "value": 0.0,
+                "max": 0.0
+            },
+            "minecraft:type_family": {
+                "family": ["technical", "interactionTest", "inanimate"]
+            },
+            "minecraft:fire_immune": {},
+            "minecraft:knockback_resistance": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "entity_attack",
+                        "deals_damage": false,
+                        "on_damage": {
+                            "event": "xp_backrooms:instant_despawn",
+                            "target": "self"
+                        }
+                    },
+                    {
+                        "cause": "all",
+                        "deals_damage": false
+                    }
+                ]
+            },
+            "minecraft:interact": {
+                "interactions": {
+                    "swing": true,
+                    "on_interact": {
+                        "event": "xp_backrooms:interaction_test.successful_interaction",
+                        "target": "self"
+                    }
+                }
+            },
+            // May have use later
+            // "minecraft:environment_sensor": {
+            //     "triggers": {
+            //         "event": "xp_backrooms:instant_despawn", "target": "self",
+            //         "filters": { "test": "light_level", "operator": ">", "value": 4 }
+            //     }
+            // },
+            "minecraft:timer": {
+                "time": 2,
+                "looping": true,
+                "time_down_event": {
+                    "event": "xp_backrooms:try_instant_despawn",
+                    "target": "self"
+                }
+            },
+            // Entity Core //
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:persistent": {}
+        },
+        "component_groups": {
+            "xp_backrooms:instant_despawn": {
+                "minecraft:instant_despawn": {}
+            }
+        },
+        "events": {
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": {
+                    "component_groups": ["xp_backrooms:instant_despawn"]
+                }
+            },
+            "xp_backrooms:try_instant_despawn": {
+                "queue_command": {
+                    "command": "scriptevent xp_backrooms:interactionTest tryDespawn"
+                }
+            },
+            "xp_backrooms:interaction_test.successful_interaction": {
+                "queue_command": {
+                    "command": "scriptevent xp_backrooms:player spectralVisorInteraction",
+                    "target": "other"
+                }
+            }
+        }
+    }
+}

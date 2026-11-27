@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:core_area_ghost",
+      "geometry": {
+        "outline": "geometry.vol_arcade.ghost.area_outline",
+        "model": "geometry.vol_arcade.core.ghost"
+      },
+      "textures": {
+        "outline": "textures/volcano/arcade/entity/core/ghost_area_outline",
+        "model": "textures/volcano/arcade/entity/blocks/bowling_lane"
+      },
+      "materials": { "default": "entity_alphatest_multicolor_tint" },
+      "scripts": {
+        "pre_animation": [
+          "v.aw = math.max(q.property('vol_arcade:area_w'), 1);",
+          "v.ah = math.max(q.property('vol_arcade:area_h'), 1);",
+          "v.ad = math.max(q.property('vol_arcade:area_d'), 1);",
+          "v.fx = 8 * (v.aw - 1);",
+          "v.fz = 8 * (v.ad - 1);",
+          "v.fyu = 16 * (v.ah - 1);",
+          "v.fym = 8 * (v.ah - 1);",
+          "v.sx = (v.aw * 16 - 10) / 6;",
+          "v.sy = (v.ah * 16 - 10) / 6;",
+          "v.sz = (v.ad * 16 - 10) / 6;"
+        ],
+        "animate": ["resize"]
+      },
+      "animations": {
+        "resize": "animation.vol_arcade.ghost.area_outline.resize"
+      },
+      "render_controllers": ["controller.render.vol_arcade.core.area_outline", "controller.render.vol_arcade.core.area_model"]
+    }
+  }
+}

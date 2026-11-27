@@ -1,0 +1,80 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.block_scanner.cooldown": {
+            "initial_state": "moving",
+            "states": {
+                "moving": {
+                    "on_entry": [
+                        "v.is_ready = false;"
+                    ],
+                    "transitions": [{ "not_moving": "!v.is_moving" }]
+                },
+                "not_moving": {
+                    "on_entry": [
+                        "v.xp_backrooms_scanner_countdown = q.life_time+0.6;"
+                    ],
+                    "transitions": [
+                        { "moving": "v.is_moving" },
+                        {
+                            "ready": "q.life_time > v.xp_backrooms_scanner_countdown"
+                        }
+                    ]
+                },
+                "ready": {
+                    "on_entry": ["v.is_ready = true;"],
+                    "transitions": [{ "moving": "v.is_moving" }],
+                    "sound_effects": [{ "effect": "scanner.ready" }]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.block_scanner.use": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "use": "v.xp_backrooms_use_block_scanner" }
+                    ]
+                },
+                "use": {
+                    "on_entry": [
+                        "v.last_scan_at = q.life_time;"
+                    ],
+                    "animations": ["scan"],
+                    "transitions": [
+                        {
+                            "default": "!v.xp_backrooms_use_block_scanner && q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.block_scanner.progress_bar": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "decrement": "v.scanner_bar_frame > 0 && ( v.is_moving || v.force_bar_decrement )" },
+                        { "increment": "v.scanner_bar_frame < 13 && !v.is_moving && !v.force_bar_decrement" }
+                    ]
+                },
+                "increment": {
+                    "on_entry": [
+                        "v.scanner_bar_frame = v.scanner_bar_frame + 1;",
+                        "v.timeout = q.life_time+0.05;"
+                    ],
+                    "transitions": [
+                        { "default": "q.life_time > v.timeout" }
+                    ]
+                },
+                "decrement": {
+                    "on_entry": [
+                        "v.scanner_bar_frame = v.scanner_bar_frame - 1;",
+                        "v.timeout = q.life_time+0.05;"
+                    ],
+                    "transitions": [
+                        { "default": "q.life_time > v.timeout" }
+                    ]
+                }
+            }
+        }
+    }
+}

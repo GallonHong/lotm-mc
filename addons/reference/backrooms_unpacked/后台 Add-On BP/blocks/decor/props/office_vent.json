@@ -1,0 +1,194 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:office_vent",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true],
+
+                "xp_backrooms:trapdoor.powered": [false, true],
+                "xp_backrooms:trapdoor.open": [false, true]
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                },
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:vertical_half"]
+                }
+            }
+        },
+
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.office_vent",
+				"bone_visibility": {
+					"bottom": "q.block_state('minecraft:vertical_half') == 'bottom' && !q.block_state('xp_backrooms:trapdoor.open')",
+					"top": "q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('xp_backrooms:trapdoor.open')",
+					"open": "q.block_state('xp_backrooms:trapdoor.open')"
+				}
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "render_method": "alpha_test",
+                    "texture": "xp_backrooms:office_vent"
+                }
+            },
+
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+
+            "minecraft:map_color": "#54504d",
+
+            "minecraft:selection_box": {
+                "origin": [-8, 0, 6],
+                "size": [16, 16, 2]
+            },
+            "minecraft:collision_box": {
+                "origin": [-8, 0, 6],
+                "size": [16, 16, 2]
+            },
+
+            "minecraft:redstone_consumer": {
+                "min_power": 0
+            },
+
+            "xp_backrooms:trapdoor": {},
+            "tag:xp_backrooms:cancel_torch": {}
+        },
+
+        "permutations": [
+            // Natural/Printed //
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.5,
+                        "item_specific_speeds": [
+                            {
+                                "destroy_speed": 0.75,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:wooden_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.5,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:stone_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.4,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:iron_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.35,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:diamond_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.25,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:netherite_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.15,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:golden_tier')"
+                                }
+                            }
+                        ]
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    }
+                }
+            },
+
+            // Directional States //
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 270, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('xp_backrooms:trapdoor.open')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [-8, 13, -8],
+                        "size": [16, 3, 16]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [-8, 13, -8],
+                        "size": [16, 3, 16]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'bottom' && !q.block_state('xp_backrooms:trapdoor.open')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 3, 16]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 3, 16]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:trapdoor.open')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 16, 3]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 16, 3]
+                    }
+                }
+            }
+        ]
+    }
+}

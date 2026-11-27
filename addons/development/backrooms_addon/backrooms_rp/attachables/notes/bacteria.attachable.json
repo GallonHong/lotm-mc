@@ -1,0 +1,44 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "xp_backrooms:note.bacteria_item",
+      "materials": {
+        "default": "xp_note_handheld"
+      },
+      "textures": {
+        "default": "textures/xp/backrooms/blocks/notes/bacteria"
+      },
+      "geometry": {
+        "default": "geometry.xp_backrooms.note.handheld"
+      },
+      "animations": {
+        "hold.fp": "animation.xp_backrooms.note.handheld.fp",
+        "hold.fp_one_handed": "animation.xp_backrooms.note.handheld.fp_single",
+        "hold.tp": "animation.xp_backrooms.note.handheld.tp"
+      },
+      "scripts": {
+        "parent_setup": "t.player_x_rotation = v.player_x_rotation;",
+        "pre_animation": [
+          "v.player_x_rotation = t.player_x_rotation;",
+          "variable.note_focus = math.clamp(variable.player_x_rotation, 0, 45) / 45;",
+          "v.both_hands_free = query.is_item_name_any('slot.weapon.offhand', '');"
+        ],
+        "animate": [
+          {
+            "hold.fp": "c.is_first_person && v.both_hands_free"
+          },
+          {
+            "hold.fp_one_handed": "c.is_first_person && !v.both_hands_free"
+          },
+          {
+            "hold.tp": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

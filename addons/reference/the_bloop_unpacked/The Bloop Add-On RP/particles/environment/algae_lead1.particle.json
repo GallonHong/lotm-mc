@@ -1,0 +1,71 @@
+{
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "mythicus_blp:algae-trail1",
+            "basic_render_parameters": {
+                "material": "particles_add",
+                "texture": "textures/mythicus/blp/particles/shiny_dust_particle"
+            }
+        },
+        "events": {
+            "event": {
+                "sequence": [
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:glowing_algae_cloud",
+                            "type": "emitter"
+                        }
+                    }
+                ]
+            }
+        },
+        "components": {
+            "minecraft:emitter_rate_steady": {
+                "spawn_rate": 45,
+                "max_particles": 100
+            },
+            "minecraft:emitter_lifetime_looping": {
+                "active_time": 2
+            },
+            "minecraft:emitter_shape_sphere": {
+                "offset": [0, 1, 0],
+                "radius": 1,
+                "direction": [0, 1, 0]
+            },
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": "3+v.particle_random_1*3"
+            },
+            "minecraft:particle_initial_speed": 0.5,
+            "minecraft:particle_motion_dynamic": {
+                "linear_acceleration": [
+                    "math.cos(v.particle_age*180)*math.random(10,15)+math.random(-5,5)",
+                    "math.abs(math.sin(v.particle_age*180)*5)",
+                    "math.sin(v.particle_age*180)*math.random(10,15)+math.random(-5,5)"
+                ],
+                "linear_drag_coefficient": "math.random_integer(1,3)"
+            },
+            "minecraft:particle_appearance_billboard": {
+                "size": ["0.3+math.cos(30+v.particle_age*180)*0.6", "0.15+0.2*v.particle_random_1"],
+                "facing_camera_mode": "lookat_direction",
+                "uv": {
+                    "texture_width": 16,
+                    "texture_height": 16,
+                    "uv": [0, 0],
+                    "uv_size": [16, 16]
+                }
+            },
+            "minecraft:particle_appearance_tinting": {
+                "color": {
+                    "interpolant": "v.particle_age / v.particle_lifetime",
+                    "gradient": {
+                        "0.0": "#00090956",
+                        "0.44": "#FF2759C2",
+                        "0.74": "#FF60FFEE",
+                        "1.0": "#00378994"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,75 @@
+{
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_algae_swallow",
+            "basic_render_parameters": {
+                "material": "particles_blend",
+                "texture": "textures/mythicus/blp/particles/shiny_dust_particle"
+            }
+        },
+        "curves": {
+            "variable.size": {
+                "type": "bezier_chain",
+                "input": "v.particle_age",
+                "nodes": {
+                    "0.02": {
+                        "value": 1.12,
+                        "slope": 1.4
+                    },
+                    "4.0": {
+                        "value": 0.47,
+                        "slope": 0
+                    },
+                    "0.15": {
+                        "value": 1.55,
+                        "slope": 0
+                    },
+                    "0.59": {
+                        "value": 1.16,
+                        "slope": -0.5
+                    }
+                }
+            },
+            "variable.x_size": {
+                "type": "linear",
+                "input": "v.particle_age",
+                "horizontal_range": "v.particle_lifetime",
+                "nodes": [0, 1]
+            }
+        },
+        "components": {
+            "minecraft:emitter_rate_steady": {
+                "spawn_rate": 50,
+                "max_particles": 100
+            },
+            "minecraft:emitter_lifetime_once": {
+                "active_time": 0.25
+            },
+            "minecraft:emitter_shape_point": {
+                "offset": ["math.cos(v.particle_random_1*360)*4.33", "math.sin(v.particle_random_1*360)*4.33", -0.5],
+                "direction": ["-math.cos(v.particle_random_1*360)", "-math.sin(v.particle_random_1*360)", -5]
+            },
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": 1
+            },
+            "minecraft:particle_expire_if_not_in_blocks": ["minecraft:water", "minecraft:flowing_water", "minecraft:bubble_column"],
+            "minecraft:particle_initial_speed": 16,
+            "minecraft:particle_motion_dynamic": {},
+            "minecraft:particle_kill_plane": [0, 0, 1, 6.5],
+            "minecraft:particle_appearance_billboard": {
+                "size": ["(0.2+v.particle_random_3*0.2)*v.size+(v.x_size*4)", "(0.2+v.particle_random_3*0.2)*v.size"],
+                "facing_camera_mode": "lookat_direction",
+                "uv": {
+                    "texture_width": 16,
+                    "texture_height": 16,
+                    "uv": [0, 0],
+                    "uv_size": [16, 16]
+                }
+            },
+            "minecraft:particle_appearance_tinting": {
+                "color": ["0+v.particle_random_4*0.5", "0.7+v.particle_random_4*0.2", 1, "1-(v.particle_age / v.particle_lifetime)"]
+            }
+        }
+    }
+}

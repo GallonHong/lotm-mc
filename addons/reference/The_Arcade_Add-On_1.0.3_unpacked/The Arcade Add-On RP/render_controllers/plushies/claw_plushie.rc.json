@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.vol_arcade.claw_plushie": {
+      "arrays": {
+        "geometries": {
+          "array.carried": [
+            "Geometry.panda_carried",
+            "Geometry.alien_kitty_carried",
+            "Geometry.allay_carried",
+            "Geometry.axolotl_carried",
+            "Geometry.capybara_carried",
+            "Geometry.dolphin_carried",
+            "Geometry.mushroom_carried",
+            "Geometry.pink_kitty_carried",
+            "Geometry.sulfur_block_carried",
+            "Geometry.decor_bag_carried"
+          ]
+        },
+        "textures": {
+          "array.carried_tex": [
+            "Texture.panda_carried",
+            "Texture.alien_kitty_carried",
+            "Texture.allay_carried",
+            "Texture.axolotl_carried",
+            "Texture.capybara_carried",
+            "Texture.dolphin_carried",
+            "Texture.mushroom_carried",
+            "Texture.pink_kitty_carried",
+            "Texture.sulfur_block_carried",
+            "Texture.decor_bag_carried"
+          ]
+        }
+      },
+      "geometry": "array.carried[q.property('vol_arcade:carry_kind')]",
+      "materials": [
+        {
+          "*": "Material.plushie"
+        },
+        {
+          "transparent": "Material.blend"
+        }
+      ],
+      "textures": [
+        "array.carried_tex[q.property('vol_arcade:carry_kind')]"
+      ]
+    }
+  }
+}

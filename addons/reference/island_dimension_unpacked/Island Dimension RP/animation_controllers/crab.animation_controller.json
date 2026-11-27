@@ -1,0 +1,53 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.finearts_island_dimension.crab.movement": {
+			"initial_state": "idle",
+			"states": {
+				"idle": {
+					"animations": [ "idle" ],
+					"transitions": [
+						{ "walk": "query.is_moving" }
+					],
+					"blend_transition": 0.3
+				},
+				"walk": {
+					"animations": [ "walk" ],
+					"transitions": [
+						{ "idle": "!query.is_moving" }
+					],
+					"blend_transition": 0.3
+				}
+			}
+		},
+		"controller.animation.finearts_island_dimension.crab.attack": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{ "attack1": "query.is_delayed_attacking && variable.attack_choice < 1.0" },
+						{ "attack2": "query.is_delayed_attacking" }
+					]
+				},
+				"attack1": {
+					"animations": [ "attack" ],
+					"on_entry": [
+						"variable.attack_choice = math.random(0, 2);"
+					],
+					"transitions": [
+						{ "default": "!query.is_delayed_attacking" }
+					]
+				},
+				"attack2": {
+					"animations": [ "attack2" ],
+					"on_entry": [
+						"variable.attack_choice = math.random(0, 2);"
+					],
+					"transitions": [
+						{ "default": "!query.is_delayed_attacking" }
+					]
+				}
+			}
+		}
+	}
+}

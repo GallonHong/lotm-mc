@@ -1,0 +1,186 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:block_breaker",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "component_groups": {
+            "mythicus_blp:instant_despawn": {
+                "minecraft:instant_despawn": {
+                    "remove_child_entities": false
+                }
+            }
+        },
+        "components": {
+            "minecraft:break_blocks": {
+                "breakable_blocks": [
+                    "mythicus_blp:coprolite",
+                    "mythicus_blp:whale_oil_block",
+                    "mythicus_blp:pearl_black_block",
+                    "mythicus_blp:pearl_pink_block",
+                    "mythicus_blp:pearl_white_block",
+                    "mythicus_blp:ambergris_block",
+                    "mythicus_blp:driftwood_path",
+                    "mythicus_blp:driftwood_path_broken_0",
+                    "mythicus_blp:driftwood_path_broken_1",
+                    "mythicus_blp:bloop_altar",
+                    "mythicus_blp:bloop_ground_1",
+                    "mythicus_blp:bloop_ground_2",
+                    "mythicus_blp:bloop_spine_ground",
+                    "mythicus_blp:bloop_wall_1",
+                    "mythicus_blp:bloop_wall_2",
+                    "mythicus_blp:bloop_wall_3",
+                    "mythicus_blp:bloop_wall_4",
+                    "mythicus_blp:bone",
+                    "mythicus_blp:bone_elbow",
+                    "mythicus_blp:diving_lantern",
+                    "mythicus_blp:driftwood_plank_wall",
+                    "mythicus_blp:driftwood_planks",
+                    "mythicus_blp:driftwood_planks_foundation",
+                    "mythicus_blp:driftwood_planks_foundation_wet",
+                    "mythicus_blp:driftwood_planks_pillar",
+                    "mythicus_blp:driftwood_planks_salted_1",
+                    "mythicus_blp:driftwood_planks_salted_2",
+                    "mythicus_blp:driftwood_planks_slab",
+                    "mythicus_blp:driftwood_planks_stairs",
+                    "mythicus_blp:fish_bones_1",
+                    "mythicus_blp:fish_bones_2",
+                    "mythicus_blp:fish_bones_3",
+                    "mythicus_blp:gastric_geode",
+                    "mythicus_blp:gastric_mushroom",
+                    "mythicus_blp:hanging_stuff",
+                    "mythicus_blp:iron_anchor",
+                    "mythicus_blp:organic_hair",
+                    "mythicus_blp:phonograph",
+                    "mythicus_blp:pillager_skeleton",
+                    "mythicus_blp:plastic_bucket_blue",
+                    "mythicus_blp:plastic_bucket_red",
+                    "mythicus_blp:reeds_foundation",
+                    "mythicus_blp:reeds_roof",
+                    "mythicus_blp:reeds_roof_slab",
+                    "mythicus_blp:reeds_roof_stairs",
+                    "mythicus_blp:reeds_wall_base",
+                    "mythicus_blp:reeds_walls",
+                    "mythicus_blp:riftia",
+                    "mythicus_blp:rope_coil",
+                    "mythicus_blp:sea_shell",
+                    "mythicus_blp:smaller_bone",
+                    "mythicus_blp:starfish",
+                    "mythicus_blp:anchor_altar",
+                    "mythicus_blp:tiki_pole_spruce",
+                    "mythicus_blp:tiki_torch_big_oak",
+                    "mythicus_blp:water_junk",
+                    "mythicus_blp:ground_slit_0",
+                    "mythicus_blp:ground_slit_1",
+                    "mythicus_blp:ground_slit_2",
+                    "mythicus_blp:deep_ore",
+                    "mythicus_blp:wet_reeds_foundation",
+                    "mythicus_blp:wooden_bucket",
+                    "mythicus_blp:wooden_crate",
+                    "minecraft:decorated_pot",
+                    "minecraft:bamboo_stairs",
+                    "minecraft:bamboo_fence",
+                    "minecraft:bamboo_slab",
+                    "minecraft:bamboo_double_slab",
+                    "minecraft:bamboo_door",
+                    "minecraft:bamboo_trapdoor",
+                    "minecraft:bamboo_planks",
+                    "minecraft:trapdoor",
+                    "minecraft:oak_planks",
+                    "minecraft:oak_stairs",
+                    "minecraft:oak_slab",
+                    "minecraft:oak_double_slab",
+                    "minecraft:stripped_oak_log",
+                    "minecraft:spruce_slab",
+                    "minecraft:spruce_door",
+                    "minecraft:spruce_double_slab",
+                    "minecraft:spruce_stairs",
+                    "minecraft:spruce_fence",
+                    "minecraft:spruce_planks",
+                    "minecraft:spruce_pressure_plate",
+                    "minecraft:spruce_trapdoor",
+                    "minecraft:dandelion",
+                    "minecraft:stripped_spruce_log",
+                    "minecraft:campfire",
+                    "minecraft:torch",
+                    "minecraft:crafting_table",
+                    "minecraft:brewing_stand",
+                    "minecraft:hanging_roots",
+                    "minecraft:bone_block",
+                    "minecraft:chest",
+                    "minecraft:ladder",
+                    "minecraft:lectern",
+                    "minecraft:furnace",
+                    "minecraft:damaged_anvil",
+                    "minecraft:loom",
+                    "minecraft:bed",
+                    "minecraft:bookshelf",
+                    "minecraft:chiseled_bookshelf",
+                    "minecraft:barrel",
+                    "minecraft:stonecutter_block",
+                    "minecraft:waxed_exposed_copper_golem_statue",
+                    "minecraft:oxidized_copper_chain",
+                    "minecraft:weathered_copper_chain",
+                    "minecraft:exposed_copper_chain",
+                    "minecraft:mangrove_roots",
+                    "minecraft:iron_chain",
+                    "minecraft:blast_furnace",
+                    "minecraft:flower_pot",
+                    "minecraft:wall_banner",
+                    "minecraft:smithing_table",
+                    "minecraft:composter",
+                    "minecraft:grindstone",
+                    "minecraft:netherrack",
+                    "minecraft:cobblestone",
+                    "minecraft:dead_horn_coral_block",
+                    "minecraft:mossy_cobblestone",
+                    "minecraft:magma"
+                ]
+            },
+            "minecraft:collision_box": {
+                "height": 16,
+                "width": 16
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:timer": {
+                "time": 30,
+                "looping": true,
+                "time_down_event": {
+                    "event": "mythicus_blp:despawn",
+                    "target": "self"
+                }
+            },
+            "minecraft:transient": {},
+            "minecraft:fire_immune": {},
+            "minecraft:type_family": {
+              "family": [
+                "inanimate",
+                "mythicus",
+                "mythicus_blp"
+              ]
+            }
+        },
+        "events": {
+            "mythicus_blp:despawn": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:instant_despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

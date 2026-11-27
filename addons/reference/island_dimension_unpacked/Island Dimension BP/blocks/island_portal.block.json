@@ -1,0 +1,38 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "finearts_island_dimension:island_portal",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:collision_box": true,
+            "minecraft:selection_box": true,
+            "minecraft:geometry": "geometry.finearts_island_dimension.portal_table",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "portal_island",
+                    "render_method": "alpha_test"
+                },
+                "light": {
+                    "texture": "portal_island",
+                    "render_method": "blend"
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 3
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 6
+            },
+            "minecraft:loot": "loot_tables/finearts/island_dimension/blocks/island_portal.json",
+            "minecraft:tick": {
+                "interval_range": [10, 10],
+                "looping": true
+            },
+            "finearts_island_dimension:island_portal": {}
+        }
+    }
+}

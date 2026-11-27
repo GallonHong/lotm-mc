@@ -1,0 +1,336 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xp_backrooms.player.use_camera": {
+			"animation_length": 1,
+			"bones": {
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"0.0417": [
+							"v.is_first_person ? 0 : -5.47283",
+							"v.is_first_person ? 0 : -0.72431",
+							"v.is_first_person ? 0 : -0.19359"
+						],
+						"0.0833": [
+							"v.is_first_person ? 0 : -23.14346",
+							"v.is_first_person ? 0 : -3.10253",
+							"v.is_first_person ? 0 : -0.82389"
+						],
+						"0.125": [
+							"v.is_first_person ? 0 : -41.92387",
+							"v.is_first_person ? 0 : -5.54631",
+							"v.is_first_person ? 0 : -1.4829"
+						],
+						"0.1667": [
+							"v.is_first_person ? 0 : -55.01874",
+							"v.is_first_person ? 0 : -7.19982",
+							"v.is_first_person ? 0 : -1.9355"
+						],
+						"0.2083": [
+							"v.is_first_person ? 0 : -63.59943",
+							"v.is_first_person ? 0 : -8.27025",
+							"v.is_first_person ? 0 : -2.23026"
+						],
+						"0.25": [
+							"v.is_first_person ? 0 : -69.11953",
+							"v.is_first_person ? 0 : -8.95566",
+							"v.is_first_person ? 0 : -2.41938"
+						],
+						"0.2917": [
+							"v.is_first_person ? 0 : -72.48473",
+							"v.is_first_person ? 0 : -9.37209",
+							"v.is_first_person ? 0 : -2.5345"
+						],
+						"0.3333": [
+							"v.is_first_person ? 0 : -74.24978",
+							"v.is_first_person ? 0 : -9.59043",
+							"v.is_first_person ? 0 : -2.59487"
+						],
+						"0.375": [
+							"v.is_first_person ? 0 : -74.77926",
+							"v.is_first_person ? 0 : -9.65594",
+							"v.is_first_person ? 0 : -2.61298"
+						],
+						"0.5": [
+							"v.is_first_person ? 0 : -74.77926",
+							"v.is_first_person ? 0 : -9.65594",
+							"v.is_first_person ? 0 : -2.61298"
+						],
+						"0.7083": [
+							"v.is_first_person ? 0 : -74.77926",
+							"v.is_first_person ? 0 : -9.65594",
+							"v.is_first_person ? 0 : -2.61298"
+						],
+						"0.75": [
+							"v.is_first_person ? 0 : -74.21409",
+							"v.is_first_person ? 0 : -9.58296",
+							"v.is_first_person ? 0 : -2.59323"
+						],
+						"0.7917": [
+							"v.is_first_person ? 0 : -72.22751",
+							"v.is_first_person ? 0 : -9.32644",
+							"v.is_first_person ? 0 : -2.52382"
+						],
+						"0.8333": [
+							"v.is_first_person ? 0 : -68.10215",
+							"v.is_first_person ? 0 : -8.79375",
+							"v.is_first_person ? 0 : -2.37966"
+						],
+						"0.875": [
+							"v.is_first_person ? 0 : -60.26847",
+							"v.is_first_person ? 0 : -7.78222",
+							"v.is_first_person ? 0 : -2.10594"
+						],
+						"0.9167": [
+							"v.is_first_person ? 0 : -43.83735",
+							"v.is_first_person ? 0 : -5.66054",
+							"v.is_first_person ? 0 : -1.53179"
+						],
+						"0.9583": [
+							"v.is_first_person ? 0 : -8.30399",
+							"v.is_first_person ? 0 : -1.07226",
+							"v.is_first_person ? 0 : -0.29016"
+						],
+						"1.0": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		"animation.xp_backrooms.player.use_block_scanner": {
+			"animation_length": 1.75,
+			"bones": {
+				"rightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.2": ["v.is_first_person ? 0 : (-65 + q.target_x_rotation*0.85)", "v.is_first_person ? 0 : q.target_y_rotation*0.75", 0],
+						"1.5": ["v.is_first_person ? 0 : (-65 + q.target_x_rotation*0.85)", "v.is_first_person ? 0 : q.target_y_rotation*0.75", 0],
+						"1.75": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.xp_backrooms.player.block_scanner.negate_swing.tp": {
+			"animation_length": 1.5,
+			"bones": {
+				"body": {
+					"rotation": [0, "v.is_first_person ? 0 : -variable.attack_body_rot_y", 0]
+				},
+				"leftArm": {
+					"rotation": [
+						"v.is_first_person ? 0 : (math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * 10.0",
+						0,
+						0
+					]
+				},
+				"rightArm": {
+					"rotation": [
+						"v.is_first_person ? 0 : (math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * 30.0",
+						"v.is_first_person ? 0 : (math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) ? (-90.0 * math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180)) + 30.0 : 0.0)",
+						0
+					]
+				}
+			}
+		},
+		"animation.xp_backrooms.player.flare.throw": {
+			"animation_length": 0.5,
+			"bones": {
+				"waist": {
+					"rotation": {
+						"0.0": {
+							"post": [-5.07405, 12.4557, -1.33059],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2083": [14.82005, -12.39135, 1.6575],
+						"0.3333": {
+							"pre": [18.23336, -6.88409, 0.92084],
+							"post": [18.23336, -6.88409, 0.92084],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": [0, 0, 0]
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": {
+							"post": [-170.39618, 5.35355, -8.45862],
+							"lerp_mode": "catmullrom"
+						},
+						"0.125": {
+							"post": [-170.39618, 5.35355, -8.45862],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4167": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": [0, 0, 0]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": {
+							"post": [-82.14048, -17.34551, -2.35666],
+							"lerp_mode": "catmullrom"
+						},
+						"0.125": {
+							"post": [-82.14048, -17.34551, -2.35666],
+							"lerp_mode": "catmullrom"
+						},
+						"0.3333": {
+							"post": [29.69003, -13.73083, -9.17909],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.xp_backrooms.player.flare.charge": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 999,
+			"bones": {
+				"waist": {
+					"rotation": {
+						"0.0417": [0, 0, 0],
+						"0.5": {
+							"pre": [-5.07405, 12.4557, -1.33059],
+							"post": [-5.07405, 12.4557, -1.33059],
+							"lerp_mode": "catmullrom"
+						},
+						"999.0": {
+							"pre": [-5.07405, 12.4557, -1.33059],
+							"post": [-5.07405, 12.4557, -1.33059],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.5": {
+							"pre": [-170.39618, 5.35355, -8.45862],
+							"post": [-170.39618, 5.35355, -8.45862],
+							"lerp_mode": "catmullrom"
+						},
+						"999.0": {
+							"pre": [-170.39618, 5.35355, -8.45862],
+							"post": [-170.39618, 5.35355, -8.45862],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.5": {
+							"pre": [-82.14048, -17.34551, -2.35666],
+							"post": [-82.14048, -17.34551, -2.35666],
+							"lerp_mode": "catmullrom"
+						},
+						"999.0": {
+							"pre": [-82.14048, -17.34551, -2.35666],
+							"post": [-82.14048, -17.34551, -2.35666],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.xp_backrooms.player.sleep_custom": {
+			"override_previous_animation": true,
+			"animation_length": 5.1,
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [-90, "-q.ride_body_y_rotation + (Math.round(q.ride_body_y_rotation / 90) * 90)", 0],
+					"position": [0, 2, -11]
+				},
+				"waist": {
+					"rotation": ["3 -0.5*math.sin(q.anim_time*90)", 0, 0]
+				},
+				"head": {
+					"rotation": ["15 +3*math.sin(q.anim_time*90 +math.cos(q.anim_time*90)*30 )", 0, 0]
+				},
+				"leftArm": {
+					"rotation": ["0.5*math.sin(q.anim_time*90)", 5, -2.5],
+					"position": [0, -0.2, "0.1-0.1*math.sin(q.anim_time*90)"]
+				},
+				"rightArm": {
+					"rotation": ["0.5*math.sin(q.anim_time*90)", -5, 2.5],
+					"position": [0, -0.2, "0.1-0.1*math.sin(q.anim_time*90)"]
+				},
+				"leftLeg": {
+					"rotation": [0, 0, -2]
+				},
+				"rightLeg": {
+					"rotation": [0, 0, 2]
+				}
+			}
+		},
+		"animation.xp_backrooms.player.sleep_custom_end": {
+			"override_previous_animation": true,
+			"animation_length": 0.1,
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [-90, "-q.ride_body_y_rotation + (Math.round(q.ride_body_y_rotation / 90) * 90)", 0],
+					"position": [0, 9.5, -11]
+				},
+				"waist": {
+					"rotation": ["3 -0.5*math.sin(q.anim_time*90)", 0, 0]
+				},
+				"head": {
+					"rotation": ["15 +3*math.sin(q.anim_time*90 +math.cos(q.anim_time*90)*30 )", 0, 0]
+				},
+				"leftArm": {
+					"rotation": ["0.5*math.sin(q.anim_time*90)", 5, -2.5],
+					"position": [0, -0.2, "0.1-0.1*math.sin(q.anim_time*90)"]
+				},
+				"rightArm": {
+					"rotation": ["0.5*math.sin(q.anim_time*90)", -5, 2.5],
+					"position": [0, -0.2, "0.1-0.1*math.sin(q.anim_time*90)"]
+				},
+				"leftLeg": {
+					"rotation": [0, 0, -2]
+				},
+				"rightLeg": {
+					"rotation": [0, 0, 2]
+				}
+			}
+		},
+		"animation.xp_backrooms.player.negate_riding" : {
+			"loop": true,
+			"bones": {
+				"leftarm" : {
+					"rotation" : [
+						"!(q.is_local_player && v.is_first_person) ? 36.0 : 0.0",
+						0.0,
+						0.0
+					]
+				},
+				"rightarm" : {
+					"rotation" : [
+						"!(q.is_local_player && v.is_first_person) ? 36.0 : 0.0",
+						0.0,
+						0.0
+					]
+				},
+				"leftleg" : {
+					"rotation" : [ 82.0, 18.0, 0 ]
+				},
+				"rightleg" : {
+					"rotation" : [ 82.0, -18.0, 0 ]
+				}
+			}
+		}
+	}
+}

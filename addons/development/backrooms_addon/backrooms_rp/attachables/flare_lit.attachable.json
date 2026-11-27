@@ -1,0 +1,107 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "xp_backrooms:flare_lit",
+            "materials": {
+                "default": "xp_flare_lit",
+                "flame": "entity_beam_additive",
+                "spark": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/attachables/flare",
+                "frame_00": "textures/xp/backrooms/attachables/flare_flame/0",
+                "frame_01": "textures/xp/backrooms/attachables/flare_flame/1",
+                "frame_02": "textures/xp/backrooms/attachables/flare_flame/2",
+                "frame_03": "textures/xp/backrooms/attachables/flare_flame/3",
+                "frame_04": "textures/xp/backrooms/attachables/flare_flame/4",
+                "frame_05": "textures/xp/backrooms/attachables/flare_flame/5",
+                "frame_06": "textures/xp/backrooms/attachables/flare_flame/6",
+                "frame_07": "textures/xp/backrooms/attachables/flare_flame/7",
+                "frame_08": "textures/xp/backrooms/attachables/flare_flame/8",
+                "frame_09": "textures/xp/backrooms/attachables/flare_flame/9",
+                "frame_10": "textures/xp/backrooms/attachables/flare_flame/10",
+                "frame_11": "textures/xp/backrooms/attachables/flare_flame/11",
+                "frame_12": "textures/xp/backrooms/attachables/flare_flame/12",
+                "frame_13": "textures/xp/backrooms/attachables/flare_flame/13",
+                "frame_14": "textures/xp/backrooms/attachables/flare_flame/14",
+                "frame_15": "textures/xp/backrooms/attachables/flare_flame/15",
+                "frame_16": "textures/xp/backrooms/attachables/flare_flame/16",
+                "frame_17": "textures/xp/backrooms/attachables/flare_flame/17",
+                "frame_18": "textures/xp/backrooms/attachables/flare_flame/18",
+                "frame_19": "textures/xp/backrooms/attachables/flare_flame/19",
+                "frame_20": "textures/xp/backrooms/attachables/flare_flame/20",
+                "frame_21": "textures/xp/backrooms/attachables/flare_flame/21",
+                "frame_22": "textures/xp/backrooms/attachables/flare_flame/22",
+                "frame_23": "textures/xp/backrooms/attachables/flare_flame/23",
+                "frame_24": "textures/xp/backrooms/attachables/flare_flame/24",
+                "frame_25": "textures/xp/backrooms/attachables/flare_flame/25",
+                "frame_26": "textures/xp/backrooms/attachables/flare_flame/26",
+                "frame_27": "textures/xp/backrooms/attachables/flare_flame/27",
+                "frame_28": "textures/xp/backrooms/attachables/flare_flame/28",
+                "frame_29": "textures/xp/backrooms/attachables/flare_flame/29",
+                "frame_30": "textures/xp/backrooms/attachables/flare_flame/30",
+                "frame_31": "textures/xp/backrooms/attachables/flare_flame/31",
+                "spark": "textures/xp/backrooms/attachables/flare_spark"
+            },
+            "geometry": {
+                "lit": "geometry.xp_backrooms.flare_lit",
+                "unlit": "geometry.xp_backrooms.flare_unlit",
+                "used": "geometry.xp_backrooms.flare_used",
+                "flame": "geometry.xp_backrooms.flare.flame",
+                "flame_1": "geometry.xp_backrooms.flare.flame_1",
+                "spark": "geometry.xp_backrooms.flare.sparks"
+            },
+
+            "animations": {
+                "root": "controller.animation.xp_backrooms.attachables",
+                "hold.fp": "animation.xp_backrooms.flare.hold.fp",
+                "hold.off_hand.fp": "animation.xp_backrooms.flare.hold.off_hand.fp",
+                "hold.tp": "animation.xp_backrooms.flare.hold.tp",
+                "hold.off_hand.tp": "animation.xp_backrooms.flare.hold.off_hand.tp",
+                "charge.fp": "animation.xp_backrooms.flare.charge.fp",
+                "sparks": "animation.xp_backrooms.flare.burn"
+            },
+
+            "scripts": {
+                "initialize": ["v.is_lit = true;", "v.is_used = false;"],
+                "pre_animation": [
+                    "variable.charge_amount = query.is_using_item ? math.clamp((query.main_hand_item_max_duration - (query.main_hand_item_use_duration - query.frame_alpha + 1.0)) / 10.0, 0.0, 1.0f): 0;",
+                    "v.spark_1_anim_time = q.anim_time*5;",
+                    "v.spark_1_lifetime = Math.mod(v.spark_1_anim_time, 1);",
+                    "v.spark_1_random_1 = Math.sin(Math.floor(v.spark_1_anim_time)*981.2);",
+                    "v.spark_1_random_2 = Math.sin(Math.floor(v.spark_1_anim_time)*1263.12);",
+                    "v.spark_1_random_3 = Math.sin(Math.floor(v.spark_1_anim_time)*239.23);",
+                    "v.spark_1_random_4 = Math.sin(Math.floor(v.spark_1_anim_time)*172.49);",
+                    "v.spark_1_random_5 = Math.sin(Math.floor(v.spark_1_anim_time)*1123.73);",
+                    "v.spark_2_anim_time = q.anim_time*4.5+60+0.33;",
+                    "v.spark_2_lifetime = Math.mod(v.spark_2_anim_time, 1);",
+                    "v.spark_2_random_1 = Math.sin(Math.floor(v.spark_2_anim_time)*981.2);",
+                    "v.spark_2_random_2 = Math.sin(Math.floor(v.spark_2_anim_time)*1263.12);",
+                    "v.spark_2_random_3 = Math.sin(Math.floor(v.spark_2_anim_time)*239.23);",
+                    "v.spark_2_random_4 = Math.sin(Math.floor(v.spark_2_anim_time)*172.49);",
+                    "v.spark_2_random_5 = Math.sin(Math.floor(v.spark_2_anim_time)*1123.73);",
+                    "v.spark_3_anim_time = q.anim_time*5+120+0.66;",
+                    "v.spark_3_lifetime = Math.mod(v.spark_3_anim_time, 1);",
+                    "v.spark_3_random_1 = Math.sin(Math.floor(v.spark_3_anim_time)*981.2);",
+                    "v.spark_3_random_2 = Math.sin(Math.floor(v.spark_3_anim_time)*1263.12);",
+                    "v.spark_3_random_3 = Math.sin(Math.floor(v.spark_3_anim_time)*239.23);",
+                    "v.spark_3_random_4 = Math.sin(Math.floor(v.spark_3_anim_time)*172.49);",
+                    "v.spark_3_random_5 = Math.sin(Math.floor(v.spark_3_anim_time)*1123.73);"
+                ],
+                "animate": [
+                    "root",
+                    { "charge.fp": "v.charge_amount > 0 && c.is_first_person" },
+                    "sparks"
+                ]
+            },
+
+            "render_controllers": [
+                "controller.render.xp_backrooms.flare",
+                "controller.render.xp_backrooms.flare.flame",
+                "controller.render.xp_backrooms.flare.flame_1",
+                "controller.render.xp_backrooms.flare.sparks"
+            ]
+        }
+    }
+}

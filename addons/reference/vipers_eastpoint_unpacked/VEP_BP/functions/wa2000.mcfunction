@@ -1,0 +1,1 @@
+scoreboard objectives add wa2000 dummy wa2000

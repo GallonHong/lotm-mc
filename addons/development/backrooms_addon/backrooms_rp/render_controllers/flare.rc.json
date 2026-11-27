@@ -1,0 +1,138 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.flare": {
+            "geometry": "v.is_lit ? Geometry.lit : (v.is_used ? Geometry.used : Geometry.unlit)",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Texture.default"]
+        },
+        "controller.render.xp_backrooms.flare.flame": {
+            "geometry": "Geometry.flame",
+            "materials": [
+                {
+                    "*": "Material.flame"
+                }
+            ],
+            "arrays": {
+                "textures": {
+                    "Array.animation_frames": [
+                        "Texture.frame_00",
+                        "Texture.frame_01",
+                        "Texture.frame_02",
+                        "Texture.frame_03",
+                        "Texture.frame_04",
+                        "Texture.frame_05",
+                        "Texture.frame_06",
+                        "Texture.frame_07",
+                        "Texture.frame_08",
+                        "Texture.frame_09",
+                        "Texture.frame_10",
+                        "Texture.frame_11",
+                        "Texture.frame_12",
+                        "Texture.frame_13",
+                        "Texture.frame_14",
+                        "Texture.frame_15",
+                        "Texture.frame_16",
+                        "Texture.frame_17",
+                        "Texture.frame_18",
+                        "Texture.frame_19",
+                        "Texture.frame_20",
+                        "Texture.frame_21",
+                        "Texture.frame_22",
+                        "Texture.frame_23",
+                        "Texture.frame_24",
+                        "Texture.frame_25",
+                        "Texture.frame_26",
+                        "Texture.frame_27",
+                        "Texture.frame_28",
+                        "Texture.frame_29",
+                        "Texture.frame_30",
+                        "Texture.frame_31"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.animation_frames[math.floor(query.life_time * 55)]"
+            ],
+            "part_visibility": [
+                {
+                    "*": false,
+                    "flame": true
+                }
+            ],
+            "ignore_lighting": true,
+            "light_color_multiplier": 1.5
+        },
+        "controller.render.xp_backrooms.flare.flame_1": {
+            "geometry": "Geometry.flame_1",
+            "materials": [
+                {
+                    "*": "Material.flame"
+                }
+            ],
+            "arrays": {
+                "textures": {
+                    "Array.animation_frames": [
+                        "Texture.frame_00",
+                        "Texture.frame_01",
+                        "Texture.frame_02",
+                        "Texture.frame_03",
+                        "Texture.frame_04",
+                        "Texture.frame_20",
+                        "Texture.frame_21",
+                        "Texture.frame_22",
+                        "Texture.frame_23",
+                        "Texture.frame_24",
+                        "Texture.frame_25",
+                        "Texture.frame_26",
+                        "Texture.frame_27",
+                        "Texture.frame_28",
+                        "Texture.frame_29",
+                        "Texture.frame_30",
+                        "Texture.frame_31",
+                        "Texture.frame_05",
+                        "Texture.frame_06",
+                        "Texture.frame_07",
+                        "Texture.frame_08",
+                        "Texture.frame_09",
+                        "Texture.frame_10",
+                        "Texture.frame_11",
+                        "Texture.frame_12",
+                        "Texture.frame_13",
+                        "Texture.frame_14",
+                        "Texture.frame_15",
+                        "Texture.frame_16",
+                        "Texture.frame_17",
+                        "Texture.frame_18",
+                        "Texture.frame_19"
+                    ]
+                }
+            },
+            "textures": [
+                "Array.animation_frames[math.floor(query.life_time * 55)]"
+            ],
+            "part_visibility": [
+                {
+                    "*": false,
+                    "flame_1": true
+                }
+            ],
+            "ignore_lighting": true,
+            "light_color_multiplier": 1.5
+        },
+        "controller.render.xp_backrooms.flare.sparks": {
+            "geometry": "Geometry.spark",
+            "materials": [
+                {
+                    "*": "Material.flame"
+                }
+            ],
+            "textures": ["Texture.spark"],
+            "ignore_lighting": true
+        }
+    }
+}

@@ -471,3 +471,24 @@ if (system.afterEvents?.scriptEventReceive) {
   } catch {}
  });
 }
+
+// Epic Diving Suit passives: water breathing, underwater night vision & full-set swim speed
+system.runInterval(() => {
+ for (const player of world.getAllPlayers()) {
+  if (!player?.isValid) continue;
+  try {
+   const eq = player.getComponent("minecraft:equippable");
+   const h = eq?.getEquipment("Head")?.typeId === "test_gun:diving_helmet";
+   const c = eq?.getEquipment("Chest")?.typeId === "test_gun:diving_chestplate";
+   const l = eq?.getEquipment("Legs")?.typeId === "test_gun:diving_leggings";
+   const b = eq?.getEquipment("Feet")?.typeId === "test_gun:diving_boots";
+   if (h) {
+    player.addEffect("water_breathing", 120, { amplifier: 0, showParticles: false });
+    if (player.isInWater) player.addEffect("night_vision", 240, { amplifier: 0, showParticles: false });
+   }
+   if (h && c && l && b && player.isInWater) {
+    player.addEffect("speed", 60, { amplifier: 0, showParticles: false });
+   }
+  } catch {}
+ }
+}, 40);

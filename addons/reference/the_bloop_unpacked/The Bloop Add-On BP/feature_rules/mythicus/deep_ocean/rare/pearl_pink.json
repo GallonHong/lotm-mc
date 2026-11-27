@@ -1,0 +1,40 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "mythicus_blp:pearl_pink",
+            "places_feature": "mythicus_blp:mythicus/deep_ocean/rare/pearl_pink"
+        },
+        "conditions": {
+            "placement_pass": "final_pass",
+            "minecraft:biome_filter": [
+                {
+                    "all_of": [
+                        {
+                            "test": "has_biome_tag",
+                            "value": "mythicus_deep_ocean",
+                            "operator": "=="
+                        }
+                    ]
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 40, // 256
+            "scatter_chance": 100,
+            "coordinate_eval_order": "xzy",
+            "x": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            },
+            "y": {
+                "distribution": "uniform",
+                "extent": [-48, 30]
+            },
+            "z": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            }
+        }
+    }
+}

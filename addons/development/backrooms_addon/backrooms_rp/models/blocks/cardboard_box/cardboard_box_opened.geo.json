@@ -1,0 +1,77 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.cardboard_box_opened",
+				"texture_width": 48,
+				"texture_height": 48,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "bone3",
+					"pivot": [0, 8, 0],
+					"cubes": [
+						{
+							"origin": [-8, 0, -8],
+							"size": [16, 16, 16],
+							"uv": {
+								"north": {"uv": [16, 16], "uv_size": [16, 16]},
+								"east": {"uv": [0, 16], "uv_size": [16, 16]},
+								"south": {"uv": [32, 16], "uv_size": [16, 16]},
+								"west": {"uv": [0, 16], "uv_size": [16, 16]},
+								"up": {"uv": [16, 16], "uv_size": [-16, -16]},
+								"down": {"uv": [48, 48], "uv_size": [-16, -16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone",
+					"parent": "bone3",
+					"pivot": [-8, 16, 0],
+					"rotation": [0, 0, -45],
+					"cubes": [
+						{
+							"origin": [-8, 15, -8],
+							"size": [8, 1, 16],
+							"inflate": 0.1,
+							"uv": {
+								"north": {"uv": [32, 0], "uv_size": [8, 1]},
+								"east": {"uv": [48, 0], "uv_size": [-16, 1]},
+								"south": {"uv": [40, 0], "uv_size": [-8, 1]},
+								"west": {"uv": [48, 0], "uv_size": [-16, 1]},
+								"up": {"uv": [16, 16], "uv_size": [8, -16]},
+								"down": {"uv": [24, 16], "uv_size": [8, -16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bone2",
+					"parent": "bone3",
+					"pivot": [8, 16, 0],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{
+							"origin": [0, 15, -8],
+							"size": [8, 1, 16],
+							"inflate": 0.1,
+							"uv": {
+								"north": {"uv": [40, 0], "uv_size": [-8, 1]},
+								"east": {"uv": [48, 0], "uv_size": [-16, 1]},
+								"south": {"uv": [32, 0], "uv_size": [8, 1]},
+								"west": {"uv": [48, 0], "uv_size": [-16, 1]},
+								"up": {"uv": [24, 16], "uv_size": [-8, -16]},
+								"down": {"uv": [32, 16], "uv_size": [-8, -16]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

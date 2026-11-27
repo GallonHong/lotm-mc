@@ -1,0 +1,246 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:block": {
+    "description": {
+      "menu_category": {
+        "category": "none"
+      },
+      "identifier": "xp_backrooms:scribble.strange_man",
+      "states": {
+        "xp_backrooms:multiblock.part": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "xp_backrooms:block.naturally_placed": [
+          false,
+          true
+        ]
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('xp_backrooms:block.naturally_placed') == true",
+        "components": {
+          "minecraft:destructible_by_explosion": false,
+          "minecraft:destructible_by_mining": false
+        }
+      },
+      {
+        "condition": "query.block_state('xp_backrooms:block.naturally_placed') == false",
+        "components": {
+          "minecraft:destructible_by_mining": {
+            "seconds_to_destroy": 0.3
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              -180,
+              0,
+              -180
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 0",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_0"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_1"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 2",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_2"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 3",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_3"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 4",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_4"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 5",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_5"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 6",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_6"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 7",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_7"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 8",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_8"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 9",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_9"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 10",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_10"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xp_backrooms:multiblock.part') == 11",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xp_backrooms.scribble.3x4.part_11"
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          7.45
+        ],
+        "size": [
+          16,
+          16,
+          0.5
+        ]
+      },
+      "tag:xp_backrooms:scribble_block": {
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "xp_backrooms:scribble.strange_man",
+          "render_method": "blend"
+        }
+      },
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "block_filter": [
+              {
+                "tags": "!q.any_tag('xp_backrooms:scribble_block')"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:custom_components": [
+        "xp_backrooms:multiblock.placement.3x4x1.scribble",
+        "xp_backrooms:multiblock.destruction.3x4x1.scribble"
+      ],
+      "minecraft:loot": "loot_tables/empty.json"
+    }
+  }
+}

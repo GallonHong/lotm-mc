@@ -1,0 +1,1 @@
+scoreboard objectives add p30l dummy p30l

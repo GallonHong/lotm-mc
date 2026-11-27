@@ -1,0 +1,94 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:bacteria",
+
+            "geometry": { "default": "geometry.xp_backrooms.bacteria" },
+            "textures": { "default": "textures/xp/backrooms/entity/bacteria" },
+            "materials": { "default": "xp_backrooms_alphatest_animated" },
+            "render_controllers": ["controller.render.xp_backrooms.bacteria"],
+            "enable_attachables": false,
+            "sound_effects": {
+                "attack": "xp_backrooms:bacteria.attack",
+                "step": "xp_backrooms:bacteria.walk",
+                "wailing": "xp_backrooms:bacteria.wailing",
+                "spotted": "xp_backrooms:bacteria.spotted",
+                "takedown": "xp_backrooms:bacteria.takedown"
+            },
+            "particle_effects": {
+                "step": "xp_backrooms:bacteria.step"
+            },
+            "scripts": {
+                "should_update_bones_and_effects_offscreen": true,
+                "initialize": [
+                    "v.is_moving = false;",
+                    "v.is_killing = false;",
+                    "v.triggered_rotation = 0.0;",
+
+                    "v.is_triggered = 0.0;",
+                    "v.is_chasing = 0.0;",
+                    "v.is_searching = 0.0;",
+                    "v.is_interacting = 0.0;",
+                    "v.approaching_direction = 0.0;",
+
+                    "v.step = -1;", // 0 = left, 1 = right
+                    "v.opened_door = 0;"
+                ],
+                "pre_animation": [
+                    "v.is_moving = q.ground_speed > 0.1;",
+                    "v.is_killing = q.property('xp_backrooms:is_doing_takedown');",
+                    "v.triggered_rotation = q.property('xp_backrooms:triggered_rotation');",
+
+                    "v.is_triggered = q.property('xp_backrooms:entity_state') == 'triggered';",
+                    "v.is_chasing = q.property('xp_backrooms:entity_state') == 'chasing';",
+                    "v.is_searching = q.any(q.property('xp_backrooms:entity_state'), 'searching', 'inspection');",
+                    "v.is_interacting = q.property('xp_backrooms:entity_state') == 'interacting';",
+                    "v.is_searching_locker = q.property('xp_backrooms:entity_state') == 'locker_search';",
+                    "v.occupied_locker_search = q.property('xp_backrooms:occupied_locker_search');",
+                    "v.approaching_direction = q.property('xp_backrooms:approaching_direction');"
+                ],
+                "animate": ["ac.main"]
+            },
+
+            "animations": {
+                // Controllers //
+                "ac.main": "controller.animation.xp_backrooms.bacteria.main",
+                "ac.movement": "controller.animation.xp_backrooms.bacteria.movement",
+                "ac.attack": "controller.animation.xp_backrooms.bacteria.attack",
+                "ac.idle_sound": "controller.animation.xp_backrooms.bacteria.idle_sound",
+
+                // Animations //
+                "a.walking": "animation.xp_backrooms.bacteria.walking",
+                "a.sprinting_legs": "animation.xp_backrooms.bacteria.sprinting_legs",
+                "a.sprinting_arms": "animation.xp_backrooms.bacteria.sprinting_arms",
+
+                "a.sprinting_arms_attack": "animation.xp_backrooms.bacteria.sprinting_arms_attack",
+
+                "a.twitching": "animation.xp_backrooms.bacteria.twitching_overlay",
+
+                "a.look_at_target": "animation.common.look_at_target",
+
+                "a.kill": "animation.xp_backrooms.bacteria.kill",
+                "a.kill.overlay": "animation.xp_backrooms.bacteria.kill.overlay",
+
+                "a.triggered": "animation.xp_backrooms.bacteria.triggered",
+                "a.searching.overlay": "animation.xp_backrooms.bacteria.searching_overlay",
+                "a.locker_interaction": "animation.xp_backrooms.bacteria.locker_interaction",
+                "a.locker_interaction_overlay": "animation.xp_backrooms.bacteria.locker_interaction_overlay",
+                "a.locker_interaction_mirrored": "animation.xp_backrooms.bacteria.locker_interaction_mirrored",
+                "a.locker_interaction_mirrored_overlay": "animation.xp_backrooms.bacteria.locker_interaction_mirrored_overlay",
+
+                "ac.step_effects": "controller.animation.xp_backrooms.bacteria.step_effects",
+
+                "a.locker_search": "animation.xp_backrooms.bacteria.locker_open_vacant",
+                "a.locker_search_occupied": "animation.xp_backrooms.bacteria.locker_open_occupied_eject",
+                "a.locker_search_overlay": "animation.xp_backrooms.bacteria.locker_open_vacant_overlay",
+                "a.locker_search_occupied_overlay": "animation.xp_backrooms.bacteria.locker_open_occupied_eject_overlay"
+            },
+            "spawn_egg": {
+                "texture": "xp_backrooms:bacteria_spawn_egg"
+            }
+        }
+    }
+}

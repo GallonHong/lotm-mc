@@ -1,0 +1,159 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:death_level_siren",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true],
+                "xp_backrooms:is_active": [false, true]
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:block_face"]
+                }
+            }
+        },
+
+        "components": {
+            "minecraft:map_color": "#cdc590",
+
+            "minecraft:geometry": "geometry.xp_backrooms.death_level_siren",
+            "minecraft:light_dampening": 0,
+            // We want to render the block via entity instead
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:empty_block",
+                    "render_method": "blend"
+                }
+            },
+
+            "minecraft:item_visual": {
+                "geometry": "geometry.xp_backrooms.death_level_siren",
+                "material_instances": {
+                    "*": {
+                        "texture": "xp_backrooms:death_level_siren",
+                        "render_method": "blend"
+                    },
+                    "light": {
+                        "texture": "xp_backrooms:death_level_siren",
+                        "render_method": "blend",
+                        "face_dimming": false
+                    }
+                }
+            },
+            "minecraft:destruction_particles": {
+                "texture": "xp_backrooms:death_level_siren"
+            },
+
+            "minecraft:selection_box": {
+                "origin": [-4.5, 0, -4.5],
+                "size": [9, 10, 9]
+            },
+            "minecraft:collision_box": {
+                "origin": [-4.5, 0, -4.5],
+                "size": [9, 10, 9]
+            },
+
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+
+            "xp_backrooms:siren": {},
+            "tag:xp_backrooms:cancel_torch": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.15
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:movable": {
+                        "movement_type": "popped"
+                    }
+                }
+            },
+
+            {
+                "condition": "!q.block_state('xp_backrooms:is_active')",
+                "components": {
+                    "minecraft:light_emission": 0
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:is_active')",
+                "components": {
+                    "minecraft:light_emission": 15
+                }
+            },
+
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'down'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [-180, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'up'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [-90, 0, 0]
+                    }
+                }
+            },
+
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, -90, 0]
+                    }
+                }
+            }
+        ]
+    }
+}

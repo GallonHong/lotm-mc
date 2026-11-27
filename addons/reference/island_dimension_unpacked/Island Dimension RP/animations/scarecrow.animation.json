@@ -1,0 +1,129 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.finearts_island_dimension.scarecrow.general": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [0, "180 + ((math.round(v.rotation / 90) * 90) - q.body_y_rotation)", 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.scarecrow.fase_0": {
+			"loop": true,
+			"bones": {
+				"head": {
+					"rotation": [-5, 0, 0]
+				},
+				"leftArm": {
+					"rotation": [0, 0, -85],
+					"position": [1, -1, 0]
+				},
+				"rightArm": {
+					"rotation": [0, 0, 85],
+					"position": [-1, -1, 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.scarecrow.fase_1": {
+			"loop": true,
+			"bones": {
+				"waist": {
+					"rotation": [-10.0935, 0.5441, 3.8931]
+				},
+				"head": {
+					"rotation": [-20, 0, 0]
+				},
+				"leftArm": {
+					"rotation": [0, 0, -65],
+					"position": [1, -1, 0]
+				},
+				"rightArm": {
+					"rotation": [0, 0, 60],
+					"position": [-1, -1, 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.scarecrow.fase_2": {
+			"loop": true,
+			"bones": {
+				"waist": {
+					"rotation": [-22.5935, 0.5441, 3.8931]
+				},
+				"head": {
+					"rotation": [-20, 0, 0]
+				},
+				"leftArm": {
+					"rotation": [17.5, 0, -45],
+					"position": [1, -1, 0]
+				},
+				"rightArm": {
+					"rotation": [16.7365, 5.1878, 43.2637],
+					"position": [-1, -1, 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.scarecrow.fase_3": {
+			"loop": true,
+			"bones": {
+				"waist": {
+					"rotation": [-45.0935, 0.5441, 3.8931]
+				},
+				"head": {
+					"rotation": [-42.5, 0, 0]
+				},
+				"leftArm": {
+					"rotation": [17.5, 0, -45],
+					"position": [1, -1, 0]
+				},
+				"rightArm": {
+					"rotation": [16.7365, 5.1878, 43.2637],
+					"position": [-1, -1, 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.scarecrow.fase_4": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"position": [0, 0, 0]
+				},
+				"waist": {
+					"rotation": [29.9065, 0.5441, 3.8931],
+					"position": [0, -15, 11]
+				},
+				"head": {
+					"rotation": [-42.5, 0, 0]
+				},
+				"leftArm": {
+					"rotation": [-26.4344, -28.2037, -11.2748],
+					"position": [1, -1, 0]
+				},
+				"rightArm": {
+					"rotation": [-28.5427, 13.3177, 11.3419],
+					"position": [-1, -1, 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.scarecrow.hit": {
+			"animation_length": 0.125,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0417": {
+							"pre": [0.5, 0, 0.5],
+							"post": [0.5, 0, 0.5],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [-0.5, 0, -0.5],
+							"lerp_mode": "catmullrom"
+						},
+						"0.125": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,41 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.mythicus_blp.harpoon_rotation": {
+            "loop": true,
+            "bones": {
+                "root": {
+                    "rotation": [0, "-q.ride_body_y_rotation+query.head_y_rotation(0)", 0],
+                    "position": [0, -2, 0]
+                },
+                "waist": {
+                    "position": [
+                        "-math.sin(math.clamp(q.ride_body_y_rotation - q.head_y_rotation(0), -30, 30)) * 8",
+                        0,
+                        "math.cos(math.clamp(q.ride_body_y_rotation - q.head_y_rotation(0), -30, 30)) * 8"
+                    ]
+                },
+                "leftArm": {
+                    "rotation": ["-q.head_x_rotation(0)", "(q.ride_body_y_rotation - q.head_y_rotation(0))+15", 15]
+                },
+                "rightArm": {
+                    "rotation": ["-q.head_x_rotation(0)", "(q.ride_body_y_rotation - q.head_y_rotation(0))-15", -15]
+                },
+                "leftLeg": {
+                    "position": [
+                        "-math.sin(math.clamp(q.ride_body_y_rotation - q.head_y_rotation(0), -30, 30)) * 8",
+                        0,
+                        "math.cos(math.clamp(q.ride_body_y_rotation - q.head_y_rotation(0), -30, 30)) * 8"
+                    ]
+                },
+                "rightLeg": {
+                    "position": [
+                        "-math.sin(math.clamp(q.ride_body_y_rotation - q.head_y_rotation(0), -30, 30)) * 8",
+                        0,
+                        "math.cos(math.clamp(q.ride_body_y_rotation - q.head_y_rotation(0), -30, 30)) * 8"
+                    ]
+                }
+            }
+        }
+    }
+}

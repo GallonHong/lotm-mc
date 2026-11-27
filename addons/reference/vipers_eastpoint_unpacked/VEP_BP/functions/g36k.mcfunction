@@ -1,0 +1,1 @@
+scoreboard objectives add g36k dummy g36k

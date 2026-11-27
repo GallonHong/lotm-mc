@@ -1,0 +1,71 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.finearts_island_dimension.big_pirate_ship",
+				"texture_width": 512,
+				"texture_height": 512,
+				"visible_bounds_width": 9,
+				"visible_bounds_height": 10,
+				"visible_bounds_offset": [0, 4, 0]
+			},
+			"bones": [
+				{
+					"name": "boat",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [14.43503, 0, -42.56497], "size": [3, 32, 17], "pivot": [17.43503, 16, -42.56497], "rotation": [0, 22.5, 0], "uv": [238, 235]},
+						{"origin": [-24, 0, -27], "size": [48, 16, 67], "uv": [0, 0]},
+						{"origin": [-16, 0, 40], "size": [32, 16, 16], "uv": [33, 230]},
+						{"origin": [0, -6, 40], "size": [0, 12, 18], "uv": [33, 263]},
+						{"origin": [-21, 0.5, -54], "size": [42, 0, 27], "uv": [6, 307]},
+						{"origin": [-24, 16, 8], "size": [48, 16, 48], "uv": [0, 84]},
+						{"origin": [-24, 32, 8], "size": [48, 16, 48], "uv": [0, 149]},
+						{"origin": [-4, 32, 13], "size": [8, 20, 5], "uv": [175, 268]},
+						{"origin": [8.5, 16, -15], "size": [15, 16, 23], "pivot": [24, 32, 8], "rotation": [45, 0, 0], "uv": [231, 0]},
+						{"origin": [-23.5, 16, -15], "size": [15, 16, 23], "pivot": [-24, 32, 8], "rotation": [45, 0, 0], "uv": [231, 0], "mirror": true},
+						{"origin": [-21, 16, -57], "size": [42, 11, 31], "uv": [193, 148]},
+						{"origin": [-4, 0, -56], "size": [8, 28, 3], "uv": [105, 263]},
+						{"origin": [-3, 28, -63], "size": [6, 7, 25], "pivot": [0, 31, -54.5], "rotation": [-12.5, 0, 0], "uv": [175, 235]},
+						{"origin": [-3, 27.20949, -74.30561], "size": [6, 11, 11], "pivot": [0, 31.20949, -69.30561], "rotation": [-12.5, 0, 0], "uv": [70, 263]},
+						{"origin": [1, 0, -56], "size": [3, 32, 19], "pivot": [4, 16, -56], "rotation": [0, 45, 0], "uv": [130, 235]},
+						{"origin": [-17.43503, 0, -42.56497], "size": [3, 32, 17], "pivot": [-17.43503, 16, -42.56497], "rotation": [0, -22.5, 0], "uv": [238, 235], "mirror": true},
+						{"origin": [-4, 0, -56], "size": [3, 32, 19], "pivot": [-4, 16, -56], "rotation": [0, -45, 0], "uv": [130, 235], "mirror": true}
+					]
+				},
+				{
+					"name": "main_mast",
+					"parent": "boat",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-4, 16, -4], "size": [8, 96, 8], "uv": [0, 230]},
+						{"origin": [-3, 116, -3], "size": [6, 8, 6], "uv": [279, 249]},
+						{"origin": [-32.5, 56.5, -26], "size": [65, 41, 22], "uv": [193, 84]},
+						{"origin": [-32, 89, -9], "size": [64, 8, 8], "uv": [144, 217]},
+						{"origin": [-32, 57, -9], "size": [64, 8, 8], "uv": [144, 217]}
+					]
+				},
+				{
+					"name": "flag",
+					"parent": "main_mast",
+					"pivot": [0, 112, 0],
+					"cubes": [
+						{"origin": [0, 114, -31], "size": [0, 12, 29], "uv": [231, 40]},
+						{"origin": [-2, 112, -2], "size": [4, 16, 4], "uv": [279, 277]}
+					]
+				},
+				{
+					"name": "rudder",
+					"parent": "boat",
+					"pivot": [0, 48, 18],
+					"cubes": [
+						{"origin": [-8.5, 39.5, 18.5], "size": [17, 17, 0], "uv": [202, 268]},
+						{"origin": [-6, 42, 18], "size": [12, 12, 1], "uv": [279, 235]},
+						{"origin": [-5, 43, 18], "size": [10, 10, 1], "uv": [256, 285]}
+					]
+				}
+			]
+		}
+	]
+}

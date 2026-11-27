@@ -1,0 +1,58 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:pearl_white_block",
+            "menu_category": {
+                "category": "construction"
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:light_dampening": 15,
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:pearl_white",
+                    "render_method": "opaque",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "tag:mythicus:is_pickaxe_item_destructible": {},
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1.5,
+                "item_specific_speeds": [
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:wooden_tier')" },
+                        "destroy_speed": 1.125
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:stone_tier')" },
+                        "destroy_speed": 0.5625
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:iron_tier')" },
+                        "destroy_speed": 0.375
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:golden_tier')" },
+                        "destroy_speed": 0.1875
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:diamond_tier')" },
+                        "destroy_speed": 0.3
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:netherite_tier')" },
+                        "destroy_speed": 0.2625
+                    }
+                ]
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 3
+            },
+            "minecraft:loot": "loot_tables/mythicus/blp/blocks/decorative/pearl_white_block.json",
+            "minecraft:map_color": "#ece7e7"
+        }
+    }
+}

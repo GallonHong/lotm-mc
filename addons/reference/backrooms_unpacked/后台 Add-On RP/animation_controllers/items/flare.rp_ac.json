@@ -1,0 +1,42 @@
+{
+    "format_version": "1.19.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.flare.flight": {
+            "states": {
+                "default": {
+                    "animations": ["tumble"],
+                    "transitions": [{ "gounded": "q.variant == 1" }],
+                    "blend_transition": 0.15,
+                    "blend_via_shortest_path": true
+                },
+                "gounded": {
+                    "animations": ["grounded"],
+                    "blend_transition": 0.15,
+                    "blend_via_shortest_path": true
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.flare.burn_sounds": {
+            "states": {
+                "default": {
+                    "transitions": [{ "is_lit": "v.is_lit" }]
+                },
+                "is_lit": {
+                    "on_entry": [
+                        "v.flare_play_sounds_after = q.life_time+1.5;"
+                    ],
+                    "transitions": [
+                        { "default": "!v.is_lit" },
+                        {
+                            "play_sounds": "q.life_time > v.flare_play_sounds_after"
+                        }
+                    ]
+                },
+                "play_sounds": {
+                    "animations": ["a.burn_sounds"],
+                    "transitions": [{ "default": "!v.is_lit" }]
+                }
+            }
+        }
+    }
+}

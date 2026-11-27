@@ -1,0 +1,1 @@
+scoreboard objectives add xm3 dummy xm3

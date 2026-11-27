@@ -1,0 +1,135 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:claw_main",
+      "geometry": {
+        "default": "geometry.vol_arcade.claw.main",
+        "panda_carried": "geometry.vol_arcade.claw.plushie",
+        "alien_kitty_carried": "geometry.vol_arcade.plushie.alien_kitty.carried",
+        "allay_carried": "geometry.vol_arcade.plushie.allay.carried",
+        "axolotl_carried": "geometry.vol_arcade.plushie.axolotl.carried",
+        "capybara_carried": "geometry.vol_arcade.plushie.capybara.carried",
+        "dolphin_carried": "geometry.vol_arcade.plushie.dolphin.carried",
+        "mushroom_carried": "geometry.vol_arcade.plushie.mushroom.carried",
+        "pink_kitty_carried": "geometry.vol_arcade.plushie.pink_kitty.carried",
+        "sulfur_block_carried": "geometry.vol_arcade.plushie.sulfur_block.carried",
+        "decor_bag_carried": "geometry.vol_arcade.plushie.decor_bag.carried"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/claw/claw_main",
+        "panda_carried": "textures/volcano/arcade/entity/plushies/plushie_panda",
+        "alien_kitty_carried": "textures/volcano/arcade/entity/plushies/plushie_alien_kitty",
+        "allay_carried": "textures/volcano/arcade/entity/plushies/plushie_allay",
+        "axolotl_carried": "textures/volcano/arcade/entity/plushies/plushie_axolotl",
+        "capybara_carried": "textures/volcano/arcade/entity/plushies/plushie_capybara",
+        "dolphin_carried": "textures/volcano/arcade/entity/plushies/plushie_dolphin",
+        "mushroom_carried": "textures/volcano/arcade/entity/plushies/plushie_mushroom",
+        "pink_kitty_carried": "textures/volcano/arcade/entity/plushies/plushie_pink_kitty",
+        "sulfur_block_carried": "textures/volcano/arcade/entity/plushies/plushie_sulfur_block",
+        "decor_bag_carried": "textures/volcano/arcade/entity/plushies/decor_bag"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "plushie": "entity_alphatest",
+        "blend": "entity_alphablend"
+      },
+      "render_controllers": [
+        "controller.render.default",
+        "controller.render.vol_arcade.claw_plushie"
+      ],
+      "animations": {
+        "rig": "animation.vol_arcade.claw.main.rig",
+        "drag": "animation.vol_arcade.claw.main.drag",
+        "idle": "animation.vol_arcade.claw.main.idle",
+        "settle": "animation.vol_arcade.claw.main.settle",
+        "lower_down": "animation.vol_arcade.claw.main.lower_down",
+        "lower_up": "animation.vol_arcade.claw.main.lower_up",
+        "claw_relaxed": "animation.vol_arcade.claw.main.claw_relaxed",
+        "claw_clasping": "animation.vol_arcade.claw.main.claw_clasping",
+        "carry": "animation.vol_arcade.claw.main.carry",
+        "open_shute": "animation.vol_arcade.claw.main.open_shute",
+        "ctrl_shute": "controller.animation.vol_arcade.claw.shute",
+        "pose_0": "animation.vol_arcade.plushie.pose_0",
+        "pose_1": "animation.vol_arcade.plushie.pose_1",
+        "pose_2": "animation.vol_arcade.plushie.pose_2",
+        "pose_3": "animation.vol_arcade.plushie.pose_3",
+        "pose_4": "animation.vol_arcade.plushie.pose_4",
+        "pose_5": "animation.vol_arcade.plushie.pose_5",
+        "pose_6": "animation.vol_arcade.plushie.pose_6",
+        "pose_7": "animation.vol_arcade.plushie.pose_7",
+        "pose_8": "animation.vol_arcade.plushie.pose_8",
+        "pose_9": "animation.vol_arcade.plushie.pose_9",
+        "pose_10": "animation.vol_arcade.plushie.pose_10",
+        "ctrl_drag": "controller.animation.vol_arcade.claw.drag",
+        "ctrl_lift": "controller.animation.vol_arcade.claw.lift",
+        "ctrl_grip": "controller.animation.vol_arcade.claw.grip"
+      },
+      "scripts": {
+        "initialize": [
+          "v.jx = 0.0; v.jz = 0.0;",
+          "v.cx = q.property('vol_arcade:claw_x'); v.cz = q.property('vol_arcade:claw_z');",
+          "v.lagx = v.cx; v.lagz = v.cz;",
+          "v.pcx = v.cx; v.pcz = v.cz;",
+          "v.dragx = 0.0; v.dragz = 0.0; v.speed = 0.0;",
+          "v.claw_ease = 7.0;",
+          "v.drag_ease = 4.0;",
+          "v.lean = 3.0;"
+        ],
+        "pre_animation": [
+          "v.jx = v.jx + (q.property('vol_arcade:joy_x') - v.jx) * math.min(1, q.delta_time * 12);",
+          "v.jz = v.jz + (q.property('vol_arcade:joy_z') - v.jz) * math.min(1, q.delta_time * 12);",
+          "v.cx = v.cx + (q.property('vol_arcade:claw_x') - v.cx) * math.min(1, q.delta_time * v.claw_ease);",
+          "v.cz = v.cz + (q.property('vol_arcade:claw_z') - v.cz) * math.min(1, q.delta_time * v.claw_ease);",
+          "v.lagx = v.lagx + (v.cx - v.lagx) * math.min(1, q.delta_time * v.drag_ease);",
+          "v.lagz = v.lagz + (v.cz - v.lagz) * math.min(1, q.delta_time * v.drag_ease);",
+          "v.dragx = v.cx - v.lagx;",
+          "v.dragz = v.cz - v.lagz;",
+          "v.speed = math.sqrt((v.cx - v.pcx) * (v.cx - v.pcx) + (v.cz - v.pcz) * (v.cz - v.pcz)) / math.max(q.delta_time, 0.001);",
+          "v.pcx = v.cx; v.pcz = v.cz;"
+        ],
+        "animate": [
+          "rig",
+          "ctrl_drag",
+          "ctrl_lift",
+          "ctrl_grip",
+          "ctrl_shute",
+          "carry",
+          {
+            "pose_0": "q.property('vol_arcade:carry_pose') == 0"
+          },
+          {
+            "pose_1": "q.property('vol_arcade:carry_pose') == 1"
+          },
+          {
+            "pose_2": "q.property('vol_arcade:carry_pose') == 2"
+          },
+          {
+            "pose_3": "q.property('vol_arcade:carry_pose') == 3"
+          },
+          {
+            "pose_4": "q.property('vol_arcade:carry_pose') == 4"
+          },
+          {
+            "pose_5": "q.property('vol_arcade:carry_pose') == 5"
+          },
+          {
+            "pose_6": "q.property('vol_arcade:carry_pose') == 6"
+          },
+          {
+            "pose_7": "q.property('vol_arcade:carry_pose') == 7"
+          },
+          {
+            "pose_8": "q.property('vol_arcade:carry_pose') == 8"
+          },
+          {
+            "pose_9": "q.property('vol_arcade:carry_pose') == 9"
+          },
+          {
+            "pose_10": "q.property('vol_arcade:carry_pose') == 10"
+          }
+        ]
+      }
+    }
+  }
+}

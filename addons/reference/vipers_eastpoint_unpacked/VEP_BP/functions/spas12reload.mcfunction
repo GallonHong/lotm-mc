@@ -1,0 +1,9 @@
+clear @s[scores={spas12=8}] vep:12gauge 0 1
+clear @s[scores={spas12=7}] vep:12gauge 0 2
+clear @s[scores={spas12=6}] vep:12gauge 0 3
+clear @s[scores={spas12=5}] vep:12gauge 0 4
+clear @s[scores={spas12=4}] vep:12gauge 0 5
+clear @s[scores={spas12=3}] vep:12gauge 0 6
+clear @s[scores={spas12=2}] vep:12gauge 0 7
+clear @s[scores={spas12=1}] vep:12gauge 0 8
+clear @s[scores={spas12=0}] vep:12gauge 0 9

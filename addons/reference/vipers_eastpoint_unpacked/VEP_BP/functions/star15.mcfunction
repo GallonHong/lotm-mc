@@ -1,0 +1,1 @@
+scoreboard objectives add star15 dummy star15

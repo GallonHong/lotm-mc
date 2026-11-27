@@ -1,0 +1,335 @@
+{
+    "format_version": "1.21.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:death_double_door",
+            "is_spawnable": false,
+            "is_summonable": true,
+
+            "properties": {
+                //* Determines if the door is opened or not
+                "xp_backrooms:is_opened": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* Determines if the door is locked or not. If it is, it will not be opened by proximity until it is unlocked
+                "xp_backrooms:is_locked": {
+                    "client_sync": false,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* Determines if the door is naturally placed or not. If it is, it cannot be interacted with and will open based on proximity instead
+                "xp_backrooms:is_naturally_placed": {
+                    "client_sync": false,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* Determines if the door is flipped or not. This is so that the door opens in the other direction when needed
+                "xp_backrooms:is_flipped": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* The state it was manually/automatically set to
+                "xp_backrooms:set_state": {
+                    "client_sync": false,
+                    "type": "enum",
+                    "values": ["opened", "closed"],
+                    "default": "closed"
+                },
+
+                //* Determines the type of placement it is for
+                "xp_backrooms:placement_type": {
+                    "client_sync": true,
+                    "type": "enum",
+                    "values": ["normal", "spawn", "exit"],
+                    "default": "normal"
+                }
+            }
+        },
+
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:collision_box": { "height": 0, "width": 0 },
+            "minecraft:attack": { "damage": 0 },
+            "minecraft:health": { "min": 1, "value": 1 },
+            "minecraft:body_rotation_axis_aligned": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:type_family": {
+                "family": ["inanimate", "double_doors"]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": { "cause": "all", "deals_damage": "no" }
+            },
+            "minecraft:fire_immune": {},
+            "minecraft:reflect_projectiles": {
+                "azimuth_angle": "180.0 + Math.random(-20.0, 20.0)",
+                "reflection_scale": "0.125",
+                "reflected_projectiles": [
+                    "xp_bottle",
+                    "thrown_trident",
+                    "shulker_bullet",
+                    "dragon_fireball",
+                    "arrow",
+                    "snowball",
+                    "egg",
+                    "fireball",
+                    "splash_potion",
+                    "ender_pearl",
+                    "wither_skull",
+                    "wither_skull_dangerous",
+                    "small_fireball",
+                    "lingering_potion",
+                    "llama_spit",
+                    "fireworks_rocket",
+                    "fishing_hook"
+                ]
+            },
+
+            // Core //
+            "minecraft:environment_sensor": {
+                "triggers": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "any_of": [
+                                        {
+                                            "all_of": [
+                                                {
+                                                    "test": "distance_to_nearest_player",
+                                                    "operator": "<",
+                                                    "value": 6
+                                                },
+                                                {
+                                                    "test": "bool_property",
+                                                    "domain": "xp_backrooms:is_locked",
+                                                    "value": false
+                                                },
+                                                {
+                                                    "test": "enum_property",
+                                                    "domain": "xp_backrooms:placement_type",
+                                                    "value": "normal"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "all_of": [
+                                                {
+                                                    "test": "distance_to_nearest_player",
+                                                    "operator": "<",
+                                                    "value": 6
+                                                },
+                                                {
+                                                    "test": "enum_property",
+                                                    "domain": "xp_backrooms:placement_type",
+                                                    "value": "exit"
+                                                }
+                                                // Doesn't have to be locked for exits
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "test": "enum_property",
+                                    "domain": "xp_backrooms:placement_type",
+                                    "operator": "!=",
+                                    "value": "spawn"
+                                },
+                                {
+                                    "test": "bool_property",
+                                    "domain": "xp_backrooms:is_naturally_placed",
+                                    "value": true
+                                }
+                            ]
+                        },
+                        "event": "xp_backrooms:large_door.set_opened",
+                        "target": "self"
+                    }
+                ]
+            },
+
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false,
+                "push_towards_closest_space": false
+            },
+            "minecraft:persistent": {}
+        },
+
+        "component_groups": {
+            "xp_backrooms:instant_despawn": {
+                "minecraft:instant_despawn": {
+                    "remove_child_entities": false
+                }
+            }
+        },
+
+        "events": {
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": {
+                    "component_groups": ["xp_backrooms:instant_despawn"]
+                }
+            },
+
+            "xp_backrooms:large_door_interaction": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "xp_backrooms:is_naturally_placed",
+                            "value": false
+                        },
+                        "queue_command": {
+                            "command": [
+                                "scriptevent xp_backrooms:large_door_interaction"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "xp_backrooms:is_naturally_placed",
+                            "value": true
+                        },
+                        "queue_command": {
+                            //? Just remove the door blocks entirely
+                            "command": [
+                                "fill ^-1^^ ^1^2^ air replace xp_backrooms:death_double_door"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "xp_backrooms:large_door_interaction_exit": {
+                "sequence": [
+                    {
+                        "queue_command": {
+                            "command": [
+                                "scriptevent xp_backrooms:large_door_interaction exit"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "xp_backrooms:is_naturally_placed",
+                            "value": true
+                        },
+                        "queue_command": {
+                            //? Just remove the door blocks entirely
+                            "command": [
+                                "fill ^-1^^ ^1^2^ air replace xp_backrooms:death_double_door"
+                            ]
+                        }
+                    }
+                ]
+            },
+
+            "xp_backrooms:large_door.set_opened": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "bool_property",
+                                    "domain": "xp_backrooms:is_opened",
+                                    "value": false
+                                },
+                                {
+                                    "test": "enum_property",
+                                    "domain": "xp_backrooms:set_state",
+                                    "value": "closed"
+                                }
+                            ]
+                        },
+                        "sequence": [
+                            {
+                                "set_property": {
+                                    "xp_backrooms:is_opened": true,
+                                    "xp_backrooms:set_state": "opened"
+                                }
+                            },
+                            {
+                                "sequence": [
+                                    {
+                                        "filters": {
+                                            "test": "enum_property",
+                                            "domain": "xp_backrooms:placement_type",
+                                            "operator": "!=",
+                                            "value": "exit"
+                                        },
+                                        "trigger": "xp_backrooms:large_door_interaction"
+                                    },
+                                    {
+                                        "filters": {
+                                            "test": "enum_property",
+                                            "domain": "xp_backrooms:placement_type",
+                                            "value": "exit"
+                                        },
+                                        "trigger": "xp_backrooms:large_door_interaction_exit"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "xp_backrooms:large_door.set_closed": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "bool_property",
+                                    "domain": "xp_backrooms:is_opened",
+                                    "value": true
+                                },
+                                {
+                                    "test": "enum_property",
+                                    "domain": "xp_backrooms:set_state",
+                                    "value": "opened"
+                                }
+                            ]
+                        },
+                        "sequence": [
+                            {
+                                "set_property": {
+                                    "xp_backrooms:is_opened": false,
+                                    "xp_backrooms:set_state": "closed"
+                                }
+                            },
+                            { "trigger": "xp_backrooms:large_door_interaction" }
+                        ]
+                    }
+                ]
+            },
+
+            "xp_backrooms:set_placement_type.normal": {
+                "set_property": { "xp_backrooms:placement_type": "normal" }
+            },
+            "xp_backrooms:set_placement_type.spawn": {
+                "set_property": { "xp_backrooms:placement_type": "spawn" }
+            },
+            "xp_backrooms:set_placement_type.exit": {
+                "set_property": { "xp_backrooms:placement_type": "exit" }
+            },
+
+            "xp_backrooms:set_to_naturally_placed": {
+                "set_property": {
+                    "xp_backrooms:is_naturally_placed": true,
+                    "xp_backrooms:is_locked": true
+                }
+            }
+        }
+    }
+}

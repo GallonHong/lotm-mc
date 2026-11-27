@@ -1,0 +1,84 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:hockey_puck",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "vol_arcade:side": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "vol_arcade:off_x": {
+          "type": "float",
+          "range": [
+            -256.0,
+            256.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "vol_arcade:off_z": {
+          "type": "float",
+          "range": [
+            -256.0,
+            256.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "vol_arcade:snap": {
+          "type": "bool",
+          "default": true,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "inv",
+          "hockey_puck"
+        ]
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "height": 0.5,
+            "width": 0.7,
+            "pivot": [
+              0,
+              0.35,
+              0
+            ]
+          }
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:health": {
+        "value": 100,
+        "max": 100
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    }
+  }
+}

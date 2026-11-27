@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:hockey_disc",
+      "geometry": { "default": "geometry.vol_arcade.hockey.disc" },
+      "textures": { "default": "textures/volcano/arcade/entity/hockey/hockey_main" },
+      "materials": { "default": "entity_alphablend" },
+      "render_controllers": ["controller.render.vol_arcade.hockey.disc"],
+      "animations": {
+        "move": "animation.vol_arcade.hockey.move",
+        "disc_fall_blue": "animation.vol_arcade.hockey.disc_fall_blue",
+        "disc_fall_red": "animation.vol_arcade.hockey.disc_fall_red",
+        "disc_return": "animation.vol_arcade.hockey.return",
+        "disc": "controller.animation.vol_arcade.hockey.disc"
+      },
+      "scripts": {
+        "scale": "0.5",
+        "initialize": ["v.sx = 0.0; v.sz = 0.0; v.x = 0.0; v.z = 0.0; v.latvel = 0.0; v.poslerp = 0.5; v.rotlerp = 0.15;"],
+        "pre_animation": [
+          "v.tx = q.property('vol_arcade:off_x'); v.sx = q.property('vol_arcade:snap') ? v.tx : v.sx + (v.tx - v.sx) * v.poslerp; v.x = q.property('vol_arcade:snap') ? v.tx : v.x + (v.sx - v.x) * v.poslerp;",
+          "v.tz = q.property('vol_arcade:off_z'); v.sz = q.property('vol_arcade:snap') ? v.tz : v.sz + (v.tz - v.sz) * v.poslerp; v.oz = v.z; v.z = q.property('vol_arcade:snap') ? v.tz : v.z + (v.sz - v.z) * v.poslerp; v.latvel = q.property('vol_arcade:snap') ? 0.0 : (v.latvel + ((v.z - v.oz) - v.latvel) * v.rotlerp);"
+        ],
+        "animate": ["move", "disc"]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+clear @s[scores={p30l=14}] vep:9mm 0 1
+clear @s[scores={p30l=13}] vep:9mm 0 2
+clear @s[scores={p30l=12}] vep:9mm 0 3
+clear @s[scores={p30l=11}] vep:9mm 0 4
+clear @s[scores={p30l=10}] vep:9mm 0 5
+clear @s[scores={p30l=9}] vep:9mm 0 6
+clear @s[scores={p30l=8}] vep:9mm 0 7
+clear @s[scores={p30l=7}] vep:9mm 0 8
+clear @s[scores={p30l=6}] vep:9mm 0 9
+clear @s[scores={p30l=5}] vep:9mm 0 10
+clear @s[scores={p30l=4}] vep:9mm 0 11
+clear @s[scores={p30l=3}] vep:9mm 0 12
+clear @s[scores={p30l=2}] vep:9mm 0 13
+clear @s[scores={p30l=1}] vep:9mm 0 14
+clear @s[scores={p30l=0}] vep:9mm 0 15

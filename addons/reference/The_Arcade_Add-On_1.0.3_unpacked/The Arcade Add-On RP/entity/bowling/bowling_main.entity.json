@@ -1,0 +1,51 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:bowling_main",
+      "geometry": {
+        "default": "geometry.vol_arcade.bowling.screen"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/bowling/bowl_screen"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "score": "animation.vol_arcade.core.screen.score",
+        "pins": "animation.vol_arcade.bowling.screen.pins",
+        "tries": "animation.vol_arcade.bowling.screen.tries",
+        "aim": "animation.vol_arcade.bowling.screen.aim",
+        "extend": "animation.vol_arcade.bowling.screen.extend",
+        "aim_ctrl": "controller.animation.vol_arcade.bowling.screen.aim",
+        "strike": "animation.vol_arcade.bowling.screen.strike",
+        "strike_ctrl": "controller.animation.vol_arcade.bowling.screen.strike",
+        "score_flash": "animation.vol_arcade.bowling.screen.score_flash",
+        "off_to_on": "animation.vol_arcade.bowling.screen.off_to_on",
+        "on_to_off": "animation.vol_arcade.bowling.screen.on_to_off",
+        "power_ctrl": "controller.animation.vol_arcade.bowling.screen.power",
+        "off_hold": "animation.vol_arcade.bowling.screen.off_hold",
+        "on_hold": "animation.vol_arcade.bowling.screen.on_hold",
+        "strike_hide_bg": "animation.vol_arcade.bowling.screen.strike_hide_bg",
+        "strike_hide_text": "animation.vol_arcade.bowling.screen.strike_hide_text"
+      },
+      "scripts": {
+        "animate": [
+          "score",
+          "pins",
+          "tries",
+          "aim_ctrl",
+          "strike_ctrl",
+          "power_ctrl",
+          {
+            "score_flash": "q.property('vol_arcade:flash')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.vol_arcade.bowling.common"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "finearts_island_dimension:pirate_slingshot",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/finearts/island_dimension/entity/pirate_skeleton"
+      },
+      "geometry": {
+        "default": "geometry.finearts_island_dimension.pirate_slingshot"
+      },
+      "animations": {
+        "look": "animation.common.look_at_target",
+        "idle": "animation.finearts_island_dimension.pirate_skeleton.idle",
+        "walk": "animation.finearts_island_dimension.pirate_skeleton.walk",
+        "shoot": "animation.finearts_island_dimension.pirate_slingshot.shoot",
+        "reload": "animation.finearts_island_dimension.pirate_slingshot.reload",
+        "root": "controller.animation.finearts_island_dimension.pirate_slingshot.root"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "root"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.finearts_island_dimension.pirate_slingshot"
+      ],
+      "spawn_egg": {
+        "base_color": "#2a2a30",
+        "overlay_color": "#f23c48"
+      }
+    }
+  }
+}

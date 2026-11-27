@@ -1,0 +1,126 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.bowling.pin.fall": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"pin": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.2": [0, 0, 90]
+					},
+					"position": {
+						"0.0": [
+							"Math.lerp(0,4,((-math.cos((query.anim_time-0)*(180/0.5))/2)+0.5))",
+							"Math.lerp(0,1.8,((-math.cos((query.anim_time-0)*(180/0.2))/2)+0.5))",
+							0
+						],
+						"0.2": ["Math.lerp(0,4,((-math.cos((query.anim_time-0)*(180/0.5))/2)+0.5))", 1.8, 0],
+						"0.5": [4, 1.8, 0]
+					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "fall"
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.pin.fly": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"pin": {
+					"position": {
+						"0.0": [0, "Math.lerp(0,2,((-math.cos((query.anim_time-0)*(180/0.3))/2)+0.5))", 0],
+						"0.5": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.pin.spin_left": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"pin": {
+					"rotation": {
+						"0.0": ["Math.lerp(0,-20,((-math.cos((query.anim_time-0)*(180/0.2))/2)+0.5))", 0, 0],
+						"0.2": [-20, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, "Math.lerp(0,1,((-math.cos((query.anim_time-0)*(180/0.5))/2)+0.5))"],
+						"0.2": [0, 0, "Math.lerp(0,1,((-math.cos((query.anim_time-0)*(180/0.5))/2)+0.5))"],
+						"0.5": [0, 0, 1]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.pin.spin_left.weak": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"pin": {
+					"rotation": {
+						"0.0": ["Math.lerp(0,-10,((-math.cos((query.anim_time-0)*(180/0.2))/2)+0.5))", 0, 0],
+						"0.2": [-10, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.pin.spin_right": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"pin": {
+					"rotation": {
+						"0.0": ["Math.lerp(0,20,((-math.cos((query.anim_time-0)*(180/0.2))/2)+0.5))", 0, 0],
+						"0.2": [20, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, "Math.lerp(0,-1,((-math.cos((query.anim_time-0)*(180/0.5))/2)+0.5))"],
+						"0.2": [0, 0, "Math.lerp(0,-1,((-math.cos((query.anim_time-0)*(180/0.5))/2)+0.5))"],
+						"0.5": [0, 0, -1]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.pin.spin_right.weak": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"pin": {
+					"rotation": {
+						"0.0": ["Math.lerp(0,10,((-math.cos((query.anim_time-0)*(180/0.2))/2)+0.5))", 0, 0],
+						"0.2": [10, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.pin.nudge": {
+			"animation_length": 1.5,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": ["-math.sin(q.anim_time*360)*6", 0, "math.cos(q.anim_time*360)*6"],
+						"1.0": ["-math.sin(q.anim_time*1080)*1", 0, "math.cos(q.anim_time*1080)*1"],
+						"1.25": ["-math.sin(q.anim_time*2140)*1", 0, "math.cos(q.anim_time*2140)*1"],
+						"1.5": [0, 0, 0]
+					},
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [0, 1, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

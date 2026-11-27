@@ -1,0 +1,123 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.harpoon.fpp": {
+            "initial_state": "empty",
+            "states": {
+                "empty": {
+                    "animations": [
+                        "hold_fpp"
+                    ],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "loading": "q.is_using_item && v.charge_amount > 0.05"
+                        }
+                    ]
+                },
+                "loading": {
+                    "animations": [
+                        "loading_fpp"
+                    ],
+                    "blend_transition": 0.15,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "loaded": "v.charge_amount >= 1"
+                        },
+                        {
+                            "fire": "!q.is_using_item && v.charge_amount >= 0.1"
+                        },
+                        {
+                            "empty": "!q.is_using_item"
+                        }
+                    ]
+                },
+                "loaded": {
+                    "animations": [
+                        "loaded_fpp"
+                    ],
+                    "blend_transition": 0.15,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "fire": "!q.is_using_item"
+                        }
+                    ]
+                },
+                "fire": {
+                    "animations": [
+                        "fire_fpp"
+                    ],
+                    "blend_transition": 0.08,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "empty": "q.any_animation_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.harpoon.tpp": {
+            "initial_state": "empty",
+            "states": {
+                "empty": {
+                    "animations": [
+                        "hold_tpp"
+                    ],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "loading": "q.is_using_item && v.charge_amount > 0.05"
+                        }
+                    ]
+                },
+                "loading": {
+                    "animations": [
+                        "loading_tpp"
+                    ],
+                    "blend_transition": 0.15,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "loaded": "v.charge_amount >= 1"
+                        },
+                        {
+                            "fire": "!q.is_using_item && v.charge_amount >= 0.1"
+                        },
+                        {
+                            "empty": "!q.is_using_item"
+                        }
+                    ]
+                },
+                "loaded": {
+                    "animations": [
+                        "loaded_tpp"
+                    ],
+                    "blend_transition": 0.15,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "fire": "!q.is_using_item"
+                        }
+                    ]
+                },
+                "fire": {
+                    "animations": [
+                        "fire_tpp"
+                    ],
+                    "blend_transition": 0.08,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "empty": "q.any_animation_finished"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

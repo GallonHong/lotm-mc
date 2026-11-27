@@ -1,0 +1,140 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.bloop_core": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "transitions": [
+                        { "shockwave": "q.property('mythicus_blp:heart_state') == 'shockwave'" },
+                        { "shoot_projectile": "q.property('mythicus_blp:heart_state') == 'shoot_projectile'" },
+                        { "rest": "q.property('mythicus_blp:heart_state') == 'rest'" },
+                        { "death": "q.property('mythicus_blp:heart_state') == 'death'" }
+                    ],
+                    "animations": ["idle"]
+                },
+                "shockwave": {
+                    "animations": ["shockwave_controller"],
+                    "transitions": [
+                        { "shoot_projectile": "q.property('mythicus_blp:heart_state') == 'shoot_projectile'" },
+                        { "rest": "q.property('mythicus_blp:heart_state') == 'rest'" },
+                        { "death": "q.property('mythicus_blp:heart_state') == 'death'" }
+                    ]
+                },
+                "shoot_projectile": {
+                    "animations": ["shoot_projectile_controller"],
+                    "transitions": [
+                        { "idle": "q.property('mythicus_blp:heart_state') == 'idle'" },
+                        { "shockwave": "q.property('mythicus_blp:heart_state') == 'shockwave'" },
+                        { "rest": "q.property('mythicus_blp:heart_state') == 'rest'" },
+                        { "death": "q.property('mythicus_blp:heart_state') == 'death'" }
+                    ]
+                },
+                "rest": {
+                    "animations": ["stunned"],
+                    "transitions": [
+                        { "idle": "q.property('mythicus_blp:heart_state') == 'idle'" },
+                        { "shockwave": "q.property('mythicus_blp:heart_state') == 'shockwave'" },
+                        { "shoot_projectile": "q.property('mythicus_blp:heart_state') == 'shoot_projectile'" },
+                        { "death": "q.property('mythicus_blp:heart_state') == 'death'" }
+                    ]
+                },
+                "death": {
+                    "animations": [
+                        "death"
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.bloop_core_shoot_projectile": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "firing": "query.property('mythicus_blp:is_attacking')"
+                        }
+                    ]
+                },
+                "firing": {
+                    "animations": ["launch_projectile"],
+                    "transitions": [
+                        {
+                            "default": "!query.property('mythicus_blp:is_attacking')"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.bloop_core_shockwave": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "begin_charging": "query.property('mythicus_blp:is_charging')"
+                        },
+                        {
+                            "slamming": "query.property('mythicus_blp:is_attacking')"
+                        }
+                    ]
+                },
+                "begin_charging": {
+                    "animations": ["ground_pound_start"],
+                    "sound_effects": [
+                        {
+                            "effect": "charge_slam"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "charging": "query.property('mythicus_blp:is_charging') && query.any_animation_finished"
+                        }
+                    ]
+                },
+                "charging": {
+                    "animations": ["ground_pound_charge"],
+
+                    "transitions": [
+                        {
+                            "default": "!query.property('mythicus_blp:is_charging')"
+                        }
+                    ]
+                },
+                "slamming": {
+                    "animations": ["ground_pound_release"],
+                    "sound_effects": [
+                        {
+                            "effect": "charge_release"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!query.property('mythicus_blp:is_attacking')"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.bloop_hit": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "hit": "query.property('mythicus_blp:heartbeat')"
+                        }
+                    ]
+                },
+                "hit": {
+                    "animations": ["hit"],
+                    "transitions": [
+                        {
+                            "default": "!query.property('mythicus_blp:heartbeat') && query.any_animation_finished"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

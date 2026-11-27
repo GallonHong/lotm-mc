@@ -1,0 +1,1 @@
+scoreboard objectives add mp5 dummy mp5

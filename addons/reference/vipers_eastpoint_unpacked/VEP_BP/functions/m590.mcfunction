@@ -1,0 +1,1 @@
+scoreboard objectives add m590 dummy m590

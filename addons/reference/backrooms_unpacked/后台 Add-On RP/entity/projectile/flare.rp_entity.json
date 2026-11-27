@@ -1,0 +1,81 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:flare",
+            "materials": {
+                "default": "entity_alphatest",
+                "flame": "entity_alphatest",
+                "spark": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/flare"
+            },
+            "geometry": {
+                "lit": "geometry.xp_backrooms.flare_lit",
+                "unlit": "geometry.xp_backrooms.flare_unlit",
+                "used": "geometry.xp_backrooms.flare_used"
+            },
+            "animations": {
+                "rotate": "animation.xp_backrooms.flare.rotate",
+                "tumble": "animation.xp_backrooms.flare.tumble",
+                "grounded": "animation.xp_backrooms.flare.grounded",
+                "tumble_controller": "controller.animation.xp_backrooms.flare.flight",
+                "flames": "animation.xp_backrooms.flare.flames",
+                "smoke": "animation.xp_backrooms.flare.smoke",
+                "smoke_unlit": "animation.xp_backrooms.flare.smoke_unlit",
+                "smoke_despawning": "animation.xp_backrooms.flare.smoke_despawning",
+                "c.burn_sounds": "controller.animation.xp_backrooms.flare.burn_sounds",
+                "a.burn_sounds": "animation.xp_backrooms.flare.burn_sounds"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.is_used = false;",
+                    "v.is_lit = true;",
+                    "v.is_despawning = true;",
+                    "v.should_render = false;",
+                    "v.entity_init = q.life_time;"
+                ],
+                "pre_animation": [
+                    "v.should_render = (q.distance_from_camera > 2) || (q.life_time > v.entity_init+1);",
+                    "v.is_lit = q.property('xp_backrooms:lit');",
+                    "v.is_used = !v.is_lit;",
+                    "v.is_despawning = q.property('xp_backrooms:despawning');"
+                ],
+                "should_update_bones_and_effects_offscreen": true,
+                "animate": [
+                    "rotate",
+                    {
+                        "smoke": "v.is_lit && q.is_on_ground && !q.is_in_water && q.life_time > 0.15"
+                    },
+                    {
+                        "flames": "v.is_lit && !q.is_in_water"
+                    },
+                    {
+                        "smoke_unlit": "!v.is_lit && !q.is_in_water && q.life_time > 0.15"
+                    },
+                    {
+                        "smoke_despawning": "v.is_despawning"
+                    },
+                    "c.burn_sounds",
+                    "tumble_controller"
+                ]
+            },
+            "sound_effects": {
+                "burn": "xp_backrooms:flare.burning_entity"
+            },
+            "particle_effects": {
+                "smoke_despawning": "xp_backrooms:flare.smoke_despawning",
+                "smoke_unlit": "xp_backrooms:flare.smoke_unlit",
+                "smoke": "xp_backrooms:flare.smoke",
+                "glare": "xp_backrooms:flare.smoke.glare",
+                "flame": "xp_backrooms:flare.flame",
+                "flame.1": "xp_backrooms:flare.flame.1",
+                "sparks": "xp_backrooms:flare.sparks"
+            },
+            "render_controllers": [
+                { "controller.render.xp_backrooms.flare": "v.should_render" }
+            ]
+        }
+    }
+}

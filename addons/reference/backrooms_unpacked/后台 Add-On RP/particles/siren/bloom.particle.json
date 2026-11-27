@@ -1,0 +1,50 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "xp_backrooms:death_siren.red_bloom",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/particles"
+			}
+		},
+		"events": {
+			"bits": {
+				"particle_effect": {
+					"effect": "xp_b:lamp.bits",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 100,
+				"max_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 0.35, 0],
+				"direction": ["Math.random(-0.1,0.1)", 1, "Math.random(-0.1,0.1)"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1.025,
+				"expiration_expression": "q.distance_from_camera > 32 || !q.is_alive || !q.property('xp_backrooms:is_active')"
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [0.75, 0.75],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 128,
+					"texture_height": 128,
+					"uv": [32, 16],
+					"uv_size": [32, 32]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [1, 0, 0, 0.38824]
+			}
+		}
+	}
+}

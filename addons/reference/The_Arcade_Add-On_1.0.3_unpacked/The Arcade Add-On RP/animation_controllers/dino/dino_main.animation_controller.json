@@ -1,0 +1,69 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.vol_arcade.dino.movement": {
+			"initial_state": "walk",
+			"states": {
+				"walk": {
+					"animations": ["walk"],
+					"transitions": [{
+						"rise": "query.property('vol_arcade:jump_phase') == 1"
+					}]
+				},
+				"rise": {
+					"animations": ["jump_rise"],
+					"transitions": [{
+						"sustain": "query.property('vol_arcade:jump_phase') == 2"
+					},{
+						"fall": "query.property('vol_arcade:jump_phase') == 3"
+					},{
+						"walk": "query.property('vol_arcade:jump_phase') == 0"
+					}]
+				},
+				"sustain": {
+					"animations": ["jump_sustain"],
+					"transitions": [{
+						"fall": "query.property('vol_arcade:jump_phase') == 3"
+					},{
+						"rise": "query.property('vol_arcade:jump_phase') == 1"
+					},{
+						"walk": "query.property('vol_arcade:jump_phase') == 0"
+					}]
+				},
+				"fall": {
+					"animations": ["jump_fall"],
+					"transitions": [{
+						"rise": "query.property('vol_arcade:jump_phase') == 1"
+					},{
+						"walk": "query.property('vol_arcade:jump_phase') == 0"
+					}]
+				}
+			}
+		},
+		"controller.animation.vol_arcade.dino.screen": {
+			"initial_state": "off",
+			"states": {
+				"off": {
+					"animations": ["off"],
+					"transitions": [{
+						"started": "query.property('vol_arcade:started')"
+					}]
+				},
+				"started": {
+					"animations": ["background", "score", "movement"],
+					"transitions": [{
+						"off": "!query.property('vol_arcade:started') && !query.property('vol_arcade:game_over')"
+					},{
+						"dead": "!query.property('vol_arcade:started') && query.property('vol_arcade:game_over')"
+					}]
+				},
+				"dead": {
+					"animations": ["game_over", "score"],
+					"transitions": [{
+						"off": "query.all_animations_finished"
+					}]
+				}
+			}
+		}
+	}
+}

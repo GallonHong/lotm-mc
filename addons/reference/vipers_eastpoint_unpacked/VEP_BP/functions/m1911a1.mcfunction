@@ -1,0 +1,1 @@
+scoreboard objectives add m1911a1 dummy m1911a1

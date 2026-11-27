@@ -1,0 +1,24 @@
+{
+    "format_version": "1.19.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.attachables": {
+            "initial_state": "fp",
+            "states": {
+                "fp": {
+                    "animations": [
+                        { "hold.fp": "c.item_slot == 'main_hand'" },
+                        { "hold.off_hand.fp": "c.item_slot != 'main_hand'" }
+                    ],
+                    "transitions": [{ "tp": "!c.is_first_person" }]
+                },
+                "tp": {
+                    "animations": [
+                        { "hold.tp": "c.item_slot == 'main_hand'" },
+                        { "hold.off_hand.tp": "c.item_slot != 'main_hand'" }
+                    ],
+                    "transitions": [{ "fp": "c.is_first_person" }]
+                }
+            }
+        }
+    }
+}

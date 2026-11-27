@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:core_ghost",
+      "geometry": {
+        "default": "geometry.vol_arcade.core.ghost",
+        "screen": "geometry.vol_arcade.block.screen",
+        "pad": "geometry.vol_arcade.dance.pad_base",
+        "rack": "geometry.vol_arcade.block.cabinet_tube",
+        "pin_deck": "geometry.vol_arcade.block.bowling_pin_deck",
+        "iron": "geometry.vol_arcade.core.ghost",
+        "copper": "geometry.vol_arcade.core.ghost",
+        "glass": "geometry.vol_arcade.core.ghost"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/blocks/screen_block",
+        "screen": "textures/volcano/arcade/entity/blocks/screen_block",
+        "pad": "textures/volcano/arcade/entity/dance/dance_main_off",
+        "rack": "textures/volcano/arcade/entity/bowling/bowl_rack",
+        "pin_deck": "textures/volcano/arcade/entity/bowling/bowl_pin",
+        "iron": "textures/blocks/iron_block",
+        "copper": "textures/blocks/copper_block",
+        "glass": "textures/blocks/glass"
+      },
+      "materials": { "default": "entity_alphatest_multicolor_tint" },
+      "scripts": {
+        "scale": "q.property('vol_arcade:ghost_state') ? math.clamp((1.0 + math.sin(q.life_time * 720) * 0.15), 1.0, 2.0) : 1.0"
+      },
+      "render_controllers": ["controller.render.vol_arcade.core.ghost"]
+    }
+  }
+}

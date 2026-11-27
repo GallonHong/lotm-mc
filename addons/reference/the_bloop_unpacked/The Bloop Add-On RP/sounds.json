@@ -1,0 +1,274 @@
+{
+    "entity_sounds": {
+        "entities": {
+            "mythicus_blp:deep_sea_salmon": {
+                "events": {
+                    "flop": {
+                        "sound": "mob.fish.flop",
+                        "volume": 1.0
+                    },
+                    "attack": "mythicus_blp:anglerfish.attack",
+                    "hurt": "mob.fish.hurt",
+                    "hurt.in.water": "mob.fish.hurt",
+                    "step": {
+                        "sound": "mob.fish.step",
+                        "volume": 0.15
+                    }
+                },
+                "pitch": [0.95, 1.05],
+                "volume": 1.0
+            },
+            "mythicus_blp:anglerfish": {
+                "events": {
+                    "hurt": "mob.fish.hurt",
+                    "attack": "mythicus_blp:anglerfish.attack",
+                    "hurt.in.water": "mob.fish.hurt",
+                    "death": "mob.fish.hurt",
+                    "death.in.water": "mob.fish.hurt",
+                    "flop": {
+                        "sound": "mob.fish.flop",
+                        "volume": 1.0
+                    }
+                },
+                "pitch": [0.95, 1.05],
+                "volume": 0.80
+            },
+            "mythicus_blp:deep_sea_nautilus": {
+                "events": {
+                    "ambient": "mob.nautilus.ambient",
+                    "ambient.in.water": "mob.nautilus.ambient",
+                    "hurt": "mob.fish.hurt",
+                    "attack": "mythicus_blp:nautilus.attack",
+                    "hurt.in.water": "mob.fish.hurt",
+                    "death": "mob.nautilus.death",
+                    "death.in.water": "mob.nautilus.death",
+                    "flop": {
+                        "sound": "mob.fish.flop",
+                        "volume": 1.0
+                    }
+                },
+                "pitch": [0.50, 0.70],
+                "volume": 0.80
+            },
+            "mythicus_blp:deep_sea_pufferfish": {
+                "events": {
+                    "flop": {
+                        "sound": "mob.fish.flop",
+                        "volume": 1.0
+                    },
+                    "hurt": "mythicus_blp:pufferfish.hurt",
+                    "hurt.in.water": "mythicus_blp:pufferfish.hurt",
+                    "death": "mythicus_blp:pufferfish.death",
+                    "step": {
+                        "sound": "mob.fish.step",
+                        "volume": 0.15
+                    }
+                },
+                "pitch": [0.95, 1.05],
+                "volume": 1.0
+            },
+            "mythicus_blp:deep_sea_squid": {
+                "events": {
+                    "ambient": "mob.squid.ambient",
+                    "ambient.in.water": "mob.squid.ambient",
+                    "hurt": "mob.squid.hurt",
+                    "hurt.in.water": "mob.squid.hurt",
+                    "death": "mob.squid.death",
+                    "death.in.water": "mob.squid.death"
+                },
+                "pitch": [0.50, 0.70],
+                "volume": 0.40
+            },
+            "mythicus_blp:deep_sea_dolphin": {
+                "events": {
+                    "ambient": "mob.dolphin.idle",
+                    "ambient.in.water": "mob.dolphin.idle_water",
+                    "attack": "mythicus_blp:dolphin.attack",
+                    "breathe": "mob.dolphin.blowhole",
+                    "death": "mob.dolphin.death",
+                    "death.in.water": "mob.dolphin.death",
+                    "hurt": "mob.dolphin.hurt",
+                    "hurt.in.water": "mob.dolphin.hurt",
+                    "jump": {
+                        "sound": "mob.dolphin.jump",
+                        "volume": 0.70
+                    },
+                    "splash": "mob.dolphin.splash",
+                    "swim": "mob.dolphin.swim"
+                },
+                "pitch": [0.8, 1.0],
+                "volume": 1.0
+            },
+            "mythicus_blp:deep_sea_drowned": {
+                "events": {
+                    "ambient": "mob.drowned.say",
+                    "ambient.in.water": "mob.drowned.say_water",
+                    "death": "mob.drowned.death",
+                    "death.in.water": "mob.drowned.death_water",
+                    "hurt": "mob.drowned.hurt",
+                    "hurt.in.water": "mob.drowned.hurt_water",
+                    "step": "mob.drowned.step"
+                },
+                "pitch": [0.50, 0.70],
+                "volume": 1.0
+            },
+            "mythicus_blp:deep_sea_turtle": {
+                "events": {
+                    "ambient": "mob.turtle.ambient",
+                    "hurt": "mythicus_blp:turtle.hurt",
+                    "hurt.in.water": "mythicus_blp:turtle.hurt",
+                    "attack": "mythicus_blp:turtle.attack",
+                    "death": "mythicus_blp:turtle.death",
+                    "flop": {
+                        "sound": "mob.fish.flop",
+                        "volume": 1.0
+                    },
+                    "step": {
+                        "sound": "mob.turtle.step",
+                        "volume": 0.60
+                    }
+                },
+                "pitch": [0.95, 1.05],
+                "volume": 0.80
+            },
+            "mythicus_blp:prismarine_golem": {
+                "events": {
+                    "ambient": "mob.irongolem.say",
+                    "death": "mob.irongolem.death",
+                    "hurt": "mob.irongolem.hit"
+                },
+                "pitch": [0.90, 1.0],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_squid": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_nautilus": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_dolphin": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_guardian": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_pufferfish": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_elder_guardian": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_turtle": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:cultist_villager_nitwit": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "hurt": "mob.villager.hit",
+                    "death": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.yes": "mob.villager.yes",
+                    "haggle.no": "mob.villager.no"
+                },
+                "pitch": [0.60, 0.80],
+                "volume": 1.0
+            },
+            "mythicus_blp:bloop_core": {
+                "events": {
+                    "hurt": "mythicus_blp:core.hurt"
+                },
+                "pitch": [0.9, 1.1],
+                "volume": 1.0
+            },
+            "mythicus_blp:louse": {
+                "events": {
+                    "ambient": {
+                        "sound": "mythicus_blp:louse.idle",
+                        "volume": 0.8
+                    },
+                    "attack": "mythicus_blp:turtle.attack",
+                    "hurt": "mythicus_blp:turtle.hurt",
+                    "death": "mythicus_blp:turtle.death",
+                    "step": {
+                        "sound": "mob.silverfish.step",
+                        "volume": 0.6
+                    }
+                },
+                "pitch": [0.95, 1.05],
+                "volume": 1.0
+            },
+            "mythicus_blp:mounted_harpoon": {
+                "events": {
+                    "hurt": "dig.wood",
+                    "death": "dig.wood",
+                    "step": "step.wood"
+                },
+                "pitch": [0.8, 1.0],
+                "volume": 1.0
+            }
+        }
+    }
+}

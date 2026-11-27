@@ -122,6 +122,53 @@ export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.ent
   "healthBonus": 32,
   "firearmReduction": 0.18
  },
+ "xp_backrooms:hazmat_suit_headpiece": {
+  "slot": "Head",
+  "rarity": "epic",
+  "healthBonus": 16
+ },
+ "xp_backrooms:hazmat_suit_chestplate": {
+  "slot": "Chest",
+  "rarity": "epic",
+  "healthBonus": 32,
+  "firearmReduction": 0.18
+ },
+ "xp_backrooms:hazmat_suit_leggings": {
+  "slot": "Legs",
+  "rarity": "epic",
+  "healthBonus": 20
+ },
+ "xp_backrooms:hazmat_suit_boots": {
+  "slot": "Feet",
+  "rarity": "epic",
+  "healthBonus": 12
+ },
+ "xp_backrooms:spectral_visor": {
+  "slot": "Head",
+  "rarity": "rare",
+  "healthBonus": 10
+ },
+ "test_gun:diving_helmet": {
+  "slot": "Head",
+  "rarity": "epic",
+  "healthBonus": 12
+ },
+ "test_gun:diving_chestplate": {
+  "slot": "Chest",
+  "rarity": "epic",
+  "healthBonus": 26,
+  "firearmReduction": 0.14
+ },
+ "test_gun:diving_leggings": {
+  "slot": "Legs",
+  "rarity": "epic",
+  "healthBonus": 16
+ },
+ "test_gun:diving_boots": {
+  "slot": "Feet",
+  "rarity": "epic",
+  "healthBonus": 10
+ },
  "test_gun:armor_jpc_2": {
   "slot": "Chest",
   "rarity": "rare",

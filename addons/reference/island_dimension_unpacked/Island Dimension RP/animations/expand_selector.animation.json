@@ -1,0 +1,72 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.finearts_island_dimension.expand_selector.idle": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"root": {
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"position": [
+						0,
+						"math.sin(q.anim_time*90)*4",
+						0
+					],
+					"scale": [
+						"16 + math.sin(q.anim_time*90)/5",
+						2,
+						"16 + math.sin(q.anim_time*90)/5"
+					]
+				},
+				"bone": {
+					"rotation": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"2.0": [
+							0,
+							-360,
+							0
+						]
+					},
+					"position": [
+						0,
+						0,
+						0
+					],
+					"scale": 2
+				},
+				"main": {
+					"position": [
+						0,
+						"q.property('finearts_island_dimension:altura')",
+						0
+					]
+				},
+				"root2": {
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"position": [
+						0,
+						"4+math.sin(q.anim_time*90)*10",
+						0
+					],
+					"scale": [
+						"16 + math.sin(q.anim_time*90)/5",
+						2,
+						"16 + math.sin(q.anim_time*90)/5"
+					]
+				}
+			}
+		}
+	}
+}

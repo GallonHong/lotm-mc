@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "vol_arcade:guide_book" },
+    "tags": ["crafting_table"],
+    "pattern": [" P ", "PTP", " P "],
+    "key": {
+      "P": { "item": "minecraft:paper" },
+      "T": { "item": "vol_arcade:cabinet_core" }
+    },
+    "unlock": [{ "item": "vol_arcade:cabinet_core" }],
+    "result": { "item": "vol_arcade:guide_book", "count": 1 }
+  }
+}

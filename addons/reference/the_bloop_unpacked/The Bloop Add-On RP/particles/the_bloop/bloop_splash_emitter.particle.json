@@ -1,0 +1,122 @@
+{
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_splash_emitter",
+            "basic_render_parameters": {
+                "material": "particles_alpha",
+                "texture": "textures/blocks/wool_colored_white"
+            }
+        },
+        "events": {
+            "splash1": {
+                "sequence": [
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash1",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posx = 1;v.dirx = 1;v.size_x = 11;"
+                        }
+                    },
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash1",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posx = -1;v.dirx = 1;v.size_x = 11;"
+                        }
+                    },
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash1",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posz = -1;v.dirz = 1;v.size_x = 11;"
+                        }
+                    },
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash1",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posz = 1;v.dirz = 1;v.size_x = 11;"
+                        }
+                    }
+                ]
+            },
+            "splash2": {
+                "sequence": [
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash2",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posz = 1;v.dirz = 1;v.size_x = 13;"
+                        }
+                    },
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash2",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posz = -1;v.dirz = 1;v.size_x = 13;"
+                        }
+                    },
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash2",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posx = -1;v.dirx = 1;v.size_x = 13;"
+                        }
+                    },
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:dive_splash2",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.posx = 1;v.dirx = 1;v.size_x = 13;"
+                        }
+                    },
+                    {
+                        "particle_effect": {
+                            "effect": "mythicus_blp:mini_splash",
+                            "type": "emitter",
+                            "pre_effect_expression": "v.rate = 4000;v.shape_size = 20;v.accel =-12;"
+                        }
+                    }
+                ]
+            },
+            "mini_splash": {
+                "particle_effect": {
+                    "effect": "mythicus_blp:mini_splash",
+                    "type": "emitter",
+                    "pre_effect_expression": "v.rate = 2000;v.shape_size = 20;v.accel =-20;"
+                }
+            }
+        },
+        "components": {
+            "minecraft:emitter_rate_instant": {
+                "num_particles": 0
+            },
+            "minecraft:emitter_lifetime_once": {
+                "active_time": 1
+            },
+            "minecraft:emitter_lifetime_events": {
+                "creation_event": "splash1",
+                "timeline": {
+                    "0.30": "splash2",
+                    "0.70": "mini_splash"
+                }
+            },
+            "minecraft:emitter_shape_point": {},
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": 1
+            },
+            "minecraft:particle_appearance_billboard": {
+                "size": [0, 0],
+                "facing_camera_mode": "rotate_xyz",
+                "uv": {
+                    "texture_width": 16,
+                    "texture_height": 16,
+                    "uv": [0, 0],
+                    "uv_size": [16, 16]
+                }
+            },
+            "minecraft:particle_appearance_lighting": {}
+        }
+    }
+}

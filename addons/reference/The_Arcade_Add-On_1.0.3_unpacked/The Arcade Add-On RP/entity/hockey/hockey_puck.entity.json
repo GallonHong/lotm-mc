@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:hockey_puck",
+      "geometry": {
+        "blue": "geometry.vol_arcade.hockey.puck.blue",
+        "red": "geometry.vol_arcade.hockey.puck.red"
+      },
+      "textures": { "default": "textures/volcano/arcade/entity/hockey/hockey_main" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.vol_arcade.hockey.puck"],
+      "animations": { "move": "animation.vol_arcade.hockey.move", "spin": "animation.vol_arcade.hockey.spin" },
+      "scripts": {
+        "scale": "0.4",
+        "initialize": ["v.sx = 0.0; v.sz = 0.0; v.x = 0.0; v.z = 0.0; v.latvel = 0.0; v.poslerp = 0.85; v.rotlerp = 0.15;"],
+        "pre_animation": [
+          "v.tx = q.property('vol_arcade:off_x'); v.sx = q.property('vol_arcade:snap') ? v.tx : v.sx + (v.tx - v.sx) * v.poslerp; v.x = q.property('vol_arcade:snap') ? v.tx : v.x + (v.sx - v.x) * v.poslerp;",
+          "v.tz = q.property('vol_arcade:off_z'); v.sz = q.property('vol_arcade:snap') ? v.tz : v.sz + (v.tz - v.sz) * v.poslerp; v.oz = v.z; v.z = q.property('vol_arcade:snap') ? v.tz : v.z + (v.sz - v.z) * v.poslerp;",
+          "v.latvel = q.property('vol_arcade:snap') ? 0.0 : (v.latvel + ((v.z - v.oz) - v.latvel) * v.rotlerp);"
+        ],
+        "animate": ["move", "spin"]
+      }
+    }
+  }
+}

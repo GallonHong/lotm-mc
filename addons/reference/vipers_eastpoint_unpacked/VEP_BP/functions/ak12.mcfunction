@@ -1,0 +1,1 @@
+scoreboard objectives add ak12 dummy ak12

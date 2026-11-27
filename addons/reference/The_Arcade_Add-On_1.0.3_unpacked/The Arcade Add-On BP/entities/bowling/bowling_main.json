@@ -1,0 +1,121 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:bowling_main",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "vol_arcade:digit_ones": {
+          "type": "int",
+          "range": [
+            0,
+            9
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:digit_tens": {
+          "type": "int",
+          "range": [
+            0,
+            9
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:digit_hundreds": {
+          "type": "int",
+          "range": [
+            0,
+            9
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:pins": {
+          "type": "int",
+          "range": [
+            0,
+            1023
+          ],
+          "default": 1023,
+          "client_sync": true
+        },
+        "vol_arcade:try": {
+          "type": "int",
+          "range": [
+            0,
+            6
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vol_arcade:extend": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "vol_arcade:strike": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "vol_arcade:on": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "vol_arcade:flash": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "inv",
+          "bowling_main"
+        ]
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "height": 2,
+            "width": 1.5,
+            "pivot": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:health": {
+        "value": 100,
+        "max": 100
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    }
+  }
+}

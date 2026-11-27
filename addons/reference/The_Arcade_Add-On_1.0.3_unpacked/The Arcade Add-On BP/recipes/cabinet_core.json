@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "vol_arcade:cabinet_core" },
+    "tags": ["crafting_table"],
+    "pattern": ["OHO", "ORO", "OIO"],
+    "key": {
+      "O": { "item": "minecraft:obsidian" },
+      "H": { "item": "minecraft:hopper" },
+      "R": { "item": "minecraft:redstone" },
+      "I": { "item": "minecraft:iron_ingot" }
+    },
+    "unlock": [{ "item": "vol_arcade:guide_book" }],
+    "result": { "item": "vol_arcade:cabinet_core", "count": 1 }
+  }
+}

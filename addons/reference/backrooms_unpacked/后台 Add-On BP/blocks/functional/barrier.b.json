@@ -1,0 +1,51 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:barrier",
+            "menu_category": {
+                "category": "none"
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:collision_box": true,
+                    "minecraft:selection_box": false
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:collision_box": false,
+                    "minecraft:selection_box": true
+                }
+            }
+        ],
+        "components": {
+            "minecraft:destructible_by_mining": false,
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:loot": "loot_tables/empty.json",
+
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:void",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": false,
+                    "face_dimming": false
+                }
+            },
+            "minecraft:destruction_particles": {
+                "texture": "xp_backrooms:void"
+            }
+        }
+    }
+}

@@ -1,0 +1,68 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.deep_sea_drowned.movement": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": ["idle"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "swim": "!query.is_on_ground && query.is_in_water" },
+                        { "move": "q.ground_speed > 0.08 && (query.is_on_ground || !query.is_in_water)" }
+                    ]
+                },
+                "move": {
+                    "animations": ["move"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "swim": "!query.is_on_ground && query.is_in_water" },
+                        { "idle": "q.ground_speed <= 0.08 && (query.is_on_ground || !query.is_in_water)" }
+                    ]
+                },
+                "swim": {
+                    "animations": ["swim"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "move": "(query.is_on_ground || !query.is_in_water) && q.ground_speed > 0.08" },
+                        { "idle": "(query.is_on_ground || !query.is_in_water) && q.ground_speed <= 0.08" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.deep_sea_drowned.attack": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "attack_standing": "q.is_delayed_attacking && (query.is_on_ground || !query.is_in_water)" },
+                        { "attack_swimming": "q.is_delayed_attacking && !query.is_on_ground && query.is_in_water" }
+                    ]
+                },
+                "attack_standing": {
+                    "animations": ["attack"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "attack_swimming": "q.is_delayed_attacking && !query.is_on_ground && query.is_in_water" },
+                        { "default": "!q.is_delayed_attacking" }
+                    ]
+                },
+                "attack_swimming": {
+                    "animations": ["swim_attack"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "attack_standing": "q.is_delayed_attacking && (query.is_on_ground || !query.is_in_water)" },
+                        { "default": "!q.is_delayed_attacking" }
+                    ]
+                }
+            }
+        }
+    }
+}

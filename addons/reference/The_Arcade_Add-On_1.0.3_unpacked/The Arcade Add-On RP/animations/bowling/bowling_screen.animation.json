@@ -1,0 +1,485 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.bowling.screen.aim": {
+			"loop": true,
+			"bones": {
+				"lower_arm": {
+					"rotation": [0, -90, -62.5]
+				},
+				"middle_joint": {
+					"rotation": [45, 0, 0]
+				},
+				"upper_arm": {
+					"rotation": [67.5, 0, 0]
+				},
+				"screen": {
+					"rotation": [45, -20.5, -37.5],
+					"scale": 0.76
+				},
+				"extension": {
+					"scale": [1, 0, 1]
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.extend": {
+			"loop": true,
+			"bones": {
+				"screen": {
+					"rotation": [44.5074, 47.8108, -34.2248],
+					"scale": 0.75
+				},
+				"lower_arm": {
+					"rotation": [1.573, -8.9479, -54.3163]
+				},
+				"upper_arm": {
+					"rotation": [40.1706, -7.1725, -2.0231]
+				},
+				"middle_joint": {
+					"rotation": [18.6414, -12.5757, -4.5854]
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.pins": {
+			"loop": true,
+			"bones": {
+				"pin_a1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/1),2)"
+				},
+				"pin_a3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/1),2)"
+				},
+				"pin_b1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/2),2)"
+				},
+				"pin_b3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/2),2)"
+				},
+				"pin_c1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/4),2)"
+				},
+				"pin_c3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/4),2)"
+				},
+				"pin_d1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/8),2)"
+				},
+				"pin_d3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/8),2)"
+				},
+				"pin_e1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/16),2)"
+				},
+				"pin_e3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/16),2)"
+				},
+				"pin_f1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/32),2)"
+				},
+				"pin_f3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/32),2)"
+				},
+				"pin_g1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/64),2)"
+				},
+				"pin_g3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/64),2)"
+				},
+				"pin_h1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/128),2)"
+				},
+				"pin_h3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/128),2)"
+				},
+				"pin_i1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/256),2)"
+				},
+				"pin_i3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/256),2)"
+				},
+				"pin_j1": {
+					"scale": "math.mod(math.floor(query.property('vol_arcade:pins')/512),2)"
+				},
+				"pin_j3": {
+					"scale": "1 - math.mod(math.floor(query.property('vol_arcade:pins')/512),2)"
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.tries": {
+			"loop": true,
+			"bones": {
+				"untried_try0": {
+					"scale": "query.property('vol_arcade:try') < 0 ? 1 : 0"
+				},
+				"untried_try1": {
+					"scale": "query.property('vol_arcade:try') < 1 ? 1 : 0"
+				},
+				"untried_try2": {
+					"scale": "query.property('vol_arcade:try') < 2 ? 1 : 0"
+				},
+				"untried_try3": {
+					"scale": "query.property('vol_arcade:try') < 3 ? 1 : 0"
+				},
+				"untried_try4": {
+					"scale": "query.property('vol_arcade:try') < 4 ? 1 : 0"
+				},
+				"untried_try5": {
+					"scale": "query.property('vol_arcade:try') < 5 ? 1 : 0"
+				},
+				"trying_try0": {
+					"scale": "query.property('vol_arcade:try') == 0 ? 1 : 0"
+				},
+				"trying_try1": {
+					"scale": "query.property('vol_arcade:try') == 1 ? 1 : 0"
+				},
+				"trying_try2": {
+					"scale": "query.property('vol_arcade:try') == 2 ? 1 : 0"
+				},
+				"trying_try3": {
+					"scale": "query.property('vol_arcade:try') == 3 ? 1 : 0"
+				},
+				"trying_try4": {
+					"scale": "query.property('vol_arcade:try') == 4 ? 1 : 0"
+				},
+				"trying_try5": {
+					"scale": "query.property('vol_arcade:try') == 5 ? 1 : 0"
+				},
+				"tried_try0": {
+					"scale": "query.property('vol_arcade:try') > 0 ? 1 : 0"
+				},
+				"tried_try1": {
+					"scale": "query.property('vol_arcade:try') > 1 ? 1 : 0"
+				},
+				"tried_try2": {
+					"scale": "query.property('vol_arcade:try') > 2 ? 1 : 0"
+				},
+				"tried_try3": {
+					"scale": "query.property('vol_arcade:try') > 3 ? 1 : 0"
+				},
+				"tried_try4": {
+					"scale": "query.property('vol_arcade:try') > 4 ? 1 : 0"
+				},
+				"tried_try5": {
+					"scale": "query.property('vol_arcade:try') > 5 ? 1 : 0"
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.strike": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 3,
+			"bones": {
+				"strike_background": {
+					"scale": {
+						"0.0": [0, 1, 1],
+						"0.25": [1, 1, 1],
+						"2.75": [1, 1, 1],
+						"3.0": [0, 0, 0]
+					}
+				},
+				"strike_glint": {
+					"rotation": {
+						"0.6667": [0, 0, 0],
+						"0.75": [-1.4654, 6.8661, -19.827],
+						"0.875": [-1.3067, 6.8831, -21.4738],
+						"1.0": [-1.4654, 6.8661, -19.827],
+						"1.0833": [-0.5326, 1.4768, 0.215]
+					},
+					"position": {
+						"0.6667": [0, 0, 0],
+						"1.0833": [33, 0, 0]
+					},
+					"scale": {
+						"0.6667": {
+							"pre": [0, 0, 0],
+							"post": [1, 1, 1]
+						},
+						"0.875": [0.7, 1.1, 1.1],
+						"1.0833": {
+							"pre": [1, 1, 1],
+							"post": [0, 0, 0]
+						}
+					}
+				},
+				"strike_text": {
+					"scale": {
+						"0.5": {
+							"pre": [1, 1, 1],
+							"post": [1, 1, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": {
+							"post": [1.2, 1.2, 1.2],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": [1, 1, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [1.2, 1.2, 1.2],
+							"lerp_mode": "catmullrom"
+						},
+						"2.4167": {
+							"post": [1, 1, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"2.75": {
+							"post": [1.2, 1.2, 1.2],
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": [0, 0, 0]
+					}
+				},
+				"strike_text_S": {
+					"rotation": {
+						"0.2083": [0, 0, 0],
+						"0.3333": [-0.1967, 3.5891, -10.882],
+						"0.5": [-0.1741, -3.4163, 10.513],
+						"0.5833": [0, 0.4788, 0]
+					},
+					"position": [0, 0, 0],
+					"scale": {
+						"0.2083": [0, 0, 0],
+						"0.3333": [1.7, 1.7, 1.7],
+						"0.4167": [1.2, 1.2, 1.2],
+						"0.5": [1, 1, 1]
+					}
+				},
+				"strike_text_T": {
+					"rotation": {
+						"0.2917": [0, 0, 0],
+						"0.4167": [-0.1967, 3.5891, -10.882],
+						"0.5833": [-0.1741, -3.4163, 10.513],
+						"0.6667": [0, 0.4788, 0]
+					},
+					"position": [0, 0, 0],
+					"scale": {
+						"0.2917": [0, 0, 0],
+						"0.4167": [1.7, 1.7, 1.7],
+						"0.5": [1.2, 1.2, 1.2],
+						"0.5833": [1, 1, 1]
+					}
+				},
+				"strike_text_R": {
+					"rotation": {
+						"0.375": [0, 0, 0],
+						"0.5": [-0.1967, 3.5891, -10.882],
+						"0.6667": [-0.1741, -3.4163, 10.513],
+						"0.75": [0, 0.4788, 0]
+					},
+					"position": [0, 0, 0],
+					"scale": {
+						"0.375": [0, 0, 0],
+						"0.5": [1.7, 1.7, 1.7],
+						"0.5833": [1.2, 1.2, 1.2],
+						"0.6667": [1, 1, 1]
+					}
+				},
+				"strike_text_I": {
+					"rotation": {
+						"0.4583": [0, 0, 0],
+						"0.5833": [-0.1967, 3.5891, -10.882],
+						"0.75": [-0.1741, -3.4163, 10.513],
+						"0.8333": [0, 0.4788, 0]
+					},
+					"position": [0, 0, 0],
+					"scale": {
+						"0.4583": [0, 0, 0],
+						"0.5833": [1.7, 1.7, 1.7],
+						"0.6667": [1.2, 1.2, 1.2],
+						"0.75": [1, 1, 1]
+					}
+				},
+				"strike_text_K": {
+					"rotation": {
+						"0.5417": [0, 0, 0],
+						"0.6667": [-0.1967, 3.5891, -10.882],
+						"0.8333": [-0.1741, -3.4163, 10.513],
+						"0.9167": [0, 0.4788, 0]
+					},
+					"position": [0, 0, 0],
+					"scale": {
+						"0.5417": [0, 0, 0],
+						"0.6667": [1.7, 1.7, 1.7],
+						"0.75": [1.2, 1.2, 1.2],
+						"0.8333": [1, 1, 1]
+					}
+				},
+				"strike_text_E": {
+					"rotation": {
+						"0.625": [0, 0, 0],
+						"0.75": [-0.1967, 3.5891, -10.882],
+						"0.9167": [-0.1741, -3.4163, 10.513],
+						"1.0": [0, 0.4788, 0]
+					},
+					"position": [0, 0, 0],
+					"scale": {
+						"0.625": [0, 0, 0],
+						"0.75": [1.7, 1.7, 1.7],
+						"0.8333": [1.2, 1.2, 1.2],
+						"0.9167": [1, 1, 1]
+					}
+				},
+				"strike_text_Exc": {
+					"rotation": {
+						"0.7083": [0, 0, 0],
+						"0.8333": [-0.1967, 3.5891, -10.882],
+						"1.0": [-0.1741, -3.4163, 10.513],
+						"1.0833": [0, 0.4788, 0]
+					},
+					"position": [0, 0, 0],
+					"scale": {
+						"0.7083": [0, 0, 0],
+						"0.8333": [1.7, 1.7, 1.7],
+						"0.9167": [1.2, 1.2, 1.2],
+						"1.0": [1, 1, 1]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.off_to_on": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.25,
+			"bones": {
+				"strike_background": {
+					"scale": {
+						"0.125": [1, 1, 1],
+						"0.25": [0, 1, 1]
+					}
+				},
+				"strike_glint": {
+					"scale": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, 0, 0]
+					}
+				},
+				"strike_text": {
+					"scale": 0
+				},
+				"off": {
+					"scale": {
+						"0.125": {
+							"pre": [1, 1, 1],
+							"post": [0, 0, 0]
+						}
+					}
+				},
+				"background_right": {
+					"scale": {
+						"0.0": [0, 1, 1],
+						"0.125": [1, 1, 1]
+					}
+				},
+				"background_left": {
+					"scale": {
+						"0.0": [0, 1, 1],
+						"0.125": [1, 1, 1]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.on_to_off": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.25,
+			"bones": {
+				"strike_background": {
+					"scale": {
+						"0.0": [0, 1, 1],
+						"0.125": [1, 1, 1]
+					}
+				},
+				"strike_glint": {
+					"scale": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, 0, 0]
+					}
+				},
+				"strike_text": {
+					"scale": 0
+				},
+				"off": {
+					"scale": {
+						"0.125": {
+							"pre": [0, 0, 0],
+							"post": [1, 1, 1]
+						}
+					}
+				},
+				"background_right": {
+					"scale": {
+						"0.125": [1, 1, 1],
+						"0.25": [0, 1, 1]
+					}
+				},
+				"background_left": {
+					"scale": {
+						"0.125": [1, 1, 1],
+						"0.25": [0, 1, 1]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.score_flash": {
+			"loop": true,
+			"animation_length": 0.5,
+			"bones": {
+				"scores": {
+					"scale": {
+						"0.0": [1, 1, 1],
+						"0.24": [1, 1, 1],
+						"0.25": [0, 0, 0],
+						"0.49": [0, 0, 0],
+						"0.5": [1, 1, 1]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.off_hold": {
+			"loop": true,
+			"bones": {
+				"off": {
+					"scale": [1, 1, 1]
+				},
+				"background_left": {
+					"scale": [0, 1, 1]
+				},
+				"background_right": {
+					"scale": [0, 1, 1]
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.on_hold": {
+			"loop": true,
+			"bones": {
+				"off": {
+					"scale": [0, 0, 0]
+				},
+				"background_left": {
+					"scale": [1, 1, 1]
+				},
+				"background_right": {
+					"scale": [1, 1, 1]
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.strike_hide_bg": {
+			"loop": true,
+			"bones": {
+				"strike_background": {
+					"scale": [0, 0, 0]
+				},
+				"strike_glint": {
+					"scale": [0, 0, 0]
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.screen.strike_hide_text": {
+			"loop": true,
+			"bones": {
+				"strike_text": {
+					"scale": [0, 0, 0]
+				}
+			}
+		}
+	}
+}

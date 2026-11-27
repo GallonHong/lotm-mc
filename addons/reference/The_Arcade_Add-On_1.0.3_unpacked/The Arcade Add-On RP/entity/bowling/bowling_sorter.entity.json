@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:bowling_sorter",
+      "geometry": { "default": "geometry.vol_arcade.bowling.sorter" },
+      "textures": { "default": "textures/volcano/arcade/entity/bowling/bowl_sorter" },
+      "materials": { "default": "entity_alphatest" },
+      "animations": {
+        "still": "animation.vol_arcade.bowling.sorter.still",
+        "sweep": "animation.vol_arcade.bowling.sorter.extend",
+        "float": "animation.vol_arcade.bowling.sorter.float",
+        "sorter_ctrl": "controller.animation.vol_arcade.bowling.sorter",
+        "float_ctrl": "controller.animation.vol_arcade.bowling.float"
+      },
+      "scripts": { "animate": ["sorter_ctrl", "float_ctrl"] },
+      "render_controllers": ["controller.render.vol_arcade.bowling.common"]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.finearts_island_dimension.crow_general": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [45, 0, 0],
+					"position": [0, 3.4, 5]
+				},
+				"legs": {
+					"rotation": [-45, 0, 0]
+				},
+				"head": {
+					"rotation": [-37.5, 0, 0],
+					"position": [0, 0, -0.5]
+				},
+				"left_wing": {
+					"rotation": [15, 0, 0]
+				},
+				"right_wing": {
+					"rotation": [15, 0, 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.crow_flying": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"root": {
+					"position": [0, "math.cos(q.anim_time * 720) * 1", 0]
+				},
+				"legs": {
+					"rotation": ["35 - math.sin(q.anim_time * 720) * 5", 0, 0]
+				},
+				"head": {
+					"rotation": ["-math.sin(q.anim_time * 720) * 5", 0, 0]
+				},
+				"left_wing": {
+					"rotation": [-2.1922, "-28.8793 - math.sin(q.anim_time * 720) * -45", "-85.9988 + math.sin(q.anim_time * 720) * -45"]
+				},
+				"right_wing": {
+					"rotation": [2.1922, "28.8793 - math.sin(q.anim_time * 720) * 45", "85.9988 + math.sin(q.anim_time * 720) * 45"]
+				},
+				"pat_l": {
+					"rotation": ["-math.cos(q.anim_time * 720) * -15", 0, 0]
+				},
+				"pat_r": {
+					"rotation": ["-math.cos(q.anim_time * 720) * -15", 0, 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.crow_walk": {
+			"loop": true,
+			"bones": {
+				"right_leg": {
+					"rotation": ["-math.cos(q.anim_time * 360) * 25", 0, 0]
+				},
+				"left_leg": {
+					"rotation": ["-math.cos(q.anim_time * 360) * -25", 0, 0]
+				},
+				"head": {
+					"rotation": ["-math.sin(q.anim_time * 360) * 5", 0, 0]
+				}
+			}
+		}
+	}
+}

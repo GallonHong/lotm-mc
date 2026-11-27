@@ -1,0 +1,1 @@
+scoreboard objectives add m950 dummy m950

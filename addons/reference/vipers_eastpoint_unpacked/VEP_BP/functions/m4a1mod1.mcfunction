@@ -1,0 +1,1 @@
+scoreboard objectives add m4a1mod1 dummy m4a1mod1

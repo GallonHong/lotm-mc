@@ -1,0 +1,232 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.finearts_island_dimension.crab.idle": {
+			"loop": true,
+			"animation_length": 1.5,
+			"bones": {
+				"root": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.75": [0, -1, 0],
+						"1.5": [0, 0, 0]
+					}
+				},
+				"legs_left": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.75": {
+							"pre": [0, 0, -3],
+							"post": [0, 0, -3],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": [0, 0, 0]
+					}
+				},
+				"legs_right": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.75": {
+							"pre": [0, 0, 3],
+							"post": [0, 0, 3],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.finearts_island_dimension.crab.walk": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"leg_left_1": {
+					"rotation": [
+						0.0,
+						"-math.cos(query.modified_distance_moved * 50 + 240) * math.clamp(query.modified_move_speed * 50, 0, 10)",
+						"-math.max(0, math.sin(query.modified_distance_moved * 50 + 240)) * math.clamp(query.modified_move_speed * 150, 0, 30)"
+					]
+				},
+				"leg_left_2": {
+					"rotation": [
+						0.0,
+						"-math.cos(query.modified_distance_moved * 50) * math.clamp(query.modified_move_speed * 50, 0, 10)",
+						"-math.max(0, math.sin(query.modified_distance_moved * 50)) * math.clamp(query.modified_move_speed * 150, 0, 30)"
+					]
+				},
+				"leg_left_3": {
+					"rotation": [
+						0.0,
+						"-math.cos(query.modified_distance_moved * 50 + 120) * math.clamp(query.modified_move_speed * 50, 0, 10)",
+						"-math.max(0, math.sin(query.modified_distance_moved * 50 + 120)) * math.clamp(query.modified_move_speed * 150, 0, 30)"
+					]
+				},
+				"leg_right_1": {
+					"rotation": [
+						0.0,
+						"math.cos(query.modified_distance_moved * 50 + 120) * math.clamp(query.modified_move_speed * 50, 0, 10)",
+						"math.max(0, math.sin(query.modified_distance_moved * 50 + 120)) * math.clamp(query.modified_move_speed * 150, 0, 30)"
+					]
+				},
+				"leg_right_2": {
+					"rotation": [
+						0.0,
+						"math.cos(query.modified_distance_moved * 50 + 240) * math.clamp(query.modified_move_speed * 50, 0, 10)",
+						"math.max(0, math.sin(query.modified_distance_moved * 50 + 240)) * math.clamp(query.modified_move_speed * 150, 0, 30)"
+					]
+				},
+				"leg_right_3": {
+					"rotation": [
+						0.0,
+						"math.cos(query.modified_distance_moved * 50) * math.clamp(query.modified_move_speed * 50, 0, 10)",
+						"math.max(0, math.sin(query.modified_distance_moved * 50)) * math.clamp(query.modified_move_speed * 150, 0, 30)"
+					]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.crab.attack": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"particle_effects": {
+				"0.1667": [
+					{
+						"effect": "attack_bubbles",
+						"locator": "mouth"
+					}
+				]
+			},
+			"bones": {
+				"claw_right": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": {
+							"pre": [0, -30, 0],
+							"post": [0, -30, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": {
+							"post": [0, -30, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": [0, 0, 0]
+					}
+				},
+				"pincer_right": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": {
+							"pre": [0, 30, 20],
+							"post": [0, 30, 20],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": {
+							"post": [0, 30, 20],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": [0, 0, 0]
+					}
+				},
+				"pincer_right_bottom": {
+					"position": {
+						"0.0417": [0, 0, 0],
+						"0.125": {
+							"pre": [0, 4, 0],
+							"post": [0, 4, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2083": {
+							"post": [0, 4, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.375": [0, 0, 0]
+					},
+					"scale": {
+						"0.0417": [1, 1, 1],
+						"0.125": {
+							"pre": [0.99, 0.99, 0.99],
+							"post": [0.99, 0.99, 0.99],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2083": {
+							"post": [0.99, 0.99, 0.99],
+							"lerp_mode": "catmullrom"
+						},
+						"0.375": [1, 1, 1]
+					}
+				}
+			}
+		},
+		"animation.finearts_island_dimension.crab.attack2": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"particle_effects": {
+				"0.1667": [
+					{
+						"effect": "attack_bubbles",
+						"locator": "mouth"
+					}
+				]
+			},
+			"bones": {
+				"claw_left": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": {
+							"pre": [0, 30, 0],
+							"post": [0, 30, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": {
+							"post": [0, 30, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": [0, 0, 0]
+					}
+				},
+				"pincer_left": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": {
+							"pre": [0, -30, -20],
+							"post": [0, -30, -20],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": {
+							"post": [0, -30, -20],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": [0, 0, 0]
+					}
+				},
+				"pincer_left_bottom": {
+					"position": {
+						"0.0417": [0, 0, 0],
+						"0.125": {
+							"pre": [0, 4, 0],
+							"post": [0, 4, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2083": {
+							"post": [0, 4, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.375": [0, 0, 0]
+					},
+					"scale": {
+						"0.0417": [1, 1, 1],
+						"0.125": {
+							"pre": [0.99, 0.99, 0.99],
+							"post": [0.99, 0.99, 0.99],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2083": {
+							"post": [0.99, 0.99, 0.99],
+							"lerp_mode": "catmullrom"
+						},
+						"0.375": [1, 1, 1]
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,23 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:fake_explosion",
+            "is_experimental": false,
+            "is_spawnable": false,
+            "is_summonable": false
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": ["xp_backrooms:explosion", "inanimate"]
+            },
+            "minecraft:explode": {
+                "fuse_length": 0,
+                "fuse_lit": true,
+                "power": 3,
+                "causes_fire": false,
+                "destroy_affected_by_griefing": true
+            }
+        }
+    }
+}

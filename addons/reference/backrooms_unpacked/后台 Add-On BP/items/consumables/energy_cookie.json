@@ -1,0 +1,32 @@
+{
+    "format_version": "1.21.10",
+    "minecraft:item": {
+        "description": {
+            "identifier": "xp_backrooms:energy_bar",
+            "menu_category": {
+                "category": "equipment",
+                "group": "itemGroup.name.miscFood"
+            }
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": { "default": "xp_backrooms:energy_bar" }
+            },
+            "minecraft:use_animation": { "value": "eat" },
+
+            "minecraft:custom_components": [
+                "xp_backrooms:consumable.energy_cookie"
+            ],
+
+            "minecraft:food": {
+                "can_always_eat": true,
+                "nutrition": 3,
+                "saturation_modifier": 0
+            },
+            "minecraft:use_modifiers": {
+                "movement_modifier": 0.35,
+                "use_duration": 1.6
+            }
+        }
+    }
+}

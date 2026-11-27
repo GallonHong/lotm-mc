@@ -1,0 +1,35 @@
+{
+    "format_version": "1.8.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.pig_faceling": {
+            "arrays": {
+                "textures": {
+                    "Array.skins": [
+                        "Texture.default",
+                        "Texture.warm",
+                        "Texture.cold",
+                        "Texture.default_saddled",
+                        "Texture.warm_saddled",
+                        "Texture.cold_saddled"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Array.skins[v.xp_backrooms_climate_variant + 3*q.is_saddled]"],
+            "part_visibility": [
+                {
+                    "*head*": "v.xp_backrooms_phasing_head == 0",
+                    "*body*": "v.xp_backrooms_phasing_body == 0",
+                    "*torso*": "v.xp_backrooms_phasing_body == 0",
+                    "*clothes*": "v.xp_backrooms_phasing_body == 0",
+                    "*arm*": "v.xp_backrooms_phasing_arms == 0",
+                    "*leg*": "v.xp_backrooms_phasing_legs == 0",
+                    "*beak*": "v.xp_backrooms_phasing_head == 0",
+                    "*comb*": "v.xp_backrooms_phasing_head == 0",
+                    "*wing*": "v.xp_backrooms_phasing_arms == 0"
+                }
+            ]
+        }
+    }
+}

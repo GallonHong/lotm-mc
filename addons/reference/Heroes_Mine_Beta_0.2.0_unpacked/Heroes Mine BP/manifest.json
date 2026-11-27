@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Heroes Mine BP Beta 0.2.0",
+    "description": "Beta 0.2.0 - Homem-Aranha e Doutor Octopus",
+    "uuid": "a4c95282-6dd3-423a-8782-1e1774b35600",
+    "version": [
+      0,
+      2,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5827d712-27b3-484a-be41-95922099876d",
+      "version": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "74c349b8-bcd0-4a7c-b36c-e7e9b88ff3d4",
+      "version": [
+        0,
+        2,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "651691ff-5cf1-4030-9574-daf48fd52b14",
+      "version": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    }
+  ]
+}

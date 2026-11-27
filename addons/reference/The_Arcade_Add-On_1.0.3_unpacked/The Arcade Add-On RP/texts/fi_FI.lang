@@ -1,0 +1,307 @@
+pack.description=Rakenna toimivia pelihalliautomaatteja ja pelaa niillä oikeasti.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Pelihalliesineet
+vol_arcade:itemGroup.name.arcade_blocks=Pelihallilohkot
+vol_arcade:itemGroup.name.arcade_plushies=Pelihallipehmot
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Keilaus
+entity.vol_arcade:hockey_main.name=Ilmakiekko
+entity.vol_arcade:hockey_puck.name=Ilmakiekon maila
+entity.vol_arcade:hockey_disc.name=Ilmakiekon kiekko
+entity.vol_arcade:ball_drop_main.name=Pallopudotus
+entity.vol_arcade:memory_main.name=Muisti
+entity.vol_arcade:claw_main.name=Tarttujapeli
+entity.vol_arcade:claw_plushie.name=Pehmolelu
+entity.vol_arcade:portal_main.name=Taskupelihallin portaali
+tile.vol_arcade:steel_trapdoor.name=Teräsluukku
+tile.vol_arcade:arcade_exit.name=Pelihallin uloskäynti
+tile.vol_arcade:dance_pad_up.name=Tanssimatto (ylös)
+tile.vol_arcade:dance_pad_down.name=Tanssimatto (alas)
+tile.vol_arcade:dance_pad_left.name=Tanssimatto (vasen)
+tile.vol_arcade:dance_pad_right.name=Tanssimatto (oikea)
+tile.vol_arcade:dance_pad_blank.name=Tanssimatto
+tile.vol_arcade:dance_base.name=Tanssialusta
+tile.vol_arcade:bowling_lane.name=Keilarata
+tile.vol_arcade:bowling_gutter.name=Keilakouru
+tile.vol_arcade:bowling_pindeck.name=Keilataso
+tile.vol_arcade:cabinet_tube.name=Kaapin putki
+tile.vol_arcade:plushie_panda.name=Pandapehmo
+tile.vol_arcade:plushie_teddy_bear.name=Nallepehmo
+tile.vol_arcade:plushie_sulfur_block.name=Rikkilohkopehmo
+tile.vol_arcade:plushie_pink_kitty.name=Pinkki kissanpentupehmo
+tile.vol_arcade:plushie_mushroom.name=Sienipehmo
+tile.vol_arcade:plushie_dolphin.name=Delfiinipehmo
+tile.vol_arcade:plushie_capybara.name=Kapybarapehmo
+tile.vol_arcade:plushie_axolotl.name=Aksolotlipehmo
+tile.vol_arcade:plushie_allay.name=Allay-pehmo
+tile.vol_arcade:plushie_alien_kitty.name=Avaruuskissanpentupehmo
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Kaapin ydin
+tile.vol_arcade:cabinet_screen.name=Kaapin näyttö
+tile.vol_arcade:cartridge_dino.name=Billy The Jogger -kasetti
+tile.vol_arcade:cartridge_dance.name=Beat Rush -kasetti
+tile.vol_arcade:cartridge_bonk.name=Bonk-a-Mole -kasetti
+tile.vol_arcade:cartridge_bowling.name=Keilauskasetti
+tile.vol_arcade:cartridge_hockey.name=Ilmakiekkokasetti
+tile.vol_arcade:cartridge_balldrop.name=Pallopudotuskasetti
+tile.vol_arcade:cartridge_claw.name=Tarttujapelikasetti
+tile.vol_arcade:cartridge_memory.name=Muistikasetti
+tile.vol_arcade:cartridge_pocket_arcade.name=Taskupelihallikasetti
+entity.vol_arcade:core_ghost.name=Rakennusopas
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Aseta Billy The Jogger
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Aseta Beat Rush
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Aseta Bonk-a-Mole
+
+## Economy
+item.vol_arcade:core_ticket=Pelihallilippu
+item.vol_arcade:guide_book=The Arcade Add-On -opas
+item.vol_arcade:bowling_ball=Keilapallo
+item.vol_arcade:bowling_ball_idle=Keilapallo
+item.vol_arcade:plushie_panda=Pandapehmo
+item.vol_arcade:plushie_teddy_bear=Nallepehmo
+item.vol_arcade:plushie_sulfur_block=Rikkilohkopehmo
+item.vol_arcade:plushie_pink_kitty=Pinkki kissanpentupehmo
+item.vol_arcade:plushie_mushroom=Sienipehmo
+item.vol_arcade:plushie_dolphin=Delfiinipehmo
+item.vol_arcade:plushie_capybara=Kapybarapehmo
+item.vol_arcade:plushie_axolotl=Aksolotlipehmo
+item.vol_arcade:plushie_allay=Allay-pehmo
+item.vol_arcade:plushie_alien_kitty=Avaruuskissanpentupehmo
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Vaaleansininen neonlohko
+tile.vol_arcade:lime_neon_block.name=Limetinvihreä neonlohko
+tile.vol_arcade:yellow_neon_block.name=Keltainen neonlohko
+tile.vol_arcade:red_neon_block.name=Punainen neonlohko
+tile.vol_arcade:purple_neon_block.name=Violetti neonlohko
+tile.vol_arcade:step.name=Neonpaneeli
+tile.vol_arcade:animated_neon_block.name=Animoitu neonlohko
+tile.vol_arcade:black_neon_block.name=Musta neonlohko
+tile.vol_arcade:neon_carpet.name=Neonaskelma
+tile.vol_arcade:light_blue_neon_rod.name=Vaaleansininen neonputki
+tile.vol_arcade:lime_neon_rod.name=Limetinvihreä neonputki
+tile.vol_arcade:yellow_neon_rod.name=Keltainen neonputki
+tile.vol_arcade:red_neon_rod.name=Punainen neonputki
+tile.vol_arcade:purple_neon_rod.name=Violetti neonputki
+tile.vol_arcade:black_neon_rod.name=Musta neonputki
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Peli on käynnissä.
+vol_arcade.hockey.challenger=§eHaastaja liittyi mukaan!
+vol_arcade.hockey.press_start=§ePaina mailaa aloittaaksesi!
+vol_arcade.hockey.join_blue=§ePaina §9sinistä§e mailaa liittyäksesi!
+vol_arcade.hockey.join_red=§ePaina §cpunaista§e mailaa liittyäksesi!
+vol_arcade.hockey.win_blue=§9§lSININEN VOITTAA!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lPUNAINEN VOITTAA!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Peli päättyi.
+vol_arcade.hockey.left=§7%s lähti.
+vol_arcade.hockey.left_cpu=§7%s lähti, tietokone otti ohjat.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Onko kiekko liian nopea tai hidas? Säädä herkkyyttä käyttämällä kaappia kyyryssä!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r pelaa tällä. Odota vuoroasi!
+vol_arcade.arcade.enter=§b>>§r Tervetuloa The Arcade Add-Oniin! Pidä hauskaa.
+vol_arcade.arcade.rebuilt=§b>>§r Taskupelihalli on päivitetty!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lTÄYDELLINEN!§r §7+%s
+vol_arcade.dance.good=§a§lHYVÄ§r §7+%s
+vol_arcade.dance.okay=§e§lOK§r §7+%s
+vol_arcade.dance.miss=§c§lOHI
+vol_arcade.dance.over=§dPeli ohi!§r Pisteet: §l%s§r
+vol_arcade.dance.over_tickets=§dPeli ohi!§r Pisteet: §l%s§r   §7+§e%s§7 lippua
+## Memory
+vol_arcade.memory.win=§dRatkaistu!§r Koko sarja §l%s§r   §7+§e%s§7 lippua
+vol_arcade.memory.over=§dPeli ohi!§r Saavutettu pituus §l%s§r   §7+§e%s§7 lippua
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fPaina :_input_key.sneak: lopettaaksesi §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aKeilarata valmis (pituus %s) · ota pallo palautuksesta
+vol_arcade.bowling.empty_hand=§7Tyhjennä kätesi ottaaksesi pallon
+vol_arcade.bowling.grabbed=§eOtit keilapallon · pidä pohjassa ladataksesi, päästä irti heittääksesi
+vol_arcade.bowling.over=§aPeli ohi! Pisteet %s
+vol_arcade.bowling.over_tickets=§aPeli ohi! Pisteet %s · +%s lippua
+vol_arcade.bowling.abandon=§ePisteet %s
+vol_arcade.bowling.abandon_tickets=§ePisteet %s · +%s lippua
+vol_arcade.bowling.lane_busy=§7Rata varattu · odota pallon palautumista
+vol_arcade.bowling.lane_game=§7Tällä radalla on peli käynnissä
+vol_arcade.bowling.lane_other=§7Toinen pelaaja käyttää tätä rataa
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Vie Billy loputtomalle lenkille! Jokainen painallus on hyppy: loikkaa kaktusten yli, väistä kärpäsiä ja nappaa kolikoita ja sydämiä pysyäksesi menossa.
+vol_arcade.bonk.desc=Läimäytä myyriä, jotka pomppaavat esiin, ennen kuin aika loppuu, mutta jätä vihaiset punaiset rauhaan!
+vol_arcade.dance.desc=Astu oikealle matolle, kun nuoli saavuttaa viivan. Astu ylämatolle aloittaaksesi.
+vol_arcade.bowling.desc=Lataa ja päästä irti vierittääksesi pallon rataa pitkin. Kaada kaikki kymmenen keilaa huipputulokseen!
+vol_arcade.hockey.desc=Paina mailaa valitaksesi puolesi ja ohjaa sitä katseellasi. Ensimmäisenä 7 maaliin päässyt voittaa. Haastaja voi liittyä toisesta päästä!
+vol_arcade.balldrop.desc=Käytä pudottaaksesi pallon ja osu ohi kulkevaan ämpäriin. Palloja ja aikaa on rajallisesti, joten ajoita hyvin ja nappaa niin monta kuin voit!
+vol_arcade.claw.desc=Tartu ohjaussauvaan ja vie tarttuja pehmolelun ylle. Kyyristy irrottaaksesi otteen ja kierrä ympäri tähdätäksesi mistä kulmasta tahansa, ja käytä sitten laskeaksesi tarttujan!
+vol_arcade.portal.desc=§7Haluatko vain hengailla ja pelata kavereiden kanssa? Käy peremmälle!\n\n§7- §fSeikkailutila§7: lohkoja ei voi rikkoa eikä asettaa, vain pelata.\n§7- Poistuaksesi etsi §fEXIT§7-kyltti ja kävele ulos.\n§7- Yhteinen kaikille tässä maailmassa!
+
+vol_arcade.memory.desc=Katso värisarjan vilkkuvan ja toista se painikkeilla. Sarja pitenee joka kierroksella yhdellä, ja painikkeet sekoitetaan joka kerta. Kolme virhettä ja peli päättyy!
+vol_arcade.claw.needtickets=§e>>§r Tarvitset §6%s lippua§r pelataksesi. Voita niitä muista peleistä!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aTartu§r     :_input_key.sneak: §7Poistu
+vol_arcade.claw.released=§7Päästit sauvasta irti. :_input_key.use: tarttuaksesi uudelleen
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Kamera ylhäältä
+vol_arcade.hockey.pref_sens=Ohjauksen herkkyys (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Vinkki: nosta musiikin äänenvoimakkuutta asetuksista, niin saat kaiken irti!
+vol_arcade.dance.intro_play=Tanssitaan!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Käytä kyyryssä säätääksesi mitä tahansa pelikaappia!
+vol_arcade.tip.title=Pelihallivinkki
+vol_arcade.tip.ok=Selvä!
+vol_arcade.build.machine=Pelihallipeli
+vol_arcade.build.no_machine=§cTälle kasetille ei ole peliä
+vol_arcade.build.wrong_dim=§cPelihallipelejä voi rakentaa vain Yläilmoihin.
+vol_arcade.build.place_blocks=§eAseta korostetut lohkot rakentaaksesi · käytä ydintä nähdäksesi valinnat
+vol_arcade.build.built=§aPeli rakennettu!
+vol_arcade.build.ejected=§7Kasetti poistettu
+vol_arcade.build.core_empty=§7Pidä pelikasettia kädessä ja käytä sitä tähän Kaapin ytimeen aloittaaksesi rakentamisen.
+vol_arcade.build.built_core=§7Tämä peli on rakennettu ja valmis pelattavaksi.\n\n§7Riko §fKaapin ydin§7 purkaaksesi sen.
+vol_arcade.build.needed=§7Rakentamiseen tarvitaan vielä:
+vol_arcade.build.place_hint=\n§8Aseta yllä olevat lohkot hehkuviin oppaisiin tai tähän Kaapin ytimeen.
+vol_arcade.build.rotate_cw=Käännä myötäpäivään
+vol_arcade.build.rotate_ccw=Käännä vastapäivään
+vol_arcade.build.guides_show=Näytä rakennusoppaat
+vol_arcade.build.guides_hide=Piilota rakennusoppaat
+vol_arcade.build.eject=Poista kasetti
+vol_arcade.build.no_rotate=§cKääntäminen ei onnistu, kun aluelohkot on asetettu. Riko ne ensin.
+vol_arcade.build.fill_need=§7Pidä %s §f%s§7 täyttääksesi tämän alueen
+vol_arcade.build.fill_short=§cPidä %s §f%s§c täyttääksesi tämän alueen · sinulla on %s
+vol_arcade.build.hold_place=§7Pidä §f%s§7 asettaaksesi tähän
+vol_arcade.build.any_planks=Lankut (mikä tahansa laji)
+vol_arcade.build.leaderboard=Tulostaulu
+vol_arcade.build.destroy=Pura
+vol_arcade.build.lb_header=§lMaailmanlaajuinen tulostaulu
+vol_arcade.build.lb_empty=§7Ei vielä tuloksia. Ole ensimmäinen, joka tekee ennätyksen!
+vol_arcade.build.lb_best=§7Paras tuloksesi: §a%s
+vol_arcade.build.lb_wins=§7Voittosi: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bThe Arcade Add-On -opas
+vol_arcade.guide.pick=§7Valitse aihe luettavaksi:
+vol_arcade.guide.back=§8< Takaisin
+vol_arcade.guide.added=§bThe Arcade Add-On -opas§7 lisättiin tavaroihisi. Käytä sitä lukeaksesi.
+vol_arcade.guide.start.title=Näin pääset alkuun
+vol_arcade.guide.start.body=§7Tervetuloa §bThe Arcade Add-Oniin§7!\n§7Pelaa pelihallipelejä ansaitaksesi §elippuja§7 ja käytä ne §bTarttujapelissä§7 voittaaksesi §dpalkintoja§7. Mitä parempi tulos, sitä enemmän §elippuja§7 saat!\n\n§7Voit aloittaa kahdella tavalla:\n\n§e§l1. Rakenna itse§r\n§7Valmista §fKaapin ydin§7 ja peli-§fKasetti§7, työnnä kasetti ytimeen ja täytä rakennusoppaat. Aloita yhdestä pelistä ja kasvata pelihalliasi siitä eteenpäin.\nKaikki vaiheet ja kustannukset löytyvät kohdasta:\n§f>> Pelin rakentaminen§7\n\n§e§l2. Pelaa heti§r\n§7Valmista yksi §fTaskupelihallikasetti§7 ja työnnä se §fKaapin ytimeen§7, täytä oppaat §fKaapin näytöillä§7 ja astu läpi Taskupelihalliin, jossa kaikki pelit odottavat valmiina sinua ja kavereitasi.\nLisätietoa kohdassa:\n§f>> Taskupelihalli§7\n\n§8Etkö tiedä, minkä pelin rakentaisit ensin? Katso Pelit!
+vol_arcade.guide.build.title=Pelin rakentaminen
+vol_arcade.guide.build.body=§71. Aseta §fKaapin ydin§7 -lohko osoittamaan siihen suuntaan, johon haluat pelin katsovan.\n§72. Käytä peli-§fKasettia§7 ytimeen. Hehkuvat §bsiniset§7 oppaat näyttävät, mihin lohkot tulevat.\n§73. Käytä jokaista opasta pitäen kädessä sen pyytämää lohkoa, niin se asettuu automaattisesti. Tai käytä vain §fYdintä§7 pitäen tarvittavaa lohkoa, niin se loksahtaa paikalleen.\n§74. Kun jokainen opas on täytetty, peli rakentuu itsestään.\n\n§7Rakentamisen aikana voit käyttää §fYdintä§7 §fkääntääksesi§7 rakennelmaa tai §fpoistaaksesi§7 §fKasetin§7.\n\n§7Kun peli on valmis, kyyristy ja käytä sitä nähdäksesi §ftulostaulun§7 tai §fpurkaaksesi§7 sen. Rikkominen purkaa sen samoin ja palauttaa §fKasettisi§7.
+vol_arcade.guide.games.title=Pelit
+vol_arcade.guide.games.body=§7Valitse peli nähdäksesi, miten sitä pelataan:
+vol_arcade.guide.craft.core=§e§lKaapin ydin§r
+vol_arcade.guide.craft.cartridge=§e§lKasetti§r
+vol_arcade.guide.craft.build=§b§lLohkot rakentamiseen§r
+vol_arcade.guide.craft.note=§8Aseta §7Kaapin ydin§8, käytä siihen §7Kasettia§8 ja täytä sitten hehkuvat oppaat.
+vol_arcade.guide.tickets.title=Pehmot ja liput
+vol_arcade.guide.tickets.body=§7Tee hyvä tulos missä tahansa pelissä ansaitaksesi §elippuja§7 ja käytä ne §bTarttujapelissä§7 napataksesi §dpehmoleluja§7.\n\n§7Rakenna §bTarttujapeli§7 valmistamalla sen §fKasetti§7 ja työntämällä se §fKaapin ydin§7 -lohkoon.
+vol_arcade.guide.decor.title=Koristelohkot
+vol_arcade.guide.decor.body=§7Koristele pelihallisi §fNeonlohkosarjalla§7: lohkoja, paneeleja, putkia ja animoitu lohko, useissa väreissä.\n\n§7Nappaa §fNeonlohkosarja§7 §bTarttujapelistä§7. Jokainen on §fNippu§7 täynnä sekalaisia neonlohkoja, joten jokainen sarja on erilainen!
+vol_arcade.guide.pocket.title=Taskupelihalli
+vol_arcade.guide.pocket.body=§7Etkö jaksa rakentaa jokaista peliä itse? §bTaskupelihalli§7 on kokonainen halli, joka on jo valmiina odottamassa!\n\n§7Valmista §fTaskupelihallikasetti§7, käytä sitä §fKaapin ytimeen§7 ja täytä oppaat §fKaapin näytöillä§7. Astu portaalista läpi ja olet perillä!\n\n§7Loistava vaihtoehto, jos haluat vain hengailla ja pelata kavereiden kanssa.\n\n§e§lHyvä tietää§r\n§7- Sisällä et voi asettaa etkä rikkoa lohkoja. Taskupelihalli on pelaamista, ei rakentamista varten.\n§7- Poistuaksesi etsi §fEXIT§7-kyltti ja kävele ulos.
+vol_arcade.guide.socials.title=§d§lLiity yhteisöön!
+vol_arcade.guide.socials.body=§9§l» LIITY DISCORDIIMME «§r\n§7Näytä pelihallisi yhteisölle ja kurkista ensimmäisenä tuleviin Add-Onseihimme! Käy moikkaamassa!\n§bvolcanomc.net/discord§r\n\n§7Seuraa §e@VolcanoSMC§7 kaikkialla:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Kirjoita linkki selaimeesi avataksesi sen.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

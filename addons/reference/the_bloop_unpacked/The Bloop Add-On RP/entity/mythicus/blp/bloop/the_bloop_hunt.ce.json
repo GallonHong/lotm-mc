@@ -1,0 +1,50 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:the_bloop_hunt",
+            "materials": {
+                "default": "entity_alphatest",
+                "fade": "mythicus_blp:fade"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/bosses/the_bloop/the_bloop",
+                "fade": "textures/mythicus/blp/entity/bosses/the_bloop/the_bloop_fade"
+            },
+            "animations": {
+                "breaching_swim": "animation.mythicus_blp.the_bloop.hunt_swim",
+                "physical_scale": "animation.mythicus_blp.the_bloop.physical_scale",
+                "hunt_rotations": "animation.mythicus_blp.the_bloop.hunt_rotations",
+                "mouth_particles": "animation.mythicus_blp.the_bloop.mouth_particles"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.the_bloop_hunt"
+            },
+            "scripts": {
+                "should_update_bones_and_effects_offscreen": true,
+                "initialize": [
+                    "variable.fade = 0;",
+                    "variable.pitch = 0;"
+                ],
+                "pre_animation": [
+                    "variable.fade = query.property('mythicus_blp:fade');",
+                    "variable.pitch = query.body_x_rotation;"
+                ],
+                "animate": ["breaching_swim", "physical_scale", "hunt_rotations", "mouth_particles"]
+            },
+            "particle_effects": {
+                "algae_swallow": "mythicus_blp:bloop_algae_swallow",
+                "bubble_swallow": "mythicus_blp:bloop_bubble_swallow",
+                "bloop_bubble_puff": "mythicus_blp:bloop_bubble_puff"
+            },
+            "render_controllers": [
+                { "controller.render.mythicus_blp.the_bloop_hunt": "v.fade >= 1" },
+                { "controller.render.mythicus_blp.the_bloop_fade_hunt": "v.fade > 0 && v.fade < 1" },
+                { "controller.render.mythicus_blp.the_bloop_eyes": "v.fade >= 1" }
+            ],
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_bloop"
+            }
+        }
+    }
+}

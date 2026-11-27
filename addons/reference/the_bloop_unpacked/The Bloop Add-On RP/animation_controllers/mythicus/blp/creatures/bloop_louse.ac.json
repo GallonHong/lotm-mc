@@ -1,0 +1,55 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.bloop_louse.movement": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": ["eyes"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "chase": "q.has_target" },
+                        { "walk": "q.modified_move_speed > 0.01 && !q.has_target" }
+                    ]
+                },
+                "walk": {
+                    "animations": ["walk"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "chase": "q.has_target" },
+                        { "idle": "q.modified_move_speed <= 0.01 && !q.has_target" }
+                    ]
+                },
+                "chase": {
+                    "animations": ["walk2"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "walk": "!q.has_target && q.modified_move_speed > 0.01" },
+                        { "idle": "!q.has_target && q.modified_move_speed <= 0.01" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.bloop_louse.attack": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "attack": "q.is_delayed_attacking" }
+                    ]
+                },
+                "attack": {
+                    "animations": ["attack"],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "default": "!q.is_delayed_attacking" }
+                    ]
+                }
+            }
+        }
+    }
+}

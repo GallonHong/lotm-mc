@@ -1,0 +1,33 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:marker_cube",
+
+            "geometry": {
+                "body": "geometry.xp_backrooms.spectral_visor.block_outline.bits"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/misc/gem_fade"
+            },
+            "materials": {
+                "default": "marker_cube_bits",
+                "bit": "marker_cube_bits"
+            },
+            "animations": {
+                "bits_face": "animation.spectral_ore_cube.bits_face"
+            },
+            "scripts": {
+                "initialize": ["v.xp_body_fade = 0;"],
+                "pre_animation": [
+                    "v.xp_body_fade = q.life_time > 3.75 ? (q.life_time - v.xp_body_fade) : 0;"
+                ],
+                "animate": ["bits_face"]
+            },
+
+            "render_controllers": [
+                "controller.render.xp_backrooms.marker_entity.dot"
+            ]
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.fungal_shell": {
+            "arrays": {
+                "geometries": {
+                    "Array.variant": [
+                        "geometry.variant.0",
+                        "geometry.variant.1",
+                        "geometry.variant.2",
+                        "geometry.variant.3",
+                        "geometry.variant.4",
+                        "geometry.variant.5"
+                    ]
+                }
+            },
+            "geometry": "Array.variant[variable.variant]",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.default"]
+        }
+    }
+}

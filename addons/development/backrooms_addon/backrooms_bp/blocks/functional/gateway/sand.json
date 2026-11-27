@@ -1,0 +1,49 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:block": {
+    "description": {
+      "identifier": "xp_backrooms:sand_phased",
+      "menu_category": {
+        "category": "construction",
+        "is_hidden_in_commands": false
+      }
+    },
+    "components": {
+      "xp_backrooms:entry_gateway.player_teleportation": {
+      },
+      "xp_backrooms:gateway_visuals": {
+      },
+      "xp_backrooms:silk_touch_drop": {
+        "item": "minecraft:sand"
+      },
+      "minecraft:tick": {
+        "interval_range": [
+          1,
+          2
+        ],
+        "looping": true
+      },
+      "minecraft:map_color": "#000000",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.1
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "query.any_tag('minecraft:is_shovel')"
+            },
+            "destroy_speed": 0.5
+          }
+        ]
+      },
+      "minecraft:loot": "loot_tables/xp/backrooms/blocks/gateway/sand.json",
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": true,
+      "minecraft:light_dampening": 0,
+      "tag:minecraft:is_shovel_item_destructible": {
+      }
+    }
+  }
+}

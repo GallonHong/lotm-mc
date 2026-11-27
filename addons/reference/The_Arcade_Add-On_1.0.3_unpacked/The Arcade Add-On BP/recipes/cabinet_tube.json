@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "vol_arcade:cabinet_tube" },
+    "tags": ["crafting_table"],
+    "pattern": ["CCC", " W ", "CCC"],
+    "key": {
+      "C": { "item": "minecraft:cobblestone" },
+      "W": { "item": "minecraft:cobblestone_wall" }
+    },
+    "unlock": [{ "item": "vol_arcade:cabinet_core" }],
+    "result": { "item": "vol_arcade:cabinet_tube", "count": 2 }
+  }
+}

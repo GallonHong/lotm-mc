@@ -1,0 +1,121 @@
+{
+    "format_version": "1.21.50",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:faceling_spawner_entity",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "properties": {
+                "xp_backrooms:spin": {
+                    "client_sync": true,
+                    "default": true,
+                    "type": "bool"
+                }
+            }
+        },
+        "component_groups": {
+            "xp_backrooms:instant_despawn": { "minecraft:instant_despawn": {} },
+
+            "xp_backrooms:creeper_faceling": {
+                "minecraft:variant": { "value": 0 }
+            },
+            "xp_backrooms:skeleton_faceling": {
+                "minecraft:variant": { "value": 1 }
+            },
+            "xp_backrooms:spider_faceling": {
+                "minecraft:variant": { "value": 2 }
+            },
+            "xp_backrooms:villager_faceling": {
+                "minecraft:variant": { "value": 3 }
+            },
+            "xp_backrooms:zombie_faceling": {
+                "minecraft:variant": { "value": 4 }
+            }
+        },
+        "components": {
+            "minecraft:scale": {
+                "value": 0.2
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:environment_sensor": {
+                "triggers": [
+                    {
+                        "filters": {
+                            "none_of": [
+                                {
+                                    "test": "in_block",
+                                    "value": "xp_backrooms:faceling_spawner.creeper"
+                                },
+                                {
+                                    "test": "in_block",
+                                    "value": "xp_backrooms:faceling_spawner.skeleton"
+                                },
+                                {
+                                    "test": "in_block",
+                                    "value": "xp_backrooms:faceling_spawner.spider"
+                                },
+                                {
+                                    "test": "in_block",
+                                    "value": "xp_backrooms:faceling_spawner.villager"
+                                },
+                                {
+                                    "test": "in_block",
+                                    "value": "xp_backrooms:faceling_spawner.zombie"
+                                }
+                            ]
+                        },
+                        "event": "xp_backrooms:instant_despawn",
+                        "target": "self"
+                    }
+                ]
+            },
+            "minecraft:health": {
+                "value": 1,
+                "max": 1,
+                "min": 1
+            },
+            "minecraft:collision_box": {
+                "height": 0.00001,
+                "width": 0.00001
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1,
+                "max": 1
+            }
+        },
+        "events": {
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": { "component_groups": ["xp_backrooms:instant_despawn"] }
+            },
+            "xp_backrooms:creeper_faceling": {
+                "add": { "component_groups": ["xp_backrooms:creeper_faceling"] }
+            },
+            "xp_backrooms:skeleton_faceling": {
+                "add": {
+                    "component_groups": ["xp_backrooms:skeleton_faceling"]
+                }
+            },
+            "xp_backrooms:spider_faceling": {
+                "add": { "component_groups": ["xp_backrooms:spider_faceling"] }
+            },
+            "xp_backrooms:villager_faceling": {
+                "add": {
+                    "component_groups": ["xp_backrooms:villager_faceling"]
+                }
+            },
+            "xp_backrooms:zombie_faceling": {
+                "add": { "component_groups": ["xp_backrooms:zombie_faceling"] }
+            }
+        }
+    }
+}

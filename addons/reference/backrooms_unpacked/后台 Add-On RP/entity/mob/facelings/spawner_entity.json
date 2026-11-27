@@ -1,0 +1,36 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:faceling_spawner_entity",
+            "materials": {
+                "creeper": "creeper",
+                "skeleton": "skeleton",
+                "spider": "spider",
+                "villager": "villager_v2",
+                "zombie": "zombie"
+            },
+            "textures": {
+                "creeper": "textures/xp/backrooms/entity/facelings/creeper_faceling",
+                "skeleton": "textures/xp/backrooms/entity/facelings/skeleton_faceling",
+                "spider": "textures/xp/backrooms/entity/facelings/spider_faceling",
+                "villager": "textures/xp/backrooms/entity/facelings/villager_faceling",
+                "zombie": "textures/xp/backrooms/entity/facelings/zombie_faceling"
+            },
+            "geometry": {
+                "creeper": "geometry.xp_backrooms.spawner_entity.creeper",
+                "skeleton": "geometry.xp_backrooms.spawner_entity.skeleton",
+                "spider": "geometry.xp_backrooms.spawner_entity.spider",
+                "villager": "geometry.xp_backrooms.spawner_entity.villager",
+                "zombie": "geometry.xp_backrooms.spawner_entity.zombie"
+            },
+            "scripts": {
+                "animate": ["spin"]
+            },
+            "animations": {
+                "spin": "animation.xp_backrooms.faceling_spawner_entity.spin"
+            },
+            "render_controllers": ["controller.render.faceling_spawner_entity"]
+        }
+    }
+}

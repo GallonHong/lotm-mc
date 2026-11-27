@@ -1,0 +1,92 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:visor_hud_overlay",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "properties": {
+                "xp_backrooms:view_mode": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 3],
+                    "default": 0
+                },
+                "xp_backrooms:show_hud": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+
+                //* Properties derived from original `overlay` entity from flicker module *//
+                "xp_backrooms:enabled": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 1],
+                    "default": 0
+                },
+                "xp_backrooms:options": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 255],
+                    "default": 0
+                },
+                "xp_backrooms:id": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 999999],
+                    "default": 0
+                },
+                "xp_backrooms:tint_color": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 16777215],
+                    "default": 0
+                },
+                "xp_backrooms:inverse_color": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 16777215],
+                    "default": 0
+                },
+                "xp_backrooms:custom_renderer": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 1],
+                    "default": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:breathable": {
+                "breathes_solids": true
+            },
+            "minecraft:collision_box": {
+                "height": 0,
+                "width": 0
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:tick_world": {
+                "never_despawn": true,
+                "radius": 2
+            },
+            "minecraft:persistent": {}
+        },
+        "events": {}
+    }
+}

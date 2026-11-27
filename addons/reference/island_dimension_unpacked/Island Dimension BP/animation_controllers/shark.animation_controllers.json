@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.finearts_island_dimension.shark.swim_push": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"swimming": "query.is_in_water && query.has_target"
+						}
+					]
+				},
+				"swimming": {
+					"on_entry": [
+						"@s become_angry"
+					],
+					"on_exit": [
+						"@s on_calm"
+					],
+					"animations": [
+						"swim_push_anim"
+					],
+					"transitions": [
+						{
+							"default": "!query.is_in_water || !query.has_target"
+						}
+					]
+				}
+			}
+		}
+	}
+}

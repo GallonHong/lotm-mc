@@ -1,0 +1,45 @@
+{
+	"format_version": "1.21.100",
+	"minecraft:block": {
+		"description": {
+			"identifier": "finearts_island_dimension:chunk_sentinel",
+			"states": {
+				"finearts_island_dimension:spawn_context": {
+					"default": "unknown",
+					"values": [
+						"unknown",
+						"ocean",
+						"dungeon_ocean",
+						"wilderness_islet",
+						"dungeon_1",
+						"dungeon_2",
+						"dungeon_3"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:collision_box": false,
+			"minecraft:selection_box": true,
+			"minecraft:destructible_by_mining": false,
+			"minecraft:destructible_by_explosion": false,
+			"minecraft:geometry": "geometry.finearts_island_dimension.chunk_sentinel",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "chunk_sentinel",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:map_color": "#ffffff",
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"can_contain_liquid": true,
+						"on_liquid_touches": "blocking"
+					}
+				]
+			}
+		}
+	}
+}

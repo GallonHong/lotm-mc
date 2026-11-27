@@ -1,0 +1,16 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.finearts_island_dimension.pirate_slingshot.shoot": {
+      "animation_length": 1.0,
+      "timeline": {
+        "0.5": [
+          "/playsound random.bow @a[r=16] ~ ~ ~ 0.5 1.0"
+        ],
+        "1.0": [
+          "/event entity @s finearts_island_dimension:start_reload"
+        ]
+      }
+    }
+  }
+}

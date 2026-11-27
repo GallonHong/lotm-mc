@@ -1,0 +1,22 @@
+{
+	"format_version" : "1.8.0",
+	"animations" : {
+		"animation.skeleton_faceling_arrow.move": {
+			"loop": true,
+			"bones": {
+				"body": {
+					// This animation doesn't exactly match it's vanilla counterpart.
+					// For some reason this rotates custom arrow more correctly than
+					// the vanilla animation (which reverses the q.tartet_?_rotation)
+					// values. I don't know why this happens.
+					"rotation": [
+						"math.clamp(q.target_x_rotation, -10, 10)",
+						"q.target_y_rotation",
+						0.0
+					],
+					"scale": [0.7, 0.7, 0.9]
+				}
+			}
+		}
+	}
+}

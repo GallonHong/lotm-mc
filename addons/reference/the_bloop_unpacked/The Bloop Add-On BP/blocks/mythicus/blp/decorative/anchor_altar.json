@@ -1,0 +1,126 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:anchor_altar",
+            "menu_category": {
+                "category": "equipment"
+            },
+            "states": {
+                "mythicus_blp:has_anchor": [false, true]
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                }
+            }
+        },
+        "components": {
+            "minecraft:geometry": "geometry.mythicus_blp.anchor_altar",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:anchor_altar",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:collision_box": true,
+            "minecraft:selection_box": true,
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "can_contain_liquid": true,
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            },
+            "tag:mythicus:is_pickaxe_item_destructible": {},
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 3.5,
+                "item_specific_speeds": [
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:wooden_tier')" },
+                        "destroy_speed": 1.15
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:stone_tier')" },
+                        "destroy_speed": 0.6
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:iron_tier')" },
+                        "destroy_speed": 0.4
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:golden_tier')" },
+                        "destroy_speed": 0.2
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:diamond_tier')" },
+                        "destroy_speed": 0.3
+                    },
+                    {
+                        "item": { "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:netherite_tier')" },
+                        "destroy_speed": 0.25
+                    }
+                ]
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 999
+            },
+            "minecraft:destruction_particles": { "texture": "stonebrick" },
+            "minecraft:map_color": "#888888",
+            "mythicus_blp:anchor_altar_enchant": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 180, 0] }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": { "minecraft:transformation": { "rotation": [0, 0, 0] } }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 270, 0] }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": { "minecraft:transformation": { "rotation": [0, 90, 0] } }
+            },
+            {
+                "condition": "q.block_state('mythicus_blp:has_anchor') == false",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "mythicus_blp:anchor_altar",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        }
+                    },
+                    "minecraft:light_emission": 0
+                }
+            },
+            {
+                "condition": "q.block_state('mythicus_blp:has_anchor') == true",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "mythicus_blp:anchor_altar_anim",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        }
+                    },
+                    "minecraft:light_emission": 7
+                }
+            }
+        ]
+    }
+}

@@ -17,6 +17,18 @@ export function isExtractionLocked(player) {
   );
  } catch { return true; }
 }
+export function isBackroomsLocked(player) {
+ try {
+  if (!player) return false;
+  if (player.hasTag("apoc_backrooms:in_backrooms")) return true;
+  if (player.dimension?.id !== "minecraft:overworld") return false;
+  const loc = player.location;
+  if (!loc) return false;
+  const x = loc.x, z = loc.z;
+  return (x > 25000 && x < 32500 && z > 25000 && z < 32500) ||
+   (x >= -131072 && x < -24961 && z > -131072 && z < -24961);
+ } catch { return false; }
+}
 // This guards out-of-activity services (teleport, storage, commerce), not
 // weapon use, attacks, healing, movement, or cross-pack health probes.
 const lastBlockedNotice = new WeakMap();
@@ -27,11 +39,12 @@ function blockedActionMessage(player) {
   if (player.hasTag("pvp:participant")) return "§c比赛或装备恢复期间不能进行此操作，请从比赛菜单退出并完成装备恢复。";
   if (player.hasTag("extract:admission")) return "§c摸金都市正在准备入场，请稍后再试。";
   if (isExtractionLocked(player)) return "§c摸金都市内禁止使用指南针或外部服务，请前往绿色信标撤离点撤离。";
+  if (isBackroomsLocked(player)) return "§c后室内禁止使用指南针传送或外部服务，请使用「空间信标（10秒）」或跑酷出口撤离。";
  } catch {}
  return "§c正在准备入场或恢复装备，暂不能进行此操作。";
 }
 export function allowOrdinaryAction(player, notify = true) {
- if (!isMatchLocked(player) && !isWeeklyLocked(player) && !isExtractionLocked(player)) {
+ if (!isMatchLocked(player) && !isWeeklyLocked(player) && !isExtractionLocked(player) && !isBackroomsLocked(player)) {
   if (player) lastBlockedNotice.delete(player);
   return true;
  }

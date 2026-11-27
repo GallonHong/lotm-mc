@@ -1,0 +1,114 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:mounted_harpoon",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "spawn_category": "misc",
+            "properties": {
+                "mythicus_blp:charge_state": {
+                    "type": "int",
+                    "default": 0,
+                    "range": [0, 2],
+                    "client_sync": true
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": ["mounted_harpoon", "mythicus_blp", "mythicus"]
+            },
+            "minecraft:collision_box": {
+                "width": 0.65,
+                "height": 1.0
+            },
+            "minecraft:persistent": {},
+            "minecraft:physics": {
+                "has_gravity": true,
+                "has_collision": true
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1.0
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:health": {
+                "value": 100,
+                "max": 100
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/mythicus/blp/entities/weapons/mounted_harpoon.json"
+            },
+            "minecraft:rideable": {
+                "seat_count": 1,
+                "family_types": [
+                    "player"
+                ],
+                "interact_text": "action.interact.mythicus_blp.mounted_harpoon.ride",
+                "crouching_skip_interact": true,
+                "rider_can_interact": true,
+                "pull_in_entities": false,
+                "on_rider_enter_event": "mythicus_blp:turret_rider_enter",
+                "on_rider_exit_event": "mythicus_blp:turret_rider_exit",
+                "seats": [
+                    {
+                        "position": [0, 0.5, -0.5],
+                        "lock_rider_rotation": 60,
+                        "min_rider_count": 0,
+                        "max_rider_count": 1
+                    }
+                ]
+            }
+        },
+        "component_groups": {
+            "mythicus_blp:shaking": {
+                "minecraft:is_shaking": {}
+            },
+            "mythicus_blp:despawn": {
+                "minecraft:health": {
+                    "value": 0
+                },
+                "minecraft:instant_despawn": {},
+                "minecraft:scale": {
+                    "value": 0
+                }
+            }
+        },
+        "events": {
+            "mythicus_blp:turret_rider_enter": {},
+            "mythicus_blp:turret_rider_exit": {},
+            "mythicus_blp:on_start_shaking": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:shaking"
+                    ]
+                }
+            },
+            "mythicus_blp:on_stop_shaking": {
+                "remove": {
+                    "component_groups": [
+                        "mythicus_blp:shaking"
+                    ]
+                }
+            },
+            "mythicus_blp:on_despawn": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

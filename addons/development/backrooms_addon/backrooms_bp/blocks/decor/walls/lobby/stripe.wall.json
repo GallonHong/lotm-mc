@@ -1,0 +1,614 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:lobby_striped_wallpaper_wall",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.connect_north": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.connect_south": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.connect_east": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.connect_west": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.is_baseboard": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.wall_block",
+                "bone_visibility": {
+                    "north": "q.block_state('xp_backrooms:block.connect_north')",
+                    "south": "q.block_state('xp_backrooms:block.connect_south')",
+                    "east": "q.block_state('xp_backrooms:block.connect_east')",
+                    "west": "q.block_state('xp_backrooms:block.connect_west')"
+                }
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:striped_wallpaper"
+                }
+            },
+            "minecraft:destruction_particles": {
+                "texture": "xp_backrooms:striped_wallpaper"
+            },
+            "xp_backrooms:wall": {},
+            "tag:xp_backrooms:is_wall": {},
+            "tag:minecraft:is_axe_item_destructible": {},
+            "minecraft:map_color": "#D0D23E"
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.5,
+                        "item_specific_speeds": [
+                            {
+                                "destroy_speed": 0.75,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:wooden_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.5,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:stone_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.4,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:iron_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.35,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:diamond_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.25,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:netherite_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.15,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:golden_tier')"
+                                }
+                            }
+                        ]
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:flammable": true
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.is_baseboard')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.wall_block",
+                        "bone_visibility": {
+                            "north": "q.block_state('xp_backrooms:block.connect_north')",
+                            "south": "q.block_state('xp_backrooms:block.connect_south')",
+                            "east": "q.block_state('xp_backrooms:block.connect_east')",
+                            "west": "q.block_state('xp_backrooms:block.connect_west')"
+                        }
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:striped_wallpaper"
+                        }
+                    },
+                    "minecraft:map_color": "#D0D23E"
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.is_baseboard')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.wall_block",
+                        "bone_visibility": {
+                            "north": "q.block_state('xp_backrooms:block.connect_north')",
+                            "south": "q.block_state('xp_backrooms:block.connect_south')",
+                            "east": "q.block_state('xp_backrooms:block.connect_east')",
+                            "west": "q.block_state('xp_backrooms:block.connect_west')"
+                        }
+                    },
+                    "minecraft:material_instances": {
+                        "up": {
+                            "texture": "xp_backrooms:striped_wallpaper"
+                        },
+                        "down": {
+                            "texture": "xp_backrooms:striped_wallpaper"
+                        },
+                        "north": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        },
+                        "south": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        },
+                        "west": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        },
+                        "east": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        }
+                    },
+                    "minecraft:map_color": "#D0D23E"
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            6
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            6
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            6
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            6
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            6
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            6
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && q.block_state('xp_backrooms:block.connect_south') && q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && q.block_state('xp_backrooms:block.connect_east') && q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.connect_north') && q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.connect_north') && q.block_state('xp_backrooms:block.connect_south') && q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            11,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && q.block_state('xp_backrooms:block.connect_south') && q.block_state('xp_backrooms:block.connect_east') && q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            11
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            11
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.connect_north') && q.block_state('xp_backrooms:block.connect_south') && !q.block_state('xp_backrooms:block.connect_east') && !q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.connect_north') && !q.block_state('xp_backrooms:block.connect_south') && q.block_state('xp_backrooms:block.connect_east') && q.block_state('xp_backrooms:block.connect_west')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            6
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            6
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

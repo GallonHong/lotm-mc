@@ -1,0 +1,16 @@
+{
+ "namespace": "how_to_play_common",
+
+ "how_to_play_screen@common.base_screen": {
+  "$screen_content": "how_to_play.how_to_play_screen_content",
+  "button_mappings": [
+   {
+    "from_button_id": "button.menu_cancel",
+    "to_button_id": "button.menu_exit",
+    "mapping_type": "global"
+   }
+  ]
+ },
+
+ "how_to_play_screen_content@how_to_play.how_to_play_screen_content": {}
+}

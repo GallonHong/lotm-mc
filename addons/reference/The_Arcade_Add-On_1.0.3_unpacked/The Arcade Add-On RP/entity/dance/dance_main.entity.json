@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:dance_main",
+      "geometry": { "default": "geometry.vol_arcade.dance.main" },
+      "textures": { "default": "textures/volcano/arcade/entity/dance/dance_main" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.default"],
+      "sound_effects": {
+        "note1": "vol_arcade.dance.note1",
+        "note2": "vol_arcade.dance.note2",
+        "note3": "vol_arcade.dance.note3",
+        "note4": "vol_arcade.dance.note4"
+      },
+      "animations": {
+        "controller": "controller.animation.vol_arcade.dance.screen",
+        "score": "animation.vol_arcade.core.screen.score",
+        "arrows": "animation.vol_arcade.dance.main.arrows",
+        "start": "animation.vol_arcade.dance.main.start",
+        "starting": "animation.vol_arcade.dance.main.starting",
+        "noted_up": "animation.vol_arcade.dance.main.noted_up",
+        "noted_down": "animation.vol_arcade.dance.main.noted_down",
+        "noted_left": "animation.vol_arcade.dance.main.noted_left",
+        "noted_right": "animation.vol_arcade.dance.main.noted_right",
+        "game_over": "animation.vol_arcade.dance.main.game_over"
+      },
+      "scripts": {
+        "animate": [
+          "controller"
+        ]
+      }
+    }
+  }
+}

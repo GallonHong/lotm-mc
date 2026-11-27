@@ -1,0 +1,168 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:death_double_door",
+            "states": {
+                "xp_backrooms:door.part": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+                "xp_backrooms:door.hinge_bit": [true, false],
+                "xp_backrooms:door.open_bit": [false, true],
+
+                "xp_backrooms:block.naturally_placed": [false, true]
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:block_face"]
+                }
+            }
+        },
+
+        "components": {
+            "minecraft:light_dampening": 0,
+            "minecraft:flammable": false,
+
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.death_door"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:void",
+                    "render_method": "blend"
+                }
+            },
+
+            "xp_backrooms:large_door.placement": {},
+            "xp_backrooms:large_door.destruction": {},
+
+            "xp_backrooms:large_door.interaction": {},
+
+            "xp_backrooms:large_door.death": {},
+
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+
+            "minecraft:destruction_particles": {
+                "texture": "xp_backrooms:death_double_door"
+            },
+
+            "minecraft:map_color": "#FF0000",
+
+            "minecraft:loot": "loot_tables/empty.json", //? Drop the item via script instead
+            "tag:minecraft:is_pickaxe_item_destructible": {},
+            "tag:xp_backrooms:cancel_torch": {}
+        },
+
+        "permutations": [
+            // Open / Closed Bit //
+            {
+                "condition": "!query.block_state('xp_backrooms:door.open_bit')",
+                "components": {
+                    "minecraft:selection_box": {
+                        "origin": [-8, 0, -1.5],
+                        "size": [16, 16, 3]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [-8, 0, -1.5],
+                        "size": [16, 16, 3]
+                    }
+                }
+            },
+
+            {
+                "condition": "query.block_state('xp_backrooms:door.open_bit') && !query.block_state('xp_backrooms:door.hinge_bit')",
+                "components": {
+                    "minecraft:selection_box": false,
+                    "minecraft:collision_box": false
+                }
+            },
+
+            {
+                "condition": "query.block_state('xp_backrooms:door.open_bit') && query.block_state('xp_backrooms:door.hinge_bit') && (query.block_state('xp_backrooms:door.part') == 2 || query.block_state('xp_backrooms:door.part') == 5 || query.block_state('xp_backrooms:door.part') == 8)",
+                "components": {
+                    "minecraft:selection_box": {
+                        "origin": [5, 0, -1.5],
+                        "size": [3, 16, 3]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [5, 0, -1.5],
+                        "size": [3, 16, 3]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:door.open_bit') && query.block_state('xp_backrooms:door.hinge_bit') && (query.block_state('xp_backrooms:door.part') == 0 || query.block_state('xp_backrooms:door.part') == 3 || query.block_state('xp_backrooms:door.part') == 6)",
+                "components": {
+                    "minecraft:selection_box": {
+                        "origin": [-8, 0, -1.5],
+                        "size": [3, 16, 3]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [-8, 0, -1.5],
+                        "size": [3, 16, 3]
+                    }
+                }
+            },
+
+            // Natural/Placed //
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json"
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 2
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:flammable": true
+                }
+            },
+
+            // Directional States //
+            {
+                "condition": "query.block_state('minecraft:block_face') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:block_face') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 270, 0]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            }
+        ]
+    }
+}

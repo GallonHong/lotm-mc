@@ -1,0 +1,64 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_core",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/bosses/the_bloop/bloop_core"
+            },
+            "animations": {
+                "idle": "animation.mythicus_blp.bloop_core.idle",
+                "ground_pound_start": "animation.mythicus_blp.bloop_core.ground_pound_start",
+                "ground_pound_charge": "animation.mythicus_blp.bloop_core.ground_pound_charging",
+                "ground_pound_release": "animation.mythicus_blp.bloop_core.ground_pound",
+                "hit": "animation.mythicus_blp.bloop_core.hit",
+                "hit_controller": "controller.animation.mythicus_blp.bloop_hit",
+                "launch_projectile": "animation.mythicus_blp.bloop_core.launch",
+                "lob_projectile": "animation.mythicus_blp.bloop_core.launch_up",
+                "launch_projectile_fast": "animation.mythicus_blp.bloop_core.launch_fast",
+                "stunned": "animation.mythicus_blp.bloop_core.stunned",
+                "state_controller": "controller.animation.mythicus_blp.bloop_core",
+                "shockwave_controller": "controller.animation.mythicus_blp.bloop_core_shockwave",
+                "shoot_projectile_controller": "controller.animation.mythicus_blp.bloop_core_shoot_projectile",
+                "height_adjust": "animation.mythicus_blp.bloop_core.height_adjust",
+                "death": "animation.mythicus_blp.bloop_core.death",
+                "spin": "animation.mythicus_blp.bloop_core.spin"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.height = 0.0;",
+                    "v.yaw = 0.0;"
+                ],
+                "pre_animation": [
+                    "v.height = query.property('mythicus_blp:height');",
+                    "v.yaw = query.property('mythicus_blp:yaw');"
+                ],
+                "should_update_bones_and_effects_offscreen": true,
+                "animate": [
+                    "state_controller",
+                    "height_adjust",
+                    "spin",
+                    "hit_controller"
+                ]
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.bloop_core"
+            },
+            "sound_effects": {
+                "charge_slam": "mythicus_blp:core.charge_slam",
+                "charge_release": "mythicus_blp:core.slam_whoosh",
+                "stunned": "mythicus_blp:core.stunned_heartbeat",
+                "idle_beat": "mythicus_blp:core.idle_beat"
+            },
+            "render_controllers": [
+                "controller.render.mythicus_blp.bloop_core"
+            ],
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_bloop_core"
+            }
+        }
+    }
+}

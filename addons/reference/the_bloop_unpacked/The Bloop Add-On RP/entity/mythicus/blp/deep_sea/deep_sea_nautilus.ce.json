@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:deep_sea_nautilus",
+            "materials": { "default": "entity_alphatest" },
+            "textures": { "default": "textures/mythicus/blp/entity/creatures/deep_sea_nautilus" },
+            "geometry": { "default": "geometry.mythicus_blp.deep_sea_nautilus" },
+            "animations": {
+                "move_controller": "controller.animation.mythicus_blp.deep_sea_nautilus",
+                "swim": "animation.mythicus_blp.deep_sea_nautilus.swim",
+                "attack_swim": "animation.mythicus_blp.deep_sea_nautilus.attack_swim",
+                "flop": "animation.mythicus_blp.deep_sea_nautilus.flop"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.smooth_flop = !q.is_in_water ? 1 : 0;"
+                ],
+                "pre_animation": [
+                    "v.smooth_flop = math.lerp(!q.is_in_water ? 1 : 0, v.smooth_flop, math.exp(-8 * q.delta_time));",
+                    "v.ZRot = !q.is_in_water ? math.cos((q.time_stamp + q.frame_alpha) * 5) * 90 * v.smooth_flop : 0.0;"
+                ],
+                "animate": [
+                    "move_controller",
+                    { "flop": "!q.is_in_water" }
+                ]
+            },
+            "render_controllers": ["controller.render.mythicus_blp.deep_sea_nautilus"],
+            "sound_effects": {
+                "attack": "mythicus_blp:nautilus.attack"
+            },
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_ds_nautilus"
+            }
+        }
+    }
+}

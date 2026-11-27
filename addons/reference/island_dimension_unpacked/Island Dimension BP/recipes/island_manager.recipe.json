@@ -1,0 +1,27 @@
+{
+    "format_version": "1.17.41",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "finearts_island_dimension:island_manager"
+        },
+        "tags": ["crafting_table"],
+        "pattern": [
+            "B",
+            "P",
+            "C"
+        ],
+        "key": {
+            "B": "minecraft:bed",
+            "P": "minecraft:paper",
+            "C": "minecraft:chest"
+        },
+        "unlock": [
+            { "item": "minecraft:paper" },
+            { "item": "minecraft:bed" }
+        ],
+        "result": {
+            "item": "finearts_island_dimension:island_manager",
+            "count": 1
+        }
+    }
+}

@@ -1,0 +1,71 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "xp_backrooms:block_scanner",
+            "materials": { "default": "entity_emissive_alpha" },
+            "textures": {
+                "default": "textures/xp/backrooms/attachables/block_scanner",
+
+                "frame_00": "textures/xp/backrooms/attachables/block_scanner.frame_00",
+                "frame_01": "textures/xp/backrooms/attachables/block_scanner.frame_01",
+                "frame_02": "textures/xp/backrooms/attachables/block_scanner.frame_02",
+                "frame_03": "textures/xp/backrooms/attachables/block_scanner.frame_03",
+                "frame_04": "textures/xp/backrooms/attachables/block_scanner.frame_04",
+                "frame_05": "textures/xp/backrooms/attachables/block_scanner.frame_05",
+                "frame_06": "textures/xp/backrooms/attachables/block_scanner.frame_06",
+                "frame_07": "textures/xp/backrooms/attachables/block_scanner.frame_07",
+                "frame_08": "textures/xp/backrooms/attachables/block_scanner.frame_08",
+                "frame_09": "textures/xp/backrooms/attachables/block_scanner.frame_09",
+                "frame_10": "textures/xp/backrooms/attachables/block_scanner.frame_10",
+                "frame_11": "textures/xp/backrooms/attachables/block_scanner.frame_11",
+                "frame_12": "textures/xp/backrooms/attachables/block_scanner.frame_12",
+                "frame_13": "textures/xp/backrooms/attachables/block_scanner.frame_13"
+            },
+            "geometry": {
+                "inactive": "geometry.xp_backrooms.block_scanner",
+                "active": "geometry.xp_backrooms.block_scanner.active"
+            },
+
+            "animations": {
+                "c.progress_bar": "controller.animation.xp_backrooms.block_scanner.progress_bar",
+                "c.use": "controller.animation.xp_backrooms.block_scanner.use",
+                "c.ready": "controller.animation.xp_backrooms.block_scanner.cooldown",
+
+                "hold.fp": "animation.xp_backrooms.block_scanner.hold.fp",
+                "hold.tp": "animation.xp_backrooms.block_scanner.hold.tp",
+                "scan": "animation.xp_backrooms.block_scanner.scanning"
+
+            },
+
+            "scripts": {
+                "parent_setup": "t.xp_backrooms_use_block_scanner = v.xp_backrooms_use_block_scanner ?? 0;",
+                "initialize": [
+                    "v.is_ready = false;",
+                    "v.scanner_bar_frame = 0;",
+                    "v.last_scan_at = 0;"
+                ],
+                "pre_animation": [
+                    "v.xp_backrooms_use_block_scanner = t.xp_backrooms_use_block_scanner ?? 0;",
+                    "v.is_moving = math.abs(q.position_delta(0)) > 0.025 || math.abs(q.position_delta(1)) > 0.1 || math.abs(q.position_delta(2)) > 0.025;",
+                    "v.force_bar_decrement = q.life_time-v.last_scan_at < 1.5;"
+                ],
+                "animate": [
+                    { "hold.fp": "c.is_first_person" },
+                    { "hold.tp": "!c.is_first_person" },
+                    "c.use",
+                    "c.ready",
+                    "c.progress_bar"
+                ]
+            },
+
+            "sound_effects": {
+                "scanner.ready": "xp_backrooms:scanner.ready"
+            },
+
+            "render_controllers": [
+                "controller.render.xp_backrooms.block_scanner"
+            ]
+        }
+    }
+}

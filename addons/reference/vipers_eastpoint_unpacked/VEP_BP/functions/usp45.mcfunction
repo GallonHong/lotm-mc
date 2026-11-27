@@ -1,0 +1,1 @@
+scoreboard objectives add usp45 dummy usp45

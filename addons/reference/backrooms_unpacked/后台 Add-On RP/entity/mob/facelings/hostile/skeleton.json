@@ -1,0 +1,121 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:skeleton_faceling",
+            "min_engine_version": "1.12.0",
+            "materials": {
+                "default": "skeleton",
+                "phasing": "xp_backrooms_phasing_entity"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/facelings/skeleton_faceling",
+                "phasing": "textures/xp/backrooms/entity/facelings/phasing/skeleton"
+            },
+            "geometry": {
+                "default": "geometry.xp_backrooms.skeleton_faceling"
+            },
+            "animations": {
+                "humanoid_base_pose": "animation.humanoid.base_pose.v1.0",
+                "look_at_target_default": "animation.humanoid.look_at_target.default.v1.0",
+                "look_at_target_gliding": "animation.humanoid.look_at_target.gliding.v1.0",
+                "look_at_target_swimming": "animation.humanoid.look_at_target.swimming.v1.0",
+                "move": "animation.humanoid.move.v1.0",
+                "riding.arms": "animation.humanoid.riding.arms",
+                "riding.legs": "animation.humanoid.riding.legs",
+                "riding.body": "animation.humanoid.riding.body",
+                "holding": "animation.humanoid.holding.v1.0",
+                "brandish_spear": "animation.humanoid.brandish_spear.v1.0",
+                "charging": "animation.humanoid.charging.v1.0",
+                "attack.rotations": "animation.humanoid.attack.rotations.v1.0",
+                "sneaking": "animation.humanoid.sneaking.v1.0",
+                "bob": "animation.humanoid.bob.v1.0",
+                "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs.v1.0",
+                "bow_and_arrow": "animation.humanoid.bow_and_arrow.v1.0",
+                "swimming": "animation.humanoid.swimming.v1.0",
+                "use_item_progress": "animation.humanoid.use_item_progress.v1.0",
+                "skeleton_attack": "animation.skeleton.attack.v1.0",
+
+                "humanoid_base_pose.controller": "controller.animation.humanoid.base_pose",
+                "look_at_target": "controller.animation.humanoid.look_at_target",
+                "move.controller": "controller.animation.humanoid.move",
+                "riding": "controller.animation.humanoid.riding",
+                "holding.controller": "controller.animation.humanoid.holding",
+                "brandish_spear.controller": "controller.animation.humanoid.brandish_spear",
+                "charging.controller": "controller.animation.humanoid.charging",
+                "attack": "controller.animation.humanoid.attack",
+                "sneaking.controller": "controller.animation.humanoid.sneaking",
+                "bob.controller": "controller.animation.humanoid.bob",
+                "damage_nearby_mobs.controller": "controller.animation.humanoid.damage_nearby_mobs",
+                "bow_and_arrow.controller": "controller.animation.humanoid.bow_and_arrow",
+                "swimming.controller": "controller.animation.humanoid.swimming",
+                "use_item_progress.controller": "controller.animation.humanoid.use_item_progress",
+                "skeleton_attack.controller": "controller.animation.skeleton.attack",
+
+                "phasing.root.0": "controller.animation.xp_backrooms.phasing.0",
+                "phasing.root.1": "controller.animation.xp_backrooms.phasing.1",
+                "phasing.root.2": "controller.animation.xp_backrooms.phasing.2",
+                "phasing.0": "animation.skeleton_faceling.phasing_1",
+                "phasing.1": "animation.skeleton_faceling.phasing_2",
+                "phasing.2": "animation.skeleton_faceling.phasing_3"
+            },
+            "scripts": {
+                // Makes entity fully invisible (including armor during spawning)
+                "scale": "q.life_time > 0.2 ? 1 : 0",
+                "initialize": [
+                    "v.xp_backrooms_random_phasing_time_0 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_1 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_2 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_0 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_1 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_2 = math.random_integer(1,5);",
+
+                    "v.xp_backrooms_phasing_head = 0;",
+                    "v.xp_backrooms_phasing_body = 0;",
+                    "v.xp_backrooms_phasing_legs = 0;",
+                    "v.xp_backrooms_phasing_arms = 0;"
+                ],
+                "pre_animation": [
+                    "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;"
+                ],
+                "animate": [
+                    "humanoid_base_pose.controller",
+                    "look_at_target",
+                    "move.controller",
+                    "riding",
+                    "holding.controller",
+                    "brandish_spear.controller",
+                    "charging.controller",
+                    "attack",
+                    "sneaking.controller",
+                    "bob.controller",
+                    "damage_nearby_mobs.controller",
+                    "bow_and_arrow.controller",
+                    "swimming.controller",
+                    "use_item_progress.controller",
+                    "skeleton_attack.controller",
+
+                    "phasing.root.0",
+                    "phasing.root.1",
+                    "phasing.root.2"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.xp_backrooms.faceling",
+                "controller.render.xp_backrooms.faceling.phasing"
+            ],
+            "enable_attachables": true,
+            "spawn_egg": {
+                "texture": "xp_backrooms:skeleton_faceling_spawn_egg"
+            },
+            "sound_effects": {
+                "phasing": "xp_backrooms:faceling.phasing"
+            },
+            "particle_effects": {
+                "phasing.head": "xp_backrooms:faceling.phasing.head.1",
+                "phasing.body": "xp_backrooms:faceling.phasing.s_body",
+                "phasing.limb": "xp_backrooms:faceling.phasing.s_limb"
+            }
+        }
+    }
+}

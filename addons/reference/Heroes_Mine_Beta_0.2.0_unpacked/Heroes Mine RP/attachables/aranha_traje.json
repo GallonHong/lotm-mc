@@ -1,0 +1,42 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "aranha:traje",
+   "materials": {
+    "default": "armor",
+    "enchanted": "armor_enchanted",
+    "asas": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/aranha/layer1",
+    "enchanted": "textures/misc/enchanted_item_glint",
+    "asas": "textures/aranha/asas"
+   },
+   "geometry": {
+    "default": "geometry.aranha.traje",
+    "asas": "geometry.aranha.asas"
+   },
+   "scripts": {
+    "parent_setup": "v.chest_layer_visible = 0.0;",
+    "initialize": [
+     "v.ar_wing = 0;"
+    ],
+    "pre_animation": [
+     "v.ar_wo = c.owning_entity->q.has_property('aranha:asas') ? c.owning_entity->q.property('aranha:asas') : 0;",
+     "v.ar_wing = math.clamp(v.ar_wing + (v.ar_wo > 0 ? 1 : -1) * math.clamp(q.delta_time, 0, 0.1) * 20 / 6, 0, 1);"
+    ],
+    "animate": [
+     "asas"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.armor",
+    "controller.render.aranha.asas"
+   ],
+   "animations": {
+    "asas": "animation.aranha.asas"
+   }
+  }
+ }
+}

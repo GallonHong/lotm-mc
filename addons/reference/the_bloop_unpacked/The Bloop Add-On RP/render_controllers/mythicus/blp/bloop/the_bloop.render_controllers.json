@@ -1,0 +1,76 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.mythicus_blp.the_bloop": {
+            "geometry": "geometry.default",
+            "materials": [
+                { "*": "material.default" }
+            ],
+            "textures": [
+                "texture.default"
+            ],
+            "part_visibility": [
+                { "*": true },
+                { "eye*": false }
+            ],
+            "light_color_multiplier": "v.time_lighting*v.surface_lighting"
+        },
+        "controller.render.mythicus_blp.the_bloop_hunt": {
+            "geometry": "geometry.default",
+            "materials": [
+                { "*": "material.default" }
+            ],
+            "textures": [
+                "texture.default"
+            ],
+            "part_visibility": [
+                { "*": true },
+                { "eye*": false }
+            ]
+        },
+        "controller.render.mythicus_blp.the_bloop_fade": {
+            "geometry": "geometry.default",
+            "materials": [
+                { "*": "material.fade" }
+            ],
+            "textures": [
+                "texture.fade"
+            ],
+            "uv_anim": {
+                "offset": ["math.floor(v.fade*4)/5", 0],
+                "scale": ["1/5", 1]
+            },
+            "light_color_multiplier": "v.time_lighting*v.surface_lighting"
+        },
+        "controller.render.mythicus_blp.the_bloop_fade_hunt": {
+            "geometry": "geometry.default",
+            "materials": [
+                { "*": "material.fade" }
+            ],
+            "textures": [
+                "texture.fade"
+            ],
+            "uv_anim": {
+                "offset": ["math.floor(v.fade*4)/5", 0],
+                "scale": ["1/5", 1]
+            }
+        },
+        "controller.render.mythicus_blp.the_bloop_eyes": {
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+            "textures": [
+                "texture.default"
+            ],
+            "part_visibility": [
+                { "*": false },
+                { "eye*": true }
+            ],
+            "ignore_lighting": true,
+            "light_color_multiplier": 2
+        }
+    }
+}

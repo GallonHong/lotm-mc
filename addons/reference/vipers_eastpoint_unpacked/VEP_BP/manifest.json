@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Viper's East Point",
+    "description": "Porter @dvixoofficial Assets By @Vic4Games",
+    "uuid": "e92906aa-8be2-43a4-ae2d-35b05baeadde",
+    "version": [1, 0, 97],
+    "min_engine_version": [
+      1,
+      21,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d8b061c9-fb1f-4fff-980b-246cab74461e",
+      "version": [1, 0, 97]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "9aaf59fe-c8a9-4367-8d6b-297723fa1e38",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 97]
+    }
+  ],
+  "capabilities": [
+    "script_eval"
+  ],
+  "dependencies": [
+    {
+      "uuid": "08e3e413-2488-495e-b693-9956e3135539",
+      "version": [1, 0, 97]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.9.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.1.0"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:villager_faceling",
+            "is_spawnable": true,
+            "is_summonable": true
+        },
+        "component_groups": {
+            "xp_backrooms:instant_despawn": { "minecraft:instant_despawn": {} }
+        },
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:collision_box": { "height": 1.9, "width": 0.6 },
+            "minecraft:health": { "value": 20 },
+            "minecraft:movement": { "value": 0.5 },
+            "minecraft:spell_effects": {
+                "add_effects": [
+                    // This keeps it hidden until it we actually allow it to stay spawned
+                    {
+                        "effect": "invisibility",
+                        "duration": 0.1,
+                        "visible": false
+                    }
+                ]
+            },
+            "minecraft:attack": { "damage": 0 },
+
+            "minecraft:fire_immune": {},
+
+            "minecraft:type_family": {
+                "family": [
+                    "faceling",
+                    "xp_backrooms:faceling",
+                    "xp_backrooms:backrooms_monster",
+                    "mob",
+                    "villager"
+                ]
+            },
+            "minecraft:is_hidden_when_invisible": {},
+
+            // Movement and Navigation //
+            "minecraft:navigation.walk": {
+                "can_path_over_water": true,
+                "avoid_damage_blocks": true,
+                "can_break_doors": true,
+                "can_pass_doors": true,
+                "blocks_to_avoid": [
+                    {
+                        "tags": "query.any_tag('xp_backrooms:unwalkable')"
+                    }
+                ]
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:jump.static": {},
+            "minecraft:can_climb": {},
+
+            "minecraft:follow_range": { "value": 64 },
+
+            "minecraft:breathable": {
+                "total_supply": 15,
+                "suffocate_time": 0
+            },
+            "minecraft:nameable": {},
+            "minecraft:leashable": {
+                "soft_distance": 4.0,
+                "hard_distance": 6.0,
+                "max_distance": 10.0
+            },
+            "minecraft:balloonable": {
+                "mass": 0.5
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/xp/backrooms/entities/mob/facelings/villager.json"
+            },
+
+            // General Behaviours //
+            "minecraft:behavior.float": {
+                "priority": 0
+            },
+            "minecraft:behavior.panic": {
+                "priority": 1,
+                "speed_multiplier": 0.6
+            },
+            "minecraft:behavior.mount_pathing": {
+                "priority": 2,
+                "speed_multiplier": 1.5,
+                "target_dist": 0.0,
+                "track_target": true
+            },
+            "minecraft:behavior.random_stroll": {
+                "priority": 6,
+                "speed_multiplier": 0.6
+            },
+            "minecraft:behavior.look_at_player": {
+                "priority": 7,
+                "look_distance": 6.0,
+                "probability": 0.02
+            },
+            "minecraft:behavior.random_look_around": {
+                "priority": 8
+            },
+            "minecraft:behavior.nearest_attackable_target": {
+                "priority": 0,
+                "within_radius": 16,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "player"
+                                }
+                            ]
+                        },
+                        "max_dist": 16
+                    }
+                ],
+                "must_see": true
+            },
+            "minecraft:behavior.ram_attack": {
+                "priority": 0,
+                "run_speed": 0.7,
+                "ram_speed": 1.8,
+                "min_ram_distance": 0,
+                "ram_distance": 7,
+                "knockback_force": 0.5,
+                "knockback_height": 0.0,
+                "ram_impact_sound": "ram_impact",
+                "cooldown_range": [10, 20]
+            },
+            "minecraft:home": {
+                "restriction_radius": 24
+            },
+            "minecraft:behavior.move_towards_home_restriction": {
+                "priority": 5
+            },
+
+            // Entity Core //
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": { "has_collision": true, "has_gravity": true },
+            "minecraft:pushable": {
+                "is_pushable": true,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:persistent": {}
+        },
+        "events": {
+            "xp_backrooms:overworld_spawn": {},
+            "xp_backrooms:instant_despawn": {
+                "add": {
+                    "component_groups": ["xp_backrooms:instant_despawn"]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "mythicus_blp:ruin_road_0"
+        },
+        "fallback": "mythicus_blp:ruin_road_end",
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "mythicus_blp/ruins/ruin_road_line_0"
+                },
+                "weight": 10
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "mythicus_blp/ruins/ruin_road_line_1"
+                },
+                "weight": 10
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "mythicus_blp/ruins/ruin_road_curve_0"
+                },
+                "weight": 5
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "mythicus_blp/ruins/ruin_road_curve_1"
+                },
+                "weight": 5
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "mythicus_blp/ruins/ruin_road_t"
+                },
+                "weight": 3
+            }
+        ]
+    }
+}

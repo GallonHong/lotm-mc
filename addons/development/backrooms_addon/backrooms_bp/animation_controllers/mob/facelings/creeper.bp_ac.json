@@ -1,0 +1,25 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.creeper.fuse_sound": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "on_fuse": "q.property('xp_backrooms:explosion') != 'none'"
+                        }
+                    ]
+                },
+                "on_fuse": {
+                    "on_entry": ["/playsound random.fuse @a ~ ~ ~ 1.0 0.50"],
+                    "transitions": [
+                        {
+                            "default": "q.property('xp_backrooms:explosion') == 'none'"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

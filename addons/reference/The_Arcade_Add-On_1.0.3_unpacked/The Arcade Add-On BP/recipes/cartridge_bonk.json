@@ -1,0 +1,22 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "vol_arcade:cartridge_bonk"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["RRR", "CHC", "CBC"],
+    "key": {
+      "R": { "item": "minecraft:redstone" },
+      "C": { "item": "minecraft:copper_ingot" },
+      "H": { "item": "minecraft:leather_helmet" },
+      "B": { "item": "minecraft:cocoa_beans" }
+    },
+    "unlock": [
+      {
+        "item": "vol_arcade:cabinet_core"
+      }
+    ],
+    "result": { "item": "vol_arcade:cartridge_bonk" }
+  }
+}

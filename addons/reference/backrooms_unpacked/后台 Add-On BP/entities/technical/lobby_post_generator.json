@@ -1,0 +1,57 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:lobby_post_generator",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false
+        },
+
+        "component_groups": {
+            "xp_backrooms:instant_despawn": {
+                "minecraft:instant_despawn": {}
+            }
+        },
+
+        "components": {
+            // Attributes and Statistics //
+            "minecraft:collision_box": { "height": 0, "width": 0 },
+            "minecraft:health": { "min": 1, "value": 1 },
+            "minecraft:movement": { "min": 0.0, "value": 0.0, "max": 0.0 },
+
+            "minecraft:type_family": { "family": ["technical", "inanimate"] },
+
+            "minecraft:fire_immune": {},
+            "minecraft:knockback_resistance": { "value": 1, "max": 1 },
+            "minecraft:damage_sensor": {
+                "triggers": {
+                    "cause": "all",
+                    "deals_damage": "no"
+                }
+            },
+
+            // Entity Core //
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:persistent": {}
+        },
+
+        "events": {
+            "xp_backrooms:instant_despawn": {
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:instant_despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

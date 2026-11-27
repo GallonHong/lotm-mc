@@ -1,0 +1,38 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.mounted_harpoon": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "loaded": "q.has_rider" }
+                    ]
+                },
+                "loaded": {
+                    "animations": ["aim", "loaded"],
+                    "transitions": [
+                        { "default": "!q.has_rider" },
+                        { "loading": "q.property('mythicus_blp:charge_state') == 1" },
+                        { "firing": "q.property('mythicus_blp:charge_state') == 2" }
+                    ]
+                },
+                "loading": {
+                    "animations": ["aim", "loading"],
+                    "transitions": [
+                        { "default": "!q.has_rider" },
+                        { "loaded": "q.property('mythicus_blp:charge_state') == 0" },
+                        { "firing": "q.property('mythicus_blp:charge_state') == 2" }
+                    ]
+                },
+                "firing": {
+                    "animations": ["aim", "fire"],
+                    "blend_transition": 0.05,
+                    "transitions": [
+                        { "loaded": "q.property('mythicus_blp:charge_state') != 2" }
+                    ]
+                }
+            }
+        }
+    }
+}

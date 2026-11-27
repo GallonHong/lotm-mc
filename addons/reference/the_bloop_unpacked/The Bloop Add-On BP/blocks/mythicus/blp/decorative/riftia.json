@@ -1,0 +1,44 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:riftia",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "tag:mythicus:unbreakable": {},
+            "minecraft:geometry": "geometry.mythicus_blp.riftia",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:riftia",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": false,
+                    "face_dimming": false
+                }
+            },
+            "minecraft:collision_box": false,
+            "minecraft:selection_box": {
+                "origin": [-6, 0, -6],
+                "size": [12, 16, 12]
+            },
+            "minecraft:destructible_by_mining": false,
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:map_color": "#ca412e",
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "none"
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            }
+        }
+    }
+}

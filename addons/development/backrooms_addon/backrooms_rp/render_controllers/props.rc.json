@@ -1,0 +1,92 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.death_double_door": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Texture.default"]
+        },
+        "controller.render.xp_backrooms.death_siren": {
+            "geometry": "Geometry.default",
+            "textures": ["Texture.default"],
+            "materials": [{ "*": "Material.default", "bulb": "Material.bulb" }],
+            "part_visibility": [
+                {
+                    "glass": false,
+                    "red_lamp": false,
+                    "bulb": "!q.graphics_mode_is_any('deferred')"
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.death_siren.light": {
+            "geometry": "Geometry.default",
+            "textures": ["Texture.default"],
+            "materials": [
+                { "*": "Material.glass", "red_lamp": "Material.red" }
+            ],
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+                    "glass": "!q.graphics_mode_is_any('deferred')",
+                    "red_lamp": "!q.graphics_mode_is_any('deferred')",
+                    "bulb": "!q.graphics_mode_is_any('deferred')"
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.death_siren.off": {
+            "geometry": "Geometry.default",
+            "textures": ["Texture.off_vv"],
+            "materials": [{ "*": "Material.default", "bulb": "Material.bulb", "glass": "Material.glass" }],
+            "part_visibility": [
+                {
+                    "glass": true,
+                    "red_lamp": false,
+                    "bulb": true
+                }
+            ]
+        },
+
+
+        "controller.render.xp_backrooms.death_siren.on": {
+            "geometry": "Geometry.default",
+            "textures": ["Texture.on_vv"],
+            "materials": [
+                { "*": "Material.default", "bulb": "Material.bulb_uv", "red_lamp": "Material.red_uv", "glass": "Material.red_uv" }
+            ],
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+                    "red_lamp": true,
+                    "bulb": true,
+                    "glass": true
+                }
+            ],
+            "uv_anim": {
+                "offset": [0, "math.mod(math.floor(q.life_time * 30), 20) / 20"],
+                "scale": [1, "1/20"]
+            }
+        },
+
+
+        "controller.render.xp_backrooms.death_exit_sign": {
+            "geometry": "Geometry.default",
+            "textures": ["Array.textures[q.skin_id]"],
+            "materials": [{ "*": "Material.default" }],
+            "arrays": {
+                "textures": {
+                    "Array.textures": [
+                        "Texture.forward",
+                        "Texture.left",
+                        "Texture.right"
+                    ]
+                }
+            }
+        }
+    }
+}

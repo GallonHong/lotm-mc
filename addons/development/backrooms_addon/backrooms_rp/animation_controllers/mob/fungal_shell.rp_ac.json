@@ -1,0 +1,111 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.fungal_shell.interact": {
+            "initial_state": "entry",
+            "states": {
+                "entry": {
+                    "transitions": [
+                        { "wait_for_interact": "!v.is_dropped" },
+                        { "dropped": "v.is_dropped" }
+                    ]
+                },
+                "wait_for_interact": {
+                    "transitions": [
+                        { "interact.sitting": "v.is_dropped && q.variant == 0" },
+                        { "interact.laying": "v.is_dropped && q.variant == 1" },
+                        { "interact.boots_laying": "v.is_dropped && q.variant == 2" },
+                        { "interact.leggings_wall": "v.is_dropped && q.variant == 3" },
+                        { "interact.chest_sitting": "v.is_dropped && q.variant == 4" },
+                        { "interact.helmet_wall": "v.is_dropped && q.variant == 5" }
+                    ]
+                },
+
+                "dropped": {
+                    "transitions": [
+                        { "dropped.sitting": "q.variant == 0" },
+                        { "dropped.laying": "q.variant == 1" },
+                        { "dropped.boots_laying": "q.variant == 2" },
+                        { "dropped.leggings_wall": "q.variant == 3" },
+                        { "dropped.chest_sitting": "q.variant == 4" },
+                        { "dropped.helmet_wall": "q.variant == 5" }
+                    ]
+                },
+
+                "interact.sitting": {
+                    "animations": ["a.interact.sitting"],
+                    "transitions": [
+                        { "dropped.sitting": "q.any_animation_finished" }
+                    ],
+                    "particle_effects": [
+                        { "effect": "interact_ploom" }
+                    ]
+                },
+                "interact.laying": {
+                    "animations": ["a.interact.laying"],
+                    "transitions": [
+                        { "dropped.laying": "q.any_animation_finished" }
+                    ],
+                    "particle_effects": [
+                        { "effect": "interact_ploom" }
+                    ]
+                },
+                "interact.boots_laying": {
+                    "animations": ["a.interact.boots_laying"],
+                    "transitions": [
+                        { "dropped.boots_laying": "q.any_animation_finished" }
+                    ],
+                    "particle_effects": [
+                        { "effect": "interact_ploom" }
+                    ]
+                },
+                "interact.leggings_wall": {
+                    "animations": ["a.interact.leggings_wall"],
+                    "transitions": [
+                        { "dropped.leggings_wall": "q.any_animation_finished" }
+                    ],
+                    "particle_effects": [
+                        { "effect": "interact_ploom" }
+                    ]
+                },
+                "interact.chest_sitting": {
+                    "animations": ["a.interact.chest_sitting"],
+                    "transitions": [
+                        { "dropped.chest_sitting": "q.any_animation_finished" }
+                    ],
+                    "particle_effects": [
+                        { "effect": "interact_ploom" }
+                    ]
+                },
+                "interact.helmet_wall": {
+                    "animations": ["a.interact.helmet_wall"],
+                    "transitions": [
+                        { "dropped.helmet_wall": "q.any_animation_finished" }
+                    ],
+                    "particle_effects": [
+                        { "effect": "interact_ploom" }
+                    ]
+                },
+
+                "dropped.sitting": {
+                    "animations": ["a.interact.sitting.final_frame"]
+                },
+                "dropped.laying": {
+                    "animations": ["a.interact.laying.final_frame"]
+                },
+                "dropped.boots_laying": {
+                    "animations": ["a.interact.boots_laying.final_frame"]
+                },
+                "dropped.leggings_wall": {
+                    "animations": ["a.interact.leggings_wall.final_frame"]
+                },
+                "dropped.chest_sitting": {
+                    "animations": ["a.interact.chest_sitting.final_frame"]
+                },
+                "dropped.helmet_wall": {
+                    "animations": ["a.interact.helmet_wall.final_frame"]
+                }
+            }
+        }
+    }
+}

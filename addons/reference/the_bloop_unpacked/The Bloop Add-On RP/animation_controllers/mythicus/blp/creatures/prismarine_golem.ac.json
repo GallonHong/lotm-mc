@@ -1,0 +1,70 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.prismarine_golem.movement": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": ["idle"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "move": "q.ground_speed > 0.2" }
+                    ]
+                },
+                "move": {
+                    "animations": ["move"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "idle": "q.ground_speed <= 0.2" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.prismarine_golem.attack": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "melee_attack": "q.is_delayed_attacking" },
+                        { "laser_start": "q.property('mythicus_blp:attack_mode') == 'laser'" }
+                    ]
+                },
+                "melee_attack": {
+                    "sound_effects": [
+                        { "effect": "attack" }
+                    ],
+                    "animations": ["attack"],
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "default": "!q.is_delayed_attacking" }
+                    ]
+                },
+                "laser_start": {
+                    "animations": ["laser_start"],
+                    "blend_transition": 0.2,
+                    "particle_effects": [
+                        { "effect": "prismarine_charge", "locator": "laser_left" },
+                        { "effect": "prismarine_charge", "locator": "laser_right" }
+                    ],
+                    "transitions": [
+                        { "laser_loop": "q.any_animation_finished" },
+                        { "default": "q.property('mythicus_blp:attack_mode') != 'laser'" }
+                    ]
+                },
+                "laser_loop": {
+                    "animations": ["laser_loop"],
+                    "blend_transition": 0.1,
+                    "particle_effects": [
+                        { "effect": "prismarine_charge", "locator": "laser_left" },
+                        { "effect": "prismarine_charge", "locator": "laser_right" }
+                    ],
+                    "transitions": [
+                        { "default": "q.property('mythicus_blp:attack_mode') != 'laser'" }
+                    ]
+                }
+            }
+        }
+    }
+}

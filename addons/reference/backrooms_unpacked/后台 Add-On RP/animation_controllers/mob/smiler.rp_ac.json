@@ -1,0 +1,58 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.smiler.movement": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "blend_transition": 0.66,
+                    "transitions": [{ "crawling": "v.is_walking" }]
+                },
+                "crawling": {
+                    "animations": [
+                        { "a.phasing_face": "v.is_chasing" },
+                        "a.crawling"
+                    ],
+
+                    "blend_transition": 0.66,
+                    "transitions": [{ "default": "!v.is_walking" }]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.smiler.killing": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "killing": "v.is_killing && !v.invisible_body" },
+                        {
+                            "killing.invisible": "v.is_killing && v.invisible_body"
+                        }
+                    ],
+                    "animations": ["a.hide_extra_faces"]
+                },
+                "killing": {
+                    "sound_effects": [
+                        {
+                            "effect": "takedown"
+                        }
+                    ],
+                    "animations": ["a.killing"],
+                    "blend_transition": 0.1,
+                    "transitions": [{ "default": "!v.is_killing" }]
+                },
+                "killing.invisible": {
+                    "sound_effects": [
+                        {
+                            "effect": "takedown"
+                        }
+                    ],
+                    "animations": ["a.killing.invisible"],
+                    "blend_transition": 0.1,
+                    "transitions": [{ "default": "!v.is_killing" }]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "xp_backrooms:lobby_lights.fr",
+      "places_feature": "xp_backrooms:lobby/lights_aggregate.f"
+    },
+    "conditions": {
+      "placement_pass": "final_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "not",
+            "value": "nether"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "not",
+            "value": "the_end"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": "(v.originx < 32500 &&v.originx > 25000 &&v.originz < 32500 &&v.originz > 25000) ? {t.x_scaled=v.originx/300 * 180/math.pi;t.z_scaled=v.originz/300 * 180/math.pi;v.is_lit=math.sin(t.x_scaled*2+t.z_scaled*0.98)*math.sin(t.x_scaled)*math.sin(t.z_scaled)*math.sin(t.x_scaled*1.6)*math.sin(t.z_scaled*1.7) < 0.05;return v.is_lit;} : 0;",
+      "x": 0,
+      "y": -64,
+      "z": 0
+    }
+  }
+}

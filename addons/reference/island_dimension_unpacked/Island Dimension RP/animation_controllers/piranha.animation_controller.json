@@ -1,0 +1,23 @@
+{
+"format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.finearts_island_dimension.piranha_byte": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {"byte": "q.has_target"}
+                    ]
+                    },
+                    "byte": {
+                        "animations": ["byte"],
+                        "transitions": [
+                            {
+                                "default": "!q.has_target"
+                            }
+                        ]
+                    }
+                }
+        }
+    }
+}

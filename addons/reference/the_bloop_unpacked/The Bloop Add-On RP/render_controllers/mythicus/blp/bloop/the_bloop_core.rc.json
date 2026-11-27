@@ -1,0 +1,22 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.mythicus_blp.bloop_core": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.default"
+            ],
+            "overlay_color": {
+                "a": "query.property('mythicus_blp:is_enraged') ? ((math.sin(query.anim_time*360)+1)/2)*0.5 : 0",
+                "b": 0.1,
+                "g": 0.0,
+                "r": 0.5
+            }
+        }
+    }
+}

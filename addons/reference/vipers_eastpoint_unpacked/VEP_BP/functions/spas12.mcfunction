@@ -1,0 +1,1 @@
+scoreboard objectives add spas12 dummy spas12

@@ -1,0 +1,150 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:death_level_pillar",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:multiblock.part": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "minecraft:geometry.full_block"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:death_level_pillar_bottom"
+                },
+                "up": {
+                    "texture": "xp_backrooms:death_level_pillar_cap"
+                },
+                "down": {
+                    "texture": "xp_backrooms:death_level_pillar_cap"
+                }
+            },
+            "minecraft:light_dampening": 15,
+            "minecraft:map_color": "#79552e",
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": true
+            },
+            "xp_backrooms:multiblock.placement.pillar": {},
+            "xp_backrooms:multiblock.destruction.pillar": {},
+            "tag:minecraft:is_pickaxe_item_destructible": {}
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 1",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:death_level_pillar_middle"
+                        },
+                        "up": {
+                            "texture": "xp_backrooms:death_level_pillar_cap"
+                        },
+                        "down": {
+                            "texture": "xp_backrooms:death_level_pillar_cap"
+                        }
+                    },
+                    "minecraft:map_color": "#5F0107"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 2",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:death_level_pillar_top"
+                        },
+                        "up": {
+                            "texture": "xp_backrooms:death_level_pillar_cap"
+                        },
+                        "down": {
+                            "texture": "xp_backrooms:death_level_pillar_cap"
+                        }
+                    },
+                    "minecraft:map_color": "#5F0107"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.5,
+                        "item_specific_speeds": [
+                            {
+                                "destroy_speed": 0.75,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:wooden_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.5,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:stone_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.4,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:iron_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.35,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:diamond_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.25,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:netherite_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.15,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:golden_tier')"
+                                }
+                            }
+                        ]
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:flammable": true
+                }
+            }
+        ]
+    }
+}

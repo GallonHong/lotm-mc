@@ -1,0 +1,648 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:warning_tape",
+            "states": {
+                "xp_backrooms:on_wall": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:east_side": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:west_side": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:south_side": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:north_side": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ]
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": [
+                        "minecraft:block_face"
+                    ]
+                }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:loot": "loot_tables/xp/backrooms/blocks/warning_tape.json",
+                    "minecraft:movable": {
+                        "movement_type": "popped"
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:geometry": "geometry.xp_backrooms.warning_tape_wall",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:warning_tape_wall",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:collision_box": false,
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            7.45
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            0.5
+                        ]
+                    },
+                    "minecraft:map_color": "#AB020B"
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:on_wall') && q.block_state('minecraft:block_face') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:on_wall') && q.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            -180,
+                            0,
+                            -180
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:on_wall') && q.block_state('minecraft:block_face') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:on_wall') && q.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.warning_tape",
+                        "bone_visibility": {
+                            "center": "!( ( q.block_state('xp_backrooms:east_side')  && q.block_state('xp_backrooms:west_side')  && !q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') ) || ( q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:east_side')  && !q.block_state('xp_backrooms:west_side') ) )",
+                            "east": "q.block_state('xp_backrooms:east_side')",
+                            "west": "q.block_state('xp_backrooms:west_side')",
+                            "south": "q.block_state('xp_backrooms:south_side')",
+                            "north": "q.block_state('xp_backrooms:north_side')"
+                        }
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:warning_tape",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:map_color": "#AB020B"
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:west_side') && q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:west_side') && q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && q.block_state('xp_backrooms:west_side') && q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            2
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            -4
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            4
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            7,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:west_side') && q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            6,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && q.block_state('xp_backrooms:west_side') && q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            6
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && q.block_state('xp_backrooms:west_side') && q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            7
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            10
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            10
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            10
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            4
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            4
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            4
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            10,
+                            16,
+                            4
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:north_side') && q.block_state('xp_backrooms:south_side') && !q.block_state('xp_backrooms:west_side') && !q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -2,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            4,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:north_side') && !q.block_state('xp_backrooms:south_side') && q.block_state('xp_backrooms:west_side') && q.block_state('xp_backrooms:east_side') && !q.block_state('xp_backrooms:on_wall')",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            4
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            4
+                        ]
+                    }
+                }
+            }
+        ],
+        "components": {
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.5,
+                "item_specific_speeds": [
+                    {
+                        "destroy_speed": 0.05,
+                        "item": {
+                            "tags": "q.any_tag('minecraft:is_shears')"
+                        }
+                    }
+                ]
+            },
+            "tag:minecraft:is_shears_item_destructible": {},
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 6
+            },
+            "xp_backrooms:warning_tape": {},
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            "minecraft:display_name": "item.warning_tape.name",
+            "minecraft:destruction_particles": {
+                "texture": "xp_backrooms:warning_tape"
+            }
+        }
+    }
+}

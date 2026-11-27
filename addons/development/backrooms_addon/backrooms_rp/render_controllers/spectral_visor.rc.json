@@ -1,0 +1,85 @@
+{
+    "format_version": "1.21.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.spectral_visor": {
+            "geometry": "Geometry.default",
+            "textures": [
+                "Array.animation_frames[math.floor(query.anim_time * 5)]",
+                "Texture.enchanted"
+            ],
+            "materials": [
+                {
+                    "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+                }
+            ],
+
+            "arrays": {
+                "textures": {
+                    "Array.animation_frames": [
+                        "Texture.frame_00",
+                        "Texture.frame_01",
+                        "Texture.frame_02",
+                        "Texture.frame_03",
+                        "Texture.frame_04",
+                        "Texture.frame_05"
+                    ]
+                }
+            }
+        },
+        "controller.render.xp_backrooms.spectral_visor.pulse": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.fade_3"],
+            "part_visibility": [{ "*": false, "pulse": true }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "Math.floor(q.life_time*22)/11"]
+            },
+            "ignore_lighting": true
+        },
+        "controller.render.xp_backrooms.spectral_visor.pulse.1": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.fade_3"],
+            "part_visibility": [{ "*": false, "pulse2": true }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "Math.floor(q.life_time*20)/11"]
+            },
+            "ignore_lighting": true
+        },
+        "controller.render.xp_backrooms.spectral_visor.pulse.2": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.fade_3"],
+            "part_visibility": [{ "*": false, "pulse3": true }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "Math.floor(q.life_time*18)/11"]
+            },
+            "ignore_lighting": true
+        },
+        "controller.render.xp_backrooms.spectral_visor.pulse.3": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.fade_3"],
+            "part_visibility": [{ "*": false, "pulse4": true }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "Math.floor(q.life_time*6)/11"]
+            },
+            "ignore_lighting": true
+        },
+        "controller.render.xp_backrooms.spectral_visor.pulse.4": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.fade_3"],
+            "part_visibility": [{ "*": false, "pulse5": true }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "Math.floor(q.life_time*4)/11"]
+            },
+            "ignore_lighting": true
+        }
+    }
+}

@@ -1,0 +1,97 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:torch_ex",
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:block_face"]
+                }
+            },
+            "states": {
+                "xp_backrooms:torch_type": ["default", "soul", "red"]
+            }
+        },
+        "components": {
+            "minecraft:geometry": "geometry.xp_backrooms.torch.block",
+            
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:torch_ex",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": false,
+                    "face_dimming": false
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0
+            },
+            "minecraft:collision_box": false,
+            "minecraft:selection_box": {
+                "origin": [-2, 0, -2],
+                "size": [4, 10, 4]
+            },
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            "xp_backrooms:extinguished_torch": {},
+            "minecraft:tick": {
+                "interval_range": [3, 3],
+                "looping": true
+            },
+            "minecraft:loot": "loot_tables/empty.json"
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'down'",
+                "components": {
+                    "minecraft:geometry": "geometry.xp_backrooms.torch.wall",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:torch_ex",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [-2, 3, 3],
+                        "size": [4, 11, 5]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 270, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            }
+        ]
+    }
+}

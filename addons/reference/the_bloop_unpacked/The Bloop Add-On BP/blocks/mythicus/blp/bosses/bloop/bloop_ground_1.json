@@ -1,0 +1,27 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_ground_1",
+            "menu_category": {
+                "category": "construction"
+            }
+        },
+        "components": {
+            "tag:mythicus:unbreakable": {},
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:light_dampening": 15,
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:bloop_ground_1",
+                    "render_method": "opaque",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:destructible_by_mining": false,
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:map_color": "#1a0c16"
+        }
+    }
+}

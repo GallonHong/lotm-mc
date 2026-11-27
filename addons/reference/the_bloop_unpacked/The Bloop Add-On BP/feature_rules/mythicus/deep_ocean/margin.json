@@ -1,0 +1,45 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "mythicus_blp:margin",
+            "places_feature": "mythicus_blp:mythicus/deep_ocean/margin_aggregate"
+        },
+        "conditions": {
+            "placement_pass": "final_pass",
+            "minecraft:biome_filter": [
+                {
+                    "all_of": [
+                        {
+                            "test": "has_biome_tag",
+                            "value": "mythicus_deep_ocean",
+                            "operator": "=="
+                        }
+                    ]
+                }
+            ]
+        },
+        //  "distribution": {
+        //  "iterations": 1,//1
+        //  "scatter_chance": 100,
+        //  "coordinate_eval_order": "zxy",
+        //  "x": "0",
+        //  "y": 0,
+        //  "z": "0"
+        // }
+        "distribution": {
+            "iterations": 256, // 256
+            "scatter_chance": 100,
+            "x": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            },
+            "coordinate_eval_order": "xzy",
+            "y": 63, // 63
+            "z": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            }
+        }
+    }
+}

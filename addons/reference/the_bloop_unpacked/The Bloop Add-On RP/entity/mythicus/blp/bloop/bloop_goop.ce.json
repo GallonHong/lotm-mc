@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_goop",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/bosses/the_bloop/whale_ichor"
+            },
+            "animations": {
+                "idle": "animation.mythicus_blp.whale_ichor.idle"
+            },
+            "scripts": {
+                "animate": [
+                    "idle"
+                ]
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.whale_ichor"
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ]
+        }
+    }
+}

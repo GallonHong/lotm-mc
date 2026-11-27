@@ -1,0 +1,28 @@
+{
+    "format_version": "1.21.10",
+    "minecraft:item": {
+        "description": {
+            "identifier": "xp_backrooms:phased_carrot"
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": { "default": "xp_backrooms:phased_carrot" }
+            },
+            "minecraft:use_animation": "eat",
+
+            "minecraft:custom_components": [
+                "xp_backrooms:consumable.phased_item"
+            ],
+
+            "minecraft:food": {
+                "can_always_eat": false,
+                "nutrition": 3,
+                "saturation_modifier": 4
+            },
+            "minecraft:use_modifiers": {
+                "movement_modifier": 0.35,
+                "use_duration": 1.6
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.anglerfish": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": ["idle"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "swim": "q.modified_move_speed > 0" }
+                    ]
+                },
+                "swim": {
+                    "animations": ["swim"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "idle": "q.modified_move_speed <= 0" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.anglerfish.attack": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "chomp": "q.property('mythicus_blp:is_attacking')" }
+                    ]
+                },
+                "chomp": {
+                    "animations": ["attack"],
+                    "blend_transition": 0.2,
+                    "transitions": [
+                        { "default": "!q.property('mythicus_blp:is_attacking')" }
+                    ]
+                }
+            }
+        }
+    }
+}

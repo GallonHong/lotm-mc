@@ -1,0 +1,133 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:the_bloop",
+            "materials": {
+                "default": "entity_alphatest",
+                "fade": "mythicus_blp:fade"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/bosses/the_bloop/the_bloop",
+                "fade": "textures/mythicus/blp/entity/bosses/the_bloop/the_bloop_fade"
+            },
+            "animations": {
+                "offset": "animation.mythicus_blp.the_bloop.physical_offset_and_coupling",
+                "physical_scale": "animation.mythicus_blp.the_bloop.physical_scale",
+                "idle_swim": "animation.mythicus_blp.the_bloop.idle_swim",
+                "swim_faster": "animation.mythicus_blp.the_bloop.swim_faster",
+                "attack_below": "animation.mythicus_blp.the_bloop.jaws",
+                "small_breach": "animation.mythicus_blp.the_bloop.breaching_swim",
+                "emerging_swim": "animation.mythicus_blp.the_bloop.emerging_swim",
+                "dive": "animation.mythicus_blp.the_bloop.dive",
+                "surface_swim": "animation.mythicus_blp.the_bloop.breaching_swim",
+                "rotations": "animation.mythicus_blp.the_bloop.rotations",
+                "movement_controller": "controller.animation.mythicus_blp.the_bloop.movement",
+                "village_controller": "controller.animation.mythicus_blp.the_bloop.attack_village",
+                "village_swim": "animation.mythicus_blp.the_bloop.village_swim",
+                "village_swim_faster": "animation.mythicus_blp.the_bloop.village_swim_faster",
+                "village_emerge": "animation.mythicus_blp.the_bloop.village_emerge",
+                "roar": "animation.mythicus_blp.the_bloop.bellow",
+                "roar_controller": "controller.animation.mythicus_blp.the_bloop.bellow",
+                "mouth_particles_controller": "controller.animation.mythicus_blp.mouth_particles",
+                "mouth_particles": "animation.mythicus_blp.the_bloop.mouth_particles",
+                "village_swim_particles": "animation.mythicus_blp.the_bloop.village_swim_particles"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.the_bloop"
+            },
+            "scripts": {
+                "should_update_bones_and_effects_offscreen": true,
+                "initialize": [
+                    "v.rel_x = 0;",
+                    "v.rel_y = 0;",
+                    "v.rel_z = 0;",
+                    "v.yaw = 0;",
+                    "v.pitch = 0;",
+                    "v.aggression = 0;",
+                    "v.is_visible = 0;",
+                    "v.is_attacking = 0;",
+                    "v.haunt_type = 0;",
+                    "v.fade = 0;",
+                    "v.yaw_speed = 0;",
+                    "v.pitch_speed = 0;",
+                    "v.surface_depth = 100;",
+                    "v.surface_depth_norm = 0;",
+                    "v.anim_length = 0;",
+                    "v.visibility_state = 0;",
+                    "v.spline_state = 0;",
+                    "v.spline_phase_timer = 0;",
+                    "v.movement_speed = 0;",
+                    "v.is_breaching = 0;",
+                    "v.breach_time = 0;",
+                    "v.is_roaring = 0;",
+                    "v.bloop_mode = 'none';",
+                    "v.time_of_day = 0;",
+                    "v.time_lighting = 0.0;",
+                    "v.surface_lighting = 0.0;",
+                    "v.vec_struct.x = 0; v.vec_struct.y = 0; v.vec_struct.z = 0;",
+                    "v.v = v.vec_struct;",
+                    "v.prev_time_stamp = q.time_stamp;",
+                    "v.prev_p.x = q.position(0); v.prev_p.y = q.position(1); v.prev_p.z = q.position(2);",
+                    "v.is_owner = 0;"
+                ],
+                "pre_animation": [
+                    "v.rel_x = q.property('mythicus_blp:rel_x');",
+                    "v.rel_y = q.property('mythicus_blp:rel_y');",
+                    "v.rel_z = q.property('mythicus_blp:rel_z');",
+                    "v.world_x = q.property('mythicus_blp:world_x');",
+                    "v.world_y = q.property('mythicus_blp:world_y');",
+                    "v.world_z = q.property('mythicus_blp:world_z');",
+                    "v.yaw = q.property('mythicus_blp:yaw');",
+                    "v.pitch = q.property('mythicus_blp:pitch');",
+                    "v.yaw_speed = q.property('mythicus_blp:yaw_speed');",
+                    "v.pitch_speed = q.property('mythicus_blp:pitch_speed');",
+                    "v.surface_depth = q.property('mythicus_blp:surface_depth');",
+                    "v.surface_depth_norm = math.clamp(1.0 - v.surface_depth / 15.0, 0.0, 1.0);",
+                    "v.aggression = q.property('mythicus_blp:aggression');",
+                    "v.is_visible = q.property('mythicus_blp:is_visible');",
+                    "v.is_attacking = q.property('mythicus_blp:is_attacking');",
+                    "v.haunt_type = q.property('mythicus_blp:haunt_type');",
+                    "v.visibility_state = q.property('mythicus_blp:visibility_state');",
+                    "v.fade = q.property('mythicus_blp:fade');",
+                    "v.spline_state = q.property('mythicus_blp:spline_state');",
+                    "v.spline_phase_timer = q.property('mythicus_blp:spline_phase_timer');",
+                    "v.movement_speed = q.property('mythicus_blp:movement_speed');",
+                    "v.is_breaching = q.property('mythicus_blp:is_breaching');",
+                    "v.breach_time = q.property('mythicus_blp:breach_time');",
+                    "v.is_roaring = q.property('mythicus_blp:is_roaring');",
+                    "v.bloop_mode = q.property('mythicus_blp:bloop_mode');",
+                    "v.time_of_day = query.time_of_day;",
+                    "v.time_lighting = math.clamp(1.0 - math.max(math.abs(query.time_of_day - 0.5) - 0.20, 0.0) * 5.88, 0.3, 1.0);",
+                    "v.surface_lighting = 1.0 - math.clamp(v.surface_depth / 20, 0.0, 1.0) * 0.7;",
+                    "q.time_stamp > v.prev_time_stamp ? {v.v.x = q.position(0) - v.prev_p.x; v.prev_p.x = q.position(0); v.v.y = q.position(1) - v.prev_p.y; v.prev_p.y = q.position(1); v.v.z = q.position(2) - v.prev_p.z; v.prev_p.z = q.position(2);};",
+                    "v.prev_time_stamp = q.time_stamp;",
+                    "v.is_owner = q.property('mythicus_blp:is_owner');"
+                ],
+                "animate": [
+                    "offset",
+                    "physical_scale",
+                    { "rotations": "!v.is_breaching" },
+                    { "movement_controller": "v.bloop_mode == 'haunt' || v.bloop_mode == 'hunt' || v.bloop_mode == 'villager' || v.bloop_mode == 'cinematic'" },
+                    { "village_controller": "v.bloop_mode == 'village'" },
+                    "roar_controller",
+                    "mouth_particles_controller"
+                ]
+            },
+            "particle_effects": {
+                "algae_swallow": "mythicus_blp:bloop_algae_swallow",
+                "bubble_swallow": "mythicus_blp:bloop_bubble_swallow",
+                "bloop_bubble_puff": "mythicus_blp:bloop_bubble_puff",
+                "village_swim": "mythicus_blp:village_swim"
+            },
+            "render_controllers": [
+                { "controller.render.mythicus_blp.the_bloop": "v.is_owner && v.fade >= 1" },
+                { "controller.render.mythicus_blp.the_bloop_fade": "v.is_owner && v.fade > 0 && v.fade < 1" },
+                { "controller.render.mythicus_blp.the_bloop_eyes": "v.is_owner && v.fade >= 1" }
+            ],
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_bloop"
+            }
+        }
+    }
+}

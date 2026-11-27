@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.vol_arcade.core.area_outline": {
+      "geometry": "Geometry.outline",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.outline"],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "q.property('vol_arcade:ghost_state') == 1 ? 1.0 : (q.property('vol_arcade:ghost_mode') == 2 ? 1.0 : 0.35)",
+        "g": "q.property('vol_arcade:ghost_state') == 1 ? 0.2 : (q.property('vol_arcade:ghost_mode') == 2 ? 0.8 : 0.55)",
+        "b": "q.property('vol_arcade:ghost_state') == 1 ? 0.2 : (q.property('vol_arcade:ghost_mode') == 2 ? 0.2 : 1.0)",
+        "a": 0.85
+      }
+    },
+    "controller.render.vol_arcade.core.area_model": {
+      "geometry": "Geometry.model",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.model"],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "q.property('vol_arcade:ghost_state') == 1 ? 1.0 : (q.property('vol_arcade:ghost_mode') == 2 ? 1.0 : 0.35)",
+        "g": "q.property('vol_arcade:ghost_state') == 1 ? 0.2 : (q.property('vol_arcade:ghost_mode') == 2 ? 0.8 : 0.55)",
+        "b": "q.property('vol_arcade:ghost_state') == 1 ? 0.2 : (q.property('vol_arcade:ghost_mode') == 2 ? 0.2 : 1.0)",
+        "a": 0.45
+      }
+    }
+  }
+}

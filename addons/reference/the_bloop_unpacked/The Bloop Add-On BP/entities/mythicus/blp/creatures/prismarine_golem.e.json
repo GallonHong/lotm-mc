@@ -1,0 +1,270 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:prismarine_golem",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                "mythicus_blp:attack_mode": {
+                    "type": "enum",
+                    "values": ["none", "melee", "laser"],
+                    "default": "none",
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "mythicus_blp:melee_mode": {
+                "minecraft:movement": {
+                    "value": 0.25
+                },
+                "minecraft:behavior.look_at_entity": {
+                    "priority": 5,
+                    "look_distance": 20,
+                    "look_time": { "min": 100, "max": 100 },
+                    "filters": {
+                        "any_of": [
+                            { "test": "is_family", "subject": "other", "value": "player" },
+                            { "test": "is_family", "subject": "other", "value": "squid" }
+                        ]
+                    }
+                },
+                "minecraft:timer": {
+                    "looping": false,
+                    "time": [4, 6],
+                    "time_down_event": {
+                        "event": "mythicus_blp:switch_to_laser",
+                        "target": "self"
+                    }
+                },
+                "minecraft:attack": {
+                    "damage": {
+                        "range_min": 7,
+                        "range_max": 21
+                    }
+                },
+                "minecraft:behavior.delayed_attack": {
+                    "priority": 1,
+                    "speed_multiplier": 1.0,
+                    "track_target": true,
+                    "reach_multiplier": 2.2,
+                    "require_complete_path": true,
+                    "attack_duration": 1.0,
+                    "hit_delay_pct": 0.5
+                }
+            },
+            "mythicus_blp:laser_mode": {
+                "minecraft:movement": {
+                    "value": 0.05
+                },
+                "minecraft:behavior.look_at_entity": {
+                    "priority": 0,
+                    "look_distance": 20,
+                    "look_time": { "min": 100, "max": 100 },
+                    "filters": {
+                        "any_of": [
+                            { "test": "is_family", "subject": "other", "value": "player" },
+                            { "test": "is_family", "subject": "other", "value": "squid" }
+                        ]
+                    }
+                },
+                "minecraft:behavior.random_look_around": {
+                    "priority": 8,
+                    "probability": 0
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 6,
+                    "speed_multiplier": 0
+                },
+                "minecraft:timer": {
+                    "looping": false,
+                    "time": [6, 8],
+                    "time_down_event": {
+                        "event": "mythicus_blp:switch_to_melee",
+                        "target": "self"
+                    }
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": ["prismarine_golem", "guardian", "mob", "mythicus", "mythicus_blp"]
+            },
+            "minecraft:health": {
+                "value": 100,
+                "max": 100
+            },
+            "minecraft:collision_box": {
+                "width": 1.4,
+                "height": 2.9
+            },
+            "minecraft:physics": {},
+            "minecraft:pushable_by_block": {},
+            "minecraft:pushable_by_entity": {},
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:navigation.walk": {
+                "avoid_damage_blocks": true,
+                "avoid_water": true,
+                "can_path_over_water": false,
+                "can_break_doors": true
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1.0
+            },
+            "minecraft:follow_range": {
+                "value": 64
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "fall",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:persistent": {},
+            "minecraft:can_climb": {},
+            "minecraft:jump.static": {},
+            "minecraft:nameable": {},
+            "minecraft:balloonable": {},
+            "minecraft:leashable": {},
+            "minecraft:leashable_to": {},
+            "minecraft:loot": {
+                "table": "loot_tables/mythicus/blp/entities/creatures/prismarine_golem.json"
+            },
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "cause": "lava",
+                        "damage_per_tick": 4,
+                        "filters": {
+                            "operator": "==",
+                            "test": "in_lava",
+                            "subject": "self",
+                            "value": true
+                        }
+                    }
+                ]
+            },
+            "minecraft:is_hidden_when_invisible": {},
+
+            "minecraft:on_target_acquired": {
+                "event": "mythicus_blp:start_attack_cycle",
+                "target": "self"
+            },
+            "minecraft:on_target_escape": {
+                "event": "mythicus_blp:stop_attack_cycle",
+                "target": "self"
+            },
+            "minecraft:behavior.move_towards_target": {
+                "priority": 2,
+                "speed_multiplier": 0.9,
+                "within_radius": 32
+            },
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 2,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "operator": "!=",
+                            "value": "creeper"
+                        }
+                    }
+                ]
+            },
+            "minecraft:behavior.nearest_attackable_target": {
+                "priority": 3,
+                "must_see": true,
+                "reselect_targets": true,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "squid"
+                        },
+                        "max_dist": 16
+                    }
+                ]
+            },
+            "minecraft:behavior.random_stroll": {
+                "priority": 6,
+                "speed_multiplier": 0.6
+            },
+            "minecraft:behavior.random_look_around": {
+                "priority": 8
+            },
+            "minecraft:behavior.target_when_pushed": {
+                "priority": 1,
+                "percent_chance": 5,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "operator": "!=",
+                                    "value": "player"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "operator": "!=",
+                                    "value": "prismarine_golem"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {},
+            "mythicus_blp:start_attack_cycle": {
+                "add": {
+                    "component_groups": ["mythicus_blp:melee_mode"]
+                },
+                "set_property": {
+                    "mythicus_blp:attack_mode": "'melee'"
+                }
+            },
+            "mythicus_blp:stop_attack_cycle": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:melee_mode", "mythicus_blp:laser_mode"]
+                },
+                "set_property": {
+                    "mythicus_blp:attack_mode": "'none'"
+                }
+            },
+            "mythicus_blp:switch_to_melee": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:laser_mode"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:melee_mode"]
+                },
+                "set_property": {
+                    "mythicus_blp:attack_mode": "'melee'"
+                }
+            },
+            "mythicus_blp:switch_to_laser": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:melee_mode"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:laser_mode"]
+                },
+                "set_property": {
+                    "mythicus_blp:attack_mode": "'laser'"
+                }
+            }
+        }
+    }
+}

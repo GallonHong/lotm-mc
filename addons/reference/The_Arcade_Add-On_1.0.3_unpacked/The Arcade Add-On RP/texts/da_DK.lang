@@ -1,0 +1,307 @@
+pack.description=Byg arkademaskiner, der virker, og spil på dem.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Arkadegenstande
+vol_arcade:itemGroup.name.arcade_blocks=Arkadeblokke
+vol_arcade:itemGroup.name.arcade_plushies=Arkadebamser
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Bowling
+entity.vol_arcade:hockey_main.name=Airhockey
+entity.vol_arcade:hockey_puck.name=Airhockey-greb
+entity.vol_arcade:hockey_disc.name=Airhockey-puck
+entity.vol_arcade:ball_drop_main.name=Boldfald
+entity.vol_arcade:memory_main.name=Hukommelse
+entity.vol_arcade:claw_main.name=Gribemaskine
+entity.vol_arcade:claw_plushie.name=Bamse
+entity.vol_arcade:portal_main.name=Lommearkade-portal
+tile.vol_arcade:steel_trapdoor.name=Ståltrappedør
+tile.vol_arcade:arcade_exit.name=Arkadeudgang
+tile.vol_arcade:dance_pad_up.name=Dansemåtte (op)
+tile.vol_arcade:dance_pad_down.name=Dansemåtte (ned)
+tile.vol_arcade:dance_pad_left.name=Dansemåtte (venstre)
+tile.vol_arcade:dance_pad_right.name=Dansemåtte (højre)
+tile.vol_arcade:dance_pad_blank.name=Dansemåtte
+tile.vol_arcade:dance_base.name=Dansesokkel
+tile.vol_arcade:bowling_lane.name=Bowlingbane
+tile.vol_arcade:bowling_gutter.name=Bowlingrende
+tile.vol_arcade:bowling_pindeck.name=Keglefelt
+tile.vol_arcade:cabinet_tube.name=Kabinetrør
+tile.vol_arcade:plushie_panda.name=Pandabamse
+tile.vol_arcade:plushie_teddy_bear.name=Bamsebjørn
+tile.vol_arcade:plushie_sulfur_block.name=Svovlblok-bamse
+tile.vol_arcade:plushie_pink_kitty.name=Lyserød killing-bamse
+tile.vol_arcade:plushie_mushroom.name=Svampebamse
+tile.vol_arcade:plushie_dolphin.name=Delfinbamse
+tile.vol_arcade:plushie_capybara.name=Kapybarabamse
+tile.vol_arcade:plushie_axolotl.name=Axolotlbamse
+tile.vol_arcade:plushie_allay.name=Allaybamse
+tile.vol_arcade:plushie_alien_kitty.name=Rumkilling-bamse
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Kabinetkerne
+tile.vol_arcade:cabinet_screen.name=Kabinetskærm
+tile.vol_arcade:cartridge_dino.name=Billy The Jogger-kassette
+tile.vol_arcade:cartridge_dance.name=Beat Rush-kassette
+tile.vol_arcade:cartridge_bonk.name=Bonk-a-Mole-kassette
+tile.vol_arcade:cartridge_bowling.name=Bowlingkassette
+tile.vol_arcade:cartridge_hockey.name=Airhockey-kassette
+tile.vol_arcade:cartridge_balldrop.name=Boldfald-kassette
+tile.vol_arcade:cartridge_claw.name=Gribemaskine-kassette
+tile.vol_arcade:cartridge_memory.name=Hukommelses-kassette
+tile.vol_arcade:cartridge_pocket_arcade.name=Lommearkade-kassette
+entity.vol_arcade:core_ghost.name=Byggeguide
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Placer Billy The Jogger
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Placer Beat Rush
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Placer Bonk-a-Mole
+
+## Economy
+item.vol_arcade:core_ticket=Arkadebillet
+item.vol_arcade:guide_book=The Arcade Add-On-guide
+item.vol_arcade:bowling_ball=Bowlingkugle
+item.vol_arcade:bowling_ball_idle=Bowlingkugle
+item.vol_arcade:plushie_panda=Pandabamse
+item.vol_arcade:plushie_teddy_bear=Bamsebjørn
+item.vol_arcade:plushie_sulfur_block=Svovlblok-bamse
+item.vol_arcade:plushie_pink_kitty=Lyserød killing-bamse
+item.vol_arcade:plushie_mushroom=Svampebamse
+item.vol_arcade:plushie_dolphin=Delfinbamse
+item.vol_arcade:plushie_capybara=Kapybarabamse
+item.vol_arcade:plushie_axolotl=Axolotlbamse
+item.vol_arcade:plushie_allay=Allaybamse
+item.vol_arcade:plushie_alien_kitty=Rumkilling-bamse
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Lyseblå neonblok
+tile.vol_arcade:lime_neon_block.name=Limegrøn neonblok
+tile.vol_arcade:yellow_neon_block.name=Gul neonblok
+tile.vol_arcade:red_neon_block.name=Rød neonblok
+tile.vol_arcade:purple_neon_block.name=Lilla neonblok
+tile.vol_arcade:step.name=Neonpanel
+tile.vol_arcade:animated_neon_block.name=Animeret neonblok
+tile.vol_arcade:black_neon_block.name=Sort neonblok
+tile.vol_arcade:neon_carpet.name=Neontrin
+tile.vol_arcade:light_blue_neon_rod.name=Lyseblåt neonrør
+tile.vol_arcade:lime_neon_rod.name=Limegrønt neonrør
+tile.vol_arcade:yellow_neon_rod.name=Gult neonrør
+tile.vol_arcade:red_neon_rod.name=Rødt neonrør
+tile.vol_arcade:purple_neon_rod.name=Lilla neonrør
+tile.vol_arcade:black_neon_rod.name=Sort neonrør
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Der er et spil i gang.
+vol_arcade.hockey.challenger=§eEn udfordrer er kommet til!
+vol_arcade.hockey.press_start=§eTryk på et greb for at spille!
+vol_arcade.hockey.join_blue=§eTryk på det §9blå§e greb for at være med!
+vol_arcade.hockey.join_red=§eTryk på det §crøde§e greb for at være med!
+vol_arcade.hockey.win_blue=§9§lBLÅ VINDER!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lRØD VINDER!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Spillet er slut.
+vol_arcade.hockey.left=§7%s forlod spillet.
+vol_arcade.hockey.left_cpu=§7%s forlod spillet, computeren har overtaget.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Er pucken for hurtig eller for langsom? Juster følsomheden ved at interagere med maskinen, mens du sniger dig.
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r spiller på denne. Vent på din tur!
+vol_arcade.arcade.enter=§b>>§r Velkommen til The Arcade Add-On! God fornøjelse.
+vol_arcade.arcade.rebuilt=§b>>§r Lommearkaden er blevet opdateret!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lPERFEKT!§r §7+%s
+vol_arcade.dance.good=§a§lGODT§r §7+%s
+vol_arcade.dance.okay=§e§lOKAY§r §7+%s
+vol_arcade.dance.miss=§c§lFORBI
+vol_arcade.dance.over=§dSpillet er slut!§r Point: §l%s§r
+vol_arcade.dance.over_tickets=§dSpillet er slut!§r Point: §l%s§r   §7+§e%s§7 billetter
+## Memory
+vol_arcade.memory.win=§dLøst!§r Hele rækken på §l%s§r   §7+§e%s§7 billetter
+vol_arcade.memory.over=§dSpillet er slut!§r Nåede længden §l%s§r   §7+§e%s§7 billetter
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fTryk på :_input_key.sneak: for at stoppe §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aBowlingbanen er klar (%s lang) · tag en kugle ved returløbet
+vol_arcade.bowling.empty_hand=§7Tøm hånden for at tage kuglen
+vol_arcade.bowling.grabbed=§eBowlingkugle taget · hold nede for at lade op, slip for at kaste
+vol_arcade.bowling.over=§aSpillet er slut! Point %s
+vol_arcade.bowling.over_tickets=§aSpillet er slut! Point %s · +%s billetter
+vol_arcade.bowling.abandon=§ePoint %s
+vol_arcade.bowling.abandon_tickets=§ePoint %s · +%s billetter
+vol_arcade.bowling.lane_busy=§7Banen er optaget · vent på at kuglen kommer tilbage
+vol_arcade.bowling.lane_game=§7Der er et spil i gang på denne bane
+vol_arcade.bowling.lane_other=§7En anden spiller bruger denne bane
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Tag Billy med på et endeløst løb! Hvert tryk er et hop: spring over kaktusserne, undvig fluerne, og saml mønter og hjerter for at holde løbet i gang.
+vol_arcade.bonk.desc=Slå til muldvarpene, der dukker op, før tiden løber ud, men lad de vrede røde være!
+vol_arcade.dance.desc=Træd på den rigtige måtte, når pilen når linjen. Stil dig på den øverste måtte for at starte.
+vol_arcade.bowling.desc=Lad op og slip for at rulle kuglen ned ad banen. Vælt alle ti kegler for topscoren!
+vol_arcade.hockey.desc=Tryk på et greb for at vælge din side, og styr det med blikket. Den første til 7 mål vinder. En udfordrer kan komme til i den anden ende!
+vol_arcade.balldrop.desc=Interager for at slippe en bold og ramme en spand, mens den kører forbi. Både bolde og tid er begrænsede, så sigt godt, og fang så mange som muligt!
+vol_arcade.claw.desc=Tag fat i joysticket, og før kloen hen over en bamse. Snig dig for at slippe, og gå rundt for at sigte fra enhver vinkel, og interager så for at sænke kloen!
+vol_arcade.portal.desc=§7Vil du bare slappe af og spille med dine venner? Kom indenfor!\n\n§7- §fEventyrtilstand§7: ingen blokke må brydes eller placeres, kun spil.\n§7- For at komme ud finder du §fEXIT§7-skiltet og går simpelthen ud.\n§7- Deles af alle i denne verden!
+
+vol_arcade.memory.desc=Se farverækken blinke, og tryk så på knapperne for at gentage den. Den bliver én længere hver runde, og knapperne blandes hver gang. Tre fejl, og så er det slut!
+vol_arcade.claw.needtickets=§e>>§r Du skal bruge §6%s billetter§r for at spille. Vind dem i de andre spil!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aGrib§r     :_input_key.sneak: §7Afslut
+vol_arcade.claw.released=§7Du slap joysticket. :_input_key.use: for at tage fat igen
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Kamera ovenfra
+vol_arcade.hockey.pref_sens=Styringsfølsomhed (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Tip: skru op for musiklydstyrken i indstillingerne for den fulde oplevelse!
+vol_arcade.dance.intro_play=Så danser vi!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Interager, mens du sniger dig, for at indstille enhver spillemaskine!
+vol_arcade.tip.title=Arkadetip
+vol_arcade.tip.ok=Forstået!
+vol_arcade.build.machine=Arkadespil
+vol_arcade.build.no_machine=§cIntet spil til den kassette
+vol_arcade.build.wrong_dim=§cArkadespil kan kun bygges i Oververdenen.
+vol_arcade.build.place_blocks=§ePlacer de fremhævede blokke for at bygge · interager med kernen for indstillinger
+vol_arcade.build.built=§aSpillet er bygget!
+vol_arcade.build.ejected=§7Kassetten er skubbet ud
+vol_arcade.build.core_empty=§7Hold en spilkassette, og brug den på denne Kabinetkerne for at begynde at bygge.
+vol_arcade.build.built_core=§7Dette spil er bygget og klar til at spille.\n\n§7Slå §fKabinetkernen§7 i stykker for at pille det ned.
+vol_arcade.build.needed=§7Mangler stadig for at bygge:
+vol_arcade.build.place_hint=\n§8Placer blokkene ovenfor ved deres lysende guider eller i denne Kabinetkerne.
+vol_arcade.build.rotate_cw=Drej med uret
+vol_arcade.build.rotate_ccw=Drej mod uret
+vol_arcade.build.guides_show=Vis byggeguider
+vol_arcade.build.guides_hide=Skjul byggeguider
+vol_arcade.build.eject=Skub kassetten ud
+vol_arcade.build.no_rotate=§cDu kan ikke dreje, når områdeblokkene er placeret. Slå dem i stykker først.
+vol_arcade.build.fill_need=§7Hold %s §f%s§7 for at fylde dette område
+vol_arcade.build.fill_short=§cHold %s §f%s§c for at fylde dette område · du har %s
+vol_arcade.build.hold_place=§7Hold en §f%s§7 for at placere her
+vol_arcade.build.any_planks=Planker (enhver type)
+vol_arcade.build.leaderboard=Rangliste
+vol_arcade.build.destroy=Nedriv
+vol_arcade.build.lb_header=§lGlobal rangliste
+vol_arcade.build.lb_empty=§7Ingen point endnu. Vær den første til at sætte en rekord!
+vol_arcade.build.lb_best=§7Din bedste: §a%s
+vol_arcade.build.lb_wins=§7Dine sejre: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bThe Arcade Add-On-guide
+vol_arcade.guide.pick=§7Tryk på et emne for at læse det:
+vol_arcade.guide.back=§8< Tilbage
+vol_arcade.guide.added=§bThe Arcade Add-On-guiden§7 er lagt i din beholdning. Brug den for at begynde at læse.
+vol_arcade.guide.start.title=Kom godt i gang
+vol_arcade.guide.start.body=§7Velkommen til §bThe Arcade Add-On§7!\n§7Spil arkadespil for at tjene §ebilletter§7, og brug dem så ved §bGribemaskinen§7 for at vinde §dpræmier§7. Jo bedre point, jo flere §ebilletter§7 får du!\n\n§7Du har to måder at komme i gang på:\n\n§e§l1. Byg selv§r\n§7Fremstil en §fKabinetkerne§7 og en spil-§fKassette§7, sæt kassetten i kernen, og udfyld byggeguiderne. Start med ét spil, og lad din arkade vokse derfra.\nAlle trin og priser står under:\n§f>> Byg et spil§7\n\n§e§l2. Spil med det samme§r\n§7Fremstil én §fLommearkade-kassette§7, sæt den i en §fKabinetkerne§7, udfyld guiderne med §fKabinetskærme§7, og træd igennem til en Lommearkade, hvor alle spillene allerede står klar til dig og dine venner.\nFlere detaljer under:\n§f>> Lommearkade§7\n\n§8Er du i tvivl om, hvilket spil du skal bygge først? Kig forbi Spillene!
+vol_arcade.guide.build.title=Byg et spil
+vol_arcade.guide.build.body=§71. Placer en §fKabinetkerne§7-blok, vendt den vej, spillet skal pege.\n§72. Brug en spil-§fKassette§7 på kernen. Lysende §bblå§7 guider viser, hvor blokkene skal være.\n§73. Interager med hver guide, mens du holder den blok, den beder om, så placeres den automatisk. Eller interager blot med §fKernen§7, mens du holder en nødvendig blok, så ryger den på plads.\n§74. Når hver guide er fyldt, bygger spillet sig selv.\n\n§7Mens du bygger, kan du interagere med §fKernen§7 for at §fdreje§7 opstillingen eller §fskubbe§7 §fKassetten§7 ud.\n\n§7Når det er bygget, kan du snige dig og interagere med spillet for at se §franglisten§7 eller §frive§7 det ned. At slå det i stykker piller det også ned og giver din §fKassette§7 tilbage.
+vol_arcade.guide.games.title=Spillene
+vol_arcade.guide.games.body=§7Vælg et spil for at se, hvordan det spilles:
+vol_arcade.guide.craft.core=§e§lKabinetkerne§r
+vol_arcade.guide.craft.cartridge=§e§lKassette§r
+vol_arcade.guide.craft.build=§b§lBlokke til at bygge det§r
+vol_arcade.guide.craft.note=§8Placer en §7Kabinetkerne§8, brug §7Kassetten§8 på den, og fyld så de lysende guider.
+vol_arcade.guide.tickets.title=Bamser og billetter
+vol_arcade.guide.tickets.body=§7Få en god score i et hvilket som helst spil for at tjene §ebilletter§7, og brug dem så ved §bGribemaskinen§7 for at fange §dbamser§7.\n\n§7Byg en §bGribemaskine§7 ved at fremstille dens §fKassette§7 og sætte den i en §fKabinetkerne§7-blok.
+vol_arcade.guide.decor.title=Dekorationsblokke
+vol_arcade.guide.decor.body=§7Pynt din arkade med §fNeonbloksættet§7: blokke, paneler, rør og en animeret blok i flere farver.\n\n§7Fang et §fNeonbloksæt§7 ved §bGribemaskinen§7. Hvert sæt er et §fBundt§7 fyldt med blandede neonblokke, så hvert sæt du fanger, er forskelligt!
+vol_arcade.guide.pocket.title=Lommearkade
+vol_arcade.guide.pocket.body=§7Har du ikke lyst til at bygge hvert spil selv? §bLommearkaden§7 er et helt lokale, der allerede står klar!\n\n§7Fremstil §fLommearkade-kassetten§7, brug den på en §fKabinetkerne§7, og fyld guiderne med §fKabinetskærme§7. Træd gennem portalen, så er du der!\n\n§7Et godt valg, hvis du bare vil slappe af og spille med dine venner.\n\n§e§lGodt at vide§r\n§7- Indenfor kan du ikke placere eller bryde blokke. Lommearkaden er til at spille i, ikke til at bygge i.\n§7- For at komme ud finder du §fEXIT§7-skiltet og går simpelthen ud.
+vol_arcade.guide.socials.title=§d§lVær med i fællesskabet!
+vol_arcade.guide.socials.body=§9§l» KOM MED PÅ VORES DISCORD «§r\n§7Vis din arkade frem til fællesskabet, og få et eksklusivt kig på vores kommende Add-Ons! Kom endelig og sig hej!\n§bvolcanomc.net/discord§r\n\n§7Følg §e@VolcanoSMC§7 alle steder:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Skriv et link i din browser for at åbne det.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

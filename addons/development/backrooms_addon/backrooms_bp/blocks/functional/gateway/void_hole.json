@@ -1,0 +1,116 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:void_hole",
+            "menu_category": {
+                "category": "none",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true],
+                "xp_backrooms:is_master": [false, true]
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:block_face"]
+                }
+            }
+        },
+
+        "permutations": [
+            {
+                "condition": "q.block_state('xp_backrooms:is_master')",
+                "components": {
+                    "xp_backrooms:void_hole": {},
+                    "xp_backrooms:void_hole.entity_teleportation": {},
+                    "minecraft:tick": {
+                        "interval_range": [2, 3],
+                        "looping": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:selection_box": false
+                }
+            },
+            {
+                "condition": "!q.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:selection_box": true
+                }
+            },
+
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'north'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [-90, 0, 0] }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'east'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 0, -90] }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [90, 0, 0] }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 0, 90] }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'up'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 0, 0] }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'down'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 0, 0] }
+                }
+            }
+        ],
+
+        "components": {
+            "minecraft:destructible_by_mining": false,
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:loot": "loot_tables/empty.json",
+
+            "xp_backrooms:void_hole": {},
+            "tag:xp_backrooms:unwalkable": {},
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.void_hole"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:void_hole",
+                    "render_method": "blend"
+                }
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:map_color": "#000000",
+            "minecraft:collision_box": false,
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "can_contain_liquid": true,
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,227 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.smiler": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.default"],
+            "materials": [
+                { "*": "Material.default" },
+                { "shadows": "Material.hide_shadows" },
+                { "*hair*": "Material.hair" },
+                { "*strand*": "Material.hair" }
+            ],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.frame/11"]
+            },
+            "part_visibility": [
+                {
+                    "*smile*": false
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.smiler.face": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.fade"],
+            "materials": [{ "*": "Material.face" }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.face_frame/11"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+                    "*smile*": true,
+
+                    "smile_white2": false,
+                    "smile_red2": false,
+                    "smile_blue2": false,
+
+                    "smile_white3": false,
+                    "smile_red3": false,
+                    "smile_blue3": false,
+
+                    "smile_white4": false,
+                    "smile_red4": false,
+                    "smile_blue4": false,
+
+                    "smile_white5": false,
+                    "smile_red5": false,
+                    "smile_blue5": false,
+
+                    "smile_white6": false,
+                    "smile_red6": false,
+                    "smile_blue6": false,
+
+                    "smile_white7": false,
+                    "smile_red7": false,
+                    "smile_blue7": false
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.smiler.face_bloom": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.face_bloom",
+            "textures": ["Texture.face_bloom"],
+            "materials": [{ "*": "Material.face_bloom" }],
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+                    "*smile*": true
+
+                    // "smile_white2": false,
+                    // "smile_red2": false,
+                    // "smile_blue2": false,
+
+                    // "smile_white3": false,
+                    // "smile_red3": false,
+                    // "smile_blue3": false,
+
+                    // "smile_white4": false,
+                    // "smile_red4": false,
+                    // "smile_blue4": false,
+
+                    // "smile_white5": false,
+                    // "smile_red5": false,
+                    // "smile_blue5": false,
+
+                    // "smile_white6": false,
+                    // "smile_red6": false,
+                    // "smile_blue6": false,
+
+                    // "smile_white7": false,
+                    // "smile_red7": false,
+                    // "smile_blue7": false
+                }
+            ]
+        },
+
+        "controller.render.xp_backrooms.smiler.extra_faces.fake_head2": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.fade"],
+            "materials": [{ "*": "Material.face" }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.fake_head2_frame/11"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+
+                    "fake_head2": true,
+                    "face2": true,
+                    "smile_white2": true,
+                    "smile_red2": true,
+                    "smile_blue2": true
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.smiler.extra_faces.fake_head3": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.fade"],
+            "materials": [{ "*": "Material.face" }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.fake_head3_frame/11"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+
+                    "fake_head3": true,
+                    "face3": true,
+                    "smile_white3": true,
+                    "smile_red3": true,
+                    "smile_blue3": true
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.smiler.extra_faces.fake_head4": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.fade"],
+            "materials": [{ "*": "Material.face" }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.fake_head4_frame/11"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+
+                    "fake_head4": true,
+                    "face4": true,
+                    "smile_white4": true,
+                    "smile_red4": true,
+                    "smile_blue4": true
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.smiler.extra_faces.fake_head5": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.fade"],
+            "materials": [{ "*": "Material.face" }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.fake_head5_frame/11"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+
+                    "fake_head5": true,
+                    "face5": true,
+                    "smile_white5": true,
+                    "smile_red5": true,
+                    "smile_blue5": true
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.smiler.extra_faces.fake_head6": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.fade"],
+            "materials": [{ "*": "Material.face" }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.fake_head6_frame/11"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+
+                    "fake_head6": true,
+                    "face6": true,
+                    "smile_white6": true,
+                    "smile_red6": true,
+                    "smile_blue6": true
+                }
+            ]
+        },
+        "controller.render.xp_backrooms.smiler.extra_faces.fake_head7": {
+            "geometry": "v.invisible_body ? Geometry.face : Geometry.default",
+            "textures": ["Texture.fade"],
+            "materials": [{ "*": "Material.face" }],
+            "uv_anim": {
+                "scale": [1, "1/11"],
+                "offset": [0, "v.fake_head7_frame/11"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+
+                    "fake_head7": true,
+                    "face7": true,
+                    "smile_white7": true,
+                    "smile_red7": true,
+                    "smile_blue7": true
+                }
+            ]
+        }
+    }
+}

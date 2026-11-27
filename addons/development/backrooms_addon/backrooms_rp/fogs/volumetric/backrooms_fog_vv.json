@@ -1,0 +1,25 @@
+{
+    "format_version": "1.20.81",
+    "minecraft:fog_settings": {
+        "description": {
+            "identifier": "xp_backrooms:backrooms_fog_vv"
+        },
+        // Distance fog does not function as intended with VV
+        "volumetric": {
+            "density": {
+                "air": {
+                    "max_density": 0.05,
+                    "uniform": true
+                }
+            },
+            "media_coefficients": {
+                "air": {
+                    // Same colour as distance fog, except HSV value at 100%
+                    "scattering": "#ffdf3d",
+                    // Inverse of scattering colour
+                    "absorption": "#0020c2"
+                }
+            }
+        }
+    }
+}

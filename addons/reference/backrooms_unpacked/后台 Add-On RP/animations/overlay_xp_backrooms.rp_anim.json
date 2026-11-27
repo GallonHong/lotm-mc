@@ -1,0 +1,86 @@
+{
+  "animations": {
+    "animation.xp_backrooms.lobby_environment.bits": {
+      "animation_length": 1,
+      "loop": true,
+      "particle_effects": {
+        "0.1": {
+          "effect": "lobby.bits",
+          "locator": "ev_particles"
+        }
+      }
+    },
+    "animation.xp_backrooms.flicker.follow_camera_position": {
+      "animation_length": 1,
+      "loop": true,
+      "bones": {
+        "overlay_inverse": {
+          "position": [
+            "v.cam_pos_x * 16",
+            "v.cam_pos_y * 16",
+            "-v.cam_pos_z * 16"
+          ]
+        },
+        "flicker_default_overlay_inverse": {
+          "position": [
+            "v.cam_pos_x * 16",
+            "v.cam_pos_y * 16",
+            "-v.cam_pos_z * 16"
+          ]
+        },
+        "overlay_tint": {
+          "position": [
+            "v.cam_pos_x * 16",
+            "v.cam_pos_y * 16",
+            "-v.cam_pos_z * 16"
+          ]
+        },
+        "flicker_default_overlay_tint": {
+          "position": [
+            "v.cam_pos_x * 16",
+            "v.cam_pos_y * 16",
+            "-v.cam_pos_z * 16"
+          ]
+        }
+      }
+    },
+    "animation.xp_backrooms.flicker.follow_camera_rotation": {
+      "animation_length": 1,
+      "loop": true,
+      "bones": {
+        "overlay_inverse": {
+          "rotation": [
+            "query.camera_rotation(0)",
+            "query.camera_rotation(1)",
+            "0"
+          ]
+        },
+        "flicker_default_overlay_inverse": {
+          "rotation": [
+            "query.camera_rotation(0)",
+            "query.camera_rotation(1)",
+            "0"
+          ]
+        },
+        "overlay_tint": {
+          "rotation": [
+            "query.camera_rotation(0)",
+            "query.camera_rotation(1)",
+            "0"
+          ]
+        },
+        "flicker_default_overlay_tint": {
+          "rotation": [
+            "query.camera_rotation(0)",
+            "query.camera_rotation(1)",
+            "0"
+          ]
+        }
+      }
+    },
+    "animation.xp_backrooms.flicker.send_data": {
+      "animation_length": 1
+    }
+  },
+  "format_version": "1.10.0"
+}

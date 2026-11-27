@@ -1,0 +1,72 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:reeds_foundation",
+            "menu_category": {
+                "category": "construction"
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:light_dampening": 15,
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:reeds_foundation",
+                    "render_method": "opaque",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.75,
+                "item_specific_speeds": [
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_hoe', 'minecraft:wooden_tier')"
+                        },
+                        "destroy_speed": 0.5
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_hoe', 'minecraft:stone_tier')"
+                        },
+                        "destroy_speed": 0.35
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_hoe', 'minecraft:iron_tier')"
+                        },
+                        "destroy_speed": 0.3
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_hoe', 'minecraft:golden_tier')"
+                        },
+                        "destroy_speed": 0.2
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_hoe', 'minecraft:diamond_tier')"
+                        },
+                        "destroy_speed": 0.25
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_hoe', 'minecraft:netherite_tier')"
+                        },
+                        "destroy_speed": 0.2
+                    }
+                ]
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 1
+            },
+            "minecraft:flammable": {
+                "catch_chance_modifier": 60,
+                "destroy_chance_modifier": 100
+            },
+            "minecraft:map_color": "#c19030"
+        }
+    }
+}

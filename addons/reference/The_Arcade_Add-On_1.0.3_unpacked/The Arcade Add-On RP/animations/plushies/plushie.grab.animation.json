@@ -1,0 +1,83 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.plushie.grab_success": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 2,
+			"bones": {
+				"root": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.6": [0, 1, 0],
+						"2.0": [0, 10, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.grab_fail": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 4.25,
+			"bones": {
+				"root": {
+					"rotation": {
+						"1.25": [0, 0, 0],
+						"1.5": ["-math.sin(q.anim_time*360)*6", 0, "math.cos(q.anim_time*360)*6"],
+						"2.25": ["-math.sin(q.anim_time*1080)*1", 0, "math.cos(q.anim_time*1080)*1"],
+						"2.5": ["-math.sin(q.anim_time*2140)*1", 0, "math.cos(q.anim_time*2140)*1"],
+						"2.75": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.6": [0, 1, 0],
+						"1.25": [0, 5.15, 0],
+						"1.5": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.grab_nudge": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1.5,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": ["-math.sin(q.anim_time*360)*6", 0, "math.cos(q.anim_time*360)*6"],
+						"1.0": ["-math.sin(q.anim_time*1080)*1", 0, "math.cos(q.anim_time*1080)*1"],
+						"1.25": ["-math.sin(q.anim_time*2140)*1", 0, "math.cos(q.anim_time*2140)*1"],
+						"1.5": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.grab_nudge2": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1.5,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": ["math.sin(q.anim_time*360)*6", 0, "-math.cos(q.anim_time*360)*6"],
+						"1.0": ["math.sin(q.anim_time*1080)*1", 0, "-math.cos(q.anim_time*1080)*1"],
+						"1.25": ["math.sin(q.anim_time*2140)*1", 0, "-math.cos(q.anim_time*2140)*1"],
+						"1.5": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.plushie.grab_initial": {
+			"animation_length": 1.5,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.1667": [3, 0, 2],
+						"0.25": [-3, 0, -1.5],
+						"0.3333": [1, 0, 1],
+						"0.5": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

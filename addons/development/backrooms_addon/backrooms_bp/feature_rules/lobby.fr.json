@@ -1,0 +1,32 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "xp_backrooms:lobby.fr",
+      "places_feature": "xp_backrooms:lobby/lobby.f"
+    },
+    "conditions": {
+      "placement_pass": "after_sky_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "not",
+            "value": "nether"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "not",
+            "value": "the_end"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": "(v.originx < 32500 && v.originx > 25000 && v.originz < 32500 && v.originz > 25000) ? { t.node_x = math.floor(v.originx / 64); t.node_z = math.floor(v.originz / 64); t.piece_x = (v.originx - t.node_x * 64) / 16; t.piece_z = (v.originz - t.node_z * 64) / 16; v.selected_feature=(q.noise(t.node_x * 90 + 45385, t.node_z * 90 + 16873) > 0.933  ? 0 : q.noise(t.node_x * 90 + 51421, t.node_z * 90 + 51821) > 0.933  ? 1 : q.noise(t.node_x * 90 + 64401, t.node_z * 90 + 31206) > 0.933  ? 2 : q.noise(t.node_x * 90 + 41222, t.node_z * 90 + 36438) > 0.933  ? 3 : q.noise(t.node_x * 90 + 27909, t.node_z * 90 + 27818) > 0.933  ? 4 : q.noise(t.node_x * 85 + 65010, t.node_z * 85 + 59841) > 0.931  ? 5 : q.noise(t.node_x * 85 + 51493, t.node_z * 85 + 53403) > 0.931  ? 6 : q.noise(t.node_x * 85 + 45071, t.node_z * 85 + 42730) > 0.931  ? 7 : q.noise(t.node_x * 85 + 58736, t.node_z * 85 + 49574) > 0.931  ? 8 : q.noise(t.node_x * 85 + 45362, t.node_z * 85 + 25473) > 0.931  ? 9 : q.noise(t.node_x * 85 + 49671, t.node_z * 85 + 57779) > 0.931  ? 10 : q.noise(t.node_x * 85 + 23339, t.node_z * 85 + 9447) > 0.931  ? 11 : q.noise(t.node_x * 85 + 50624, t.node_z * 85 + 44834) > 0.931  ? 12 : q.noise(t.node_x * 85 + 18266, t.node_z * 85 + 39853) > 0.931  ? 13 : q.noise(t.node_x * 85 + 64162, t.node_z * 85 + 5263) > 0.931  ? 14 : q.noise(t.node_x * 85 + 60819, t.node_z * 85 + 13560) > 0.931  ? 15 : q.noise(t.node_x * 85 + 33229, t.node_z * 85 + 14221) > 0.931  ? 16 : q.noise(t.node_x * 87 + 17227, t.node_z * 87 + 35073) > 0.931  ? 17 : q.noise(t.node_x * 87 + 34291, t.node_z * 87 + 11147) > 0.931  ? 18 : q.noise(v.originx * 90 + 15997, v.originz * 90 + 64294) > 0.933 ? 19 : q.noise(v.originx * 50 + 17767, v.originz * 50 + 9721) > 0.8 ? 20 : q.noise(v.originx * 70 + 22448, v.originz * 70 + 41923) > 0.98 ? 21 : q.noise(v.originx * 75 + 14795, v.originz * 75 + 15269) > 0.903 ? 22 : q.noise(v.originx/512 + 26673, v.originz/512 + 58460) >= 0.667 ? 23 : q.noise(v.originx/1024 + 46795, v.originz/1024 + 23694) >= 0.45 ? 24 : 1 ? 25 : 25); (v.selected_feature==0 && (t.piece_x >= 2 || t.piece_z >= 1) || v.selected_feature==1 && (t.piece_x >= 2 || t.piece_z >= 2) || v.selected_feature==2 && (t.piece_x >= 2 || t.piece_z >= 2) || v.selected_feature==3 && (t.piece_x >= 2 || t.piece_z >= 2) || v.selected_feature==4 && (t.piece_x >= 2 || t.piece_z >= 2) || v.selected_feature==5 && (t.piece_x >= 3 || t.piece_z >= 1) || v.selected_feature==6 && (t.piece_x >= 4 || t.piece_z >= 1) || v.selected_feature==7 && (t.piece_x >= 2 || t.piece_z >= 2) || v.selected_feature==8 && (t.piece_x >= 4 || t.piece_z >= 2) || v.selected_feature==9 && (t.piece_x >= 4 || t.piece_z >= 2) || v.selected_feature==10 && (t.piece_x >= 4 || t.piece_z >= 4) || v.selected_feature==11 && (t.piece_x >= 3 || t.piece_z >= 1) || v.selected_feature==12 && (t.piece_x >= 4 || t.piece_z >= 2) || v.selected_feature==13 && (t.piece_x >= 4 || t.piece_z >= 4) || v.selected_feature==14 && (t.piece_x >= 4 || t.piece_z >= 4) || v.selected_feature==15 && (t.piece_x >= 4 || t.piece_z >= 3) || v.selected_feature==16 && (t.piece_x >= 4 || t.piece_z >= 2) || v.selected_feature==17 && (t.piece_x >= 3 || t.piece_z >= 1) || v.selected_feature==18 && (t.piece_x >= 4 || t.piece_z >= 4)) ? {v.selected_feature=25;};return 1; } : 0;",
+      "x": 0,
+      "y": -64,
+      "z": 0
+    }
+  }
+}

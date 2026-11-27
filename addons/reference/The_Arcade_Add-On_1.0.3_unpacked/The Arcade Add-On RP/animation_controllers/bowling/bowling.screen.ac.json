@@ -1,0 +1,144 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.vol_arcade.bowling.screen.aim": {
+			"states": {
+				"default": {
+					"animations": [
+						"aim"
+					],
+					"transitions": [
+						{
+							"extend": "query.property('vol_arcade:extend')"
+						}
+					],
+					"blend_transition": {
+						"0.0": 1,
+						"0.1111": 0.96571,
+						"0.2222": 0.8738,
+						"0.3333": 0.74074,
+						"0.4444": 0.58299,
+						"0.5556": 0.41701,
+						"0.6667": 0.25926,
+						"0.7778": 0.1262,
+						"0.8889": 0.03429,
+						"1.0": 0
+					},
+					"blend_via_shortest_path": true
+				},
+				"extend": {
+					"animations": [
+						"extend"
+					],
+					"transitions": [
+						{
+							"default": "!query.property('vol_arcade:extend')"
+						}
+					],
+					"blend_transition": {
+						"0.0": 1,
+						"0.1667": 0.96571,
+						"0.3333": 0.8738,
+						"0.5": 0.74074,
+						"0.6667": 0.58299,
+						"0.8333": 0.41701,
+						"1.0": 0.25926,
+						"1.1667": 0.1262,
+						"1.3333": 0.03429,
+						"1.5": 0
+					},
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.vol_arcade.bowling.screen.strike": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"play": "query.property('vol_arcade:strike')"
+						}
+					]
+				},
+				"play": {
+					"animations": [
+						"strike"
+					],
+					"transitions": [
+						{
+							"default": "!query.property('vol_arcade:strike')"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.vol_arcade.bowling.screen.power": {
+			"initial_state": "off",
+			"states": {
+				"off": {
+					"animations": [
+						"off_hold",
+						"strike_hide_bg",
+						"strike_hide_text"
+					],
+					"transitions": [
+						{
+							"turn_on": "query.property('vol_arcade:on')"
+						}
+					]
+				},
+				"turn_on": {
+					"animations": [
+						"off_to_on",
+						"strike_hide_text"
+					],
+					"transitions": [
+						{
+							"on": "query.all_animations_finished"
+						}
+					]
+				},
+				"on": {
+					"animations": [
+						"on_hold",
+						"strike_hide_bg",
+						"strike_hide_text"
+					],
+					"transitions": [
+						{
+							"on_strike": "query.property('vol_arcade:strike')"
+						},
+						{
+							"turn_off": "!query.property('vol_arcade:on')"
+						}
+					]
+				},
+				"on_strike": {
+					"animations": [
+						"on_hold"
+					],
+					"transitions": [
+						{
+							"on": "!query.property('vol_arcade:strike')"
+						},
+						{
+							"turn_off": "!query.property('vol_arcade:on')"
+						}
+					]
+				},
+				"turn_off": {
+					"animations": [
+						"on_to_off",
+						"strike_hide_text"
+					],
+					"transitions": [
+						{
+							"off": "query.all_animations_finished"
+						}
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,1 @@
+scoreboard objectives add uar10 dummy uar10

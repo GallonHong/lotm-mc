@@ -1,0 +1,1 @@
+scoreboard objectives add aa12 dummy aa12

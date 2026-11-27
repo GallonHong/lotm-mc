@@ -1,0 +1,28 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "finearts_island_dimension:expand_selector",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/finearts/island_dimension/entity/expand_selector"
+			},
+			"geometry": {
+				"default": "geometry.finearts_island_dimension.expand_selector"
+			},
+			"animations": {
+				"idle": "animation.finearts_island_dimension.expand_selector.idle"
+			},
+			"scripts": {
+				"animate": [
+					"idle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

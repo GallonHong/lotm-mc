@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.vol_arcade.bowling.common": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"]
+    },
+    "controller.render.vol_arcade.bowling.return_ball": {
+      "geometry": "Geometry.ball",
+      "materials": [{ "*": "Material.ball" }],
+      "textures": ["Texture.ball"]
+    },
+    "controller.render.vol_arcade.bowling.ball": {
+      "geometry": "Geometry.default",
+      "materials": [
+        { "*": "Material.default" },
+        { "bowling_vel*": "Material.vel" },
+        { "outline*": "Material.outline" }
+      ],
+      "textures": ["Texture.default"]
+    }
+  }
+}

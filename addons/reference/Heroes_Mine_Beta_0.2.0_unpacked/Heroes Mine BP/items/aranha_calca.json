@@ -1,0 +1,32 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:item": {
+  "description": {
+   "identifier": "aranha:calca",
+   "menu_category": {
+    "category": "equipment",
+    "group": "minecraft:itemGroup.name.leggings"
+   }
+  },
+  "components": {
+   "minecraft:icon": "aranha_calca",
+   "minecraft:display_name": {
+    "value": "Calça do Homem-Aranha"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:wearable": {
+    "slot": "slot.armor.legs",
+    "protection": 0
+   },
+   "minecraft:enchantable": {
+    "slot": "armor_legs",
+    "value": 15
+   },
+   "minecraft:tags": {
+    "tags": [
+     "aranha:traje"
+    ]
+   }
+  }
+ }
+}

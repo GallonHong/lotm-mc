@@ -1,0 +1,75 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.core.ticket_dispenser.spawn": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 3.4,
+			"sound_effects": {
+				"0.0": { "effect": "print" }
+			},
+			"bones": {
+				"ticket1": {
+					"rotation": {
+						"2.35": [0, 0, 0],
+						"2.5": [10, 0, 0]
+					}
+				},
+				"tickets": {
+					"position": {
+						"0.0": [0, 0, 18],
+						"2.5": [0, 0, 0]
+					}
+				},
+				"ticket5": {
+					"rotation": {
+						"0.7": {"pre": [0, 0, 0], "post": ["Math.lerp(0,40,((-math.cos((query.anim_time-0.7)*(180/0.45))/2)+0.5))", 0, 0]},
+						"1.15": {"pre": [40, 0, 0], "post": ["Math.lerp(40,20,((-math.cos((query.anim_time-1.15)*(180/0.35))/2)+0.5))", 0, 0]},
+						"1.5": [20, 0, 0],
+						"2.05": {"pre": [20, 0, 0], "post": ["Math.lerp(20,17.5,((-math.cos((query.anim_time-2.05)*(180/0.3))/2)+0.5))", 0, 0]},
+						"2.35": [17.5, 0, 0]
+					}
+				},
+				"ticket4": {
+					"rotation": {
+						"1.15": {"pre": [0, 0, 0], "post": ["Math.lerp(0,25,((-math.cos((query.anim_time-1.15)*(180/0.45))/2)+0.5))", 0, 0]},
+						"1.6": [25, 0, 0],
+						"2.05": {"pre": [25, 0, 0], "post": ["Math.lerp(25,12.5,((-math.cos((query.anim_time-2.05)*(180/0.3))/2)+0.5))", 0, 0]},
+						"2.35": [12.5, 0, 0]
+					}
+				},
+				"ticket3": {
+					"rotation": {
+						"1.6": {"pre": [0, 0, 0], "post": ["Math.lerp(0,35,((-math.cos((query.anim_time-1.6)*(180/0.45))/2)+0.5))", 0, 0]},
+						"2.05": [35, 0, 0]
+					}
+				},
+				"ticket2": {
+					"rotation": {
+						"2.05": {"pre": [0, 0, 0], "post": ["Math.lerp(0,25,((-math.cos((query.anim_time-2.05)*(180/0.45))/2)+0.5))", 0, 0]},
+						"2.5": [25, 0, 0]
+					}
+				},
+				"s_ticket1": {
+					"scale": {
+						"2.05": {"pre": [0, 0, 0], "post": [1, 1, 1]}
+					}
+				},
+				"s_ticket2": {
+					"scale": {
+						"1.6": {"pre": [0, 0, 0], "post": [1, 1, 1]}
+					}
+				},
+				"s_ticket3": {
+					"scale": {
+						"1.15": {"pre": [0, 0, 0], "post": [1, 1, 1]}
+					}
+				},
+				"s_ticket4": {
+					"scale": {
+						"0.7": {"pre": [0, 0, 0], "post": [1, 1, 1]}
+					}
+				}
+			}
+		}
+	}
+}

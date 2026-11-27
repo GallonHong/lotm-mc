@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.dance.screen": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "animations": ["start"],
+          "transitions": [{ "started": "query.property('vol_arcade:started')" }]
+        },
+        "started": {
+          "animations": ["score", "arrows"],
+          "transitions": [
+            { "game_over": "query.property('vol_arcade:game_over')" },
+            { "off": "!query.property('vol_arcade:started')" }
+          ]
+        },
+        "game_over": {
+          "animations": ["score", "game_over"],
+          "transitions": [{ "off": "!query.property('vol_arcade:game_over')" }]
+        }
+      }
+    }
+  }
+}

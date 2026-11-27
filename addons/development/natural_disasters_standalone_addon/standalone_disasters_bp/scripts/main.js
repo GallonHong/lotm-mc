@@ -172,8 +172,23 @@ function inBounds(entry, dimensionId, location) {
   location.z >= Number(min.z) && location.z <= Number(max.z);
 }
 
+function isBackroomsArea(dimensionId, location) {
+ if (!location || dimensionId !== "minecraft:overworld") return false;
+ const x = location.x, z = location.z;
+ return (x > 25000 && x < 32500 && z > 25000 && z < 32500) ||
+  (x >= -131072 && x < -24961 && z > -131072 && z < -24961);
+}
+
+function isBackroomsExcluded(player) {
+ try {
+  if (!player || !player.isValid) return false;
+  if (player.hasTag("apoc_backrooms:in_backrooms")) return true;
+  return isBackroomsArea(player.dimension?.id, player.location);
+ } catch { return false; }
+}
+
 function automaticRegionForPlayer(player) {
- if (isPvpExcluded(player) || isWeeklyExcluded(player)) return null;
+ if (isPvpExcluded(player) || isWeeklyExcluded(player) || isBackroomsExcluded(player)) return null;
  try {
   if (player.dimension.id === "apoc_extract:city") {
    if (!settings.extractionCityEnabled) return null;
@@ -214,7 +229,7 @@ function chooseOccupiedAutoRegion(preferredType = "") {
 }
 
 function isSafeArea(dimensionId, location) {
- if (isPvpArea(dimensionId, location) || isWeeklyArea(dimensionId, location)) return true;
+ if (isPvpArea(dimensionId, location) || isWeeklyArea(dimensionId, location) || isBackroomsArea(dimensionId, location)) return true;
  // The controller is an explicit administrator override and can target any area.
  if (manualCenter) return false;
  if (STANDALONE_CONFIG.safeRegions.some(region => inBounds(region, dimensionId, location))) return true;
@@ -238,7 +253,7 @@ function touchesSafeArea(dimensionId, location, radius) {
 
 function participantsFor(dimensionId = activeDimensionId) {
  return world.getAllPlayers().filter(player => {
-  if (isPvpExcluded(player) || isWeeklyExcluded(player)) return false;
+  if (isPvpExcluded(player) || isWeeklyExcluded(player) || isBackroomsExcluded(player)) return false;
   try {
    if (player.dimension.id !== dimensionId) return false;
    if (manualCenter) {
@@ -509,7 +524,7 @@ function cleanupWorld() {
 function finishDisaster() {
  cleanupWorld();
 
- for (const p of world.getAllPlayers().filter(player => !isPvpPlayer(player) && !isWeeklyExcluded(player) && runParticipants.has(player.name))) {
+ for (const p of world.getAllPlayers().filter(player => !isPvpPlayer(player) && !isWeeklyExcluded(player) && !isBackroomsExcluded(player) && runParticipants.has(player.name))) {
   ensurePlayerScores(p);
   const failed = failedPlayers.has(p.name);
 
@@ -996,7 +1011,7 @@ function resetChallengeAfterAllDead() {
 }
 
 function allCurrentParticipantsHaveDied() {
- const online = world.getAllPlayers().filter(p => !isPvpPlayer(p) && !isWeeklyExcluded(p) && runParticipants.has(p.name));
+ const online = world.getAllPlayers().filter(p => !isPvpPlayer(p) && !isWeeklyExcluded(p) && !isBackroomsExcluded(p) && runParticipants.has(p.name));
  return online.length > 0 && online.every(p => deadParticipants.has(p.name));
 }
 

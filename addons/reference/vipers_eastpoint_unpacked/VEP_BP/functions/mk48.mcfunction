@@ -1,0 +1,1 @@
+scoreboard objectives add mk48 dummy mk48

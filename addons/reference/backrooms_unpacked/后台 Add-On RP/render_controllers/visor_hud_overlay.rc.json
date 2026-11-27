@@ -1,0 +1,27 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.spectral_visor.hud": {
+            "arrays": {
+                "geometries": {
+                    "Array.geos": [
+                        "Geometry.default",
+                        "Geometry.viewing_mode_1",
+                        "Geometry.viewing_mode_2",
+                        "Geometry.viewing_mode_3"
+                    ]
+                }
+            },
+            "geometry": "Array.geos[v.viewing_mode]",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.hud"],
+            "uv_anim": {
+                "scale": [1, "1 / 8"],
+                "offset": [
+                    0,
+                    "Math.mod(Math.floor(query.life_time * 7), 8) / 8"
+                ]
+            }
+        }
+    }
+}

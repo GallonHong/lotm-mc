@@ -1,0 +1,43 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:processor_list": {
+        "description": {
+            "identifier": "mythicus_blp:outpost_loot"
+        },
+        "processors": [
+            {
+                "processor_type": "minecraft:rule",
+                "rules": [
+                    {
+                        "input_predicate": {
+                            "predicate_type": "minecraft:random_block_match",
+                            "block": "minecraft:chest",
+                            "probability": 1.0
+                        },
+                        "output_state": {
+                            "name": "minecraft:chest"
+                        },
+                        "block_entity_modifier": {
+                            "type": "minecraft:append_loot",
+                            "loot_table": "loot_tables/mythicus/blp/struc/outpost_loot.json"
+                        }
+                    },
+                    {
+                        "input_predicate": {
+                            "predicate_type": "minecraft:random_block_match",
+                            "block": "minecraft:barrel",
+                            "probability": 1.0
+                        },
+                        "output_state": {
+                            "name": "minecraft:barrel"
+                        },
+                        "block_entity_modifier": {
+                            "type": "minecraft:append_loot",
+                            "loot_table": "loot_tables/mythicus/blp/struc/outpost_loot.json"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

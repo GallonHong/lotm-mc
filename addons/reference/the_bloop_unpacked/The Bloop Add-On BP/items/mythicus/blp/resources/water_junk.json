@@ -1,0 +1,23 @@
+{
+    "format_version": "1.21.80",
+    "minecraft:item": {
+        "description": {
+            "identifier": "mythicus_blp:water_junk",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:block_placer": {
+                "block": "mythicus_blp:water_junk",
+                "replace_block_item": true
+            },
+            "minecraft:liquid_clipped": {
+                "value": true
+            },
+            "minecraft:display_name": {
+                "value": "item.mythicus_blp:water_junk.name"
+            }
+        }
+    }
+}

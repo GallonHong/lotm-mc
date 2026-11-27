@@ -1,0 +1,28 @@
+{
+    "format_version": "1.21.10",
+    "minecraft:item": {
+        "description": {
+            "identifier": "xp_backrooms:almond_water",
+            "menu_category": {
+                "category": "equipment",
+                "group": "itemGroup.name.miscFood"
+            }
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": { "default": "xp_backrooms:almond_water" }
+            },
+            "minecraft:use_animation": { "value": "drink" },
+
+            "minecraft:food": {
+                "can_always_eat": true,
+                "nutrition": 6,
+                "saturation_modifier": 0.1
+            },
+            "minecraft:use_modifiers": {
+                "movement_modifier": 0.35,
+                "use_duration": 1.6
+            }
+        }
+    }
+}

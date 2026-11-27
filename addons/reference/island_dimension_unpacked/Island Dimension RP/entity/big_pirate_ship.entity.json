@@ -1,0 +1,27 @@
+{
+	"format_version": "1.19.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "finearts_island_dimension:big_pirate_ship",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/finearts/island_dimension/entity/big_pirate_ship"
+			},
+			"geometry": {
+				"default": "geometry.finearts_island_dimension.big_pirate_ship"
+			},
+			"render_controllers": ["controller.render.default"],
+
+			"scripts": {
+				"initialize": ["variable.steering = 0;"],
+				"pre_animation": ["query.has_rider ? (variable.steering = Math.lerp(variable.steering, query.yaw_speed, 0.15));"]
+			},
+			"spawn_egg": {
+				"base_color": "#d3a23b",
+				"overlay_color": "#794b0a"
+			}
+		}
+	}
+}

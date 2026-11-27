@@ -1,0 +1,108 @@
+{
+    "format_version": "1.21.70",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:death_siren",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "properties": {
+                "xp_backrooms:is_active": {
+                    "type": "bool",
+                    "client_sync": true,
+                    "default": false
+                },
+                "xp_backrooms:face_direction": {
+                    "type": "enum",
+                    "client_sync": true,
+                    "values": [
+                        "down", "up", "north", "south", "west", "east"
+                    ],
+                    "default": "down"
+                }
+            }
+        },
+
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:collision_box": { "height": 0, "width": 0 },
+            "minecraft:attack": { "damage": 0 },
+            "minecraft:health": { "min": 1, "value": 1 },
+            "minecraft:body_rotation_axis_aligned": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:type_family": {
+                "family": ["inanimate", "siren"]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": { "cause": "all", "deals_damage": "no" }
+            },
+            "minecraft:fire_immune": {},
+            "minecraft:reflect_projectiles": {
+                "azimuth_angle": "180.0 + Math.random(-20.0, 20.0)",
+                "reflection_scale": "0.125",
+                "reflected_projectiles": [
+                    "xp_bottle",
+                    "thrown_trident",
+                    "shulker_bullet",
+                    "dragon_fireball",
+                    "arrow",
+                    "snowball",
+                    "egg",
+                    "fireball",
+                    "splash_potion",
+                    "ender_pearl",
+                    "wither_skull",
+                    "wither_skull_dangerous",
+                    "small_fireball",
+                    "lingering_potion",
+                    "llama_spit",
+                    "fireworks_rocket",
+                    "fishing_hook"
+                ]
+            },
+
+            "minecraft:inside_block_notifier": {
+              "block_list": [
+                {
+                  "block": {
+                    "name": "xp_backrooms:death_level_siren"
+                  },
+                  "exited_block_event": {
+                    "event": "xp_backrooms:instant_despawn",
+                    "target": "self"
+                  }
+                }
+              ]
+            },
+
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false,
+                "push_towards_closest_space": false
+            },
+            "minecraft:persistent": {}
+        },
+
+        "component_groups": {
+            "xp_backrooms:instant_despawn": {
+                "minecraft:instant_despawn": { "remove_child_entities": false }
+            }
+        },
+
+        "events": {
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": { "component_groups": ["xp_backrooms:instant_despawn"] }
+            },
+
+            "xp_backrooms:face_direction.down": { "set_property": { "xp_backrooms:face_direction": "down" } },
+            "xp_backrooms:face_direction.up": { "set_property": { "xp_backrooms:face_direction": "up" } },
+            "xp_backrooms:face_direction.north": { "set_property": { "xp_backrooms:face_direction": "north" } },
+            "xp_backrooms:face_direction.south": { "set_property": { "xp_backrooms:face_direction": "south" } },
+            "xp_backrooms:face_direction.west": { "set_property": { "xp_backrooms:face_direction": "west" } },
+            "xp_backrooms:face_direction.east": { "set_property": { "xp_backrooms:face_direction": "east" } }
+        }
+    }
+}

@@ -1,0 +1,350 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.finearts_island_dimension.pirate_skeleton.general": {
+            "loop": true,
+            "bones": {
+                "head": {
+                    "position": [
+                        0,
+                        -2,
+                        -2
+                    ]
+                }
+            }
+        },
+        "animation.finearts_island_dimension.pirate_skeleton.walk": {
+            "loop": true,
+            "animation_length": 2,
+            "bones": {
+                "rightArm": {
+                    "rotation": [
+                        "-math.cos(q.anim_time * 360) * -35",
+                        0,
+                        0
+                    ]
+                },
+                "leftArm": {
+                    "rotation": [
+                        0,
+                        0,
+                        -15
+                    ],
+                    "position": [
+                        0,
+                        -3,
+                        0
+                    ]
+                },
+                "rightLeg": {
+                    "rotation": [
+                        "-math.cos(q.anim_time * 360) * 35",
+                        0,
+                        0
+                    ],
+                    "position": [
+                        0,
+                        "math.clamp(math.sin(q.anim_time * 360) * -2, 0, 5)",
+                        "math.cos(q.anim_time * 360) * -2"
+                    ]
+                },
+                "leftLeg": {
+                    "rotation": [
+                        "-math.cos(q.anim_time * 360) * -35",
+                        0,
+                        0
+                    ],
+                    "position": [
+                        0,
+                        "math.clamp(math.sin(q.anim_time * 360) * 2, 0, 5)",
+                        "math.cos(q.anim_time * 360) * 1"
+                    ]
+                },
+                "mace": {
+                    "rotation": {
+                        "0.0": [
+                            142.7343,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.3249
+                        ],
+                        "0.2083": [
+                            142.73,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.32
+                        ],
+                        "0.25": [
+                            145.23,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.32
+                        ],
+                        "0.3333": [
+                            142.7343,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.3249
+                        ],
+                        "0.7917": [
+                            142.73,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.32
+                        ],
+                        "0.8333": [
+                            145.23,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.32
+                        ],
+                        "0.9167": [
+                            142.7343,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.3249
+                        ],
+                        "1.3333": [
+                            142.73,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.32
+                        ],
+                        "1.375": [
+                            145.23,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.32
+                        ],
+                        "1.4583": [
+                            142.7343,
+                            "-15.6999 - math.sin(q.anim_time * 360) * 5",
+                            16.3249
+                        ]
+                    }
+                },
+                "wast": {
+                    "rotation": [
+                        12.5,
+                        "-math.sin(q.anim_time * 360) * -5",
+                        0
+                    ],
+                    "position": [
+                        0,
+                        "-0.5 + math.sin(q.anim_time * 360*2) * 0.5",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.finearts_island_dimension.pirate_skeleton.idle": {
+            "loop": true,
+            "bones": {
+                "head": {
+                    "rotation": [
+                        "-10 - math.sin(q.anim_time * 180) * 5",
+                        0,
+                        0
+                    ]
+                },
+                "rightArm": {
+                    "rotation": [
+                        -19.8422,
+                        2.5587,
+                        7.0524
+                    ]
+                },
+                "leftArm": {
+                    "rotation": [
+                        24.8119,
+                        3.1622,
+                        -6.8042
+                    ],
+                    "position": [
+                        0,
+                        -3,
+                        0
+                    ]
+                },
+                "rightLeg": {
+                    "rotation": [
+                        -5,
+                        0,
+                        0
+                    ],
+                    "position": [
+                        0,
+                        0,
+                        -1
+                    ]
+                },
+                "leftLeg": {
+                    "rotation": [
+                        7.5,
+                        0,
+                        0
+                    ]
+                },
+                "mace": {
+                    "rotation": [
+                        "108.8816 - math.cos(q.anim_time * 180) * 2 ",
+                        -6.7176,
+                        18.8818
+                    ]
+                },
+                "wast": {
+                    "rotation": [
+                        12.5,
+                        0,
+                        0
+                    ],
+                    "position": [
+                        0,
+                        "-1 + math.cos(q.anim_time * 180) * 0.3",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.finearts_island_dimension.pirate_skeleton.preparing": {
+            "animation_length": 0.5,
+            "bones": {
+                "rightArm": {
+                    "rotation": [
+                        0,
+                        0,
+                        25
+                    ]
+                },
+                "leftArm": {
+                    "rotation": [
+                        "-155 - math.sin(q.anim_time * 360*4) * -1",
+                        0,
+                        0
+                    ]
+                },
+                "mace": {
+                    "rotation": [
+                        15,
+                        0,
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.finearts_island_dimension.pirate_skeleton.hit": {
+            "animation_length": 0.5,
+            "bones": {
+                "rightArm": {
+                    "rotation": [
+                        0,
+                        0,
+                        12.5
+                    ]
+                },
+                "leftArm": {
+                    "rotation": {
+                        "0.0": [
+                            -155,
+                            0,
+                            0
+                        ],
+                        "0.0833": [
+                            -44,
+                            0,
+                            0
+                        ],
+                        "0.5": [
+                            -155,
+                            0,
+                            0
+                        ]
+                    }
+                },
+                "mace": {
+                    "rotation": {
+                        "0.0": [
+                            15,
+                            0,
+                            0
+                        ],
+                        "0.0833": [
+                            32.5,
+                            0,
+                            0
+                        ],
+                        "0.125": [
+                            27.5,
+                            0,
+                            0
+                        ],
+                        "0.1667": [
+                            32.5,
+                            0,
+                            0
+                        ],
+                        "0.2083": [
+                            30,
+                            0,
+                            0
+                        ],
+                        "0.25": [
+                            32.5,
+                            0,
+                            0
+                        ],
+                        "0.5": [
+                            15,
+                            0,
+                            0
+                        ]
+                    },
+                    "position": {
+                        "0.0": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "0.0833": [
+                            0,
+                            -2,
+                            -3
+                        ],
+                        "0.5": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                },
+                "wast": {
+                    "rotation": {
+                        "0.0": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "0.0833": [
+                            37.5,
+                            0,
+                            0
+                        ],
+                        "0.5": [
+                            0,
+                            0,
+                            0
+                        ]
+                    },
+                    "position": {
+                        "0.0": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "0.0833": [
+                            0,
+                            1,
+                            0
+                        ],
+                        "0.125": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

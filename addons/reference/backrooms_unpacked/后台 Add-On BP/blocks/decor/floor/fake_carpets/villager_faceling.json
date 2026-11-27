@@ -1,0 +1,65 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:villager_faceling_carpet",
+            "menu_category": {
+                "category": "none",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true]
+            }
+        },
+
+        "components": {
+            "minecraft:light_dampening": 15,
+            "minecraft:map_color": "#465139",
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": true
+            },
+            "xp_backrooms:villager_faceling_carpet": {},
+            "minecraft:tick": {
+                // This ticks only once when the block is placed/generated for the first time.
+                // Reloading the world/chunk etc. doesn't make it tick again. This is intentional.
+                "looping": false,
+                "interval_range": [1, 1]
+            }
+        },
+
+        "permutations": [
+            // Natural/Printed //
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.2,
+                        "item_specific_speeds": [
+                            {
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_shears')"
+                                },
+                                "destroy_speed": 0.25
+                            }
+                        ]
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:flammable": true
+                }
+            }
+        ]
+    }
+}

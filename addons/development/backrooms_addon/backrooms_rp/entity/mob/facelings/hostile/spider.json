@@ -1,0 +1,72 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:spider_faceling",
+            "materials": {
+                "default": "spider",
+                "phasing": "xp_backrooms_phasing_entity"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/facelings/spider_faceling",
+                "phasing": "textures/xp/backrooms/entity/facelings/phasing/spider"
+            },
+            "geometry": {
+                "default": "geometry.xp_backrooms.spider_faceling"
+            },
+            "animations": {
+                "default_leg_pose": "animation.spider.default_leg_pose",
+                "look_at_target": "animation.spider.look_at_target",
+                "walk": "animation.spider.walk",
+                "move.controller": "controller.animation.spider.move",
+                "phasing.root.0": "controller.animation.xp_backrooms.phasing.0",
+                "phasing.root.1": "controller.animation.xp_backrooms.phasing.1",
+                "phasing.root.2": "controller.animation.xp_backrooms.phasing.2",
+                "phasing.0": "animation.spider_faceling.phasing_1",
+                "phasing.1": "animation.spider_faceling.phasing_2",
+                "phasing.2": "animation.spider_faceling.phasing_3",
+                "leap_rotation.controller": "controller.animation.faceling_spider.leap_rotation",
+                "keep_rotation": "animation.spider_faceling.keep_rotation"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.xp_backrooms_random_phasing_time_0 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_1 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_2 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_0 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_1 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_2 = math.random_integer(1,5);",
+
+                    "v.xp_backrooms_phasing_head = 0;",
+                    "v.xp_backrooms_phasing_body = 0;",
+                    "v.xp_backrooms_phasing_legs = 0;",
+                    "v.xp_backrooms_phasing_arms = 0;",
+
+                    "v.target_body_y_rotation = 0;"
+                ],
+                "animate": [
+                    "move.controller",
+                    "phasing.root.0",
+                    "phasing.root.1",
+                    "phasing.root.2",
+                    "leap_rotation.controller"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.xp_backrooms.faceling",
+                "controller.render.xp_backrooms.faceling.phasing"
+            ],
+            "spawn_egg": {
+                "texture": "xp_backrooms:spider_faceling_spawn_egg"
+            },
+            "sound_effects": {
+                "phasing": "xp_backrooms:faceling.phasing"
+            },
+            "particle_effects": {
+                "phasing.head": "xp_backrooms:faceling.phasing.head.1",
+                "phasing.body": "xp_backrooms:faceling.phasing.z_body",
+                "phasing.limb": "xp_backrooms:faceling.phasing.s_limb"
+            }
+        }
+    }
+}

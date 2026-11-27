@@ -1,0 +1,48 @@
+{
+    "format_version": "1.21.70",
+    "minecraft:block": {
+        "description": {
+            //? The purpose of this block is that stores the *basic* intrinsic information a node has
+            "identifier": "xp_backrooms:node_property",
+            "menu_category": {
+                "category": "none",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.like_bedrock": [true, false],
+                "xp_backrooms:node.type": [
+                    "basic",
+                    "hole",
+                    "large",
+                    "large_open",
+                    "locker",
+                    "office",
+                    "open",
+                    "pillar",
+                    "rare",
+                    "death_base", "death_spawn", "death_exit"
+                ],
+                "xp_backrooms:node.is_lit": [true, false]
+            }
+        },
+        "components": {
+            "minecraft:display_name": "tile.bedrock.name",
+
+            "minecraft:destructible_by_mining": false,
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:loot": "loot_tables/empty.json",
+
+            "tag:xp_backrooms:unwalkable": {},
+
+            "minecraft:light_dampening": 15,
+            "minecraft:selection_box": true,
+            "minecraft:collision_box": true,
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "bedrock"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,107 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:water_junk",
+            "menu_category": {
+                "category": "none",
+                "is_hidden_in_commands": true
+            },
+            "states": {
+                "mythicus_blp:water_junk_placed": [false, true],
+                "mythicus_blp:water_junk_random": {
+                    "values": {
+                        "min": 0,
+                        "max": 3
+                    }
+                }
+            }
+        },
+        "components": {
+            "minecraft:geometry": "geometry.mythicus_blp.ground_overlay",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:water_junk",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:collision_box": false,
+            "minecraft:selection_box": {
+                "origin": [-8, 0, 7],
+                "size": [16, 16, 1]
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.1
+            },
+            "minecraft:loot": "loot_tables/mythicus/blp/blocks/terrain/water_junk.json",
+            "minecraft:light_dampening": 0,
+            "minecraft:transformation": {
+                "rotation": [90, 0, 0]
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 2
+            },
+            "minecraft:map_color": "#6b8c9e",
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "none"
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            },
+            "minecraft:placement_filter": {
+                "conditions": [
+                    {
+                        "allowed_faces": ["up"],
+                        "block_filter": ["water"]
+                    }
+                ]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('mythicus_blp:water_junk_placed') == false"
+            },
+            {
+                "condition": "query.block_state('mythicus_blp:water_junk_placed') == true"
+            },
+            {
+                "condition": "query.block_state('mythicus_blp:water_junk_random') == 0",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('mythicus_blp:water_junk_random') == 1",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('mythicus_blp:water_junk_random') == 2",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('mythicus_blp:water_junk_random') == 3",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, -90, 0]
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_projectile",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": false
+            },
+            "minecraft:projectile": {
+                "isolated_physics": true,
+                "anchor": 1,
+                "gravity": 0.05,
+                "power": 4,
+                "liquid_inertia": 0.99,
+                "offset": [0, -0.1, 0],
+                "should_bounce": true,
+                "stop_on_hurt": true,
+                "uncertainty_base": 1,
+                "uncertainty_multiplier": 0,
+                "multiple_targets": true,
+                "on_hit": {
+                    "impact_damage": {
+                        "damage": 6,
+                        "knockback": true
+                    },
+                    "stick_in_ground": {}
+                }
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "mythicus_wa_do_not_hit",
+                    "mythicus",
+                    "mythicus_blp",
+                    "inanimate"
+                ]
+            },
+            "minecraft:collision_box": {
+                "width": 0.25,
+                "height": 0.25
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            }
+        }
+    }
+}

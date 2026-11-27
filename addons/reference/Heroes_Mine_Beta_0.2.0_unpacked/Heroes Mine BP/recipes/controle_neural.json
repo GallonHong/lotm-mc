@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "octo:controle_neural_receita"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " R ",
+   "ICI",
+   " I "
+  ],
+  "key": {
+   "R": {
+    "item": "minecraft:redstone_torch"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "C": {
+    "item": "minecraft:comparator"
+   }
+  },
+  "unlock": [
+   {
+    "item": "octo:arreio"
+   }
+  ],
+  "result": {
+   "item": "octo:controle_neural"
+  }
+ }
+}

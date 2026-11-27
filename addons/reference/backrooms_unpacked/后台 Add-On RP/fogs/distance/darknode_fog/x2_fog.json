@@ -1,0 +1,19 @@
+{
+    "format_version": "1.20.81",
+    "minecraft:fog_settings": {
+        "description": {
+            "identifier": "xp_backrooms:backrooms_darknode_fog_x2"
+        },
+        "distance": {
+            "air": {
+                "fog_start": 2.0,
+                // fog_end cant' be too low because it limits the entity render
+                // distanace. phasing_overlay is an entity and going below 5 causes it
+                // to very rarely render even if it spawns very closely to the player.
+                "fog_end": 6.0,
+                "fog_color": "#000000",
+                "render_distance_type": "fixed"
+            }
+        }
+    }
+}

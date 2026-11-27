@@ -1,0 +1,107 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:cardboard_box",
+            "menu_category": { "category": "construction" },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true],
+                "xp_backrooms:box.open": [false, true]
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                }
+            }
+        },
+
+        "components": {
+            "minecraft:map_color": "#FFFFFF",
+            "minecraft:geometry": {
+                "identifier": "minecraft:geometry.full_block"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:cardboard_box",
+                    "render_method": "alpha_test"
+                }
+            },
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": true
+            },
+            "minecraft:light_dampening": 15,
+            "tag:minecraft:is_pickaxe_item_destructible": {}
+        },
+
+        "permutations": [
+            // Natural/Printed //
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 0.5
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:movable": {
+                        "movement_type": "popped"
+                    }
+                }
+            },
+            // Open/Closed //
+            {
+                "condition": "query.block_state('xp_backrooms:box.open')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.cardboard_box_open"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:box.open')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.cardboard_box"
+                    }
+                }
+            },
+            // Directional and Placement States //
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 0, 0] }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 270, 0] }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 180, 0] }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": { "rotation": [0, 90, 0] }
+                }
+            }
+        ]
+    }
+}

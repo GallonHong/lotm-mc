@@ -1,0 +1,77 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:faceling_spawner.villager",
+            "menu_category": {
+                "category": "none",
+                "is_hidden_in_commands": true
+            }
+        },
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "minecraft:geometry.full_block"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:faceling_mob_spawner",
+                    "render_method": "alpha_test_single_sided"
+                }
+            },
+            "minecraft:collision_box": true,
+            "minecraft:selection_box": true,
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 5
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 25,
+                "item_specific_speeds": [
+                    {
+                        "destroy_speed": 3.75,
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:wooden_tier')"
+                        }
+                    },
+                    {
+                        "destroy_speed": 1.9,
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:stone_tier')"
+                        }
+                    },
+                    {
+                        "destroy_speed": 1.25,
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:iron_tier')"
+                        }
+                    },
+                    {
+                        "destroy_speed": 0.95,
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:diamond_tier')"
+                        }
+                    },
+                    {
+                        "destroy_speed": 0.85,
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:netherite_tier')"
+                        }
+                    },
+                    {
+                        "destroy_speed": 0.65,
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:golden_tier')"
+                        }
+                    }
+                ]
+            },
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:tick": {
+                "interval_range": [1, 1],
+                "looping": true
+            },
+            "xp_backrooms:faceling_mob_spawner": {}
+        }
+    }
+}

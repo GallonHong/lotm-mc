@@ -1,0 +1,112 @@
+{
+    "format_version": "1.20.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:death_entity",
+            "geometry": {
+                "default": "geometry.xp_backrooms.death_entity"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/death_entity"
+            },
+            "materials": {
+                "default": "xp_backrooms_death_entity",
+                "shadow": "xp_backrooms_death_entity_shadow"
+            },
+
+            "scripts": {
+                "initialize": [
+                    // Saved body yaw rotation value when turning
+                    "v.turning_rotation = 0;",
+                    // Psuedo-random integers to determine which variant of straight/turning animations to play
+                    "v.move_straight_var = 0;",
+                    "v.move_turn_var = 0;",
+
+                    // This has_property() check shouldn't be necessary, but we had some content log errors on realms. See: #1166
+                    "v.difficulty = q.has_property('xp_backrooms:difficulty') ? q.property('xp_backrooms:difficulty') : 0;"
+                ],
+                "pre_animation": [
+                    "v.difficulty = q.has_property('xp_backrooms:difficulty') ? q.property('xp_backrooms:difficulty') : 0;"
+                ],
+                "animate": [
+                    "particles",
+                    {"c.easy.movement": "v.difficulty == 0"},
+                    {"c.hard.movement": "v.difficulty == 1"},
+                    {"c.easy.attack": "v.difficulty == 0"},
+                    {"c.hard.attack": "v.difficulty == 1"}
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "animations": {
+                "a.easy.rotation.south": "animation.xp_backrooms.death_entity.easy.rotation.south",
+                "a.easy.rotation.west": "animation.xp_backrooms.death_entity.easy.rotation.west",
+                "a.easy.rotation.north": "animation.xp_backrooms.death_entity.easy.rotation.north",
+                "a.easy.rotation.east": "animation.xp_backrooms.death_entity.easy.rotation.east",
+                "a.hard.rotation.south": "animation.xp_backrooms.death_entity.hard.rotation.south",
+                "a.hard.rotation.west": "animation.xp_backrooms.death_entity.hard.rotation.west",
+                "a.hard.rotation.north": "animation.xp_backrooms.death_entity.hard.rotation.north",
+                "a.hard.rotation.east": "animation.xp_backrooms.death_entity.hard.rotation.east",
+
+                "c.easy.movement": "controller.animation.xp_backrooms.death_entity.easy.movement",
+                "c.easy.movement.straight": "controller.animation.xp_backrooms.death_entity.easy.movement.straight",
+                "c.hard.movement": "controller.animation.xp_backrooms.death_entity.hard.movement",
+                "c.hard.movement.straight": "controller.animation.xp_backrooms.death_entity.hard.movement.straight",
+
+                "a.easy.straight.normal_1": "animation.xp_backrooms.death_entity.easy.straight.normal_1",
+                "a.easy.straight.normal_2": "animation.xp_backrooms.death_entity.easy.straight.normal_2",
+                "a.easy.straight.phased_1": "animation.xp_backrooms.death_entity.easy.straight.phased_1",
+                "a.easy.straight.phased_2": "animation.xp_backrooms.death_entity.easy.straight.phased_2",
+                "a.hard.straight.normal_1": "animation.xp_backrooms.death_entity.hard.straight.normal_1",
+                "a.hard.straight.normal_2": "animation.xp_backrooms.death_entity.hard.straight.normal_2",
+                "a.hard.straight.phased_1": "animation.xp_backrooms.death_entity.hard.straight.phased_1",
+                "a.hard.straight.phased_2": "animation.xp_backrooms.death_entity.hard.straight.phased_2",
+
+                "a.easy.left.normal_1": "animation.xp_backrooms.death_entity.easy.left.normal_1",
+                "a.easy.left.normal_2": "animation.xp_backrooms.death_entity.easy.left.normal_2",
+                "a.easy.left.phased": "animation.xp_backrooms.death_entity.easy.left.phased",
+                "a.hard.left.normal_1": "animation.xp_backrooms.death_entity.hard.left.normal_1",
+                "a.hard.left.normal_2": "animation.xp_backrooms.death_entity.hard.left.normal_2",
+                "a.hard.left.phased": "animation.xp_backrooms.death_entity.hard.left.phased",
+
+                "a.easy.right.normal_1": "animation.xp_backrooms.death_entity.easy.right.normal_1",
+                "a.easy.right.normal_2": "animation.xp_backrooms.death_entity.easy.right.normal_2",
+                "a.easy.right.phased": "animation.xp_backrooms.death_entity.easy.right.phased",
+                "a.hard.right.normal_1": "animation.xp_backrooms.death_entity.hard.right.normal_1",
+                "a.hard.right.normal_2": "animation.xp_backrooms.death_entity.hard.right.normal_2",
+                "a.hard.right.phased": "animation.xp_backrooms.death_entity.hard.right.phased",
+
+                "a.kill": "animation.xp_backrooms.death_entity.kill",
+
+                "c.easy.attack": "controller.animation.xp_backrooms.death_entity.easy.attack",
+                "c.hard.attack": "controller.animation.xp_backrooms.death_entity.hard.attack",
+
+                "a.easy.attack": "animation.xp_backrooms.death_entity.easy.attack",
+                "a.hard.attack": "animation.xp_backrooms.death_entity.hard.attack",
+
+                "particles": "animation.xp_backrooms.death_entity.particles"
+            },
+
+            "sound_effects": {
+                "scream": "xp_backrooms:death_entity.scream",
+                "footsteps": "xp_backrooms:death_entity.footsteps",
+                "move.straight": "xp_backrooms:death_entity.move.straight",
+                "move.turn": "xp_backrooms:death_entity.move.turn"
+            },
+
+            "particle_effects": {
+                "smoke_plooms": "xp_backrooms:death_entity.smoke_plooms",
+                "hand_impact.bits": "xp_backrooms:death_entity.hand_impact.bits",
+                "hand_impact.smoke": "xp_backrooms:death_entity.hand_impact.smoke",
+                "chest_drag": "xp_backrooms:death_entity.chest_drag",
+                "glowpix_hand": "xp_backrooms:glowpix_hand",
+                "glowpix_hand2": "xp_backrooms:glowpix_hand2"
+            },
+
+            "render_controllers": [
+                {
+                    "controller.render.xp_backrooms.death_entity": "q.property('xp_backrooms:is_setup')"
+                }
+            ]
+        }
+    }
+}

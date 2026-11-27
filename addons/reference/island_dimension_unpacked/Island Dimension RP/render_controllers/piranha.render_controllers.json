@@ -1,0 +1,25 @@
+
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.finearts_island_dimension.piranha": {
+      "arrays": {
+        "textures": {
+          "Array.estates": [
+            "Texture.default",
+            "Texture.angry"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "query.has_target ? Array.estates[1] : Array.estates[0]"
+      ]
+    }
+  }
+}

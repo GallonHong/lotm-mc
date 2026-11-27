@@ -1,0 +1,79 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_goop",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "component_groups": {
+            "mythicus_blp:instant_despawn": {
+                "minecraft:instant_despawn": {
+                    "remove_child_entities": false
+                }
+            }
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:collision_box": {
+                "width": 1,
+                "height": 0.2
+            },
+            "minecraft:type_family": {
+                "family": [
+                  "mythicus_wa_do_not_hit",
+                  "mythicus",
+                  "mythicus_blp",
+                  "inanimate"
+                ]
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:timer": {
+                "time": 30,
+                "time_down_event": {
+                    "event": "mythicus_blp:despawn"
+                }
+            },
+            "minecraft:area_attack": {
+                "damage_range": 0.5,
+                "damage_per_tick": 1,
+                "damage_cooldown": 1,
+                "cause": "entity_attack",
+                "entity_filter": [
+                    {
+                        "all_of": [
+                            {
+                                "test": "is_family",
+                                "subject": "other",
+                                "value": "player"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            }
+        },
+        "events": {
+            "mythicus_blp:despawn": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:instant_despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

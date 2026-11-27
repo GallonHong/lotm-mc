@@ -1,0 +1,1 @@
+scoreboard objectives add m16a1 dummy m16a1

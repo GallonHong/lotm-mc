@@ -1,0 +1,67 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:villager_faceling",
+            "materials": {
+                "default": "villager_v2",
+                "phasing": "xp_backrooms_phasing_entity"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/facelings/villager_faceling",
+                "phasing": "textures/xp/backrooms/entity/facelings/phasing/villager"
+            },
+            "geometry": {
+                "default": "geometry.xp_backrooms.villager_faceling"
+            },
+            "animations": {
+                "look_at_target": "animation.common.look_at_target",
+                "walk": "animation.villager.move",
+                "phasing.root.0": "controller.animation.xp_backrooms.phasing.0",
+                "phasing.root.1": "controller.animation.xp_backrooms.phasing.1",
+                "phasing.root.2": "controller.animation.xp_backrooms.phasing.2",
+                "phasing.0": "animation.villager_faceling.phasing_1",
+                "phasing.1": "animation.villager_faceling.phasing_2",
+                "phasing.2": "animation.villager_faceling.phasing_3"
+            },
+            "scripts": {
+                "scale": "0.9375",
+                "initialize": [
+                    "v.xp_backrooms_random_phasing_time_0 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_1 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_time_2 = q.life_time;",
+                    "v.xp_backrooms_random_phasing_0 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_1 = math.random_integer(1,5);",
+                    "v.xp_backrooms_random_phasing_2 = math.random_integer(1,5);",
+
+                    "v.xp_backrooms_phasing_head = 0;",
+                    "v.xp_backrooms_phasing_body = 0;",
+                    "v.xp_backrooms_phasing_legs = 0;",
+                    "v.xp_backrooms_phasing_arms = 0;"
+                ],
+                "animate": [
+                    { "walk": "q.modified_move_speed" },
+                    "look_at_target",
+                    "phasing.root.0",
+                    "phasing.root.1",
+                    "phasing.root.2"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.xp_backrooms.faceling",
+                "controller.render.xp_backrooms.faceling.phasing"
+            ],
+            "spawn_egg": {
+                "texture": "xp_backrooms:villager_faceling_spawn_egg"
+            },
+            "sound_effects": {
+                "phasing": "xp_backrooms:faceling.phasing"
+            },
+            "particle_effects": {
+                "phasing.head": "xp_backrooms:faceling.phasing.v_head",
+                "phasing.body": "xp_backrooms:faceling.phasing.v_body",
+                "phasing.limb": "xp_backrooms:faceling.phasing.z_limb"
+            }
+        }
+    }
+}

@@ -1,0 +1,468 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:deep_sea_turtle",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                "mythicus_blp:is_crab_form": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "mythicus_blp:turtle_swim": {
+                "minecraft:underwater_movement": {
+                    "value": 0.25
+                },
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": true,
+                    "can_walk": false,
+                    "can_breach": false,
+                    "can_sink": false
+                },
+                "minecraft:behavior.random_swim": {
+                    "priority": 5,
+                    "speed_multiplier": 0.9,
+                    "xz_dist": 14,
+                    "y_dist": 4,
+                    "interval": 4,
+                    "avoid_surface": true
+                },
+                "minecraft:behavior.swim_wander": {
+                    "priority": 6,
+                    "interval": 1.0,
+                    "speed_multiplier": 0.9,
+                    "look_ahead": 3,
+                    "wander_time": 3
+                }
+            },
+            "mythicus_blp:turtle_state": {
+                "minecraft:movement": {
+                    "value": 0.1
+                },
+                "minecraft:movement.amphibious": {
+                    "max_turn": 5.0
+                },
+                "minecraft:water_movement": {
+                    "drag_factor": 0.9
+                },
+                "minecraft:behavior.nearest_attackable_target": {
+                    "priority": 2,
+                    "must_see": true,
+                    "reselect_targets": true,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "mythicus_blp:perfumed"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "mythicus_blp:in_submarine"
+                                    }
+                                ]
+                            },
+                            "max_dist": 10
+                        }
+                    ]
+                },
+                "minecraft:behavior.tempt": {
+                    "priority": 3,
+                    "speed_multiplier": 1.1,
+                    "can_tempt_vertically": true,
+                    "items": ["seagrass"]
+                },
+                "minecraft:behavior.move_to_water": {
+                    "priority": 4,
+                    "search_range": 16,
+                    "search_height": 5,
+                    "goal_radius": 1.5
+                }
+            },
+            "mythicus_blp:crab_state": {
+                "minecraft:movement": {
+                    "value": 0.28
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.1
+                },
+                "minecraft:movement.generic": {},
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": false,
+                    "can_walk": true,
+                    "can_sink": true
+                },
+                "minecraft:attack": {
+                    "damage": 4
+                },
+                "minecraft:behavior.nearest_attackable_target": {
+                    "priority": 2,
+                    "must_see": true,
+                    "reselect_targets": true,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "any_of": [
+                                    {
+                                        "all_of": [
+                                            {
+                                                "test": "is_family",
+                                                "subject": "other",
+                                                "value": "player"
+                                            },
+                                            {
+                                                "test": "has_tag",
+                                                "subject": "other",
+                                                "operator": "not",
+                                                "value": "mythicus_blp:perfumed"
+                                            },
+                                            {
+                                                "test": "has_tag",
+                                                "subject": "other",
+                                                "operator": "not",
+                                                "value": "mythicus_blp:in_submarine"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            "max_dist": 20
+                        }
+                    ]
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 3,
+                    "speed_multiplier": 2.5,
+                    "track_target": true
+                },
+                "minecraft:on_target_escape": {
+                    "event": "mythicus_blp:start_crab_to_turtle",
+                    "target": "self"
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 7,
+                    "speed_multiplier": 1.0
+                },
+                "minecraft:behavior.random_look_around": {
+                    "priority": 9
+                }
+            },
+            "mythicus_blp:turtle_to_crab": {
+                "minecraft:movement": {
+                    "value": 0.0
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.08
+                },
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": false,
+                    "can_walk": true,
+                    "can_sink": true
+                },
+                "minecraft:timer": {
+                    "looping": false,
+                    "time": 3.0,
+                    "time_down_event": {
+                        "event": "mythicus_blp:finish_turtle_to_crab"
+                    }
+                }
+            },
+            "mythicus_blp:crab_to_turtle": {
+                "minecraft:movement": {
+                    "value": 0.0
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.08
+                },
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": false,
+                    "can_walk": true,
+                    "can_sink": true
+                },
+                "minecraft:timer": {
+                    "looping": false,
+                    "time": 1.5,
+                    "time_down_event": {
+                        "event": "mythicus_blp:finish_crab_to_turtle"
+                    }
+                }
+            },
+            "mythicus_blp:surface_sink": {
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": true,
+                    "can_walk": false,
+                    "can_breach": false,
+                    "can_sink": true
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.35
+                },
+                "minecraft:behavior.random_swim": {
+                    "priority": 4,
+                    "speed_multiplier": 1.0,
+                    "xz_dist": 6,
+                    "y_dist": 0,
+                    "interval": 20,
+                    "avoid_surface": true
+                },
+                "minecraft:behavior.swim_wander": {
+                    "priority": 5,
+                    "interval": 1.0,
+                    "speed_multiplier": 0.45,
+                    "look_ahead": 2,
+                    "wander_time": 2
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": ["mythicus_blp_mob", "monster"]
+            },
+            "minecraft:on_target_acquired": {
+                "event": "mythicus_blp:start_turtle_to_crab",
+                "filters": {
+                    "all_of": [
+                        {
+                            "test": "bool_property",
+                            "domain": "mythicus_blp:is_crab_form",
+                            "value": false
+                        },
+                        {
+                            "any_of": [
+                                { "test": "is_family", "subject": "target", "operator": "not", "value": "player" },
+                                {
+                                    "all_of": [
+                                        { "test": "has_tag", "subject": "target", "operator": "not", "value": "mythicus_blp:perfumed" },
+                                        { "test": "has_tag", "subject": "target", "operator": "not", "value": "mythicus_blp:in_submarine" }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "minecraft:spawn_egg_interaction": {},
+            "minecraft:offspring": {},
+            "minecraft:is_hidden_when_invisible": {},
+            "minecraft:breathable": {
+                "total_supply": 15,
+                "suffocate_time": 0,
+                "breathes_water": true,
+                "breathes_air": true,
+                "generates_bubbles": false
+            },
+            "minecraft:nameable": {},
+            "minecraft:health": {
+                "value": 45
+            },
+            "minecraft:damage_sensor": {
+                "triggers": {
+                    "cause": "lightning",
+                    "deals_damage": "yes",
+                    "damage_multiplier": 2000.0
+                }
+            },
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "cause": "lava",
+                        "damage_per_tick": 4
+                    }
+                ]
+            },
+            "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 1.3,
+			"height": 0.7,
+			"pivot": [0, 0.35, 0]
+		}
+	]
+},
+            "minecraft:jump.static": {},
+            "minecraft:physics": {
+                "has_gravity": true,
+                "has_collision": true,
+                "push_towards_closest_space": true
+            },
+            "minecraft:pushable_by_entity": {},
+            "minecraft:pushable_by_block": {},
+            "minecraft:home": {},
+            "minecraft:follow_range": {
+                "value": 1024
+            },
+            "minecraft:despawn": {
+                "despawn_from_distance": {}
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/mythicus/blp/entities/creatures/deep_sea/deep_sea_turtle.json"
+            },
+            "minecraft:experience_reward": {
+                "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0"
+            },
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 1,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "any_of": [
+                                { "test": "is_family", "subject": "other", "operator": "not", "value": "player" },
+                                {
+                                    "all_of": [
+                                        { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:perfumed" },
+                                        { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:in_submarine" }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "minecraft:behavior.look_at_player": {
+                "priority": 8,
+                "look_distance": 6.0,
+                "probability": 0.02
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": ["mythicus_blp:turtle_state", "mythicus_blp:turtle_swim"]
+                }
+            },
+            "mythicus_blp:start_turtle_to_crab": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:turtle_state", "mythicus_blp:turtle_swim", "mythicus_blp:surface_sink", "mythicus_blp:crab_to_turtle"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:turtle_to_crab"]
+                },
+                "set_property": {
+                    "mythicus_blp:is_crab_form": true
+                }
+            },
+            "mythicus_blp:finish_turtle_to_crab": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:turtle_to_crab"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:crab_state"]
+                }
+            },
+            "mythicus_blp:start_crab_to_turtle": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "mythicus_blp:is_crab_form",
+                            "value": true
+                        },
+                        "remove": {
+                            "component_groups": ["mythicus_blp:crab_state"]
+                        },
+                        "add": {
+                            "component_groups": ["mythicus_blp:crab_to_turtle"]
+                        }
+                    }
+                ]
+            },
+            "mythicus_blp:start_surface_sink": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:turtle_swim"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:surface_sink"]
+                }
+            },
+            "mythicus_blp:stop_surface_sink": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "mythicus_blp:is_crab_form",
+                            "value": false
+                        },
+                        "remove": {
+                            "component_groups": ["mythicus_blp:surface_sink"]
+                        },
+                        "add": {
+                            "component_groups": ["mythicus_blp:turtle_swim"]
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "mythicus_blp:is_crab_form",
+                            "value": true
+                        },
+                        "remove": {
+                            "component_groups": ["mythicus_blp:surface_sink"]
+                        }
+                    }
+                ]
+            },
+            "mythicus_blp:finish_crab_to_turtle": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "has_target",
+                            "value": false
+                        },
+                        "remove": {
+                            "component_groups": ["mythicus_blp:crab_to_turtle"]
+                        },
+                        "add": {
+                            "component_groups": ["mythicus_blp:turtle_state", "mythicus_blp:turtle_swim"]
+                        },
+                        "set_property": {
+                            "mythicus_blp:is_crab_form": false
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "has_target",
+                            "value": true
+                        },
+                        "remove": {
+                            "component_groups": ["mythicus_blp:crab_to_turtle"]
+                        },
+                        "add": {
+                            "component_groups": ["mythicus_blp:crab_state"]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "format_version": "1.21.10",
+    "minecraft:item": {
+        "description": {
+            "identifier": "xp_backrooms:phased_raw_chicken"
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": { "default": "xp_backrooms:phased_raw_chicken" }
+            },
+            "minecraft:use_animation": "eat",
+
+            "minecraft:custom_components": [
+                "xp_backrooms:consumable.phased_item",
+                "xp_backrooms:consumable.food_poisoning"
+            ],
+
+            "minecraft:food": {
+                "can_always_eat": false,
+                "nutrition": 2,
+                "saturation_modifier": 4
+            },
+            "minecraft:use_modifiers": {
+                "movement_modifier": 0.35,
+                "use_duration": 1.6
+            }
+        }
+    }
+}

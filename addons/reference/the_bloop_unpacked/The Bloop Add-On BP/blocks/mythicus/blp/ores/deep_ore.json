@@ -1,0 +1,39 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:deep_ore",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:light_dampening": 15,
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:deep_ore",
+                    "render_method": "opaque",
+                    "ambient_occlusion": 1.0,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:loot": "loot_tables/mythicus/blp/blocks/ores/deep_ore.json",
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 9999,
+                "item_specific_speeds": [
+                    {
+                        "item": {
+                            "tags": "q.all_tags('mythicus_blp:anchor')"
+                        },
+                        "destroy_speed": 3.5
+                    }
+                ]
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 300
+            },
+            "minecraft:map_color": "#C3BFBF"
+        }
+    }
+}

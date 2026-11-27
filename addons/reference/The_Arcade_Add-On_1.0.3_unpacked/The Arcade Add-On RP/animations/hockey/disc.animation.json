@@ -1,0 +1,127 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.hockey.disc_fall_blue": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.6,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.12": {
+							"post": [0, 0, -45],
+							"lerp_mode": "catmullrom"
+						},
+						"0.28": {
+							"post": [0, 0, -35],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": {
+							"post": [0, 0, 22.17],
+							"lerp_mode": "catmullrom"
+						},
+						"0.6": [0, 0, 0]
+					},
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.12": {
+							"post": [-3, -2, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2": {
+							"post": [-9, -6.44, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.28": {
+							"post": [-15, -16, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": {
+							"post": [-18, -11, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.52": [-21, -16, 0]
+					},
+					"scale": {
+						"0.52": [1, 1, 1],
+						"0.56": [1.3, 1.3, 1.3],
+						"0.6": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.hockey.disc_fall_red": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.6,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.12": {
+							"post": [0, 0, 45],
+							"lerp_mode": "catmullrom"
+						},
+						"0.28": {
+							"post": [0, 0, 35],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": {
+							"post": [0, 0, -22.17],
+							"lerp_mode": "catmullrom"
+						},
+						"0.6": [0, 0, 0]
+					},
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.12": {
+							"post": [3, -2, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2": {
+							"post": [9, -6.44, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.28": {
+							"post": [15, -16, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": {
+							"post": [18, -11, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.52": [21, -16, 0]
+					},
+					"scale": {
+						"0.52": [1, 1, 1],
+						"0.56": [1.3, 1.3, 1.3],
+						"0.6": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.hockey.return": {
+			"animation_length": 1.5,
+			"bones": {
+				"root": {
+					"scale": {
+						"0.0": [0, 0, 0],
+						"0.1": ["1.5 + math.sin(q.anim_time*1080) /2", "1.5 + math.sin(q.anim_time*1080) /2", "1.5 + math.sin(q.anim_time*1080) /2"],
+						"1.5": [1, 1, 1]
+					}
+				}
+			}
+		}
+	}
+}

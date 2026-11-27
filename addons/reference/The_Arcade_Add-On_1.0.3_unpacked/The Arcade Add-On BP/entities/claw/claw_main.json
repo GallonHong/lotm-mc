@@ -1,0 +1,38 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:claw_main",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "vol_arcade:state": { "type": "int", "range": [0, 5], "default": 0, "client_sync": true },
+        "vol_arcade:claw_x": { "type": "float", "range": [-32.0, 32.0], "default": -14.0, "client_sync": true },
+        "vol_arcade:claw_z": { "type": "float", "range": [-32.0, 32.0], "default": -15.5, "client_sync": true },
+        "vol_arcade:extend": { "type": "bool", "default": false, "client_sync": true },
+        "vol_arcade:joy_x": { "type": "float", "range": [-1.0, 1.0], "default": 0.0, "client_sync": true },
+        "vol_arcade:joy_z": { "type": "float", "range": [-1.0, 1.0], "default": 0.0, "client_sync": true },
+        "vol_arcade:holding": { "type": "bool", "default": false, "client_sync": true },
+        "vol_arcade:grip": { "type": "bool", "default": false, "client_sync": true },
+        "vol_arcade:carry_pose": { "type": "int", "range": [0, 10], "default": 0, "client_sync": true },
+        "vol_arcade:carry_kind": { "type": "int", "range": [0, 9], "default": 0, "client_sync": true },
+        "vol_arcade:carry_scale": { "type": "float", "range": [0.0, 4.0], "default": 0.5, "client_sync": true },
+        "vol_arcade:carry_hang": { "type": "float", "range": [-16.0, 16.0], "default": 2.0, "client_sync": true },
+        "vol_arcade:dispense": { "type": "bool", "default": false, "client_sync": true },
+        "vol_arcade:hook_dy": { "type": "float", "range": [-16.0, 16.0], "default": 0.0, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:damage_sensor": { "triggers": [{ "deals_damage": "no" }] },
+      "minecraft:type_family": { "family": ["inv"] },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [{ "height": 4.0, "width": 3.5, "pivot": [0.0, 2.0, 0.0] }]
+      },
+      "minecraft:collision_box": { "width": 0.0, "height": 0.0 },
+      "minecraft:health": { "value": 100, "max": 100 },
+      "minecraft:physics": { "has_collision": false, "has_gravity": false },
+      "minecraft:knockback_resistance": { "value": 1 }
+    }
+  }
+}

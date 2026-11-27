@@ -1,0 +1,42 @@
+{
+    "format_version": "1.21.70",
+    "minecraft:block": {
+        "description": {
+            //? This block stores the particular index of a node in a form of hex stored in two separate block states
+            "identifier": "xp_backrooms:node_index_property",
+            "menu_category": {
+                "category": "none",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:node.index_bit.0.is_empty": [ false, true ],
+                "xp_backrooms:node.index_bit.0.value": [
+                    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"
+                ],
+                "xp_backrooms:node.index_bit.1.is_empty": [ false, true ],
+                "xp_backrooms:node.index_bit.1.value": [
+                    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"
+                ]
+            }
+        },
+        "components": {
+            "minecraft:display_name": "tile.bedrock.name",
+
+            "minecraft:destructible_by_mining": false,
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:loot": "loot_tables/empty.json",
+
+            "tag:xp_backrooms:unwalkable": {},
+
+            "minecraft:light_dampening": 15,
+            "minecraft:selection_box": true,
+            "minecraft:collision_box": true,
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "bedrock"
+                }
+            }
+        }
+    }
+}

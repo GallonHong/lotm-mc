@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "mythicus_blp:start_village"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "mythicus_blp/village/road_start",
+                    "processors": "mythicus_blp:village_loot"
+                },
+                "weight": 100
+            }
+        ]
+    }
+}

@@ -1,0 +1,57 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.aranha.corda": {
+   "geometry": "Geometry.aranha_corda",
+   "materials": [
+    {
+     "*": "Material.aranha"
+    }
+   ],
+   "textures": [
+    "Texture.aranha_corda"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.aranha.corda_fp": {
+   "geometry": "Geometry.aranha_corda_fp",
+   "materials": [
+    {
+     "*": "Material.aranha"
+    }
+   ],
+   "textures": [
+    "Texture.aranha_corda"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.aranha.asas": {
+   "geometry": "Geometry.asas",
+   "materials": [
+    {
+     "*": "Material.asas"
+    }
+   ],
+   "textures": [
+    "Texture.asas"
+   ]
+  },
+  "controller.render.aranha.teia_fade": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1,
+    "a": "v.ar_alpha"
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+scoreboard objectives add mk23 dummy mk23

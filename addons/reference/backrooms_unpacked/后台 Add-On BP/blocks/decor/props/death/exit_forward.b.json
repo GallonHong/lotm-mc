@@ -1,0 +1,167 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "xp_backrooms:exit_sign.forward",
+      "menu_category": {
+        "category": "construction",
+        "is_hidden_in_commands": false
+      },
+      "states": {
+        "xp_backrooms:block.naturally_placed": [
+          false,
+          true
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "y_rotation_offset": 180,
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:map_color": "#cdc590",
+      "minecraft:geometry": "geometry.xp_backrooms.exit_sign.ceiling",
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 4,
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "xp_backrooms:empty_block",
+          "render_method": "blend"
+        }
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:item_visual": {
+        "geometry": "geometry.xp_backrooms.exit_sign.ceiling",
+        "material_instances": {
+          "*": {
+            "texture": "xp_backrooms:exit_sign.ceiling.forward",
+            "render_method": "alpha_test"
+          }
+        }
+      },
+      "minecraft:destruction_particles": {
+        "texture": "xp_backrooms:exit_sign.ceiling.forward"
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -1
+        ],
+        "size": [
+          16,
+          16,
+          2
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -1
+        ],
+        "size": [
+          16,
+          16,
+          2
+        ]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "down"
+            ]
+          }
+        ]
+      },
+      "xp_backrooms:exit_sign": {
+      },
+      "tag:minecraft:is_pickaxe_item_destructible": {
+      },
+      "tag:xp_backrooms:cancel_torch": {
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('xp_backrooms:block.naturally_placed')",
+        "components": {
+          "minecraft:destructible_by_mining": false,
+          "minecraft:destructible_by_explosion": false,
+          "minecraft:loot": "loot_tables/empty.json",
+          "minecraft:movable": {
+            "movement_type": "immovable"
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('xp_backrooms:block.naturally_placed')",
+        "components": {
+          "minecraft:destructible_by_mining": {
+            "seconds_to_destroy": 1
+          },
+          "minecraft:destructible_by_explosion": {
+            "explosion_resistance": 3
+          },
+          "minecraft:movable": {
+            "movement_type": "popped"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

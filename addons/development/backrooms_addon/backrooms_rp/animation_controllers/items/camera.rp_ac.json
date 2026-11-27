@@ -1,0 +1,55 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.camera.take_picture": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "take_picture.fp": "v.xp_backrooms_use_camera && c.is_first_person"
+                        },
+                        {
+                            "take_picture.tp": "v.xp_backrooms_use_camera && !c.is_first_person"
+                        }
+                    ],
+                    "blend_transition": 0.1
+                },
+                "take_picture.fp": {
+                    "animations": ["take_picture.fp"],
+                    "transitions": [{ "default": "q.all_animations_finished" }],
+                    "blend_transition": 0.1
+                },
+                "take_picture.tp": {
+                    "animations": ["take_picture.tp"],
+                    "transitions": [{ "default": "q.all_animations_finished" }],
+                    "blend_transition": 0.1
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.camera.take_picture.flash": {
+            "states": {
+                "default": {
+                    "on_entry": ["v.is_flashing = false;"],
+                    "transitions": [
+                        { "take_picture": "v.xp_backrooms_use_camera" }
+                    ]
+                },
+                "take_picture": {
+                    "on_entry": ["v.set_true_at = q.life_time+0.35;"],
+                    "transitions": [
+                        { "set_true": "q.life_time >= v.set_true_at" }
+                    ]
+                },
+                "set_true": {
+                    "on_entry": [
+                        "v.is_flashing = true;",
+                        "v.set_false_at = q.life_time+0.15;"
+                    ],
+                    "transitions": [
+                        { "default": "q.life_time >= v.set_false_at" }
+                    ]
+                }
+            }
+        }
+    }
+}

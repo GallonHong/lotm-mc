@@ -1,0 +1,19 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:block": {
+    "description": {
+      "identifier": "vol_arcade:arcade_exit"
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": { "texture": "arcade_block8", "render_method": "alpha_test" }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:light_emission": 15,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0.6 },
+      "vol_arcade:arcade_exit": {}
+    }
+  }
+}

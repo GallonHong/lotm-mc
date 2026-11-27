@@ -1,0 +1,1 @@
+clear @s[scores={at4=0}] vep:javelin_rocket 0 1

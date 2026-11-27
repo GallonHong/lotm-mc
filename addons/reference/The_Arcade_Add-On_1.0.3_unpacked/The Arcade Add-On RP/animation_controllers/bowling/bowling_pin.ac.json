@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.bowling.pin": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            { "nudge": "query.property('vol_arcade:fall') == 7" },
+            { "fall": "query.property('vol_arcade:fall') >= 1" }
+          ]
+        },
+        "nudge": {
+          "animations": ["nudge"],
+          "transitions": [{ "init": "query.property('vol_arcade:fall') == 0" }]
+        },
+        "fall": {
+          "transitions": [
+            { "weak_middle": "query.property('vol_arcade:fall') == 1" },
+            { "weak_left": "query.property('vol_arcade:fall') == 2" },
+            { "weak_right": "query.property('vol_arcade:fall') == 3" },
+            { "strong_middle": "query.property('vol_arcade:fall') == 4" },
+            { "strong_left": "query.property('vol_arcade:fall') == 5" },
+            { "strong_right": "query.property('vol_arcade:fall') == 6" }
+          ]
+        },
+        "weak_middle": { "animations": ["fall"] },
+        "weak_left": { "animations": ["fall", "spin_left.weak"] },
+        "weak_right": { "animations": ["fall", "spin_right.weak"] },
+        "strong_middle": { "animations": ["fall", "fly"] },
+        "strong_left": { "animations": ["fall", "fly", "spin_left"] },
+        "strong_right": { "animations": ["fall", "fly", "spin_right"] }
+      }
+    }
+  }
+}

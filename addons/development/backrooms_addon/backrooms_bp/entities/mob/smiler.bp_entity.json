@@ -1,0 +1,521 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:smiler",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                //* Returns true when a player is killed by this entity
+                "xp_backrooms:is_doing_takedown": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+
+                "xp_backrooms:has_spawned": {
+                    "type": "bool",
+                    "client_sync": true,
+                    "default": false
+                },
+                "xp_backrooms:fade": {
+                    "type": "bool",
+                    "client_sync": true,
+                    "default": false
+                },
+
+                "xp_backrooms:has_target": { "type": "bool", "default": false },
+
+                "xp_backrooms:player_see_spider_trigger": {
+                    // Scripting sets it to 1 if any player sees the entity as spider.
+                    "type": "bool",
+                    "default": false
+                }
+            },
+            "animations": {
+                "idle_sounds": "controller.animation.xp_backrooms.smiler.idle_sounds",
+                "has_target": "controller.animation.xp_backrooms.smiler.has_target",
+                "match_player_perception": "controller.animation.xp_backrooms.smiler.match_player_perception"
+            },
+            "scripts": {
+                "animate": [
+                    "idle_sounds",
+                    "has_target",
+                    "match_player_perception"
+                ]
+            }
+        },
+
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:attack": { "damage": 0 },
+            "minecraft:health": { "value": 160, "max": 160 },
+            "minecraft:spell_effects": {
+                "add_effects": [
+                    // This fixes the bug of having min health allowing one initial hit
+                    {
+                        "effect": "instant_damage",
+                        "duration": 1,
+                        "amplifier": 0,
+                        "visible": false
+                    },
+                    {
+                        // Entity is rendered when invisible. This effect is
+                        // added to make the shadow invisible.
+                        "visible": false,
+                        "effect": "invisibility",
+                        "duration": "infinite"
+                    }
+                ]
+            },
+            "minecraft:renders_when_invisible": {},
+            "minecraft:type_family": {
+                "family": [
+                    "smiler",
+                    "backroomsMonster",
+                    "monster",
+                    "mob",
+                    "xp_backrooms:boat_breaking"
+                ]
+            },
+            "minecraft:experience_reward": {
+                "on_death": "query.last_hit_by_player ? 5 + math.Random(2, 4) : 0"
+            },
+
+            "minecraft:damage_sensor": {
+                "triggers": {
+                    "cause": "all",
+                    "deals_damage": "yes"
+                }
+            },
+            "minecraft:fire_immune": {},
+            // "minecraft:knockback_resistance": { "value": 1 },
+            
+
+            "minecraft:follow_range": { "value": 64 },
+            "minecraft:environment_sensor": {
+                "triggers": [
+                    {
+                        "event": "xp_backrooms:fade",
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "light_level",
+                                    "operator": ">",
+                                    "value": 4
+                                },
+                                {
+                                    "test": "bool_property",
+                                    "domain": "xp_backrooms:has_spawned",
+                                    "value": true
+                                },
+                                {
+                                    "test": "bool_property",
+                                    "domain": "xp_backrooms:fade",
+                                    "value": false
+                                },
+                                // Do not despawn if doing takedown
+                                {
+                                    "test": "bool_property",
+                                    "domain": "xp_backrooms:is_doing_takedown",
+                                    "value": false
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+
+            // Entity Core //
+            "minecraft:variant": {
+                // See "xp_backrooms:spawned_naturally" and "xp_backrooms:spawned_by_player"
+                // component groups.
+                "value": 0
+            },
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": {}
+        },
+
+        "component_groups": {
+            "xp_backrooms:spawn_fade": {
+                "minecraft:timer": {
+                    "time": 1,
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "xp_backrooms:remove_spawn_fade",
+                        "target": "self"
+                    }
+                }
+            },
+            "xp_backrooms:fade": {
+                "minecraft:timer": {
+                    "time": 2.5,
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "xp_backrooms:check_before_fading",
+                        "target": "self"
+                    }
+                }
+            },
+            "xp_backrooms:general": {
+                //  Attributes and Statistics //
+                "minecraft:movement": { "value": 0.2 },
+
+                // Movement and Navigation //
+                "minecraft:jump.static": {},
+                "minecraft:can_climb": {},
+                "minecraft:navigation.walk": {
+                    "avoid_water": true,
+                    "can_walk": true,
+                    "can_break_doors": true,
+                    "can_pass_doors": true,
+                    "blocks_to_avoid": [
+                        {
+                            "name": "xp_backrooms:lobby_ceiling_light",
+                            "states": {
+                                "xp_backrooms:light.is_lit": true
+                            }
+                        },
+                        {
+                            "name": "xp_backrooms:lobby_ceiling_light_no_flicker",
+                            "states": {
+                                "xp_backrooms:light.is_lit": true
+                            }
+                        },
+                        {
+                            "name": "xp_backrooms:office_ceiling_light",
+                            "states": {
+                                "xp_backrooms:light.is_lit": true
+                            }
+                        },
+                        "minecraft:beacon",
+                        "minecraft:fire",
+                        "minecraft:soul_fire",
+                        "minecraft:glowstone",
+                        "minecraft:lava",
+                        "minecraft:lava_cauldron",
+                        "minecraft:shroomlight",
+                        "minecraft:lantern",
+                        "minecraft:soul_lantern",
+                        "minecraft:redstone_lamp",
+                        "minecraft:torch",
+                        "minecraft:soul_torch",
+                        "minecraft:sea_lantern",
+                        "minecraft:campfire",
+                        "minecraft:soul_campfire",
+                        {
+                            "tags": "query.any_tag('xp_backrooms:unwalkable')"
+                        }
+                    ]
+                },
+                "minecraft:movement.basic": {},
+
+                "minecraft:behavior.float": { "priority": 0 },
+
+                // General Action Behaviours //
+                "minecraft:behavior.hurt_by_target": { "priority": 2 },
+
+                "minecraft:behavior.nearest_attackable_target": {
+                    "priority": 1,
+                    "must_see": false,
+                    "set_persistent": true,
+                    "reselect_targets": false,
+                    "target_sneak_visibility_multiplier": 0.8,
+                    "within_radius": 64,
+                    "must_reach": false,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.custom"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.in_locker"
+                                    }
+                                ]
+                            },
+                            "max_dist": 64,
+                            "reevaluate_description": false,
+                            "sprint_speed_multiplier": 1
+                        }
+                    ]
+                },
+
+                "minecraft:behavior.melee_attack": {
+                    "priority": 4,
+                    "speed_multiplier": 1.25,
+                    "track_target": false,
+                    "reach_multiplier": 0.0
+                }
+            },
+            "xp_backrooms:general_all_players_see_face_only": {
+                "minecraft:collision_box": {
+                    "height": 2.25,
+                    "width": 0.7
+                }
+            },
+            "xp_backrooms:general_some_players_see_spider": {
+                "minecraft:collision_box": {
+                    "height": 2.25,
+                    "width": 2.5
+                }
+            },
+            "xp_backrooms:is_doing_takedown": {
+                //  Attributes and Statistics //
+                "minecraft:collision_box": { "height": 0, "width": 0.0 },
+                "minecraft:movement": { "value": 0.0 },
+
+                "minecraft:timer": {
+                    // Max time to do takedown -- this acts as fallback
+                    "time": 10.0,
+                    "looping": true,
+                    "time_down_event": {
+                        // Re-setup after doing takedown
+                        "event": "xp_backrooms:is_done_takedown",
+                        "target": "self"
+                    }
+                }
+            },
+            "xp_backrooms:instant_despawn": { "minecraft:instant_despawn": {} },
+
+            "xp_backrooms:spawned_naturally": {
+                // While using dummy properties to save entity's state is usually a bad practice,
+                // they have an advantage of being assigned instantly after spawning (unlike
+                // tags a and custom properties). We use this property here to do some tests
+                // when world.afterEvents.entitySpawn is triggered.
+                "minecraft:variant": {
+                    "value": 0
+                },
+                "minecraft:despawn": {
+                    "despawn_from_chance": false,
+                    "despawn_from_distance": {
+                        "min_distance": 128
+                    },
+                    "despawn_from_inactivity": true,
+                    "despawn_from_simulation_edge": true,
+                    "min_range_inactivity_timer": 30,
+                    "remove_child_entities": false
+                }
+            },
+            "xp_backrooms:spawned_by_player": {
+                "minecraft:variant": {
+                    "value": 1
+                },
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "event": "xp_backrooms:fade",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "light_level",
+                                        "operator": ">",
+                                        "value": 7
+                                    },
+                                    {
+                                        "test": "bool_property",
+                                        "domain": "xp_backrooms:has_spawned",
+                                        "value": true
+                                    },
+                                    {
+                                        "test": "bool_property",
+                                        "domain": "xp_backrooms:fade",
+                                        "value": false
+                                    },
+                                    // Do not despawn if doing takedown
+                                    {
+                                        "test": "bool_property",
+                                        "domain": "xp_backrooms:is_doing_takedown",
+                                        "value": false
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "minecraft:persistent": {}
+            }
+        },
+
+        "events": {
+            "minecraft:entity_spawned": {
+                "sequence": [
+                    {
+                        "add": {
+                            "component_groups": [
+                                "xp_backrooms:spawn_fade",
+                                "xp_backrooms:general",
+                                "xp_backrooms:general_all_players_see_face_only"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "player"
+                        },
+                        "add": {
+                            "component_groups": [
+                                "xp_backrooms:spawned_by_player"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "operator": "!=",
+                            // Technically there is no 'subject' here but in that case
+                            // it will also return true.
+                            "subject": "other",
+                            "value": "player"
+                        },
+                        "add": {
+                            "component_groups": [
+                                "xp_backrooms:spawned_naturally"
+                            ]
+                        }
+                    }
+                ]
+            },
+
+            "xp_backrooms:has_target": {
+                "set_property": { "xp_backrooms:has_target": true }
+            },
+            "xp_backrooms:no_target": {
+                "set_property": { "xp_backrooms:has_target": false }
+            },
+
+            "xp_backrooms:smiler_idle_sound": {}, // Triggered from bpac, listened for by smiler script
+
+            "xp_backrooms:remove_spawn_fade": {
+                "set_property": { "xp_backrooms:has_spawned": true },
+                "remove": { "component_groups": ["xp_backrooms:spawn_fade"] }
+            },
+
+            "xp_backrooms:fade": {
+                "set_property": { "xp_backrooms:fade": true },
+                "add": { "component_groups": ["xp_backrooms:fade"] }
+            },
+            "xp_backrooms:check_before_fading": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "xp_backrooms:is_doing_takedown",
+                            "value": false
+                        },
+                        "trigger": "xp_backrooms:instant_despawn"
+                    },
+                    {
+                        "filters": {
+                            "test": "bool_property",
+                            "domain": "xp_backrooms:is_doing_takedown",
+                            "value": true
+                        },
+                        "trigger": "xp_backrooms:cancel_fade"
+                    }
+                ]
+            },
+            "xp_backrooms:cancel_fade": {
+                "set_property": { "xp_backrooms:fade": true },
+                "remove": { "component_groups": ["xp_backrooms:fade"] }
+            },
+
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": { "component_groups": ["xp_backrooms:instant_despawn"] }
+            },
+
+            "xp_backrooms:is_doing_takedown": {
+                "set_property": {
+                    "xp_backrooms:is_doing_takedown": true
+                },
+                "add": {
+                    "component_groups": ["xp_backrooms:is_doing_takedown"]
+                },
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:general",
+                        "xp_backrooms:general_all_players_see_face_only",
+                        "xp_backrooms:general_some_players_see_spider"
+                    ]
+                }
+            },
+            "xp_backrooms:is_done_takedown": {
+                "set_property": {
+                    "xp_backrooms:is_doing_takedown": false
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:general",
+                        "xp_backrooms:general_all_players_see_face_only"
+                    ]
+                },
+                "remove": {
+                    "component_groups": ["xp_backrooms:is_doing_takedown"]
+                }
+            },
+            // Control the hitbox size based on the player's perception of the entity
+            "xp_backrooms:general_all_players_see_face_only": {
+                "filters": {
+                    "test": "bool_property",
+                    "domain": "xp_backrooms:is_doing_takedown",
+                    "value": false
+                },
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:general_some_players_see_spider"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:general_all_players_see_face_only"
+                    ]
+                }
+            },
+            "xp_backrooms:general_some_players_see_spider": {
+                "filters": {
+                    "test": "bool_property",
+                    "domain": "xp_backrooms:is_doing_takedown",
+                    "value": false
+                },
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:general_all_players_see_face_only"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:general_some_players_see_spider"
+                    ]
+                }
+            },
+            "xp_backrooms:set_player_see_spider_trigger_false": {
+                "set_property": {
+                    "xp_backrooms:player_see_spider_trigger": false
+                }
+            },
+            "xp_backrooms:set_player_see_spider_trigger_true": {
+                "set_property": {
+                    "xp_backrooms:player_see_spider_trigger": true
+                }
+            }
+        }
+    }
+}

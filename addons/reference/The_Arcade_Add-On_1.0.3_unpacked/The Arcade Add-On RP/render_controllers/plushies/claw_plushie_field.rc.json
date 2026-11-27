@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.vol_arcade.claw_plushie_field": {
+      "arrays": {
+        "geometries": {
+          "array.geo": [
+            "Geometry.panda",
+            "Geometry.alien_kitty",
+            "Geometry.allay",
+            "Geometry.axolotl",
+            "Geometry.capybara",
+            "Geometry.dolphin",
+            "Geometry.mushroom",
+            "Geometry.pink_kitty",
+            "Geometry.sulfur_block",
+            "Geometry.decor_bag"
+          ]
+        },
+        "textures": {
+          "array.tex": [
+            "Texture.panda",
+            "Texture.alien_kitty",
+            "Texture.allay",
+            "Texture.axolotl",
+            "Texture.capybara",
+            "Texture.dolphin",
+            "Texture.mushroom",
+            "Texture.pink_kitty",
+            "Texture.sulfur_block",
+            "Texture.decor_bag"
+          ]
+        }
+      },
+      "geometry": "array.geo[q.property('vol_arcade:kind')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "transparent": "Material.blend"
+        }
+      ],
+      "textures": [
+        "array.tex[q.property('vol_arcade:kind')]"
+      ]
+    }
+  }
+}

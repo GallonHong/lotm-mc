@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.chicken.slow_descent": {
+            "initial_state": "grounded",
+            "states": {
+                "grounded": {
+                    "transitions": [{ "flying": "!query.is_on_ground" }],
+                    "on_entry": ["/effect @s slow_falling 0 0 true"]
+                },
+                "flying": {
+                    "transitions": [{ "grounded": "query.is_on_ground" }],
+                    "on_entry": ["/effect @s slow_falling 1000000 0 true"]
+                }
+            }
+        }
+    }
+}

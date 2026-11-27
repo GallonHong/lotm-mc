@@ -1,0 +1,36 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:mounted_harpoon",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/weapons/mounted_harpoon"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.mounted_harpoon"
+            },
+            "animations": {
+                "aim": "animation.mythicus_blp.mounted_harpoon.aim",
+                "loaded": "animation.mythicus_blp.mounted_harpoon.loaded",
+                "loading": "animation.mythicus_blp.mounted_harpoon.loading",
+                "fire": "animation.mythicus_blp.mounted_harpoon.fire",
+                "controller": "controller.animation.mythicus_blp.mounted_harpoon"
+            },
+            "scripts": {
+                "animate": [
+                    "controller"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ],
+            "spawn_egg": {
+                "base_color": "#8B4513",
+                "overlay_color": "#A0A0A0"
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "vol_arcade:cartridge_dino"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["RRR", "CGC", "CBC"],
+    "key": {
+      "R": { "item": "minecraft:redstone" },
+      "C": { "item": "minecraft:copper_ingot" },
+      "G": { "item": "minecraft:gold_ingot" },
+      "B": { "item": "minecraft:iron_boots" }
+    },
+    "unlock": [
+      {
+        "item": "vol_arcade:cabinet_core"
+      }
+    ],
+    "result": { "item": "vol_arcade:cartridge_dino" }
+  }
+}

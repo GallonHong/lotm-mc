@@ -1,0 +1,1 @@
+scoreboard objectives add p90 dummy p90

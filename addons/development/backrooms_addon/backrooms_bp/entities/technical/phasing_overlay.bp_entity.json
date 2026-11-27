@@ -1,0 +1,113 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:phasing_overlay",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "properties": {
+                "xp_backrooms:intensity": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 2],
+                    "default": 1
+                },
+
+                //* Properties derived from original `overlay` entity from flicker module *//
+                "xp_backrooms:enabled": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 1],
+                    "default": 0
+                },
+                "xp_backrooms:options": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 255],
+                    "default": 0
+                },
+                "xp_backrooms:id": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 999999],
+                    "default": 0
+                },
+                "xp_backrooms:tint_color": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 16777215],
+                    "default": 0
+                },
+                "xp_backrooms:inverse_color": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 16777215],
+                    "default": 0
+                },
+                "xp_backrooms:custom_renderer": {
+                    "client_sync": true,
+                    "type": "int",
+                    "range": [0, 1],
+                    "default": 0
+                }
+            }
+        },
+        "component_groups": {
+            "despawn_later": {
+                "minecraft:timer": {
+                    "time": 0.4, // 8 ticks (5 ticks for the new overlay to be enabled and another 3 ticks to make sure we can despawn this one)
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "despawn",
+                        "target": "self"
+                    }
+                }
+            },
+            "despawn": {
+                "minecraft:instant_despawn": {}
+            }
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:breathable": {
+                "breathes_solids": true
+            },
+            "minecraft:collision_box": {
+                "height": 0,
+                "width": 0
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:tick_world": {
+                "never_despawn": true,
+                "radius": 2
+            },
+            "minecraft:persistent": {}
+        },
+        "events": {
+            "despawn_later": {
+                "add": {
+                    "component_groups": ["despawn_later"]
+                }
+            },
+            "despawn": {
+                "add": {
+                    "component_groups": ["despawn"]
+                }
+            }
+        }
+    }
+}

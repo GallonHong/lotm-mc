@@ -1,0 +1,54 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.deep_sea_dolphin.movement": {
+            "initial_state": "move",
+            "states": {
+                "move": {
+                    "animations": ["move"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "attack": "q.property('mythicus_blp:is_attacking')" }
+                    ]
+                },
+                "attack": {
+                    "animations": ["swim_attack", "chomp"],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "move": "!q.property('mythicus_blp:is_attacking')" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.deep_sea_dolphin.aggro": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "aggro": "q.has_target && !q.property('mythicus_blp:is_attacking')" }
+                    ]
+                },
+                "aggro": {
+                    "animations": ["aggro"],
+                    "sound_effects": [
+                        {
+                            "effect": "aggro"
+                        }
+                    ],
+                    "blend_transition": 0.2,
+                    "transitions": [
+                        { "done_aggro": "q.any_animation_finished" }
+                    ]
+                },
+                "done_aggro": {
+                    "blend_transition": 0.2,
+                    "transitions": [
+                        { "default": "!q.has_target && !q.property('mythicus_blp:is_attacking')" }
+                    ]
+                }
+            }
+        }
+    }
+}

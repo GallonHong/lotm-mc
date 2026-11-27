@@ -1,0 +1,51 @@
+{
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "mythicus_blp:dive_splash2",
+            "basic_render_parameters": {
+                "material": "mythicus_blp_particles_alpha_two_sided",
+                "texture": "textures/mythicus/blp/particles/splashes/splash"
+            }
+        },
+        "components": {
+            "minecraft:emitter_initialization": {
+                "creation_expression": "v.posx = 0;v.dirx = 0;v.dirz = 0;v.posz = 0;v.size_x = 6;v.scaley = 0;"
+            },
+            "minecraft:emitter_rate_instant": {
+                "num_particles": 1
+            },
+            "minecraft:emitter_lifetime_once": {
+                "active_time": 1
+            },
+            "minecraft:emitter_shape_point": {},
+            "minecraft:particle_initialization": {
+                "per_render_expression": "v.scaley = math.sqrt(v.particle_age/v.particle_lifetime) * math.atan(3*math.sin(v.particle_age/v.particle_lifetime*180))/math.atan(3) * 1.26;"
+            },
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": 1
+            },
+            "minecraft:particle_motion_parametric": {
+                "relative_position": ["v.posx*v.size_x", 0, "v.posz*v.size_x"]
+            },
+            "minecraft:particle_appearance_billboard": {
+                "size": ["v.size_x", "variable.scaley*v.size_x*2"],
+                "facing_camera_mode": "direction_z",
+                "direction": {
+                    "mode": "custom",
+                    "custom_direction": ["v.dirx", 0, "v.dirz"]
+                },
+                "uv": {
+                    "texture_width": 180,
+                    "texture_height": 154,
+                    "uv": [59, 0],
+                    "uv_size": [121, 154]
+                }
+            },
+            "minecraft:particle_appearance_lighting": {},
+            "minecraft:particle_appearance_tinting": {
+                "color": [1, 1, 1, 1]
+            }
+        }
+    }
+}

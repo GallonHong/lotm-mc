@@ -1,0 +1,77 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.death_double_doors.movement": {
+            "initial_state": "closed",
+            "states": {
+                "open": {
+                    "animations": ["a.open"],
+                    "transitions": [
+                        { "close": "!q.property('xp_backrooms:is_opened')" }
+                    ],
+                    "blend_transition": 0.1
+                },
+                "close": {
+                    "animations": ["a.close"],
+                    "transitions": [{ "closed": "q.all_animations_finished" }]
+                },
+                "closed": {
+                    "animations": ["a.closed"],
+                    "transitions": [
+                        { "open": "q.property('xp_backrooms:is_opened')" }
+                    ]
+                }
+            }
+        },
+
+        "controller.animation.xp_backrooms.death_double_doors.exit_ambience": {
+            "initial_state": "init",
+            "states": {
+                "init": {
+                    "transitions": [{ "emit": "q.property('xp_backrooms:placement_type') == 'exit'" }]
+                },
+                "emit": {
+                    "transitions": [{ "init": "q.property('xp_backrooms:placement_type') != 'exit'" }],
+                    "particle_effects": [
+                        {
+                            "effect": "darken",
+                            "locator": "north"
+                        },
+                        {
+                            "effect": "darken",
+                            "locator": "south"
+                        },
+                        {
+                            "effect": "darken",
+                            "locator": "west"
+                        },
+                        {
+                            "effect": "darken",
+                            "locator": "east"
+                        },
+                        {
+                            "effect": "darken_center",
+                            "locator": "center2",
+                            "pre_effect_script": "v.alpha = 1;"
+                        },
+                        {
+                            "effect": "darken_center",
+                            "locator": "center3",
+                            "pre_effect_script": "v.alpha = 0.8;"
+                        },
+                        {
+                            "effect": "darken_center",
+                            "locator": "center4",
+                            "pre_effect_script": "v.alpha = 0.6;"
+                        },
+                        {
+                            "effect": "darken_center",
+                            "locator": "center5",
+                            "pre_effect_script": "v.alpha = 0.4;"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

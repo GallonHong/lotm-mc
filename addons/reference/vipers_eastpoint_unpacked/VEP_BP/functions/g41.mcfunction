@@ -1,0 +1,1 @@
+scoreboard objectives add g41 dummy g41

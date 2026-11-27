@@ -1,0 +1,70 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.deep_sea_pufferfish.movement": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": ["idle"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "swim": "q.modified_move_speed > 0 && !q.property('mythicus_blp:is_inflated')" },
+                        { "inflate": "q.property('mythicus_blp:is_inflated')" }
+                    ]
+                },
+                "swim": {
+                    "animations": ["swim"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "idle": "q.modified_move_speed <= 0 && !q.property('mythicus_blp:is_inflated')" },
+                        { "inflate": "q.property('mythicus_blp:is_inflated')" }
+                    ]
+                },
+                "inflate": {
+                    "animations": ["inflate"],
+                    "sound_effects": [
+                        {
+                            "effect": "inflate"
+                        }
+                    ],
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "inflated_idle": "q.any_animation_finished && q.property('mythicus_blp:is_inflated')" }
+                    ]
+                },
+                "inflated_idle": {
+                    "animations": ["inflated_idle"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "inflated_swim": "q.modified_move_speed > 0 && q.property('mythicus_blp:is_inflated')" },
+                        { "deflate": "!q.property('mythicus_blp:is_inflated')" }
+                    ]
+                },
+                "inflated_swim": {
+                    "animations": ["inflated_swim"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "inflated_idle": "q.modified_move_speed <= 0 && q.property('mythicus_blp:is_inflated')" },
+                        { "deflate": "!q.property('mythicus_blp:is_inflated')" }
+                    ]
+                },
+                "deflate": {
+                    "animations": ["deflate"],
+                    "sound_effects": [
+                        {
+                            "effect": "deflate"
+                        }
+                    ],
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "idle": "q.any_animation_finished" }
+                    ]
+                }
+            }
+        }
+    }
+}

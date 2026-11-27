@@ -1,0 +1,1 @@
+scoreboard objectives add gm6lynx dummy gm6lynx

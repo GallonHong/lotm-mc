@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "xp_backrooms:lobby/node_property_replacer_death.f"
+    },
+    "may_replace": [
+      {
+        "name": "xp_backrooms:node_property",
+        "states": {
+          "xp_backrooms:node.type": "death",
+          "xp_backrooms:node.is_lit": false
+        }
+      }
+    ],
+    "places_block": {
+      "name": "xp_backrooms:node_property",
+      "states": {
+        "xp_backrooms:node.type": "death",
+        "xp_backrooms:node.is_lit": true
+      }
+    },
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

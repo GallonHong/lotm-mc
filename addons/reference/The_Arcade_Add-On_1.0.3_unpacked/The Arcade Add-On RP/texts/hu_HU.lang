@@ -1,0 +1,307 @@
+pack.description=Építs működő játéktermi gépeket, és tényleg játssz is rajtuk.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Játéktermi tárgyak
+vol_arcade:itemGroup.name.arcade_blocks=Játéktermi blokkok
+vol_arcade:itemGroup.name.arcade_plushies=Játéktermi plüssök
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Bowling
+entity.vol_arcade:hockey_main.name=Léghoki
+entity.vol_arcade:hockey_puck.name=Léghoki-ütő
+entity.vol_arcade:hockey_disc.name=Léghoki-korong
+entity.vol_arcade:ball_drop_main.name=Labdaejtő
+entity.vol_arcade:memory_main.name=Memória
+entity.vol_arcade:claw_main.name=Plüssfogó gép
+entity.vol_arcade:claw_plushie.name=Plüss
+entity.vol_arcade:portal_main.name=Zsebjátékterem portálja
+tile.vol_arcade:steel_trapdoor.name=Acél csapóajtó
+tile.vol_arcade:arcade_exit.name=Játékterem kijárata
+tile.vol_arcade:dance_pad_up.name=Táncszőnyeg (fel)
+tile.vol_arcade:dance_pad_down.name=Táncszőnyeg (le)
+tile.vol_arcade:dance_pad_left.name=Táncszőnyeg (balra)
+tile.vol_arcade:dance_pad_right.name=Táncszőnyeg (jobbra)
+tile.vol_arcade:dance_pad_blank.name=Táncszőnyeg
+tile.vol_arcade:dance_base.name=Táncalap
+tile.vol_arcade:bowling_lane.name=Bowlingpálya
+tile.vol_arcade:bowling_gutter.name=Bowlingcsatorna
+tile.vol_arcade:bowling_pindeck.name=Bábualap
+tile.vol_arcade:cabinet_tube.name=Gépdoboz-cső
+tile.vol_arcade:plushie_panda.name=Panda plüss
+tile.vol_arcade:plushie_teddy_bear.name=Mackó plüss
+tile.vol_arcade:plushie_sulfur_block.name=Kénblokk plüss
+tile.vol_arcade:plushie_pink_kitty.name=Rózsaszín cica plüss
+tile.vol_arcade:plushie_mushroom.name=Gomba plüss
+tile.vol_arcade:plushie_dolphin.name=Delfin plüss
+tile.vol_arcade:plushie_capybara.name=Kapibara plüss
+tile.vol_arcade:plushie_axolotl.name=Axolotl plüss
+tile.vol_arcade:plushie_allay.name=Allay plüss
+tile.vol_arcade:plushie_alien_kitty.name=Földönkívüli cica plüss
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Gépdoboz magja
+tile.vol_arcade:cabinet_screen.name=Gépdoboz képernyője
+tile.vol_arcade:cartridge_dino.name=Billy The Jogger kazetta
+tile.vol_arcade:cartridge_dance.name=Beat Rush kazetta
+tile.vol_arcade:cartridge_bonk.name=Bonk-a-Mole kazetta
+tile.vol_arcade:cartridge_bowling.name=Bowling kazetta
+tile.vol_arcade:cartridge_hockey.name=Léghoki kazetta
+tile.vol_arcade:cartridge_balldrop.name=Labdaejtő kazetta
+tile.vol_arcade:cartridge_claw.name=Plüssfogó kazetta
+tile.vol_arcade:cartridge_memory.name=Memória kazetta
+tile.vol_arcade:cartridge_pocket_arcade.name=Zsebjátékterem kazetta
+entity.vol_arcade:core_ghost.name=Építési útmutató
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Billy The Jogger elhelyezése
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Beat Rush elhelyezése
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Bonk-a-Mole elhelyezése
+
+## Economy
+item.vol_arcade:core_ticket=Játéktermi jegy
+item.vol_arcade:guide_book=The Arcade Add-On útmutató
+item.vol_arcade:bowling_ball=Bowlinggolyó
+item.vol_arcade:bowling_ball_idle=Bowlinggolyó
+item.vol_arcade:plushie_panda=Panda plüss
+item.vol_arcade:plushie_teddy_bear=Mackó plüss
+item.vol_arcade:plushie_sulfur_block=Kénblokk plüss
+item.vol_arcade:plushie_pink_kitty=Rózsaszín cica plüss
+item.vol_arcade:plushie_mushroom=Gomba plüss
+item.vol_arcade:plushie_dolphin=Delfin plüss
+item.vol_arcade:plushie_capybara=Kapibara plüss
+item.vol_arcade:plushie_axolotl=Axolotl plüss
+item.vol_arcade:plushie_allay=Allay plüss
+item.vol_arcade:plushie_alien_kitty=Földönkívüli cica plüss
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Világoskék neonblokk
+tile.vol_arcade:lime_neon_block.name=Lime neonblokk
+tile.vol_arcade:yellow_neon_block.name=Sárga neonblokk
+tile.vol_arcade:red_neon_block.name=Piros neonblokk
+tile.vol_arcade:purple_neon_block.name=Lila neonblokk
+tile.vol_arcade:step.name=Neonpanel
+tile.vol_arcade:animated_neon_block.name=Animált neonblokk
+tile.vol_arcade:black_neon_block.name=Fekete neonblokk
+tile.vol_arcade:neon_carpet.name=Neonlépcső
+tile.vol_arcade:light_blue_neon_rod.name=Világoskék neoncső
+tile.vol_arcade:lime_neon_rod.name=Lime neoncső
+tile.vol_arcade:yellow_neon_rod.name=Sárga neoncső
+tile.vol_arcade:red_neon_rod.name=Piros neoncső
+tile.vol_arcade:purple_neon_rod.name=Lila neoncső
+tile.vol_arcade:black_neon_rod.name=Fekete neoncső
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Éppen egy játék zajlik.
+vol_arcade.hockey.challenger=§eEgy kihívó csatlakozott!
+vol_arcade.hockey.press_start=§eNyomj meg egy ütőt a játékhoz!
+vol_arcade.hockey.join_blue=§eNyomd meg a §9kék§e ütőt a csatlakozáshoz!
+vol_arcade.hockey.join_red=§eNyomd meg a §cpiros§e ütőt a csatlakozáshoz!
+vol_arcade.hockey.win_blue=§9§lA KÉK NYER!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lA PIROS NYER!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7A játék véget ért.
+vol_arcade.hockey.left=§7%s kilépett.
+vol_arcade.hockey.left_cpu=§7%s kilépett, a gép vette át.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Túl gyors vagy lassú a korong? Állítsd az érzékenységet: guggolva használd a gépet!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r játszik ezen. Várd ki a sorod!
+vol_arcade.arcade.enter=§b>>§r Üdv a The Arcade Add-Onban! Jó szórakozást.
+vol_arcade.arcade.rebuilt=§b>>§r A Zsebjátékterem frissült!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lTÖKÉLETES!§r §7+%s
+vol_arcade.dance.good=§a§lJÓ§r §7+%s
+vol_arcade.dance.okay=§e§lMEGJÁRJA§r §7+%s
+vol_arcade.dance.miss=§c§lHIBA
+vol_arcade.dance.over=§dVége a játéknak!§r Pontszám: §l%s§r
+vol_arcade.dance.over_tickets=§dVége a játéknak!§r Pontszám: §l%s§r   §7+§e%s§7 jegy
+## Memory
+vol_arcade.memory.win=§dMegoldva!§r Teljes sorozat: §l%s§r   §7+§e%s§7 jegy
+vol_arcade.memory.over=§dVége a játéknak!§r Elért hossz: §l%s§r   §7+§e%s§7 jegy
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fNyomd meg: :_input_key.sneak: a kilépéshez §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aA bowlingpálya kész (%s hosszú) · vegyél golyót a visszaadóból
+vol_arcade.bowling.empty_hand=§7Ürítsd ki a kezed a golyóhoz
+vol_arcade.bowling.grabbed=§eFelvetted a bowlinggolyót · tartsd nyomva a töltéshez, engedd el a dobáshoz
+vol_arcade.bowling.over=§aVége a játéknak! Pontszám %s
+vol_arcade.bowling.over_tickets=§aVége a játéknak! Pontszám %s · +%s jegy
+vol_arcade.bowling.abandon=§ePontszám %s
+vol_arcade.bowling.abandon_tickets=§ePontszám %s · +%s jegy
+vol_arcade.bowling.lane_busy=§7A pálya foglalt · várd meg, míg visszajön a golyó
+vol_arcade.bowling.lane_game=§7Ezen a pályán játék zajlik
+vol_arcade.bowling.lane_other=§7Egy másik játékos használja ezt a pályát
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Vidd Billyt egy végtelen futásra! Minden nyomás egy ugrás: ugorj át a kaktuszokon, kerüld ki a legyeket, és szedd össze az érméket meg a szíveket, hogy folytathasd.
+vol_arcade.bonk.desc=Üsd meg a felbukkanó vakondokat, mielőtt lejár az idő, de a mérges pirosakat hagyd békén!
+vol_arcade.dance.desc=Lépj a megfelelő szőnyegre, amikor a nyíl a vonalhoz ér. Állj a felső szőnyegre a kezdéshez.
+vol_arcade.bowling.desc=Tölts fel, majd engedd el, hogy a golyó leguruljon a pályán. Döntsd le mind a tíz bábut a legjobb pontszámért!
+vol_arcade.hockey.desc=Nyomj meg egy ütőt, hogy elfoglald az oldalad, majd a tekinteteddel irányítsd. Az nyer, aki előbb lő 7 gólt. A másik végén beszállhat egy kihívó!
+vol_arcade.balldrop.desc=Használd, hogy leejts egy labdát, és eltaláld az elhaladó vödröt. A labda és az idő is véges, úgyhogy időzíts jól, és kapj el, amennyit csak tudsz!
+vol_arcade.claw.desc=Fogd meg a botkormányt, és vidd a fogót a plüss fölé. Guggolással elengeded, körbejárva bármely szögből célozhatsz, majd használd, hogy leengedd a fogót!
+vol_arcade.portal.desc=§7Csak lazítanál és játszanál a barátaiddal? Gyere be!\n\n§7- §fKalandmód§7: nem lehet blokkot törni vagy lerakni, csak játszani.\n§7- A kilépéshez keresd meg az §fEXIT§7 táblát, és sétálj ki.\n§7- Mindenkivel közös ebben a világban!
+
+vol_arcade.memory.desc=Nézd, ahogy a színsorozat felvillan, majd a gombokkal ismételd meg. Körönként eggyel hosszabb lesz, és a gombok minden alkalommal összekeverednek. Három hiba, és véged!
+vol_arcade.claw.needtickets=§e>>§r §6%s jegy§r kell a játékhoz. Nyerd meg őket a többi játékon!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aFogás§r     :_input_key.sneak: §7Kilépés
+vol_arcade.claw.released=§7Elengedted a botkormányt. :_input_key.use: az újbóli megfogáshoz
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Felülnézeti kamera
+vol_arcade.hockey.pref_sens=Irányítás érzékenysége (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Tipp: told fel a zene hangerejét a beállításokban a teljes élményhez!
+vol_arcade.dance.intro_play=Táncoljunk!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Guggolva használd, hogy bármelyik játékgépet beállítsd!
+vol_arcade.tip.title=Játéktermi tipp
+vol_arcade.tip.ok=Értem!
+vol_arcade.build.machine=Játéktermi játék
+vol_arcade.build.no_machine=§cEhhez a kazettához nincs játék
+vol_arcade.build.wrong_dim=§cJátéktermi játékokat csak a Felvilágban lehet építeni.
+vol_arcade.build.place_blocks=§eHelyezd el a kiemelt blokkokat · a maggal használva látod a beállításokat
+vol_arcade.build.built=§aA játék elkészült!
+vol_arcade.build.ejected=§7Kazetta kiadva
+vol_arcade.build.core_empty=§7Fogj egy játékkazettát, és használd ezen a Gépdoboz magján az építés megkezdéséhez.
+vol_arcade.build.built_core=§7Ez a játék elkészült, és játszható.\n\n§7Törd össze a §fGépdoboz magját§7 a lebontáshoz.
+vol_arcade.build.needed=§7Az építéshez még kell:
+vol_arcade.build.place_hint=\n§8Helyezd a fenti blokkokat a világító útmutatókhoz vagy ebbe a Gépdoboz magjába.
+vol_arcade.build.rotate_cw=Forgatás az óramutató irányába
+vol_arcade.build.rotate_ccw=Forgatás az óramutatóval szemben
+vol_arcade.build.guides_show=Útmutatók mutatása
+vol_arcade.build.guides_hide=Útmutatók elrejtése
+vol_arcade.build.eject=Kazetta kiadása
+vol_arcade.build.no_rotate=§cA területblokkok lerakása után nem lehet forgatni. Előbb törd össze őket.
+vol_arcade.build.fill_need=§7Fogj %s §f%s§7 a terület kitöltéséhez
+vol_arcade.build.fill_short=§cFogj %s §f%s§c a terület kitöltéséhez · neked %s van
+vol_arcade.build.hold_place=§7Fogj egy §f%s§7 az ide helyezéshez
+vol_arcade.build.any_planks=Deszkák (bármilyen fajta)
+vol_arcade.build.leaderboard=Ranglista
+vol_arcade.build.destroy=Lebontás
+vol_arcade.build.lb_header=§lGlobális ranglista
+vol_arcade.build.lb_empty=§7Még nincs pontszám. Legyél te az első, aki rekordot állít!
+vol_arcade.build.lb_best=§7A te legjobbad: §a%s
+vol_arcade.build.lb_wins=§7Győzelmeid: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bThe Arcade Add-On útmutató
+vol_arcade.guide.pick=§7Válassz egy témát olvasáshoz:
+vol_arcade.guide.back=§8< Vissza
+vol_arcade.guide.added=§bA The Arcade Add-On útmutató§7 bekerült a tárgyaid közé. Használd az olvasáshoz.
+vol_arcade.guide.start.title=Első lépések
+vol_arcade.guide.start.body=§7Üdv a §bThe Arcade Add-Onban§7!\n§7Játssz játéktermi játékokkal, hogy §ejegyeket§7 szerezz, aztán költsd el őket a §bPlüssfogó gépnél§7 §dnyereményekért§7. Minél jobb a pontszámod, annál több §ejegyet§7 kapsz!\n\n§7Kétféleképpen kezdheted:\n\n§e§l1. Építsd meg magad§r\n§7Készíts egy §fGépdoboz magját§7 és egy játék-§fKazettát§7, tedd a kazettát a magba, és töltsd ki az építési útmutatókat. Kezdd egy játékkal, és onnan növeszd a játéktermed.\nMinden lépés és költség itt található:\n§f>> Játék építése§7\n\n§e§l2. Játssz azonnal§r\n§7Készíts egy §fZsebjátékterem kazettát§7, tedd egy §fGépdoboz magjába§7, töltsd ki az útmutatókat §fGépdoboz képernyőkkel§7, és lépj át egy Zsebjátékterembe, ahol minden játék készen vár rád és a barátaidra.\nTöbb részlet itt:\n§f>> Zsebjátékterem§7\n\n§8Nem tudod, melyiket építsd először? Nézd meg A játékokat!
+vol_arcade.guide.build.title=Játék építése
+vol_arcade.guide.build.body=§71. Rakj le egy §fGépdoboz magja§7 blokkot abba az irányba fordítva, amerre a játéknak néznie kell.\n§72. Használj egy játék-§fKazettát§7 a magon. Világító §bkék§7 útmutatók mutatják, hova kerülnek a blokkok.\n§73. Használd az egyes útmutatókat, miközben a kért blokkot tartod, és magától a helyére kerül. Vagy egyszerűen használd a §fMagot§7 egy szükséges blokkal a kezedben, és a helyére ugrik.\n§74. Ha minden útmutató kitöltődött, a játék magától felépül.\n\n§7Építés közben a §fMaggal§7 §fforgathatod§7 az elrendezést, vagy §fkiadhatod§7 a §fKazettát§7.\n\n§7Ha elkészült, guggolva használd a játékot, hogy megnézd a §franglistát§7, vagy §flebontsd§7. Ha összetöröd, az is lebontja, és visszakapod a §fKazettádat§7.
+vol_arcade.guide.games.title=A játékok
+vol_arcade.guide.games.body=§7Válassz egy játékot, hogy lásd, hogyan kell játszani:
+vol_arcade.guide.craft.core=§e§lGépdoboz magja§r
+vol_arcade.guide.craft.cartridge=§e§lKazetta§r
+vol_arcade.guide.craft.build=§b§lBlokkok az építéshez§r
+vol_arcade.guide.craft.note=§8Rakj le egy §7Gépdoboz magját§8, használd rajta a §7Kazettát§8, majd töltsd ki a világító útmutatókat.
+vol_arcade.guide.tickets.title=Plüssök és jegyek
+vol_arcade.guide.tickets.body=§7Érj el jó pontszámot bármelyik játékon, hogy §ejegyeket§7 szerezz, aztán költsd el őket a §bPlüssfogó gépnél§7, hogy §dplüssöket§7 fogj.\n\n§7Építs egy §bPlüssfogó gépet§7 úgy, hogy elkészíted a §fKazettáját§7, és beteszed egy §fGépdoboz magja§7 blokkba.
+vol_arcade.guide.decor.title=Dekorációs blokkok
+vol_arcade.guide.decor.body=§7Díszítsd a játéktermed a §fNeonblokk-készlettel§7: blokkok, panelek, csövek és egy animált blokk, több színben.\n\n§7Fogj egy §fNeonblokk-készletet§7 a §bPlüssfogó gépnél§7. Mindegyik egy §fBatyu§7 tele vegyes neonblokkokkal, így minden készlet más!
+vol_arcade.guide.pocket.title=Zsebjátékterem
+vol_arcade.guide.pocket.body=§7Nincs kedved minden játékot magad megépíteni? A §bZsebjátékterem§7 egy egész terem, ami már készen áll!\n\n§7Készítsd el a §fZsebjátékterem kazettát§7, használd egy §fGépdoboz magján§7, és töltsd ki az útmutatókat §fGépdoboz képernyőkkel§7. Lépj át a portálon, és már ott is vagy!\n\n§7Remek választás, ha csak lazítani és játszani szeretnél a barátaiddal.\n\n§e§lJó tudni§r\n§7- Odabent nem rakhatsz le és nem törhetsz blokkokat. A Zsebjátékterem játékra való, nem építésre.\n§7- A kilépéshez keresd meg az §fEXIT§7 táblát, és sétálj ki.
+vol_arcade.guide.socials.title=§d§lCsatlakozz a közösséghez!
+vol_arcade.guide.socials.body=§9§l» CSATLAKOZZ A DISCORDUNKHOZ «§r\n§7Mutasd meg a játéktermed a közösségnek, és less bele elsőként a következő Add-Onjainkba! Ugorj be köszönni!\n§bvolcanomc.net/discord§r\n\n§7Kövesd a §e@VolcanoSMC§7 fiókot mindenhol:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Írd be a linket a böngésződbe a megnyitáshoz.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

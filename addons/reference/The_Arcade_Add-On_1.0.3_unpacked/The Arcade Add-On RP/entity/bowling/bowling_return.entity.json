@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:bowling_return",
+      "geometry": {
+        "default": "geometry.vol_arcade.bowling.cabinet",
+        "ball": "geometry.vol_arcade.bowling.roller"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/bowling/bowl_rack",
+        "ball": "textures/volcano/arcade/entity/bowling/bowl_ball"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "ball": "entity_alphablend"
+      },
+      "animations": {
+        "settle": "animation.vol_arcade.bowling.return.settle",
+        "return_ctrl": "controller.animation.vol_arcade.bowling.return"
+      },
+      "scripts": {
+        "animate": ["return_ctrl"]
+      },
+      "render_controllers": [
+        "controller.render.vol_arcade.bowling.common",
+        { "controller.render.vol_arcade.bowling.return_ball": "query.property('vol_arcade:has_ball')" }
+      ]
+    }
+  }
+}

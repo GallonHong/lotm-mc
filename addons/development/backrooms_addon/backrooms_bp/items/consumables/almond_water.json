@@ -1,0 +1,31 @@
+{
+    "format_version": "1.21.10",
+    "minecraft:item": {
+        "description": {
+            "identifier": "xp_backrooms:almond_water",
+            "menu_category": {
+                "category": "equipment",
+                "group": "itemGroup.name.miscFood"
+            }
+        },
+        "components": {
+            "minecraft:display_name": {
+                "value": "§9杏仁水 [稀有]§r\n§7效果: 恢复 6 点饥饿与 6 点生命，附加 4 秒生命恢复 I，清除中毒/反胃/虚弱/凋零/失明§r\n§8§o“后室中最可靠的救命饮品，淡淡的杏仁香能抚平理智与伤痛。”§r"
+            },
+            "minecraft:icon": {
+                "textures": { "default": "xp_backrooms:almond_water" }
+            },
+            "minecraft:use_animation": { "value": "drink" },
+
+            "minecraft:food": {
+                "can_always_eat": true,
+                "nutrition": 6,
+                "saturation_modifier": 0.1
+            },
+            "minecraft:use_modifiers": {
+                "movement_modifier": 0.35,
+                "use_duration": 1.6
+            }
+        }
+    }
+}

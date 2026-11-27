@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.vol_arcade.core.portal_main": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"],
+      "part_visibility": [{ "*": true }, { "portal": false }]
+    },
+    "controller.render.vol_arcade.core.portal_screen": {
+      "arrays": {
+        "geometries": {
+          "Array.frames": [
+            "Geometry.screen_0",
+            "Geometry.screen_1",
+            "Geometry.screen_2",
+            "Geometry.screen_3",
+            "Geometry.screen_4",
+            "Geometry.screen_5",
+            "Geometry.screen_6",
+            "Geometry.screen_7"
+          ]
+        }
+      },
+      "geometry": "Array.frames[math.mod(math.floor(q.life_time * 10), 8)]",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.portal"]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:bowling_pin",
+      "geometry": { "default": "geometry.vol_arcade.bowling.pin" },
+      "textures": { "default": "textures/volcano/arcade/entity/bowling/bowl_pin" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.vol_arcade.bowling.common"],
+      "sound_effects": { "fall": "vol_arcade.bowl_pin" },
+      "animations": {
+        "controller": "controller.animation.vol_arcade.bowling.pin",
+        "fall": "animation.vol_arcade.bowling.pin.fall",
+        "fly": "animation.vol_arcade.bowling.pin.fly",
+        "spin_left": "animation.vol_arcade.bowling.pin.spin_left",
+        "spin_right": "animation.vol_arcade.bowling.pin.spin_right",
+        "spin_left.weak": "animation.vol_arcade.bowling.pin.spin_left.weak",
+        "spin_right.weak": "animation.vol_arcade.bowling.pin.spin_right.weak",
+        "nudge": "animation.vol_arcade.bowling.pin.nudge"
+      },
+      "scripts": {
+        "scale": "1.8",
+        "animate": ["controller"]
+      }
+    }
+  }
+}

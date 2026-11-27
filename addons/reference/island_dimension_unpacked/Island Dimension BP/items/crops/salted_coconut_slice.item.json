@@ -1,0 +1,28 @@
+{
+	"format_version": "1.20.50",
+	"minecraft:item": {
+		"description": {
+			"identifier": "finearts_island_dimension:salted_coconut_slice",
+			"menu_category": {
+				"category": "nature",
+				"group": "itemGroup.name.crop"
+			}
+		},
+		"components": {
+			"minecraft:max_stack_size": 64,
+			"minecraft:icon": "salted_coconut_slice",
+			"minecraft:food": {
+				"nutrition": 4,
+				"saturation_modifier": 0.6
+			},
+			"minecraft:use_modifiers": {
+				"movement_modifier": 0.32,
+				"use_duration": 1.6
+			},
+			"minecraft:use_animation": "eat",
+			"minecraft:block_placer": {
+				"block": "finearts_island_dimension:salted_coconut"
+			}
+		}
+	}
+}

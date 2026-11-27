@@ -1,0 +1,199 @@
+{
+	"format_version": "1.21.120",
+	"minecraft:block": {
+		"description": {
+			"identifier": "finearts_island_dimension:portobello_moshroom",
+			"menu_category": {
+				"category": "nature",
+				"group": "minecraft:itemGroup.name.mushroom"
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": ["minecraft:cardinal_direction"]
+				}
+			},
+			"states": {
+				"finearts_island_dimension:growth": {
+					"values": {
+						"min": 0,
+						"max": 4
+					}
+				}
+			}
+		},
+		"components": {
+			"minecraft:collision_box": {
+				"origin": [-4.5, 0, -4.5],
+				"size": [9, 8, 9]
+			},
+			"minecraft:selection_box": {
+				"origin": [-6.5, 0, -6.5],
+				"size": [13, 8, 13]
+			},
+			"minecraft:destructible_by_mining": {
+				"seconds_to_destroy": 1
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.1
+			},
+			"minecraft:geometry": "geometry.finearts_island_dimension.portobello_moshroom_stage_1",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "crop_portobello_moshroom_stage_0",
+					"render_method": "alpha_test",
+					"ambient_occlusion": false,
+					"face_dimming": false
+				}
+			},
+			"minecraft:light_dampening": 1,
+			"minecraft:map_color": "#ffffff",
+			"tag:minecraft:is_axe_item_destructible": {},
+			"tag:finearts_island_dimension:is_wilderness_harvestable": {},
+			"tag:minecraft:crop": {},
+			"finearts_island_dimension:crop_growth": {
+				"growth_state": "finearts_island_dimension:growth",
+				"max_growth": 4,
+				"min_light_level": 7,
+				"farmland_search_range": 1,
+				"farmland_speed_modifier": 1,
+				"farmland_moisture_speed_modifier": 2,
+				"neighboring_farmland_speed_multiplier": 0.25,
+				"crowding_speed_multiplier": 0.5,
+				"growth_speed_multiplier": 0.4,
+				"growth_on_fertilize": [1, 2],
+				"required_dimension": "finearts:island_dimension"
+			},
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": ["up"]
+					}
+				]
+			},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"on_liquid_touches": "popped"
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/portobello_moshroom_young.json"
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [0, 180, 0]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [0, 0, 0]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [0, 90, 0]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [0, 270, 0]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 0",
+				"components": {
+					"minecraft:geometry": "geometry.finearts_island_dimension.portobello_moshroom_stage_1",
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_portobello_moshroom_stage_0",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/portobello_moshroom_young.json"
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 1",
+				"components": {
+					"minecraft:geometry": "geometry.finearts_island_dimension.portobello_moshroom_stage_1",
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_portobello_moshroom_stage_1",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/portobello_moshroom_young.json"
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 2",
+				"components": {
+					"minecraft:geometry": "geometry.finearts_island_dimension.portobello_moshroom_stage_2",
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_portobello_moshroom_stage_2",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/portobello_moshroom_young.json"
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 3",
+				"components": {
+					"minecraft:geometry": "geometry.finearts_island_dimension.portobello_moshroom_stage_3",
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_portobello_moshroom_stage_3",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/portobello_moshroom_young.json"
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 4",
+				"components": {
+					"minecraft:geometry": "geometry.finearts_island_dimension.portobello_moshroom_stage_4",
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_portobello_moshroom_stage_4",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/portobello_moshroom_mature.json"
+				}
+			}
+		]
+	}
+}

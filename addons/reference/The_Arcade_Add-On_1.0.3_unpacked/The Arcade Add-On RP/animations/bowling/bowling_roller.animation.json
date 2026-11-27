@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.vol_arcade.bowling.roller.roll": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "ball": {
+          "rotation": ["query.property('vol_arcade:roll')", 0, 0]
+        }
+      }
+    },
+    "animation.vol_arcade.bowling.roller.gutter": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.5,
+      "bones": {
+        "ball": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.5": [0, 0, "query.property('vol_arcade:gutter_dir') * 80"]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.5": [0, -1, 0]
+          }
+        }
+      }
+    }
+  }
+}

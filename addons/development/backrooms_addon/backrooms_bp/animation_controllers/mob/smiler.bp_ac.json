@@ -1,0 +1,103 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.smiler.idle_sounds": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "v.play_sound_at = q.life_time + (q.has_target ? math.random(4, 10) : math.random(6, 15));"
+                    ],
+                    "transitions": [
+                        { "play_sound": "q.life_time > (v.play_sound_at ?? 0)" }
+                    ]
+                },
+                "play_sound": {
+                    "on_entry": ["@s xp_backrooms:smiler_idle_sound"],
+                    "transitions": [{ "default": "1.0" }]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.smiler.has_target": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "v.xp_backrooms_smiler_next_target_check = q.life_time + 1;"
+                    ],
+                    "transitions": [
+                        {
+                            "check_target": "q.life_time > (v.xp_backrooms_smiler_next_target_check ?? 0)"
+                        }
+                    ]
+                },
+                "check_target": {
+                    "transitions": [
+                        { "has_target": "q.has_target" },
+                        { "no_target": "!q.has_target" }
+                    ]
+                },
+                "has_target": {
+                    "on_entry": ["@s xp_backrooms:has_target"],
+                    "transitions": [{ "default": "1.0" }]
+                },
+                "no_target": {
+                    "on_entry": ["@s xp_backrooms:no_target"],
+                    "transitions": [{ "default": "1.0" }]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.smiler.match_player_perception": {
+            // Using the xp_backrooms:player_see_spider_trigger variable counts 1 second
+            // after geting notified about the player seeing the entity as a spider to
+            // control the components of the smiler bound to the player's perception
+            // of this entity.
+            // If at least one player sees the entity as a spider, it's a spider (affects hitbox).
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            // On entity reload keep better default.
+                            "reset_spider": "1.0"
+                        }
+                    ]
+                },
+                "start_spider_countdown": {
+                    // Receive notification
+                    "on_entry": [
+                        "@s xp_backrooms:set_player_see_spider_trigger_false"
+                    ],
+                    "transitions": [
+                        {
+                            "spider_countdown": "1.0"
+                        }
+                    ]
+                },
+                "spider_countdown": {
+                    "on_entry": [
+                        "@s xp_backrooms:general_some_players_see_spider"
+                    ],
+                    "transitions": [
+                        {
+                            "reset_spider": "q.state_time > 1.0"
+                        },
+                        {
+                            "start_spider_countdown": "q.property('xp_backrooms:player_see_spider_trigger')"
+                        }
+                    ]
+                },
+                "reset_spider": {
+                    "on_entry": [
+                        "@s xp_backrooms:general_all_players_see_face_only"
+                    ],
+                    "transitions": [
+                        {
+                            "start_spider_countdown": "q.property('xp_backrooms:player_see_spider_trigger')"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "mythicus_blp:nautical_perfume",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:max_stack_size": 16,
+            "minecraft:icon": {
+                "textures": {
+                    "default": "mythicus_blp:nautical_perfume"
+                }
+            },
+            "minecraft:display_name": {
+                "value": "item.mythicus_blp:nautical_perfume.name"
+            },
+            "minecraft:use_animation": "drink",
+            "minecraft:use_modifiers": {
+                "use_duration": 1.6,
+                "movement_modifier": 0.35
+            },
+            "minecraft:food": {
+                "nutrition": 0,
+                "saturation_modifier": 0,
+                "can_always_eat": true
+            },
+            "mythicus_blp:nautical_perfume_use": {}
+        }
+    }
+}

@@ -1,0 +1,93 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:player_fungal_shell",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/fungal_shell/fungal_shell"
+            },
+            "geometry": {
+                "fungal_shell_head": "geometry.xp_backrooms.fungal_shell_head",
+                "fungal_shell_sitting": "geometry.xp_backrooms.fungal_shell_sitting",
+                "fungal_shell_laying": "geometry.xp_backrooms.fungal_shell_laying",
+                "fungal_shell_boots_laying": "geometry.xp_backrooms.fungal_shell_boots_laying",
+                "fungal_shell_leggings_wall": "geometry.xp_backrooms.fungal_shell_leggings_wall",
+                "fungal_shell_chest_sitting": "geometry.xp_backrooms.fungal_shell_chest_sitting",
+                "fungal_shell_helmet_wall": "geometry.xp_backrooms.fungal_shell_helmet_wall"
+            },
+            "animations": {
+                "a.fungal_shell_sitting": "animation.xp_backrooms.fungal_shell_sitting.spores",
+                "a.fungal_shell_laying": "animation.xp_backrooms.fungal_shell_laying.spores",
+                "a.fungal_shell_boots_laying": "animation.xp_backrooms.fungal_shell_boots_laying.spores",
+                "a.fungal_shell_leggings_wall": "animation.xp_backrooms.fungal_shell_leggings_wall.spores",
+                "a.fungal_shell_chest_sitting": "animation.xp_backrooms.fungal_shell_chest_sitting.spores",
+                "a.fungal_shell_helmet_wall": "animation.xp_backrooms.fungal_shell_helmet_wall.spores",
+
+                "a.interact.sitting": "animation.xp_backrooms.fungal_shell.interact.sitting",
+                "a.interact.chest_sitting": "animation.xp_backrooms.fungal_shell.interact.chest_sitting",
+                "a.interact.laying": "animation.xp_backrooms.fungal_shell.interact.laying",
+                "a.interact.boots_laying": "animation.xp_backrooms.fungal_shell.interact.boots_laying",
+                "a.interact.leggings_wall": "animation.xp_backrooms.fungal_shell.interact.leggings_wall",
+                "a.interact.helmet_wall": "animation.xp_backrooms.fungal_shell.interact.helmet_wall",
+
+                "a.interact.sitting.final_frame": "animation.xp_backrooms.fungal_shell.interact.sitting.final_frame",
+                "a.interact.chest_sitting.final_frame": "animation.xp_backrooms.fungal_shell.interact.chest_sitting.final_frame",
+                "a.interact.laying.final_frame": "animation.xp_backrooms.fungal_shell.interact.laying.final_frame",
+                "a.interact.boots_laying.final_frame": "animation.xp_backrooms.fungal_shell.interact.boots_laying.final_frame",
+                "a.interact.leggings_wall.final_frame": "animation.xp_backrooms.fungal_shell.interact.leggings_wall.final_frame",
+                "a.interact.helmet_wall.final_frame": "animation.xp_backrooms.fungal_shell.interact.helmet_wall.final_frame",
+
+                "c.interact": "controller.animation.xp_backrooms.fungal_shell.interact",
+
+                "a.hide_armour": "animation.xp_backrooms.fungal_shell.hide_armour",
+
+                "a.align_to_block": "animation.xp_backrooms.fungal_shell.align_to_block",
+
+                "a.head.sitting": "animation.xp_backrooms.fungal_shell.head.sitting",
+                "a.head.laying": "animation.xp_backrooms.fungal_shell.head.laying",
+                "a.head.boots_laying": "animation.xp_backrooms.fungal_shell.head.boots_laying",
+                "a.head.leggings_wall": "animation.xp_backrooms.fungal_shell.head.leggings_wall",
+                "a.head.chest_sitting": "animation.xp_backrooms.fungal_shell.head.chest_sitting",
+                "a.head.helmet_wall": "animation.xp_backrooms.fungal_shell.head.helmet_wall"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.is_dropped = q.property('xp_backrooms:dropped');",
+                    "v.has_hazmat_helmet = q.is_item_name_any('slot.armor.head', 'xp_backrooms:hazmat_suit_headpiece');",
+                    "v.has_any_armor = v.has_hazmat_helmet && q.is_item_name_any('slot.armor.chest', 'xp_backrooms:hazmat_suit_chestplate') && q.is_item_name_any('slot.armor.legs', 'xp_backrooms:hazmat_suit_leggings') && q.is_item_name_any('slot.armor.feet', 'xp_backrooms:hazmat_suit_boots');"
+                ],
+                "animate": [
+                    "c.interact",
+                    { "a.fungal_shell_sitting": "q.variant == 0" },
+                    { "a.fungal_shell_laying": "q.variant == 1" },
+                    { "a.fungal_shell_boots_laying": "q.variant == 2" },
+                    { "a.fungal_shell_leggings_wall": "q.variant == 3" },
+                    { "a.fungal_shell_chest_sitting": "q.variant == 4" },
+                    { "a.fungal_shell_helmet_wall": "q.variant == 5" },
+                    { "a.hide_armour": "v.is_dropped || !v.has_any_armor" },
+                    "a.align_to_block",
+
+                    { "a.head.sitting": "q.variant == 0" },
+                    { "a.head.laying": "q.variant == 1" },
+                    { "a.head.boots_laying": "q.variant == 2" },
+                    { "a.head.leggings_wall": "q.variant == 3" },
+                    { "a.head.chest_sitting": "q.variant == 4" },
+                    { "a.head.helmet_wall": "q.variant == 5" }
+                ]
+            },
+            "particle_effects": {
+                "spores.base": "xp_backrooms:fungal_shell.spores.base",
+                "spores.wall.base": "xp_backrooms:fungal_shell.spores.wall.base",
+                "interact_ploom": "xp_backrooms:fungal_shell.interact_ploom"
+            },
+            "enable_attachables": true,
+            "render_controllers": [
+                "controller.render.player_fungal_shell.head",
+                "controller.render.player_fungal_shell"
+            ]
+        }
+    }
+}

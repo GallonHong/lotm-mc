@@ -1,0 +1,145 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:lobby_striped_wallpaper",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.is_below": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "minecraft:geometry.full_block"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:striped_wallpaper"
+                }
+            },
+            "minecraft:light_dampening": 15,
+            "minecraft:map_color": "#d1cf41",
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": true
+            },
+            "xp_backrooms:lobby_wallpaper_blocks.placement": {},
+            "tag:minecraft:is_axe_item_destructible": {}
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.5,
+                        "item_specific_speeds": [
+                            {
+                                "destroy_speed": 0.75,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:wooden_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.5,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:stone_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.4,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:iron_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.35,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:diamond_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.25,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:netherite_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.15,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:golden_tier')"
+                                }
+                            }
+                        ]
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:flammable": true
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.is_below')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:striped_wallpaper"
+                        }
+                    },
+                    "minecraft:map_color": "#D0D23E"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.is_below')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:material_instances": {
+                        "up": {
+                            "texture": "xp_backrooms:striped_wallpaper"
+                        },
+                        "down": {
+                            "texture": "xp_backrooms:striped_wallpaper"
+                        },
+                        "north": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        },
+                        "south": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        },
+                        "west": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        },
+                        "east": {
+                            "texture": "xp_backrooms:striped_wallpaper_baseboard"
+                        }
+                    },
+                    "minecraft:map_color": "#D0D23E"
+                }
+            }
+        ]
+    }
+}

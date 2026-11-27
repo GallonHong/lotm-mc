@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "xp_backrooms:hazmat_suit_boots",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.boots"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "xp_backrooms:hazmat_suit_boots"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet",
+        "protection": 4
+      },
+      "minecraft:durability": {
+        "damage_chance": {
+          "min": 10,
+          "max": 50
+        },
+        "max_durability": 420
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "xp_backrooms:hazmat_suit_boots"
+            ],
+            "repair_amount": "c.other->q.remaining_durability + 0.05 * c.other->q.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_feet",
+        "value": 3
+      },
+      "minecraft:display_name": {
+        "value": "§5危险品防护靴 [史诗]§r\n§7被动: 4点护甲，防滑抗腐蚀鞋底；集齐4件激活【后室适应】夜视与疾速I§r\n§8§o“踩过积水地毯与腐化菌丝的厚底防护靴，每一步都沉稳无声。”§r\n§e暴击率 +5个百分点§r\n§c最大生命 +12 HP§r §7(红心容量，合计上限100；穿戴不回血)§r"
+      }
+    }
+  }
+}

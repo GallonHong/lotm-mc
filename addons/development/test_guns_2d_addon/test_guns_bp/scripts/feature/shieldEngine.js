@@ -106,6 +106,8 @@ export class ShieldEngine {
       } catch {}
 
       // 4. 注册到持续 3.5 秒 (70 ticks) 的致盲眩晕瘫痪队列
+      try { target.addTag('tg_flash_stunned'); } catch {}
+      try { if (target.typeId === 'xp_backrooms:smiler') target.triggerEvent('xp_backrooms:fade'); } catch {}
       this.blindedMobs.set(target.id, {
        entity: target,
        remainingTicks: 70,
@@ -173,6 +175,9 @@ export class ShieldEngine {
        });
       } catch {}
      }
+     if (mob.typeId?.startsWith('xp_backrooms:')) {
+      try { mob.clearVelocity?.(); } catch {}
+     }
 
      // 头部持续产生眩晕失能粒子 (Dazed / Stunned Stars)
      if (info.remainingTicks % 5 === 0) {
@@ -192,6 +197,7 @@ export class ShieldEngine {
      }
 
      if (info.remainingTicks <= 0) {
+      try { mob.removeTag('tg_flash_stunned'); } catch {}
       this.blindedMobs.delete(mId);
      }
     } catch (err) {

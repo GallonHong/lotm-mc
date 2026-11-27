@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.vol_arcade.ghost.area_outline.resize": {
+      "loop": true,
+      "bones": {
+        "c_northwest_up": { "position": ["v.fx", "v.fyu", "-v.fz"] },
+        "c_northeast_up": { "position": ["-v.fx", "v.fyu", "-v.fz"] },
+        "c_southwest_up": { "position": ["v.fx", "v.fyu", "v.fz"] },
+        "c_southeast_up": { "position": ["-v.fx", "v.fyu", "v.fz"] },
+        "c_northwest_down": { "position": ["v.fx", 0, "-v.fz"] },
+        "c_northeast_down": { "position": ["-v.fx", 0, "-v.fz"] },
+        "c_southwest_down": { "position": ["v.fx", 0, "v.fz"] },
+        "c_southeast_down": { "position": ["-v.fx", 0, "v.fz"] },
+
+        "e_north_up": { "position": [0, "v.fyu", "-v.fz"], "scale": ["v.sx", 1, 1] },
+        "e_north_down": { "position": [0, 0, "-v.fz"], "scale": ["v.sx", 1, 1] },
+        "e_south_up": { "position": [0, "v.fyu", "v.fz"], "scale": ["v.sx", 1, 1] },
+        "e_south_down": { "position": [0, 0, "v.fz"], "scale": ["v.sx", 1, 1] },
+
+        "e_west_up": { "position": ["v.fx", "v.fyu", 0], "scale": [1, 1, "v.sz"] },
+        "e_west_down": { "position": ["v.fx", 0, 0], "scale": [1, 1, "v.sz"] },
+        "e_east_up": { "position": ["-v.fx", "v.fyu", 0], "scale": [1, 1, "v.sz"] },
+        "e_east_down": { "position": ["-v.fx", 0, 0], "scale": [1, 1, "v.sz"] },
+
+        "e_northwest_middle": { "position": ["v.fx", "v.fym", "-v.fz"], "scale": [1, "v.sy", 1] },
+        "e_northeast_middle": { "position": ["-v.fx", "v.fym", "-v.fz"], "scale": [1, "v.sy", 1] },
+        "e_southwest_middle": { "position": ["v.fx", "v.fym", "v.fz"], "scale": [1, "v.sy", 1] },
+        "e_southeast_middle": { "position": ["-v.fx", "v.fym", "v.fz"], "scale": [1, "v.sy", 1] }
+      }
+    }
+  }
+}

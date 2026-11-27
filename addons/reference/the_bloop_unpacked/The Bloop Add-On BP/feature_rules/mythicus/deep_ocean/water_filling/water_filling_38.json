@@ -1,0 +1,37 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "mythicus_blp:water_filling_38",
+            "places_feature": "mythicus_blp:mythicus/deep_ocean/water_filling/aggregate"
+        },
+        "conditions": {
+            "placement_pass": "final_pass",
+            "minecraft:biome_filter": [
+                {
+                    "all_of": [
+                        {
+                            "test": "has_biome_tag",
+                            "value": "mythicus_deep_ocean",
+                            "operator": "=="
+                        }
+                    ]
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 256, // 256
+            "scatter_chance": 100,
+            "x": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            },
+            "coordinate_eval_order": "xzy",
+            "y": 130,
+            "z": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            }
+        }
+    }
+}

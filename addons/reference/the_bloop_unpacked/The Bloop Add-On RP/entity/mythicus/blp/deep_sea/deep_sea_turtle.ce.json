@@ -1,0 +1,41 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:deep_sea_turtle",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/creatures/deep_sea_turtle"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.deep_sea_turtle"
+            },
+            "animations": {
+                "move_controller": "controller.animation.mythicus_blp.deep_sea_turtle",
+                "turtle_swim": "animation.mythicus_blp.deep_sea_turtle.turtle_swim",
+                "turtle_swim_idle": "animation.mythicus_blp.deep_sea_turtle.turtle_swim_idle",
+                "hide": "animation.mythicus_blp.deep_sea_turtle.hide",
+                "turtle_emerge": "animation.mythicus_blp.deep_sea_turtle.turtle_emerge",
+                "emerge": "animation.mythicus_blp.deep_sea_turtle.emerge",
+                "crab_hide": "animation.mythicus_blp.deep_sea_turtle.crab_hide",
+                "walk": "animation.mythicus_blp.deep_sea_turtle.walk",
+                "walk_aggro": "animation.mythicus_blp.deep_sea_turtle.attack"
+            },
+            "scripts": {
+                "animate": ["move_controller"]
+            },
+            "sound_effects": {
+                "transform_crab": "mythicus_blp:turtle.transform_crab",
+                "transform_turtle": "mythicus_blp:turtle.transform_turtle",
+                "transform_hide": "mythicus_blp:turtle.hide",
+                "transform_emerge": "mythicus_blp:turtle.emerge"
+            },
+            "render_controllers": ["controller.render.mythicus_blp.deep_sea_turtle"],
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_ds_turtle"
+            }
+        }
+    }
+}

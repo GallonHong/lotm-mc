@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "vol_arcade:plushie_allay",
+      "materials": {
+        "default": "entity_alphatest",
+        "blend": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/plushies/plushie_allay"
+      },
+      "geometry": {
+        "default": "geometry.vol_arcade.plushie_allay_head"
+      },
+      "animations": {
+        "allay_head": "animation.vol_arcade.plushie.allay_head"
+      },
+      "scripts": {
+        "animate": [
+          "allay_head"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.vol_arcade.plushie_head"
+      ]
+    }
+  }
+}

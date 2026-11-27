@@ -1,0 +1,196 @@
+{
+    "format_version": "1.16.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:flare",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "xp_backrooms:lit": {
+                    "type": "bool",
+                    "default": true,
+                    "client_sync": true
+                },
+                "xp_backrooms:despawning": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "xp_backrooms:direction": {
+                    "client_sync": true,
+                    "default": 0,
+                    "type": "int",
+                    "range": [-180, 180]
+                }
+            }
+        },
+        "component_groups": {
+            "xp_backrooms:projectile": {
+                "minecraft:projectile": {
+                    "power": 1.25,
+                    "gravity": 0.03,
+                    "inertia": 0.9999,
+                    "uncertainty_base": 1,
+                    "uncertainty_multiplier": 0,
+                    "anchor": 1,
+                    "should_bounce": false,
+                    "offset": [0, -0.1, 0]
+                },
+                "minecraft:physics": {
+                    "has_gravity": false
+                },
+                "minecraft:flying_speed": {
+                    "value": 0.01
+                },
+                "minecraft:variant": {
+                    "value": 0
+                }
+            },
+            "xp_backrooms:grounded": {
+                "minecraft:physics": {},
+                "minecraft:variant": {
+                    "value": 1
+                }
+            },
+            "xp_backrooms:despawn": {
+                "minecraft:instant_despawn": {}
+            },
+            "xp_backrooms:delayed_despawn": {
+                "minecraft:timer": {
+                    "time": 2,
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "xp_backrooms:despawn",
+                        "target": "self"
+                    }
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:collision_box": {
+                "width": 0.1,
+                "height": 0.1
+            },
+            "minecraft:custom_hit_test": {
+                "hitboxes": [
+                    {
+                        "width": 0.5,
+                        "height": 0.5,
+                        "pivot": [0, 0.25, 0]
+                    }
+                ]
+            },
+            "minecraft:physics": {},
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:type_family": {
+                "family": ["xp", "projectile", "flare"]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "entity_attack",
+                        "on_damage": {
+                            "event": "xp_backrooms:drop_as_item"
+                        },
+                        "deals_damage": false
+                    },
+                    {
+                        "cause": "fall",
+                        "deals_damage": false
+                    },
+                    {
+                        "cause": "suffocation",
+                        "deals_damage": false,
+                        "on_damage": {
+                            "event": "xp_backrooms:suffocating"
+                        }
+                    }
+                ]
+            },
+            "minecraft:inside_block_notifier": {
+                "block_list": [
+                    {
+                        "block": { "name": "minecraft:lava" },
+                        "entered_block_event": {
+                            "event": "xp_backrooms:flare_destroy",
+                            "target": "self"
+                        }
+                    },
+                    {
+                        "block": { "name": "minecraft:water" },
+                        "entered_block_event": {
+                            "event": "xp_backrooms:flare_water_extinguish",
+                            "target": "self"
+                        }
+                    }
+                ]
+            },
+            "minecraft:interact": {
+                "interactions": [
+                    {
+                        "on_interact": {
+                            "event": "xp_backrooms:drop_as_item"
+                        }
+                    }
+                ]
+            },
+            "minecraft:timer": {
+                "time": 5,
+                "looping": true,
+                "time_down_event": {
+                    "event": "xp_backrooms:update",
+                    "target": "self"
+                }
+            },
+            "minecraft:entity_sensor": {
+                "sensor_range": 1,
+                "event": "xp_backrooms:ignite_nearby_entities"
+            }
+        },
+        "events": {
+            "xp_backrooms:ignite_nearby_entities": {},
+            "xp_backrooms:flare_destroy": {},
+            "xp_backrooms:flare_water_extinguish": {},
+            "xp_backrooms:drop_as_item": {},
+            "xp_backrooms:update": {},
+            "xp_backrooms:suffocating": {},
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": ["xp_backrooms:projectile"]
+                },
+                "remove": {
+                    "component_groups": ["xp_backrooms:grounded"]
+                }
+            },
+            "xp_backrooms:become_grounded": {
+                "add": {
+                    "component_groups": ["xp_backrooms:grounded"]
+                },
+                "remove": {
+                    "component_groups": ["xp_backrooms:projectile"]
+                }
+            },
+            "xp_backrooms:despawn": {
+                "add": {
+                    "component_groups": ["xp_backrooms:despawn"]
+                }
+            },
+            "xp_backrooms:delayed_despawn": {
+                "add": {
+                    "component_groups": ["xp_backrooms:delayed_despawn"]
+                },
+                "set_property": {
+                    "xp_backrooms:despawning": true
+                }
+            }
+        }
+    }
+}

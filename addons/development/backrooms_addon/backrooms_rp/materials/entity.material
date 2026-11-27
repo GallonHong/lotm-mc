@@ -1,0 +1,298 @@
+{
+    "materials": {
+        "version": "1.0.0",
+        "xp_backrooms_smiler:entity_alphatest": {
+            "+defines": [
+                "Blending",
+                "USE_UV_ANIM"
+            ],
+            "+states": [
+                "Blending"
+            ]
+        },
+        "xp_backrooms_smiler_hair:entity_alphatest": {
+            "+defines": [
+                "Blending",
+                "USE_UV_ANIM"
+            ],
+            "+states": [
+                "Blending",
+                "DisableDepthWrite",
+                "DisableAlphaWrite"
+            ]
+        },
+        "xp_backrooms_smiler_face:entity_alphatest": {
+            "depthFunc": "LessEqual",
+            "+defines": [
+                "Blending",
+                "ALWAYS_LIT",
+                "DISABLE_TINTING",
+                "USE_EMISSIVE",
+                "USE_UV_ANIM"
+            ],
+            "+states": [
+                "Blending"
+            ]
+        },
+        "xp_backrooms_death_entity:entity_alphatest": {
+            "depthFunc": "LessEqual",
+            "+defines": [
+                "ALWAYS_LIT",
+                "DISABLE_TINTING",
+                "USE_EMISSIVE"
+            ]
+        },
+        "xp_backrooms_death_entity_shadow:entity_alphablend": {
+            "depthFunc": "LessEqual",
+            "+defines": [
+                "Blending"
+            ],
+            "+states": [
+                "Blending",
+                "DisableCulling",
+                "DisableDepthWrite",
+                "DisableAlphaWrite"
+            ]
+        },
+        "xp_backrooms_phasing_entity:entity_alphatest": {
+            "+defines": [
+                "USE_UV_ANIM",
+                "DISABLE_TINTING",
+                "ALWAYS_LIT",
+                "USE_EMISSIVE",
+                "NO_OCCLUSION"
+            ]
+        },
+        "xp_backrooms_alphatest_animated:entity_alphatest": {
+            "+defines": [
+                "USE_UV_ANIM"
+            ],
+            "+samplerStates": [
+                {
+                    "samplerIndex": 0,
+                    "textureWrap": "Repeat"
+                }
+            ]
+        },
+        "marker_cube:entity_alphablend": {
+            "depthFunc": "Always",
+            "-states": [
+                "DisableCulling"
+            ],
+            "+defines": [
+                "DISABLE_TINTING",
+                "ALWAYS_LIT",
+                "USE_EMISSIVE",
+                "NO_OCCLUSION",
+                "USE_UV_ANIM"
+            ],
+            "-defines": [
+                "FANCY",
+                "ENABLE_LIGHT"
+            ]
+        },
+        "xp_backrooms_phasing:entity_alphablend": {
+            "+states": [
+                "DisableDepthWrite",
+                "DisableCulling"
+            ],
+            "depthFunc": "Always",
+            "-defines": [
+                "FANCY"
+            ],
+            "+defines": [
+                "USE_UV_ANIM"
+            ]
+        },
+        "xp_backrooms_phasing_overlay:xp_backrooms_phasing": {
+            "+defines": [
+                "USE_UV_ANIM"
+            ]
+        },
+        "xp_backrooms_siren_glass:entity_alphablend": {
+            "+defines": [
+                "USE_UV_ANIM"
+            ]
+        },
+        "xp_backrooms_siren_bulb:entity_emissive": {
+            "+defines": [
+                "USE_UV_ANIM"
+            ]
+        },
+        "xp_backrooms_siren_red:entity_beam_additive": {
+            "+defines": [
+                "USE_UV_ANIM"
+            ]
+        },
+        "marker_cube_bits:entity_beam_additive": {
+            "depthFunc": "Always",
+            "-states": [
+                "DisableCulling"
+            ],
+            "+defines": [
+                "DISABLE_TINTING",
+                "ALWAYS_LIT",
+                "USE_EMISSIVE",
+                "NO_OCCLUSION",
+                "USE_UV_ANIM"
+            ],
+            "-defines": [
+                "FANCY",
+                "ENABLE_LIGHT"
+            ]
+        },
+        "spectral_visor_pulse:entity_beam_additive": {
+            "-states": [
+                "DisableCulling"
+            ],
+            "+defines": [
+                "DISABLE_TINTING",
+                "ALWAYS_LIT",
+                "USE_EMISSIVE",
+                "NO_OCCLUSION",
+                "USE_UV_ANIM"
+            ],
+            "-defines": [
+                "FANCY",
+                "ENABLE_LIGHT"
+            ]
+        },
+        "marker_dot:entity_alphatest": {
+            "depthFunc": "Always",
+            "+defines": [
+                "DISABLE_TINTING",
+                "ALWAYS_LIT",
+                "USE_EMISSIVE",
+                "NO_OCCLUSION"
+            ],
+            "-defines": [
+                "FANCY",
+                "ENABLE_LIGHT"
+            ]
+        },
+        "xp_visor_lines:entity_alphablend": {
+            "+states": [
+                "DisableDepthWrite",
+                "DisableCulling"
+            ],
+            "+samplerStates": [
+                {
+                    "samplerIndex": 0,
+                    "textureWrap": "Repeat"
+                }
+            ],
+            "+defines": [
+                "USE_UV_ANIM"
+            ]
+        },
+        "xp_note_handheld:entity_alphatest": {
+            "-states": [
+                "DisableCulling"
+            ],
+            "depthBias": 100,
+            "slopeScaledDepthBias": 0.1,
+            "depthBiasOGL": 0.5,
+            "slopeScaledDepthBiasOGL": 0.5
+        },
+        "xp_flare_lit:entity_emissive_alpha": {
+            "-defines": [
+                "FANCY"
+            ]
+        },
+        "xp_camera_flash:entity_beam_additive": {
+            "+defines": [
+                "USE_UV_ANIM"
+            ],
+            "-defines": [
+                "FANCY"
+            ]
+        },
+        "xp_camera_flash_new:entity": {
+            "+defines": [
+                "USE_EMISSIVE"
+            ],
+            "+states": [
+                "Blending",
+                "DisableCulling"
+            ],
+            "vertexFields": [
+                {
+                    "field": "Position"
+                },
+                {
+                    "field": "Color"
+                },
+                {
+                    "field": "Normal"
+                },
+                {
+                    "field": "UV0"
+                }
+            ],
+            "variants": [
+                {
+                    "skinning": {
+                        "+defines": [
+                            "USE_SKINNING"
+                        ],
+                        "vertexFields": [
+                            {
+                                "field": "Position"
+                            },
+                            {
+                                "field": "BoneId0"
+                            },
+                            {
+                                "field": "Color"
+                            },
+                            {
+                                "field": "Normal"
+                            },
+                            {
+                                "field": "UV0"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "msaaSupport": "Both"
+        },
+        "xp_backrooms_visor_hud:entity_alphatest": {
+            "+states": [
+                "DisableDepthWrite",
+                "DisableCulling",
+                "Blending"
+            ],
+            "depthFunc": "Always",
+            "-defines": [
+                "FANCY"
+            ],
+            "+defines": [
+                "USE_UV_ANIM"
+            ]
+        },
+        "xp_flicker_tint:entity_static": {
+            "+states": [
+                "Blending",
+                "DisableDepthWrite",
+                "DisableCulling"
+            ],
+            "depthFunc": "Always",
+            "-defines": [
+                "FANCY"
+            ],
+            "+defines": [
+                "USE_EMISSIVE",
+                "ALPHA_TEST",
+                "BLEND",
+                "USE_OVERLAY"
+            ],
+            "blendSrc": "DestColor",
+            "blendDst": "SourceColor"
+        },
+        "xp_flicker_inverse:xp_flicker_tint": {
+            "blendSrc": "OneMinusDestColor",
+            "blendDst": "OneMinusSrcColor"
+        }
+    }
+}

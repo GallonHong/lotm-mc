@@ -1,0 +1,135 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:item_printer",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true],
+                "xp_backrooms:multiblock.is_placed": [false, true],
+                "xp_backrooms:item_printer.active": [false, true]
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                }
+            }
+        },
+
+        "components": {
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:destructible_by_mining": false,
+
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.item_printer"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:item_printer",
+                    "render_method": "alpha_test"
+                }
+            },
+
+            "minecraft:map_color": "#cdc590",
+
+            "minecraft:selection_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 16, 16]
+            },
+            "minecraft:collision_box": true,
+
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+
+            "xp_backrooms:item_printer.interaction": {},
+            "minecraft:tick": {
+                // The tick component is added in the 'active' permutation.
+                // It must also be added here because otherwise it causes
+                // content log errors. Tick is only used to disable the 'active'
+                // state in certain conditions so it doesn't cause any harm when
+                // it's here.
+                "looping": false,
+                "interval_range": [0, 0]
+            },
+            "tag:xp_backrooms:cancel_torch": {}
+        },
+
+        "permutations": [
+            // Active
+            {
+                "condition": "query.block_state('xp_backrooms:item_printer.active')",
+                "components": {
+                    // Used for validating the block state based on existance of the
+                    // item_printer_entity
+                    "minecraft:tick": {
+                        "looping": true,
+                        "interval_range": [20, 20]
+                    }
+                }
+            },
+
+            // Natural/Printed
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 2
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    }
+                }
+            },
+
+            // Directional States
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [-180, 0, -180]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, -90, 0]
+                    }
+                }
+            }
+        ]
+    }
+}

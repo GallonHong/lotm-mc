@@ -1,0 +1,194 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "finearts_island_dimension:pirate_skeleton",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "finearts:attack_locked": {
+                    "type": "bool",
+                    "default": false
+                }
+            }
+        },
+        "component_groups": {
+            "finearts:attack_locked": {
+                "minecraft:movement": {
+                    "value": 0
+                },
+                "minecraft:timer": {
+                    "time": 1,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "finearts:end_attack_lock",
+                        "target": "self"
+                    }
+                }
+            },
+            "finearts:moving": {
+                "minecraft:movement": {
+                    "value": 0.25
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "pirate_skeleton",
+                    "skeleton",
+                    "monster",
+                    "undead",
+                    "mob"
+                ]
+            },
+            "minecraft:health": {
+                "value": 20,
+                "max": 20
+            },
+            "minecraft:collision_box": {
+                "width": 0.6,
+                "height": 1.8
+            },
+            "minecraft:physics": {},
+            "minecraft:movement": {
+                "value": 0.25
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:attack": {
+                "damage": 4
+            },
+            "minecraft:follow_range": {
+                "value": 24,
+                "max": 24
+            },
+            "minecraft:navigation.walk": {
+                "can_path_over_water": false,
+                "avoid_water": true
+            },
+            "minecraft:jump.static": {},
+            "minecraft:behavior.float": {
+                "priority": 0
+            },
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 1,
+                "alert_same_type": true
+            },
+            "minecraft:behavior.nearest_attackable_target": {
+                "priority": 2,
+                "must_see": true,
+                "reselect_targets": true,
+                "within_radius": 24,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "player"
+                        },
+                        "max_dist": 24
+                    }
+                ]
+            },
+            "minecraft:behavior.delayed_attack": {
+                "priority": 3,
+                "attack_once": false,
+                "track_target": true,
+                "require_complete_path": false,
+                "reach_multiplier": 4,
+                "speed_multiplier": 1.2,
+                "attack_duration": 1,
+                "hit_delay_pct": 0.5833
+            },
+            "minecraft:behavior.random_stroll": {
+                "priority": 6,
+                "speed_multiplier": 1
+            },
+            "minecraft:behavior.look_at_player": {
+                "priority": 7,
+                "look_distance": 6
+            },
+            "minecraft:behavior.random_look_around": {
+                "priority": 8
+            },
+            "minecraft:environment_sensor": {
+                "triggers": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "has_target",
+                                    "subject": "self",
+                                    "value": true
+                                },
+                                {
+                                    "test": "target_distance",
+                                    "subject": "self",
+                                    "operator": "<=",
+                                    "value": 2.5
+                                },
+                                {
+                                    "test": "bool_property",
+                                    "subject": "self",
+                                    "domain": "finearts:attack_locked",
+                                    "value": false
+                                }
+                            ]
+                        },
+                        "event": "finearts:start_attack_lock"
+                    }
+                ]
+            },
+            "minecraft:knockback_resistance": {
+                "value": 0.7,
+                "max": 0.7
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/finearts/island_dimension/entities/pirate_skeleton.json"
+            }
+        },
+        "events": {
+            "finearts:start_attack_lock": {
+                "remove": {
+                    "component_groups": [
+                        "finearts:moving"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "finearts:attack_locked"
+                    ]
+                },
+                "set_property": {
+                    "finearts:attack_locked": true
+                }
+            },
+            "finearts:end_attack_lock": {
+                "remove": {
+                    "component_groups": [
+                        "finearts:attack_locked"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "finearts:moving"
+                    ]
+                },
+                "set_property": {
+                    "finearts:attack_locked": false
+                }
+            },
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": [
+                        "finearts:moving"
+                    ]
+                },
+                "set_property": {
+                    "finearts:attack_locked": false
+                }
+            }
+        }
+    }
+}

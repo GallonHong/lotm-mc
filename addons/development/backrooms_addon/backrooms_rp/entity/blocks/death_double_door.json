@@ -1,0 +1,52 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:death_double_door",
+
+            "geometry": {
+                "default": "geometry.xp_backrooms.death_double_doors"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/death_double_door"
+            },
+            "materials": { "default": "entity_alphatest" },
+            "render_controllers": [
+                "controller.render.xp_backrooms.death_double_door"
+            ],
+            "enable_attachables": false,
+
+            "scripts": {
+                "animate": [
+                    "c.movement",
+                    "c.exit_ambience",
+                    { "a.flipped": "q.property('xp_backrooms:is_flipped')" }
+                ]
+            },
+            "animations": {
+                // Animation Controllers //
+                "c.movement": "controller.animation.xp_backrooms.death_double_doors.movement",
+                "c.exit_ambience": "controller.animation.xp_backrooms.death_double_doors.exit_ambience",
+
+                // Animations //
+                "a.open": "animation.xp_backrooms.double_doors.open",
+                "a.close": "animation.xp_backrooms.double_doors.close",
+                "a.closed": "animation.xp_backrooms.double_doors.closed",
+                "a.flipped": "animation.xp_backrooms.double_doors.flipped"
+            },
+
+            "sound_effects": {
+                "close": "xp_backrooms:doors_death.close",
+                "slam": "xp_backrooms:doors_death.slam"
+            },
+            "particle_effects": {
+                "smoke": "xp_backrooms:death_double_door.smoke",
+                "smoke.1": "xp_backrooms:death_double_door.smoke.1",
+                "bits": "xp_backrooms:death_double_door.bits",
+
+                "darken": "xp_backrooms:death_double_door.darken",
+                "darken_center": "xp_backrooms:death_double_door.darken_center"
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:exit",
+      "geometry": {
+        "default": "geometry.vol_arcade.core.exit"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/core/exit"
+      },
+      "materials": { "default": "entity_emissive_alpha_one_sided", "outline": "entity_emissive_alpha_one_sided" },
+      "render_controllers": ["controller.render.vol_arcade.core.exit"],
+      "scripts": {
+        "scale": "0.5"
+      }
+    }
+  }
+}

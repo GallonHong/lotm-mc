@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.finearts_island_dimension.crow_root": {
+      "states": {
+        "default": {
+          "animations": [
+            "general",
+            {"walk": "q.is_on_ground ? q.modified_move_speed : 0"}
+          ],
+          "transitions": [
+            {"flying": "!q.is_on_ground"}
+          ]
+        },
+        "flying": {
+          "animations": [
+            "general",
+            "flying"
+          ],
+          "transitions": [
+            {
+              "default": "q.is_on_ground"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

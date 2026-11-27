@@ -1,0 +1,43 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xp_backrooms.block_scanner.hold.fp": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": [65.94283, 58.10174, -63.23238],
+					"position": [5.07997, 24.29228, -0.26081]
+				}
+			}
+		},
+		"animation.xp_backrooms.block_scanner.hold.tp": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": [90, 0, 0],
+					"position": [1, 20.75, 0],
+					"scale": 0.8
+				}
+			}
+		},
+		"animation.xp_backrooms.block_scanner.scanning": {
+			"animation_length": 1.5,
+			"bones": {
+				"scanner": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.2": ["c.is_first_person ? -8+math.sin(q.anim_time*1500)*1 : 0", 0, 0],
+						"1.3": ["c.is_first_person ? 18+math.sin(q.anim_time*500)*2 : 0", 0, 0],
+						"1.5": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.2": [0, "c.is_first_person ? -0.5+math.sin(q.anim_time*1500)*0.1 : 0", "c.is_first_person ? 1 : 0"],
+						"1.3": [0, "c.is_first_person ? -0.5+math.sin(q.anim_time*1500)*0.1 : 0", "c.is_first_person ? 1 : 0"],
+						"1.5": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

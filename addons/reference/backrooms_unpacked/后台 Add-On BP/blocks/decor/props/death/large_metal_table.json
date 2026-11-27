@@ -1,0 +1,203 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:large_metal_table",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:multiblock.part": [
+                    0,
+                    1,
+                    2,
+                    3
+                ],
+                "xp_backrooms:multiblock.is_placed": [
+                    false,
+                    true
+                ]
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ]
+                }
+            }
+        },
+        "components": {
+            "xp_backrooms:multiblock.placement.2x1x2": {},
+            "xp_backrooms:multiblock.destruction.2x1x2": {},
+            "minecraft:map_color": "#FF0000",
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.large_metal_table.icon"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:large_metal_table",
+                    "render_method": "alpha_test"
+                }
+            },
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:destructible_by_mining": true,
+            "tag:minecraft:is_pickaxe_item_destructible": {},
+            "tag:xp_backrooms:cancel_torch": {}
+        },
+        "permutations": [
+            {
+                "condition": "!query.block_state('xp_backrooms:multiblock.is_placed')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.large_metal_table.icon"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:large_metal_table",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:map_color": "#430104"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 0 && query.block_state('xp_backrooms:multiblock.is_placed')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.large_metal_table.0"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:large_metal_table",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:map_color": "#430104"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 1 && query.block_state('xp_backrooms:multiblock.is_placed')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.large_metal_table.1"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:large_metal_table",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:map_color": "#430104"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 2 && query.block_state('xp_backrooms:multiblock.is_placed')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.large_metal_table.2"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:large_metal_table",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:map_color": "#430104"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 3 && query.block_state('xp_backrooms:multiblock.is_placed')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.large_metal_table.3"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:large_metal_table",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:map_color": "#430104"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json"
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            270,
+                            0
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

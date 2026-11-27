@@ -1,0 +1,1 @@
+scoreboard objectives add aughbar dummy aughbar

@@ -1,0 +1,31 @@
+{
+    "format_version": "1.8.0",
+    "minecraft:spawn_rules": {
+        "description": {
+            "identifier": "xp_backrooms:smiler",
+            "population_control": "monster"
+        },
+        "conditions": [
+            {
+                "minecraft:spawns_underground": {},
+                "minecraft:spawns_on_block_filter": "xp_backrooms:damp_carpet",
+                "minecraft:brightness_filter": {
+                    "min": 0,
+                    "max": 4,
+                    "adjust_for_weather": false
+                },
+                "minecraft:weight": {
+                    "default": 100
+                },
+                "minecraft:herd": {
+                    "min_size": 1,
+                    "max_size": 1
+                },
+                "minecraft:difficulty_filter": {
+                    "max": "hard",
+                    "min": "easy"
+                }
+            }
+        ]
+    }
+}

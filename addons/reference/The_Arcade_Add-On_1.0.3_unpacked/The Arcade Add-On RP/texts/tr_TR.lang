@@ -1,0 +1,307 @@
+pack.description=Gerçekten çalışan atari makineleri yap ve onlarda oyna.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Atari eşyaları
+vol_arcade:itemGroup.name.arcade_blocks=Atari blokları
+vol_arcade:itemGroup.name.arcade_plushies=Atari peluşları
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Bowling
+entity.vol_arcade:hockey_main.name=Hava hokeyi
+entity.vol_arcade:hockey_puck.name=Hava hokeyi tutacağı
+entity.vol_arcade:hockey_disc.name=Hava hokeyi diski
+entity.vol_arcade:ball_drop_main.name=Top Düşürme
+entity.vol_arcade:memory_main.name=Hafıza
+entity.vol_arcade:claw_main.name=Pençe makinesi
+entity.vol_arcade:claw_plushie.name=Peluş
+entity.vol_arcade:portal_main.name=Cep Atari Portalı
+tile.vol_arcade:steel_trapdoor.name=Çelik kapak
+tile.vol_arcade:arcade_exit.name=Atari çıkışı
+tile.vol_arcade:dance_pad_up.name=Dans pedi (yukarı)
+tile.vol_arcade:dance_pad_down.name=Dans pedi (aşağı)
+tile.vol_arcade:dance_pad_left.name=Dans pedi (sol)
+tile.vol_arcade:dance_pad_right.name=Dans pedi (sağ)
+tile.vol_arcade:dance_pad_blank.name=Dans pedi
+tile.vol_arcade:dance_base.name=Dans tabanı
+tile.vol_arcade:bowling_lane.name=Bowling pisti
+tile.vol_arcade:bowling_gutter.name=Bowling oluğu
+tile.vol_arcade:bowling_pindeck.name=Labut alanı
+tile.vol_arcade:cabinet_tube.name=Kabin borusu
+tile.vol_arcade:plushie_panda.name=Panda peluş
+tile.vol_arcade:plushie_teddy_bear.name=Oyuncak ayı peluş
+tile.vol_arcade:plushie_sulfur_block.name=Kükürt bloğu peluş
+tile.vol_arcade:plushie_pink_kitty.name=Pembe kedi peluş
+tile.vol_arcade:plushie_mushroom.name=Mantar peluş
+tile.vol_arcade:plushie_dolphin.name=Yunus peluş
+tile.vol_arcade:plushie_capybara.name=Kapibara peluş
+tile.vol_arcade:plushie_axolotl.name=Aksolotl peluş
+tile.vol_arcade:plushie_allay.name=Allay peluş
+tile.vol_arcade:plushie_alien_kitty.name=Uzaylı kedi peluş
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Kabin çekirdeği
+tile.vol_arcade:cabinet_screen.name=Kabin ekranı
+tile.vol_arcade:cartridge_dino.name=Billy The Jogger kartuşu
+tile.vol_arcade:cartridge_dance.name=Beat Rush kartuşu
+tile.vol_arcade:cartridge_bonk.name=Bonk-a-Mole kartuşu
+tile.vol_arcade:cartridge_bowling.name=Bowling kartuşu
+tile.vol_arcade:cartridge_hockey.name=Hava hokeyi kartuşu
+tile.vol_arcade:cartridge_balldrop.name=Top düşürme kartuşu
+tile.vol_arcade:cartridge_claw.name=Pençe makinesi kartuşu
+tile.vol_arcade:cartridge_memory.name=Hafıza kartuşu
+tile.vol_arcade:cartridge_pocket_arcade.name=Cep Atari kartuşu
+entity.vol_arcade:core_ghost.name=Yapım kılavuzu
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Billy The Jogger yerleştir
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Beat Rush yerleştir
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Bonk-a-Mole yerleştir
+
+## Economy
+item.vol_arcade:core_ticket=Atari bileti
+item.vol_arcade:guide_book=The Arcade Add-On rehberi
+item.vol_arcade:bowling_ball=Bowling topu
+item.vol_arcade:bowling_ball_idle=Bowling topu
+item.vol_arcade:plushie_panda=Panda peluş
+item.vol_arcade:plushie_teddy_bear=Oyuncak ayı peluş
+item.vol_arcade:plushie_sulfur_block=Kükürt bloğu peluş
+item.vol_arcade:plushie_pink_kitty=Pembe kedi peluş
+item.vol_arcade:plushie_mushroom=Mantar peluş
+item.vol_arcade:plushie_dolphin=Yunus peluş
+item.vol_arcade:plushie_capybara=Kapibara peluş
+item.vol_arcade:plushie_axolotl=Aksolotl peluş
+item.vol_arcade:plushie_allay=Allay peluş
+item.vol_arcade:plushie_alien_kitty=Uzaylı kedi peluş
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Açık mavi neon blok
+tile.vol_arcade:lime_neon_block.name=Limon yeşili neon blok
+tile.vol_arcade:yellow_neon_block.name=Sarı neon blok
+tile.vol_arcade:red_neon_block.name=Kırmızı neon blok
+tile.vol_arcade:purple_neon_block.name=Mor neon blok
+tile.vol_arcade:step.name=Neon panel
+tile.vol_arcade:animated_neon_block.name=Animasyonlu neon blok
+tile.vol_arcade:black_neon_block.name=Siyah neon blok
+tile.vol_arcade:neon_carpet.name=Neon basamak
+tile.vol_arcade:light_blue_neon_rod.name=Açık mavi neon tüp
+tile.vol_arcade:lime_neon_rod.name=Limon yeşili neon tüp
+tile.vol_arcade:yellow_neon_rod.name=Sarı neon tüp
+tile.vol_arcade:red_neon_rod.name=Kırmızı neon tüp
+tile.vol_arcade:purple_neon_rod.name=Mor neon tüp
+tile.vol_arcade:black_neon_rod.name=Siyah neon tüp
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Şu anda bir oyun devam ediyor.
+vol_arcade.hockey.challenger=§eBir rakip katıldı!
+vol_arcade.hockey.press_start=§eOynamak için bir tutacağa bas!
+vol_arcade.hockey.join_blue=§eKatılmak için §9mavi§e tutacağa bas!
+vol_arcade.hockey.join_red=§eKatılmak için §ckırmızı§e tutacağa bas!
+vol_arcade.hockey.win_blue=§9§lMAVİ KAZANDI!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lKIRMIZI KAZANDI!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Oyun bitti.
+vol_arcade.hockey.left=§7%s ayrıldı.
+vol_arcade.hockey.left_cpu=§7%s ayrıldı, kontrolü bilgisayar devraldı.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Disk çok mu hızlı ya da yavaş? Çömelerek makineyle etkileşime geçip hassasiyeti ayarla!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r burada oynuyor. Sıranı bekle!
+vol_arcade.arcade.enter=§b>>§r The Arcade Add-On'a hoş geldin! İyi eğlenceler.
+vol_arcade.arcade.rebuilt=§b>>§r Cep Atari güncellendi!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lMÜKEMMEL!§r §7+%s
+vol_arcade.dance.good=§a§lİYİ§r §7+%s
+vol_arcade.dance.okay=§e§lFENA DEĞİL§r §7+%s
+vol_arcade.dance.miss=§c§lISKA
+vol_arcade.dance.over=§dOyun bitti!§r Skor: §l%s§r
+vol_arcade.dance.over_tickets=§dOyun bitti!§r Skor: §l%s§r   §7+§e%s§7 bilet
+## Memory
+vol_arcade.memory.win=§dÇözüldü!§r Tam dizi §l%s§r   §7+§e%s§7 bilet
+vol_arcade.memory.over=§dOyun bitti!§r Ulaşılan uzunluk §l%s§r   §7+§e%s§7 bilet
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fÇıkmak için :_input_key.sneak: §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aBowling pisti hazır (%s uzunluk) · iade yerinden top al
+vol_arcade.bowling.empty_hand=§7Topu almak için elini boşalt
+vol_arcade.bowling.grabbed=§eBowling topu alındı · güç toplamak için basılı tut, atmak için bırak
+vol_arcade.bowling.over=§aOyun bitti! Skor %s
+vol_arcade.bowling.over_tickets=§aOyun bitti! Skor %s · +%s bilet
+vol_arcade.bowling.abandon=§eSkor %s
+vol_arcade.bowling.abandon_tickets=§eSkor %s · +%s bilet
+vol_arcade.bowling.lane_busy=§7Pist meşgul · topun dönmesini bekle
+vol_arcade.bowling.lane_game=§7Bu pistte bir oyun devam ediyor
+vol_arcade.bowling.lane_other=§7Bu pisti başka bir oyuncu kullanıyor
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Billy'yi bitmeyen bir koşuya çıkar! Her basış bir zıplama: kaktüsleri aş, sinekleri savuştur, madeni para ve kalpleri toplayarak koşuyu sürdür.
+vol_arcade.bonk.desc=Süre bitmeden çıkan köstebeklere vur, ama kızgın kırmızılara dokunma!
+vol_arcade.dance.desc=Ok çizgiye geldiğinde eşleşen pede bas. Başlamak için üst pede geç.
+vol_arcade.bowling.desc=Güç topla ve bırak, top pistte yuvarlansın. En yüksek skor için on labutun hepsini devir!
+vol_arcade.hockey.desc=Tarafını seçmek için bir tutacağa bas, sonra bakışınla yönlendir. Önce 7 gol atan kazanır. Diğer uçtan bir rakip katılabilir!
+vol_arcade.balldrop.desc=Bir top bırakmak ve geçmekte olan kovaya düşürmek için etkileşime geç. Top da süre de sınırlı, iyi zamanla ve elinden geldiğince çok yakala!
+vol_arcade.claw.desc=Joystick'i tut ve pençeyi bir peluşun üstüne getir. Bırakmak için çömel, her açıdan nişan almak için etrafında dolaş, sonra pençeyi indirmek için etkileşime geç!
+vol_arcade.portal.desc=§7Sadece takılıp arkadaşlarınla oynamak mı istiyorsun? Buyur gel!\n\n§7- §fMacera modu§7: blok kırılmaz, blok konulmaz, sadece oynanır.\n§7- Çıkmak için §fEXIT§7 tabelasını bul ve öylece yürüyerek çık.\n§7- Bu dünyadaki herkes tarafından paylaşılır!
+
+vol_arcade.memory.desc=Renk dizisinin yanıp sönmesini izle, sonra düğmelere basarak tekrarla. Her turda bir uzar ve düğmeler her seferinde karışır. Üç hatada oyun biter!
+vol_arcade.claw.needtickets=§e>>§r Oynamak için §6%s bilet§r gerek. Diğer oyunlardan kazan!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aYakala§r     :_input_key.sneak: §7Çık
+vol_arcade.claw.released=§7Joystick'i bıraktın. Tekrar tutmak için :_input_key.use:
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Kuşbakışı kamera
+vol_arcade.hockey.pref_sens=Kontrol hassasiyeti (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=İpucu: tam deneyim için ayarlardan müzik sesini aç!
+vol_arcade.dance.intro_play=Hadi dans edelim!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Herhangi bir oyun makinesini ayarlamak için çömelerek etkileşime geç!
+vol_arcade.tip.title=Atari ipucu
+vol_arcade.tip.ok=Anlaşıldı!
+vol_arcade.build.machine=Atari oyunu
+vol_arcade.build.no_machine=§cO kartuş için oyun yok
+vol_arcade.build.wrong_dim=§cAtari oyunları yalnızca Ana Dünya'da inşa edilebilir.
+vol_arcade.build.place_blocks=§eİnşa etmek için işaretli blokları yerleştir · seçenekler için çekirdekle etkileşime geç
+vol_arcade.build.built=§aOyun inşa edildi!
+vol_arcade.build.ejected=§7Kartuş çıkarıldı
+vol_arcade.build.core_empty=§7Bir oyun Kartuşu tut ve inşaya başlamak için bu Kabin çekirdeğinde kullan.
+vol_arcade.build.built_core=§7Bu oyun inşa edildi ve oynamaya hazır.\n\n§7Sökmek için §fKabin çekirdeğini§7 kır.
+vol_arcade.build.needed=§7İnşa için hâlâ gerekli:
+vol_arcade.build.place_hint=\n§8Yukarıdaki blokları parlayan kılavuzlara ya da bu Kabin çekirdeğine yerleştir.
+vol_arcade.build.rotate_cw=Saat yönünde döndür
+vol_arcade.build.rotate_ccw=Saat yönünün tersine döndür
+vol_arcade.build.guides_show=Kılavuzları göster
+vol_arcade.build.guides_hide=Kılavuzları gizle
+vol_arcade.build.eject=Kartuşu çıkar
+vol_arcade.build.no_rotate=§cAlan blokları yerleştirildikten sonra döndürülemez. Önce onları kır.
+vol_arcade.build.fill_need=§7Bu alanı doldurmak için %s §f%s§7 tut
+vol_arcade.build.fill_short=§cBu alanı doldurmak için %s §f%s§c tut · sende %s var
+vol_arcade.build.hold_place=§7Buraya koymak için §f%s§7 tut
+vol_arcade.build.any_planks=Kalas (herhangi bir tür)
+vol_arcade.build.leaderboard=Sıralama
+vol_arcade.build.destroy=Yık
+vol_arcade.build.lb_header=§lKüresel sıralama
+vol_arcade.build.lb_empty=§7Henüz skor yok. Rekor kıran ilk kişi ol!
+vol_arcade.build.lb_best=§7En iyin: §a%s
+vol_arcade.build.lb_wins=§7Galibiyetlerin: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bThe Arcade Add-On rehberi
+vol_arcade.guide.pick=§7Okumak için bir konu seç:
+vol_arcade.guide.back=§8< Geri
+vol_arcade.guide.added=§bThe Arcade Add-On rehberi§7 envanterine eklendi. Okumaya başlamak için kullan.
+vol_arcade.guide.start.title=Başlarken
+vol_arcade.guide.start.body=§7§bThe Arcade Add-On'a§7 hoş geldin!\n§7Atari oyunları oynayıp §ebilet§7 kazan, sonra onları §bPençe makinesinde§7 harcayıp §dödüller§7 kap. Skorun ne kadar iyiyse o kadar çok §ebilet§7 kazanırsın!\n\n§7Başlamanın iki yolu var:\n\n§e§l1. Kendin inşa et§r\n§7Bir §fKabin çekirdeği§7 ve bir oyun §fKartuşu§7 üret, kartuşu çekirdeğe tak ve yapım kılavuzlarını doldur. Tek bir oyunla başla, atarini oradan büyüt.\nTüm adımlar ve maliyetler şurada:\n§f>> Bir oyun inşa etmek§7\n\n§e§l2. Hemen oyna§r\n§7Bir §fCep Atari kartuşu§7 üretip bir §fKabin çekirdeğine§7 tak, kılavuzları §fKabin ekranlarıyla§7 doldur ve içinden geçerek tüm oyunların seni ve arkadaşlarını hazır beklediği bir Cep Atari'ye adım at.\nDaha fazla ayrıntı şurada:\n§f>> Cep Atari§7\n\n§8Önce hangisini inşa edeceğini bilemedin mi? Oyunlara bir göz at!
+vol_arcade.guide.build.title=Bir oyun inşa etmek
+vol_arcade.guide.build.body=§71. Bir §fKabin çekirdeği§7 bloğunu, oyunun bakmasını istediğin yöne dönük olarak yerleştir.\n§72. Çekirdeğin üstünde bir oyun §fKartuşu§7 kullan. Parlayan §bmavi§7 kılavuzlar blokların nereye geleceğini gösterir.\n§73. İstediği bloğu tutarken her kılavuzla etkileşime geç, blok kendiliğinden yerleşsin. Ya da gerekli bloğu tutarken doğrudan §fÇekirdekle§7 etkileşime geç, blok yerine otursun.\n§74. Bütün kılavuzlar dolunca oyun kendi kendini kurar.\n\n§7İnşa sırasında §fÇekirdekle§7 etkileşime geçerek yapıyı §fdöndürebilir§7 ya da §fKartuşu§7 §fçıkarabilirsin§7.\n\n§7Kurulduktan sonra çömelip oyunla etkileşime geçerek §fsıralamayı§7 görebilir ya da onu §fyıkabilirsin§7. Kırmak da onu söker ve §fKartuşunu§7 geri verir.
+vol_arcade.guide.games.title=Oyunlar
+vol_arcade.guide.games.body=§7Nasıl oynandığını görmek için bir oyun seç:
+vol_arcade.guide.craft.core=§e§lKabin çekirdeği§r
+vol_arcade.guide.craft.cartridge=§e§lKartuş§r
+vol_arcade.guide.craft.build=§b§lİnşa için bloklar§r
+vol_arcade.guide.craft.note=§8Bir §7Kabin çekirdeği§8 koy, üstünde §7Kartuşu§8 kullan, sonra parlayan kılavuzları doldur.
+vol_arcade.guide.tickets.title=Peluşlar ve biletler
+vol_arcade.guide.tickets.body=§7Herhangi bir oyunda iyi bir skor yaparak §ebilet§7 kazan, sonra onları §bPençe makinesinde§7 harcayıp §dpeluş§7 kap.\n\n§7Bir §bPençe makinesi§7 inşa etmek için §fKartuşunu§7 üret ve bir §fKabin çekirdeği§7 bloğuna tak.
+vol_arcade.guide.decor.title=Dekorasyon blokları
+vol_arcade.guide.decor.body=§7Atarini §fNeon Blok Setiyle§7 süsle: bloklar, paneller, tüpler ve animasyonlu bir blok, çeşitli renklerde.\n\n§7§bPençe makinesinden§7 bir §fNeon Blok Seti§7 kap. Her biri karışık neon bloklarla dolu bir §fBohça§7, yani kaptığın her set farklı!
+vol_arcade.guide.pocket.title=Cep Atari
+vol_arcade.guide.pocket.body=§7Her oyunu kendin inşa etmek istemiyor musun? §bCep Atari§7 çoktan kurulmuş, seni bekleyen koca bir mekân!\n\n§7§fCep Atari kartuşunu§7 üret, bir §fKabin çekirdeğinde§7 kullan ve kılavuzları §fKabin ekranlarıyla§7 doldur. Portaldan geç, işte oradasın!\n\n§7Sadece takılıp arkadaşlarınla oynamak istiyorsan harika bir seçenek.\n\n§e§lBilmekte fayda var§r\n§7- İçeride blok koyamaz ve kıramazsın. Cep Atari oynamak içindir, inşa etmek için değil.\n§7- Çıkmak için §fEXIT§7 tabelasını bul ve öylece yürüyerek çık.
+vol_arcade.guide.socials.title=§d§lTopluluğa katıl!
+vol_arcade.guide.socials.body=§9§l» DISCORD'UMUZA KATIL «§r\n§7Atarini toplulukla paylaş ve gelecek Add-Ons'larımıza özel bir göz at! Uğrayıp merhaba de!\n§bvolcanomc.net/discord§r\n\n§7Her yerde §e@VolcanoSMC§7 hesabını takip et:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Açmak için bağlantıyı tarayıcına yaz.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

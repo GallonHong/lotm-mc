@@ -1,0 +1,72 @@
+{
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "xp_backrooms:death_double_door.bits",
+            "basic_render_parameters": {
+                "material": "particles_blend",
+                "texture": "textures/particle/particles"
+            }
+        },
+        "components": {
+            "minecraft:emitter_rate_steady": {
+                "spawn_rate": 5,
+                "max_particles": 15
+            },
+            "minecraft:emitter_lifetime_once": {
+                "active_time": 1
+            },
+            "minecraft:emitter_shape_box": {
+                "offset": [0, -3, 0],
+                "half_dimensions": [0.75, 0, 0],
+                "surface_only": true,
+                "direction": [
+                    "math.random(-1.25,1.25)",
+                    "-math.random(3,7)",
+                    "math.random(-1.25,1.25)"
+                ]
+            },
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": "math.random(1,2)"
+            },
+            "minecraft:particle_initial_spin": {
+                "rotation": "Math.random(-45,45)"
+            },
+            "minecraft:particle_initial_speed": "math.random(0.15,0.5)",
+            "minecraft:particle_motion_dynamic": {
+                "linear_acceleration": [
+                    "math.cos(v.particle_age*215)*0.5",
+                    -8,
+                    "math.sin(v.particle_age*20)*0.35+v.particle_random_1*0.15"
+                ],
+                "linear_drag_coefficient": "math.random(1.25,5)"
+            },
+            "minecraft:particle_appearance_billboard": {
+                "size": [
+                    "v.particle_random_1 < 0.25 ? 0.2 : v.particle_random_1 < 0.5 ? 0.15 : 0.175",
+                    "v.particle_random_1 < 0.25 ? 0.2 : v.particle_random_1 < 0.5 ? 0.15 : 0.175"
+                ],
+                "facing_camera_mode": "lookat_xyz",
+                "uv": {
+                    "texture_width": 128,
+                    "texture_height": 128,
+                    "uv": [0, 0],
+                    "uv_size": [8, 8]
+                }
+            },
+            "minecraft:particle_motion_collision": {
+                "collision_radius": 0.05,
+                "expire_on_contact": true
+            },
+            "minecraft:particle_appearance_tinting": {
+                "color": {
+                    "interpolant": "v.particle_age/v.particle_lifetime",
+                    "gradient": {
+                        "0.0": "#BAFF0000",
+                        "1.0": "#00F18C8C"
+                    }
+                }
+            }
+        }
+    }
+}

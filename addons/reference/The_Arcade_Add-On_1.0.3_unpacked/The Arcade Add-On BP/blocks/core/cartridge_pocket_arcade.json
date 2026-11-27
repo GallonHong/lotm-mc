@@ -1,0 +1,26 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:block": {
+    "description": {
+      "identifier": "vol_arcade:cartridge_pocket_arcade",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.vol_arcade.block.cabinet_core.cartridge",
+      "minecraft:material_instances": {
+        "*": { "texture": "cartridge_pocket_arcade", "render_method": "opaque" }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": { "origin": [-3, 8, -4], "size": [6, 8, 3] },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0.3 },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": ["up", "down", "north", "south", "east", "west"],
+            "block_filter": [{ "tags": "query.any_tag('vol_arcade_unplaceable')" }]
+          }
+        ]
+      }
+    }
+  }
+}

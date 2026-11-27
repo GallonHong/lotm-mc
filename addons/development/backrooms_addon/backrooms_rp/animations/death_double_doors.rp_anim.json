@@ -1,0 +1,171 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xp_backrooms.double_doors.flipped": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [0, 180, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.double_doors.open": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.375,
+			"bones": {
+				"door_right": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0313": [0, 50.12, 0],
+						"0.0625": [0, 76.92, 0],
+						"0.0938": {
+							"pre": [0, 89.68, 0],
+							"post": [0, 89.68, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1563": [0, 98.3, 0],
+						"0.1875": [0, 95.63, 0],
+						"0.25": {
+							"pre": [0, 91.95125, 0],
+							"post": [0, 91.95125, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.3125": {
+							"post": [0, 90.52063, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.375": [0, 90.11188, 0]
+					}
+				},
+				"door_left": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0313": [0, -50.12, 0],
+						"0.0625": [0, -76.92, 0],
+						"0.0938": {
+							"pre": [0, -89.68, 0],
+							"post": [0, -89.68, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1563": [0, -98.3, 0],
+						"0.1875": [0, -95.63, 0],
+						"0.25": {
+							"pre": [0, -91.95125, 0],
+							"post": [0, -91.95125, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.3125": {
+							"post": [0, -90.52063, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.375": [0, -90.11188, 0]
+					}
+				},
+				"particles": {
+					"position": [0, 0.1, 0]
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "slam"
+				}
+			},
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "smoke",
+						"locator": "base"
+					},
+					{
+						"effect": "smoke.1",
+						"locator": "base"
+					},
+					{
+						"effect": "bits",
+						"locator": "base"
+					}
+				]
+			}
+		},
+		"animation.xp_backrooms.double_doors.close": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.3125,
+			"bones": {
+				"door_right": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 90.11188, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0625": {
+							"post": [0, 89.28, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.125": {
+							"post": [0, 73.42, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2188": {
+							"post": [0, 22.8, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.3125": [0, 0, 0]
+					}
+				},
+				"door_left": {
+					"rotation": {
+						"0.0": {
+							"post": [0, -90.11187, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0625": {
+							"post": [0, -89.28, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.125": {
+							"post": [0, -73.42, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2188": {
+							"post": [0, -22.8, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.3125": [0, 0, 0]
+					}
+				},
+				"particles": {
+					"rotation": [0, 180, 0],
+					"position": [0, 0.1, 11]
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "close"
+				}
+			},
+			"particle_effects": {
+				"0.1563": [
+					{
+						"effect": "smoke",
+						"locator": "base2"
+					},
+					{
+						"effect": "smoke.1",
+						"locator": "base2"
+					}
+				]
+			}
+		},
+		"animation.xp_backrooms.double_doors.closed": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"door_right": {
+					"rotation": [0, 0, 0]
+				},
+				"door_left": {
+					"rotation": [0, 0, 0]
+				}
+			}
+		}
+	}
+}

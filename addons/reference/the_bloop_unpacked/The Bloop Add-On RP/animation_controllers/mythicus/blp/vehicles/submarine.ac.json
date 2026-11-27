@@ -1,0 +1,70 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.submarine": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "moving": "v.speed > 0.01"
+                        }
+                    ]
+                },
+                "moving": {
+                    "animations": [
+                        "moving"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.speed <= 0.01"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.submarine.sfx": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "move_start": "v.speed > 0.01 || v.v_moving > 0.03"
+                        }
+                    ]
+                },
+                "move_start": {
+                    "animations": [
+                        "move_start_sfx"
+                    ],
+                    "transitions": [
+                        {
+                            "move_loop": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "move_loop": {
+                    "animations": [
+                        "move_loop_sfx"
+                    ],
+                    "transitions": [
+                        {
+                            "move_end": "v.speed <= 0.04 && v.v_moving <= 0.03"
+                        }
+                    ]
+                },
+                "move_end": {
+                    "animations": [
+                        "move_end_sfx"
+                    ],
+                    "transitions": [
+                        {
+                            "move_loop": "v.speed > 0.04 || v.v_moving > 0.03"
+                        },
+                        {
+                            "default": "v.speed <= 0.01 && v.v_moving <= 0.03"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

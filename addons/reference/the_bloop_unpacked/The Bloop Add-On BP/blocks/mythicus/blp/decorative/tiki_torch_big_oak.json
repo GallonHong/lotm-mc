@@ -1,0 +1,63 @@
+{
+    "format_version": "1.26.10",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:tiki_torch_big_oak",
+            "menu_category": {
+                "category": "construction"
+            }
+        },
+        "components": {
+            "minecraft:geometry": "geometry.mythicus_blp.tiki_torch",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:tiki_torch_big_oak",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": false,
+                    "face_dimming": false
+                }
+            },
+            "minecraft:collision_box": {
+                "origin": [-2, 0, -2],
+                "size": [4, 10, 4]
+            },
+            "minecraft:selection_box": {
+                "origin": [-2, 0, -2],
+                "size": [4, 10, 4]
+            },
+            "minecraft:light_emission": 14,
+            "minecraft:light_dampening": 0,
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.2
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0
+            },
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "none"
+            },
+            "minecraft:placement_filter": {
+                "conditions": [
+                    {
+                        "allowed_faces": ["up"],
+                        "block_filter": [{
+                            "name": "mythicus_blp:tiki_pole_spruce"
+                        }]
+                    }
+                ]
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            },
+            "mythicus_blp:tiki_torch": {},
+            "minecraft:tick": {
+                "looping": true,
+                "interval_range": [15, 30]
+            }
+        }
+    }
+}

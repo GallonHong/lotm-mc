@@ -1,0 +1,434 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.death_entity.easy.movement": {
+            "initial_state": "init",
+            "states": {
+                "init": {
+                    "transitions": [
+                        { "go_forward": "v.move_turn_var = Math.random_integer(0, 2); return q.property('xp_backrooms:movement') != 'none';" }
+                    ]
+                },
+
+                "go_forward": {
+                    "animations": [
+                        "c.easy.movement.straight",
+                        { "a.easy.rotation.south": "q.property('xp_backrooms:rotation') == 0" },
+                        { "a.easy.rotation.west": "q.property('xp_backrooms:rotation') == 90" },
+                        { "a.easy.rotation.north": "q.property('xp_backrooms:rotation') == 180" },
+                        { "a.easy.rotation.east": "q.property('xp_backrooms:rotation') == 270" }
+                    ],
+                    "on_exit": [
+                        "v.turning_rotation = q.property('xp_backrooms:rotation');"
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+
+                        { "go_left.normal_1": "q.property('xp_backrooms:movement') == 'left' && v.move_turn_var == 0" },
+                        { "go_left.normal_2": "q.property('xp_backrooms:movement') == 'left' && v.move_turn_var == 1" },
+                        { "go_left.phased": "q.property('xp_backrooms:movement') == 'left' && v.move_turn_var == 2" },
+
+                        { "go_right.normal_1": "q.property('xp_backrooms:movement') == 'right' && v.move_turn_var == 0" },
+                        { "go_right.normal_2": "q.property('xp_backrooms:movement') == 'right' && v.move_turn_var == 1" },
+                        { "go_right.phased": "q.property('xp_backrooms:movement') == 'right' && v.move_turn_var == 2" }
+                    ],
+                    "blend_transition": 0.1
+                },
+
+                "turning": {
+                    "animations": [
+                        "c.easy.movement.straight",
+                        { "a.easy.rotation.south": "q.property('xp_backrooms:rotation') == 0" },
+                        { "a.easy.rotation.west": "q.property('xp_backrooms:rotation') == 90" },
+                        { "a.easy.rotation.north": "q.property('xp_backrooms:rotation') == 180" },
+                        { "a.easy.rotation.east": "q.property('xp_backrooms:rotation') == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+
+                        { "go_forward": "v.move_turn_var = Math.random_integer(0, 2); return (q.property('xp_backrooms:movement') == 'straight') || (q.property('xp_backrooms:movement') != v.turn_type);" }
+                    ],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true
+                },
+
+                "go_left.normal_1": {
+                    "animations": [
+                        "a.easy.left.normal_1",
+                        { "a.easy.rotation.south": "v.turning_rotation == 0" },
+                        { "a.easy.rotation.west": "v.turning_rotation == 90" },
+                        { "a.easy.rotation.north": "v.turning_rotation == 180" },
+                        { "a.easy.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        {
+                            "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'"
+                        },
+                        {
+                            "turning": "v.turn_type = 'left'; return q.any_animation_finished;"
+                        }
+                    ]
+                },
+                "go_left.normal_2": {
+                    "animations": [
+                        "a.easy.left.normal_2",
+                        { "a.easy.rotation.south": "v.turning_rotation == 0" },
+                        { "a.easy.rotation.west": "v.turning_rotation == 90" },
+                        { "a.easy.rotation.north": "v.turning_rotation == 180" },
+                        { "a.easy.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'left'; return q.any_animation_finished;" }
+                    ]
+                },
+                "go_left.phased": {
+                    "animations": [
+                        "a.easy.left.phased",
+                        { "a.easy.rotation.south": "v.turning_rotation == 0" },
+                        { "a.easy.rotation.west": "v.turning_rotation == 90" },
+                        { "a.easy.rotation.north": "v.turning_rotation == 180" },
+                        { "a.easy.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'left'; return q.any_animation_finished;" }
+                    ]
+                },
+
+                "go_right.normal_1": {
+                    "animations": [
+                        "a.easy.right.normal_1",
+                        { "a.easy.rotation.south": "v.turning_rotation == 0" },
+                        { "a.easy.rotation.west": "v.turning_rotation == 90" },
+                        { "a.easy.rotation.north": "v.turning_rotation == 180" },
+                        { "a.easy.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'right'; return q.any_animation_finished;" }
+                    ]
+                },
+                "go_right.normal_2": {
+                    "animations": [
+                        "a.easy.right.normal_2",
+                        { "a.easy.rotation.south": "v.turning_rotation == 0" },
+                        { "a.easy.rotation.west": "v.turning_rotation == 90" },
+                        { "a.easy.rotation.north": "v.turning_rotation == 180" },
+                        { "a.easy.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'right'; return q.any_animation_finished;" }
+                    ]
+                },
+                "go_right.phased": {
+                    "animations": [
+                        "a.easy.right.phased",
+                        { "a.easy.rotation.south": "v.turning_rotation == 0" },
+                        { "a.easy.rotation.west": "v.turning_rotation == 90" },
+                        { "a.easy.rotation.north": "v.turning_rotation == 180" },
+                        { "a.easy.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'right'; return q.any_animation_finished;" }
+                    ]
+                },
+
+                "kill_sequence": {
+                    "animations": [
+                        "a.kill",
+                        { "a.easy.rotation.south": "q.property('xp_backrooms:rotation') == 0" },
+                        { "a.easy.rotation.west": "q.property('xp_backrooms:rotation') == 90" },
+                        { "a.easy.rotation.north": "q.property('xp_backrooms:rotation') == 180" },
+                        { "a.easy.rotation.east": "q.property('xp_backrooms:rotation') == 270" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.death_entity.easy.movement.straight": {
+            "initial_state": "straight.1",
+            "states": {
+                "straight.1": {
+                    "animations": ["a.easy.straight.normal_1"],
+                    "transitions": [
+                        { "straight.2": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.phased.1": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.2": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                },
+                "straight.2": {
+                    "animations": ["a.easy.straight.normal_2"],
+                    "transitions": [
+                        { "straight.1": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.phased.1": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.2": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                },
+                "straight.phased.1": {
+                    "animations": ["a.easy.straight.phased_1"],
+                    "transitions": [
+                        { "straight.1": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.2": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.2": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                },
+                "straight.phased.2": {
+                    "animations": ["a.easy.straight.phased_2"],
+                    "transitions": [
+                        { "straight.1": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.2": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.1": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.death_entity.easy.attack": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "transitions": [
+                        { "attack": "q.property('xp_backrooms:is_attacking') && q.property('xp_backrooms:movement') != 'kill'" }
+                    ],
+                    "blend_transition": 0.2
+                },
+
+                "attack": {
+                    "animations": ["a.easy.attack"],
+                    "transitions": [
+                        { "idle": "q.any_animation_finished || q.property('xp_backrooms:movement') == 'kill'" }
+                    ],
+                    "blend_transition": 0.2
+                }
+            }
+        },
+        
+        "controller.animation.xp_backrooms.death_entity.hard.movement": {
+            "initial_state": "init",
+            "states": {
+                "init": {
+                    "transitions": [
+                        { "go_forward": "v.move_turn_var = Math.random_integer(0, 2); return q.property('xp_backrooms:movement') != 'none';" }
+                    ]
+                },
+
+                "go_forward": {
+                    "animations": [
+                        "c.hard.movement.straight",
+                        { "a.hard.rotation.south": "q.property('xp_backrooms:rotation') == 0" },
+                        { "a.hard.rotation.west": "q.property('xp_backrooms:rotation') == 90" },
+                        { "a.hard.rotation.north": "q.property('xp_backrooms:rotation') == 180" },
+                        { "a.hard.rotation.east": "q.property('xp_backrooms:rotation') == 270" }
+                    ],
+                    "on_exit": [
+                        "v.turning_rotation = q.property('xp_backrooms:rotation');"
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+
+                        { "go_left.normal_1": "q.property('xp_backrooms:movement') == 'left' && v.move_turn_var == 0" },
+                        { "go_left.normal_2": "q.property('xp_backrooms:movement') == 'left' && v.move_turn_var == 1" },
+                        { "go_left.phased": "q.property('xp_backrooms:movement') == 'left' && v.move_turn_var == 2" },
+
+                        { "go_right.normal_1": "q.property('xp_backrooms:movement') == 'right' && v.move_turn_var == 0" },
+                        { "go_right.normal_2": "q.property('xp_backrooms:movement') == 'right' && v.move_turn_var == 1" },
+                        { "go_right.phased": "q.property('xp_backrooms:movement') == 'right' && v.move_turn_var == 2" }
+                    ],
+                    "blend_transition": 0.1
+                },
+
+                "turning": {
+                    "animations": [
+                        "c.hard.movement.straight",
+                        { "a.hard.rotation.south": "q.property('xp_backrooms:rotation') == 0" },
+                        { "a.hard.rotation.west": "q.property('xp_backrooms:rotation') == 90" },
+                        { "a.hard.rotation.north": "q.property('xp_backrooms:rotation') == 180" },
+                        { "a.hard.rotation.east": "q.property('xp_backrooms:rotation') == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+
+                        { "go_forward": "v.move_turn_var = Math.random_integer(0, 2); return (q.property('xp_backrooms:movement') == 'straight') || (q.property('xp_backrooms:movement') != v.turn_type);" }
+                    ],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true
+                },
+
+                "go_left.normal_1": {
+                    "animations": [
+                        "a.hard.left.normal_1",
+                        { "a.hard.rotation.south": "v.turning_rotation == 0" },
+                        { "a.hard.rotation.west": "v.turning_rotation == 90" },
+                        { "a.hard.rotation.north": "v.turning_rotation == 180" },
+                        { "a.hard.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        {
+                            "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'"
+                        },
+                        {
+                            "turning": "v.turn_type = 'left'; return q.any_animation_finished;"
+                        }
+                    ]
+                },
+                "go_left.normal_2": {
+                    "animations": [
+                        "a.hard.left.normal_2",
+                        { "a.hard.rotation.south": "v.turning_rotation == 0" },
+                        { "a.hard.rotation.west": "v.turning_rotation == 90" },
+                        { "a.hard.rotation.north": "v.turning_rotation == 180" },
+                        { "a.hard.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'left'; return q.any_animation_finished;" }
+                    ]
+                },
+                "go_left.phased": {
+                    "animations": [
+                        "a.hard.left.phased",
+                        { "a.hard.rotation.south": "v.turning_rotation == 0" },
+                        { "a.hard.rotation.west": "v.turning_rotation == 90" },
+                        { "a.hard.rotation.north": "v.turning_rotation == 180" },
+                        { "a.hard.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'left'; return q.any_animation_finished;" }
+                    ]
+                },
+
+                "go_right.normal_1": {
+                    "animations": [
+                        "a.hard.right.normal_1",
+                        { "a.hard.rotation.south": "v.turning_rotation == 0" },
+                        { "a.hard.rotation.west": "v.turning_rotation == 90" },
+                        { "a.hard.rotation.north": "v.turning_rotation == 180" },
+                        { "a.hard.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'right'; return q.any_animation_finished;" }
+                    ]
+                },
+                "go_right.normal_2": {
+                    "animations": [
+                        "a.hard.right.normal_2",
+                        { "a.hard.rotation.south": "v.turning_rotation == 0" },
+                        { "a.hard.rotation.west": "v.turning_rotation == 90" },
+                        { "a.hard.rotation.north": "v.turning_rotation == 180" },
+                        { "a.hard.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'right'; return q.any_animation_finished;" }
+                    ]
+                },
+                "go_right.phased": {
+                    "animations": [
+                        "a.hard.right.phased",
+                        { "a.hard.rotation.south": "v.turning_rotation == 0" },
+                        { "a.hard.rotation.west": "v.turning_rotation == 90" },
+                        { "a.hard.rotation.north": "v.turning_rotation == 180" },
+                        { "a.hard.rotation.east": "v.turning_rotation == 270" }
+                    ],
+                    "transitions": [
+                        { "kill_sequence": "q.property('xp_backrooms:movement') == 'kill'" },
+                        { "turning": "v.turn_type = 'right'; return q.any_animation_finished;" }
+                    ]
+                },
+
+                "kill_sequence": {
+                    "animations": [
+                        "a.kill",
+                        { "a.hard.rotation.south": "q.property('xp_backrooms:rotation') == 0" },
+                        { "a.hard.rotation.west": "q.property('xp_backrooms:rotation') == 90" },
+                        { "a.hard.rotation.north": "q.property('xp_backrooms:rotation') == 180" },
+                        { "a.hard.rotation.east": "q.property('xp_backrooms:rotation') == 270" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.death_entity.hard.movement.straight": {
+            "initial_state": "straight.1",
+            "states": {
+                "straight.1": {
+                    "animations": ["a.hard.straight.normal_1"],
+                    "transitions": [
+                        { "straight.2": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.phased.1": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.2": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                },
+                "straight.2": {
+                    "animations": ["a.hard.straight.normal_2"],
+                    "transitions": [
+                        { "straight.1": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.phased.1": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.2": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                },
+                "straight.phased.1": {
+                    "animations": ["a.hard.straight.phased_1"],
+                    "transitions": [
+                        { "straight.1": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.2": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.2": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                },
+                "straight.phased.2": {
+                    "animations": ["a.hard.straight.phased_2"],
+                    "transitions": [
+                        { "straight.1": "q.any_animation_finished && v.move_straight_var == 0" },
+                        { "straight.2": "q.any_animation_finished && v.move_straight_var == 1" },
+                        { "straight.phased.1": "q.any_animation_finished && v.move_straight_var == 2" }
+                    ],
+                    "on_entry": [
+                        "v.move_straight_var = Math.random_integer(0, 2);"
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.death_entity.hard.attack": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "transitions": [
+                        { "attack": "q.property('xp_backrooms:is_attacking') && q.property('xp_backrooms:movement') != 'kill'" }
+                    ],
+                    "blend_transition": 0.2
+                },
+
+                "attack": {
+                    "animations": ["a.hard.attack"],
+                    "transitions": [
+                        { "idle": "q.any_animation_finished || q.property('xp_backrooms:movement') == 'kill'" }
+                    ],
+                    "blend_transition": 0.2
+                }
+            }
+        }
+    }
+}

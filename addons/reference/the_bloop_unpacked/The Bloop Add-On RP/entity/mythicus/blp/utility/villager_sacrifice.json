@@ -1,0 +1,26 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:villager_sacrifice",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/utility/villager_sacrifice"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.villager_sacrifice"
+            },
+            "animations": {
+                "scared": "animation.mythicus_blp.villager_sacrifice"
+            },
+            "scripts": {
+                "animate": [
+                    "scared"
+                ]
+            },
+            "render_controllers": ["controller.render.mythicus_blp.villager_sacrifice"]
+        }
+    }
+}

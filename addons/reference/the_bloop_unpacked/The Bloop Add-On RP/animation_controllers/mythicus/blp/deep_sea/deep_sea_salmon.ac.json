@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.deep_sea_salmon": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": ["idle"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "swim": "q.modified_move_speed > 0 && !q.has_target" },
+                        { "attack": "q.has_target" }
+                    ]
+                },
+                "swim": {
+                    "animations": ["swim"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "idle": "q.modified_move_speed <= 0 && !q.has_target" },
+                        { "attack": "q.has_target" }
+                    ]
+                },
+                "attack": {
+                    "animations": ["attack", "swim"],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "swim": "!q.has_target && q.modified_move_speed > 0" },
+                        { "idle": "!q.has_target && q.modified_move_speed <= 0" }
+                    ]
+                }
+            }
+        }
+    }
+}

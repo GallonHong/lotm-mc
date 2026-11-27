@@ -1,0 +1,996 @@
+{
+    "format_version": "1.21.0",
+    "sound_definitions": {
+        "xp_backrooms:block.damp_carpet.step": {
+            "category": "player",
+            "max_distance": null,
+            "min_distance": null,
+            "sounds": [
+                {
+                    "load_on_low_memory" : true,
+                    "name": "sounds/xp/backrooms/blocks/damp_carpet/step0"
+                },
+                {
+                    "name": "sounds/xp/backrooms/blocks/damp_carpet/step1"
+                },
+                {
+                    "name": "sounds/xp/backrooms/blocks/damp_carpet/step2"
+                },
+                {
+                    "name": "sounds/xp/backrooms/blocks/damp_carpet/step3"
+                }
+            ]
+        },
+        "xp_backrooms:bacteria.walk": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/footsteps/0",
+                    "volume": 0.8
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/footsteps/1",
+                    "volume": 0.8
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/footsteps/2",
+                    "volume": 0.8
+                }
+            ],
+            "max_distance": 16
+        },
+        "xp_backrooms:bacteria.attack": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/attack/0",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/attack/1",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/attack/2",
+                    "volume": 0.75
+                }
+            ],
+            "max_distance": 24
+        },
+        "xp_backrooms:bacteria.hurt": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/bacteria/hurt/0",
+                "sounds/xp/backrooms/entities/bacteria/hurt/1"
+            ],
+            "max_distance": 24
+        },
+        "xp_backrooms:bacteria.idle_1": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/bacteria/idle_1/0",
+                "sounds/xp/backrooms/entities/bacteria/idle_1/1",
+                "sounds/xp/backrooms/entities/bacteria/idle_1/2"
+            ],
+            "max_distance": 24
+        },
+        "xp_backrooms:bacteria.scream": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/bacteria/scream/0",
+                "sounds/xp/backrooms/entities/bacteria/scream/1",
+                "sounds/xp/backrooms/entities/bacteria/scream/2",
+                "sounds/xp/backrooms/entities/bacteria/scream/3",
+                "sounds/xp/backrooms/entities/bacteria/scream/4",
+                "sounds/xp/backrooms/entities/bacteria/scream/5",
+                "sounds/xp/backrooms/entities/bacteria/scream/6",
+                "sounds/xp/backrooms/entities/bacteria/scream/7",
+                "sounds/xp/backrooms/entities/bacteria/scream/8"
+            ],
+            "max_distance": 32
+        },
+        "xp_backrooms:bacteria.takedown": {
+            "sounds": [
+                {
+                    "pitch": 1.0,
+                    "name": "sounds/xp/backrooms/entities/bacteria/takedown",
+                    "volume": 0.7
+                    // "is3D": false
+                }
+            ],
+            "category": "hostile",
+            "max_distance": 32
+        },
+        "xp_backrooms:bacteria.locker_interaction": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/bacteria/locker_interaction"
+            ],
+            "max_distance": 10
+        },
+        "xp_backrooms:bacteria.locker_empty": {
+            "sounds": ["sounds/xp/backrooms/entities/bacteria/locker_empty"],
+            "max_distance": 10
+        },
+        "xp_backrooms:bacteria.locker_found": {
+            "sounds": ["sounds/xp/backrooms/entities/bacteria/locker_found"],
+            "max_distance": 10
+        },
+        "xp_backrooms:bacteria.spotted": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/bacteria/spotted/0",
+                "sounds/xp/backrooms/entities/bacteria/spotted/1"
+            ]
+        },
+        "xp_backrooms:bacteria.wailing": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/wailing/0",
+                    "volume": 0.8
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/wailing/1",
+                    "volume": 0.8
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/bacteria/wailing/2",
+                    "volume": 0.8
+                }
+            ],
+            "max_distance": 48
+        },
+        "xp_backrooms:lamp.flicker": {
+            "sounds": [
+                "sounds/xp/backrooms/ambience/lobby/flicker/0",
+                "sounds/xp/backrooms/ambience/lobby/flicker/1"
+            ],
+            "max_distance": 16
+        },
+        "xp_backrooms:lamp.explode": {
+            "sounds": [
+                "sounds/xp/backrooms/events/light_explode/0",
+                "sounds/xp/backrooms/events/light_explode/1"
+            ],
+            "max_distance": 16
+        },
+        "xp_backrooms:lamps": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/ambience/lobby/lamps/0",
+                    "volume": 0.2
+                },
+                {
+                    "name": "sounds/xp/backrooms/ambience/lobby/lamps/1",
+                    "volume": 0.2
+                },
+                {
+                    "name": "sounds/xp/backrooms/ambience/lobby/lamps/2",
+                    "volume": 0.2
+                }
+            ],
+            "max_distance": 10
+        },
+        "xp_backrooms:death_lamp.start": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/events/death_lamps/start",
+                    "is3D": false
+                }
+            ],
+            "max_distance": 16
+        },
+        "xp_backrooms:death_lamp.variants": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/events/death_lamps/0",
+                    "is3D": false
+                },
+                {
+                    "name": "sounds/xp/backrooms/events/death_lamps/1",
+                    "is3D": false
+                }
+            ],
+            "max_distance": 24
+        },
+        "xp_backrooms:ambience_bed": {
+            "sounds": ["sounds/xp/backrooms/ambience/lobby/ambience_bed"],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_bed.fade_out": {
+            "sounds": ["sounds/xp/backrooms/ambience/lobby/ambience_end"],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_dark": {
+            "sounds": ["sounds/xp/backrooms/ambience/dark_nodes/ambience_bed"],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_dark.fade_out": {
+            "sounds": ["sounds/xp/backrooms/ambience/dark_nodes/ambience_end"],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_sirens": {
+            "sounds": ["sounds/xp/backrooms/ambience/lobby/ambience_sirens"],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_sirens.fade_out": {
+            "sounds": [
+                "sounds/xp/backrooms/ambience/lobby/fade_out/ambience_sirens"
+            ],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_sirens.fade_in": {
+            "sounds": [
+                "sounds/xp/backrooms/ambience/lobby/fade_in/ambience_sirens"
+            ],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_death_chase": {
+            "sounds": ["sounds/xp/backrooms/death_aba"],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:ambience_death_chase.music_only": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/death_music",
+                    "load_on_low_memory": true
+                }
+            ],
+            "category": "music"
+        },
+        "xp_backrooms:ambience_death_exit": {
+            "sounds": ["sounds/xp/backrooms/ambience/death_exit"],
+            "max_distance": 10,
+            "category": "ui"
+        },
+        "xp_backrooms:cave_noise.common": {
+            "sounds": [
+                "sounds/xp/backrooms/cave_noises/common/placeholder_0",
+                "sounds/xp/backrooms/cave_noises/common/placeholder_1",
+                "sounds/xp/backrooms/cave_noises/common/placeholder_2",
+                "sounds/xp/backrooms/cave_noises/common/placeholder_3",
+                "sounds/xp/backrooms/cave_noises/common/placeholder_4",
+                "sounds/xp/backrooms/cave_noises/common/placeholder_5"
+            ],
+            "max_distance": 24
+        },
+        "xp_backrooms:cave_noise.uncommon": {
+            "sounds": [
+                "sounds/xp/backrooms/cave_noises/uncommon/0",
+                "sounds/xp/backrooms/cave_noises/uncommon/1",
+                "sounds/xp/backrooms/cave_noises/uncommon/bacteria_footsteps",
+                "sounds/xp/backrooms/cave_noises/uncommon/placeholder_6",
+                "sounds/xp/backrooms/cave_noises/uncommon/placeholder_7",
+                "sounds/xp/backrooms/cave_noises/uncommon/placeholder_8",
+                "sounds/xp/backrooms/cave_noises/uncommon/placeholder_9"
+            ],
+            "max_distance": 24
+        },
+        "xp_backrooms:item_printer.start": {
+            "sounds": ["sounds/xp/backrooms/printer/start"],
+            "max_distance": 16,
+            "category": "block"
+        },
+        "xp_backrooms:item_printer.end": {
+            "sounds": ["sounds/xp/backrooms/printer/end"],
+            "max_distance": 16,
+            "category": "block"
+        },
+        "xp_backrooms:item_printer.loop": {
+            "sounds": [
+                "sounds/xp/backrooms/printer/loop/0",
+                "sounds/xp/backrooms/printer/loop/1"
+            ],
+            "max_distance": 16,
+            "category": "block"
+        },
+        "xp_backrooms:item_printer.phasing": {
+            "sounds": [
+                "sounds/xp/backrooms/printer/phasing/0",
+                "sounds/xp/backrooms/printer/phasing/1",
+                "sounds/xp/backrooms/printer/phasing/2",
+                "sounds/xp/backrooms/printer/phasing/3",
+                "sounds/xp/backrooms/printer/phasing/4",
+                "sounds/xp/backrooms/printer/phasing/5",
+                "sounds/xp/backrooms/printer/phasing/6",
+                "sounds/xp/backrooms/printer/phasing/7"
+            ],
+            "max_distance": 16,
+            "category": "block"
+        },
+        "xp_backrooms:camera.take_photo": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/camera/take_photo",
+                    "volume": 0.75
+                }
+            ],
+            "max_distance": 12,
+            "category": "ui"
+        },
+        "xp_backrooms:flare.light": {
+            "sounds": [
+                { "name": "sounds/xp/backrooms/flare/turn_on", "volume": 0.4 }
+            ],
+            "max_distance": 12
+        },
+        "xp_backrooms:flare.extinguish": {
+            "sounds": [
+                { "name": "sounds/xp/backrooms/flare/turn_off", "volume": 0.4 }
+            ],
+            "max_distance": 12
+        },
+        "xp_backrooms:flare.burning_entity": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/flare/active/0",
+                    "volume": 0.12
+                },
+                { "name": "sounds/xp/backrooms/flare/active/1", "volume": 0.12 }
+            ],
+            "max_distance": 12
+        },
+        "xp_backrooms:flare.burning": {
+            "sounds": [
+                { "name": "sounds/xp/backrooms/flare/active/0", "volume": 0.4 },
+                { "name": "sounds/xp/backrooms/flare/active/1", "volume": 0.4 }
+            ],
+            "max_distance": 12
+        },
+        "xp_backrooms:flare.burning_held": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/flare/active/0",
+                    "volume": 0.35
+                },
+                { "name": "sounds/xp/backrooms/flare/active/1", "volume": 0.35 }
+            ],
+            "category": "ui"
+        },
+        "xp_backrooms:flare.throw": {
+            "sounds": [
+                { "name": "sounds/xp/backrooms/flare/throw", "volume": 0.5 }
+            ],
+            "max_distance": 12
+        },
+        "xp_backrooms:smiler.hit": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/hit/0",
+                    "volume": 0.85
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/hit/1",
+                    "volume": 0.85
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/hit/2",
+                    "volume": 0.85
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/hit/3",
+                    "volume": 0.85
+                }
+            ]
+        },
+        "xp_backrooms:smiler.idle": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/idle/0",
+                    "volume": 0.85
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/idle/1",
+                    "volume": 0.85
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/idle/2",
+                    "volume": 0.85
+                }
+            ]
+        },
+        "xp_backrooms:smiler.aggressive_idle": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/aggressive_idle/0",
+                    "volume": 0.425
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/aggressive_idle/1",
+                    "volume": 0.425
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/aggressive_idle/2",
+                    "volume": 0.425
+                }
+            ]
+        },
+        "xp_backrooms:smiler.look_at": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/look_at/0",
+                    "is3D": false,
+                    "volume": 0.85
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/smiler/look_at/1",
+                    "is3D": false,
+                    "volume": 0.85
+                }
+            ]
+        },
+        "xp_backrooms:smiler.kill_player": {
+            "sounds": ["sounds/xp/backrooms/entities/smiler/kill_player"]
+        },
+        "xp_backrooms:chicken_faceling.hurt": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/chicken/hurt/0",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/chicken/hurt/1",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/chicken/hurt/2",
+                    "volume": 0.75
+                }
+            ]
+        },
+        "xp_backrooms:chicken_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/chicken/idle/0",
+                "sounds/xp/backrooms/entities/facelings/chicken/idle/1",
+                "sounds/xp/backrooms/entities/facelings/chicken/idle/2"
+            ]
+        },
+        "xp_backrooms:cow_faceling.hurt": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/cow/hurt/0",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/cow/hurt/1",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/cow/hurt/2",
+                    "volume": 0.75
+                }
+            ]
+        },
+        "xp_backrooms:cow_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/cow/idle/0",
+                "sounds/xp/backrooms/entities/facelings/cow/idle/1",
+                "sounds/xp/backrooms/entities/facelings/cow/idle/2"
+            ]
+        },
+        "xp_backrooms:creeper_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/creeper/idle/0",
+                "sounds/xp/backrooms/entities/facelings/creeper/idle/1",
+                "sounds/xp/backrooms/entities/facelings/creeper/idle/2"
+            ]
+        },
+        "xp_backrooms:creeper_faceling.death": {
+            "sounds": ["sounds/xp/backrooms/entities/facelings/creeper/death"]
+        },
+        "xp_backrooms:pig_faceling.hurt": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/pig/hurt/0",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/pig/hurt/1",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/pig/hurt/2",
+                    "volume": 0.75
+                }
+            ]
+        },
+        "xp_backrooms:pig_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/pig/idle/0",
+                "sounds/xp/backrooms/entities/facelings/pig/idle/1",
+                "sounds/xp/backrooms/entities/facelings/pig/idle/2"
+            ]
+        },
+        "xp_backrooms:sheep_faceling.hurt": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/sheep/hurt/0",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/sheep/hurt/1",
+                    "volume": 0.75
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/sheep/hurt/2",
+                    "volume": 0.75
+                }
+            ]
+        },
+        "xp_backrooms:sheep_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/sheep/idle/0",
+                "sounds/xp/backrooms/entities/facelings/sheep/idle/1",
+                "sounds/xp/backrooms/entities/facelings/sheep/idle/2"
+            ]
+        },
+        "xp_backrooms:skeleton_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/skeleton/idle/0",
+                "sounds/xp/backrooms/entities/facelings/skeleton/idle/1",
+                "sounds/xp/backrooms/entities/facelings/skeleton/idle/2"
+            ]
+        },
+        "xp_backrooms:skeleton_faceling.hurt": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/skeleton/hurt/0",
+                "sounds/xp/backrooms/entities/facelings/skeleton/hurt/1"
+            ]
+        },
+        "xp_backrooms:skeleton_faceling.death": {
+            "sounds": ["sounds/xp/backrooms/entities/facelings/skeleton/death"]
+        },
+        "xp_backrooms:spider_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/spider/idle/0",
+                "sounds/xp/backrooms/entities/facelings/spider/idle/1",
+                "sounds/xp/backrooms/entities/facelings/spider/idle/2"
+            ]
+        },
+        "xp_backrooms:spider_faceling.death": {
+            "sounds": ["sounds/xp/backrooms/entities/facelings/spider/death"]
+        },
+        "xp_backrooms:villager_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/villager/idle/0",
+                "sounds/xp/backrooms/entities/facelings/villager/idle/1",
+                "sounds/xp/backrooms/entities/facelings/villager/idle/2",
+                "sounds/xp/backrooms/entities/facelings/villager/idle/3",
+                "sounds/xp/backrooms/entities/facelings/villager/idle/4",
+                "sounds/xp/backrooms/entities/facelings/villager/idle/5"
+            ]
+        },
+        "xp_backrooms:zombie_faceling.idle": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/zombie/idle/0",
+                "sounds/xp/backrooms/entities/facelings/zombie/idle/1",
+                "sounds/xp/backrooms/entities/facelings/zombie/idle/2"
+            ]
+        },
+        "xp_backrooms:zombie_faceling.hurt": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/facelings/zombie/hurt/0",
+                "sounds/xp/backrooms/entities/facelings/zombie/hurt/1"
+            ]
+        },
+        "xp_backrooms:zombie_faceling.death": {
+            "sounds": ["sounds/xp/backrooms/entities/facelings/zombie/death"]
+        },
+        "xp_backrooms:faceling.phasing": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/phasing/0",
+                    "volume": 0.09
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/facelings/phasing/1",
+                    "volume": 0.09
+                }
+            ],
+            "max_distance": 10
+        },
+        "xp_backrooms:death_furniture.general": {
+            "max_distance": 32,
+            "sounds": [
+                "sounds/xp/backrooms/death_furniture/general/0",
+                "sounds/xp/backrooms/death_furniture/general/1",
+                "sounds/xp/backrooms/death_furniture/general/2"
+            ],
+            "category": "block"
+        },
+        "xp_backrooms:death_furniture.metallic": {
+            "max_distance": 32,
+            "sounds": [
+                "sounds/xp/backrooms/death_furniture/metallic/0",
+                "sounds/xp/backrooms/death_furniture/metallic/1",
+                "sounds/xp/backrooms/death_furniture/metallic/2"
+            ],
+            "category": "block"
+        },
+        "xp_backrooms:doors_death.close": {
+            "max_distance": 16,
+            "sounds": ["sounds/xp/backrooms/doors_death/close"],
+            "category": "block"
+        },
+        "xp_backrooms:doors_death.slam": {
+            "max_distance": 16,
+            "sounds": ["sounds/xp/backrooms/doors_death/slam"],
+            "category": "block"
+        },
+        "xp_backrooms:death_entity.entry": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/entry",
+                    "is3D": false
+                }
+            ],
+            "category": "hostile"
+        },
+        "xp_backrooms:death_entity.scream": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/scream",
+                    "is3D": false,
+                    "volume": 1.2
+                }
+            ],
+            "category": "hostile",
+            "max_distance": 32
+        },
+        "xp_backrooms:death_entity.takedown": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/takedown",
+                    "is3D": false
+                }
+            ],
+            "category": "hostile"
+        },
+        "xp_backrooms:death_entity.move.straight": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/death_entity/move/straight_0",
+                "sounds/xp/backrooms/entities/death_entity/move/straight_1"
+            ],
+            "category": "hostile"
+        },
+        "xp_backrooms:death_entity.move.turn": {
+            "sounds": [
+                "sounds/xp/backrooms/entities/death_entity/move/turn_0",
+                "sounds/xp/backrooms/entities/death_entity/move/turn_1"
+            ],
+            "category": "hostile"
+        },
+        "xp_backrooms:death_entity.footsteps": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/footsteps/0",
+                    "volume": 1.5
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/footsteps/1",
+                    "volume": 1.5
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/footsteps/2",
+                    "volume": 1.5
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/footsteps/3",
+                    "volume": 1.5
+                }
+            ],
+            "category": "hostile"
+        },
+        "xp_backrooms:death_entity.groans": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/groans/0",
+                    "is3D": false,
+                    "volume": 1.3
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/groans/1",
+                    "is3D": false,
+                    "volume": 1.3
+                },
+                {
+                    "name": "sounds/xp/backrooms/entities/death_entity/groans/2",
+                    "is3D": false,
+                    "volume": 1.3
+                }
+            ],
+            "category": "hostile",
+            "max_distance": 32
+        },
+        "xp_backrooms:player_fungal_shell.loot": {
+            "sounds": [
+                { "name": "sounds/xp/backrooms/entities/fungal_shells/0" },
+                { "name": "sounds/xp/backrooms/entities/fungal_shells/1" }
+            ],
+            "category": "neutral",
+            "max_distance": 16
+        },
+        "xp_backrooms:screen_phasing.tame": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/screen_phasing/0",
+                    "volume": 0.5,
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:screen_phasing.mild": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/screen_phasing/1",
+                    "volume": 0.5,
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:screen_phasing.intense": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/screen_phasing/2",
+                    "volume": 0.5,
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:liquid_pain": {
+            "category": "player",
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/liquid_pain/liquid_pain",
+                    "volume": 1,
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:scribble_pencil.use": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/scribbles/0",
+                    "volume": 0.65
+                },
+                {
+                    "name": "sounds/xp/backrooms/scribbles/1",
+                    "volume": 0.65
+                }
+            ]
+        },
+        "xp_backrooms:scanner.ready": {
+            "category": "player",
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/scanner/ready",
+                    "volume": 0.4
+                }
+            ]
+        },
+        "xp_backrooms:scanner.scan_failed": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/scanner/scan_failed",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:scanner.scan": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/scanner/scan",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:visor.not_ready": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/visor/not_ready",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:visor.ready": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/visor/ready",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:visor.ore_detect": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/visor/ore_detect",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:visor.valuable_detect": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/visor/valuable_detect",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:visor.mob_detect": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/visor/mob_detect",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:visor.equip": {
+            "sounds": ["sounds/xp/backrooms/visor/equip"]
+        },
+        "xp_backrooms:visor.scan": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/visor/scan",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:hazmat_suit.equip": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/player/hazmat_suit",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:intro.wind": {
+            "category": "player",
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/player/falling_wind",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:intro.land": {
+            "category": "player",
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/player/falling_in",
+                    "is3D": false
+                }
+            ]
+        },
+        "xp_backrooms:switches.on": {
+            "sounds": ["sounds/xp/backrooms/switches/on"]
+        },
+        "xp_backrooms:switches.off": {
+            "sounds": ["sounds/xp/backrooms/switches/off"]
+        },
+        "xp_backrooms:phased_sword.attack": {
+            "sounds": [
+                "sounds/xp/backrooms/phased_sword/0",
+                "sounds/xp/backrooms/phased_sword/1",
+                "sounds/xp/backrooms/phased_sword/2"
+            ],
+            "max_distance": 16,
+            "category": "neutral"
+        },
+        "xp_backrooms:phased_axe.phasing": {
+            "sounds": [
+                "sounds/xp/backrooms/phased_tools/0",
+                "sounds/xp/backrooms/phased_tools/1",
+                "sounds/xp/backrooms/phased_tools/2",
+                "sounds/xp/backrooms/phased_tools/3"
+            ],
+            "max_distance": 16,
+            "category": "neutral"
+        },
+        "xp_backrooms:teleportation.phasing": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/teleportation/0",
+                    "volume": 0.5,
+                    "is3D": false
+                },
+                {
+                    "name": "sounds/xp/backrooms/teleportation/1",
+                    "volume": 0.5,
+                    "is3D": false
+                }
+            ],
+            "max_distance": 16,
+            "category": "neutral"
+        },
+        "xp_backrooms:phased_gateways.idle": {
+            "sounds": [
+                {
+                    "name": "sounds/xp/backrooms/phased_gateways/0",
+                    "volume": 0.5
+                },
+                {
+                    "name": "sounds/xp/backrooms/phased_gateways/1",
+                    "volume": 0.5
+                }
+            ],
+            "max_distance": 16,
+            "category": "neutral"
+        },
+        "xp_backrooms:extinguish": {
+            "sounds": [
+                {
+                    "name": "sounds/block/candle/extinguish1"
+                },
+                {
+                    "name": "sounds/block/candle/extinguish2"
+                },
+                {
+                    "name": "sounds/block/candle/extinguish3"
+                },
+                {
+                    "name": "sounds/block/candle/extinguish1",
+                    "pitch": 0.9
+                },
+                {
+                    "name": "sounds/block/candle/extinguish2",
+                    "pitch": 0.9
+                },
+                {
+                    "name": "sounds/block/candle/extinguish3",
+                    "pitch": 0.9
+                },
+                {
+                    "name": "sounds/block/candle/extinguish1",
+                    "pitch": 1.1
+                },
+                {
+                    "name": "sounds/block/candle/extinguish2",
+                    "pitch": 1.1
+                },
+                {
+                    "name": "sounds/block/candle/extinguish3",
+                    "pitch": 1.1
+                },
+                {
+                    "name": "sounds/block/candle/extinguish1",
+                    "pitch": 0.9
+                },
+                {
+                    "name": "sounds/block/candle/extinguish2",
+                    "pitch": 0.9
+                },
+                {
+                    "name": "sounds/block/candle/extinguish3",
+                    "pitch": 0.9
+                },
+                {
+                    "name": "sounds/block/candle/extinguish1",
+                    "pitch": 1.1
+                },
+                {
+                    "name": "sounds/block/candle/extinguish2",
+                    "pitch": 1.1
+                },
+                {
+                    "name": "sounds/block/candle/extinguish3",
+                    "pitch": 1.1
+                },
+                {
+                    "name": "sounds/block/candle/extinguish1",
+                    "pitch": 1.0
+                },
+                {
+                    "name": "sounds/block/candle/extinguish2",
+                    "pitch": 1.0
+                },
+                {
+                    "name": "sounds/block/candle/extinguish3",
+                    "pitch": 1.0
+                }
+            ],
+            "max_distance": 16,
+            "category": "neutral"
+        }
+    }
+}

@@ -1,0 +1,1 @@
+scoreboard objectives add l96a1 dummy l96a1

@@ -57,6 +57,7 @@ export class DailyMenu {
   const claimable = state.quests.filter(quest => quest.completed && !quest.claimed).length;
   const form = new ActionFormData().title("§l§6生存联盟 · 今日委托")
    .body(`§f日期：§e${state.dayKey}\n§f今日完成度：§a${complete} / 4\n§f活跃度：§6${state.activity} / 100\n§f可领取任务：§e${claimable}\n§f待发物资：§e${pending}`)
+   .button("§l§6幸存者通行证", "textures/items/nether_star")
    .button("§l§e查看今日任务", "textures/ui/achievements")
    .button("§l§a领取全部已完成奖励", "textures/ui/gift_square")
    .button("§l§6查看活跃度奖励", "textures/ui/Trade2")
@@ -64,24 +65,23 @@ export class DailyMenu {
    .button("§l§4每日突发事件", "textures/ui/infobulb")
    .button("§l§c进入副本行动", "textures/ui/warning_alex")
    .button("§l§a领取待发物资", "textures/ui/inventory_icon")
-   .button("§l§6幸存者通行证", "textures/items/nether_star")
    .button("§l§7任务说明", "textures/ui/infobulb");
   show(player, form, result => {
-   if (result.selection === 0) this.openQuests(player);
-   else if (result.selection === 1) {
+   if (result.selection === 0) {
+    try { player.runCommand("scriptevent sapi:bp"); } catch {}
+   } else if (result.selection === 1) this.openQuests(player);
+   else if (result.selection === 2) {
     const count = DailyQuestManager.claimCompleted(player);
     player.sendMessage(count ? `§a已领取 ${count} 项任务奖励。` : "§7没有可领取的任务奖励。完成任务后再来看看。\n");
     this.open(player);
-   } else if (result.selection === 2) this.openActivity(player);
-   else if (result.selection === 3) HopePostManager.open(player, () => this.open(player), isAdmin(player));
-   else if (result.selection === 4) this.openNews(player);
-   else if (result.selection === 5) DungeonMenu.open(player, () => this.open(player));
-   else if (result.selection === 6) {
+   } else if (result.selection === 3) this.openActivity(player);
+   else if (result.selection === 4) HopePostManager.open(player, () => this.open(player), isAdmin(player));
+   else if (result.selection === 5) this.openNews(player);
+   else if (result.selection === 6) DungeonMenu.open(player, () => this.open(player));
+   else if (result.selection === 7) {
     const count = RewardManager.claimPending(player);
     player.sendMessage(count ? `§a已补发 ${count} 项物资。` : "§7暂无可补发物资，或背包空间仍不足。");
     this.open(player);
-   } else if (result.selection === 7) {
-    try { player.runCommand("scriptevent sapi:bp"); } catch {}
    } else this.openHelp(player);
   });
  }

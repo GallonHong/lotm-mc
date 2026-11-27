@@ -1,0 +1,1 @@
+scoreboard objectives add hs12 dummy hs12

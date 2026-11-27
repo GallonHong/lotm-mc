@@ -1,0 +1,57 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.heros.dinamica": {
+   "loop": true,
+   "bones": {
+    "waist": {
+     "rotation": [
+      "v.dn_lean",
+      0,
+      "v.dn_roll"
+     ],
+     "position": [
+      0,
+      "v.dn_w * (-0.4 * math.min(v.dn_s, 1) * v.dn_g * (1 - math.cos(2 * v.dn_ph)) / 2 - 1.4 * v.dn_lc + 0.18 * v.dn_br * v.dn_idle)",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      "-v.dn_lean * 0.65 + v.dn_br * 1.2 * v.dn_idle * v.dn_w",
+      0,
+      "-v.dn_roll * 0.6"
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "v.dn_w * (-14 * v.dn_up + 6 * v.dn_fall - 6 * v.dn_lc)",
+      0,
+      "v.dn_w * (2.5 * v.dn_br * v.dn_idle + 2 + 4 * v.dn_sp * v.dn_g + v.dn_a * (12 + 38 * v.dn_fall) + 14 * v.dn_lc)"
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "v.dn_w * (-14 * v.dn_up + 6 * v.dn_fall - 6 * v.dn_lc)",
+      0,
+      "-v.dn_w * (2.5 * v.dn_br * v.dn_idle + 2 + 4 * v.dn_sp * v.dn_g + v.dn_a * (12 + 38 * v.dn_fall) + 14 * v.dn_lc)"
+     ]
+    },
+    "rightLeg": {
+     "rotation": [
+      "v.dn_w * (-28 * v.dn_up + 8 * v.dn_fall - 10 * v.dn_lc)",
+      0,
+      "v.dn_w * (4 * v.dn_fall + 5 * v.dn_lc)"
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      "v.dn_w * (12 * v.dn_up - 12 * v.dn_fall - 10 * v.dn_lc)",
+      0,
+      "-v.dn_w * (4 * v.dn_fall + 5 * v.dn_lc)"
+     ]
+    }
+   }
+  }
+ }
+}

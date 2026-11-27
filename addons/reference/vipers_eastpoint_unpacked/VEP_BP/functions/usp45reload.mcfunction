@@ -1,0 +1,12 @@
+clear @s[scores={usp45=11}] vep:45acp 0 1
+clear @s[scores={usp45=10}] vep:45acp 0 2
+clear @s[scores={usp45=9}] vep:45acp 0 3
+clear @s[scores={usp45=8}] vep:45acp 0 4
+clear @s[scores={usp45=7}] vep:45acp 0 5
+clear @s[scores={usp45=6}] vep:45acp 0 6
+clear @s[scores={usp45=5}] vep:45acp 0 7
+clear @s[scores={usp45=4}] vep:45acp 0 8
+clear @s[scores={usp45=3}] vep:45acp 0 9
+clear @s[scores={usp45=2}] vep:45acp 0 10
+clear @s[scores={usp45=1}] vep:45acp 0 11
+clear @s[scores={usp45=0}] vep:45acp 0 12

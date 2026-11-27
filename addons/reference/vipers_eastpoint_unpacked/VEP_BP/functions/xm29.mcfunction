@@ -1,0 +1,1 @@
+scoreboard objectives add xm29 dummy xm29

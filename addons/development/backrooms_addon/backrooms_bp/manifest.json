@@ -1,0 +1,64 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Apocalypse Backrooms BP v1.0.12",
+    "description": "Apocalypse integrated Backrooms (Level 0 & Death Level) with phasing block entry, 10s extraction beacon, Flash Shield compat, and UMP45 epic loot.",
+    "uuid": "dcb29b23-112e-4086-931d-d84b80a474a9",
+    "version": [
+      1,
+      0,
+      12
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      120
+    ]
+  },
+  "metadata": {
+    "authors": [
+      "XP Games"
+    ],
+    "product_type": "addon"
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "789307a7-b43d-4308-8a8f-d861d5dea18e",
+      "version": [
+        1,
+        0,
+        12
+      ]
+    },
+    {
+      "type": "script",
+      "uuid": "f3445467-3a52-4e60-b9b7-10b5177cb808",
+      "version": [
+        1,
+        0,
+        25
+      ],
+      "language": "javascript",
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5b77c1b8-e69e-4614-8713-ae8e31c4284a",
+      "version": [
+        1,
+        0,
+        12
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

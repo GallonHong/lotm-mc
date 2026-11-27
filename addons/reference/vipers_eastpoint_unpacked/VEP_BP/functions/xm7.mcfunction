@@ -1,0 +1,1 @@
+scoreboard objectives add xm7 dummy xm7

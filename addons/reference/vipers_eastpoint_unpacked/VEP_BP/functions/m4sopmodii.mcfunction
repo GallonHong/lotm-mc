@@ -1,0 +1,1 @@
+scoreboard objectives add m4sopmodii dummy m4sopmodii

@@ -1,0 +1,48 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "xp_backrooms:exit_sign.bloom_vv",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/xp/backrooms/particle/glow_square_3"
+			}
+		},
+		"events": {
+			"bits": {
+				"particle_effect": {
+					"effect": "xp_b:lamp.bits",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_local_space": {
+				"position": true,
+				"rotation": true
+			},
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 100,
+				"max_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {
+				"direction": ["Math.random(-0.1,0.1)", 1, "Math.random(-0.1,0.1)"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1,
+				"expiration_expression": "q.graphics_mode_is_any('deferred') || (q.distance_from_camera > 32 || !q.is_alive)"
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [1.25, 1],
+				"facing_camera_mode": "emitter_transform_xy"
+			},
+			"minecraft:particle_appearance_lighting": {},
+			"minecraft:particle_appearance_tinting": {
+				"color": [1, 0.18039, 0.18039, 0.85098]
+			}
+		}
+	}
+}

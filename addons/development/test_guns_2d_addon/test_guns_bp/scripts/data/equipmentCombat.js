@@ -50,6 +50,42 @@ export const EQUIPMENT_COMBAT = Object.freeze(Object.fromEntries(Object.entries(
   "slot": "Legs",
   "rarity": "epic"
  },
+ "xp_backrooms:hazmat_suit_headpiece": {
+  "slot": "Head",
+  "rarity": "epic"
+ },
+ "xp_backrooms:hazmat_suit_chestplate": {
+  "slot": "Chest",
+  "rarity": "epic"
+ },
+ "xp_backrooms:hazmat_suit_leggings": {
+  "slot": "Legs",
+  "rarity": "epic"
+ },
+ "xp_backrooms:hazmat_suit_boots": {
+  "slot": "Feet",
+  "rarity": "epic"
+ },
+ "xp_backrooms:spectral_visor": {
+  "slot": "Head",
+  "rarity": "rare"
+ },
+ "test_gun:diving_helmet": {
+  "slot": "Head",
+  "rarity": "epic"
+ },
+ "test_gun:diving_chestplate": {
+  "slot": "Chest",
+  "rarity": "epic"
+ },
+ "test_gun:diving_leggings": {
+  "slot": "Legs",
+  "rarity": "epic"
+ },
+ "test_gun:diving_boots": {
+  "slot": "Feet",
+  "rarity": "epic"
+ },
  "test_gun:armor_mlt_hg2": {
   "slot": "Chest",
   "rarity": "legendary"

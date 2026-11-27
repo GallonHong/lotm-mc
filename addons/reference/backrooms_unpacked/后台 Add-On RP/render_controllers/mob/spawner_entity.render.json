@@ -1,0 +1,39 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.faceling_spawner_entity": {
+            "arrays": {
+                "geometries": {
+                    "Array.geos": [
+                        "Geometry.creeper",
+                        "Geometry.skeleton",
+                        "Geometry.spider",
+                        "Geometry.villager",
+                        "Geometry.zombie"
+                    ]
+                },
+                "textures": {
+                    "Array.textures": [
+                        "Texture.creeper",
+                        "Texture.skeleton",
+                        "Texture.spider",
+                        "Texture.villager",
+                        "Texture.zombie"
+                    ]
+                },
+                "materials": {
+                    "Array.materials": [
+                        "Material.creeper",
+                        "Material.skeleton",
+                        "Material.spider",
+                        "Material.villager",
+                        "Material.zombie"
+                    ]
+                }
+            },
+            "textures": ["Array.textures[query.variant]"],
+            "materials": [{ "*": "Array.materials[query.variant]" }],
+            "geometry": "Array.geos[query.variant]"
+        }
+    }
+}

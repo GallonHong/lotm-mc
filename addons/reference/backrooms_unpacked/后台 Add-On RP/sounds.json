@@ -1,0 +1,325 @@
+{
+    "block_sounds": {
+        "xp_backrooms:damp_carpet": {
+            "events": {
+                "break": {
+                    "pitch" : [ 0.80, 1.0 ],
+                    "sound" : "block.mangrove_roots.break",
+                    "volume" : 0.2
+                },
+                "default": "",
+                "hit": {
+                    "pitch" : 0.50,
+                    "sound" : "block.mangrove_roots.hit",
+                    "volume" : 0.10
+                },
+                "item.use.on": {
+                    "pitch" : 0.80,
+                    "sound" : "block.mangrove_roots.step"
+                },
+                "place": {
+                    "pitch" : [ 1.0, 1.20 ],
+                    "sound" : "block.mangrove_roots.place",
+                    "volume" : 0.2
+                },
+                "step": {
+                    "pitch": [0.8, 1.0],
+                    "sound": "xp_backrooms:block.damp_carpet.step",
+                    "volume" : 1.4
+                }
+            }
+        }
+    },
+    "interactive_sounds": {
+        "block_sounds": {
+            "xp_backrooms:damp_carpet": {
+                "pitch": [0.8, 1.0],
+                "volume": 1,
+                "events": {
+                    "fall": {
+                        "sound": "xp_backrooms:block.damp_carpet.step",
+                        "pitch": [0.7, 0.9]
+                    },
+                    "jump": "xp_backrooms:block.damp_carpet.step",
+                    "step": "xp_backrooms:block.damp_carpet.step",
+                    "land": {
+                        "sound": "xp_backrooms:block.damp_carpet.step",
+                        "pitch": [0.7, 0.9]
+                    }
+                }
+            }
+        }
+    },
+    "entity_sounds": {
+        "entities": {
+            "xp_backrooms:death_entity": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "fall": "",
+                    "step": ""
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:cow_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:cow_faceling.idle",
+                        "volume": 0.35
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:cow_faceling.hurt",
+                        "volume": 0.35
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:cow_faceling.hurt",
+                        "volume": 0.35
+                    },
+                    "step": {
+                        "pitch": [0.9, 1.1],
+                        "sound": "mob.cow.step",
+                        "volume": 0.65
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:sheep_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:sheep_faceling.idle",
+                        "volume": 0.35
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:sheep_faceling.hurt",
+                        "volume": 0.35
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:sheep_faceling.hurt",
+                        "volume": 0.35
+                    },
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.sheep.step",
+                        "volume": 0.4
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:pig_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:pig_faceling.idle",
+                        "volume": 0.23
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:pig_faceling.hurt",
+                        "volume": 0.23
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:pig_faceling.hurt",
+                        "volume": 0.23
+                    },
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.pig.step",
+                        "volume": 0.2
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:chicken_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:chicken_faceling.idle",
+                        "volume": 0.5
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:chicken_faceling.hurt",
+                        "volume": 0.5
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:chicken_faceling.hurt",
+                        "volume": 0.5
+                    },
+                    "plop" : "mob.chicken.plop",
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.chicken.step",
+                        "volume": 0.25
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:villager_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:villager_faceling.idle",
+                        "volume": 0.35
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:villager_faceling.idle",
+                        "volume": 0.35
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:villager_faceling.idle",
+                        "volume": 0.35
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 0.35
+            },
+            "xp_backrooms:creeper_faceling": {
+                "events": {
+                    "ambient": "",
+                    "death": {
+                        "sound": "xp_backrooms:creeper_faceling.death",
+                        "volume": 0.35
+                    },
+                    "fuse": {
+                        "pitch": 0.5,
+                        "sound": "random.fuse",
+                        "volume": 1.0
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:creeper_faceling.idle",
+                        "volume": 0.35
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:skeleton_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:skeleton_faceling.idle",
+                        "volume": 0.2
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:skeleton_faceling.death",
+                        "volume": 0.6
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:skeleton_faceling.hurt",
+                        "volume": 0.6
+                    },
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.skeleton.step",
+                        "volume": 1.0
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:spider_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:spider_faceling.idle",
+                        "volume": 0.35
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:spider_faceling.death",
+                        "volume": 0.35
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:spider_faceling.idle",
+                        "volume": 0.35
+                    },
+                    "step": {
+                        "pitch": [0.9, 1.1],
+                        "sound": "mob.spider.step",
+                        "volume": 0.35
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:zombie_faceling": {
+                "events": {
+                    "ambient": {
+                        "sound": "xp_backrooms:zombie_faceling.idle",
+                        "volume": 0.35
+                    },
+                    "death": {
+                        "sound": "xp_backrooms:zombie_faceling.death",
+                        "volume": 0.4
+                    },
+                    "hurt": {
+                        "sound": "xp_backrooms:zombie_faceling.hurt",
+                        "volume": 0.4
+                    },
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.zombie.step",
+                        "volume": 0.45
+                    }
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:bacteria": {
+                "events": {
+                    "step": "",
+                    "hurt": "xp_backrooms:bacteria.hurt",
+                    "ambient": ""
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:smiler": {
+                "events": {
+                    "death": "",
+                    "hurt": "",
+                    "fall": "",
+                    "step": ""
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:flare": {
+                "events": {
+                    "death": "",
+                    "hurt": "",
+                    "fall": "",
+                    "step": ""
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:get_difficulty": {
+                "events": {
+                    "death": ""
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:death_double_door": {
+                "events": {
+                    "death": "",
+                    "hurt": "",
+                    "fall": "",
+                    "step": ""
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            },
+            "xp_backrooms:player_fungal_shell": {
+                "events": {
+                    "activate": "xp_backrooms:player_fungal_shell.loot",
+                    "death": "",
+                    "hurt": "",
+                    "fall": "",
+                    "step": ""
+                },
+                "pitch": [0.8, 1.2],
+                "volume": 1.0
+            }
+        }
+    }
+}

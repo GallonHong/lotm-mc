@@ -1,0 +1,43 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:prismarine_golem",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/creatures/prismarine_golem"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.bloop_prismarine_golem"
+            },
+            "animations": {
+                "move_controller": "controller.animation.mythicus_blp.prismarine_golem.movement",
+                "attack_controller": "controller.animation.mythicus_blp.prismarine_golem.attack",
+                "idle": "animation.mythicus_bl.bloop_prismarine_golem.idle",
+                "move": "animation.mythicus_bl.bloop_prismarine_golem.move",
+                "run": "animation.mythicus_bl.bloop_prismarine_golem.run",
+                "attack": "animation.mythicus_bl.bloop_prismarine_golem.attack",
+                "laser_start": "animation.mythicus_bl.bloop_prismarine_golem.laser_start",
+                "laser_loop": "animation.mythicus_bl.bloop_prismarine_golem.laser_loop"
+            },
+            "particle_effects": {
+                "prismarine_charge": "mythicus_blp:prismarine_charge"
+            },
+            "sound_effects": {
+                "charge": "mythicus_blp.prismarine_golem.laser_charge",
+                "laser": "mythicus_blp.prismarine_golem.laser_loop",
+                "step": "mythicus_blp:prismarine_golem.step",
+                "attack": "mythicus_blp:prismarine_golem.attack"
+            },
+            "scripts": {
+                "animate": ["move_controller", "attack_controller"]
+            },
+            "render_controllers": ["controller.render.mythicus_blp.prismarine_golem"],
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_prismarine_golem"
+            }
+        }
+    }
+}

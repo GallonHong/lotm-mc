@@ -1,0 +1,182 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_core",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "properties": {
+                "mythicus_blp:heart_state": {
+                    "type": "enum",
+                    "values": ["intro", "idle", "shockwave", "shoot_projectile", "rest", "death", "heal"],
+                    "default": "intro",
+                    "client_sync": true
+                },
+                "mythicus_blp:is_charging": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:is_attacking": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:heartbeat": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:is_enraged": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:height": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [0.0, 200.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:yaw": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-180.0, 180.0],
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "mythicus_blp:instant_despawn": {
+                "minecraft:instant_despawn": {
+                    "remove_child_entities": false
+                }
+            },
+            "mythicus_blp:boss_name_0": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 400, "max": 400 }
+            },
+            "mythicus_blp:boss_name_1": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.1", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 450, "max": 450 }
+            },
+            "mythicus_blp:boss_name_2": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.2", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 500, "max": 500 }
+            },
+            "mythicus_blp:boss_name_3": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.3", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 550, "max": 550 }
+            },
+            "mythicus_blp:boss_name_4": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.4", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 600, "max": 600 }
+            },
+            "mythicus_blp:boss_name_5": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.5", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 650, "max": 650 }
+            },
+            "mythicus_blp:boss_name_6": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.6", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 700, "max": 700 }
+            },
+            "mythicus_blp:boss_name_7": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.7", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 750, "max": 750 }
+            },
+            "mythicus_blp:boss_name_8": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.8", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 800, "max": 800 }
+            },
+            "mythicus_blp:boss_name_9": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.9", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 850, "max": 850 }
+            },
+            "mythicus_blp:boss_name_10": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.10", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 900, "max": 900 }
+            },
+            "mythicus_blp:boss_name_11": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.11", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 950, "max": 950 }
+            },
+            "mythicus_blp:boss_name_12": {
+                "minecraft:boss": { "hud_range": 22, "name": "entity.mythicus_blp:bloop_core.name.12", "should_darken_sky": false },
+                "minecraft:health": { "min": 1, "value": 1000, "max": 1000 }
+            }
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": false
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1000,
+                "max": 1000
+            },
+            "minecraft:collision_box": {
+                "height": 1,
+                "width": 1
+            },
+            "minecraft:custom_hit_test": {
+                "hitboxes": [
+                    {
+                        "width": 5,
+                        "height": 12,
+                        "pivot": [0, 6, 0]
+                    }
+                ]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "on_damage": {
+                            "filters": {
+                                "test": "has_damage",
+                                "subject": "self",
+                                "value": "fatal"
+                            },
+                            "event": "mythicus_blp:fatal_boss_damage"
+                        },
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/mythicus/blp/entities/bosses/bloop_core.json"
+            },
+            "minecraft:friction_modifier": {
+                "value": 1.0
+            },
+            "minecraft:type_family": {
+              "family": [
+                "mythicus",
+                "mythicus_blp"
+              ]
+            }
+        },
+        "events": {
+            "mythicus_blp:fatal_boss_damage": {},
+            "mythicus_blp:instant_despawn": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:instant_despawn"
+                    ]
+                }
+            },
+            "mythicus_blp:set_boss_name_0": { "add": { "component_groups": ["mythicus_blp:boss_name_0"] } },
+            "mythicus_blp:set_boss_name_1": { "add": { "component_groups": ["mythicus_blp:boss_name_1"] } },
+            "mythicus_blp:set_boss_name_2": { "add": { "component_groups": ["mythicus_blp:boss_name_2"] } },
+            "mythicus_blp:set_boss_name_3": { "add": { "component_groups": ["mythicus_blp:boss_name_3"] } },
+            "mythicus_blp:set_boss_name_4": { "add": { "component_groups": ["mythicus_blp:boss_name_4"] } },
+            "mythicus_blp:set_boss_name_5": { "add": { "component_groups": ["mythicus_blp:boss_name_5"] } },
+            "mythicus_blp:set_boss_name_6": { "add": { "component_groups": ["mythicus_blp:boss_name_6"] } },
+            "mythicus_blp:set_boss_name_7": { "add": { "component_groups": ["mythicus_blp:boss_name_7"] } },
+            "mythicus_blp:set_boss_name_8": { "add": { "component_groups": ["mythicus_blp:boss_name_8"] } },
+            "mythicus_blp:set_boss_name_9": { "add": { "component_groups": ["mythicus_blp:boss_name_9"] } },
+            "mythicus_blp:set_boss_name_10": { "add": { "component_groups": ["mythicus_blp:boss_name_10"] } },
+            "mythicus_blp:set_boss_name_11": { "add": { "component_groups": ["mythicus_blp:boss_name_11"] } },
+            "mythicus_blp:set_boss_name_12": { "add": { "component_groups": ["mythicus_blp:boss_name_12"] } }
+        }
+    }
+}

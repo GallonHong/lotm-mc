@@ -1,0 +1,378 @@
+{
+	"format_version": "1.21.120",
+	"minecraft:block": {
+		"description": {
+			"identifier": "finearts_island_dimension:salted_coconut",
+			"menu_category": {
+				"category": "nature",
+				"group": "minecraft:itemGroup.name.crop"
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					]
+				}
+			},
+			"states": {
+				"finearts_island_dimension:growth": {
+					"values": {
+						"min": 0,
+						"max": 4
+					}
+				}
+			}
+		},
+		"components": {
+			"tag:finearts_island_dimension:is_wilderness_harvestable": {},
+			"minecraft:collision_box": {
+				"origin": [
+					-3,
+					0,
+					0.5
+				],
+				"size": [
+					6,
+					7,
+					6
+				]
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-3,
+					0,
+					0.5
+				],
+				"size": [
+					6,
+					7,
+					6
+				]
+			},
+			"minecraft:destructible_by_mining": {
+				"seconds_to_destroy": 1
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 16
+			},
+			"minecraft:geometry": "geometry.finearts_island_dimension.crop_salted_coconut_stage_1",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "salted_coconut",
+					"render_method": "alpha_test",
+					"ambient_occlusion": false,
+					"face_dimming": false
+				}
+			},
+			"minecraft:map_color": "#ffffff",
+			"tag:minecraft:is_axe_item_destructible": {},
+			"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/salted_coconut_young.json",
+			"tag:minecraft:crop": {},
+			"finearts_island_dimension:crop_growth": {
+				"growth_state": "finearts_island_dimension:growth",
+				"max_growth": 4,
+				"min_light_level": 7,
+				"farmland_search_range": 1,
+				"farmland_speed_modifier": 1,
+				"farmland_moisture_speed_modifier": 2,
+				"neighboring_farmland_speed_multiplier": 0.25,
+				"crowding_speed_multiplier": 0.5,
+				"growth_speed_multiplier": 1,
+				"growth_on_fertilize": [
+					1,
+					2
+				],
+				"required_dimension": "finearts:island_dimension",
+				"direction_from_face": true
+			},
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"north",
+							"south",
+							"east",
+							"west"
+						],
+						"block_filter": [
+							{ "tags": "q.any_tag('log')" },
+							{ "tags": "q.any_tag('wood')" },
+							{ "tags": "q.any_tag('leaves')" },
+							"minecraft:mangrove_roots",
+							"minecraft:muddy_mangrove_roots",
+							"minecraft:oak_log",
+							"minecraft:spruce_log",
+							"minecraft:birch_log",
+							"minecraft:jungle_log",
+							"minecraft:acacia_log",
+							"minecraft:dark_oak_log",
+							"minecraft:mangrove_log",
+							"minecraft:cherry_log",
+							"minecraft:pale_oak_log",
+							"minecraft:crimson_stem",
+							"minecraft:warped_stem",
+							"minecraft:stripped_oak_log",
+							"minecraft:stripped_spruce_log",
+							"minecraft:stripped_birch_log",
+							"minecraft:stripped_jungle_log",
+							"minecraft:stripped_acacia_log",
+							"minecraft:stripped_dark_oak_log",
+							"minecraft:stripped_mangrove_log",
+							"minecraft:stripped_cherry_log",
+							"minecraft:stripped_pale_oak_log",
+							"minecraft:stripped_crimson_stem",
+							"minecraft:stripped_warped_stem",
+							"minecraft:oak_wood",
+							"minecraft:spruce_wood",
+							"minecraft:birch_wood",
+							"minecraft:jungle_wood",
+							"minecraft:acacia_wood",
+							"minecraft:dark_oak_wood",
+							"minecraft:mangrove_wood",
+							"minecraft:cherry_wood",
+							"minecraft:pale_oak_wood",
+							"minecraft:stripped_oak_wood",
+							"minecraft:stripped_spruce_wood",
+							"minecraft:stripped_birch_wood",
+							"minecraft:stripped_jungle_wood",
+							"minecraft:stripped_acacia_wood",
+							"minecraft:stripped_dark_oak_wood",
+							"minecraft:stripped_mangrove_wood",
+							"minecraft:stripped_cherry_wood",
+							"minecraft:stripped_pale_oak_wood",
+							"minecraft:oak_leaves",
+							"minecraft:spruce_leaves",
+							"minecraft:birch_leaves",
+							"minecraft:jungle_leaves",
+							"minecraft:acacia_leaves",
+							"minecraft:dark_oak_leaves",
+							"minecraft:mangrove_leaves",
+							"minecraft:cherry_leaves",
+							"minecraft:pale_oak_leaves"
+						]
+					}
+				]
+			},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"on_liquid_touches": "popped"
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:light_dampening": 0
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							270,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 0",
+				"components": {
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/salted_coconut_young.json",
+					"minecraft:geometry": "geometry.finearts_island_dimension.crop_salted_coconut_stage_1",
+					"minecraft:collision_box": {
+						"origin": [
+							-3,
+							0,
+							0.5
+						],
+						"size": [
+							6,
+							7,
+							6
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-3,
+							0,
+							0.5
+						],
+						"size": [
+							6,
+							7,
+							6
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 1",
+				"components": {
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/salted_coconut_young.json",
+					"minecraft:geometry": "geometry.finearts_island_dimension.crop_salted_coconut_stage_1",
+					"minecraft:collision_box": {
+						"origin": [
+							-3,
+							0,
+							0.5
+						],
+						"size": [
+							6,
+							7,
+							6
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-3,
+							0,
+							0.5
+						],
+						"size": [
+							6,
+							7,
+							6
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 2",
+				"components": {
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/salted_coconut_young.json",
+					"minecraft:geometry": "geometry.finearts_island_dimension.crop_salted_coconut_stage_2",
+					"minecraft:collision_box": {
+						"origin": [
+							-3.5,
+							0,
+							0
+						],
+						"size": [
+							7,
+							9,
+							7
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-3.5,
+							0,
+							0
+						],
+						"size": [
+							7,
+							9,
+							7
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 3",
+				"components": {
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/salted_coconut_young.json",
+					"minecraft:geometry": "geometry.finearts_island_dimension.crop_salted_coconut_stage_3",
+					"minecraft:collision_box": {
+						"origin": [
+							-4,
+							0,
+							-0.5
+						],
+						"size": [
+							8,
+							10,
+							8
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-4,
+							0,
+							-0.5
+						],
+						"size": [
+							8,
+							10,
+							8
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 4",
+				"components": {
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/salted_coconut_mature.json",
+					"minecraft:geometry": "geometry.finearts_island_dimension.crop_salted_coconut_stage_4",
+					"minecraft:collision_box": {
+						"origin": [
+							-4.5,
+							0,
+							-1
+						],
+						"size": [
+							9,
+							11,
+							9
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-4.5,
+							0,
+							-1
+						],
+						"size": [
+							9,
+							11,
+							9
+						]
+					}
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,262 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.memory.main.offline": {
+			"loop": true,
+			"bones": {
+				"offline": {
+					"scale": 1
+				},
+				"health": {
+					"scale": 0
+				},
+				"order": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.on": {
+			"loop": true,
+			"bones": {
+				"offline": {
+					"scale": 0
+				},
+				"health": {
+					"scale": 1
+				},
+				"order_red": {
+					"position": [0, 0, 0.2]
+				},
+				"order_blue": {
+					"position": [0, 0, 0.2]
+				},
+				"order_green": {
+					"position": [0, 0, 0.2]
+				},
+				"order_yellow": {
+					"position": [0, 0, 0.2]
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.show_red": {
+			"animation_length": 0.25,
+			"bones": {
+				"order_red": {
+					"position": [0, 0, -0.2]
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "show_order"
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.show_blue": {
+			"animation_length": 0.25,
+			"bones": {
+				"order_blue": {
+					"position": [0, 0, -0.2]
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "show_order"
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.show_green": {
+			"animation_length": 0.25,
+			"bones": {
+				"order_green": {
+					"position": [0, 0, -0.2]
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "show_order"
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.show_yellow": {
+			"animation_length": 0.25,
+			"bones": {
+				"order_yellow": {
+					"position": [0, 0, -0.2]
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "show_order"
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.press_red": {
+			"animation_length": 0.15,
+			"bones": {
+				"button_red": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.05": [0, -1, 0],
+						"0.1": [0, -1, 0],
+						"0.15": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.press_blue": {
+			"animation_length": 0.15,
+			"bones": {
+				"button_blue": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.05": [0, -1, 0],
+						"0.1": [0, -1, 0],
+						"0.15": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.press_green": {
+			"animation_length": 0.15,
+			"bones": {
+				"button_green": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.05": [0, -1, 0],
+						"0.1": [0, -1, 0],
+						"0.15": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.press_yellow": {
+			"animation_length": 0.15,
+			"bones": {
+				"button_yellow": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.05": [0, -1, 0],
+						"0.1": [0, -1, 0],
+						"0.15": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.strikes": {
+			"loop": true,
+			"bones": {
+				"health_on1": {
+					"scale": "q.property('vol_arcade:strikes') >= 1 ? 0 : 1"
+				},
+				"health_on2": {
+					"scale": "q.property('vol_arcade:strikes') >= 2 ? 0 : 1"
+				},
+				"health_on3": {
+					"scale": "q.property('vol_arcade:strikes') >= 3 ? 0 : 1"
+				},
+				"health_off1": {
+					"scale": "q.property('vol_arcade:strikes') >= 1 ? 1 : 0"
+				},
+				"health_off2": {
+					"scale": "q.property('vol_arcade:strikes') >= 2 ? 1 : 0"
+				},
+				"health_off3": {
+					"scale": "q.property('vol_arcade:strikes') >= 3 ? 1 : 0"
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.shuffle": {
+			"loop": true,
+			"bones": {
+				"base_red": {
+					"position": [
+						"q.property('vol_arcade:slot_red')==1 ? 1.25 : q.property('vol_arcade:slot_red')==2 ? -7.75 : q.property('vol_arcade:slot_red')==3 ? -6.5 : 0",
+						0,
+						"(q.property('vol_arcade:slot_red')==1 || q.property('vol_arcade:slot_red')==2) ? -7 : 0"
+					]
+				},
+				"base_blue": {
+					"position": [
+						"q.property('vol_arcade:slot_blue')==0 ? -1.25 : q.property('vol_arcade:slot_blue')==2 ? -9 : q.property('vol_arcade:slot_blue')==3 ? -7.75 : 0",
+						0,
+						"(q.property('vol_arcade:slot_blue')==0 || q.property('vol_arcade:slot_blue')==3) ? 7 : 0"
+					]
+				},
+				"base_green": {
+					"position": [
+						"q.property('vol_arcade:slot_green')==0 ? 7.75 : q.property('vol_arcade:slot_green')==1 ? 9 : q.property('vol_arcade:slot_green')==3 ? 1.25 : 0",
+						0,
+						"(q.property('vol_arcade:slot_green')==0 || q.property('vol_arcade:slot_green')==3) ? 7 : 0"
+					]
+				},
+				"base_yellow": {
+					"position": [
+						"q.property('vol_arcade:slot_yellow')==0 ? 6.5 : q.property('vol_arcade:slot_yellow')==1 ? 7.75 : q.property('vol_arcade:slot_yellow')==2 ? -1.25 : 0",
+						0,
+						"(q.property('vol_arcade:slot_yellow')==1 || q.property('vol_arcade:slot_yellow')==2) ? -7 : 0"
+					]
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.buttons_up": {
+			"animation_length": 0.25,
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"button_red": {
+					"position": {
+						"0.0": [0, -3.5, 0],
+						"0.25": [0, 0, 0]
+					}
+				},
+				"button_blue": {
+					"position": {
+						"0.0": [0, -3.5, 0],
+						"0.25": [0, 0, 0]
+					}
+				},
+				"button_green": {
+					"position": {
+						"0.0": [0, -3.5, 0],
+						"0.25": [0, 0, 0]
+					}
+				},
+				"button_yellow": {
+					"position": {
+						"0.0": [0, -3.5, 0],
+						"0.25": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.memory.main.buttons_down": {
+			"animation_length": 0.25,
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"button_red": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, -3.5, 0]
+					}
+				},
+				"button_blue": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, -3.5, 0]
+					}
+				},
+				"button_green": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, -3.5, 0]
+					}
+				},
+				"button_yellow": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, -3.5, 0]
+					}
+				}
+			}
+		}
+	}
+}

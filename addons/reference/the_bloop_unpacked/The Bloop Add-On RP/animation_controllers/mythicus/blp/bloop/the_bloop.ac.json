@@ -1,0 +1,157 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.the_bloop.movement": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": ["idle_swim"],
+                    "transitions": [
+                        { "swimming": "v.movement_speed >= 0.1 && v.surface_depth > 10" },
+                        { "attack_swim": "v.movement_speed >= 0.4  && v.surface_depth > 10" },
+                        { "surface_swim": "v.movement_speed >= 0.1 && v.surface_depth <= 10" },
+                        { "emerge": "v.spline_state == 'emerging'" },
+                        { "submerge": "v.spline_state == 'submerging'" },
+                        { "breach": "v.is_breaching" }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "swimming": {
+                    "animations": ["swim_faster"],
+                    "transitions": [
+                        { "idle": "v.movement_speed < 0.1 && v.spline_state == 'none'" },
+                        { "surface_swim": "v.movement_speed >= 0.1 && v.surface_depth <= 10" },
+                        { "submerge": "v.spline_state == 'submerging'" }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "attack_swim": {
+                    "animations": ["swim_faster"],
+                    "transitions": [
+                        { "idle": "v.movement_speed < 0.1" },
+                        { "swimming": "v.movement_speed >= 0.1 && v.movement_speed < 0.4" }
+                    ]
+                },
+                "surface_swim": {
+                    "animations": ["surface_swim"],
+                    "transitions": [
+                        { "idle": "v.movement_speed < 0.1 || v.surface_depth > 10" },
+                        { "swimming": "v.movement_speed >= 0.1 && v.surface_depth > 10" }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "emerge": {
+                    "animations": ["emerging_swim"],
+                    "transitions": [
+                        { "idle": "v.spline_state == 'none'" },
+                        { "swimming": "v.spline_state == 'swimming' && v.movement_speed >= 0.1" }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "submerge": {
+                    "animations": ["dive"],
+                    "transitions": [
+                        { "emerge": "v.spline_state == 'emerging'" },
+                        { "idle": "v.spline_state == 'none'" }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "breach": {
+                    "animations": ["attack_below"],
+                    "transitions": [
+                        { "idle": "v.is_breaching == 0" },
+                        { "swimming": "v.is_breaching == 0 && v.movement_speed >= 0.1" }
+                    ],
+                    "blend_transition": 0.25
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.the_bloop.attack_village": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "emerge": "v.spline_state == 'emerging'" },
+                        { "swim": "v.spline_state == 'swimming' && !v.is_roaring && v.movement_speed < 0.5" },
+                        { "swim_faster": "v.spline_state == 'swimming' && !v.is_roaring && v.movement_speed >= 0.5" },
+                        { "submerge": "v.spline_state == 'submerging'" }
+                    ],
+                    "blend_transition": 0.33
+                },
+                "emerge": {
+                    "transitions": [
+                        { "swim": "v.spline_state == 'swimming'" }
+                    ],
+                    "animations": ["village_emerge"],
+                    "blend_transition": 0.33
+                },
+                "swim": {
+                    "transitions": [
+                        { "swim_faster": "v.spline_state == 'swimming' && v.movement_speed >= 0.5" }
+                    ],
+                    "animations": [
+                        "village_swim"
+                    ],
+                    "blend_transition": 0.33
+                },
+                "swim_faster": {
+                    "transitions": [
+                        { "submerge": "v.spline_state == 'submerging'" }
+                    ],
+                    "animations": [
+                        "village_swim_faster",
+                        "village_swim_particles"
+                    ],
+                    "blend_transition": 0.33
+                },
+                "submerge": {
+                    "transitions": [
+                        { "default": "v.spline_state == 'none'" }
+                    ],
+                    "animations": [
+                        "dive"
+                    ],
+                    "blend_transition": 0.33
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.the_bloop.bellow": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "roar": "v.is_roaring" }
+                    ]
+                },
+                "roar": {
+                    "transitions": [
+                        { "default": "!v.is_roaring" }
+                    ],
+                    "animations": [
+                        "roar"
+                    ]
+                }
+            }
+        },
+        "controller.animation.mythicus_blp.mouth_particles": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "particles": "v.fade >= 1"
+                        }
+                    ]
+                },
+                "particles": {
+                    "transitions": [
+                        {
+                            "default": "v.fade < 1"
+                        }
+                    ],
+                    "animations": ["mouth_particles"]
+                }
+            }
+        }
+    }
+}

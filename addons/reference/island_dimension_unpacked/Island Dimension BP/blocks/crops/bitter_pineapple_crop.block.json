@@ -1,0 +1,229 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "finearts_island_dimension:bitter_pineapple_crop",
+      "states": {
+        "finearts_island_dimension:growth": {
+          "values": {
+            "min": 0,
+            "max": 4
+          }
+        }
+      },
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.crop"
+      }
+    },
+    "components": {
+      "tag:finearts_island_dimension:is_wilderness_harvestable": {},
+      "tag:minecraft:crop": {},
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "finearts_island_dimension:crop_growth": {
+        "growth_state": "finearts_island_dimension:growth",
+        "max_growth": 4,
+        "min_light_level": 7,
+        "farmland_search_range": 1,
+        "farmland_speed_modifier": 1,
+        "farmland_moisture_speed_modifier": 2,
+        "neighboring_farmland_speed_multiplier": 0.25,
+        "crowding_speed_multiplier": 0.5,
+        "growth_speed_multiplier": 0.8,
+        "growth_on_fertilize": [
+          1,
+          2
+        ],
+        "required_dimension": "finearts:island_dimension"
+      },
+      "minecraft:geometry": "geometry.finearts_island_dimension.crop_bitter_pineapple",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "crop_bitter_pineapple_stage_0",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "none"
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "on_liquid_touches": "popped"
+          }
+        ]
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#32a852",
+      "minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/bitter_pineapple_young.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('finearts_island_dimension:growth') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "crop_bitter_pineapple_stage_0",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/bitter_pineapple_young.json",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('finearts_island_dimension:growth') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "crop_bitter_pineapple_stage_1",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/bitter_pineapple_young.json",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              6,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('finearts_island_dimension:growth') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "crop_bitter_pineapple_stage_2",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/bitter_pineapple_young.json",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('finearts_island_dimension:growth') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "crop_bitter_pineapple_stage_3",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/bitter_pineapple_young.json",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('finearts_island_dimension:growth') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "crop_bitter_pineapple_stage_4",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/bitter_pineapple_mature.json",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+scoreboard objectives add an94 dummy an94

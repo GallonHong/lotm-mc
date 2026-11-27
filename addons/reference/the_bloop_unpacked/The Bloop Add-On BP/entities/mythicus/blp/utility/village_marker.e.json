@@ -1,0 +1,43 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:village_marker",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "component_groups": {
+            "mythicus_blp:instant_despawn": {
+                "minecraft:instant_despawn": {
+                    "remove_child_entities": false
+                }
+            }
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:collision_box": {
+                "width": 0.1,
+                "height": 0.1
+            },
+            "minecraft:type_family": {
+              "family": [
+                "inanimate",
+                "mythicus",
+                "mythicus_blp"
+              ]
+            }
+        },
+        "events": {
+            "mythicus_blp:despawn": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:instant_despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,307 @@
+pack.description=실제로 작동하는 아케이드 게임기를 만들고 직접 플레이하세요.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=아케이드 아이템
+vol_arcade:itemGroup.name.arcade_blocks=아케이드 블록
+vol_arcade:itemGroup.name.arcade_plushies=아케이드 인형
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=볼링
+entity.vol_arcade:hockey_main.name=에어하키
+entity.vol_arcade:hockey_puck.name=에어하키 말렛
+entity.vol_arcade:hockey_disc.name=에어하키 퍽
+entity.vol_arcade:ball_drop_main.name=볼 드롭
+entity.vol_arcade:memory_main.name=메모리
+entity.vol_arcade:claw_main.name=인형 뽑기
+entity.vol_arcade:claw_plushie.name=인형
+entity.vol_arcade:portal_main.name=포켓 아케이드 포털
+tile.vol_arcade:steel_trapdoor.name=강철 다락문
+tile.vol_arcade:arcade_exit.name=아케이드 출구
+tile.vol_arcade:dance_pad_up.name=댄스 패드(위)
+tile.vol_arcade:dance_pad_down.name=댄스 패드(아래)
+tile.vol_arcade:dance_pad_left.name=댄스 패드(왼쪽)
+tile.vol_arcade:dance_pad_right.name=댄스 패드(오른쪽)
+tile.vol_arcade:dance_pad_blank.name=댄스 패드
+tile.vol_arcade:dance_base.name=댄스 받침
+tile.vol_arcade:bowling_lane.name=볼링 레인
+tile.vol_arcade:bowling_gutter.name=볼링 거터
+tile.vol_arcade:bowling_pindeck.name=볼링 핀 덱
+tile.vol_arcade:cabinet_tube.name=게임기 튜브
+tile.vol_arcade:plushie_panda.name=판다 인형
+tile.vol_arcade:plushie_teddy_bear.name=테디베어 인형
+tile.vol_arcade:plushie_sulfur_block.name=황 블록 인형
+tile.vol_arcade:plushie_pink_kitty.name=분홍 고양이 인형
+tile.vol_arcade:plushie_mushroom.name=버섯 인형
+tile.vol_arcade:plushie_dolphin.name=돌고래 인형
+tile.vol_arcade:plushie_capybara.name=카피바라 인형
+tile.vol_arcade:plushie_axolotl.name=아홀로틀 인형
+tile.vol_arcade:plushie_allay.name=알레이 인형
+tile.vol_arcade:plushie_alien_kitty.name=외계 고양이 인형
+
+## Build system
+tile.vol_arcade:cabinet_core.name=게임기 코어
+tile.vol_arcade:cabinet_screen.name=게임기 스크린
+tile.vol_arcade:cartridge_dino.name=Billy The Jogger 카트리지
+tile.vol_arcade:cartridge_dance.name=Beat Rush 카트리지
+tile.vol_arcade:cartridge_bonk.name=Bonk-a-Mole 카트리지
+tile.vol_arcade:cartridge_bowling.name=볼링 카트리지
+tile.vol_arcade:cartridge_hockey.name=에어하키 카트리지
+tile.vol_arcade:cartridge_balldrop.name=볼 드롭 카트리지
+tile.vol_arcade:cartridge_claw.name=인형 뽑기 카트리지
+tile.vol_arcade:cartridge_memory.name=메모리 카트리지
+tile.vol_arcade:cartridge_pocket_arcade.name=포켓 아케이드 카트리지
+entity.vol_arcade:core_ghost.name=건설 가이드
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Billy The Jogger 설치
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Beat Rush 설치
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Bonk-a-Mole 설치
+
+## Economy
+item.vol_arcade:core_ticket=아케이드 티켓
+item.vol_arcade:guide_book=The Arcade Add-On 가이드
+item.vol_arcade:bowling_ball=볼링공
+item.vol_arcade:bowling_ball_idle=볼링공
+item.vol_arcade:plushie_panda=판다 인형
+item.vol_arcade:plushie_teddy_bear=테디베어 인형
+item.vol_arcade:plushie_sulfur_block=황 블록 인형
+item.vol_arcade:plushie_pink_kitty=분홍 고양이 인형
+item.vol_arcade:plushie_mushroom=버섯 인형
+item.vol_arcade:plushie_dolphin=돌고래 인형
+item.vol_arcade:plushie_capybara=카피바라 인형
+item.vol_arcade:plushie_axolotl=아홀로틀 인형
+item.vol_arcade:plushie_allay=알레이 인형
+item.vol_arcade:plushie_alien_kitty=외계 고양이 인형
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=하늘색 네온 블록
+tile.vol_arcade:lime_neon_block.name=연두색 네온 블록
+tile.vol_arcade:yellow_neon_block.name=노란색 네온 블록
+tile.vol_arcade:red_neon_block.name=빨간색 네온 블록
+tile.vol_arcade:purple_neon_block.name=보라색 네온 블록
+tile.vol_arcade:step.name=네온 패널
+tile.vol_arcade:animated_neon_block.name=움직이는 네온 블록
+tile.vol_arcade:black_neon_block.name=검은색 네온 블록
+tile.vol_arcade:neon_carpet.name=네온 스텝
+tile.vol_arcade:light_blue_neon_rod.name=하늘색 네온 막대
+tile.vol_arcade:lime_neon_rod.name=연두색 네온 막대
+tile.vol_arcade:yellow_neon_rod.name=노란색 네온 막대
+tile.vol_arcade:red_neon_rod.name=빨간색 네온 막대
+tile.vol_arcade:purple_neon_rod.name=보라색 네온 막대
+tile.vol_arcade:black_neon_rod.name=검은색 네온 막대
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7현재 게임이 진행 중입니다.
+vol_arcade.hockey.challenger=§e도전자가 참가했습니다!
+vol_arcade.hockey.press_start=§e말렛을 눌러 플레이하세요!
+vol_arcade.hockey.join_blue=§e§9파란§e 말렛을 눌러 참가하세요!
+vol_arcade.hockey.join_red=§e§c빨간§e 말렛을 눌러 참가하세요!
+vol_arcade.hockey.win_blue=§9§l블루 승리!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§l레드 승리!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7게임이 끝났습니다.
+vol_arcade.hockey.left=§7%s 님이 나갔습니다.
+vol_arcade.hockey.left_cpu=§7%s 님이 나가서 CPU가 이어받았습니다.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=퍽이 너무 빠르거나 느린가요? 웅크린 채 게임기를 조작해 감도를 조절하세요!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r 님이 이 게임을 하고 있습니다. 차례를 기다리세요!
+vol_arcade.arcade.enter=§b>>§r The Arcade Add-On에 오신 것을 환영합니다! 즐겁게 즐기세요.
+vol_arcade.arcade.rebuilt=§b>>§r 포켓 아케이드가 업데이트되었습니다!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§l퍼펙트!§r §7+%s
+vol_arcade.dance.good=§a§l굿§r §7+%s
+vol_arcade.dance.okay=§e§l좋아요§r §7+%s
+vol_arcade.dance.miss=§c§l미스
+vol_arcade.dance.over=§d게임 오버!§r 점수: §l%s§r
+vol_arcade.dance.over_tickets=§d게임 오버!§r 점수: §l%s§r   §7+§e%s§7 티켓
+## Memory
+vol_arcade.memory.win=§d성공!§r §l%s§r 전체 순서   §7+§e%s§7 티켓
+vol_arcade.memory.over=§d게임 오버!§r 도달 길이 §l%s§r   §7+§e%s§7 티켓
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §f:_input_key.sneak: 를 눌러 종료 §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§a볼링 레인 준비 완료(길이 %s) · 반환기에서 공을 가져오세요
+vol_arcade.bowling.empty_hand=§7손을 비워야 공을 잡을 수 있습니다
+vol_arcade.bowling.grabbed=§e볼링공을 잡았습니다 · 길게 눌러 힘을 모으고 놓아서 던지세요
+vol_arcade.bowling.over=§a게임 종료! 점수 %s
+vol_arcade.bowling.over_tickets=§a게임 종료! 점수 %s · +%s 티켓
+vol_arcade.bowling.abandon=§e점수 %s
+vol_arcade.bowling.abandon_tickets=§e점수 %s · +%s 티켓
+vol_arcade.bowling.lane_busy=§7레인 사용 중 · 공이 돌아올 때까지 기다리세요
+vol_arcade.bowling.lane_game=§7이 레인에서 게임이 진행 중입니다
+vol_arcade.bowling.lane_other=§7다른 플레이어가 이 레인을 사용 중입니다
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=빌리와 함께 끝없이 달려요! 누를 때마다 점프합니다. 선인장을 뛰어넘고 파리를 피하며 동전과 하트를 모아 계속 달리세요.
+vol_arcade.bonk.desc=시간이 끝나기 전에 튀어나온 두더지를 두드리세요. 단, 화난 빨간 두더지는 건드리지 마세요!
+vol_arcade.dance.desc=화살표가 선에 닿으면 해당 패드를 밟으세요. 위쪽 패드에 서면 시작됩니다.
+vol_arcade.bowling.desc=힘을 모았다가 놓아 공을 레인으로 굴리세요. 열 개의 핀을 모두 쓰러뜨려 최고 점수를 노리세요!
+vol_arcade.hockey.desc=말렛을 눌러 자기 편을 정하고 시선으로 조작하세요. 먼저 7골을 넣으면 승리합니다. 반대편에서 도전자가 참가할 수 있어요!
+vol_arcade.balldrop.desc=상호작용해 공을 떨어뜨려 지나가는 통에 넣으세요. 공과 시간이 제한되어 있으니 타이밍을 잘 맞춰 최대한 많이 넣으세요!
+vol_arcade.claw.desc=조이스틱을 잡고 집게를 인형 위로 옮기세요. 웅크리면 손을 놓고 돌아다니며 어느 각도에서든 조준할 수 있습니다. 그런 다음 상호작용해 집게를 내려 상품을 잡으세요!
+vol_arcade.portal.desc=§7친구들과 그냥 어울려 놀고 싶나요? 어서 오세요!\n\n§7- §f어드벤처 모드§7: 블록을 부수거나 놓을 수 없고 플레이만 가능합니다.\n§7- 나가려면 §fEXIT§7 표지판을 찾아 그대로 걸어 나가세요.\n§7- 이 월드의 모두가 함께 사용합니다!
+
+vol_arcade.memory.desc=색 순서가 깜빡이는 것을 보고 버튼을 눌러 그대로 따라 하세요. 라운드마다 하나씩 길어지고 버튼은 매번 섞입니다. 세 번 틀리면 끝입니다!
+vol_arcade.claw.needtickets=§e>>§r 플레이하려면 §6%s 티켓§r이 필요합니다. 다른 게임에서 모으세요!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §a잡기§r     :_input_key.sneak: §7나가기
+vol_arcade.claw.released=§7조이스틱을 놓았습니다. :_input_key.use: 로 다시 잡으세요
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=위에서 보는 시점
+vol_arcade.hockey.pref_sens=조작 감도 (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=팁: 설정에서 음악 볼륨을 높이면 더 잘 즐길 수 있어요!
+vol_arcade.dance.intro_play=춤춰요!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=웅크린 채 상호작용하면 어떤 게임기든 설정할 수 있어요!
+vol_arcade.tip.title=아케이드 팁
+vol_arcade.tip.ok=알겠어요!
+vol_arcade.build.machine=아케이드 게임
+vol_arcade.build.no_machine=§c해당 카트리지에 맞는 게임이 없습니다
+vol_arcade.build.wrong_dim=§c아케이드 게임은 오버월드에서만 지을 수 있습니다.
+vol_arcade.build.place_blocks=§e강조된 블록을 놓아 조립하세요 · 코어와 상호작용하면 옵션이 열립니다
+vol_arcade.build.built=§a게임을 완성했습니다!
+vol_arcade.build.ejected=§7카트리지를 꺼냈습니다
+vol_arcade.build.core_empty=§7게임 카트리지를 들고 이 게임기 코어에 사용하면 제작이 시작됩니다.
+vol_arcade.build.built_core=§7이 게임은 완성되어 바로 플레이할 수 있습니다.\n\n§7§f게임기 코어§7를 부수면 해체됩니다.
+vol_arcade.build.needed=§7제작에 아직 필요한 것:
+vol_arcade.build.place_hint=\n§8위의 블록을 빛나는 가이드나 이 게임기 코어에 놓으세요.
+vol_arcade.build.rotate_cw=시계 방향으로 회전
+vol_arcade.build.rotate_ccw=반시계 방향으로 회전
+vol_arcade.build.guides_show=가이드 표시
+vol_arcade.build.guides_hide=가이드 숨기기
+vol_arcade.build.eject=카트리지 꺼내기
+vol_arcade.build.no_rotate=§c영역 블록을 놓은 뒤에는 회전할 수 없습니다. 먼저 부수세요.
+vol_arcade.build.fill_need=§7%s개의 §f%s§7 을(를) 들면 이 영역을 채울 수 있습니다
+vol_arcade.build.fill_short=§c%s개의 §f%s§c 이(가) 필요합니다 · 보유 %s
+vol_arcade.build.hold_place=§7§f%s§7 을(를) 들면 여기에 놓을 수 있습니다
+vol_arcade.build.any_planks=판자(종류 무관)
+vol_arcade.build.leaderboard=순위표
+vol_arcade.build.destroy=철거
+vol_arcade.build.lb_header=§l전체 순위표
+vol_arcade.build.lb_empty=§7아직 기록이 없습니다. 첫 기록의 주인공이 되세요!
+vol_arcade.build.lb_best=§7내 최고 기록: §a%s
+vol_arcade.build.lb_wins=§7내 승리 수: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bThe Arcade Add-On 가이드
+vol_arcade.guide.pick=§7읽을 주제를 선택하세요:
+vol_arcade.guide.back=§8< 뒤로
+vol_arcade.guide.added=§bThe Arcade Add-On 가이드§7가 인벤토리에 추가되었습니다. 사용해 읽어 보세요.
+vol_arcade.guide.start.title=시작하기
+vol_arcade.guide.start.body=§7§bThe Arcade Add-On§7에 오신 것을 환영합니다!\n§7아케이드 게임을 즐겨 §e티켓§7을 모으고, §b인형 뽑기§7에서 §d상품§7으로 바꾸세요. 점수가 높을수록 §e티켓§7을 더 많이 받습니다!\n\n§7시작하는 방법은 두 가지입니다:\n\n§e§l1. 직접 짓기§r\n§7§f게임기 코어§7와 게임 §f카트리지§7를 제작해 카트리지를 코어에 넣고 가이드를 채우세요. 한 대로 시작해 아케이드를 넓혀 가면 됩니다.\n모든 단계와 비용은 여기에서:\n§f>> 게임 짓기§7\n\n§e§l2. 바로 플레이하기§r\n§7§f포켓 아케이드 카트리지§7를 하나 제작해 §f게임기 코어§7에 넣고, 가이드를 §f게임기 스크린§7으로 채운 뒤 통과하면 모든 게임이 준비된 포켓 아케이드에 도착합니다. 친구들과 함께 즐기세요.\n자세한 내용은 여기에서:\n§f>> 포켓 아케이드§7\n\n§8어떤 게임부터 지을지 모르겠다면 게임 목록을 살펴보세요!
+vol_arcade.guide.build.title=게임 짓기
+vol_arcade.guide.build.body=§71. §f게임기 코어§7 블록을 게임이 바라볼 방향으로 놓으세요.\n§72. 코어에 게임 §f카트리지§7를 사용하세요. 빛나는 §b파란§7 가이드가 블록 위치를 알려 줍니다.\n§73. 요구하는 블록을 든 채 각 가이드와 상호작용하면 자동으로 놓입니다. 필요한 블록을 들고 §f코어§7와 상호작용해도 제자리에 들어갑니다.\n§74. 모든 가이드가 채워지면 게임이 스스로 완성됩니다.\n\n§7제작 중에 §f코어§7와 상호작용하면 배치를 §f회전§7하거나 §f카트리지§7를 §f꺼낼§7 수 있습니다.\n\n§7완성한 뒤에는 웅크린 채 게임과 상호작용해 §f순위표§7를 보거나 §f철거§7할 수 있습니다. 부수어도 마찬가지로 해체되며 §f카트리지§7를 돌려받습니다.
+vol_arcade.guide.games.title=게임 목록
+vol_arcade.guide.games.body=§7플레이 방법을 볼 게임을 선택하세요:
+vol_arcade.guide.craft.core=§e§l게임기 코어§r
+vol_arcade.guide.craft.cartridge=§e§l카트리지§r
+vol_arcade.guide.craft.build=§b§l제작에 필요한 블록§r
+vol_arcade.guide.craft.note=§8§7게임기 코어§8를 놓고 그 위에 §7카트리지§8를 사용한 뒤, 빛나는 가이드를 채우세요.
+vol_arcade.guide.tickets.title=인형과 티켓
+vol_arcade.guide.tickets.body=§7어떤 게임에서든 좋은 점수를 내면 §e티켓§7을 얻습니다. 그 티켓을 §b인형 뽑기§7에서 써서 §d인형§7을 잡으세요.\n\n§7§b인형 뽑기§7는 해당 §f카트리지§7를 제작해 §f게임기 코어§7 블록에 넣으면 지을 수 있습니다.
+vol_arcade.guide.decor.title=장식 블록
+vol_arcade.guide.decor.body=§7§f네온 블록 키트§7로 아케이드를 꾸며 보세요. 블록, 패널, 막대, 그리고 움직이는 블록이 여러 색으로 들어 있습니다.\n\n§7§f네온 블록 키트§7는 §b인형 뽑기§7에서 뽑을 수 있습니다. 각 키트는 여러 네온 블록이 담긴 §f꾸러미§7라서 뽑을 때마다 구성이 다릅니다!
+vol_arcade.guide.pocket.title=포켓 아케이드
+vol_arcade.guide.pocket.body=§7모든 게임을 직접 짓기는 부담스럽나요? §b포켓 아케이드§7는 이미 다 지어진 채 기다리는 공간입니다!\n\n§7§f포켓 아케이드 카트리지§7를 제작해 §f게임기 코어§7에 사용하고, 가이드를 §f게임기 스크린§7으로 채우세요. 포털을 지나면 바로 도착입니다!\n\n§7친구들과 그냥 어울려 놀고 싶을 때 딱 좋습니다.\n\n§e§l알아 두기§r\n§7- 안에서는 블록을 놓거나 부술 수 없습니다. 포켓 아케이드는 노는 곳이지 짓는 곳이 아닙니다.\n§7- 나가려면 §fEXIT§7 표지판을 찾아 그대로 걸어 나가세요.
+vol_arcade.guide.socials.title=§d§l커뮤니티에 참여하세요!
+vol_arcade.guide.socials.body=§9§l» 디스코드에 참여하세요 «§r\n§7여러분의 아케이드를 커뮤니티에 자랑하고 앞으로 나올 Add-Ons를 미리 살펴보세요! 편하게 인사해 주세요!\n§bvolcanomc.net/discord§r\n\n§7어디서나 §e@VolcanoSMC§7 를 팔로우하세요:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8링크는 브라우저에 입력하면 열립니다.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

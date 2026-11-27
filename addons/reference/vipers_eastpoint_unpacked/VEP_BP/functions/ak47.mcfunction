@@ -1,0 +1,1 @@
+scoreboard objectives add ak47 dummy ak47

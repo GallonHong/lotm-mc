@@ -1,0 +1,57 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.xp_backrooms.flicker_default.overlay_tint": {
+      "geometry": "Geometry.flicker_default",
+      "materials": [
+        {
+          "*": "Material.tint"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "flicker_default_overlay_tint": true
+        }
+      ],
+      "textures": [
+        "Texture.flicker_default"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "a": 1,
+        "r": "v.is_ease_enabled ? v.easing_tint_r : v.tint_r",
+        "g": "v.is_ease_enabled ? v.easing_tint_g : v.tint_g",
+        "b": "v.is_ease_enabled ? v.easing_tint_b : v.tint_b"
+      }
+    },
+    "controller.render.xp_backrooms.flicker_default.overlay_inverse": {
+      "geometry": "Geometry.flicker_default",
+      "materials": [
+        {
+          "*": "Material.inverse"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "flicker_default_overlay_inverse": true
+        }
+      ],
+      "textures": [
+        "Texture.flicker_default"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "a": 1,
+        "r": "v.is_ease_enabled ? v.easing_inverse_r : v.inverse_r",
+        "g": "v.is_ease_enabled ? v.easing_inverse_g : v.inverse_g",
+        "b": "v.is_ease_enabled ? v.easing_inverse_b : v.inverse_b"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+scoreboard objectives add m9 dummy m9

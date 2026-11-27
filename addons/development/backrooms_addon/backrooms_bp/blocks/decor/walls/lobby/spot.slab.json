@@ -1,0 +1,227 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:lobby_spotted_wallpaper_slab",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.double_slab": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ]
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": [
+                        "minecraft:vertical_half"
+                    ]
+                }
+            }
+        },
+        "components": {
+            "minecraft:map_color": "#d1cf41",
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": false,
+                "allows_wire_to_step_down": true
+            },
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.slab",
+                "bone_visibility": {
+                    "lower_slab": "true",
+                    "upper_slab": "false"
+                }
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:spotted_wallpaper",
+                    "render_method": "alpha_test"
+                }
+            },
+            "tag:minecraft:is_axe_item_destructible": {}
+        },
+        "permutations": [
+            {
+                "condition": "!q.block_state('xp_backrooms:block.double_slab')",
+                "components": {
+                    "xp_backrooms:slab.placement": {}
+                }
+            },
+            {
+                "condition": "q.block_state('xp_backrooms:block.double_slab')",
+                "components": {
+                    "minecraft:geometry": "minecraft:geometry.full_block",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:spotted_wallpaper",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:loot": "loot_tables/xp/backrooms/blocks/slabs/spot.slab.json",
+                    "minecraft:map_color": "#D0D23E"
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'bottom' && !q.block_state('xp_backrooms:block.double_slab')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.slab",
+                        "bone_visibility": {
+                            "lower_slab": "true",
+                            "upper_slab": "false"
+                        }
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:spotted_wallpaper",
+                            "render_method": "alpha_test"
+                        },
+                        "sides": {
+                            "texture": "xp_backrooms:spotted_wallpaper_slab_bottom",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:map_color": "#D0D23E"
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('xp_backrooms:block.double_slab')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.slab",
+                        "bone_visibility": {
+                            "lower_slab": "false",
+                            "upper_slab": "true"
+                        }
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:spotted_wallpaper",
+                            "render_method": "alpha_test"
+                        },
+                        "sides": {
+                            "texture": "xp_backrooms:spotted_wallpaper_slab_top",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:map_color": "#D0D23E"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.5,
+                        "item_specific_speeds": [
+                            {
+                                "destroy_speed": 0.75,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:wooden_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.5,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:stone_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.4,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:iron_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.35,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:diamond_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.25,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:netherite_tier')"
+                                }
+                            },
+                            {
+                                "destroy_speed": 0.15,
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_axe', 'minecraft:golden_tier')"
+                                }
+                            }
+                        ]
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:flammable": true
+                }
+            }
+        ]
+    }
+}

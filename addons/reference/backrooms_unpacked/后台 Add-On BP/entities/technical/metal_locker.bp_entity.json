@@ -1,0 +1,114 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:metal_locker_entity",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false
+        },
+
+        "components": {
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:type_family": {
+                "family": ["inanimate", "backroomsTechnical", "metalLocker"]
+            },
+
+            "minecraft:damage_sensor": {
+                "triggers": [{ "cause": "all", "deals_damage": false }]
+            },
+            "minecraft:collision_box": { "height": 0, "width": 0 },
+            "minecraft:fire_immune": {},
+            "minecraft:health": { "value": 1, "max": 1, "min": 1 },
+
+            "minecraft:rideable": {
+                "controlling_seat": 0,
+                "seat_count": 1,
+                "interact_text": "",
+                "seats": [{ "position": [0, 0.33, 0] }]
+            },
+
+            "minecraft:environment_sensor": {
+                "triggers": {
+                    "event": "xp_backrooms:metal_locker.gained_rider",
+                    "target": "self",
+                    "filters": { "test": "rider_count", "value": 1 }
+                }
+            },
+            "minecraft:inside_block_notifier": {
+                "block_list": [
+                    {
+                        "block": { "name": "xp_backrooms:metal_locker" },
+                        "exited_block_event": {
+                            "event": "xp_backrooms:metal_locker.lost_rider",
+                            "target": "self"
+                        }
+                    }
+                ]
+            }
+        },
+
+        "component_groups": {
+            "xp_backrooms:instant_despawn": {
+                "minecraft:instant_despawn": {}
+            },
+            "xp_backrooms:delayed_despawn": {
+                "minecraft:timer": {
+                    "time": 0.1,
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "xp_backrooms:instant_despawn",
+                        "target": "self"
+                    }
+                }
+            },
+            "xp_backrooms:metal_locker.has_rider": {
+                "minecraft:environment_sensor": {
+                    "triggers": {
+                        "filters": { "test": "rider_count", "value": 0 },
+                        "event": "xp_backrooms:metal_locker.lost_rider",
+                        "target": "self"
+                    }
+                }
+            }
+        },
+
+        "events": {
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": { "component_groups": ["xp_backrooms:instant_despawn"] }
+            },
+
+            "xp_backrooms:metal_locker.gained_rider": {
+                "add": {
+                    "component_groups": ["xp_backrooms:metal_locker.has_rider"]
+                }
+            },
+            "xp_backrooms:metal_locker.lost_rider": {
+                "sequence": [
+                    {
+                        "queue_command": {
+                            "command": "scriptevent xp_backrooms:metal_locker.lost_rider"
+                        }
+                    },
+                    {
+                        "add": {
+                            // Scriptevent should despawn the entity, this is a fallback
+                            "component_groups": ["xp_backrooms:delayed_despawn"]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

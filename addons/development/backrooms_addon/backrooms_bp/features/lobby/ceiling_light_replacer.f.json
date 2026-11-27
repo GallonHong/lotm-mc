@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "xp_backrooms:lobby/ceiling_light_replacer.f"
+    },
+    "may_replace": [
+      {
+        "name": "xp_backrooms:lobby_ceiling_light",
+        "states": {
+          "xp_backrooms:block.naturally_placed": 1,
+          "xp_backrooms:light.can_break": 1,
+          "xp_backrooms:light.is_broken": 0,
+          "xp_backrooms:light.is_flickering": 0,
+          "xp_backrooms:light.is_lit": 0
+        }
+      }
+    ],
+    "places_block": {
+      "name": "xp_backrooms:lobby_ceiling_light",
+      "states": {
+        "xp_backrooms:block.naturally_placed": 1,
+        "xp_backrooms:light.can_break": 1,
+        "xp_backrooms:light.is_broken": 0,
+        "xp_backrooms:light.is_flickering": 0,
+        "xp_backrooms:light.is_lit": 1
+      }
+    },
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

@@ -1,0 +1,12 @@
+clear @s[scores={mk23=11}] vep:45acp 0 1
+clear @s[scores={mk23=10}] vep:45acp 0 2
+clear @s[scores={mk23=9}] vep:45acp 0 3
+clear @s[scores={mk23=8}] vep:45acp 0 4
+clear @s[scores={mk23=7}] vep:45acp 0 5
+clear @s[scores={mk23=6}] vep:45acp 0 6
+clear @s[scores={mk23=5}] vep:45acp 0 7
+clear @s[scores={mk23=4}] vep:45acp 0 8
+clear @s[scores={mk23=3}] vep:45acp 0 9
+clear @s[scores={mk23=2}] vep:45acp 0 10
+clear @s[scores={mk23=1}] vep:45acp 0 11
+clear @s[scores={mk23=0}] vep:45acp 0 12

@@ -1,0 +1,94 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.deep_sea_turtle": {
+            "initial_state": "turtle_idle",
+            "states": {
+                "turtle_idle": {
+                    "animations": ["turtle_swim_idle"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "turtle_swim": "q.modified_move_speed > 0 && !q.property('mythicus_blp:is_crab_form')" },
+                        { "hide": "q.property('mythicus_blp:is_crab_form')" }
+                    ]
+                },
+                "turtle_swim": {
+                    "animations": ["turtle_swim"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "turtle_idle": "q.modified_move_speed <= 0 && !q.property('mythicus_blp:is_crab_form')" },
+                        { "hide": "q.property('mythicus_blp:is_crab_form')" }
+                    ]
+                },
+                "hide": {
+                    "animations": ["hide"],
+                    "sound_effects": [
+                        {
+                            "effect": "transform_hide"
+                        }
+                    ],
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "emerge": "q.any_animation_finished" }
+                    ]
+                },
+                "emerge": {
+                    "animations": ["emerge"],
+                    "sound_effects": [
+                        {
+                            "effect": "transform_crab"
+                        }
+                    ],
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "crab_walk": "q.any_animation_finished && q.property('mythicus_blp:is_crab_form')" }
+                    ]
+                },
+                "crab_walk": {
+                    "animations": ["walk"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "crab_attack": "q.has_target" },
+                        { "crab_hide": "!q.has_target" }
+                    ]
+                },
+                "crab_attack": {
+                    "animations": ["walk", "walk_aggro"],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "crab_hide": "!q.has_target || !q.property('mythicus_blp:is_crab_form')" }
+                    ]
+                },
+                "crab_hide": {
+                    "animations": ["crab_hide"],
+                    "sound_effects": [
+                        {
+                            "effect": "transform_turtle"
+                        }
+                    ],
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "crab_walk": "q.has_target && q.property('mythicus_blp:is_crab_form')" },
+                        { "turtle_emerge": "!q.property('mythicus_blp:is_crab_form')" }
+                    ]
+                },
+                "turtle_emerge": {
+                    "animations": ["turtle_emerge"],
+                    "sound_effects": [
+                        {
+                            "effect": "transform_emerge"
+                        }
+                    ],
+                    "blend_transition": 0.1,
+                    "transitions": [
+                        { "turtle_idle": "q.any_animation_finished" }
+                    ]
+                }
+            }
+        }
+    }
+}

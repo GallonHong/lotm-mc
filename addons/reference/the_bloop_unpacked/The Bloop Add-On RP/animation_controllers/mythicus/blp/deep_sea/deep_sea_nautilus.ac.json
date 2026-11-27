@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.deep_sea_nautilus": {
+            "initial_state": "swim",
+            "states": {
+                "swim": {
+                    "animations": ["swim"],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "attack": "q.property('mythicus_blp:is_attacking')" }
+                    ]
+                },
+                "attack": {
+                    "animations": ["attack_swim"],
+                    "sound_effects": [
+                        {
+                            "effect": "attack"
+                        }
+                    ],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        { "swim": "!q.property('mythicus_blp:is_attacking')" }
+                    ]
+                }
+            }
+        }
+    }
+}

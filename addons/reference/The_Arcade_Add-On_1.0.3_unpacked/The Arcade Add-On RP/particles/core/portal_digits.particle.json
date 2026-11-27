@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "vol_arcade:portal_digits",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/volcano/arcade/particles/arcade_portal_digits"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 2
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.25
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [0, 0.9, 0],
+        "half_dimensions": [0.3, 0.9, 0.3],
+        "direction": [0, 1, 0]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.4,0.8)"
+      },
+      "minecraft:particle_initial_speed": "math.random(0.3,0.7)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [0, 0.6, 0],
+        "linear_drag_coefficient": 2
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [0.12, 0.12],
+        "facing_camera_mode": "lookat_y",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            "math.mod(math.floor(v.particle_age * (8 + v.particle_random_1 * 4)), 2) * 8",
+            "v.particle_random_2 > 0.5 ? 8 : 0"
+          ],
+          "uv_size": [8, 8]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "variable.particle_random_2",
+          "gradient": {
+            "0.0": "#FF00B8ED",
+            "1.0": "#FF94FDFF"
+          }
+        }
+      }
+    }
+  }
+}

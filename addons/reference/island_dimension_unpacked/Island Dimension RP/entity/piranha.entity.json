@@ -1,0 +1,31 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "finearts_island_dimension:piranha",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/finearts/island_dimension/entity/piranha",
+				"angry": "textures/finearts/island_dimension/entity/piranha_angry"
+			},
+			"geometry": {
+				"default": "geometry.finearts_island_dimension.piranha"
+			},
+			"animations": {
+				"swim": "animation.finearts_island_dimension.piranha.swim",
+				"byte": "animation.finearts_island_dimension.piranha.byte",
+				"ctrl_byte": "controller.animation.finearts_island_dimension.piranha_byte"
+			},
+			"scripts": {
+				"animate": ["swim", "ctrl_byte"]
+			},
+			"render_controllers": ["controller.render.finearts_island_dimension.piranha"],
+			"spawn_egg": {
+				"base_color": "#2e4b8a",
+				"overlay_color": "#c92c45"
+			}
+		}
+	}
+}

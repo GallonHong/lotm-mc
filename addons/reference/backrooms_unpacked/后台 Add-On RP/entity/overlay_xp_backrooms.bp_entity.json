@@ -1,0 +1,86 @@
+{
+  "minecraft:client_entity": {
+    "description": {
+      "animations": {
+        "lobby_environment.bits": "animation.xp_backrooms.lobby_environment.bits",
+        "follow_camera_position": "animation.xp_backrooms.flicker.follow_camera_position",
+        "follow_camera_rotation": "animation.xp_backrooms.flicker.follow_camera_rotation"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "follow_camera_position": "1"
+          },
+          {
+            "follow_camera_rotation": "v.is_rotation_enabled"
+          }
+        ],
+        "initialize": [
+          "v.is_enabled = 0;",
+          "v.should_render = 0;",
+          "v.is_tint_enabled = 0;",
+          "v.is_inverse_enabled = 0;",
+          "v.custom_renderer = 0;",
+          "v.is_rotation_enabled = 0;"
+        ],
+        "pre_animation": [
+          "v.is_enabled = q.property('xp_backrooms:enabled');",
+          "v.should_render = v.is_enabled;",
+          "v.options = q.property('xp_backrooms:options');",
+          "v.is_tint_enabled = math.mod(math.floor(v.options / math.pow(2, 0)), 2) == 1;",
+          "v.is_inverse_enabled = math.mod(math.floor(v.options / math.pow(2, 1)), 2) == 1;",
+          "v.is_ease_enabled = math.mod(math.floor(v.options / math.pow(2, 2)), 2) == 1;",
+          "v.is_rotation_enabled = math.mod(math.floor(v.options / math.pow(2, 3)), 2) == 1;",
+          "v.custom_renderer = q.property('xp_backrooms:custom_renderer');",
+          "v.tint_color = q.property('xp_backrooms:tint_color');",
+          "v.tint_r = math.mod(math.floor(v.tint_color / math.pow(2, 2 * 8)), 256) / 255;",
+          "v.tint_g = math.mod(math.floor(v.tint_color / math.pow(2, 1 * 8)), 256) / 255;",
+          "v.tint_b = math.mod(math.floor(v.tint_color / math.pow(2, 0 * 8)), 256) / 255;",
+          "v.inverse_color = q.property('xp_backrooms:inverse_color');",
+          "v.inverse_r = math.mod(math.floor(v.inverse_color / math.pow(2, 2 * 8)), 256) / 255;",
+          "v.inverse_g = math.mod(math.floor(v.inverse_color / math.pow(2, 1 * 8)), 256) / 255;",
+          "v.inverse_b = math.mod(math.floor(v.inverse_color / math.pow(2, 0 * 8)), 256) / 255;",
+          "v.old_tint_r = v.easing_tint_r ?? v.tint_r;",
+          "v.old_tint_g = v.easing_tint_g ?? v.tint_g;",
+          "v.old_tint_b = v.easing_tint_b ?? v.tint_b;",
+          "v.old_inverse_r = v.easing_inverse_r ?? v.inverse_r;",
+          "v.old_inverse_g = v.easing_inverse_g ?? v.inverse_g;",
+          "v.old_inverse_b = v.easing_inverse_b ?? v.inverse_b;",
+          "v.easing_tint_r = v.old_tint_r + (v.tint_r - v.old_tint_r) * 0.75;",
+          "v.easing_tint_g = v.old_tint_g + (v.tint_g - v.old_tint_g) * 0.75;",
+          "v.easing_tint_b = v.old_tint_b + (v.tint_b - v.old_tint_b) * 0.75;",
+          "v.easing_inverse_r = v.old_inverse_r + (v.inverse_r - v.old_inverse_r) * 0.75;",
+          "v.easing_inverse_g = v.old_inverse_g + (v.inverse_g - v.old_inverse_g) * 0.75;",
+          "v.easing_inverse_b = v.old_inverse_b + (v.inverse_b - v.old_inverse_b) * 0.75;",
+          "v.camera_distance = q.distance_from_camera;",
+          "v.camera_rot_x = q.rotation_to_camera(0);",
+          "v.camera_rot_y = q.rotation_to_camera(1) - q.body_y_rotation;",
+          "v.cam_pos_x = -v.camera_distance * math.sin(v.camera_rot_y) * math.cos(v.camera_rot_x);",
+          "v.cam_pos_y = v.camera_distance * math.sin(-v.camera_rot_x);",
+          "v.cam_pos_z = v.camera_distance * math.cos(v.camera_rot_y) * math.cos(v.camera_rot_x);"
+        ],
+        "should_update_bones_and_effects_offscreen": true
+      },
+      "identifier": "xp_backrooms:overlay",
+      "materials": {
+        "tint": "xp_flicker_tint",
+        "inverse": "xp_flicker_inverse"
+      },
+      "textures": {
+        "flicker_default": "textures/blocks/wool_colored_white"
+      },
+      "geometry": {
+        "flicker_default": "geometry.xp_backrooms.overlay"
+      },
+      "render_controllers": [
+        {
+          "controller.render.xp_backrooms.flicker_default.overlay_tint": "v.should_render && v.is_tint_enabled && v.custom_renderer == 0"
+        },
+        {
+          "controller.render.xp_backrooms.flicker_default.overlay_inverse": "v.should_render && v.is_inverse_enabled && v.custom_renderer == 0"
+        }
+      ]
+    }
+  },
+  "format_version": "1.21.0"
+}

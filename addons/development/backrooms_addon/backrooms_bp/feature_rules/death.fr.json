@@ -1,0 +1,30 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "xp_backrooms:death.fr",
+      "places_feature": "xp_backrooms:death/death.f"
+    },
+    "conditions": {
+      "placement_pass": "final_pass",
+      "minecraft:biome_filter": {
+        "any_of": [
+          {
+            "test": "has_biome_tag",
+            "value": "overworld"
+          },
+          {
+            "test": "has_biome_tag",
+            "value": "overworld_generation"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": "(v.originx < -24961 && v.originx >= -131072 && v.originz < -24961 && v.originz > -131072) ? {t.spawnpoint_index = math.mod(math.floor((v.originx - -131072) / 128), 4);t.piece_x = math.mod(math.floor((v.originx - -131072) / 16), 8);t.piece_z = math.mod(math.floor((v.originz - -131072) / 16), 8);return 1;} : 0;",
+      "x": 0,
+      "y": -64,
+      "z": 0
+    }
+  }
+}

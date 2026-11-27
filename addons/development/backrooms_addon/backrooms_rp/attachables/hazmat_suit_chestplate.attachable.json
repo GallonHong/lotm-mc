@@ -1,0 +1,24 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "xp_backrooms:hazmat_suit_chestplate",
+            "geometry": {
+                "default": "geometry.xp_backrooms.hazmat_suit_chestplate"
+            },
+            "materials": { "default": "armor", "enchanted": "armor_enchanted" },
+            "textures": {
+                "default": "textures/xp/backrooms/attachables/hazmat_suit_0",
+                "enchanted": "textures/misc/enchanted_actor_glint"
+            },
+
+            "render_controllers": ["controller.render.armor"],
+
+            "scripts": {
+                "parent_setup": "variable.chest_layer_visible = 0.0;",
+                "animate": ["offset"]
+            },
+            "animations": { "offset": "animation.armor.chestplate.offset" }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:ball_drop_bucket",
+      "geometry": {
+        "default": "geometry.vol_arcade.ball_drop.bucket",
+        "filled": "geometry.vol_arcade.ball_drop.bucket.filled"
+      },
+      "textures": { "default": "textures/volcano/arcade/entity/ball_drop/ball_drop_main" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.vol_arcade.ball_drop.bucket"],
+      "animations": {
+        "move_bucket": "animation.vol_arcade.ball_drop.bucket.move_bucket"
+      },
+      "scripts": { "animate": ["move_bucket"] }
+    }
+  }
+}

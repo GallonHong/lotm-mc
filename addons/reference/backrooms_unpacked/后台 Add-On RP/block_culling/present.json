@@ -1,0 +1,50 @@
+{
+    "format_version": "1.20.60",
+    "minecraft:block_culling_rules": {
+        "description": {
+            "identifier": "xp_backrooms:present"
+        },
+        "rules": [
+            {
+                "geometry_part": { "bone": "root", "cube": 0, "face": "down" },
+                "direction": "down"
+            },
+            {
+                "geometry_part": { "bone": "cap", "cube": 0, "face": "east" },
+                "direction": "east"
+            },
+            {
+                "geometry_part": { "bone": "cap", "cube": 0, "face": "west" },
+                "direction": "west"
+            },
+            {
+                "geometry_part": { "bone": "cap", "cube": 0, "face": "south" },
+                "direction": "south"
+            },
+            {
+                "geometry_part": { "bone": "cap", "cube": 0, "face": "north" },
+                "direction": "north"
+            },
+            {
+                "geometry_part": { "bone": "cap", "cube": 0, "face": "up" },
+                "direction": "up"
+            },
+            {
+                "geometry_part": { "bone": "wrapper1" },
+                "direction": "up"
+            },
+            {
+                "geometry_part": { "bone": "wrapper2" },
+                "direction": "up"
+            },
+            {
+                "geometry_part": { "bone": "wrapper3" },
+                "direction": "up"
+            },
+            {
+                "geometry_part": { "bone": "wrapper4" },
+                "direction": "up"
+            }
+        ]
+    }
+}

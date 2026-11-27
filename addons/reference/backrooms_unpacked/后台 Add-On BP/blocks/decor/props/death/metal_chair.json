@@ -1,0 +1,203 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:metal_chair",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:multiblock.part": [
+                    1,
+                    0
+                ],
+                "xp_backrooms:multiblock.is_placed": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:block.direction": [
+                    0,
+                    1,
+                    2,
+                    3
+                ],
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "xp_backrooms:multiblock.placement.1x2x1": {},
+            "xp_backrooms:multiblock.destruction.1x2x1": {},
+            "xp_backrooms:seat.interaction": {},
+            "minecraft:geometry": {
+                "identifier": "geometry.xp_backrooms.metal_chair"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:metal_chair",
+                    "render_method": "alpha_test"
+                }
+            },
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:destructible_by_mining": true,
+            "tag:minecraft:is_pickaxe_item_destructible": {},
+            "tag:xp_backrooms:cancel_torch": {},
+            "minecraft:map_color": "#48050A"
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 1",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.xp_backrooms.metal_chair"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:metal_chair",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -6,
+                            0,
+                            -6
+                        ],
+                        "size": [
+                            12,
+                            12,
+                            13
+                        ]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -6,
+                            0,
+                            -6
+                        ],
+                        "size": [
+                            12,
+                            12,
+                            13
+                        ]
+                    },
+                    "minecraft:map_color": "#48050A"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:multiblock.part') == 0",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:empty_block",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -6,
+                            0,
+                            -6
+                        ],
+                        "size": [
+                            12,
+                            8,
+                            3
+                        ]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -6,
+                            0,
+                            -6
+                        ],
+                        "size": [
+                            12,
+                            8,
+                            3
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json"
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.direction') == 2",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.direction') == 3",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            270,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.direction') == 0",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:block.direction') == 1",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

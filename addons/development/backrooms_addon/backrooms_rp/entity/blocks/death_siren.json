@@ -1,0 +1,84 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:death_siren",
+
+            "geometry": {
+                "default": "geometry.xp_backrooms.death_level_siren.e"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/blocks/dl/siren",
+                "on_vv": "textures/xp/backrooms/blocks/dl/siren_on",
+                "off_vv": "textures/xp/backrooms/blocks/dl/siren_off"
+            },
+            "materials": {
+                "default": "entity_alphatest",
+                "bulb": "entity_emissive",
+                "glass": "entity_alphablend",
+                "red": "entity_beam_additive",
+                "glass_uv": "xp_backrooms_siren_glass",
+                "red_uv": "xp_backrooms_siren_red",
+                "bulb_uv": "xp_backrooms_siren_bulb"
+            },
+            "scripts": {
+                "animate": [
+                    { "a.beam": "q.property('xp_backrooms:is_active')" },
+                    {
+                        "a.beam_particle": "q.property('xp_backrooms:is_active') && q.graphics_mode_is_any('fancy')"
+                    },
+                    {
+                        "a.beam_particle_vv": "q.property('xp_backrooms:is_active') && q.graphics_mode_is_any('deferred')"
+                    },
+
+                    {
+                        "a.rotate.down": "q.property('xp_backrooms:face_direction') == 'down'"
+                    },
+                    {
+                        "a.rotate.up": "q.property('xp_backrooms:face_direction') == 'up'"
+                    },
+                    {
+                        "a.rotate.north": "q.property('xp_backrooms:face_direction') == 'north'"
+                    },
+                    {
+                        "a.rotate.south": "q.property('xp_backrooms:face_direction') == 'south'"
+                    },
+                    {
+                        "a.rotate.west": "q.property('xp_backrooms:face_direction') == 'west'"
+                    },
+                    {
+                        "a.rotate.east": "q.property('xp_backrooms:face_direction') == 'east'"
+                    }
+                ]
+            },
+            "animations": {
+                "a.beam": "animation.xp_backrooms.death_siren.beam",
+                "a.beam_particle": "animation.xp_backrooms.death_siren.beam_particle",
+                "a.beam_particle_vv": "animation.xp_backrooms.death_siren.beam_particle_vv",
+
+                "a.rotate.down": "animation.xp_backrooms.death_siren.rotate.down",
+                "a.rotate.up": "animation.xp_backrooms.death_siren.rotate.up",
+                "a.rotate.north": "animation.xp_backrooms.death_siren.rotate.north",
+                "a.rotate.south": "animation.xp_backrooms.death_siren.rotate.south",
+                "a.rotate.west": "animation.xp_backrooms.death_siren.rotate.west",
+                "a.rotate.east": "animation.xp_backrooms.death_siren.rotate.east"
+            },
+            "particle_effects": {
+                "beam": "xp_backrooms:death_siren.beam",
+                "red_bloom": "xp_backrooms:death_siren.red_bloom",
+                "beam_vv": "xp_backrooms:death_siren.beam_vv",
+                "red_bloom_vv": "xp_backrooms:death_siren.red_bloom_vv"
+            },
+            "render_controllers": [
+                "controller.render.xp_backrooms.death_siren",
+                "controller.render.xp_backrooms.death_siren.light",
+                {
+                    "controller.render.xp_backrooms.death_siren.off": "!q.property('xp_backrooms:is_active') && q.graphics_mode_is_any('deferred')"
+                },
+                {
+                    "controller.render.xp_backrooms.death_siren.on": "q.property('xp_backrooms:is_active') && q.graphics_mode_is_any('deferred')"
+                }
+            ]
+        }
+    }
+}

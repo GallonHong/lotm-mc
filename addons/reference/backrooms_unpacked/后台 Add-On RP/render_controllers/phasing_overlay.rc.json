@@ -1,0 +1,95 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.xp_backrooms.phasing_overlay.tame": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "overlay_inverse": "true"
+        }
+      ],
+      "uv_anim": {
+        "offset": [
+          0,
+          "math.mod(math.floor(q.life_time * 10), 19) / 19"
+        ],
+        "scale": [
+          1,
+          "1/19"
+        ]
+      },
+      "textures": [
+        "q.graphics_mode_is_any('deferred') ? Texture.phasing_tame_vv : Texture.phasing_tame"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.xp_backrooms.phasing_overlay.mild": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "overlay_inverse": "true"
+        }
+      ],
+      "uv_anim": {
+        "offset": [
+          0,
+          "math.mod(math.floor(q.life_time * 10), 19) / 19"
+        ],
+        "scale": [
+          1,
+          "1/19"
+        ]
+      },
+      "textures": [
+        "q.graphics_mode_is_any('deferred') ? Texture.phasing_mild_vv : Texture.phasing_mild"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.xp_backrooms.phasing_overlay.intense": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "overlay_inverse": "true"
+        }
+      ],
+      "uv_anim": {
+        "offset": [
+          0,
+          "math.mod(math.floor(q.life_time * 10), 19) / 19"
+        ],
+        "scale": [
+          1,
+          "1/19"
+        ]
+      },
+      "textures": [
+        "q.graphics_mode_is_any('deferred') ? Texture.phasing_intense_vv : Texture.phasing_intense"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

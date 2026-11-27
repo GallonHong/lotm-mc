@@ -1,0 +1,28 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:skeleton_faceling_arrow",
+            "materials": {
+                "default": "arrow"
+            },
+            "textures": {
+                "default": "textures/entity/arrows"
+            },
+            "geometry": {
+                "default": "geometry.arrow"
+            },
+            "particle_effects": {
+                "phasing": "xp_backrooms:arrow.phasing"
+            },
+            "animations": {
+                "move": "animation.skeleton_faceling_arrow.move",
+                "particle": "animation.xp_backrooms.phased_arrow.phasing"
+            },
+            "scripts": {
+                "animate": ["move", "particle"]
+            },
+            "render_controllers": ["controller.render.arrow"]
+        }
+    }
+}

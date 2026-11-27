@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "vol_arcade:bowling_ball_idle",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint",
+        "vel": "charged_creeper",
+        "outline": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/bowling/bowl_ball",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": { "default": "geometry.vol_arcade.bowling.ball" },
+      "render_controllers": ["controller.render.vol_arcade.bowling.ball"],
+      "animations": {
+        "first_person": "animation.vol_arcade.bowling.ball.first_person",
+        "third_person": "animation.vol_arcade.bowling.ball.third_person",
+        "charge": "animation.vol_arcade.bowling.ball.charge",
+        "velocity": "animation.vol_arcade.bowling.ball.velocity",
+        "charge_controller": "controller.animation.vol_arcade.bowling.ball"
+      },
+      "scripts": {
+        "initialize": ["variable.charge = 0.0; variable.hold = 0.0;"],
+        "pre_animation": [
+          "variable.hold = query.is_using_item ? math.min(variable.hold + query.delta_time, 2.0) : 0.0;",
+          "variable.charge = (1 - math.cos((variable.hold / 2.0) * 360)) / 2;"
+        ],
+        "animate": [
+          { "first_person": "c.is_first_person" },
+          { "third_person": "!c.is_first_person" },
+          { "velocity": "c.is_first_person" },
+          { "charge_controller": "c.is_first_person" }
+        ]
+      }
+    }
+  }
+}

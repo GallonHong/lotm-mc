@@ -1,0 +1,307 @@
+pack.description=Bouw werkende arcadekasten en speel er echt op.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Arcade-voorwerpen
+vol_arcade:itemGroup.name.arcade_blocks=Arcade-blokken
+vol_arcade:itemGroup.name.arcade_plushies=Arcade-knuffels
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Bowlen
+entity.vol_arcade:hockey_main.name=Airhockey
+entity.vol_arcade:hockey_puck.name=Airhockey-pusher
+entity.vol_arcade:hockey_disc.name=Airhockey-puck
+entity.vol_arcade:ball_drop_main.name=Balvanger
+entity.vol_arcade:memory_main.name=Memory
+entity.vol_arcade:claw_main.name=Grijpautomaat
+entity.vol_arcade:claw_plushie.name=Knuffel
+entity.vol_arcade:portal_main.name=Zakarcade-portaal
+tile.vol_arcade:steel_trapdoor.name=Stalen valluik
+tile.vol_arcade:arcade_exit.name=Arcade-uitgang
+tile.vol_arcade:dance_pad_up.name=Dansmat (omhoog)
+tile.vol_arcade:dance_pad_down.name=Dansmat (omlaag)
+tile.vol_arcade:dance_pad_left.name=Dansmat (links)
+tile.vol_arcade:dance_pad_right.name=Dansmat (rechts)
+tile.vol_arcade:dance_pad_blank.name=Dansmat
+tile.vol_arcade:dance_base.name=Dansvoet
+tile.vol_arcade:bowling_lane.name=Bowlingbaan
+tile.vol_arcade:bowling_gutter.name=Bowlinggoot
+tile.vol_arcade:bowling_pindeck.name=Kegelvlak
+tile.vol_arcade:cabinet_tube.name=Kastbuis
+tile.vol_arcade:plushie_panda.name=Pandaknuffel
+tile.vol_arcade:plushie_teddy_bear.name=Teddybeerknuffel
+tile.vol_arcade:plushie_sulfur_block.name=Zwavelblokknuffel
+tile.vol_arcade:plushie_pink_kitty.name=Roze-poesknuffel
+tile.vol_arcade:plushie_mushroom.name=Paddenstoelknuffel
+tile.vol_arcade:plushie_dolphin.name=Dolfijnknuffel
+tile.vol_arcade:plushie_capybara.name=Capibaraknuffel
+tile.vol_arcade:plushie_axolotl.name=Axolotlknuffel
+tile.vol_arcade:plushie_allay.name=Allayknuffel
+tile.vol_arcade:plushie_alien_kitty.name=Alien-poesknuffel
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Kastkern
+tile.vol_arcade:cabinet_screen.name=Kastscherm
+tile.vol_arcade:cartridge_dino.name=Billy The Jogger-cartridge
+tile.vol_arcade:cartridge_dance.name=Beat Rush-cartridge
+tile.vol_arcade:cartridge_bonk.name=Bonk-a-Mole-cartridge
+tile.vol_arcade:cartridge_bowling.name=Bowlingcartridge
+tile.vol_arcade:cartridge_hockey.name=Airhockeycartridge
+tile.vol_arcade:cartridge_balldrop.name=Balvangercartridge
+tile.vol_arcade:cartridge_claw.name=Grijpautomaatcartridge
+tile.vol_arcade:cartridge_memory.name=Memorycartridge
+tile.vol_arcade:cartridge_pocket_arcade.name=Zakarcade-cartridge
+entity.vol_arcade:core_ghost.name=Bouwhulp
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Billy The Jogger plaatsen
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Beat Rush plaatsen
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Bonk-a-Mole plaatsen
+
+## Economy
+item.vol_arcade:core_ticket=Arcade-ticket
+item.vol_arcade:guide_book=The Arcade Add-On-gids
+item.vol_arcade:bowling_ball=Bowlingbal
+item.vol_arcade:bowling_ball_idle=Bowlingbal
+item.vol_arcade:plushie_panda=Pandaknuffel
+item.vol_arcade:plushie_teddy_bear=Teddybeerknuffel
+item.vol_arcade:plushie_sulfur_block=Zwavelblokknuffel
+item.vol_arcade:plushie_pink_kitty=Roze-poesknuffel
+item.vol_arcade:plushie_mushroom=Paddenstoelknuffel
+item.vol_arcade:plushie_dolphin=Dolfijnknuffel
+item.vol_arcade:plushie_capybara=Capibaraknuffel
+item.vol_arcade:plushie_axolotl=Axolotlknuffel
+item.vol_arcade:plushie_allay=Allayknuffel
+item.vol_arcade:plushie_alien_kitty=Alien-poesknuffel
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Lichtblauw neonblok
+tile.vol_arcade:lime_neon_block.name=Limoen neonblok
+tile.vol_arcade:yellow_neon_block.name=Geel neonblok
+tile.vol_arcade:red_neon_block.name=Rood neonblok
+tile.vol_arcade:purple_neon_block.name=Paars neonblok
+tile.vol_arcade:step.name=Neonpaneel
+tile.vol_arcade:animated_neon_block.name=Bewegend neonblok
+tile.vol_arcade:black_neon_block.name=Zwart neonblok
+tile.vol_arcade:neon_carpet.name=Neontrede
+tile.vol_arcade:light_blue_neon_rod.name=Lichtblauwe neonbuis
+tile.vol_arcade:lime_neon_rod.name=Limoen neonbuis
+tile.vol_arcade:yellow_neon_rod.name=Gele neonbuis
+tile.vol_arcade:red_neon_rod.name=Rode neonbuis
+tile.vol_arcade:purple_neon_rod.name=Paarse neonbuis
+tile.vol_arcade:black_neon_rod.name=Zwarte neonbuis
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Er is nu een spel bezig.
+vol_arcade.hockey.challenger=§eEr is een uitdager bij gekomen!
+vol_arcade.hockey.press_start=§eDruk op een pusher om te spelen!
+vol_arcade.hockey.join_blue=§eDruk op de §9blauwe§e pusher om mee te doen!
+vol_arcade.hockey.join_red=§eDruk op de §crode§e pusher om mee te doen!
+vol_arcade.hockey.win_blue=§9§lBLAUW WINT!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lROOD WINT!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Spel afgelopen.
+vol_arcade.hockey.left=§7%s is gestopt.
+vol_arcade.hockey.left_cpu=§7%s is gestopt, de computer neemt het over.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Gaat de puck te snel of te traag? Pas de gevoeligheid aan door sluipend met de kast te interacteren!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r speelt hier. Wacht op je beurt!
+vol_arcade.arcade.enter=§b>>§r Welkom bij The Arcade Add-On! Veel plezier.
+vol_arcade.arcade.rebuilt=§b>>§r De Zakarcade is bijgewerkt!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lPERFECT!§r §7+%s
+vol_arcade.dance.good=§a§lGOED§r §7+%s
+vol_arcade.dance.okay=§e§lOKÉ§r §7+%s
+vol_arcade.dance.miss=§c§lMIS
+vol_arcade.dance.over=§dSpel voorbij!§r Score: §l%s§r
+vol_arcade.dance.over_tickets=§dSpel voorbij!§r Score: §l%s§r   §7+§e%s§7 tickets
+## Memory
+vol_arcade.memory.win=§dOpgelost!§r Volledige reeks van §l%s§r   §7+§e%s§7 tickets
+vol_arcade.memory.over=§dSpel voorbij!§r Lengte §l%s§r gehaald   §7+§e%s§7 tickets
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fDruk op :_input_key.sneak: om te stoppen §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aBowlingbaan klaar (%s lang) · pak een bal bij de teruggave
+vol_arcade.bowling.empty_hand=§7Maak je hand leeg om de bal te pakken
+vol_arcade.bowling.grabbed=§eBowlingbal gepakt · ingedrukt houden om te laden, loslaten om te gooien
+vol_arcade.bowling.over=§aSpel voorbij! Score %s
+vol_arcade.bowling.over_tickets=§aSpel voorbij! Score %s · +%s tickets
+vol_arcade.bowling.abandon=§eScore %s
+vol_arcade.bowling.abandon_tickets=§eScore %s · +%s tickets
+vol_arcade.bowling.lane_busy=§7Baan bezet · wacht tot de bal terugkomt
+vol_arcade.bowling.lane_game=§7Op deze baan is een spel bezig
+vol_arcade.bowling.lane_other=§7Een andere speler gebruikt deze baan
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Neem Billy mee op een eindeloze looprace! Elke druk is een sprong: spring over de cactussen, ontwijk de vliegen en pak munten en hartjes om door te kunnen.
+vol_arcade.bonk.desc=Sla de mollen die omhoog komen voordat de tijd om is, maar laat de boze rode met rust!
+vol_arcade.dance.desc=Stap op de juiste mat wanneer de pijl de lijn bereikt. Ga op de bovenste mat staan om te beginnen.
+vol_arcade.bowling.desc=Laad op en laat los om de bal over de baan te rollen. Gooi alle tien de kegels om voor de hoogste score!
+vol_arcade.hockey.desc=Druk op een pusher om je kant te kiezen en stuur hem met je blik. Wie eerst 7 doelpunten maakt, wint. Een uitdager kan aan de andere kant meedoen!
+vol_arcade.balldrop.desc=Interacteer om een bal te laten vallen en hem in een voorbijgaande emmer te mikken. Ballen en tijd zijn beperkt, dus mik goed en vang er zo veel mogelijk!
+vol_arcade.claw.desc=Pak de joystick en stuur de grijper boven een knuffel. Sluip om los te laten en loop rond om vanuit elke hoek te mikken, en interacteer dan om de grijper te laten zakken!
+vol_arcade.portal.desc=§7Wil je gewoon chillen en spelen met je vrienden? Kom binnen!\n\n§7- §fAvontuurmodus§7: geen blokken breken of plaatsen, alleen spelen.\n§7- Om weg te gaan zoek je het §fEXIT§7-bord en loop je gewoon naar buiten.\n§7- Gedeeld door iedereen in deze wereld!
+
+vol_arcade.memory.desc=Kijk hoe de kleurenreeks knippert en druk daarna op de knoppen om hem te herhalen. Hij wordt elke ronde één langer en de knoppen wisselen steeds van plek. Drie missers en het is voorbij!
+vol_arcade.claw.needtickets=§e>>§r Je hebt §6%s tickets§r nodig om te spelen. Verdien ze bij de andere spellen!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aGrijpen§r     :_input_key.sneak: §7Stoppen
+vol_arcade.claw.released=§7Je hebt de joystick losgelaten. :_input_key.use: om hem weer te pakken
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Camera van bovenaf
+vol_arcade.hockey.pref_sens=Besturingsgevoeligheid (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Tip: zet het muziekvolume in de instellingen hoger voor de volle ervaring!
+vol_arcade.dance.intro_play=Dansen maar!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Interacteer sluipend om elke spelkast in te stellen!
+vol_arcade.tip.title=Arcade-tip
+vol_arcade.tip.ok=Begrepen!
+vol_arcade.build.machine=Arcadespel
+vol_arcade.build.no_machine=§cGeen spel voor die cartridge
+vol_arcade.build.wrong_dim=§cArcadespellen kunnen alleen in de Bovenwereld gebouwd worden.
+vol_arcade.build.place_blocks=§ePlaats de gemarkeerde blokken om te bouwen · interacteer met de kern voor opties
+vol_arcade.build.built=§aSpel gebouwd!
+vol_arcade.build.ejected=§7Cartridge uitgeworpen
+vol_arcade.build.core_empty=§7Houd een spelcartridge vast en gebruik hem op deze Kastkern om te gaan bouwen.
+vol_arcade.build.built_core=§7Dit spel is gebouwd en klaar om te spelen.\n\n§7Breek de §fKastkern§7 om het af te breken.
+vol_arcade.build.needed=§7Nog nodig om te bouwen:
+vol_arcade.build.place_hint=\n§8Plaats de blokken hierboven bij hun gloeiende hulplijnen of in deze Kastkern.
+vol_arcade.build.rotate_cw=Met de klok mee draaien
+vol_arcade.build.rotate_ccw=Tegen de klok in draaien
+vol_arcade.build.guides_show=Bouwhulplijnen tonen
+vol_arcade.build.guides_hide=Bouwhulplijnen verbergen
+vol_arcade.build.eject=Cartridge uitwerpen
+vol_arcade.build.no_rotate=§cDraaien kan niet meer als de gebiedsblokken geplaatst zijn. Breek ze eerst.
+vol_arcade.build.fill_need=§7Houd %s §f%s§7 vast om dit gebied te vullen
+vol_arcade.build.fill_short=§cHoud %s §f%s§c vast om dit gebied te vullen · je hebt %s
+vol_arcade.build.hold_place=§7Houd een §f%s§7 vast om hier te plaatsen
+vol_arcade.build.any_planks=Planken (elk soort)
+vol_arcade.build.leaderboard=Ranglijst
+vol_arcade.build.destroy=Afbreken
+vol_arcade.build.lb_header=§lWereldwijde ranglijst
+vol_arcade.build.lb_empty=§7Nog geen scores. Wees de eerste met een record!
+vol_arcade.build.lb_best=§7Jouw beste: §a%s
+vol_arcade.build.lb_wins=§7Jouw overwinningen: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bThe Arcade Add-On-gids
+vol_arcade.guide.pick=§7Kies een onderwerp om te lezen:
+vol_arcade.guide.back=§8< Terug
+vol_arcade.guide.added=§bDe The Arcade Add-On-gids§7 is aan je inventaris toegevoegd. Gebruik hem om te gaan lezen.
+vol_arcade.guide.start.title=Aan de slag
+vol_arcade.guide.start.body=§7Welkom bij §bThe Arcade Add-On§7!\n§7Speel arcadespellen om §etickets§7 te verdienen en geef ze uit bij de §bGrijpautomaat§7 om §dprijzen§7 te winnen. Hoe hoger je score, hoe meer §etickets§7 je krijgt!\n\n§7Je hebt twee manieren om te beginnen:\n\n§e§l1. Zelf bouwen§r\n§7Maak een §fKastkern§7 en een spel-§fCartridge§7, steek de cartridge in de kern en vul de bouwhulplijnen. Begin met één spel en laat je arcade daarna groeien.\nAlle stappen en kosten staan onder:\n§f>> Een spel bouwen§7\n\n§e§l2. Meteen spelen§r\n§7Maak één §fZakarcade-cartridge§7 en steek hem in een §fKastkern§7, vul de hulplijnen met §fKastschermen§7 en stap door naar een Zakarcade waar alle spellen al klaarstaan, voor jou en je vrienden.\nMeer details onder:\n§f>> Zakarcade§7\n\n§8Weet je niet welk spel je eerst moet bouwen? Kijk eens bij De spellen!
+vol_arcade.guide.build.title=Een spel bouwen
+vol_arcade.guide.build.body=§71. Plaats een §fKastkern§7-blok, gericht op de kant waar het spel naartoe moet wijzen.\n§72. Gebruik een spel-§fCartridge§7 op de kern. Gloeiende §bblauwe§7 hulplijnen laten zien waar de blokken komen.\n§73. Interacteer met elke hulplijn terwijl je het gevraagde blok vasthoudt om het automatisch te plaatsen. Of interacteer gewoon met de §fKern§7 terwijl je een benodigd blok vasthoudt en het schiet op zijn plek.\n§74. Zodra elke hulplijn gevuld is, bouwt het spel zichzelf.\n\n§7Tijdens het bouwen kun je met de §fKern§7 interacteren om de bouw te §fdraaien§7 of de §fCartridge§7 uit te §fwerpen§7.\n\n§7Als het klaar is, sluip en interacteer met het spel om de §franglijst§7 te bekijken of het af te §fbreken§7. Het stukslaan haalt het ook weg en geeft je §fCartridge§7 terug.
+vol_arcade.guide.games.title=De spellen
+vol_arcade.guide.games.body=§7Kies een spel om te zien hoe het werkt:
+vol_arcade.guide.craft.core=§e§lKastkern§r
+vol_arcade.guide.craft.cartridge=§e§lCartridge§r
+vol_arcade.guide.craft.build=§b§lBlokken om te bouwen§r
+vol_arcade.guide.craft.note=§8Plaats een §7Kastkern§8, gebruik de §7Cartridge§8 erop en vul dan de gloeiende hulplijnen.
+vol_arcade.guide.tickets.title=Knuffels en tickets
+vol_arcade.guide.tickets.body=§7Haal een goede score bij elk spel om §etickets§7 te verdienen en geef ze uit bij de §bGrijpautomaat§7 om §dknuffels§7 te vangen.\n\n§7Bouw een §bGrijpautomaat§7 door zijn §fCartridge§7 te maken en hem in een §fKastkern§7-blok te steken.
+vol_arcade.guide.decor.title=Decoratieblokken
+vol_arcade.guide.decor.body=§7Versier je arcade met de §fNeonblokkenset§7: blokken, panelen, buizen en een bewegend blok, in verschillende kleuren.\n\n§7Vang een §fNeonblokkenset§7 bij de §bGrijpautomaat§7. Elke set is een §fBundel§7 vol gemengde neonblokken, dus elke set die je vangt is anders!
+vol_arcade.guide.pocket.title=Zakarcade
+vol_arcade.guide.pocket.body=§7Geen zin om elk spel zelf te bouwen? De §bZakarcade§7 is een complete zaal die al klaarstaat!\n\n§7Maak de §fZakarcade-cartridge§7, gebruik hem op een §fKastkern§7 en vul de hulplijnen met §fKastschermen§7. Stap door het portaal en je bent er!\n\n§7Een prima keuze als je gewoon wilt chillen en spelen met je vrienden.\n\n§e§lGoed om te weten§r\n§7- Binnen kun je geen blokken plaatsen of breken. De Zakarcade is om te spelen, niet om te bouwen.\n§7- Om weg te gaan zoek je het §fEXIT§7-bord en loop je gewoon naar buiten.
+vol_arcade.guide.socials.title=§d§lKom bij de community!
+vol_arcade.guide.socials.body=§9§l» KOM OP ONZE DISCORD «§r\n§7Laat je arcade aan de community zien en krijg een exclusieve blik op onze komende Add-Ons! Kom gerust hallo zeggen!\n§bvolcanomc.net/discord§r\n\n§7Volg §e@VolcanoSMC§7 overal:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Typ een link in je browser om hem te openen.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

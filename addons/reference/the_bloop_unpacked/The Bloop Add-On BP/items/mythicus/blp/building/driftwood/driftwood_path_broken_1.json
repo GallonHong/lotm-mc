@@ -1,0 +1,26 @@
+{
+    "format_version": "1.21.80",
+    "minecraft:item": {
+        "description": {
+            "identifier": "mythicus_blp:driftwood_path_broken_1",
+            "menu_category": {
+                "category": "construction"
+            }
+        },
+        "components": {
+            "minecraft:block_placer": {
+                "block": "mythicus_blp:driftwood_path_broken_1",
+                "replace_block_item": true
+            },
+            "minecraft:liquid_clipped": {
+                "value": true
+            },
+            "minecraft:fuel": {
+                "duration": 13.5
+            },
+            "minecraft:display_name": {
+                "value": "item.mythicus_blp:driftwood_path_broken_1.name"
+            }
+        }
+    }
+}

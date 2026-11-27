@@ -1,0 +1,1 @@
+scoreboard objectives add m870 dummy m870

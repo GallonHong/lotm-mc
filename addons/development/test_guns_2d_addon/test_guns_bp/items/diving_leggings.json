@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "test_gun:diving_leggings",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.leggings"
+      }
+    },
+    "components": {
+      "minecraft:icon": "test_gun:diving_leggings",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "§5深海抗压潜水裤 [史诗]§r\n§7被动: 5点护甲，4件套水下疾速§r\n§8§o“高密闭潜水护腿，兼顾水下机动性与防护。”§r\n§e暴击率 +5个百分点§r\n§c最大生命 +16 HP§r §7(红心容量)§r"
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 5
+      },
+      "minecraft:durability": {
+        "max_durability": 460
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "test_gun:part_fabric_rag",
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": 180
+          }
+        ]
+      }
+    }
+  }
+}

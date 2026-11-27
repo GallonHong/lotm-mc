@@ -1,5 +1,5 @@
 import { PvPManager } from "./pvp.js";
-import { allowOrdinaryAction, isExtractionLocked, isMatchLocked, isWeeklyLocked } from "./match_access.js";
+import { allowOrdinaryAction, isBackroomsLocked, isExtractionLocked, isMatchLocked, isWeeklyLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
 import { Config } from "../config.js";
@@ -69,6 +69,10 @@ export class ServerMenuManager {
    if (player.hasTag("extract:admission")) return allowOrdinaryAction(player, true);
    return Integration.send(player, "extract:menu");
   }
+  if (isBackroomsLocked(player)) {
+   this.clearPendingMenu(player.id);
+   return this.openBackroomsMenu(player);
+  }
   const isCurrent = this.menuGuard(player, () => this.openMainMenu(player));
   const preparing = isMatchLocked(player);
   if (!preparing) EconomyManager.redeemLegacyCoinItems(player);
@@ -129,6 +133,23 @@ export class ServerMenuManager {
   }, 5, isCurrent);
  }
 
+ static openBackroomsMenu(player) {
+  if (!Utils.isValid(player)) return;
+  const isCurrent = this.menuGuard(player, () => this.openBackroomsMenu(player));
+  const form = new ActionFormData()
+   .title("§l§e后室 · 空间信标")
+   .body("§c后室内禁止使用指南针传送、回家或外部服务。\n§f如需撤离，请启动空间信标并在原地坚守 §e10 秒§f（或寻找死亡层级跑酷出口）。")
+   .button("§b启动空间信标撤离（10秒）", "textures/ui/portal")
+   .button("§7关闭", "textures/ui/cancel");
+  Utils.showForm(player, form, res => {
+   if (res.canceled || res.selection !== 0) return;
+   system.run(() => {
+    if (!isCurrent()) return;
+    try { player.runCommand("scriptevent apoc_backrooms:extract"); } catch {}
+   });
+  }, 5, isCurrent);
+ }
+
  static openBattleMenu(player) {
   if (!Utils.isValid(player)) return;
   if (PvPManager.isParticipant(player)) {
@@ -144,22 +165,44 @@ export class ServerMenuManager {
    if (player.hasTag("extract:admission")) return allowOrdinaryAction(player, true);
    return Integration.send(player, "extract:menu");
   }
+  if (isBackroomsLocked(player)) {
+   this.clearPendingMenu(player.id);
+   return this.openBackroomsMenu(player);
+  }
   const isCurrent = this.menuGuard(player, () => this.openBattleMenu(player));
+  const brUnlocked = player.hasTag("apoc_backrooms:unlocked") || Boolean(player.getDynamicProperty("apoc_backrooms:unlocked"));
+  const brInside = player.hasTag("apoc_backrooms:in_backrooms");
+  const brLabel = !brUnlocked
+   ? "§8？？？\n§r§7未知空间频段 · 尚未解锁"
+   : brInside
+    ? "§b启动空间信标撤离\n§r§7原地读条 10 秒返回主世界"
+    : "§e后室探险（已解锁 · Level 0）\n§r§7点击切入黄色迷宫";
+  const brIcon = !brUnlocked ? "textures/ui/lock_color" : "textures/ui/portal";
   const form = new ActionFormData().title("§l§4战斗玩法")
    .body("§f城市摸金：搜集物资并撤离。\n§f废土争夺战：系统补给，死亡保留本局装备。\n§e突变体周本：两位顶级 Boss，1–8 人独立候场，全员准备后开战。")
    .button("§6城市摸金", "textures/ui/World")
    .button("§c废土争夺战", "textures/ui/warning_alex")
    .button("§5围剿顶级突变体 · 周本", "textures/ui/icon_multiplayer")
+   .button(brLabel, brIcon)
    .button("§2返回", "textures/ui/undo");
   Utils.showForm(player, form, res => {
    if (res.canceled) return;
    system.run(() => {
     if (!isCurrent()) return;
-    if (res.selection === 3) return this.openMainMenu(player);
+    if (res.selection === 4) return this.openMainMenu(player);
     if (!allowOrdinaryAction(player)) return;
     if (res.selection === 1) return PvPManager.openMenu(player, () => this.openBattleMenu(player));
     if (res.selection === 0) Integration.openExtractionMenu(player);
     if (res.selection === 2) SocialManager.openWeeklyRaid(player);
+    if (res.selection === 3) {
+     if (!brUnlocked) {
+      player.sendMessage("§8[？？？] §7未知空间频段尚未解锁，需先在世界中切入一次后室后方可从菜单进入。");
+      return;
+     }
+     try {
+      player.runCommand(brInside ? "scriptevent apoc_backrooms:extract" : "scriptevent apoc_backrooms:enter");
+     } catch {}
+    }
    });
   }, 5, isCurrent);
  }

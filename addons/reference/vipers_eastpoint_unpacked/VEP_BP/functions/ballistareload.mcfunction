@@ -1,0 +1,10 @@
+clear @s[scores={ballista=9}] vep:338lapua 0 1
+clear @s[scores={ballista=8}] vep:338lapua 0 2
+clear @s[scores={ballista=7}] vep:338lapua 0 3
+clear @s[scores={ballista=6}] vep:338lapua 0 4
+clear @s[scores={ballista=5}] vep:338lapua 0 5
+clear @s[scores={ballista=4}] vep:338lapua 0 6
+clear @s[scores={ballista=3}] vep:338lapua 0 7
+clear @s[scores={ballista=2}] vep:338lapua 0 8
+clear @s[scores={ballista=1}] vep:338lapua 0 9
+clear @s[scores={ballista=0}] vep:338lapua 0 10

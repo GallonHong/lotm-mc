@@ -1,0 +1,1 @@
+scoreboard objectives add g3 dummy g3

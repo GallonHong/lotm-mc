@@ -1,0 +1,1 @@
+scoreboard objectives add citoricxs dummy citoricxs

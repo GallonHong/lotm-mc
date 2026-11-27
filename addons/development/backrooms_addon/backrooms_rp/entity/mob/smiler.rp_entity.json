@@ -1,0 +1,123 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:smiler",
+
+            "geometry": {
+                "default": "geometry.xp_backrooms.smiler",
+                "face": "geometry.xp_backrooms.smiler_face",
+                "face_bloom": "geometry.xp_backrooms.smiler.face_bloom"
+            },
+            "textures": {
+                "default": "textures/xp/backrooms/entity/smiler_fade",
+                "fade": "textures/xp/backrooms/entity/smiler_fade",
+                "face_bloom": "textures/xp/backrooms/entity/smiler_face_bloom"
+            },
+            "materials": {
+                "default": "xp_backrooms_smiler",
+                "hair": "xp_backrooms_smiler_hair",
+                "face": "xp_backrooms_smiler_face",
+
+                "face_bloom": "entity_beam_additive",
+
+                "hide_shadows": "banner"
+            },
+            "render_controllers": [
+                "controller.render.xp_backrooms.smiler",
+                "controller.render.xp_backrooms.smiler.face",
+
+                "controller.render.xp_backrooms.smiler.extra_faces.fake_head2",
+                "controller.render.xp_backrooms.smiler.extra_faces.fake_head3",
+                "controller.render.xp_backrooms.smiler.extra_faces.fake_head4",
+                "controller.render.xp_backrooms.smiler.extra_faces.fake_head5",
+                "controller.render.xp_backrooms.smiler.extra_faces.fake_head6",
+                "controller.render.xp_backrooms.smiler.extra_faces.fake_head7"
+            ],
+
+            "scripts": {
+                "initialize": [
+                    "v.is_walking = 0.0;",
+                    "v.is_chasing = 0.0;",
+                    "v.is_spawning = 0;",
+                    "v.fade = 0;",
+                    "v.frame = 0;",
+                    "v.face_frame = 0;",
+
+                    "v.fake_head2_frame = 11;",
+                    "v.fake_head3_frame = 11;",
+                    "v.fake_head4_frame = 11;",
+                    "v.fake_head5_frame = 11;",
+                    "v.fake_head6_frame = 11;",
+                    "v.fake_head7_frame = 11;"
+                ],
+                "pre_animation": [
+                    "v.is_walking = q.ground_speed > 0.15;",
+                    "v.is_chasing = q.has_target;",
+                    "v.is_killing = q.property('xp_backrooms:is_doing_takedown');",
+                    "v.invisible_body = v.invisible_body ?? 1;",
+                    "v.fade = q.property('xp_backrooms:fade');"
+                ],
+
+                "animate": [
+                    "a.look_at_target",
+                    { "c.movement": "!v.invisible_body" },
+                    { "a.phasing": "!v.invisible_body" },
+                    { "smiler_face": "v.invisible_body && !v.is_killing" },
+                    { "a.phasing_overlay": "!v.fade" },
+
+                    "c.killing",
+
+                    "a.spawn_fade",
+                    { "a.fade": "v.fade && !v.is_spawning" },
+                    {
+                        "a.despawn": "v.fade && !v.is_spawning && !v.invisible_body"
+                    },
+                    { "a.phasing": "v.fade && !v.invisible_body" },
+                    { "a.phasing_face": "v.fade" },
+                    { "a.phasing_overlay.fade": "v.fade" }
+                ]
+            },
+
+            "animations": {
+                // Controllers //
+                "c.movement": "controller.animation.xp_backrooms.smiler.movement",
+                "c.killing": "controller.animation.xp_backrooms.smiler.killing",
+
+                // Animations //
+                "a.despawn": "animation.xp_backrooms.smiler.despawn",
+                "a.spawn_fade": "animation.xp_backrooms.smiler.spawn_fade",
+                "a.fade": "animation.xp_backrooms.smiler.fade",
+
+                "a.crawling": "animation.xp_backrooms.smiler.crawling",
+
+                "a.phasing": "animation.xp_backrooms.smiler.phasing",
+                "a.phasing_face": "animation.xp_backrooms.smiler.phasing_face",
+                "a.phasing_overlay": "animation.xp_backrooms.smiler.phasing_overlay",
+                "a.phasing_overlay.fade": "animation.xp_backrooms.smiler.phasing_overlay.fade",
+
+                "a.hide_extra_faces": "animation.xp_backrooms.smiler.hide_extra_faces",
+                "a.killing": "animation.xp_backrooms.smiler.kill",
+                "a.killing.invisible": "animation.xp_backrooms.smiler.kill.invisible",
+
+                "a.body_rotation": "animation.xp_backrooms.smiler.body_rotation",
+                "a.look_at_target": "animation.xp_backrooms.smiler.look_at_target",
+                "smiler_face": "animation.xp_backrooms.smiler.smiler_face"
+            },
+
+            "particle_effects": {
+                "despawn.arm": "xp_backrooms:smiler.despawn.arm",
+                "despawn.arm.1": "xp_backrooms:smiler.despawn.arm.1",
+                "despawn.head": "xp_backrooms:smiler.despawn.head",
+                "despawn.thorax": "xp_backrooms:smiler.despawn.thorax",
+                "despawn.butt": "xp_backrooms:smiler.despawn.butt"
+            },
+            "spawn_egg": {
+                "texture": "xp_backrooms:smiler_spawn_egg"
+            },
+            "sound_effects": {
+                "takedown": "xp_backrooms:smiler.kill_player"
+            }
+        }
+    }
+}

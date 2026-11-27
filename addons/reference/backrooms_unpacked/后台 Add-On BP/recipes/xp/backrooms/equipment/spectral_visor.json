@@ -1,0 +1,29 @@
+{
+    "format_version": "1.12",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "xp_backrooms:spectral_visor"
+        },
+        "tags": ["crafting_table"],
+        "pattern": ["SSS", "SLS"],
+        "unlock": [
+            {
+                "item": "xp_backrooms:lens"
+            },
+            {
+                "item": "xp_backrooms:scrap_metal"
+            }
+        ],
+        "key": {
+            "S": {
+                "item": "xp_backrooms:scrap_metal"
+            },
+            "L": {
+                "item": "xp_backrooms:lens"
+            }
+        },
+        "result": {
+            "item": "xp_backrooms:spectral_visor"
+        }
+    }
+}

@@ -1,0 +1,275 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.bacteria.main": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "blend_transition": 0.2,
+                    "animations": [
+                        {
+                            "ac.idle_sound": "q.any(q.property('xp_backrooms:entity_state'), 'idle', 'searching', 'inspection')"
+                        },
+                        "ac.movement",
+                        "ac.attack",
+                        "ac.step_effects",
+                        {
+                            "a.look_at_target": "q.any(q.property('xp_backrooms:entity_state'), 'idle', 'chasing', 'searching', 'inspection')"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "killing": "v.is_killing"
+                        }
+                    ]
+                },
+                "killing": {
+                    "blend_transition": 0.2,
+                    "animations": ["a.kill", "a.kill.overlay"],
+                    "transitions": [
+                        {
+                            "default": "!v.is_killing && q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.bacteria.idle_sound": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "start": "q.state_time > 1.0"
+                        }
+                    ]
+                },
+                "start": {
+                    "on_entry": [
+                        "v.idle_sound_random_delay=math.random(5, 12);"
+                    ],
+                    "transitions": [
+                        {
+                            "idle_sound": "q.state_time > v.idle_sound_random_delay"
+                        }
+                    ]
+                },
+                "idle_sound": {
+                    "sound_effects": [
+                        {
+                            "effect": "wailing"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "start": "q.state_time > 1.0"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.bacteria.movement": {
+            "states": {
+                "default": {
+                    "animations": ["a.twitching"],
+                    "transitions": [
+                        {
+                            "walking": "(v.is_moving && !v.is_chasing) && !v.is_triggered"
+                        },
+                        {
+                            "sprinting": "(v.is_moving && v.is_chasing) && !v.is_triggered"
+                        },
+                        { "triggered": "v.is_triggered" },
+                        { "interacting": "v.is_interacting" }
+                    ],
+                    "blend_transition": 0.125,
+                    "blend_via_shortest_path": true
+                },
+                "walking": {
+                    "animations": [
+                        "a.walking",
+                        "a.twitching",
+                        { "a.searching.overlay": "v.is_searching" }
+                    ],
+                    "transitions": [
+                        {
+                            "default": "(!v.is_moving && q.any_animation_finished) || v.is_triggered"
+                        },
+                        {
+                            "sprinting": "(v.is_moving && v.is_chasing) && !v.is_triggered"
+                        },
+                        { "interacting": "v.is_interacting" },
+                        {
+                            "locker_search": "v.is_searching_locker && !v.occupied_locker_search"
+                        },
+                        {
+                            "locker_search_occupied": "v.is_searching_locker && v.occupied_locker_search"
+                        }
+                    ],
+                    "blend_transition": 0.5,
+                    "blend_via_shortest_path": true
+                },
+                "sprinting": {
+                    "animations": [
+                        "a.sprinting_legs",
+                        { "a.searching.overlay": "v.is_searching" }
+                    ],
+                    "transitions": [
+                        { "walking": "!v.is_chasing" },
+                        { "interacting": "v.is_interacting" },
+                        {
+                            "locker_search": "v.is_searching_locker && !v.occupied_locker_search"
+                        },
+                        {
+                            "locker_search_occupied": "v.is_searching_locker && v.occupied_locker_search"
+                        }
+                    ],
+                    "blend_transition": 0.25,
+                    "blend_via_shortest_path": true
+                },
+                "triggered": {
+                    "animations": ["a.triggered"],
+                    "transitions": [
+                        {
+                            "sprinting": "!v.is_triggered && v.is_moving && v.is_chasing"
+                        },
+                        { "default": "!v.is_triggered && !v.is_chasing" }
+                    ],
+                    "blend_transition": 0.15,
+                    "blend_via_shortest_path": true
+                },
+                "interacting": {
+                    "animations": [
+                        {
+                            "a.locker_interaction": "v.approaching_direction == 'left'"
+                        },
+                        {
+                            "a.locker_interaction_overlay": "v.approaching_direction == 'left'"
+                        },
+                        {
+                            "a.locker_interaction_mirrored": "v.approaching_direction == 'right'"
+                        },
+                        {
+                            "a.locker_interaction_mirrored_overlay": "v.approaching_direction == 'right'"
+                        }
+                    ],
+                    "transitions": [
+                        { "default": "!v.is_interacting && !v.is_chasing" },
+                        {
+                            "sprinting": "!v.is_interacting && v.is_moving && v.is_chasing"
+                        }
+                    ]
+                },
+                "locker_search": {
+                    "animations": [
+                        "a.locker_search",
+                        "a.locker_search_overlay"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!v.is_searching_locker && !v.is_chasing"
+                        },
+                        {
+                            "sprinting": "!v.is_searching_locker && v.is_moving && v.is_chasing"
+                        }
+                    ]
+                },
+                "locker_search_occupied": {
+                    "animations": [
+                        "a.locker_search_occupied",
+                        "a.locker_search_occupied_overlay"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!v.is_searching_locker && !v.is_chasing"
+                        },
+                        {
+                            "sprinting": "!v.is_searching_locker && v.is_moving && v.is_chasing"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.bacteria.attack": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "walking": "v.is_moving && !v.is_chasing" },
+                        { "sprinting": "v.is_moving && v.is_chasing" }
+                    ],
+                    "blend_transition": 0.66
+                },
+                "walking": {
+                    "transitions": [
+                        { "default": "!v.is_moving" },
+                        { "sprinting": "v.is_moving && v.is_chasing" }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "sprinting": {
+                    "animations": ["a.sprinting_arms", "a.twitching"],
+                    "transitions": [
+                        { "walking": "!v.is_chasing" },
+                        { "sprinting_attacking": "q.is_delayed_attacking" }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "sprinting_attacking": {
+                    "animations": ["a.sprinting_arms_attack"],
+                    "transitions": [{ "sprinting": "!q.is_delayed_attacking" }],
+                    "blend_transition": 0.125
+                }
+            }
+        },
+        "controller.animation.xp_backrooms.bacteria.step_effects": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "step_left": "v.step == 0"
+                        },
+                        {
+                            "step_right": "v.step == 1"
+                        }
+                    ]
+                },
+                "step_left": {
+                    "particle_effects": [
+                        {
+                            "effect": "step",
+                            "locator": "step_left"
+                        }
+                    ],
+                    "sound_effects": [
+                        {
+                            "effect": "step"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "step_right": "v.step == 1"
+                        }
+                    ]
+                },
+                "step_right": {
+                    "particle_effects": [
+                        {
+                            "effect": "step",
+                            "locator": "step_right"
+                        }
+                    ],
+                    "sound_effects": [
+                        {
+                            "effect": "step"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "step_left": "v.step == 0"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

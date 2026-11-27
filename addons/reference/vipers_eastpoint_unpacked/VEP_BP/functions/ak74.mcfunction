@@ -1,0 +1,1 @@
+scoreboard objectives add ak74 dummy ak74

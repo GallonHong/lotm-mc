@@ -1,0 +1,36 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:death_exit_sign",
+            "materials": {
+                "default": "entity_emissive"
+            },
+            "geometry": {
+                "default": "geometry.xp_backrooms.exit_sign.ceiling.e"
+            },
+            "textures": {
+                "forward": "textures/xp/backrooms/blocks/dl/props/exit_sign_ceiling_forward",
+                "left": "textures/xp/backrooms/blocks/dl/props/exit_sign_ceiling_left",
+                "right": "textures/xp/backrooms/blocks/dl/props/exit_sign_ceiling_right"
+            },
+            "scripts": {
+                "animate": [
+                    { "bloom": "q.graphics_mode_is_any('fancy')" },
+                    { "bloom_vv": "q.graphics_mode_is_any('deferred')" }
+                ]
+            },
+            "animations": {
+                "bloom": "animation.xp_backrooms.death_exit_sign",
+                "bloom_vv": "animation.xp_backrooms.death_exit_sign_vv"
+            },
+            "particle_effects": {
+                "bloom": "xp_backrooms:exit_sign.bloom",
+                "bloom_vv": "xp_backrooms:exit_sign.bloom_vv"
+            },
+            "render_controllers": [
+                "controller.render.xp_backrooms.death_exit_sign"
+            ]
+        }
+    }
+}

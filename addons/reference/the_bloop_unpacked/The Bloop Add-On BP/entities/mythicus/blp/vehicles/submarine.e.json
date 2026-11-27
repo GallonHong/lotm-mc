@@ -1,0 +1,126 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:submarine",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                "mythicus_blp:speed": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-180.0, 180.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:light_yaw": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-30.0, 30.0],
+                    "client_sync": true
+                },
+                "mythicus_blp:light_pitch": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [-30.0, 30.0],
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "mythicus_blp:shaking": {
+                "minecraft:is_shaking": {}
+            },
+            "mythicus_blp:despawn": {
+                "minecraft:health": {
+                    "value": 0
+                },
+                "minecraft:instant_despawn": {},
+                "minecraft:scale": {
+                    "value": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:collision_box": {
+                "height": 2,
+                "width": 3
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:navigation.generic": {
+                "can_sink": false
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:health": {
+                "value": 100,
+                "max": 100
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/mythicus/blp/entities/submarine/submarine.json"
+            },
+            "minecraft:rideable": {
+                "controlling_seat": 0,
+                "crouching_skip_interact": true,
+                "family_types": [],
+                "seats": [
+                    {
+                        "position": [
+                            0,
+                            -0.2,
+                            0
+                        ]
+                    }
+                ],
+                "interact_text": "",
+                "pull_in_entities": false,
+                "rider_can_interact": false,
+                "seat_count": 1,
+                "on_rider_enter_event": "mythicus_blp:on_rider",
+                "on_rider_exit_event": "mythicus_blp:remove_rider"
+            },
+            "minecraft:type_family": {
+              "family": [
+                "mythicus",
+                "mythicus_blp",
+                "inanimate"
+              ]
+            }
+        },
+        "events": {
+            "mythicus_blp:on_rider": {
+            },
+            "mythicus_blp:remove_rider": {
+            },
+            "mythicus_blp:on_start_shaking": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:shaking"
+                    ]
+                }
+            },
+            "mythicus_blp:on_stop_shaking": {
+                "remove": {
+                    "component_groups": [
+                        "mythicus_blp:shaking"
+                    ]
+                }
+            },
+            "mythicus_blp:on_despawn": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

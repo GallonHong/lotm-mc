@@ -1,0 +1,687 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:zombie_faceling",
+            "is_experimental": false,
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                "xp_backrooms:spawned_from_herd": {
+                    "type": "bool",
+                    "default": false
+                }
+            }
+        },
+        "component_groups": {
+            "xp_backrooms:instant_despawn": { "minecraft:instant_despawn": {} },
+            // Vanilla Component Groups //
+            "minecraft:look_to_start_drowned_transformation": {
+                "minecraft:environment_sensor": {
+                    "triggers": {
+                        "filters": {
+                            "test": "is_underwater",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "event": "minecraft:start_transforming"
+                    }
+                }
+            },
+            "minecraft:start_drowned_transformation": {
+                "minecraft:environment_sensor": {
+                    "triggers": {
+                        "filters": {
+                            "test": "is_underwater",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": false
+                        },
+                        "event": "minecraft:stop_transforming"
+                    }
+                },
+                "minecraft:timer": {
+                    "looping": false,
+                    "time": 30,
+                    "time_down_event": {
+                        "event": "minecraft:convert_to_drowned"
+                    }
+                }
+            },
+
+            "minecraft:convert_to_drowned": {
+                "minecraft:transformation": {
+                    "into": "minecraft:drowned<minecraft:as_adult>",
+                    "transformation_sound": "convert_to_drowned",
+                    "drop_equipment": true,
+                    "delay": {
+                        "value": 15
+                    }
+                },
+                "minecraft:is_shaking": {}
+            },
+
+            "minecraft:convert_to_baby_drowned": {
+                "minecraft:transformation": {
+                    "into": "minecraft:drowned<minecraft:as_baby>",
+                    "transformation_sound": "convert_to_drowned",
+                    "drop_equipment": true,
+                    "delay": {
+                        "value": 15
+                    }
+                },
+                "minecraft:is_shaking": {}
+            },
+
+            "minecraft:zombie_baby": {
+                "minecraft:experience_reward": {
+                    "on_death": "query.last_hit_by_player ? 12 + (query.equipment_count * Math.Random(1,3)) : 0"
+                },
+                "minecraft:is_baby": {},
+                "minecraft:scale": {
+                    "value": 0.5
+                },
+                "minecraft:movement": {
+                    "value": 0.35
+                }
+            },
+
+            "minecraft:zombie_adult": {
+                "minecraft:experience_reward": {
+                    "on_death": "query.last_hit_by_player ? 5 + (query.equipment_count * Math.Random(1,3)) : 0"
+                },
+                "minecraft:movement": {
+                    "value": 0.23
+                },
+                "minecraft:rideable": {
+                    "seat_count": 1,
+                    "family_types": ["zombie"],
+                    "seats": {
+                        "position": [0.0, 1.1, -0.35],
+                        "lock_rider_rotation": 0
+                    }
+                },
+                "minecraft:behavior.mount_pathing": {
+                    "priority": 2,
+                    "speed_multiplier": 1.25,
+                    "target_dist": 0.0,
+                    "track_target": true
+                }
+            },
+
+            "minecraft:zombie_jockey": {
+                "minecraft:behavior.find_mount": {
+                    "priority": 1,
+                    "within_radius": 16,
+                    "start_delay": 15,
+                    "max_failed_attempts": 20
+                }
+            },
+            "minecraft:can_have_equipment": {
+                "minecraft:equipment": {
+                    "table": "loot_tables/entities/zombie_equipment.json"
+                }
+            },
+            "minecraft:can_break_doors": {
+                "minecraft:annotation.break_door": {}
+            }
+        },
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:collision_box": { "height": 1.9, "width": 0.6 },
+            "minecraft:health": { "value": 20 },
+            "minecraft:movement": { "value": 0.23 },
+            "minecraft:spell_effects": {
+                "add_effects": [
+                    // This keeps it hidden until it we actually allow it to stay spawned
+                    {
+                        "effect": "invisibility",
+                        "duration": 0.1,
+                        "visible": false
+                    }
+                ]
+            },
+            "minecraft:attack": { "damage": 0 },
+
+            "minecraft:type_family": {
+                "family": ["faceling", "backroomsMonster", "monster", "mob"]
+            },
+            "minecraft:equip_item": {
+                "excluded_items": [
+                    {
+                        "item": "minecraft:banner:15"
+                    }
+                ]
+            },
+            "minecraft:experience_reward": {
+                "on_death": "query.last_hit_by_player ? 5 + (query.equipment_count * Math.Random(1,3)) : 0"
+            },
+            "minecraft:despawn": {
+                "despawn_from_distance": {}
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/xp/backrooms/entities/mob/facelings/zombie.json"
+            },
+            "minecraft:burns_in_daylight": {},
+            "minecraft:shareables": {
+                "singular_pickup": true,
+                "items": [
+                    {
+                        "item": "minecraft:netherite_sword",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 0
+                    },
+                    {
+                        "item": "minecraft:diamond_sword",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 1
+                    },
+                    {
+                        "item": "minecraft:iron_sword",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 2
+                    },
+                    {
+                        "item": "minecraft:stone_sword",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 3
+                    },
+                    {
+                        "item": "minecraft:golden_sword",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 4
+                    },
+                    {
+                        "item": "minecraft:wooden_sword",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 5
+                    },
+                    {
+                        "item": "minecraft:netherite_helmet",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 0
+                    },
+                    {
+                        "item": "minecraft:diamond_helmet",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 1
+                    },
+                    {
+                        "item": "minecraft:iron_helmet",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 2
+                    },
+                    {
+                        "item": "minecraft:chainmail_helmet",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 3
+                    },
+                    {
+                        "item": "minecraft:golden_helmet",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 4
+                    },
+                    {
+                        "item": "minecraft:leather_helmet",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 5
+                    },
+                    {
+                        "item": "minecraft:turtle_helmet",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 6
+                    },
+                    {
+                        "item": "minecraft:skull:0",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 7
+                    },
+                    {
+                        "item": "minecraft:skull:1",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 7
+                    },
+                    {
+                        "item": "minecraft:carved_pumpkin",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 7
+                    },
+                    {
+                        "item": "minecraft:netherite_chestplate",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 0
+                    },
+                    {
+                        "item": "minecraft:diamond_chestplate",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 1
+                    },
+                    {
+                        "item": "minecraft:iron_chestplate",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 2
+                    },
+                    {
+                        "item": "minecraft:chainmail_chestplate",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 3
+                    },
+                    {
+                        "item": "minecraft:golden_chestplate",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 4
+                    },
+                    {
+                        "item": "minecraft:leather_chestplate",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 5
+                    },
+                    {
+                        "item": "minecraft:netherite_leggings",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 0
+                    },
+                    {
+                        "item": "minecraft:diamond_leggings",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 1
+                    },
+                    {
+                        "item": "minecraft:iron_leggings",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 2
+                    },
+                    {
+                        "item": "minecraft:chainmail_leggings",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 3
+                    },
+                    {
+                        "item": "minecraft:golden_leggings",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 4
+                    },
+                    {
+                        "item": "minecraft:leather_leggings",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 5
+                    },
+                    {
+                        "item": "minecraft:netherite_boots",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 0
+                    },
+                    {
+                        "item": "minecraft:diamond_boots",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 1
+                    },
+                    {
+                        "item": "minecraft:iron_boots",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 2
+                    },
+                    {
+                        "item": "minecraft:chainmail_boots",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 3
+                    },
+                    {
+                        "item": "minecraft:golden_boots",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 4
+                    },
+                    {
+                        "item": "minecraft:leather_boots",
+                        "want_amount": 1,
+                        "surplus_amount": 1,
+                        "priority": 5
+                    }
+                ]
+            },
+            "minecraft:environment_sensor": {
+                "triggers": {
+                    "filters": {
+                        "test": "is_underwater",
+                        "operator": "==",
+                        "value": true
+                    },
+                    "event": "minecraft:start_transforming"
+                }
+            },
+            "minecraft:on_target_acquired": {
+                "filters": {
+                    "test": "is_family",
+                    "subject": "target",
+                    "value": "player"
+                },
+                "event": "xp_backrooms:leap"
+            },
+
+            // Movement and Navigation //
+            "minecraft:navigation.walk": {
+                "avoid_water": true,
+                "can_break_doors": true,
+                "can_pass_doors": true,
+                "blocks_to_avoid": [
+                    {
+                        "tags": "query.any_tag('xp_backrooms:unwalkable')"
+                    }
+                ]
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:jump.static": {},
+            "minecraft:can_climb": {},
+
+            "minecraft:follow_range": { "value": 64 },
+
+            // General Behaviours //
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 1,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "operator": "!=",
+                            "value": "breeze"
+                        }
+                    }
+                ]
+            },
+            "minecraft:behavior.melee_attack": {
+                "priority": 3,
+                "track_target": true,
+                "reach_multiplier": 1.6,
+                "require_complete_path": false
+            },
+            "minecraft:behavior.nearest_attackable_target": {
+                "priority": 2,
+                "must_see": true,
+                "reselect_targets": true,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "player"
+                                },
+                                {
+                                    "test": "has_tag",
+                                    "subject": "other",
+                                    "operator": "!=",
+                                    "value": "xp_backrooms:player.hiding.custom"
+                                },
+                                {
+                                    "test": "has_tag",
+                                    "subject": "other",
+                                    "operator": "!=",
+                                    "value": "xp_backrooms:player.hiding.in_locker"
+                                }
+                            ]
+                        },
+                        "max_dist": 16
+                    },
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "irongolem"
+                        },
+                        "max_dist": 16
+                    },
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "baby_turtle"
+                                },
+                                {
+                                    "test": "in_water",
+                                    "subject": "other",
+                                    "operator": "!=",
+                                    "value": true
+                                }
+                            ]
+                        },
+                        "max_dist": 16
+                    }
+                ]
+            },
+            "minecraft:behavior.random_stroll": {
+                "priority": 6,
+                "speed_multiplier": 1
+            },
+            "minecraft:behavior.stalk_and_pounce_on_target": {
+                "priority": 1,
+                "stalk_speed": 1.2,
+                "max_stalk_dist": 12.0,
+                "leap_height": 0.5,
+                "leap_dist": 1.1,
+                "pounce_max_dist": 7.0,
+                "interest_time": 0.1,
+                "strike_dist": 2.0,
+                "stuck_time": 0.01
+            },
+            "minecraft:behavior.random_look_around": { "priority": 8 },
+            "minecraft:behavior.equip_item": {
+                "priority": 2
+            },
+            "minecraft:behavior.stomp_turtle_egg": {
+                "priority": 4,
+                "speed_multiplier": 1,
+                "search_range": 10,
+                "search_height": 2,
+                "goal_radius": 1.14,
+                "interval": 20
+            },
+            "minecraft:behavior.pickup_items": {
+                "priority": 6,
+                "max_dist": 3,
+                "goal_radius": 2,
+                "speed_multiplier": 1.0,
+                "pickup_based_on_chance": true,
+                "can_pickup_any_item": true,
+                "excluded_items": ["minecraft:glow_ink_sac"]
+            },
+
+            // Entity Core //
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": { "has_collision": true, "has_gravity": true },
+            "minecraft:pushable": {
+                "is_pushable": true,
+                "is_pushable_by_piston": true
+            }
+        },
+        "events": {
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": { "component_groups": ["xp_backrooms:instant_despawn"] }
+            },
+            "xp_backrooms:overworld_spawn": {},
+            "xp_backrooms:lobby_spawn": {
+                "randomize": [
+                    {
+                        "add": {
+                            "component_groups": ["xp_backrooms:instant_despawn"]
+                        },
+                        "weight": 50
+                    },
+                    {
+                        "weight": 50
+                    }
+                ]
+            },
+            "xp_backrooms:backrooms_entry": {
+                "queue_command": {
+                    "command": "execute at @p run scriptevent xp_backrooms:lobby.join"
+                }
+            },
+
+            // Vanilla Events //
+            "minecraft:entity_spawned": {
+                "sequence": [
+                    {
+                        "randomize": [
+                            {
+                                "weight": 380,
+                                "remove": {},
+                                "add": {
+                                    "component_groups": [
+                                        "minecraft:zombie_adult",
+                                        "minecraft:can_have_equipment"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 17,
+                                "remove": {},
+                                "add": {
+                                    "component_groups": [
+                                        "minecraft:zombie_baby",
+                                        "minecraft:can_have_equipment"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 3,
+                                "remove": {},
+                                "add": {
+                                    "component_groups": [
+                                        "minecraft:zombie_baby",
+                                        "minecraft:zombie_jockey",
+                                        "minecraft:can_have_equipment"
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "randomize": [
+                            {
+                                "weight": 10,
+                                "add": {
+                                    "component_groups": [
+                                        "minecraft:can_break_doors"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 90
+                            }
+                        ]
+                    }
+                ]
+            },
+            "minecraft:as_adult": {
+                "add": {
+                    "component_groups": ["minecraft:zombie_adult"]
+                }
+            },
+            "minecraft:as_baby": {
+                "add": {
+                    "component_groups": ["minecraft:zombie_baby"]
+                }
+            },
+            "minecraft:start_transforming": {
+                "add": {
+                    "component_groups": [
+                        "minecraft:start_drowned_transformation"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "minecraft:look_to_start_drowned_transformation"
+                    ]
+                }
+            },
+            "minecraft:stop_transforming": {
+                "add": {
+                    "component_groups": [
+                        "minecraft:look_to_start_drowned_transformation"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "minecraft:start_drowned_transformation"
+                    ]
+                }
+            },
+            "minecraft:convert_to_drowned": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "has_component",
+                            "operator": "!=",
+                            "value": "minecraft:is_baby"
+                        },
+                        "add": {
+                            "component_groups": ["minecraft:convert_to_drowned"]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "minecraft:start_drowned_transformation"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": {
+                            "test": "has_component",
+                            "value": "minecraft:is_baby"
+                        },
+                        "add": {
+                            "component_groups": [
+                                "minecraft:convert_to_baby_drowned"
+                            ]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "minecraft:start_drowned_transformation"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "format_version": "1.12",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "xp_backrooms:flare_unlit"
+        },
+        "tags": ["crafting_table"],
+        "ingredients": [
+            {
+                "item": "xp_backrooms:flare_used",
+                "count": 2
+            },
+            {
+                "item": "minecraft:gunpowder"
+            }
+        ],
+        "result": {
+            "item": "xp_backrooms:flare_unlit"
+        },
+        "unlock": [
+            {
+                "item": "xp_backrooms:flare_used"
+            }
+        ]
+    }
+}

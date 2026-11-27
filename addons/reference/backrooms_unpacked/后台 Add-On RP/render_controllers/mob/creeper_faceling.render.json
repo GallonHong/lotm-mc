@@ -1,0 +1,59 @@
+{
+    "format_version": "1.8.0",
+    "render_controllers": {
+        "controller.render.xp_backrooms.creeper_faceling": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.default"],
+            "part_visibility": [
+                {
+                    "*head*": "v.xp_backrooms_phasing_head == 0",
+                    "*body*": "v.xp_backrooms_phasing_body == 0",
+                    "*torso*": "v.xp_backrooms_phasing_body == 0",
+                    "*clothes*": "v.xp_backrooms_phasing_body == 0",
+                    "*arm*": "v.xp_backrooms_phasing_arms == 0",
+                    "*leg*": "v.xp_backrooms_phasing_legs == 0",
+                    "*beak*": "v.xp_backrooms_phasing_head == 0",
+                    "*comb*": "v.xp_backrooms_phasing_head == 0",
+                    "*wing*": "v.xp_backrooms_phasing_arms == 0"
+                }
+            ],
+            "overlay_color": {
+                "r": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0",
+                "g": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0",
+                "b": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0",
+                "a": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0"
+            }
+        },
+        "controller.render.xp_backrooms.creeper_faceling.phasing": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "Material.phasing" }],
+            "textures": ["Texture.phasing"],
+            "uv_anim": {
+                "scale": [1, "1/4"],
+                "offset": [0, "math.random(0,4)/4"]
+            },
+            "ignore_lighting": true,
+            "part_visibility": [
+                {
+                    "*": false,
+                    "*head*": "v.xp_backrooms_phasing_head == 1",
+                    "*beak*": "v.xp_backrooms_phasing_head == 1",
+                    "*comb*": "v.xp_backrooms_phasing_head == 1",
+                    "*body*": "v.xp_backrooms_phasing_body == 1",
+                    "*torso*": "v.xp_backrooms_phasing_body == 1",
+                    "*clothes*": "v.xp_backrooms_phasing_body == 1",
+                    "*arm*": "v.xp_backrooms_phasing_arms == 1",
+                    "*wing*": "v.xp_backrooms_phasing_arms == 1",
+                    "*leg*": "v.xp_backrooms_phasing_legs == 1"
+                }
+            ],
+            "overlay_color": {
+                "r": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0",
+                "g": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0",
+                "b": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0",
+                "a": "((v.flash == 0.0) || (v.flash < 0.0)) ? this : 1.0"
+            }
+        }
+    }
+}

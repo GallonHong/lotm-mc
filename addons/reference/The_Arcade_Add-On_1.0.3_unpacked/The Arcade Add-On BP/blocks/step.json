@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:block": {
+    "description": {
+      "identifier": "vol_arcade:step",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.vol_arcade.decor.arcade_block6",
+      "minecraft:material_instances": {
+        "*": { "texture": "arcade_block6", "render_method": "alpha_test" }
+      },
+      "minecraft:collision_box": { "origin": [-8, 0, -8], "size": [16, 3, 16] },
+      "minecraft:selection_box": { "origin": [-8, 0, -8], "size": [16, 3, 16] },
+      "minecraft:light_emission": 15,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0.4 }
+    }
+  }
+}

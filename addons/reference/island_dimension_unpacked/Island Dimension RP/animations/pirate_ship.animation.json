@@ -1,0 +1,17 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.finearts_island_dimension.pirate_ship.move": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"left_oar": {
+					"rotation": [0, "-math.sin(q.anim_time*360)*50", "-10+math.sin(q.anim_time*360)*20"]
+				},
+				"right_oar": {
+					"rotation": [0, "math.sin(q.anim_time*360)*50", "10-math.sin(q.anim_time*360)*20"]
+				}
+			}
+		}
+	}
+}

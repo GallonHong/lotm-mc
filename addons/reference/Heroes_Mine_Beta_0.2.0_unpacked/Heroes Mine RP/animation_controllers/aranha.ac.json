@@ -1,0 +1,1569 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.aranha.corpo": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "balanco": {
+     "animations": [
+      "ar_balanco"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "balanco_e": {
+     "animations": [
+      "ar_balanco_e"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "balanco_d": {
+     "animations": [
+      "ar_balanco_d"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "giro": {
+     "animations": [
+      "ar_giro"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "giro_e": {
+     "animations": [
+      "ar_giro_e"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "giro_d": {
+     "animations": [
+      "ar_giro_d"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "mergulho": {
+     "animations": [
+      "ar_mergulho"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "salto": {
+     "animations": [
+      "ar_salto"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "zip": {
+     "animations": [
+      "ar_zip"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "rapel": {
+     "animations": [
+      "ar_rapel"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "teto": {
+     "animations": [
+      "ar_teto"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "parede": {
+     "animations": [
+      "ar_parede"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "planar": {
+     "animations": [
+      "ar_planar"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "atirar": {
+     "animations": [
+      "ar_atirar"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "atirar_e": {
+     "animations": [
+      "ar_atirar_e"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "giro2": {
+     "animations": [
+      "ar_giro2"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "giro3": {
+     "animations": [
+      "ar_giro3"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "mergulho2": {
+     "animations": [
+      "ar_mergulho2"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "chao": {
+     "animations": [
+      "ar_chao"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "chao_e": {
+     "animations": [
+      "ar_chao_e"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_d": "!variable.is_first_person && v.ar_an == 21"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "chao_d": {
+     "animations": [
+      "ar_chao_d"
+     ],
+     "transitions": [
+      {
+       "default": "variable.is_first_person || v.ar_an == 0"
+      },
+      {
+       "balanco": "!variable.is_first_person && v.ar_an == 1"
+      },
+      {
+       "balanco_e": "!variable.is_first_person && v.ar_an == 2"
+      },
+      {
+       "balanco_d": "!variable.is_first_person && v.ar_an == 3"
+      },
+      {
+       "giro": "!variable.is_first_person && v.ar_an == 4"
+      },
+      {
+       "giro_e": "!variable.is_first_person && v.ar_an == 5"
+      },
+      {
+       "giro_d": "!variable.is_first_person && v.ar_an == 6"
+      },
+      {
+       "mergulho": "!variable.is_first_person && v.ar_an == 7"
+      },
+      {
+       "salto": "!variable.is_first_person && v.ar_an == 8"
+      },
+      {
+       "zip": "!variable.is_first_person && v.ar_an == 9"
+      },
+      {
+       "rapel": "!variable.is_first_person && v.ar_an == 10"
+      },
+      {
+       "teto": "!variable.is_first_person && v.ar_an == 11"
+      },
+      {
+       "parede": "!variable.is_first_person && v.ar_an == 12"
+      },
+      {
+       "planar": "!variable.is_first_person && v.ar_an == 13"
+      },
+      {
+       "atirar": "!variable.is_first_person && v.ar_an == 14"
+      },
+      {
+       "atirar_e": "!variable.is_first_person && v.ar_an == 15"
+      },
+      {
+       "giro2": "!variable.is_first_person && v.ar_an == 16"
+      },
+      {
+       "giro3": "!variable.is_first_person && v.ar_an == 17"
+      },
+      {
+       "mergulho2": "!variable.is_first_person && v.ar_an == 18"
+      },
+      {
+       "chao": "!variable.is_first_person && v.ar_an == 19"
+      },
+      {
+       "chao_e": "!variable.is_first_person && v.ar_an == 20"
+      }
+     ],
+     "blend_transition": 0.2
+    }
+   }
+  }
+ }
+}

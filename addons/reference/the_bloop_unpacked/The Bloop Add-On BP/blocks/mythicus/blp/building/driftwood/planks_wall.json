@@ -1,0 +1,86 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:driftwood_plank_wall",
+            "menu_category": {
+                "category": "none"
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:light_dampening": 15,
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:driftwood_plank_wall",
+                    "render_method": "opaque",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                },
+                "up": {
+                    "texture": "mythicus_blp:driftwood_plank_wall_top",
+                    "render_method": "opaque",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                },
+                "down": {
+                    "texture": "mythicus_blp:driftwood_plank_wall_top",
+                    "render_method": "opaque",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "tag:mythicus:is_axe_item_destructible": {},
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2.0,
+                "item_specific_speeds": [
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:wooden_tier')"
+                        },
+                        "destroy_speed": 1.5
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:stone_tier')"
+                        },
+                        "destroy_speed": 0.75
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:iron_tier')"
+                        },
+                        "destroy_speed": 0.5
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:golden_tier')"
+                        },
+                        "destroy_speed": 0.25
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:diamond_tier')"
+                        },
+                        "destroy_speed": 0.4
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:netherite_tier')"
+                        },
+                        "destroy_speed": 0.35
+                    }
+                ]
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 3
+            },
+            "minecraft:flammable": {
+                "catch_chance_modifier": 5,
+                "destroy_chance_modifier": 20
+            },
+            "minecraft:loot": "loot_tables/mythicus/blp/blocks/building/driftwood_plank_wall.json",
+            "minecraft:map_color": "#ac7c4e"
+        }
+    }
+}

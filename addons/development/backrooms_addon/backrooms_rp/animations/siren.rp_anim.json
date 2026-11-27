@@ -1,0 +1,112 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xp_backrooms.death_siren.beam": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"beams": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.0": [0, 360, 0]
+					},
+					"position": [0, -0.25, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.death_siren.beam_particle": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "beam",
+						"locator": "beam"
+					},
+					{
+						"effect": "beam",
+						"locator": "beam2"
+					},
+					{
+						"effect": "red_bloom",
+						"locator": "beam"
+					}
+				]
+			}
+		},
+		"animation.xp_backrooms.death_siren.beam_particle_vv": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "beam_vv",
+						"locator": "beam"
+					},
+					{
+						"effect": "beam_vv",
+						"locator": "beam2"
+					},
+					{
+						"effect": "red_bloom_vv",
+						"locator": "beam"
+					}
+				]
+			}
+		},
+		"animation.xp_backrooms.death_siren.rotate.down": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [-180, 0, 0],
+					"position": [0, 15.85, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.death_siren.rotate.up": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [0, 0, 0],
+					"position": [0, 0, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.death_siren.rotate.north": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [-90, 0, 0],
+					"position": [0, 8, -8]
+				}
+			}
+		},
+		"animation.xp_backrooms.death_siren.rotate.south": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [90, 0, 0],
+					"position": [0, 8, 8]
+				}
+			}
+		},
+		"animation.xp_backrooms.death_siren.rotate.west": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [90, 90, 0],
+					"position": [8, 8, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.death_siren.rotate.east": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [90, -90, 0],
+					"position": [-8, 8, 0]
+				}
+			}
+		}
+	}
+}

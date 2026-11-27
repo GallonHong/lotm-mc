@@ -1,0 +1,743 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:deep_sea_pufferfish",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                "mythicus_blp:is_inflated": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "mythicus_blp:has_target": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": false
+                }
+            }
+        },
+        "component_groups": {
+            "mythicus_blp:normal_swim": {
+                "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.6,
+			"height": 0.5,
+			"pivot": [0, 0.25, 0]
+		}
+	]
+},
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": true,
+                    "can_walk": false,
+                    "can_breach": false,
+                    "can_sink": false
+                },
+                "minecraft:behavior.random_swim": {
+                    "priority": 5,
+                    "speed_multiplier": 0.9,
+                    "xz_dist": 14,
+                    "y_dist": 4,
+                    "interval": 4,
+                    "avoid_surface": true
+                },
+                "minecraft:behavior.swim_wander": {
+                    "priority": 6,
+                    "interval": 1.0,
+                    "speed_multiplier": 0.9,
+                    "look_ahead": 3,
+                    "wander_time": 3
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.25
+                },
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "filters": {
+                                "all_of": [
+                                    { "test": "on_ground", "operator": "==", "value": true },
+                                    { "test": "in_water", "operator": "!=", "value": true }
+                                ]
+                            },
+                            "event": "mythicus_blp:stranded"
+                        }
+                    ]
+                }
+            },
+            "mythicus_blp:on_land": {
+                "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.6,
+			"height": 0.5,
+			"pivot": [0, 0.25, 0]
+		}
+	]
+},
+                "minecraft:navigation.generic": {
+                    "is_amphibious": false,
+                    "can_path_over_water": false,
+                    "can_swim": true,
+                    "can_walk": false,
+                    "can_breach": false,
+                    "can_sink": false
+                },
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "filters": { "test": "in_water", "operator": "==", "value": true },
+                            "event": "mythicus_blp:returned_to_water"
+                        }
+                    ]
+                }
+            },
+            "mythicus_blp:normal_puff": {
+                "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.6,
+			"height": 0.5,
+			"pivot": [0, 0.25, 0]
+		}
+	]
+},
+                "minecraft:on_target_acquired": {
+                    "event": "mythicus_blp:start_half_puff"
+                },
+                "minecraft:behavior.hurt_by_target": {
+                    "priority": 1,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "any_of": [
+                                    { "test": "is_family", "subject": "other", "operator": "not", "value": "player" },
+                                    {
+                                        "all_of": [
+                                            { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:perfumed" },
+                                            { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:in_submarine" }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "minecraft:variant": {
+                    "value": 0
+                }
+            },
+            "mythicus_blp:half_puff_primary": {
+                "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.6,
+			"height": 0.5,
+			"pivot": [0, 0.25, 0]
+		}
+	]
+},
+                "minecraft:timer": {
+                    "looping": false,
+                    "randomInterval": false,
+                    "time": 2,
+                    "time_down_event": {
+                        "event": "mythicus_blp:on_half_puff"
+                    }
+                },
+                "minecraft:variant": {
+                    "value": 1
+                }
+            },
+            "mythicus_blp:half_puff_secondary": {
+                "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.6,
+			"height": 0.5,
+			"pivot": [0, 0.25, 0]
+		}
+	]
+},
+                "minecraft:entity_sensor": {
+                    "relative_range": false,
+                    "subsensors": [
+                        {
+                            "event": "mythicus_blp:start_full_puff",
+                            "minimum_count": 1,
+                            "event_filters": {
+                                "any_of": [
+                                    {
+                                        "all_of": [
+                                            {
+                                                "test": "is_family",
+                                                "subject": "other",
+                                                "value": "mob"
+                                            },
+                                            {
+                                                "any_of": [
+                                                    {
+                                                        "test": "is_family",
+                                                        "subject": "other",
+                                                        "value": "axolotl"
+                                                    },
+                                                    {
+                                                        "test": "is_family",
+                                                        "subject": "other",
+                                                        "operator": "not",
+                                                        "value": "aquatic"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    }
+                                ]
+                            },
+                            "range": [7, 7]
+                        }
+                    ]
+                },
+                "minecraft:timer": {
+                    "looping": false,
+                    "randomInterval": false,
+                    "time": 2,
+                    "time_down_event": {
+                        "event": "mythicus_blp:on_normal_puff"
+                    }
+                },
+                "minecraft:variant": {
+                    "value": 1
+                }
+            },
+            "mythicus_blp:full_puff": {
+                "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.9,
+			"height": 0.9,
+			"pivot": [0, 0.45, 0]
+		}
+	]
+},
+                "minecraft:area_attack": {
+                    "cause": "contact",
+                    "damage_cooldown": 0.5,
+                    "damage_per_tick": 2,
+                    "damage_range": 0.2,
+                    "entity_filter": {
+                        "any_of": [
+                            {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "mob"
+                                    },
+                                    {
+                                        "any_of": [
+                                            {
+                                                "test": "is_family",
+                                                "subject": "other",
+                                                "value": "axolotl"
+                                            },
+                                            {
+                                                "test": "is_family",
+                                                "subject": "other",
+                                                "operator": "not",
+                                                "value": "aquatic"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "has_ability",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "instabuild"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "minecraft:mob_effect": {
+                    "effect_range": 0.2,
+                    "effect_time": 10,
+                    "entity_filter": {
+                        "any_of": [
+                            {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "mob"
+                                    },
+                                    {
+                                        "any_of": [
+                                            {
+                                                "test": "is_family",
+                                                "subject": "other",
+                                                "value": "axolotl"
+                                            },
+                                            {
+                                                "all_of": [
+                                                    {
+                                                        "test": "is_family",
+                                                        "subject": "other",
+                                                        "operator": "not",
+                                                        "value": "aquatic"
+                                                    },
+                                                    {
+                                                        "test": "is_family",
+                                                        "subject": "other",
+                                                        "operator": "not",
+                                                        "value": "undead"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "has_ability",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "instabuild"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "mob_effect": "poison"
+                },
+                "minecraft:variant": {
+                    "value": 2
+                },
+                "minecraft:attack": {
+                    "damage": 2,
+                    "effect_name": "poison",
+                    "effect_duration": 10
+                },
+                "minecraft:behavior.nearest_attackable_target": {
+                    "priority": 1,
+                    "within_radius": 20.0,
+                    "must_see": true,
+                    "reselect_targets": true,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "mythicus_blp:perfumed"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "not",
+                                        "value": "mythicus_blp:in_submarine"
+                                    }
+                                ]
+                            },
+                            "max_dist": 20
+                        }
+                    ]
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 2,
+                    "track_target": true,
+                    "speed_multiplier": 1.5
+                },
+                "minecraft:behavior.hurt_by_target": {
+                    "priority": 1,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "any_of": [
+                                    { "test": "is_family", "subject": "other", "operator": "not", "value": "player" },
+                                    {
+                                        "all_of": [
+                                            { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:perfumed" },
+                                            { "test": "has_tag", "subject": "other", "operator": "not", "value": "mythicus_blp:in_submarine" }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "mythicus_blp:deflate_sensor": {
+                "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.6,
+			"height": 0.5,
+			"pivot": [0, 0.25, 0]
+		}
+	]
+},
+                "minecraft:entity_sensor": {
+                    "relative_range": false,
+                    "subsensors": [
+                        {
+                            "event": "mythicus_blp:from_full_puff",
+                            "minimum_count": 0,
+                            "maximum_count": 0,
+                            "event_filters": {
+                                "any_of": [
+                                    {
+                                        "all_of": [
+                                            {
+                                                "test": "is_family",
+                                                "subject": "other",
+                                                "value": "mob"
+                                            },
+                                            {
+                                                "any_of": [
+                                                    {
+                                                        "test": "is_family",
+                                                        "subject": "other",
+                                                        "value": "axolotl"
+                                                    },
+                                                    {
+                                                        "test": "is_family",
+                                                        "subject": "other",
+                                                        "operator": "not",
+                                                        "value": "aquatic"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    }
+                                ]
+                            },
+                            "range": [7.5, 7.5]
+                        }
+                    ]
+                }
+            },
+            "mythicus_blp:deflate_sensor_buffer": {
+                "minecraft:timer": {
+                    "looping": false,
+                    "randomInterval": false,
+                    "time": 0.01,
+                    "time_down_event": {
+                        "event": "mythicus_blp:on_full_puff"
+                    }
+                }
+            },
+            "mythicus_blp:start_deflate": {
+                "minecraft:timer": {
+                    "looping": false,
+                    "randomInterval": false,
+                    "time": 3,
+                    "time_down_event": {
+                        "event": "mythicus_blp:on_deflate"
+                    }
+                }
+            },
+            "mythicus_blp:surface_sink": {
+                "minecraft:navigation.generic": {
+                    "is_amphibious": true,
+                    "can_path_over_water": false,
+                    "can_swim": true,
+                    "can_walk": false,
+                    "can_breach": false,
+                    "can_sink": true
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.35
+                },
+                "minecraft:behavior.random_swim": {
+                    "priority": 4,
+                    "speed_multiplier": 1.0,
+                    "xz_dist": 6,
+                    "y_dist": 0,
+                    "interval": 20,
+                    "avoid_surface": true
+                },
+                "minecraft:behavior.swim_wander": {
+                    "priority": 5,
+                    "interval": 1.0,
+                    "speed_multiplier": 0.45,
+                    "look_ahead": 2,
+                    "wander_time": 2
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": ["mythicus_blp_mob", "monster"]
+            },
+            "minecraft:is_hidden_when_invisible": {},
+            "minecraft:nameable": {},
+            "minecraft:custom_hit_test": {
+	"hitboxes": [
+		{
+			"width": 0.9,
+			"height": 0.9,
+			"pivot": [0, 0.45, 0]
+		}
+	]
+},
+            "minecraft:health": {
+                "value": 14,
+                "max": 14
+            },
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "cause": "lava",
+                        "damage_per_tick": 4
+                    }
+                ]
+            },
+            "minecraft:breathable": {
+                "breathes_air": false,
+                "breathes_water": true,
+                "suffocate_time": 0,
+                "total_supply": 5
+            },
+            "minecraft:movement": {
+                "value": 0.2
+            },
+            "minecraft:movement.sway": {
+                "sway_amplitude": 0
+            },
+            "minecraft:physics": {
+                "has_gravity": true,
+                "has_collision": true,
+                "push_towards_closest_space": true
+            },
+            "minecraft:pushable_by_block": {},
+            "minecraft:pushable_by_entity": {},
+            "minecraft:scale": {
+                "value": 1.2
+            },
+            "minecraft:despawn": {
+                "despawn_from_distance": {
+                    "max_distance": 40,
+                    "min_distance": 32
+                }
+            },
+            "minecraft:experience_reward": {
+                "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0"
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/mythicus/blp/entities/creatures/deep_sea/deep_sea_pufferfish.json"
+            },
+            "minecraft:on_target_acquired": {
+                "event": "mythicus_blp:target_acquired"
+            },
+            "minecraft:on_target_escape": {
+                "event": "mythicus_blp:target_lost"
+            },
+            "minecraft:flocking": {
+                "in_water": true,
+                "match_variants": false,
+                "use_center_of_mass": true,
+                "low_flock_limit": 4,
+                "high_flock_limit": 8,
+                "goal_weight": 2,
+                "loner_chance": 0.1,
+                "influence_radius": 3,
+                "breach_influence": 7,
+                "separation_weight": 1.75,
+                "separation_threshold": 0.95,
+                "cohesion_weight": 2,
+                "cohesion_threshold": 1.95,
+                "innner_cohesion_threshold": 1.25,
+                "min_height": 1.5,
+                "max_height": 6,
+                "block_distance": 2,
+                "block_weight": 0.85
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": ["mythicus_blp:normal_puff", "mythicus_blp:normal_swim"]
+                }
+            },
+            "mythicus_blp:start_half_puff": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:normal_puff"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:half_puff_primary"]
+                }
+            },
+            "mythicus_blp:on_half_puff": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:half_puff_primary"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:half_puff_secondary"]
+                }
+            },
+            "mythicus_blp:start_full_puff": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:half_puff_secondary"]
+                },
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:full_puff",
+                        "mythicus_blp:deflate_sensor_buffer"
+                    ]
+                },
+                "set_property": {
+                    "mythicus_blp:is_inflated": true
+                }
+            },
+            "mythicus_blp:to_full_puff": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:normal_puff"]
+                },
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:full_puff",
+                        "mythicus_blp:deflate_sensor_buffer"
+                    ]
+                },
+                "set_property": {
+                    "mythicus_blp:is_inflated": true
+                }
+            },
+            "mythicus_blp:on_full_puff": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:deflate_sensor_buffer"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:deflate_sensor"]
+                }
+            },
+            "mythicus_blp:from_full_puff": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:deflate_sensor"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:start_deflate"]
+                }
+            },
+            "mythicus_blp:on_deflate": {
+                "remove": {
+                    "component_groups": [
+                        "mythicus_blp:full_puff",
+                        "mythicus_blp:start_deflate"
+                    ]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:half_puff_secondary"]
+                },
+                "set_property": {
+                    "mythicus_blp:is_inflated": false
+                }
+            },
+            "mythicus_blp:on_normal_puff": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:half_puff_secondary"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:normal_puff"]
+                },
+                "set_property": {
+                    "mythicus_blp:is_inflated": false
+                }
+            },
+            "mythicus_blp:start_surface_sink": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:normal_swim"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:surface_sink"]
+                }
+            },
+            "mythicus_blp:stop_surface_sink": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:surface_sink"]
+                },
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "has_target",
+                            "value": false
+                        },
+                        "add": {
+                            "component_groups": ["mythicus_blp:normal_swim"]
+                        }
+                    }
+                ]
+            },
+            "mythicus_blp:target_acquired": {
+                "set_property": {
+                    "mythicus_blp:has_target": true
+                }
+            },
+            "mythicus_blp:target_lost": {
+                "set_property": {
+                    "mythicus_blp:has_target": false
+                }
+            },
+            "mythicus_blp:stranded": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:normal_swim"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:on_land"]
+                }
+            },
+            "mythicus_blp:returned_to_water": {
+                "remove": {
+                    "component_groups": ["mythicus_blp:on_land"]
+                },
+                "add": {
+                    "component_groups": ["mythicus_blp:normal_swim"]
+                }
+            }
+        }
+    }
+}

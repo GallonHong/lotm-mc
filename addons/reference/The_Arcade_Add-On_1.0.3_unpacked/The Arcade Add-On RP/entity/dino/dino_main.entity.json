@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:dino_main",
+      "geometry": {
+        "default": "geometry.vol_arcade.dino.main"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/dino/dino_main"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": ["controller.render.default"],
+      "sound_effects":{
+        "dino_game_over": "vol_arcade.game_over",
+        "dino_jump": "vol_arcade.jump",
+        "dino_damage": "vol_arcade.damage"
+      },
+      "animations": {
+        "score": "animation.vol_arcade.core.screen.score",
+        "off": "animation.vol_arcade.dino.main.off",
+        "background": "animation.vol_arcade.dino.main.background",
+        "game_over": "animation.vol_arcade.dino.main.game_over",
+        "screen": "controller.animation.vol_arcade.dino.screen",
+        "movement": "controller.animation.vol_arcade.dino.movement",
+        "walk": "animation.vol_arcade.dino.main.walk",
+        "jump_rise": "animation.vol_arcade.dino.main.jump_rise",
+        "jump_sustain": "animation.vol_arcade.dino.main.jump_sustain",
+        "jump_fall": "animation.vol_arcade.dino.main.jump_fall",
+        "damaged": "animation.vol_arcade.dino.main.damaged",
+        "object_move": "animation.vol_arcade.dino.main.object_move",
+        "picked": "animation.vol_arcade.dino.main.picked"
+      },
+      "scripts": {
+        "scale": "1.25",
+        "animate": ["screen"]
+      }
+    }
+  }
+}

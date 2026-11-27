@@ -1,0 +1,1 @@
+scoreboard objectives add glock18 dummy glock18

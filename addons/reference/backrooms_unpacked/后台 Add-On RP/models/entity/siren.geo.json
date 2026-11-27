@@ -1,0 +1,204 @@
+{
+	"format_version": "1.21.20",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.death_level_siren.e",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"rotation": [180, 0, 0],
+					"cubes": [
+						{"origin": [-4, -3, -4], "size": [8, 3, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "red_lamp",
+					"parent": "root",
+					"pivot": [0.25, -16, 0],
+					"cubes": [
+						{
+							"origin": [-3.5, -8.75, -3.5],
+							"size": [7.5, 7.5, 7.5],
+							"inflate": 0.2,
+							"pivot": [0.25, -16, 0],
+							"rotation": [0, -90, 0],
+							"uv": {
+								"north": {"uv": [4.1, 11.1], "uv_size": [1.8, 1.8], "material_instance": "light"},
+								"east": {"uv": [4.1, 11.1], "uv_size": [1.8, 1.8], "material_instance": "light"},
+								"south": {"uv": [4.1, 11.1], "uv_size": [1.8, 1.8], "material_instance": "light"},
+								"west": {"uv": [4.1, 11.1], "uv_size": [1.8, 1.8], "material_instance": "light"},
+								"down": {"uv": [5.9, 12.9], "uv_size": [-1.8, -1.8], "material_instance": "light"}
+							}
+						}
+					]
+				},
+				{
+					"name": "bulb",
+					"parent": "root",
+					"pivot": [0, -2, 0],
+					"cubes": [
+						{
+							"origin": [-3, -8, -3],
+							"size": [6, 6, 6],
+							"uv": {
+								"north": {"uv": [14, 30], "uv_size": [6, 6], "material_instance": "light"},
+								"east": {"uv": [8, 30], "uv_size": [6, 6], "material_instance": "light"},
+								"south": {"uv": [26, 30], "uv_size": [6, 6], "material_instance": "light"},
+								"west": {"uv": [20, 30], "uv_size": [6, 6], "material_instance": "light"},
+								"down": {"uv": [20, 30], "uv_size": [6, -6], "material_instance": "light"}
+							}
+						}
+					]
+				},
+				{
+					"name": "beams",
+					"parent": "root",
+					"pivot": [0, -0.25, 0],
+					"locators": {
+						"beam": [0, -0.25, 0],
+						"beam2": {
+							"offset": [0, -0.25, 0],
+							"rotation": [0, 180, 0]
+						}
+					}
+				},
+				{
+					"name": "tint",
+					"parent": "root",
+					"pivot": [0, -5, 3],
+					"locators": {
+						"tint": [0, -8.1, 0],
+						"tint2": {
+							"offset": [0, -5, 3.1],
+							"rotation": [90, 0, 0]
+						},
+						"tint3": {
+							"offset": [0, -5, -3.1],
+							"rotation": [-90, 0, 0]
+						},
+						"tint4": {
+							"offset": [3.1, -5, 0],
+							"rotation": [0, 0, 90]
+						},
+						"tint5": {
+							"offset": [-3.1, -5, 0],
+							"rotation": [0, 0, -90]
+						}
+					}
+				},
+				{
+					"name": "g",
+					"parent": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "gg",
+					"parent": "g",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "glass",
+					"parent": "gg",
+					"pivot": [0, -6.6, 0],
+					"cubes": [
+						{
+							"origin": [-4, -9, -4],
+							"size": [8, 0, 8],
+							"uv": {
+								"down": {"uv": [48, 8], "uv_size": [8, -8], "material_instance": "light"}
+							}
+						},
+						{
+							"origin": [-4, -9, -4],
+							"size": [8, 6, 0],
+							"uv": {
+								"north": {"uv": [40, 8], "uv_size": [8, 6], "material_instance": "light"}
+							}
+						},
+						{
+							"origin": [-4, -9, 4],
+							"size": [8, 6, 0],
+							"uv": {
+								"south": {"uv": [56, 8], "uv_size": [8, 6], "material_instance": "light"}
+							}
+						},
+						{
+							"origin": [4, -9, -4],
+							"size": [0, 6, 8],
+							"uv": {
+								"west": {"uv": [48, 8], "uv_size": [8, 6], "material_instance": "light"}
+							}
+						},
+						{
+							"origin": [-4, -9, -4],
+							"size": [0, 6, 8],
+							"uv": {
+								"east": {"uv": [32, 8], "uv_size": [8, 6], "material_instance": "light"}
+							}
+						}
+					]
+				}
+			],
+			"item_display_transforms": {
+				"thirdperson_righthand": {
+					"rotation": [75, 45, 0],
+					"translation": [0, 2.5, 0],
+					"scale": [0.375, 0.375, 0.375],
+					"rotation_pivot": [0, 0, 0],
+					"scale_pivot": [0, 0, 0]
+				},
+				"thirdperson_lefthand": {
+					"rotation": [75, 45, 0],
+					"translation": [0, 2.5, 0],
+					"scale": [0.375, 0.375, 0.375],
+					"rotation_pivot": [0, 0, 0],
+					"scale_pivot": [0, 0, 0]
+				},
+				"firstperson_righthand": {
+					"rotation": [0, 45, 0],
+					"translation": [0, 1.75, 0],
+					"scale": [0.4, 0.4, 0.4],
+					"rotation_pivot": [0, 0, 0],
+					"scale_pivot": [0, 0, 0]
+				},
+				"firstperson_lefthand": {
+					"rotation": [0, -135, 0],
+					"translation": [0, 1.75, 0],
+					"scale": [0.4, 0.4, 0.4],
+					"rotation_pivot": [0, 0, 0],
+					"scale_pivot": [0, 0, 0]
+				},
+				"ground": {
+					"rotation": [0, 0, 0],
+					"translation": [0, 3, 0],
+					"scale": [0.5, 0.5, 0.5],
+					"rotation_pivot": [0, 0, 0],
+					"scale_pivot": [0, 0, 0]
+				},
+				"gui": {
+					"rotation": [30, 45, 0],
+					"translation": [0, 3.25, 0],
+					"scale": [1.1, 1.1, 1.1],
+					"rotation_pivot": [0, 0, 0],
+					"scale_pivot": [0, 0, 0],
+					"fit_to_frame": false
+				},
+				"fixed": {
+					"rotation": [0, 0, 0],
+					"translation": [0, 3.25, 0],
+					"scale": [1, 1, 1],
+					"rotation_pivot": [0, 0, 0],
+					"scale_pivot": [0, 0, 0]
+				}
+			}
+		}
+	]
+}

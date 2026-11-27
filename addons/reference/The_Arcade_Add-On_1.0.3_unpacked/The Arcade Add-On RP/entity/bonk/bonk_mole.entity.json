@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:bonk_mole",
+      "geometry": { "default": "geometry.vol_arcade.bonk.mole" },
+      "textures": { "default": "textures/volcano/arcade/entity/bonk/bonk_main" },
+      "materials": { "default": "entity_alphablend" },
+      "render_controllers": ["controller.render.default"],
+      "particle_effects": {
+        "angry": "vol_arcade:bonk_angry",
+        "angry2": "vol_arcade:bonk_angry2",
+        "success": "vol_arcade:bonk_success",
+        "gold": "vol_arcade:bonk_gold"
+      },
+      "sound_effects": { "bonk": "vol_arcade.bonk", "angry": "note.bass", "gold": "note.bell" },
+      "animations": {
+        "controller": "controller.animation.vol_arcade.bonk.mole",
+        "type": "animation.vol_arcade.bonk.mole.type",
+        "spawn": "animation.vol_arcade.bonk.mole.spawn",
+        "despawn": "animation.vol_arcade.bonk.mole.despawn",
+        "bonk": "animation.vol_arcade.bonk.mole.bonk",
+        "bonk_angry": "animation.vol_arcade.bonk.mole.bonk_angry",
+        "bonk_gold": "animation.vol_arcade.bonk.mole.bonk_gold"
+      },
+      "scripts": { "animate": ["controller", "type"] }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+pack.description=Buduj działające automaty arcade i naprawdę na nich graj.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Przedmioty arcade
+vol_arcade:itemGroup.name.arcade_blocks=Bloki arcade
+vol_arcade:itemGroup.name.arcade_plushies=Maskotki arcade
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Kręgle
+entity.vol_arcade:hockey_main.name=Cymbergaj
+entity.vol_arcade:hockey_puck.name=Uchwyt do cymbergaja
+entity.vol_arcade:hockey_disc.name=Krążek do cymbergaja
+entity.vol_arcade:ball_drop_main.name=Zrzut kul
+entity.vol_arcade:memory_main.name=Pamięć
+entity.vol_arcade:claw_main.name=Automat z chwytakiem
+entity.vol_arcade:claw_plushie.name=Maskotka
+entity.vol_arcade:portal_main.name=Portal Kieszonkowego Salonu
+tile.vol_arcade:steel_trapdoor.name=Stalowa klapa
+tile.vol_arcade:arcade_exit.name=Wyjście z salonu
+tile.vol_arcade:dance_pad_up.name=Mata do tańca (góra)
+tile.vol_arcade:dance_pad_down.name=Mata do tańca (dół)
+tile.vol_arcade:dance_pad_left.name=Mata do tańca (lewo)
+tile.vol_arcade:dance_pad_right.name=Mata do tańca (prawo)
+tile.vol_arcade:dance_pad_blank.name=Mata do tańca
+tile.vol_arcade:dance_base.name=Podstawa do tańca
+tile.vol_arcade:bowling_lane.name=Tor do kręgli
+tile.vol_arcade:bowling_gutter.name=Rynna do kręgli
+tile.vol_arcade:bowling_pindeck.name=Pole kręgli
+tile.vol_arcade:cabinet_tube.name=Rura automatu
+tile.vol_arcade:plushie_panda.name=Maskotka panda
+tile.vol_arcade:plushie_teddy_bear.name=Maskotka miś
+tile.vol_arcade:plushie_sulfur_block.name=Maskotka blok siarki
+tile.vol_arcade:plushie_pink_kitty.name=Maskotka różowy kotek
+tile.vol_arcade:plushie_mushroom.name=Maskotka grzybek
+tile.vol_arcade:plushie_dolphin.name=Maskotka delfin
+tile.vol_arcade:plushie_capybara.name=Maskotka kapibara
+tile.vol_arcade:plushie_axolotl.name=Maskotka aksolotl
+tile.vol_arcade:plushie_allay.name=Maskotka allay
+tile.vol_arcade:plushie_alien_kitty.name=Maskotka kosmiczny kotek
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Rdzeń automatu
+tile.vol_arcade:cabinet_screen.name=Ekran automatu
+tile.vol_arcade:cartridge_dino.name=Kartridż Billy The Jogger
+tile.vol_arcade:cartridge_dance.name=Kartridż Beat Rush
+tile.vol_arcade:cartridge_bonk.name=Kartridż Bonk-a-Mole
+tile.vol_arcade:cartridge_bowling.name=Kartridż z kręglami
+tile.vol_arcade:cartridge_hockey.name=Kartridż z cymbergajem
+tile.vol_arcade:cartridge_balldrop.name=Kartridż ze zrzutem kul
+tile.vol_arcade:cartridge_claw.name=Kartridż z chwytakiem
+tile.vol_arcade:cartridge_memory.name=Kartridż z pamięcią
+tile.vol_arcade:cartridge_pocket_arcade.name=Kartridż Kieszonkowego Salonu
+entity.vol_arcade:core_ghost.name=Wskazówka budowy
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Postaw Billy The Jogger
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Postaw Beat Rush
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Postaw Bonk-a-Mole
+
+## Economy
+item.vol_arcade:core_ticket=Kupon arcade
+item.vol_arcade:guide_book=Przewodnik The Arcade Add-On
+item.vol_arcade:bowling_ball=Kula do kręgli
+item.vol_arcade:bowling_ball_idle=Kula do kręgli
+item.vol_arcade:plushie_panda=Maskotka panda
+item.vol_arcade:plushie_teddy_bear=Maskotka miś
+item.vol_arcade:plushie_sulfur_block=Maskotka blok siarki
+item.vol_arcade:plushie_pink_kitty=Maskotka różowy kotek
+item.vol_arcade:plushie_mushroom=Maskotka grzybek
+item.vol_arcade:plushie_dolphin=Maskotka delfin
+item.vol_arcade:plushie_capybara=Maskotka kapibara
+item.vol_arcade:plushie_axolotl=Maskotka aksolotl
+item.vol_arcade:plushie_allay=Maskotka allay
+item.vol_arcade:plushie_alien_kitty=Maskotka kosmiczny kotek
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Jasnoniebieski blok neonowy
+tile.vol_arcade:lime_neon_block.name=Limonkowy blok neonowy
+tile.vol_arcade:yellow_neon_block.name=Żółty blok neonowy
+tile.vol_arcade:red_neon_block.name=Czerwony blok neonowy
+tile.vol_arcade:purple_neon_block.name=Fioletowy blok neonowy
+tile.vol_arcade:step.name=Panel neonowy
+tile.vol_arcade:animated_neon_block.name=Animowany blok neonowy
+tile.vol_arcade:black_neon_block.name=Czarny blok neonowy
+tile.vol_arcade:neon_carpet.name=Neonowy stopień
+tile.vol_arcade:light_blue_neon_rod.name=Jasnoniebieska rurka neonowa
+tile.vol_arcade:lime_neon_rod.name=Limonkowa rurka neonowa
+tile.vol_arcade:yellow_neon_rod.name=Żółta rurka neonowa
+tile.vol_arcade:red_neon_rod.name=Czerwona rurka neonowa
+tile.vol_arcade:purple_neon_rod.name=Fioletowa rurka neonowa
+tile.vol_arcade:black_neon_rod.name=Czarna rurka neonowa
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Trwa właśnie gra.
+vol_arcade.hockey.challenger=§eDołączył rywal!
+vol_arcade.hockey.press_start=§eNaciśnij uchwyt, aby zagrać!
+vol_arcade.hockey.join_blue=§eNaciśnij §9niebieski§e uchwyt, aby dołączyć!
+vol_arcade.hockey.join_red=§eNaciśnij §cczerwony§e uchwyt, aby dołączyć!
+vol_arcade.hockey.win_blue=§9§lNIEBIESCY WYGRYWAJĄ!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lCZERWONI WYGRYWAJĄ!§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Gra zakończona.
+vol_arcade.hockey.left=§7%s odszedł.
+vol_arcade.hockey.left_cpu=§7%s odszedł, sterowanie przejął komputer.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Krążek jest za szybki albo za wolny? Dostosuj czułość, wchodząc w interakcję z automatem podczas skradania!
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r gra teraz na tym automacie. Poczekaj na swoją kolej!
+vol_arcade.arcade.enter=§b>>§r Witaj w The Arcade Add-On! Dobrej zabawy.
+vol_arcade.arcade.rebuilt=§b>>§r Kieszonkowy Salon został zaktualizowany!
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lIDEALNIE!§r §7+%s
+vol_arcade.dance.good=§a§lDOBRZE§r §7+%s
+vol_arcade.dance.okay=§e§lNIEŹLE§r §7+%s
+vol_arcade.dance.miss=§c§lPUDŁO
+vol_arcade.dance.over=§dKoniec gry!§r Wynik: §l%s§r
+vol_arcade.dance.over_tickets=§dKoniec gry!§r Wynik: §l%s§r   §7+§e%s§7 kuponów
+## Memory
+vol_arcade.memory.win=§dRozwiązane!§r Pełna sekwencja §l%s§r   §7+§e%s§7 kuponów
+vol_arcade.memory.over=§dKoniec gry!§r Osiągnięta długość §l%s§r   §7+§e%s§7 kuponów
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fNaciśnij :_input_key.sneak:, aby wyjść §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aTor do kręgli gotowy (długość %s) · weź kulę ze zwrotnicy
+vol_arcade.bowling.empty_hand=§7Opróżnij rękę, aby wziąć kulę
+vol_arcade.bowling.grabbed=§eWzięto kulę do kręgli · przytrzymaj, aby naładować, puść, aby rzucić
+vol_arcade.bowling.over=§aKoniec gry! Wynik %s
+vol_arcade.bowling.over_tickets=§aKoniec gry! Wynik %s · +%s kuponów
+vol_arcade.bowling.abandon=§eWynik %s
+vol_arcade.bowling.abandon_tickets=§eWynik %s · +%s kuponów
+vol_arcade.bowling.lane_busy=§7Tor zajęty · poczekaj, aż kula wróci
+vol_arcade.bowling.lane_game=§7Na tym torze trwa gra
+vol_arcade.bowling.lane_other=§7Inny gracz korzysta z tego toru
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Zabierz Billy'ego na niekończący się bieg! Każde naciśnięcie to skok: przeskakuj kaktusy, omijaj muchy i zbieraj monety oraz serca, żeby biec dalej.
+vol_arcade.bonk.desc=Uderzaj krety, które się wynurzają, zanim skończy się czas, ale zostaw w spokoju te wściekłe czerwone!
+vol_arcade.dance.desc=Nadepnij odpowiednią matę, gdy strzałka dotrze do linii. Stań na górnej macie, aby zacząć.
+vol_arcade.bowling.desc=Naładuj i puść, aby potoczyć kulę po torze. Zbij wszystkie dziesięć kręgli, aby zdobyć najwyższy wynik!
+vol_arcade.hockey.desc=Naciśnij uchwyt, aby zająć swoją stronę, a potem steruj nim wzrokiem. Wygrywa ten, kto pierwszy zdobędzie 7 goli. Rywal może dołączyć z drugiej strony!
+vol_arcade.balldrop.desc=Wejdź w interakcję, aby zrzucić kulę i trafić w przejeżdżający kubełek. Kul i czasu jest mało, więc celuj dobrze i złap ich jak najwięcej!
+vol_arcade.claw.desc=Chwyć joystick i przesuń chwytak nad maskotkę. Skradaj się, aby puścić, i obejdź automat, by celować z dowolnej strony, a potem wejdź w interakcję, aby opuścić chwytak!
+vol_arcade.portal.desc=§7Chcesz po prostu odpocząć i pograć ze znajomymi? Zapraszamy!\n\n§7- §fTryb przygody§7: nie można stawiać ani niszczyć bloków, tylko grać.\n§7- Aby wyjść, znajdź tabliczkę §fEXIT§7 i po prostu wyjdź.\n§7- Wspólny dla wszystkich w tym świecie!
+
+vol_arcade.memory.desc=Obserwuj migającą sekwencję kolorów, a potem naciskaj przyciski, aby ją powtórzyć. Z każdą rundą wydłuża się o jeden, a przyciski za każdym razem się przestawiają. Trzy pomyłki i koniec!
+vol_arcade.claw.needtickets=§e>>§r Potrzebujesz §6%s kuponów§r, aby zagrać. Zdobądź je w innych grach!
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aChwyć§r     :_input_key.sneak: §7Wyjdź
+vol_arcade.claw.released=§7Puściłeś joystick. :_input_key.use:, aby chwycić go ponownie
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Kamera z góry
+vol_arcade.hockey.pref_sens=Czułość sterowania (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Wskazówka: podgłośnij muzykę w ustawieniach, aby w pełni się nią cieszyć!
+vol_arcade.dance.intro_play=Zatańczmy!
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Wejdź w interakcję podczas skradania, aby skonfigurować dowolny automat!
+vol_arcade.tip.title=Wskazówka arcade
+vol_arcade.tip.ok=Rozumiem!
+vol_arcade.build.machine=Gra arcade
+vol_arcade.build.no_machine=§cBrak gry dla tego kartridża
+vol_arcade.build.wrong_dim=§cGry arcade można budować tylko w Zwykłym Świecie.
+vol_arcade.build.place_blocks=§ePostaw podświetlone bloki, aby zbudować · wejdź w interakcję z rdzeniem, aby zobaczyć opcje
+vol_arcade.build.built=§aGra zbudowana!
+vol_arcade.build.ejected=§7Kartridż wysunięty
+vol_arcade.build.core_empty=§7Trzymaj kartridż z grą i użyj go na tym Rdzeniu automatu, aby zacząć budowę.
+vol_arcade.build.built_core=§7Ta gra jest zbudowana i gotowa do grania.\n\n§7Zniszcz §fRdzeń automatu§7, aby ją rozebrać.
+vol_arcade.build.needed=§7Do zbudowania wciąż brakuje:
+vol_arcade.build.place_hint=\n§8Postaw powyższe bloki przy ich świecących wskazówkach albo w tym Rdzeniu automatu.
+vol_arcade.build.rotate_cw=Obróć zgodnie z ruchem wskazówek
+vol_arcade.build.rotate_ccw=Obróć przeciwnie do wskazówek
+vol_arcade.build.guides_show=Pokaż wskazówki budowy
+vol_arcade.build.guides_hide=Ukryj wskazówki budowy
+vol_arcade.build.eject=Wysuń kartridż
+vol_arcade.build.no_rotate=§cNie można obracać po postawieniu bloków obszaru. Najpierw je zniszcz.
+vol_arcade.build.fill_need=§7Trzymaj %s §f%s§7, aby wypełnić ten obszar
+vol_arcade.build.fill_short=§cTrzymaj %s §f%s§c, aby wypełnić ten obszar · masz %s
+vol_arcade.build.hold_place=§7Trzymaj §f%s§7, aby postawić tutaj
+vol_arcade.build.any_planks=Deski (dowolnego rodzaju)
+vol_arcade.build.leaderboard=Ranking
+vol_arcade.build.destroy=Zniszcz
+vol_arcade.build.lb_header=§lRanking globalny
+vol_arcade.build.lb_empty=§7Brak wyników. Bądź pierwszy i ustanów rekord!
+vol_arcade.build.lb_best=§7Twój rekord: §a%s
+vol_arcade.build.lb_wins=§7Twoje zwycięstwa: §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bPrzewodnik The Arcade Add-On
+vol_arcade.guide.pick=§7Wybierz temat do przeczytania:
+vol_arcade.guide.back=§8< Wstecz
+vol_arcade.guide.added=§bPrzewodnik The Arcade Add-On§7 trafił do twojego ekwipunku. Użyj go, aby zacząć czytać.
+vol_arcade.guide.start.title=Pierwsze kroki
+vol_arcade.guide.start.body=§7Witaj w §bThe Arcade Add-On§7!\n§7Graj w gry arcade, aby zdobywać §ekupony§7, a potem wydawaj je w §bAutomacie z chwytakiem§7 na §dnagrody§7. Im lepszy wynik, tym więcej §ekuponów§7 dostajesz!\n\n§7Masz dwie możliwości na start:\n\n§e§l1. Zbuduj sam§r\n§7Wytwórz §fRdzeń automatu§7 i §fKartridż§7 z grą, włóż kartridż do rdzenia i wypełnij wskazówki budowy. Zacznij od jednej gry i rozbudowuj salon dalej.\nWszystkie kroki i koszty znajdziesz w:\n§f>> Budowanie gry§7\n\n§e§l2. Graj od razu§r\n§7Wytwórz jeden §fKartridż Kieszonkowego Salonu§7 i włóż go do §fRdzenia automatu§7, wypełnij wskazówki §fEkranami automatu§7 i przejdź do Kieszonkowego Salonu, gdzie wszystkie gry już czekają na ciebie i twoich znajomych.\nWięcej szczegółów w:\n§f>> Kieszonkowy Salon§7\n\n§8Nie wiesz, którą grę zbudować pierwszą? Zajrzyj do Gier!
+vol_arcade.guide.build.title=Budowanie gry
+vol_arcade.guide.build.body=§71. Postaw blok §fRdzenia automatu§7 zwrócony w stronę, w którą ma patrzeć gra.\n§72. Użyj na rdzeniu §fKartridża§7 z grą. Świecące §bniebieskie§7 wskazówki pokazują, gdzie trafiają bloki.\n§73. Wejdź w interakcję z każdą wskazówką, trzymając blok, o który prosi, a zostanie postawiony automatycznie. Albo po prostu wejdź w interakcję z §fRdzeniem§7, trzymając potrzebny blok, a wskoczy on na swoje miejsce.\n§74. Gdy wszystkie wskazówki zostaną wypełnione, gra zbuduje się sama.\n\n§7Podczas budowy wejdź w interakcję z §fRdzeniem§7, aby §fobrócić§7 konstrukcję lub §fwysunąć§7 §fKartridż§7.\n\n§7Gdy gra jest gotowa, skradaj się i wejdź z nią w interakcję, aby zobaczyć §franking§7 albo ją §fzniszczyć§7. Rozbicie jej także ją rozbiera i zwraca twój §fKartridż§7.
+vol_arcade.guide.games.title=Gry
+vol_arcade.guide.games.body=§7Wybierz grę, aby zobaczyć zasady:
+vol_arcade.guide.craft.core=§e§lRdzeń automatu§r
+vol_arcade.guide.craft.cartridge=§e§lKartridż§r
+vol_arcade.guide.craft.build=§b§lBloki do budowy§r
+vol_arcade.guide.craft.note=§8Postaw §7Rdzeń automatu§8, użyj na nim §7Kartridża§8, a potem wypełnij świecące wskazówki.
+vol_arcade.guide.tickets.title=Maskotki i kupony
+vol_arcade.guide.tickets.body=§7Zdobądź dobry wynik w dowolnej grze, aby zarobić §ekupony§7, a potem wydaj je w §bAutomacie z chwytakiem§7, aby złapać §dmaskotki§7.\n\n§7Zbuduj §bAutomat z chwytakiem§7, wytwarzając jego §fKartridż§7 i wkładając go do bloku §fRdzenia automatu§7.
+vol_arcade.guide.decor.title=Bloki dekoracyjne
+vol_arcade.guide.decor.body=§7Udekoruj swój salon §fZestawem bloków neonowych§7: bloki, panele, rurki i animowany blok, w kilku kolorach.\n\n§7Złap §fZestaw bloków neonowych§7 w §bAutomacie z chwytakiem§7. Każdy to §fSakwa§7 pełna różnych bloków neonowych, więc każdy zestaw jest inny!
+vol_arcade.guide.pocket.title=Kieszonkowy Salon
+vol_arcade.guide.pocket.body=§7Nie chcesz budować każdej gry samodzielnie? §bKieszonkowy Salon§7 to cały lokal, już gotowy i czekający!\n\n§7Wytwórz §fKartridż Kieszonkowego Salonu§7, użyj go na §fRdzeniu automatu§7 i wypełnij wskazówki §fEkranami automatu§7. Przejdź przez portal i już jesteś na miejscu!\n\n§7Świetny wybór, jeśli chcesz po prostu odpocząć i pograć ze znajomymi.\n\n§e§lWarto wiedzieć§r\n§7- W środku nie możesz stawiać ani niszczyć bloków. Kieszonkowy Salon służy do grania, nie do budowania.\n§7- Aby wyjść, znajdź tabliczkę §fEXIT§7 i po prostu wyjdź.
+vol_arcade.guide.socials.title=§d§lDołącz do społeczności!
+vol_arcade.guide.socials.body=§9§l» DOŁĄCZ DO NASZEGO DISCORDA «§r\n§7Pochwal się swoim salonem przed społecznością i zobacz w przedpremierowo nasze przyszłe Add-Ons! Wpadnij się przywitać!\n§bvolcanomc.net/discord§r\n\n§7Obserwuj §e@VolcanoSMC§7 wszędzie:\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Wpisz link w przeglądarce, aby go otworzyć.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

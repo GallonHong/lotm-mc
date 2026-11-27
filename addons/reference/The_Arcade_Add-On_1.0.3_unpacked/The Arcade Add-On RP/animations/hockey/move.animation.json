@@ -1,0 +1,21 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.hockey.move": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"position": ["v.x", 0, "v.z"]
+				}
+			}
+		},
+		"animation.vol_arcade.hockey.spin": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [0, "math.clamp(v.latvel * 8.0, -22.0, 22.0)", 0]
+				}
+			}
+		}
+	}
+}

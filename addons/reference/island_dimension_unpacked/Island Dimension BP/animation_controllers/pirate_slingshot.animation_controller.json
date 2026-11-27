@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.finearts_island_dimension.pirate_slingshot.bp_shooting": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "shooting": "query.variant == 1"
+            }
+          ]
+        },
+        "shooting": {
+          "animations": [
+            "shoot"
+          ],
+          "transitions": [
+            {
+              "default": "query.variant != 1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

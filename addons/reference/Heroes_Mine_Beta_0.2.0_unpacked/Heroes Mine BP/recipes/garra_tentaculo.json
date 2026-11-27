@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "octo:garra_tentaculo_receita"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "I I",
+   " S ",
+   " R "
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_sword"
+   },
+   "S": {
+    "item": "minecraft:sticky_piston"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "octo:arreio"
+   }
+  ],
+  "result": {
+   "item": "octo:garra_tentaculo"
+  }
+ }
+}

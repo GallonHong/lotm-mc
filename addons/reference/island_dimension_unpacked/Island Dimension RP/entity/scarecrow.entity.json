@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "finearts_island_dimension:scarecrow",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/finearts/island_dimension/entity/scarecrow"
+      },
+      "geometry": {
+        "default": "geometry.finearts_island_dimension.scarecrow"
+      },
+      "animations": {
+        "general": "animation.finearts_island_dimension.scarecrow.general",
+        "fase_0": "animation.finearts_island_dimension.scarecrow.fase_0",
+        "fase_1": "animation.finearts_island_dimension.scarecrow.fase_1",
+        "fase_2": "animation.finearts_island_dimension.scarecrow.fase_2",
+        "fase_3": "animation.finearts_island_dimension.scarecrow.fase_3",
+        "fase_4": "animation.finearts_island_dimension.scarecrow.fase_4"
+      },
+      "scripts": {
+        "initialize": [
+          "v.rotation = 0;",
+          "v.state = 0;"
+        ],
+        "pre_animation": [
+          "v.rotation = q.body_y_rotation;",
+          "v.state = 4 - q.property('finearts_island_dimension:wear_status');"
+        ],
+        "animate": [
+          "general",
+          { "fase_0": "v.state == 4" },
+          { "fase_1": "v.state == 3" },
+          { "fase_2": "v.state == 2" },
+          { "fase_3": "v.state == 1" },
+          { "fase_4": "v.state == 0" }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.finearts_island_dimension.scarecrow": "q.is_alive"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#2a2a30",
+        "overlay_color": "#d23cc8"
+      }
+    }
+  }
+}

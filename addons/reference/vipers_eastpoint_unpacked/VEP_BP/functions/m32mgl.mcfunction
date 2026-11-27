@@ -1,0 +1,1 @@
+scoreboard objectives add m32mgl dummy m32mgl

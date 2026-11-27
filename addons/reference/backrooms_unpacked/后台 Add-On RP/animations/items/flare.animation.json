@@ -1,0 +1,251 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xp_backrooms.flare.burn": {
+			"loop": true,
+			"bones": {
+				"sparkRot1": {
+					"rotation": [0, "v.spark_1_random_3*20", "v.spark_1_random_4*20"]
+				},
+				"spark1": {
+					"rotation": ["v.spark_1_random_1*30", "v.spark_1_random_2*45", 0],
+					"position": [0, 0, "0.5+Math.sin(v.spark_1_lifetime*70)*15 * (v.spark_1_random_5*0.4+1.2)"],
+					"scale": "1 - v.spark_1_lifetime*0.75"
+				},
+				"sparkRot2": {
+					"rotation": [0, "v.spark_2_random_3*20", "v.spark_2_random_4*20"]
+				},
+				"spark2": {
+					"rotation": ["v.spark_2_random_1*30", "v.spark_2_random_2*45", 0],
+					"position": [0, 0, "0.5+Math.sin(v.spark_2_lifetime*70)*15 * (v.spark_2_random_5*0.4+1.2)"],
+					"scale": "1 - v.spark_2_lifetime*0.75"
+				},
+				"sparkRot3": {
+					"rotation": [0, "v.spark_3_random_3*20", "v.spark_3_random_4*20"]
+				},
+				"spark3": {
+					"rotation": ["v.spark_3_random_1*30", "v.spark_3_random_2*45", 0],
+					"position": [0, 0, "0.5+Math.sin(v.spark_3_lifetime*70)*15 * (v.spark_3_random_5*0.4+1.2)"],
+					"scale": "1 - v.spark_3_lifetime*0.75"
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.hold.fp": {
+			"loop": true,
+			"bones": {
+				"itemOffset": {
+					"rotation": [69.45101, -56.24862, -225.64685],
+					"position": [-2.25, 28.5, 3]
+				},
+				"flare": {
+					"rotation": [0, -90, 0],
+					"scale": 0.8
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.charge.fp": {
+			"loop": true,
+			"bones": {
+				"flare": {
+					"position": [
+						0,
+						"math.sin(q.anim_time*1200)*v.charge_amount*0.4 + v.charge_amount*1.5",
+						"math.sin(q.anim_time*1200)*variable.charge_amount*-0.3 - math.pow(v.charge_amount, 2)*3"
+					]
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.hold.off_hand.fp": {
+			"loop": true,
+			"bones": {
+				"itemOffset": {
+					"rotation": [-24, -9, 10],
+					"position": [-18.25, "23.25+math.sin(q.anim_time*39)*0.39", 10.5]
+				},
+				"flare": {
+					"scale": 0.8
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.hold.tp": {
+			"loop": true,
+			"bones": {
+				"itemOffset": {
+					"rotation": [95, 0, 180],
+					"position": [0, 22.75, 0.5],
+					"scale": 0.85
+				},
+				"flare": {
+					"position": [-0.5, 0, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.hold.off_hand.tp": {
+			"loop": true,
+			"bones": {
+				"itemOffset": {
+					"rotation": [95, 0, 180],
+					"position": [0, 22.75, 0.5],
+					"scale": 0.85
+				},
+				"flare": {
+					"position": [0.5, 0, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.rotate": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"flare": {
+					"position": [0, -7, 0]
+				},
+				"rightItem": {
+					"rotation": [0, "-q.body_y_rotation + q.property('xp_backrooms:direction') + 90", 0],
+					"position": [0, 0, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.tumble": {
+			"loop": true,
+			"bones": {
+				"itemOffset": {
+					"rotation": [0, 0, "q.anim_time*900"]
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.burn_sounds": {
+			"loop": true,
+			"animation_length": 1.7,
+			"sound_effects": {
+				"0.0": [
+					{
+						"effect": "burn"
+					}
+				]
+			}
+		},
+		"animation.xp_backrooms.flare.grounded": {
+			"loop": true,
+			"bones": {
+				"itemOffset": {
+					"rotation": [0, 0, 90],
+					"position": [0, 1.5, 0]
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.flames": {
+			"loop": true,
+			"animation_length": 0.75,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "glare",
+						"locator": "smoke"
+					},
+					{
+						"effect": "flame",
+						"locator": "smoke"
+					},
+					{
+						"effect": "flame.1",
+						"locator": "smoke"
+					},
+					{
+						"effect": "sparks",
+						"locator": "smoke"
+					}
+				]
+			}
+		},
+		"animation.xp_backrooms.flare.smoke": {
+			"loop": true,
+			"animation_length": 0.9167,
+			"particle_effects": {
+				"0.0": {
+					"effect": "smoke",
+					"locator": "smoke"
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.smoke_despawning": {
+			"loop": false,
+			"animation_length": 5,
+			"particle_effects": {
+				"0.0": {
+					"effect": "smoke_despawning",
+					"locator": "smoke_despawning"
+				}
+			}
+		},
+		"animation.xp_backrooms.flare.smoke_unlit": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 10,
+			"particle_effects": {
+				"0.0": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"0.0833": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"0.1667": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"0.25": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"0.375": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"0.625": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"1.0": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"1.5": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"2.0": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"2.5": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"3.0": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"3.8333": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"4.8333": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"6.0": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"7.4583": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				},
+				"9.6667": {
+					"effect": "smoke_unlit",
+					"locator": "smoke"
+				}
+			}
+		}
+	}
+}

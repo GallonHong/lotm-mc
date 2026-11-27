@@ -1,0 +1,307 @@
+pack.description=Construisez de vraies bornes d'arcade et jouez-y pour de bon.
+
+## Creative Menu Groups
+vol_arcade:itemGroup.name.arcade=Objets d'arcade
+vol_arcade:itemGroup.name.arcade_blocks=Blocs d'arcade
+vol_arcade:itemGroup.name.arcade_plushies=Peluches d'arcade
+
+## Games (player-facing display names)
+entity.vol_arcade:bonk_main.name=Bonk-a-Mole
+entity.vol_arcade:bowling_main.name=Bowling
+entity.vol_arcade:hockey_main.name=Hockey sur air
+entity.vol_arcade:hockey_puck.name=Poussoir de hockey
+entity.vol_arcade:hockey_disc.name=Palet de hockey
+entity.vol_arcade:ball_drop_main.name=Chute de balles
+entity.vol_arcade:memory_main.name=Mémoire
+entity.vol_arcade:claw_main.name=Machine à pince
+entity.vol_arcade:claw_plushie.name=Peluche
+entity.vol_arcade:portal_main.name=Portail de l'Arcade de Poche
+tile.vol_arcade:steel_trapdoor.name=Trappe en acier
+tile.vol_arcade:arcade_exit.name=Sortie de l'arcade
+tile.vol_arcade:dance_pad_up.name=Tapis de danse (haut)
+tile.vol_arcade:dance_pad_down.name=Tapis de danse (bas)
+tile.vol_arcade:dance_pad_left.name=Tapis de danse (gauche)
+tile.vol_arcade:dance_pad_right.name=Tapis de danse (droite)
+tile.vol_arcade:dance_pad_blank.name=Tapis de danse
+tile.vol_arcade:dance_base.name=Socle de danse
+tile.vol_arcade:bowling_lane.name=Piste de bowling
+tile.vol_arcade:bowling_gutter.name=Gouttière de bowling
+tile.vol_arcade:bowling_pindeck.name=Plateau de quilles
+tile.vol_arcade:cabinet_tube.name=Tube de borne
+tile.vol_arcade:plushie_panda.name=Peluche de panda
+tile.vol_arcade:plushie_teddy_bear.name=Peluche d'ourson
+tile.vol_arcade:plushie_sulfur_block.name=Peluche de bloc de soufre
+tile.vol_arcade:plushie_pink_kitty.name=Peluche de chaton rose
+tile.vol_arcade:plushie_mushroom.name=Peluche de champignon
+tile.vol_arcade:plushie_dolphin.name=Peluche de dauphin
+tile.vol_arcade:plushie_capybara.name=Peluche de capybara
+tile.vol_arcade:plushie_axolotl.name=Peluche d'axolotl
+tile.vol_arcade:plushie_allay.name=Peluche d'allay
+tile.vol_arcade:plushie_alien_kitty.name=Peluche de chaton alien
+
+## Build system
+tile.vol_arcade:cabinet_core.name=Noyau de borne
+tile.vol_arcade:cabinet_screen.name=Écran de borne
+tile.vol_arcade:cartridge_dino.name=Cartouche Billy The Jogger
+tile.vol_arcade:cartridge_dance.name=Cartouche Beat Rush
+tile.vol_arcade:cartridge_bonk.name=Cartouche Bonk-a-Mole
+tile.vol_arcade:cartridge_bowling.name=Cartouche de bowling
+tile.vol_arcade:cartridge_hockey.name=Cartouche de hockey sur air
+tile.vol_arcade:cartridge_balldrop.name=Cartouche de chute de balles
+tile.vol_arcade:cartridge_claw.name=Cartouche de machine à pince
+tile.vol_arcade:cartridge_memory.name=Cartouche de mémoire
+tile.vol_arcade:cartridge_pocket_arcade.name=Cartouche d'Arcade de Poche
+entity.vol_arcade:core_ghost.name=Guide de construction
+item.spawn_egg.entity.vol_arcade:dino_placer.name=Placer Billy The Jogger
+item.spawn_egg.entity.vol_arcade:dance_placer.name=Placer Beat Rush
+item.spawn_egg.entity.vol_arcade:bonk_placer.name=Placer Bonk-a-Mole
+
+## Economy
+item.vol_arcade:core_ticket=Ticket d'arcade
+item.vol_arcade:guide_book=Guide de The Arcade Add-On
+item.vol_arcade:bowling_ball=Boule de bowling
+item.vol_arcade:bowling_ball_idle=Boule de bowling
+item.vol_arcade:plushie_panda=Peluche de panda
+item.vol_arcade:plushie_teddy_bear=Peluche d'ourson
+item.vol_arcade:plushie_sulfur_block=Peluche de bloc de soufre
+item.vol_arcade:plushie_pink_kitty=Peluche de chaton rose
+item.vol_arcade:plushie_mushroom=Peluche de champignon
+item.vol_arcade:plushie_dolphin=Peluche de dauphin
+item.vol_arcade:plushie_capybara=Peluche de capybara
+item.vol_arcade:plushie_axolotl=Peluche d'axolotl
+item.vol_arcade:plushie_allay=Peluche d'allay
+item.vol_arcade:plushie_alien_kitty=Peluche de chaton alien
+
+## Neon Blocks
+tile.vol_arcade:light_blue_neon_block.name=Bloc néon bleu clair
+tile.vol_arcade:lime_neon_block.name=Bloc néon vert clair
+tile.vol_arcade:yellow_neon_block.name=Bloc néon jaune
+tile.vol_arcade:red_neon_block.name=Bloc néon rouge
+tile.vol_arcade:purple_neon_block.name=Bloc néon violet
+tile.vol_arcade:step.name=Panneau néon
+tile.vol_arcade:animated_neon_block.name=Bloc néon animé
+tile.vol_arcade:black_neon_block.name=Bloc néon noir
+tile.vol_arcade:neon_carpet.name=Marche néon
+tile.vol_arcade:light_blue_neon_rod.name=Tube néon bleu clair
+tile.vol_arcade:lime_neon_rod.name=Tube néon vert clair
+tile.vol_arcade:yellow_neon_rod.name=Tube néon jaune
+tile.vol_arcade:red_neon_rod.name=Tube néon rouge
+tile.vol_arcade:purple_neon_rod.name=Tube néon violet
+tile.vol_arcade:black_neon_rod.name=Tube néon noir
+
+## Script messages (player-facing text emitted from scripts via tr(); %s = sequential fill args)
+## Air Hockey
+vol_arcade.hockey.in_progress=§7Une partie est en cours.
+vol_arcade.hockey.challenger=§eUn adversaire a rejoint la partie !
+vol_arcade.hockey.press_start=§eAppuyez sur un poussoir pour jouer !
+vol_arcade.hockey.join_blue=§eAppuyez sur le poussoir §9bleu§e pour rejoindre !
+vol_arcade.hockey.join_red=§eAppuyez sur le poussoir §crouge§e pour rejoindre !
+vol_arcade.hockey.win_blue=§9§lBLEU GAGNE !§r  §9%s §7-§r §c%s
+vol_arcade.hockey.win_red=§c§lROUGE GAGNE !§r  §9%s §7-§r §c%s
+vol_arcade.hockey.ended=§7Partie terminée.
+vol_arcade.hockey.left=§7%s a quitté la partie.
+vol_arcade.hockey.left_cpu=§7%s a quitté la partie, l'ordinateur prend la relève.
+vol_arcade.hockey.score=§9%s §7-§r §c%s
+vol_arcade.hockey.tip_sens=Palet trop rapide ou trop lent ? Réglez la sensibilité en interagissant avec la borne en position accroupie.
+## Shared
+vol_arcade.common.busy=§e>>§r §6%s§r joue en ce moment. Attendez votre tour !
+vol_arcade.arcade.enter=§b>>§r Bienvenue dans The Arcade Add-On ! Amusez-vous bien.
+vol_arcade.arcade.rebuilt=§b>>§r L'Arcade de Poche a été mise à jour !
+## Dino (Billy The Jogger)
+## Beat Rush (Dance)
+vol_arcade.dance.perfect=§b§lPARFAIT !§r §7+%s
+vol_arcade.dance.good=§a§lBIEN§r §7+%s
+vol_arcade.dance.okay=§e§lCORRECT§r §7+%s
+vol_arcade.dance.miss=§c§lRATÉ
+vol_arcade.dance.over=§dPartie terminée !§r Score : §l%s§r
+vol_arcade.dance.over_tickets=§dPartie terminée !§r Score : §l%s§r   §7+§e%s§7 tickets
+## Memory
+vol_arcade.memory.win=§dRésolu !§r Séquence complète de §l%s§r   §7+§e%s§7 tickets
+vol_arcade.memory.over=§dPartie terminée !§r Longueur atteinte : §l%s§r   §7+§e%s§7 tickets
+## Bonk-a-Mole
+vol_arcade.bonk.hud=§eBonk-a-Mole §7· §fAppuyez sur :_input_key.sneak: pour quitter §7· §f%ss
+## Bowling (Strike Zone)
+vol_arcade.bowling.ready=§aPiste de bowling prête (%s de long) · prenez une boule au retour
+vol_arcade.bowling.empty_hand=§7Videz votre main pour prendre la boule
+vol_arcade.bowling.grabbed=§eBoule de bowling prise · maintenez pour charger, relâchez pour lancer
+vol_arcade.bowling.over=§aPartie terminée ! Score %s
+vol_arcade.bowling.over_tickets=§aPartie terminée ! Score %s · +%s tickets
+vol_arcade.bowling.abandon=§eScore %s
+vol_arcade.bowling.abandon_tickets=§eScore %s · +%s tickets
+vol_arcade.bowling.lane_busy=§7Piste occupée · attendez le retour de la boule
+vol_arcade.bowling.lane_game=§7Une partie est en cours sur cette piste
+vol_arcade.bowling.lane_other=§7Un autre joueur utilise cette piste
+
+## Game descriptions (shown in the built game's modify form)
+vol_arcade.dino.desc=Emmenez Billy pour une course sans fin ! Chaque appui est un saut : franchissez les cactus, esquivez les mouches et ramassez pièces et cœurs pour rester en vie.
+vol_arcade.bonk.desc=Tapez sur les taupes avant la fin du chrono, mais laissez les rouges tranquilles !
+vol_arcade.dance.desc=Appuyez sur le tapis correspondant quand la flèche atteint la ligne. Montez sur le tapis du haut pour commencer.
+vol_arcade.bowling.desc=Chargez puis relâchez pour lancer la boule sur la piste. Faites tomber les dix quilles pour le meilleur score !
+vol_arcade.hockey.desc=Appuyez sur un poussoir pour choisir votre camp, puis dirigez-le du regard. Le premier à 7 buts gagne. Un adversaire peut vous rejoindre à l'autre bout !
+vol_arcade.balldrop.desc=Interagissez pour lâcher une balle et la faire tomber dans un seau qui passe. Balles et temps limités : visez juste et attrapez-en un maximum !
+vol_arcade.claw.desc=Prenez le joystick et amenez la pince au-dessus d'une peluche. Accroupissez-vous pour lâcher et déplacez-vous pour viser sous tous les angles, puis interagissez pour attraper !
+vol_arcade.portal.desc=§7Envie de simplement traîner et jouer avec vos amis ? Entrez donc !\n\n§7- §fMode aventure§7 : aucun bloc à casser ou poser, seulement jouer.\n§7- Pour sortir, trouvez le panneau §fEXIT§7 et sortez simplement.\n§7- Partagée par tout le monde dans ce monde !
+
+vol_arcade.memory.desc=Observez la séquence de couleurs, puis appuyez sur les boutons pour la répéter. Elle s'allonge à chaque manche et les boutons changent de place. Trois erreurs et c'est fini !
+vol_arcade.claw.needtickets=§e>>§r Il vous faut §6%s tickets§r pour jouer. Gagnez-en dans les autres jeux !
+## Claw control prompt (input glyphs resolve to the player's bound key/button)
+vol_arcade.claw.controls=:_input_key.use: §aAttraper§r     :_input_key.sneak: §7Quitter
+vol_arcade.claw.released=§7Vous avez lâché le joystick. :_input_key.use: pour le reprendre
+
+## Per-player preference labels (modify-form toggles/sliders — no color codes on control labels)
+vol_arcade.dance.pref_birdseye=Vue de dessus
+vol_arcade.hockey.pref_sens=Sensibilité des commandes (%)
+
+## Beat Rush first-play intro (one-time DDUI popup — music-volume tip)
+vol_arcade.dance.intro_music=Astuce : montez le volume de la musique dans les paramètres pour en profiter pleinement !
+vol_arcade.dance.intro_play=On danse !
+
+## Build system (core form, modify form, tips)
+vol_arcade.tip.modify=Interagissez en position accroupie pour configurer une borne !
+vol_arcade.tip.title=Astuce d'arcade
+vol_arcade.tip.ok=Compris !
+vol_arcade.build.machine=Jeu d'arcade
+vol_arcade.build.no_machine=§cAucun jeu pour cette cartouche
+vol_arcade.build.wrong_dim=§cLes jeux d'arcade ne peuvent être construits que dans le monde normal.
+vol_arcade.build.place_blocks=§ePlacez les blocs indiqués pour construire · interagissez avec le noyau pour les options
+vol_arcade.build.built=§aJeu construit !
+vol_arcade.build.ejected=§7Cartouche éjectée
+vol_arcade.build.core_empty=§7Tenez une Cartouche de jeu et utilisez-la sur ce Noyau de borne pour commencer la construction.
+vol_arcade.build.built_core=§7Ce jeu est construit et prêt à jouer.\n\n§7Cassez le §fNoyau de borne§7 pour le démonter.
+vol_arcade.build.needed=§7Il manque encore :
+vol_arcade.build.place_hint=\n§8Placez les blocs ci-dessus sur leurs repères lumineux ou dans ce Noyau de borne.
+vol_arcade.build.rotate_cw=Tourner dans le sens horaire
+vol_arcade.build.rotate_ccw=Tourner dans le sens antihoraire
+vol_arcade.build.guides_show=Afficher les repères
+vol_arcade.build.guides_hide=Masquer les repères
+vol_arcade.build.eject=Éjecter la cartouche
+vol_arcade.build.no_rotate=§cRotation impossible une fois les blocs de zone posés. Cassez-les d'abord.
+vol_arcade.build.fill_need=§7Tenez %s §f%s§7 pour remplir cette zone
+vol_arcade.build.fill_short=§cTenez %s §f%s§c pour remplir cette zone · vous en avez %s
+vol_arcade.build.hold_place=§7Tenez un §f%s§7 pour le placer ici
+vol_arcade.build.any_planks=Planches (tout type)
+vol_arcade.build.leaderboard=Classement
+vol_arcade.build.destroy=Détruire
+vol_arcade.build.lb_header=§lClassement global
+vol_arcade.build.lb_empty=§7Aucun score pour l'instant. Soyez le premier à établir un record !
+vol_arcade.build.lb_best=§7Votre record : §a%s
+vol_arcade.build.lb_wins=§7Vos victoires : §a%s
+
+## Arcade Guide book (title button = plain; bodies use \n for paragraph breaks)
+vol_arcade.guide.title=§l§bGuide de The Arcade Add-On
+vol_arcade.guide.pick=§7Choisissez un sujet à lire :
+vol_arcade.guide.back=§8< Retour
+vol_arcade.guide.added=§bLe Guide de The Arcade Add-On§7 a été ajouté à votre inventaire. Utilisez-le pour le lire.
+vol_arcade.guide.start.title=Pour commencer
+vol_arcade.guide.start.body=§7Bienvenue dans §bThe Arcade Add-On§7 !\n§7Jouez aux jeux d'arcade pour gagner des §etickets§7, puis dépensez-les à la §bMachine à pince§7 pour remporter des §dlots§7. Meilleur est votre score, plus vous gagnez de §etickets§7 !\n\n§7Vous avez deux façons de commencer :\n\n§e§l1. Construire vous-même§r\n§7Fabriquez un §fNoyau de borne§7 et une §fCartouche§7 de jeu, insérez la cartouche dans le noyau et remplissez les repères. Commencez par un jeu et agrandissez votre arcade ensuite.\nToutes les étapes et les coûts sont dans :\n§f>> Construire un jeu§7\n\n§e§l2. Jouer tout de suite§r\n§7Fabriquez une §fCartouche d'Arcade de Poche§7 et insérez-la dans un §fNoyau de borne§7, remplissez les repères avec des §fÉcrans de borne§7 et franchissez le portail vers une Arcade de Poche où tous les jeux sont déjà installés et vous attendent, vous et vos amis.\nPlus de détails dans :\n§f>> Arcade de Poche§7\n\n§8Vous ne savez pas quel jeu construire en premier ? Jetez un œil aux Jeux !
+vol_arcade.guide.build.title=Construire un jeu
+vol_arcade.guide.build.body=§71. Placez un bloc §fNoyau de borne§7, orienté dans la direction où le jeu doit regarder.\n§72. Utilisez une §fCartouche§7 de jeu sur le noyau. Des repères §bbleus§7 lumineux indiquent où vont les blocs.\n§73. Interagissez avec chaque repère en tenant le bloc demandé pour le poser automatiquement. Ou interagissez simplement avec le §fNoyau§7 en tenant un bloc requis et il se met en place.\n§74. Une fois tous les repères remplis, le jeu se construit tout seul.\n\n§7Pendant la construction, interagissez avec le §fNoyau§7 pour §ffaire pivoter§7 le montage ou §féjecter§7 la §fCartouche§7.\n\n§7Une fois construit, accroupissez-vous et interagissez avec le jeu pour voir le §fclassement§7 ou le §fdétruire§7. Le casser le démonte aussi et vous rend votre §fCartouche§7.
+vol_arcade.guide.games.title=Les jeux
+vol_arcade.guide.games.body=§7Choisissez un jeu pour voir comment y jouer :
+vol_arcade.guide.craft.core=§e§lNoyau de borne§r
+vol_arcade.guide.craft.cartridge=§e§lCartouche§r
+vol_arcade.guide.craft.build=§b§lBlocs pour le construire§r
+vol_arcade.guide.craft.note=§8Placez un §7Noyau de borne§8, utilisez la §7Cartouche§8 dessus, puis remplissez les repères lumineux.
+vol_arcade.guide.tickets.title=Peluches et tickets
+vol_arcade.guide.tickets.body=§7Faites un bon score à n'importe quel jeu pour gagner des §etickets§7, puis dépensez-les à la §bMachine à pince§7 pour attraper des §dpeluches§7.\n\n§7Construisez une §bMachine à pince§7 en fabriquant sa §fCartouche§7 et en l'insérant dans un bloc §fNoyau de borne§7.
+vol_arcade.guide.decor.title=Blocs décoratifs
+vol_arcade.guide.decor.body=§7Décorez votre arcade avec le §fKit de blocs néon§7 : blocs, panneaux, tubes et un bloc animé, en plusieurs couleurs.\n\n§7Attrapez un §fKit de blocs néon§7 à la §bMachine à pince§7. Chacun est une §fBourse§7 remplie de blocs néon variés, donc chaque kit est différent !
+vol_arcade.guide.pocket.title=Arcade de Poche
+vol_arcade.guide.pocket.body=§7Pas envie de construire chaque jeu vous-même ? L'§bArcade de Poche§7 est une salle entière déjà construite et prête !\n\n§7Fabriquez la §fCartouche d'Arcade de Poche§7, utilisez-la sur un §fNoyau de borne§7 et remplissez les repères avec des §fÉcrans de borne§7. Franchissez le portail et vous y êtes !\n\n§7Une excellente option si vous voulez simplement traîner et jouer avec vos amis.\n\n§e§lBon à savoir§r\n§7- À l'intérieur, impossible de poser ou casser des blocs. L'Arcade de Poche sert à jouer, pas à construire.\n§7- Pour sortir, trouvez le panneau §fEXIT§7 et sortez simplement.
+vol_arcade.guide.socials.title=§d§lRejoignez la communauté !
+vol_arcade.guide.socials.body=§9§l» REJOIGNEZ NOTRE DISCORD «§r\n§7Partagez votre arcade avec la communauté et découvrez en exclusivité nos futurs Add-Ons ! Venez dire bonjour !\n§bvolcanomc.net/discord§r\n\n§7Suivez §e@VolcanoSMC§7 partout :\n§f· Twitter/X: §7x.com/VolcanoSMC\n§d· Instagram: §7instagram.com/VolcanoSMC\n§f· TikTok: §7tiktok.com/@VolcanoSMC\n§c· YouTube: §7youtube.com/@VolcanoSMC\n\n§8Tapez un lien dans votre navigateur pour l'ouvrir.
+
+## ==== addon-i18n ==== 自动提取（源语言 en_US，待翻译）
+script.main.sendmessage=Teleported to §evol_arcade:void_test§a. If you're standing on a platform in the void with no Beta APIs experiment enabled, the Custom Dimension API is stable.
+script.main.sendmessage_1=voidtest failed: %1$s
+script.main.sendmessage_2=No arcade cabinet within 24 blocks.
+script.main.setactionbar=Game Over!§r Score: §l%1$s§r%2$s
+script.main.setactionbar_1=%1$s§r Score: §l%2$s§r%3$s
+script.main.sendmessage_3=[bonk] debug %1$s
+script.main.str=Teleport to the test void dimension (confirms the Custom Dimension API is stable).
+script.main.str_1=Run this as a player.
+script.main.fmt=§a[anchor] %1$s entities put back under grief protection in %2$s.
+script.main.fmt_1=§e[anchor] %1$s entities exempted from grief protection in %2$s. Safe to export.
+script.main.str_2=Clear the Pocket Arcade venue and place it again from its structures.
+script.main.fmt_2=§a[arcade] venue rebuilt at v%1$s from %2$s structures.
+script.main.str_3=TEST: make the nearest arcade cabinet dispense N tickets (default 10).
+script.main.fmt_3=§eDispensing §l%1$s§r§e tickets from the nearest cabinet.
+script.main.str_4=Someone
+script.main.fmt_4=   §7+§e%1$s§7 tickets
+script.main.str_5=Toggle the Dino collision debug HUD (lane / hearts / score / object windows).
+script.main.str_6=Dino collision debug §aON
+script.main.str_7=Dino collision debug §cOFF
+script.main.str_8=§cOFF
+script.main.str_9=§eDino High Scores
+script.main.str_10=§dBeat Rush High Scores
+script.main.str_11=Max score!
+script.main.str_12=Time!
+script.main.str_13=§eBonk-a-Mole High Scores
+script.main.word=OFF
+script.main.str_14=§eBowling High Scores
+script.main.str_15=§bAir Hockey Wins
+script.main.str_16=§eBall Drop High Scores
+script.main.str_17=Panda
+script.main.str_18=Alien Kitty
+script.main.str_19=Allay
+script.main.str_20=Axolotl
+script.main.str_21=Capybara
+script.main.str_22=Dolphin
+script.main.str_23=Mushroom
+script.main.str_24=Pink Kitty
+script.main.str_25=Sulfur Block
+script.main.str_26=Neon Block Kit
+script.main.str_27=§c[claw test] cabinet is gone — aborting.
+script.main.fmt_5=§d[claw test] §f%1$s §8(kind %2$s) §7pose §f%3$s §7scale §f%4$s §7carry §f%5$s §7dy §f%6$s §7hang §f%7$s §8[%8$s/%9$s]
+script.main.fmt_6=§a[claw test] finished — %1$s/%2$s case(s) run, field restocked to %3$s.
+script.main.str_28=§c[kit test] run this as a player.
+script.main.str_29=§e[kit test] your bag was emptied, the next kit starts a fresh shuffle.
+script.main.str_30=§c[kit test] count must be 1-32.
+script.main.fmt_7=§d[kit test] §f%1$s/%2$s §7%3$s
+script.main.str_31=§cempty (the bundle refused every stack)
+script.main.fmt_8=§8[kit test] %1$s of %2$s blocks left in your bag before it reshuffles.
+script.main.str_32=§7[claw test] nothing running.
+script.main.str_33=§c[claw test] already running — `/scriptevent vol_arcade:clawtest stop` first.
+script.main.str_34=§c[claw test] no claw machine loaded.
+script.main.str_35=§c[claw test] that machine is mid-game — try again when it's idle.
+script.main.fmt_9=§c[claw test] unknown plushie "%1$s".
+script.main.str_36=§c[claw test] pose slot must be 0 or higher.
+script.main.fmt_10=§c[claw test] %1$s uses poses %2$s.
+script.main.fmt_11=§d[claw test] §f%1$s case(s) §7(~%2$s min) — stock cleared, forced wins.
+script.main.str_37=§dClaw Machine — Plushies Won
+script.main.str_38=§dMemory — Longest Sequence
+script.main.str_39=Billy The Jogger
+script.main.str_40=Bonk-a-Mole
+script.main.str_41=Beat Rush
+script.main.str_42=Strike Zone
+script.main.str_43=Air Hockey
+script.main.str_44=Ball Drop
+script.main.str_45=Claw Machine
+script.main.str_46=Memory
+script.main.str_47=Pocket Arcade Portal
+entity.vol_arcade:ball_drop_ball.name=Ball Drop Ball
+entity.vol_arcade:ball_drop_bucket.name=Ball Drop Bucket
+entity.vol_arcade:bonk_mole.name=Bonk Mole
+entity.vol_arcade:bonk_mole_front.name=Bonk Mole Front
+entity.vol_arcade:bowling_pin.name=Bowling Pin
+entity.vol_arcade:bowling_return.name=Bowling Return
+entity.vol_arcade:bowling_roller.name=Bowling Roller
+entity.vol_arcade:bowling_sorter.name=Bowling Sorter
+entity.vol_arcade:bonk_placer.name=Bonk Placer
+entity.vol_arcade:core_area_ghost.name=Core Area Ghost
+entity.vol_arcade:dance_placer.name=Dance Placer
+entity.vol_arcade:dino_placer.name=Dino Placer
+entity.vol_arcade:exit.name=Exit
+entity.vol_arcade:ticket_dispenser.name=Ticket Dispenser
+entity.vol_arcade:dance_arrow.name=Dance Arrow
+entity.vol_arcade:dino_object.name=Dino Object
+entity.vol_arcade:memory_button.name=Memory Button
+entity.vol_arcade:memory_button_front.name=Memory Button Front
+entity.vol_arcade:memory_starter.name=Memory Starter
+
+## ==== addon-i18n ==== 从其他语言补全（待翻译）
+contentKey=cko0RTFNSmpNTTNOYkRuYmthWDN3cDRqWGw0Q3dEcVY=
+pack.name=The Arcade Add-On
+entity.vol_arcade:dino_main.name=Billy The Jogger
+entity.vol_arcade:dance_main.name=Beat Rush
+vol_arcade.dance.intro_title=Beat Rush

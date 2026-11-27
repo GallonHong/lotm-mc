@@ -1,0 +1,1 @@
+scoreboard objectives add m249 dummy m249

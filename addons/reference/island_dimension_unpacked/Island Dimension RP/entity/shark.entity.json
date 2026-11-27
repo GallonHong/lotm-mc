@@ -1,0 +1,34 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "finearts_island_dimension:shark",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/finearts/island_dimension/entity/shark"
+			},
+			"geometry": {
+				"default": "geometry.finearts_island_dimension.shark"
+			},
+			"animations": {
+				"idle": "animation.finearts_island_dimension.shark.idle",
+				"swim": "animation.finearts_island_dimension.shark.swim",
+				"attack": "animation.finearts_island_dimension.shark.attack"
+			},
+			"scripts": {
+				"animate": [
+					"idle",
+					{ "swim": "query.is_moving" },
+					{ "attack": "query.has_target" }
+				]
+			},
+			"render_controllers": ["controller.render.default"],
+			"spawn_egg": {
+				"base_color": "#52477e",
+				"overlay_color": "#96797a"
+			}
+		}
+	}
+}

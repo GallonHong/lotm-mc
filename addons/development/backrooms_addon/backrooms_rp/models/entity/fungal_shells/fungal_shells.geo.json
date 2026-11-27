@@ -1,0 +1,3815 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.fungal_shell_head",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"reset": true
+				},
+				{
+					"name": "head",
+					"parent": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "helmet",
+					"parent": "head",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "hat",
+					"parent": "head",
+					"pivot": [0, 0, 0]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.fungal_shell_sitting",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"rotation": [0, 90, 0],
+					"reset": true
+				},
+				{
+					"name": "fungalShell",
+					"parent": "root",
+					"pivot": [0.6, 0, -1],
+					"rotation": [0, -72, 0]
+				},
+				{
+					"name": "fungalShellWaist",
+					"parent": "fungalShell",
+					"pivot": [0.6, 2, -1],
+					"rotation": [12, 0, 0]
+				},
+				{
+					"name": "fungalShellBody",
+					"parent": "fungalShellWaist",
+					"pivot": [0.6, 4, -1],
+					"cubes": [
+						{
+							"origin": [-3.4, 2, -3],
+							"size": [8, 12, 4],
+							"uv": {
+								"north": {
+									"uv": [4, 20],
+									"uv_size": [8, 12]
+								},
+								"east": {
+									"uv": [0, 20],
+									"uv_size": [4, 12]
+								},
+								"south": {
+									"uv": [16, 20],
+									"uv_size": [8, 12]
+								},
+								"west": {
+									"uv": [12, 20],
+									"uv_size": [4, 12]
+								},
+								"up": {
+									"uv": [4, 16],
+									"uv_size": [8, 4]
+								},
+								"down": {
+									"uv": [12, 20],
+									"uv_size": [8, -4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushrooms",
+					"parent": "fungalShellBody",
+					"pivot": [0.6, 2, -1],
+					"rotation": [-35, 69, -34]
+				},
+				{
+					"name": "bodyMushroom0",
+					"parent": "bodyMushrooms",
+					"pivot": [0.08515, 4.82239, 0.85837],
+					"cubes": [
+						{
+							"origin": [-10.425, 3.35, 1.775],
+							"size": [6, 7, 0],
+							"pivot": [-3.425, 12.35, -6.225],
+							"rotation": [0, 32.27781, 0],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [2.025, 7.25, -1.625],
+							"size": [5, 3, 0],
+							"pivot": [-3.425, 12.35, -6.225],
+							"rotation": [0, -57.5, 0],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom1",
+					"parent": "bodyMushrooms",
+					"pivot": [-3.35656, 8.85656, -0.27329],
+					"cubes": [
+						{
+							"origin": [-6.70583, 6.3, 2.47042],
+							"size": [4, 4, 0],
+							"pivot": [-1.7, 5.3, 2.5],
+							"rotation": [0.23932, -56.38015, 1.89781],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						},
+						{
+							"origin": [-3.27566, 8.3, 6.0747],
+							"size": [3, 2, 0],
+							"pivot": [-1.7, 5.4, 2.5],
+							"rotation": [179.84045, -33.84172, -177.81404],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom2",
+					"parent": "bodyMushrooms",
+					"pivot": [-0.65928, 7.7516, -2.09662],
+					"cubes": [
+						{
+							"origin": [-0.12566, 15.25, 1.0247],
+							"size": [3, 2, 0],
+							"pivot": [1.45, 12.35, -2.55],
+							"rotation": [0, -77.5, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-3.55583, 7.25, -2.57958],
+							"size": [4, 10, 0],
+							"pivot": [1.45, 12.25, -2.55],
+							"rotation": [0, 12.27781, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom3",
+					"parent": "bodyMushrooms",
+					"pivot": [2.54508, 4.93648, -3.75396],
+					"cubes": [
+						{
+							"origin": [12.2, 6.4, 9.5],
+							"size": [6, 3, 0],
+							"pivot": [6.75, 11.5, 4.9],
+							"rotation": [-177.91126, 42.44001, -165.23645],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [-0.25, 2.5, 12.9],
+							"size": [6, 7, 0],
+							"pivot": [6.75, 11.5, 4.9],
+							"rotation": [-177.56831, -47.18713, -171.10614],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellLeftArm",
+					"parent": "fungalShellBody",
+					"pivot": [5.8, 10.7, -1.6],
+					"rotation": [-60, -43, 30],
+					"cubes": [
+						{"origin": [4.8, 0.7, -3.1], "size": [3, 12, 3], "uv": [24, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "mushroom_arm_left",
+					"parent": "fungalShellLeftArm",
+					"pivot": [5.79855, 11.53177, -3.43122],
+					"rotation": [137.79106, 42.57803, 133.13169],
+					"cubes": [
+						{
+							"origin": [5.50994, 12.06805, -2.91178],
+							"size": [3, 2, 0],
+							"pivot": [7.0856, 9.16805, -6.48648],
+							"rotation": [0.40005, -19.25082, -2.79311],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [2.07977, 10.06805, -6.51606],
+							"size": [4, 4, 0],
+							"pivot": [7.0856, 9.06805, -6.48648],
+							"rotation": [1.13277, 70.52304, -1.59326],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftArm",
+					"parent": "fungalShellLeftArm",
+					"pivot": [5.3, 10.7, -1.35]
+				},
+				{
+					"name": "fungalShellRightArm",
+					"parent": "fungalShellBody",
+					"pivot": [-4.2, 10.8, -0.9],
+					"rotation": [-28, 17, -4],
+					"cubes": [
+						{"origin": [-6.2, 0.8, -2.4], "size": [3, 12, 3], "uv": [36, 16]}
+					]
+				},
+				{
+					"name": "mushrooms_arm_right",
+					"parent": "fungalShellRightArm",
+					"pivot": [-4.2, 10.8, -0.9],
+					"rotation": [24.79966, 53.87024, 20.45551]
+				},
+				{
+					"name": "mushroom_arm_right_0",
+					"parent": "mushrooms_arm_right",
+					"pivot": [-5.81927, 11.82962, -1.86196],
+					"cubes": [
+						{
+							"origin": [-10.63328, 11.06549, -0.89447],
+							"size": [4, 6, 0],
+							"pivot": [-5.62745, 13.06549, -0.86489],
+							"rotation": [0, -88.22219, 0],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						},
+						{
+							"origin": [-7.65311, 14.06549, 2.15981],
+							"size": [4, 3, 0],
+							"pivot": [-5.62745, 13.16549, -0.86489],
+							"rotation": [-180, -2, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "mushroom_arm_right_1",
+					"parent": "mushrooms_arm_right",
+					"pivot": [-1.41579, 2.95247, -3.80274],
+					"cubes": [
+						{
+							"origin": [-9.38181, 1.67324, -5.69228],
+							"size": [4, 4, 0],
+							"pivot": [-4.37598, 0.67324, -5.6627],
+							"rotation": [-172.03458, 24.76932, -176.38524],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						},
+						{
+							"origin": [-5.95164, 3.67324, -2.088],
+							"size": [3, 2, 0],
+							"pivot": [-4.37598, 0.77324, -5.6627],
+							"rotation": [-16.84891, 64.27125, -15.00064],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "rightArm",
+					"parent": "fungalShellRightArm",
+					"pivot": [-3.2, 10.8, -0.9]
+				},
+				{
+					"name": "fungalShellhead",
+					"parent": "fungalShellBody",
+					"pivot": [0, 13.7, -2],
+					"rotation": [24, 3.75, 17.5],
+					"cubes": [
+						{"origin": [-4, 13.7, -6], "size": [8, 8, 8], "uv": [24, 35]}
+					]
+				},
+				{
+					"name": "headMushrooms",
+					"parent": "fungalShellhead",
+					"pivot": [-1, 12, 0.4],
+					"rotation": [-53.39557, 43.26415, -64.41042]
+				},
+				{
+					"name": "headMushroom0",
+					"parent": "headMushrooms",
+					"pivot": [3.83424, 13.01728, -4.67708],
+					"cubes": [
+						{
+							"origin": [16.54038, 15.37483, 4.97897],
+							"size": [6, 3, 0],
+							"pivot": [11.09038, 20.47483, 0.37897],
+							"rotation": [179.64836, 12.49053, -178.50883],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [4.09038, 11.47483, 8.67897],
+							"size": [6, 7, 0],
+							"pivot": [11.09038, 19.27483, 0.37897],
+							"rotation": [-175.07542, -77.1952, 174.50384],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom1",
+					"parent": "headMushrooms",
+					"pivot": [-1.68487, 15.9272, -2.4603],
+					"cubes": [
+						{
+							"origin": [0.74038, 15.27483, 6.47897],
+							"size": [5, 3, 0],
+							"pivot": [7.74038, 20.27483, -1.52103],
+							"rotation": [-6.4896, -66.28467, 6.53782],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						},
+						{
+							"origin": [13.19038, 15.17483, 3.07897],
+							"size": [6, 3, 0],
+							"pivot": [7.74038, 20.27483, -1.52103],
+							"rotation": [-179.87852, -23.85658, -178.48526],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom2",
+					"parent": "headMushrooms",
+					"pivot": [-0.24923, 16.07483, -0.53591],
+					"cubes": [
+						{
+							"origin": [-0.23528, 20.52483, 2.95367],
+							"size": [3, 2, 0],
+							"pivot": [1.34038, 17.62483, -0.62103],
+							"rotation": [0, -87.5, 0],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-3.66545, 15.52483, -0.65061],
+							"size": [4, 7, 0],
+							"pivot": [1.34038, 17.52483, -0.62103],
+							"rotation": [0, 2.27781, 0],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom3",
+					"parent": "headMushrooms",
+					"pivot": [2.93193, 16.47483, 5.36917],
+					"cubes": [
+						{
+							"origin": [-2.01545, 15.97483, 2.79939],
+							"size": [4, 10, 0],
+							"pivot": [2.99038, 20.97483, 2.82897],
+							"rotation": [0, 89.77781, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						},
+						{
+							"origin": [1.41472, 23.97483, 6.40367],
+							"size": [3, 2, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom4",
+					"parent": "headMushrooms",
+					"pivot": [5.22092, 16.7928, 5.42555],
+					"cubes": [
+						{
+							"origin": [-8.75962, 15.27483, 17.67897],
+							"size": [6, 7, 0],
+							"pivot": [-1.75962, 24.27483, 9.67897],
+							"rotation": [178.02854, 43.05241, 178.38],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [3.69038, 19.17483, 14.27897],
+							"size": [6, 3, 0],
+							"pivot": [-1.75962, 24.27483, 9.67897],
+							"rotation": [-1.81616, 47.16974, -1.5099],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom5",
+					"parent": "headMushrooms",
+					"pivot": [8.76154, 16.17537, 4.00623],
+					"cubes": [
+						{
+							"origin": [5.46472, 23.67483, 5.05367],
+							"size": [3, 2, 0],
+							"pivot": [7.04038, 20.77483, 1.47897],
+							"rotation": [0, 37.5, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [2.03455, 15.67483, 1.44939],
+							"size": [4, 10, 0],
+							"pivot": [7.04038, 20.67483, 1.47897],
+							"rotation": [-180, 52.72219, 180],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom6",
+					"parent": "headMushrooms",
+					"pivot": [6.84251, 18.18008, 4.82615],
+					"cubes": [
+						{
+							"origin": [4.54757, 18.14348, 11.7988],
+							"size": [3, 2, 0],
+							"pivot": [6.12323, 15.24348, 8.2241],
+							"rotation": [-178.889, 8.29518, -177.19691],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [1.1174, 18.14348, 8.19452],
+							"size": [3, 2, 0],
+							"pivot": [6.12323, 15.14348, 8.2241],
+							"rotation": [-172.61876, -81.41097, 175.34342],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "fungalShellBody",
+					"pivot": [0.6, 13, -1]
+				},
+				{
+					"name": "fungalShellLeftLeg",
+					"parent": "fungalShell",
+					"pivot": [2.2, 1.35, -1],
+					"rotation": [-85.7, -23, -5],
+					"cubes": [
+						{"origin": [0.7, -10.65, -2.5], "size": [3, 12, 3], "uv": [0, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "leftLegMushroom",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [2.70781, -9.06045, -2.71111],
+					"rotation": [89.59633, 0.55143, 4.48307],
+					"cubes": [
+						{
+							"origin": [0.29287, -9.28235, -2.95267],
+							"size": [5, 3, 0],
+							"pivot": [2.82011, -7.76634, -2.65928],
+							"rotation": [178.08419, -30.99569, -174.6882],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						},
+						{
+							"origin": [0.11397, -9.26091, -2.68557],
+							"size": [6, 3, 0],
+							"pivot": [2.82011, -7.76634, -2.65928],
+							"rotation": [178.07165, 58.78212, -174.72522],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [2.2, 1.35, -1]
+				},
+				{
+					"name": "fungalShellRightLeg",
+					"parent": "fungalShell",
+					"pivot": [-1.57528, 1.35, -1.04476],
+					"rotation": [-85.1, 10.3, 13.4],
+					"cubes": [
+						{"origin": [-3.07528, -10.65, -2.54476], "size": [3, 12, 3], "uv": [12, 32]}
+					]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-1.57528, 1.35, -1.04476]
+				},
+				{
+					"name": "spores",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-17, -18.1, -0.4],
+							"size": [39, 37, 0],
+							"pivot": [2, -0.1, -0.2],
+							"rotation": [90, 0, 180],
+							"uv": {
+								"north": {
+									"uv": [89, 3],
+									"uv_size": [39, 37]
+								}
+							}
+						},
+						{
+							"origin": [6.7, 0, 14.6],
+							"size": [3, 2, 0],
+							"pivot": [0.25, 4.1, 10],
+							"rotation": [-179.5056, 31.50331, 179.17068],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-5.75, 0.1, 18],
+							"size": [3, 2, 0],
+							"pivot": [0.25, 4.1, 10],
+							"rotation": [-178.02684, -58.19372, 174.63068],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ground_mushroom_0",
+					"parent": "spores",
+					"pivot": [-8.31986, 0, -2.13084],
+					"rotation": [0, -32.5, 0],
+					"cubes": [
+						{
+							"origin": [-14.975, -0.8, -3.075],
+							"size": [4, 7, 0],
+							"pivot": [-8.975, 8.2, -11.075],
+							"rotation": [-1.4243, 31.84135, -1.05024],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						},
+						{
+							"origin": [-2.525, 4.2, -6.475],
+							"size": [3, 2, 0],
+							"pivot": [-8.975, 8.2, -11.075],
+							"rotation": [-2.73518, -57.89953, -0.05823],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ground_mushroom_1",
+					"parent": "spores",
+					"pivot": [12.02895, 0, -14.18365],
+					"rotation": [0, 41.25, 0],
+					"cubes": [
+						{
+							"origin": [12.27434, 1, -9.1753],
+							"size": [4, 3, 0],
+							"pivot": [14.3, 0.1, -12.2],
+							"rotation": [-180, -49, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						},
+						{
+							"origin": [9.29417, -2, -12.22958],
+							"size": [4, 6, 0],
+							"pivot": [14.3, 0, -12.2],
+							"rotation": [0, -40.75, 0],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ground_mushroom_2",
+					"parent": "spores",
+					"pivot": [-1.99605, 0, 6.06635],
+					"rotation": [0, -49.5, 0],
+					"cubes": [
+						{
+							"origin": [-4.73083, -2, 8.02042],
+							"size": [4, 6, 0],
+							"pivot": [0.275, 0, 8.05],
+							"rotation": [0, -40.72219, 0],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						},
+						{
+							"origin": [-1.75066, 1, 11.0747],
+							"size": [4, 3, 0],
+							"pivot": [0.275, 0.1, 8.05],
+							"rotation": [-180, -49.5, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "particles",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"locators": {
+						"fungal_shell_sitting": {
+							"offset": [0, 1, -2],
+							"rotation": [0, 0, 180]
+						}
+					}
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.fungal_shell_laying",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 7,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"rotation": [0, 90, 0]
+				},
+				{
+					"name": "fungalShell",
+					"parent": "root",
+					"pivot": [0, 0, 2],
+					"rotation": [-13.08155, -56.14442, 100.21239]
+				},
+				{
+					"name": "waist",
+					"parent": "fungalShell",
+					"pivot": [-1.63774, -2.54111, 4.04631],
+					"rotation": [15, 0, 0]
+				},
+				{
+					"name": "fungalShellBody",
+					"parent": "waist",
+					"pivot": [-1.63774, 0.45889, 4.04631],
+					"cubes": [
+						{
+							"origin": [-4.8689, -3.06545, 2.6991],
+							"size": [8, 12, 4],
+							"pivot": [-1.63774, 0.45889, 4.04631],
+							"rotation": [-15.48832, -13.77245, 2.10593],
+							"uv": {
+								"north": {
+									"uv": [4, 20],
+									"uv_size": [8, 12]
+								},
+								"east": {
+									"uv": [0, 20],
+									"uv_size": [4, 12]
+								},
+								"south": {
+									"uv": [16, 20],
+									"uv_size": [8, 12]
+								},
+								"west": {
+									"uv": [12, 20],
+									"uv_size": [4, 12]
+								},
+								"up": {
+									"uv": [4, 16],
+									"uv_size": [8, 4]
+								},
+								"down": {
+									"uv": [12, 20],
+									"uv_size": [8, -4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellhead",
+					"parent": "fungalShellBody",
+					"pivot": [-0.41038, 8.23088, 7.59877],
+					"rotation": [-54.9369, -8.7884, -3.9814],
+					"cubes": [
+						{"origin": [-4.45041, 8.57745, 3.59802], "size": [8, 8, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "mushrooms_head",
+					"parent": "fungalShellhead",
+					"pivot": [-1.51418, 15.91278, 8.11405],
+					"rotation": [-63.7596, 44.22757, -88.53913]
+				},
+				{
+					"name": "headMushroom0",
+					"parent": "mushrooms_head",
+					"pivot": [-2.73319, 14.82815, 12.74687],
+					"cubes": [
+						{
+							"origin": [-17.86038, 13.37815, 23.31223],
+							"size": [6, 7, 0],
+							"pivot": [-10.86038, 22.37815, 15.31223],
+							"rotation": [-180, 50.22219, 180],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [-5.41038, 17.27815, 19.91223],
+							"size": [5, 3, 0],
+							"pivot": [-10.86038, 22.37815, 15.31223],
+							"rotation": [0, 40, 0],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom1",
+					"parent": "mushrooms_head",
+					"pivot": [-4.0305, 18.32815, 6.70423],
+					"cubes": [
+						{
+							"origin": [-7.21621, 18.32815, 8.73265],
+							"size": [4, 10, 0],
+							"pivot": [-2.21038, 23.32815, 8.76223],
+							"rotation": [0, -50.22219, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						},
+						{
+							"origin": [-3.78604, 26.32815, 12.33693],
+							"size": [3, 2, 0],
+							"pivot": [-2.21038, 23.42815, 8.76223],
+							"rotation": [-180, -40, 180],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom2",
+					"parent": "mushrooms_head",
+					"pivot": [1.98549, 12.57815, 9.95566],
+					"cubes": [
+						{
+							"origin": [-1.73604, 20.07815, 14.98693],
+							"size": [3, 2, 0],
+							"pivot": [-0.16038, 17.17815, 11.41223],
+							"rotation": [-180, 52.5, 180],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-5.16621, 12.07815, 11.38265],
+							"size": [4, 10, 0],
+							"pivot": [-0.16038, 17.07815, 11.41223],
+							"rotation": [-180, -37.27781, 180],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom3",
+					"parent": "mushrooms_head",
+					"pivot": [-6.26882, 15.87815, 8.05243],
+					"cubes": [
+						{
+							"origin": [-11.21621, 15.37815, 4.73265],
+							"size": [4, 10, 0],
+							"pivot": [-6.21038, 20.37815, 4.76223],
+							"rotation": [0, 89.77781, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						},
+						{
+							"origin": [-7.78604, 23.37815, 8.33693],
+							"size": [3, 2, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom4",
+					"parent": "mushrooms_head",
+					"pivot": [-4.65266, 15.7145, 13.95189],
+					"cubes": [
+						{
+							"origin": [-9.43604, 14.62815, 19.78693],
+							"size": [3, 2, 0],
+							"pivot": [-7.86038, 11.72815, 16.21223],
+							"rotation": [177.54504, 60.72749, 175.55063],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-12.86621, 14.62815, 16.18265],
+							"size": [3, 2, 0],
+							"pivot": [-7.86038, 11.62815, 16.21223],
+							"rotation": [178.62754, -29.02091, 178.35833],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom5",
+					"parent": "mushrooms_head",
+					"pivot": [-3.5973, 14.5182, 4.10457],
+					"cubes": [
+						{
+							"origin": [4.38962, 16.82815, 16.61223],
+							"size": [6, 3, 0],
+							"pivot": [-1.06038, 21.92815, 12.01223],
+							"rotation": [-175.39787, 50.80873, -178.69152],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [-8.06038, 12.92815, 20.01223],
+							"size": [6, 7, 0],
+							"pivot": [-1.06038, 21.92815, 12.01223],
+							"rotation": [-176.6407, -38.67048, 172.97333],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom6",
+					"parent": "mushrooms_head",
+					"pivot": [-2.12615, 18.05763, 7.16968],
+					"cubes": [
+						{
+							"origin": [-9.26038, 16.07815, 23.61223],
+							"size": [6, 7, 0],
+							"pivot": [-2.26038, 25.07815, 15.61223],
+							"rotation": [179.55227, -19.43185, 178.74478],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [3.18962, 19.97815, 20.21223],
+							"size": [6, 3, 0],
+							"pivot": [-2.26038, 25.07815, 15.61223],
+							"rotation": [-177.84141, 70.29465, -176.95466],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushrooms",
+					"parent": "fungalShellBody",
+					"pivot": [-2.88627, -0.54686, 7.9343],
+					"rotation": [-55.86812, -8.60237, -96.7132]
+				},
+				{
+					"name": "bodyMushroom0",
+					"parent": "bodyMushrooms",
+					"pivot": [-0.9935, -3.70319, 11.89089],
+					"cubes": [
+						{
+							"origin": [-1.76916, 0.69681, 14.16559],
+							"size": [3, 2, 0],
+							"pivot": [-0.1935, -2.20319, 10.59089],
+							"rotation": [0, -27.5, 0],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-5.19933, -4.30319, 10.56131],
+							"size": [4, 7, 0],
+							"pivot": [-0.1935, -2.30319, 10.59089],
+							"rotation": [0, 62.27781, 0],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom1",
+					"parent": "bodyMushrooms",
+					"pivot": [-7.1435, -1.90319, 2.39089],
+					"cubes": [
+						{
+							"origin": [-10.21916, 0.09681, 4.96559],
+							"size": [3, 2, 0],
+							"pivot": [-8.6435, -2.80319, 1.39089],
+							"rotation": [-16.84891, 64.27125, -15.00064],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-13.64933, -1.90319, 1.36131],
+							"size": [4, 4, 0],
+							"pivot": [-8.6435, -2.90319, 1.39089],
+							"rotation": [-172.03458, 24.76932, -176.38524],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom2",
+					"parent": "bodyMushrooms",
+					"pivot": [1.7565, -3.25319, 12.39089],
+					"cubes": [
+						{
+							"origin": [0.61811, -1.4248, 15.73987],
+							"size": [3, 2, 0],
+							"pivot": [1.0565, -3.02819, 13.49089],
+							"rotation": [-2.78978, 40.67576, -3.47768],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-2.62014, -3.42469, 14.58884],
+							"size": [4, 4, 0],
+							"pivot": [1.0565, -3.02819, 13.49089],
+							"rotation": [-176.74387, 49.46712, -179.18264],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom3",
+					"parent": "bodyMushrooms",
+					"pivot": [1.0565, -1.80319, 5.09089],
+					"cubes": [
+						{
+							"origin": [1.7565, -3.50319, 17.39089],
+							"size": [6, 7, 0],
+							"pivot": [8.7565, 4.29681, 9.09089],
+							"rotation": [-175.07542, -77.1952, 174.50384],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [14.2065, 0.39681, 13.69089],
+							"size": [6, 3, 0],
+							"pivot": [8.7565, 5.49681, 9.09089],
+							"rotation": [179.64836, 12.49053, -178.50883],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom4",
+					"parent": "bodyMushrooms",
+					"pivot": [-6.66875, -3.20082, 10.32662],
+					"cubes": [
+						{
+							"origin": [-10.28725, -2.93833, 10.68626],
+							"size": [6, 3, 0],
+							"pivot": [-7.27664, -1.13863, 10.69453],
+							"rotation": [-179.87852, -23.85658, -178.48526],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [-9.24272, -2.96246, 10.40795],
+							"size": [5, 3, 0],
+							"pivot": [-6.76086, -1.16301, 10.40872],
+							"rotation": [-6.4896, -66.28467, 6.53782],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "fungalShellBody",
+					"pivot": [-1.27538, 7.48029, 6.77199],
+					"rotation": [-15.4883, -13.7724, 2.1059]
+				},
+				{
+					"name": "fungalShellLeftArm",
+					"parent": "fungalShell",
+					"pivot": [10.83382, 14.42577, 8.80406],
+					"rotation": [43.45808, 57.58951, -97.47401],
+					"cubes": [
+						{"origin": [8.82202, 14.29181, 8.25272], "size": [3, 12, 3], "uv": [24, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "mushroom_arm_left_1",
+					"parent": "fungalShellLeftArm",
+					"pivot": [7.58786, 18.91922, 9.82355],
+					"rotation": [-118.32895, -33.58916, 44.55112],
+					"cubes": [
+						{
+							"origin": [12.98684, 17.45404, 23.78889],
+							"size": [6, 3, 0],
+							"pivot": [7.53684, 22.55404, 19.18889],
+							"rotation": [179.63086, 60.63973, 179.3973],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [0.53684, 17.55404, 27.18889],
+							"size": [5, 3, 0],
+							"pivot": [7.53684, 22.55404, 19.18889],
+							"rotation": [178.96064, -29.12666, 177.64866],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellRightArm",
+					"parent": "fungalShell",
+					"pivot": [-9.00135, 16.32328, -4.03065],
+					"rotation": [-141.44715, -41.15584, -44.97976],
+					"cubes": [
+						{"origin": [-9.74818, 16.31533, -6.50185], "size": [3, 12, 3], "uv": [36, 16]}
+					]
+				},
+				{
+					"name": "mushroom_arm_right",
+					"parent": "fungalShellRightArm",
+					"pivot": [-9.3295, 26.12133, -6.46381],
+					"rotation": [70.19221, 4.83247, 62.49154],
+					"cubes": [
+						{
+							"origin": [-15.41615, 25.37133, -5.31103],
+							"size": [4, 6, 0],
+							"pivot": [-10.41032, 27.37133, -5.28145],
+							"rotation": [-180, -46.77781, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						},
+						{
+							"origin": [-12.43598, 28.37133, -2.25675],
+							"size": [4, 3, 0],
+							"pivot": [-10.41032, 27.47133, -5.28145],
+							"rotation": [-180, 43, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellLeftLeg",
+					"parent": "fungalShell",
+					"pivot": [1.23727, -4.13046, 4.87282],
+					"rotation": [-3.7076, -31.6036, 7.8804],
+					"cubes": [
+						{"origin": [-0.26273, -15.13046, 3.37282], "size": [3, 12, 3], "uv": [0, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [1.23727, -3.13046, 4.87282]
+				},
+				{
+					"name": "fungalShellRightLeg",
+					"parent": "fungalShell",
+					"pivot": [-3.81881, -3.78965, 2.12563],
+					"rotation": [-28.0278, 45.4939, 6.1713],
+					"cubes": [
+						{"origin": [-5.31881, -14.78965, 0.62563], "size": [3, 12, 3], "uv": [12, 32]}
+					]
+				},
+				{
+					"name": "rightLegMushroom",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-4.67363, -6.93294, 4.0254],
+					"rotation": [-13.83903, 38.46602, -95.87945],
+					"cubes": [
+						{
+							"origin": [-7.92409, -8.49131, 6.76286],
+							"size": [4, 4, 0],
+							"pivot": [-2.91826, -7.79131, 6.79244],
+							"rotation": [0.23932, -56.38015, 1.89781],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						},
+						{
+							"origin": [-4.42971, -6.49315, 10.42391],
+							"size": [3, 2, 0],
+							"pivot": [-2.91826, -7.69131, 6.79244],
+							"rotation": [179.84045, -33.84172, -177.81404],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-3.81881, -2.78965, 2.12563]
+				},
+				{
+					"name": "spores",
+					"parent": "root",
+					"pivot": [-13, 11, -22],
+					"cubes": [
+						{
+							"origin": [-20, -24.1, 0.6],
+							"size": [37, 43, 0],
+							"pivot": [-1, -0.1, 0.8],
+							"rotation": [0, -90, -90],
+							"uv": {
+								"north": {
+									"uv": [91, 40],
+									"uv_size": [37, 43]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ground_mushroom_0",
+					"parent": "spores",
+					"pivot": [2.00395, 0, -8.20865],
+					"rotation": [0, -49, 0],
+					"cubes": [
+						{
+							"origin": [-0.73083, -1, -6.25458],
+							"size": [4, 6, 0],
+							"pivot": [4.275, 1, -6.225],
+							"rotation": [0, -40.72219, 0],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						},
+						{
+							"origin": [2.24934, 2, -3.2003],
+							"size": [4, 3, 0],
+							"pivot": [4.275, 1.1, -6.225],
+							"rotation": [-180, -49.5, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ground_mushroom_1",
+					"parent": "spores",
+					"pivot": [-4.29486, 0, -6.13084],
+					"rotation": [0, -31.5, 0],
+					"cubes": [
+						{
+							"origin": [1.5, 4.2, -10.475],
+							"size": [3, 2, 0],
+							"pivot": [-4.95, 8.2, -15.075],
+							"rotation": [-2.73518, -57.89953, -0.05823],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-10.95, -0.8, -7.075],
+							"size": [4, 7, 0],
+							"pivot": [-4.95, 8.2, -15.075],
+							"rotation": [-1.4243, 31.84135, -1.05024],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ground_mushroom_2",
+					"parent": "spores",
+					"pivot": [-6.9784, 1.00479, 12.78565],
+					"rotation": [0.27232, -0.001, 0.41933],
+					"cubes": [
+						{
+							"origin": [-6.9784, 0.00479, 11.28565],
+							"size": [0, 2, 3],
+							"pivot": [-6.9784, 1.00479, 12.78565],
+							"rotation": [0, -90, 0],
+							"uv": {
+								"north": {
+									"uv": [0, 0],
+									"uv_size": [0, 2]
+								},
+								"east": {
+									"uv": [35, 0],
+									"uv_size": [3, 2]
+								},
+								"south": {
+									"uv": [0, 0],
+									"uv_size": [0, 2]
+								},
+								"west": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								},
+								"up": {
+									"uv": [0, 3],
+									"uv_size": [0, -3]
+								},
+								"down": {
+									"uv": [0, 3],
+									"uv_size": [0, -3]
+								}
+							}
+						},
+						{
+							"origin": [-6.9784, 0.00479, 11.28565],
+							"size": [0, 2, 3],
+							"uv": {
+								"north": {
+									"uv": [0, 0],
+									"uv_size": [0, 2]
+								},
+								"east": {
+									"uv": [37, 0],
+									"uv_size": [3, 2]
+								},
+								"south": {
+									"uv": [0, 0],
+									"uv_size": [0, 2]
+								},
+								"west": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								},
+								"up": {
+									"uv": [0, 3],
+									"uv_size": [0, -3]
+								},
+								"down": {
+									"uv": [0, 3],
+									"uv_size": [0, -3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ground_mushroom_3",
+					"parent": "spores",
+					"pivot": [5.1, 0, 10.05],
+					"rotation": [0, 45, 0],
+					"cubes": [
+						{
+							"origin": [5.07434, 1, 15.0747],
+							"size": [4, 3, 0],
+							"pivot": [7.1, 0.1, 12.05],
+							"rotation": [-180, -49.5, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						},
+						{
+							"origin": [2.09417, -2, 12.02042],
+							"size": [4, 6, 0],
+							"pivot": [7.1, 0, 12.05],
+							"rotation": [0, -40.72219, 0],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "particles",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"locators": {
+						"fungal_shell_laying": {
+							"offset": [5, 1, 3],
+							"rotation": [0, 0, 180]
+						}
+					}
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.fungal_shell_boots_laying",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"rotation": [0, 90, 0]
+				},
+				{
+					"name": "fungalShell",
+					"parent": "root",
+					"pivot": [-15, 1, -1],
+					"rotation": [-7.17507, -53.67575, 73.75698]
+				},
+				{
+					"name": "fungalShellhead",
+					"parent": "fungalShell",
+					"pivot": [-11.9259, 25.06889, -3.4691],
+					"rotation": [38.06173, 24.36591, 22.55809],
+					"cubes": [
+						{"origin": [-14.97684, 25.05885, -8.62732], "size": [8, 8, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "headMushrooms",
+					"parent": "fungalShellhead",
+					"pivot": [-14.56899, 30.507, -4.0038],
+					"rotation": [-21.73767, -12.63158, -93.75704]
+				},
+				{
+					"name": "headMushroom0",
+					"parent": "headMushrooms",
+					"pivot": [-12.31899, 29.707, -5.8038],
+					"cubes": [
+						{
+							"origin": [-19.31899, 28.207, 10.6962],
+							"size": [6, 7, 0],
+							"pivot": [-12.31899, 37.207, 2.6962],
+							"rotation": [-180, -22.27781, 180],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [-6.86899, 32.107, 7.2962],
+							"size": [5, 3, 0],
+							"pivot": [-12.31899, 37.207, 2.6962],
+							"rotation": [180, 67.5, 180],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom1",
+					"parent": "headMushrooms",
+					"pivot": [-17.83269, 32.057, 0.26212],
+					"cubes": [
+						{
+							"origin": [-20.79465, 36.607, 2.5709],
+							"size": [3, 2, 0],
+							"pivot": [-19.21899, 33.707, -1.0038],
+							"rotation": [0, 47.5, 0],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-24.22482, 31.607, -1.03338],
+							"size": [4, 7, 0],
+							"pivot": [-19.21899, 33.607, -1.0038],
+							"rotation": [-180, 42.72219, 180],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom2",
+					"parent": "headMushrooms",
+					"pivot": [-12.99082, 26.08681, -8.40647],
+					"cubes": [
+						{
+							"origin": [-17.69465, 26.007, -5.5291],
+							"size": [3, 2, 0],
+							"pivot": [-16.11899, 23.107, -9.1038],
+							"rotation": [21.92308, 68.62798, 21.43878],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-21.12482, 24.007, -9.13338],
+							"size": [4, 4, 0],
+							"pivot": [-16.11899, 23.007, -9.1038],
+							"rotation": [171.67581, 19.97913, 178.03133],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom3",
+					"parent": "headMushrooms",
+					"pivot": [-19.12423, 29.91824, -7.98625],
+					"cubes": [
+						{
+							"origin": [-9.86899, 30.557, 4.5962],
+							"size": [3, 2, 0],
+							"pivot": [-16.31899, 34.657, -0.0038],
+							"rotation": [170.35216, 40.94756, 172.48928],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-22.31899, 30.657, 7.9962],
+							"size": [3, 2, 0],
+							"pivot": [-16.31899, 34.657, -0.0038],
+							"rotation": [169.30633, -48.23314, -175.82879],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom4",
+					"parent": "headMushrooms",
+					"pivot": [-14.51563, 26.99944, 1.08043],
+					"cubes": [
+						{
+							"origin": [-29.56899, 25.557, 12.0462],
+							"size": [6, 7, 0],
+							"pivot": [-22.56899, 33.357, 3.7462],
+							"rotation": [177.9654, 52.73089, 177.99112],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [-17.11899, 28.257, 8.3462],
+							"size": [6, 3, 0],
+							"pivot": [-22.56899, 33.357, 3.7462],
+							"rotation": [-1.7913, 37.49118, -1.83498],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom5",
+					"parent": "headMushrooms",
+					"pivot": [-19.59885, 30.90204, -4.52173],
+					"cubes": [
+						{
+							"origin": [-7.31899, 31.257, 6.1962],
+							"size": [6, 3, 0],
+							"pivot": [-12.76899, 36.357, 1.5962],
+							"rotation": [174.2111, 16.38743, -177.03167],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [-19.76899, 31.357, 9.5962],
+							"size": [5, 3, 0],
+							"pivot": [-12.76899, 36.357, 1.5962],
+							"rotation": [165.2687, -72.95244, -163.64372],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom6",
+					"parent": "headMushrooms",
+					"pivot": [-11.81483, 24.74851, 1.13751],
+					"cubes": [
+						{
+							"origin": [-4.31899, 24.207, 14.8962],
+							"size": [6, 3, 0],
+							"pivot": [-9.76899, 29.307, 10.2962],
+							"rotation": [178.07165, 58.78212, -174.72522],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [-16.76899, 24.307, 18.2962],
+							"size": [5, 3, 0],
+							"pivot": [-9.76899, 29.307, 10.2962],
+							"rotation": [178.08419, -30.99569, -174.6882],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "fungalShell",
+					"pivot": [-13, 13, -3],
+					"rotation": [15, 0, 0]
+				},
+				{
+					"name": "fungalShellBody",
+					"parent": "waist",
+					"pivot": [-13, 13, -3],
+					"cubes": [
+						{
+							"origin": [-11.35, 12.48236, -2.56815],
+							"size": [8, 12, 4],
+							"pivot": [-10, 21.48236, -1.06815],
+							"rotation": [-172.32881, 7.17845, -177.72543],
+							"uv": {
+								"north": {
+									"uv": [4, 20],
+									"uv_size": [8, 12]
+								},
+								"east": {
+									"uv": [0, 20],
+									"uv_size": [4, 12]
+								},
+								"south": {
+									"uv": [16, 20],
+									"uv_size": [8, 12]
+								},
+								"west": {
+									"uv": [12, 20],
+									"uv_size": [4, 12]
+								},
+								"up": {
+									"uv": [4, 16],
+									"uv_size": [8, 4]
+								},
+								"down": {
+									"uv": [12, 20],
+									"uv_size": [8, -4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushrooms",
+					"parent": "fungalShellBody",
+					"pivot": [-15.18729, 16.24477, -3.10719],
+					"rotation": [-54.35119, 6.74285, -80.98286]
+				},
+				{
+					"name": "bodyMushroom0",
+					"parent": "bodyMushrooms",
+					"pivot": [-10.09947, 19.17354, -3.69996],
+					"cubes": [
+						{
+							"origin": [-13.2053, 18.57354, -2.62954],
+							"size": [4, 10, 0],
+							"pivot": [-8.19947, 23.57354, -2.59996],
+							"rotation": [0, -32.72219, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						},
+						{
+							"origin": [-9.77513, 26.57354, 0.97474],
+							"size": [3, 2, 0],
+							"pivot": [-8.19947, 23.67354, -2.59996],
+							"rotation": [-180, -57.5, 180],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom1",
+					"parent": "bodyMushrooms",
+					"pivot": [-15.69477, 17.82074, -3.10201],
+					"cubes": [
+						{
+							"origin": [-3.74477, 20.42074, -3.10201],
+							"size": [6, 3, 0],
+							"pivot": [-9.19477, 25.52074, -7.70201],
+							"rotation": [-174.63788, -52.47203, 177.39027],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [-16.19477, 16.52074, 0.29799],
+							"size": [6, 7, 0],
+							"pivot": [-9.19477, 25.52074, -7.70201],
+							"rotation": [-7.45617, -37.39725, 6.5415],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom2",
+					"parent": "bodyMushrooms",
+					"pivot": [-11.44477, 18.02074, -2.20201],
+					"cubes": [
+						{
+							"origin": [-24.94477, 16.52074, 0.29799],
+							"size": [6, 7, 0],
+							"pivot": [-17.94477, 25.52074, -7.70201],
+							"rotation": [24.72321, 69.70482, 27.0863],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [-12.49477, 20.42074, -3.10201],
+							"size": [6, 3, 0],
+							"pivot": [-17.94477, 25.52074, -7.70201],
+							"rotation": [7.5002, -17.84542, -0.99426],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "fungalShellBody",
+					"pivot": [-12.54895, 23.6295, -1.62832],
+					"rotation": [-172.3288, 7.1784, -177.7254]
+				},
+				{
+					"name": "fungalShellLeftArm",
+					"parent": "fungalShell",
+					"pivot": [-2.48255, 13.52676, 0.98504],
+					"rotation": [37.68296, -17.20142, -32.5417],
+					"cubes": [
+						{"origin": [-3.98255, 13.32676, 0.93504], "size": [3, 12, 3], "uv": [24, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "leftArmMushrooms",
+					"parent": "fungalShellLeftArm",
+					"pivot": [-2.22438, 16.47004, 5.517],
+					"rotation": [-88.96706, -2.82936, -60.07588]
+				},
+				{
+					"name": "leftArmMushroom0",
+					"parent": "leftArmMushrooms",
+					"pivot": [-0.02438, 13.97004, 2.767],
+					"cubes": [
+						{
+							"origin": [-1.15004, 15.47004, 6.5917],
+							"size": [4, 3, 0],
+							"pivot": [0.87562, 14.57004, 3.567],
+							"rotation": [-180, -49.5, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						},
+						{
+							"origin": [-4.13021, 12.47004, 3.53742],
+							"size": [4, 6, 0],
+							"pivot": [0.87562, 14.47004, 3.567],
+							"rotation": [0, -40.72219, 0],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftArmMushroom1",
+					"parent": "leftArmMushrooms",
+					"pivot": [-1.28283, 14.82004, 5.2572],
+					"cubes": [
+						{
+							"origin": [-3.26562, 14.82004, 5.97269],
+							"size": [4, 10, 0],
+							"pivot": [-1.26562, 19.82004, 5.97269],
+							"rotation": [0, 89.77781, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						},
+						{
+							"origin": [-2.80004, 22.82004, 6.5417],
+							"size": [3, 2, 0],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellRightArm",
+					"parent": "fungalShell",
+					"pivot": [-17.56061, 19.32471, -13.75529],
+					"rotation": [-61.35256, -7.00025, 15.67605],
+					"cubes": [
+						{"origin": [-19.917, 18.99282, -13.90321], "size": [3, 12, 3], "uv": [36, 16]}
+					]
+				},
+				{
+					"name": "rightArmMushrooms",
+					"parent": "fungalShellRightArm",
+					"pivot": [-19.96921, 28.54208, -12.63373],
+					"rotation": [-100.19657, 76.42927, -135.45599]
+				},
+				{
+					"name": "rightArmMushroom0",
+					"parent": "rightArmMushrooms",
+					"pivot": [-18.50662, 29.88664, -11.10377],
+					"cubes": [
+						{
+							"origin": [-7.44223, 34.33569, 0.22943],
+							"size": [3, 2, 0],
+							"pivot": [-13.89223, 38.33569, -4.37057],
+							"rotation": [177.24183, 40.39954, -179.95937],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-19.89223, 29.33569, 3.62943],
+							"size": [4, 7, 0],
+							"pivot": [-13.89223, 38.33569, -4.37057],
+							"rotation": [178.09105, -49.33758, -178.63072],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						},
+						{
+							"origin": [-20.12017, 30.1288, -13.58132],
+							"size": [3, 2, 0],
+							"pivot": [-18.49223, 30.08569, -13.57057],
+							"rotation": [-178.889, 8.29518, -177.19691],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-19.91162, 30.12893, -13.67117],
+							"size": [3, 2, 0],
+							"pivot": [-18.49223, 30.08569, -13.57057],
+							"rotation": [-172.61876, -81.41097, 175.34342],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "rightArmMushroom1",
+					"parent": "rightArmMushrooms",
+					"pivot": [-22.57888, 27.04225, -13.49397],
+					"cubes": [
+						{
+							"origin": [-29.39806, 25.98569, -10.85015],
+							"size": [4, 4, 0],
+							"pivot": [-24.39223, 24.98569, -10.82057],
+							"rotation": [-176.45916, -58.58958, 177.98374],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						},
+						{
+							"origin": [-25.96789, 27.98569, -7.24587],
+							"size": [3, 2, 0],
+							"pivot": [-24.39223, 25.08569, -10.82057],
+							"rotation": [-177.84525, 31.12161, -177.87917],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellLeftLeg",
+					"parent": "fungalShell",
+					"pivot": [-10.4798, 11.7054, -0.9945],
+					"cubes": [
+						{"origin": [-11.97977, 0.70536, -2.49447], "size": [3, 12, 3], "pivot": [-10.47977, 11.70536, -0.99447], "rotation": [25.7552, -2.4084, 0.2748], "uv": [0, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "leftBoot",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [-10.79833, 2.93914, 3.14225],
+					"cubes": [
+						{"origin": [-12.79833, 1.43914, 1.14225], "size": [4, 3, 4], "inflate": 0.525, "pivot": [-10.79833, 2.93914, 3.14225], "rotation": [21.2641, -5.3953, 12.7732], "uv": [56, 113]},
+						{"origin": [-12.79833, 1.43914, 1.14225], "size": [4, 3, 4], "inflate": 0.325, "pivot": [-10.79833, 2.93914, 3.14225], "rotation": [21.2641, -5.3953, 12.7732], "uv": [56, 106]}
+					]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [-10.4798, 12.6554, -1.4445],
+					"rotation": [25.7552, -2.4084, 0.2748]
+				},
+				{
+					"name": "fungalShellRightLeg",
+					"parent": "fungalShell",
+					"pivot": [-15.7769, 12.2674, -4.6711],
+					"rotation": [6.43848, 38.26257, 21.19],
+					"cubes": [
+						{"origin": [-17.27694, 1.26745, -6.17107], "size": [3, 12, 3], "pivot": [-15.77694, 12.26745, -4.67107], "rotation": [-15, 0, 0], "uv": [12, 32]}
+					]
+				},
+				{
+					"name": "rightBoot",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-16.33425, 2.36896, -7.53672],
+					"cubes": [
+						{"origin": [-18.33425, 0.86896, -9.53672], "size": [4, 3, 4], "inflate": 0.325, "pivot": [-16.33425, 2.36896, -7.53672], "rotation": [-20.6923, 13.0156, -1.2695], "uv": [56, 106], "mirror": true},
+						{"origin": [-18.33425, 0.86896, -9.53672], "size": [4, 3, 4], "inflate": 0.525, "pivot": [-16.33425, 2.36896, -7.53672], "rotation": [-20.6923, 13.0156, -1.2695], "uv": [56, 113], "mirror": true}
+					]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-15.7769, 13.2674, -4.4211],
+					"rotation": [-15, 0, 0]
+				},
+				{
+					"name": "spores",
+					"parent": "root",
+					"pivot": [-2, 0, 18],
+					"cubes": [
+						{
+							"origin": [-33, 4.9, 9.6],
+							"size": [39, 37, 0],
+							"pivot": [-15, 7.9, 1.8],
+							"rotation": [0, 90, 90],
+							"uv": {
+								"north": {
+									"uv": [89, 3],
+									"uv_size": [39, 37]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "groundMushrooms",
+					"parent": "spores",
+					"pivot": [-2, 0, 18]
+				},
+				{
+					"name": "groundMushroom0",
+					"parent": "groundMushrooms",
+					"pivot": [-4.9718, 0, -7.96453],
+					"cubes": [
+						{
+							"origin": [-9.90583, -2, -4.97958],
+							"size": [4, 6, 0],
+							"pivot": [-4.9, 0, -4.95],
+							"rotation": [0, -88.22219, 0],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 6]
+								}
+							}
+						},
+						{
+							"origin": [-6.92566, 1, -1.9253],
+							"size": [4, 3, 0],
+							"pivot": [-4.9, 0.1, -4.95],
+							"rotation": [-180, -2, 180],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "particles",
+					"parent": "root",
+					"pivot": [-2, 0, 18],
+					"locators": {
+						"boots_laying": {
+							"offset": [3, 0, 0],
+							"rotation": [0, 0, 180]
+						}
+					}
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.fungal_shell_leggings_wall",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 5.5,
+				"visible_bounds_offset": [0, 2.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "fungalShell",
+					"parent": "root",
+					"pivot": [0, 16.30653, 5.43161],
+					"rotation": [-22.5, 0, 0]
+				},
+				{
+					"name": "waist",
+					"parent": "fungalShell",
+					"pivot": [0, 11.53489, 6.57966],
+					"rotation": [15, 0, 0]
+				},
+				{
+					"name": "fungalShellBody",
+					"parent": "waist",
+					"pivot": [0, 22.03489, 7.57966],
+					"cubes": [
+						{
+							"origin": [-4, 11.53489, 5.07966],
+							"size": [8, 12, 4],
+							"uv": {
+								"north": {"uv": [4, 20], "uv_size": [8, 12]},
+								"east": {"uv": [0, 20], "uv_size": [4, 12]},
+								"south": {"uv": [16, 20], "uv_size": [8, 12]},
+								"west": {"uv": [12, 20], "uv_size": [4, 12]},
+								"up": {"uv": [4, 16], "uv_size": [8, 4]},
+								"down": {"uv": [12, 20], "uv_size": [8, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "pants",
+					"parent": "fungalShellBody",
+					"pivot": [0.01, 11.46267, 6.75562],
+					"cubes": [
+						{"origin": [-4.98, 10.96267, 4.00562], "size": [9.98, 5, 5.5], "uv": [72, 105]}
+					]
+				},
+				{
+					"name": "fungalShellhead",
+					"parent": "fungalShellBody",
+					"pivot": [0.75977, 25.62233, 6.83531],
+					"rotation": [42.1678, -7.968, -5.8253],
+					"cubes": [
+						{"origin": [-4.52657, 24.7283, 0.87854], "size": [8, 8, 8], "uv": [24, 35]}
+					]
+				},
+				{
+					"name": "headMushrooms",
+					"parent": "fungalShellhead",
+					"pivot": [-1.00106, 31.77375, 4.77709],
+					"rotation": [-35.42869, 10.97723, -3.57731]
+				},
+				{
+					"name": "headMushroom0",
+					"parent": "headMushrooms",
+					"pivot": [-2.33226, 33.17965, 5.44893],
+					"cubes": [
+						{
+							"origin": [-8.40258, 31.72965, 5.13591],
+							"size": [6, 7, 0],
+							"pivot": [-1.40258, 40.72965, -2.86409],
+							"rotation": [0, 4.77781, 0],
+							"uv": {
+								"north": {"uv": [45, 1], "uv_size": [6, 7]}
+							}
+						},
+						{
+							"origin": [4.04742, 35.62965, 1.73591],
+							"size": [5, 3, 0],
+							"pivot": [-1.40258, 40.72965, -2.86409],
+							"rotation": [0, -85, 0],
+							"uv": {
+								"north": {"uv": [45, 1], "uv_size": [5, 3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom1",
+					"parent": "headMushrooms",
+					"pivot": [-0.07111, 34.43945, 7.00102],
+					"cubes": [
+						{
+							"origin": [-1.59393, 38.93672, 8.78736],
+							"size": [3, 2, 0],
+							"pivot": [-0.01827, 36.03672, 5.21266],
+							"rotation": [19.38937, -6.13173, -6.8823],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [3, 2]}
+							}
+						},
+						{
+							"origin": [-5.0241, 33.93672, 5.18308],
+							"size": [4, 7, 0],
+							"pivot": [-0.01827, 35.93672, 5.21266],
+							"rotation": [71.49915, 69.63034, 65.62751],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [4, 7]}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom2",
+					"parent": "headMushrooms",
+					"pivot": [1.08714, 30.30983, 1.35611],
+					"cubes": [
+						{
+							"origin": [1.55607, 29.43672, 6.48736],
+							"size": [3, 2, 0],
+							"pivot": [3.13173, 26.53672, 2.91266],
+							"rotation": [177.0953, -36.01894, -178.42661],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [3, 2]}
+							}
+						},
+						{
+							"origin": [-1.8741, 29.43672, 2.88308],
+							"size": [3, 2, 0],
+							"pivot": [3.13173, 26.43672, 2.91266],
+							"rotation": [4.00834, -54.10158, -3.38449],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [3, 2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom3",
+					"parent": "headMushrooms",
+					"pivot": [-4.41906, 32.11702, 4.01345],
+					"cubes": [
+						{
+							"origin": [-6.24967, 32.84482, 5.06905],
+							"size": [3, 2, 0],
+							"pivot": [-5.01827, 31.93672, 4.61266],
+							"rotation": [147.62239, 44.87395, 146.86439],
+							"uv": {
+								"north": {"uv": [57, 4], "uv_size": [3, 2]}
+							}
+						},
+						{
+							"origin": [-6.93617, 30.84998, 4.91499],
+							"size": [4, 4, 0],
+							"pivot": [-5.01827, 31.93672, 4.61266],
+							"rotation": [151.80431, -36.56611, -171.32089],
+							"uv": {
+								"north": {"uv": [57, 4], "uv_size": [4, 4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom4",
+					"parent": "headMushrooms",
+					"pivot": [2.24565, 30.53768, 1.76383],
+					"cubes": [
+						{
+							"origin": [16.93173, 35.48672, 7.91266],
+							"size": [3, 2, 0],
+							"pivot": [10.48173, 39.48672, 3.31266],
+							"rotation": [177.21301, -4.60046, -179.96896],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [3, 2]}
+							}
+						},
+						{
+							"origin": [4.48173, 30.48672, 11.31266],
+							"size": [4, 7, 0],
+							"pivot": [10.48173, 39.48672, 3.31266],
+							"rotation": [10.70953, -85.56387, -11.61356],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [4, 7]}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom5",
+					"parent": "headMushrooms",
+					"pivot": [2.68622, 32.05896, 4.97116],
+					"cubes": [
+						{
+							"origin": [-4.96827, 32.03672, 21.21266],
+							"size": [3, 10, 0],
+							"pivot": [1.03173, 44.03672, 13.21266],
+							"rotation": [178.983, -9.34452, -179.09582],
+							"uv": {
+								"north": {"uv": [50, 10], "uv_size": [3, 10]}
+							}
+						},
+						{
+							"origin": [7.48173, 40.03672, 17.81266],
+							"size": [3, 2, 0],
+							"pivot": [1.03173, 44.03672, 13.21266],
+							"rotation": [177.39842, 80.39949, -179.81448],
+							"uv": {
+								"north": {"uv": [50, 10], "uv_size": [3, 2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom6",
+					"parent": "headMushrooms",
+					"pivot": [3.03149, 28.41686, 10.73117],
+					"cubes": [
+						{
+							"origin": [9.94742, 31.37965, 23.08591],
+							"size": [6, 3, 0],
+							"pivot": [4.49742, 36.47965, 18.48591],
+							"rotation": [173.79106, 64.87581, -179.61816],
+							"uv": {
+								"north": {"uv": [39, 1], "uv_size": [6, 3]}
+							}
+						},
+						{
+							"origin": [-2.50258, 27.47965, 26.48591],
+							"size": [6, 7, 0],
+							"pivot": [4.49742, 36.47965, 18.48591],
+							"rotation": [176.0875, -24.82609, -174.86581],
+							"uv": {
+								"north": {"uv": [39, 1], "uv_size": [6, 7]}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom7",
+					"parent": "headMushrooms",
+					"pivot": [2.30061, 32.09372, 4.70411],
+					"cubes": [
+						{
+							"origin": [9.76557, 34.79099, 16.81689],
+							"size": [6, 3, 0],
+							"pivot": [4.31557, 39.89099, 12.21689],
+							"rotation": [173.79106, 64.87581, -179.61816],
+							"uv": {
+								"north": {"uv": [39, 1], "uv_size": [6, 3]}
+							}
+						},
+						{
+							"origin": [-2.68443, 30.89099, 20.21689],
+							"size": [6, 7, 0],
+							"pivot": [4.31557, 39.89099, 12.21689],
+							"rotation": [176.0875, -24.82609, -174.86581],
+							"uv": {
+								"north": {"uv": [39, 1], "uv_size": [6, 7]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushrooms",
+					"parent": "fungalShellBody",
+					"pivot": [0, 15.46377, 5.74443],
+					"rotation": [4, 0, 0]
+				},
+				{
+					"name": "bodyMushroom0",
+					"parent": "bodyMushrooms",
+					"pivot": [1.8, 16.11458, 5.27974],
+					"cubes": [
+						{
+							"origin": [1.8, 14.11458, 17.70474],
+							"size": [6, 7, 0],
+							"pivot": [8.8, 23.11458, 9.70474],
+							"rotation": [-180, -72.27781, 180],
+							"uv": {
+								"north": {"uv": [45, 1], "uv_size": [6, 7]}
+							}
+						},
+						{
+							"origin": [14.25, 18.01458, 14.30474],
+							"size": [5, 3, 0],
+							"pivot": [8.8, 23.11458, 9.70474],
+							"rotation": [-180, 17.5, 180],
+							"uv": {
+								"north": {"uv": [45, 1], "uv_size": [5, 3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom1",
+					"parent": "bodyMushrooms",
+					"pivot": [-3.725, 15.06458, 5.05474],
+					"cubes": [
+						{
+							"origin": [-6.35583, 14.61458, 4.17516],
+							"size": [4, 4, 0],
+							"pivot": [-1.35, 13.61458, 4.20474],
+							"rotation": [2.02608, 11.10347, 1.07069],
+							"uv": {
+								"north": {"uv": [57, 4], "uv_size": [4, 4]}
+							}
+						},
+						{
+							"origin": [-2.92566, 16.61458, 7.77944],
+							"size": [3, 2, 0],
+							"pivot": [-1.35, 13.71458, 4.20474],
+							"rotation": [10.01841, -78.49673, -9.14079],
+							"uv": {
+								"north": {"uv": [57, 4], "uv_size": [3, 2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom2",
+					"parent": "bodyMushrooms",
+					"pivot": [3.88924, 15.94447, 5.48194],
+					"cubes": [
+						{
+							"origin": [3.07561, 15.602, 4.29064],
+							"size": [3, 2, 0],
+							"pivot": [4.57561, 16.602, 4.29064],
+							"rotation": [-173.55423, 15.0462, -174.27371],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [3, 2]}
+							}
+						},
+						{
+							"origin": [3.15288, 15.58695, 4.27324],
+							"size": [3, 2, 0],
+							"pivot": [4.65288, 16.58695, 4.27324],
+							"rotation": [-153.87722, -72.64683, 156.61919],
+							"uv": {
+								"north": {"uv": [61, 1], "uv_size": [3, 2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellLeftLeg",
+					"parent": "fungalShellBody",
+					"pivot": [2.61575, 10.61769, 7.01715],
+					"rotation": [-2.2932, -1.34511, -7.36128],
+					"cubes": [
+						{"origin": [1.11575, -0.38231, 5.51715], "size": [3, 12, 3], "uv": [12, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "leftLegPants",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [2.48704, 10.793, 6.59316],
+					"cubes": [
+						{"origin": [-0.01296, 2.443, 3.94316], "size": [5, 8.7, 5.3], "uv": [74, 92]}
+					]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [2.61575, 11.61769, 7.01715]
+				},
+				{
+					"name": "fungalShellRightLeg",
+					"parent": "fungalShellBody",
+					"pivot": [-2.72923, 10.70165, 7.10228],
+					"rotation": [-2.02939, 3.98375, 14.37561],
+					"cubes": [
+						{"origin": [-4.22923, -0.29835, 5.60228], "size": [3, 12, 3], "uv": [0, 32]}
+					]
+				},
+				{
+					"name": "rightLegPants",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-2.605, 10.00618, 6.86095],
+					"cubes": [
+						{"origin": [-5.105, 2.65618, 4.21095], "size": [5, 8.7, 5.3], "uv": [74, 79], "mirror": true}
+					]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-2.72923, 11.70165, 7.10228]
+				},
+				{
+					"name": "body",
+					"parent": "fungalShellBody",
+					"pivot": [0, 22.53489, 7.07966]
+				},
+				{
+					"name": "fungalShellLeftArm",
+					"parent": "fungalShell",
+					"pivot": [13.48979, 23.73318, 4.33632],
+					"rotation": [6.38483, 28.11389, -96.96362],
+					"cubes": [
+						{"origin": [7.27868, 24.39004, 2.81137], "size": [3, 12, 3], "pivot": [8.77868, 30.39004, 4.31137], "rotation": [0, 0, 55], "uv": [24, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "leftArmMushrooms",
+					"parent": "fungalShellLeftArm",
+					"pivot": [15.07312, 26.59204, 3.0105],
+					"rotation": [-5.65364, 3.68566, 63.26312]
+				},
+				{
+					"name": "leftArmMushroom0",
+					"parent": "leftArmMushrooms",
+					"pivot": [15.07309, 26.31709, 3.5855],
+					"rotation": [-1.56176, 7.99044, 35.02299],
+					"cubes": [
+						{
+							"origin": [26.6654, 26.70896, 13.96941],
+							"size": [6, 3, 0],
+							"pivot": [21.2154, 31.80896, 9.36941],
+							"rotation": [174.2111, 16.38743, 177.96833],
+							"uv": {
+								"north": {"uv": [45, 1], "uv_size": [6, 3]}
+							}
+						},
+						{
+							"origin": [14.2154, 26.80896, 17.36941],
+							"size": [5, 3, 0],
+							"pivot": [21.2154, 31.80896, 9.36941],
+							"rotation": [165.2687, -72.95244, -168.64372],
+							"uv": {
+								"north": {"uv": [45, 1], "uv_size": [5, 3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellRightArm",
+					"parent": "fungalShell",
+					"pivot": [-11.66173, 25.94312, 3.54299],
+					"rotation": [0.24643, -29.47461, 121.66142],
+					"cubes": [
+						{"origin": [-8.55664, 25.09221, 1.28671], "size": [3, 12, 3], "pivot": [-7.05664, 31.09221, 2.78671], "rotation": [0.32652, 2.4786, -52.49294], "uv": [36, 16]}
+					]
+				},
+				{
+					"name": "particles",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"locators": {
+						"fungal_shell_leggings_wall": {
+							"offset": [0, 20, 5],
+							"rotation": [0, 90, 180]
+						}
+					}
+				},
+				{
+					"name": "spores",
+					"parent": "root",
+					"pivot": [0.5, 20, 7.8],
+					"cubes": [
+						{
+							"origin": [-19, 0, 7.8],
+							"size": [39, 40, 0],
+							"uv": {
+								"north": {"uv": [89, 0], "uv_size": [39, 40]}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.fungal_shell_chest_sitting",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "fungalShell",
+					"parent": "root",
+					"pivot": [-2, 6, 6]
+				},
+				{
+					"name": "waist",
+					"parent": "fungalShell",
+					"pivot": [0, 2.7421, 2.8019]
+				},
+				{
+					"name": "fungalShellBody",
+					"parent": "waist",
+					"pivot": [0, 2.7421, 2.8019],
+					"cubes": [
+						{
+							"origin": [-4, 2.27033, 0.36826],
+							"size": [8, 12, 4],
+							"pivot": [0, 0.5282, -0.4336],
+							"rotation": [-10, 0, 0],
+							"uv": {
+								"north": {
+									"uv": [4, 20],
+									"uv_size": [8, 12]
+								},
+								"east": {
+									"uv": [0, 20],
+									"uv_size": [4, 12]
+								},
+								"south": {
+									"uv": [16, 20],
+									"uv_size": [8, 12]
+								},
+								"west": {
+									"uv": [12, 20],
+									"uv_size": [4, 12]
+								},
+								"up": {
+									"uv": [4, 16],
+									"uv_size": [8, 4]
+								},
+								"down": {
+									"uv": [12, 20],
+									"uv_size": [8, -4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellhead",
+					"parent": "fungalShellBody",
+					"pivot": [0.02205, 13.93579, 4.35888],
+					"rotation": [-10.1537, -9.721, 7.4796],
+					"cubes": [
+						{"origin": [-3.97795, 13.93579, 0.35888], "size": [8, 8, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "headMushrooms",
+					"parent": "fungalShellhead",
+					"pivot": [-1.1431, 19.05885, 1.219],
+					"rotation": [8.79588, 10.75847, -5.81282]
+				},
+				{
+					"name": "headMushroom0",
+					"parent": "headMushrooms",
+					"pivot": [-4.26353, 19.50885, 2.01977],
+					"cubes": [
+						{
+							"origin": [-4.3431, 18.05885, 4.619],
+							"size": [6, 7, 0],
+							"pivot": [2.6569, 27.05885, -3.381],
+							"rotation": [0, -32.72219, 0],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [8.1069, 21.95885, 1.219],
+							"size": [5, 3, 0],
+							"pivot": [2.6569, 27.05885, -3.381],
+							"rotation": [-180, -57.5, 180],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom1",
+					"parent": "headMushrooms",
+					"pivot": [2.90184, 15.65885, 0.49097],
+					"cubes": [
+						{
+							"origin": [-0.41876, 22.65885, 5.2437],
+							"size": [3, 2, 0],
+							"pivot": [1.1569, 19.75885, 2.669],
+							"rotation": [-180, 37.5, 180],
+							"uv": {
+								"north": {
+									"uv": [50, 10],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-3.84893, 14.65885, 2.63942],
+							"size": [4, 10, 0],
+							"pivot": [1.1569, 16.65885, 2.669],
+							"rotation": [180, -52.27781, 180],
+							"uv": {
+								"north": {
+									"uv": [49, 10],
+									"uv_size": [4, 10]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom2",
+					"parent": "headMushrooms",
+					"pivot": [3.99557, 15.39171, 2.25216],
+					"cubes": [
+						{
+							"origin": [1.58124, 16.10885, 3.8437],
+							"size": [3, 2, 0],
+							"pivot": [3.1569, 13.20885, 0.269],
+							"rotation": [-0.43736, 26.93457, 6.6797],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-1.84893, 14.10885, 0.23942],
+							"size": [4, 4, 0],
+							"pivot": [3.1569, 13.10885, 0.269],
+							"rotation": [-179.13267, 63.2843, -172.34744],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "headMushroom3",
+					"parent": "headMushrooms",
+					"pivot": [3.3569, 14.55885, 1.319],
+					"cubes": [
+						{
+							"origin": [12.3069, 18.55885, 14.019],
+							"size": [3, 2, 0],
+							"pivot": [5.8569, 22.55885, 9.419],
+							"rotation": [177.25641, 52.89953, -179.94871],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-0.1431, 13.55885, 17.419],
+							"size": [4, 7, 0],
+							"pivot": [5.8569, 22.55885, 9.419],
+							"rotation": [178.46133, -36.84046, -178.88518],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellLeftArm",
+					"parent": "fungalShellBody",
+					"pivot": [5.37899, 12.24492, 3.68972],
+					"rotation": [5.6285, -4.915, -7.1146],
+					"cubes": [
+						{"origin": [3.87899, 0.24492, 2.18972], "size": [3, 12, 3], "uv": [24, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "jacketLeftArm",
+					"parent": "fungalShellLeftArm",
+					"pivot": [5.0094, 12.3392, 4.66433],
+					"rotation": [-9.3546, 2.0336, -3.8667],
+					"cubes": [
+						{"origin": [2.97606, 0.00586, 2.63933], "size": [4, 3, 4], "inflate": 0.26, "uv": [56, 92]},
+						{"origin": [2.87606, 3.00586, 2.03933], "size": [4.3, 9, 5.35], "inflate": 0.26, "uv": [56, 78]},
+						{"origin": [2.97606, -0.49414, 2.43933], "size": [4.1, 3, 4.4], "inflate": 0.29, "uv": [56, 99]}
+					]
+				},
+				{
+					"name": "leftArmMushrooms",
+					"parent": "jacketLeftArm",
+					"pivot": [6.73216, 13.4065, 0.41896],
+					"rotation": [-0.1834, 6.4984, 6.49598]
+				},
+				{
+					"name": "leftArmMushroom0",
+					"parent": "leftArmMushrooms",
+					"pivot": [6.75573, 12.58968, 0.66707],
+					"cubes": [
+						{
+							"origin": [4.2565, 11.7565, 7.84366],
+							"size": [3, 2, 0],
+							"pivot": [5.83216, 8.8565, 4.26896],
+							"rotation": [178.05648, 10.33422, -176.89353],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [0.82633, 11.7565, 4.23938],
+							"size": [3, 2, 0],
+							"pivot": [5.83216, 8.7565, 4.26896],
+							"rotation": [169.67859, -79.26804, -166.40009],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellRightArm",
+					"parent": "fungalShellBody",
+					"pivot": [-3.83799, 12.49594, 3.70564],
+					"rotation": [2.0274, -2.0676, 34.8912],
+					"cubes": [
+						{"origin": [-5.33799, -1.50406, 2.20564], "size": [3, 12, 3], "uv": [36, 16]}
+					]
+				},
+				{
+					"name": "jacketRightArm",
+					"parent": "fungalShellRightArm",
+					"pivot": [-4.09917, 9.59361, 4.75264],
+					"rotation": [-11.47718, 6.89844, -4.33527],
+					"cubes": [
+						{"origin": [-6.24917, 1.09361, 2.07764], "size": [4.3, 9, 5.35], "inflate": 0.26, "uv": [56, 78], "mirror": true}
+					]
+				},
+				{
+					"name": "jacketBody",
+					"parent": "fungalShellBody",
+					"pivot": [-0.22602, 7.81681, 4.13679],
+					"cubes": [
+						{"origin": [-5.50123, 8.98134, -3.43413], "size": [2, 6, 8.98], "pivot": [0, -10.17727, 0.55587], "rotation": [-9.6885, -4.7098, -3.7505], "uv": [36, 79]},
+						{"origin": [-4.58024, 3.50877, -2.44413], "size": [9.98, 2, 7], "inflate": 0.3, "pivot": [0, -10.17727, 0.55587], "rotation": [-9.8823, -4.2849, -1.2793], "uv": [0, 110]},
+						{"origin": [-4.58024, -0.19123, -2.44413], "size": [9.98, 6, 7], "pivot": [0, -10.17727, 0.55587], "rotation": [-9.8823, -4.2849, -1.2793], "uv": [0, 97]},
+						{"origin": [-4.58024, 5.80877, -3.44413], "size": [9.98, 9, 9], "pivot": [0, -10.17727, 0.55587], "rotation": [-9.8823, -4.2849, -1.2793], "uv": [0, 79]},
+						{"origin": [4.29998, 9.01622, -3.43413], "size": [2, 6, 8.98], "pivot": [0, -10.17727, 0.55587], "rotation": [-10.0574, -3.852, 1.1892], "uv": [36, 79], "mirror": true},
+						{"origin": [-4, 1.44996, 0.08968], "size": [8, 12, 4], "inflate": 0.526, "pivot": [0, -1.59789, 3.45313], "rotation": [-10, 0, 0], "uv": [1, 112]}
+					]
+				},
+				{
+					"name": "bodyMushrooms",
+					"parent": "jacketBody",
+					"pivot": [0, 12.7421, 2.8019]
+				},
+				{
+					"name": "bodyMushroom0",
+					"parent": "bodyMushrooms",
+					"pivot": [-3.54612, 15.20656, -0.43083],
+					"cubes": [
+						{
+							"origin": [-5.35583, 12.65, -0.92958],
+							"size": [4, 4, 0],
+							"pivot": [-0.35, 11.65, -0.9],
+							"rotation": [2.02608, 11.10347, 1.07069],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						},
+						{
+							"origin": [-1.92566, 14.65, 2.6747],
+							"size": [3, 2, 0],
+							"pivot": [-0.35, 11.75, -0.9],
+							"rotation": [10.01841, -78.49673, -9.14079],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom1",
+					"parent": "bodyMushrooms",
+					"pivot": [5.47709, 14.97917, -0.24627],
+					"cubes": [
+						{
+							"origin": [5, 13.45, 10.8],
+							"size": [3, 2, 0],
+							"pivot": [-1.45, 17.55, 6.2],
+							"rotation": [-11.38138, 71.3427, -12.00983],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-7.45, 13.55, 14.2],
+							"size": [3, 2, 0],
+							"pivot": [-1.45, 17.55, 6.2],
+							"rotation": [-178.70783, 18.61487, 178.0037],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom2",
+					"parent": "bodyMushrooms",
+					"pivot": [-5.52301, 14.463, 5.61913],
+					"cubes": [
+						{
+							"origin": [-2.7, 14.85, 12.8],
+							"size": [4, 3, 0],
+							"pivot": [3.3, 19.85, 4.8],
+							"rotation": [-17.04346, -53.18595, 12.67103],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						},
+						{
+							"origin": [8.35, 14.45, 9.3],
+							"size": [4, 3, 0],
+							"pivot": [2.9, 19.55, 5.2],
+							"rotation": [-168.30039, -35.55632, 173.93691],
+							"uv": {
+								"north": {
+									"uv": [51, 2],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "fungalShellBody",
+					"pivot": [0, 12.5421, 4.4019],
+					"rotation": [-10, 0, 0]
+				},
+				{
+					"name": "fungalShellLeftLeg",
+					"parent": "fungalShell",
+					"pivot": [2.48635, 0.87549, 2.90906],
+					"rotation": [-92.5845, -7.3854, 1.3096],
+					"cubes": [
+						{"origin": [0.98635, -11.12451, 1.40906], "size": [3, 12, 3], "uv": [0, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "leftLegMushrooms",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [-0.54206, -1.96563, -0.25246],
+					"rotation": [93.96802, -0.56531, 6.47548]
+				},
+				{
+					"name": "leftLegMushroom0",
+					"parent": "leftLegMushrooms",
+					"pivot": [3.50794, -4.06563, -1.32746],
+					"cubes": [
+						{
+							"origin": [8.45794, -1.06563, 11.39754],
+							"size": [6, 3, 0],
+							"pivot": [3.00794, 4.03437, 6.79754],
+							"rotation": [174.16919, 77.37527, -179.25823],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [-3.99206, -4.96563, 14.79754],
+							"size": [6, 7, 0],
+							"pivot": [3.00794, 4.03437, 6.79754],
+							"rotation": [177.22372, -12.37232, -175.23037],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftLegMushroom1",
+					"parent": "leftLegMushrooms",
+					"pivot": [2.37698, -3.50175, -2.94539],
+					"cubes": [
+						{
+							"origin": [14.00794, -2.66563, 7.69754],
+							"size": [6, 3, 0],
+							"pivot": [8.55794, 2.43437, 3.09754],
+							"rotation": [174.2111, 16.38743, 177.96833],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [1.55794, -2.56563, 11.09754],
+							"size": [5, 3, 0],
+							"pivot": [8.55794, 2.43437, 3.09754],
+							"rotation": [165.2687, -72.95244, -168.64372],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [2.48635, 0.87549, 2.90906]
+				},
+				{
+					"name": "fungalShellRightLeg",
+					"parent": "fungalShell",
+					"pivot": [-2.53604, 0.82704, 3.13214],
+					"rotation": [-92.3057, 4.833, 4.073],
+					"cubes": [
+						{"origin": [-4.03604, -11.17296, 1.63214], "size": [3, 12, 3], "uv": [0, 32]}
+					]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-2.53604, 0.82704, 3.13214]
+				},
+				{
+					"name": "particles",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"locators": {
+						"fungal_shell_chest_sitting": {
+							"offset": [0, 1, 0],
+							"rotation": [180, 0, 0]
+						}
+					}
+				},
+				{
+					"name": "spores",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-19, 0, 7.8],
+							"size": [36, 29, 0],
+							"uv": {
+								"north": {
+									"uv": [53, 11],
+									"uv_size": [36, 29]
+								}
+							}
+						},
+						{
+							"origin": [-13, 0, -21.45],
+							"size": [24, 29, 0],
+							"pivot": [-2, 0, -21.25],
+							"rotation": [-90, 0, 0],
+							"uv": {
+								"north": {
+									"uv": [59, 40],
+									"uv_size": [24, 29]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "groundItems",
+					"parent": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "oxygenTanks",
+					"parent": "groundItems",
+					"pivot": [11.7453, -0.073, -0.10693],
+					"rotation": [-161.1842, 36.1324, -177.6175],
+					"cubes": [
+						{"origin": [7.7453, -0.123, 0.01807], "size": [8, 12, 4], "uv": [32, 94]},
+						{"origin": [7.7453, -0.023, -0.13193], "size": [8, 12, 4], "inflate": 0.3, "uv": [32, 110]}
+					]
+				},
+				{
+					"name": "droppedGlove",
+					"parent": "groundItems",
+					"pivot": [-6.16153, 0.09545, 1.06967],
+					"rotation": [12.0865, -16.858, 137.5854],
+					"cubes": [
+						{"origin": [-9.23653, -3.65455, -1.13033], "size": [4.1, 3, 4.4], "inflate": 0.29, "uv": [56, 99], "mirror": true},
+						{"origin": [-9.13653, -3.15455, -0.93033], "size": [4, 3, 4], "inflate": 0.26, "uv": [56, 92], "mirror": true}
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.fungal_shell_helmet_wall",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 4.5,
+				"visible_bounds_offset": [0, 1.75, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "fungalShell",
+					"parent": "root",
+					"pivot": [0, 26, 0]
+				},
+				{
+					"name": "waist",
+					"parent": "fungalShell",
+					"pivot": [0, 21.1566, 6.18947],
+					"rotation": [15, 0, 0]
+				},
+				{
+					"name": "fungalShellBody",
+					"parent": "waist",
+					"pivot": [0, 21.08845, 6.20711],
+					"cubes": [
+						{
+							"origin": [-4, 20.08845, 4.20711],
+							"size": [8, 12, 4],
+							"uv": {
+								"north": {
+									"uv": [4, 20],
+									"uv_size": [8, 12]
+								},
+								"east": {
+									"uv": [0, 20],
+									"uv_size": [4, 12]
+								},
+								"south": {
+									"uv": [16, 20],
+									"uv_size": [8, 12]
+								},
+								"west": {
+									"uv": [12, 20],
+									"uv_size": [4, 12]
+								},
+								"up": {
+									"uv": [4, 16],
+									"uv_size": [8, 4]
+								},
+								"down": {
+									"uv": [12, 20],
+									"uv_size": [8, -4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellhead",
+					"parent": "fungalShellBody",
+					"pivot": [0.02182, 32.34313, 6.2302],
+					"rotation": [20, 0, 20],
+					"cubes": [
+						{"origin": [-3.97818, 32.34313, 2.2302], "size": [8, 8, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "helmet",
+					"parent": "fungalShellhead",
+					"pivot": [0.29778, 32.76566, 5.74716],
+					"cubes": [
+						{"origin": [-4.20222, 32.31566, 1.28466], "size": [9, 9, 9.05], "uv": [0, 61]},
+						{"origin": [-3.70222, 32.71566, 1.43466], "size": [8, 8, 8.5], "inflate": 0.75, "uv": [36, 61]}
+					]
+				},
+				{
+					"name": "breather",
+					"parent": "helmet",
+					"pivot": [0.34778, 33.31067, 1.17382],
+					"rotation": [7.5, 0, 0],
+					"cubes": [
+						{"origin": [-1.65222, 31.04298, -0.56977], "size": [4, 4, 3], "inflate": -0.2, "uv": [27, 79]}
+					]
+				},
+				{
+					"name": "bodyMushrooms",
+					"parent": "fungalShellBody",
+					"pivot": [0, 22.18799, 5.20508],
+					"rotation": [-16, 0, 0]
+				},
+				{
+					"name": "bodyMushroom0",
+					"parent": "bodyMushrooms",
+					"pivot": [3.69049, 21.97521, 4.34225],
+					"cubes": [
+						{
+							"origin": [15.45, 24.93799, 13.55508],
+							"size": [6, 3, 0],
+							"pivot": [10, 30.03799, 8.95508],
+							"rotation": [173.54814, 32.37615, -179.80804],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [3, 21.03799, 16.95508],
+							"size": [6, 7, 0],
+							"pivot": [10, 30.03799, 8.95508],
+							"rotation": [171.00638, -57.11903, -171.3961],
+							"uv": {
+								"north": {
+									"uv": [39, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "bodyMushroom1",
+					"parent": "bodyMushrooms",
+					"pivot": [2.11904, 22.90187, 3.83714],
+					"cubes": [
+						{
+							"origin": [14.55, 22.08799, 12.05508],
+							"size": [6, 3, 0],
+							"pivot": [9.1, 27.18799, 7.45508],
+							"rotation": [174.2111, 16.38743, 177.96833],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 3]
+								}
+							}
+						},
+						{
+							"origin": [2.1, 22.18799, 15.45508],
+							"size": [5, 3, 0],
+							"pivot": [9.1, 27.18799, 7.45508],
+							"rotation": [165.2687, -72.95244, -168.64372],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellRightArm",
+					"parent": "fungalShellBody",
+					"pivot": [-4.46732, 31.17879, 5.87268],
+					"rotation": [16.5459, -3.2816, 50.906],
+					"cubes": [
+						{"origin": [-5.96732, 19.17879, 4.37268], "size": [3, 12, 3], "uv": [36, 16]}
+					]
+				},
+				{
+					"name": "rightArmMushrooms",
+					"parent": "fungalShellRightArm",
+					"pivot": [-5.01695, 29.70094, 5.20288],
+					"rotation": [-26.768, -13.71717, -49.84048]
+				},
+				{
+					"name": "rightArmMushroom0",
+					"parent": "rightArmMushrooms",
+					"pivot": [-6.01695, 30.20094, 5.20288],
+					"cubes": [
+						{
+							"origin": [-6.01695, 28.70094, 9.20288],
+							"size": [6, 7, 0],
+							"pivot": [0.98305, 37.70094, 1.20288],
+							"rotation": [0, -45.22219, 0],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [6, 7]
+								}
+							}
+						},
+						{
+							"origin": [6.43305, 32.60094, 5.80288],
+							"size": [5, 3, 0],
+							"pivot": [0.98305, 37.70094, 1.20288],
+							"rotation": [0, -135, 0],
+							"uv": {
+								"north": {
+									"uv": [45, 1],
+									"uv_size": [5, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "rightArmMushroom1",
+					"parent": "rightArmMushrooms",
+					"pivot": [-5.25303, 31.20189, 4.65404],
+					"cubes": [
+						{
+							"origin": [9.43305, 35.65094, 10.80288],
+							"size": [3, 2, 0],
+							"pivot": [2.98305, 39.65094, 6.20288],
+							"rotation": [177.21301, -4.60046, -179.96896],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [-3.01695, 30.65094, 14.20288],
+							"size": [4, 7, 0],
+							"pivot": [2.98305, 39.65094, 6.20288],
+							"rotation": [10.70953, -85.56387, -11.61356],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "fungalShellBody",
+					"pivot": [0, 31.08845, 6.20711]
+				},
+				{
+					"name": "fungalShellLeftArm",
+					"parent": "fungalShell",
+					"pivot": [11.33509, 22.06226, 7.78276],
+					"rotation": [24.82493, 7.99862, -34.26888],
+					"cubes": [
+						{"origin": [9.99393, 21.86607, 6.87211], "size": [3, 12, 3], "uv": [24, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "leftArmMushrooms",
+					"parent": "fungalShellLeftArm",
+					"pivot": [14.58248, 28.95578, 8.24372],
+					"rotation": [-26.61745, 8.41865, 32.1321]
+				},
+				{
+					"name": "leftArmMushroom0",
+					"parent": "leftArmMushrooms",
+					"pivot": [13.73179, 27.80578, 8.61901],
+					"cubes": [
+						{
+							"origin": [11.10682, 32.05578, 13.76842],
+							"size": [3, 2, 0],
+							"pivot": [12.68248, 29.15578, 10.19372],
+							"rotation": [-180, 37.5, 180],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [7.67665, 27.05578, 10.16414],
+							"size": [4, 7, 0],
+							"pivot": [12.68248, 29.05578, 10.19372],
+							"rotation": [180, -52.27781, 180],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [4, 7]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftArmMushroom1",
+					"parent": "leftArmMushrooms",
+					"pivot": [14.09895, 27.62417, 7.18963],
+					"cubes": [
+						{
+							"origin": [10.95682, 28.95578, 13.86842],
+							"size": [3, 2, 0],
+							"pivot": [12.53248, 26.05578, 10.29372],
+							"rotation": [157.96193, 14.17416, -171.20323],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [7.52665, 28.95578, 10.26414],
+							"size": [3, 2, 0],
+							"pivot": [12.53248, 25.95578, 10.29372],
+							"rotation": [124.32004, -63.86501, -112.79217],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftArmMushroom2",
+					"parent": "leftArmMushrooms",
+					"pivot": [12.36038, 29.64307, 5.96073],
+					"cubes": [
+						{
+							"origin": [7.95682, 29.95578, 9.11842],
+							"size": [3, 2, 0],
+							"pivot": [9.53248, 27.05578, 5.54372],
+							"rotation": [38.03279, 76.31681, 34.95283],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [4.52665, 27.95578, 5.51414],
+							"size": [4, 4, 0],
+							"pivot": [9.53248, 26.95578, 5.54372],
+							"rotation": [171.46289, 10.958, 176.08323],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "fungalShellLeftLeg",
+					"parent": "fungalShell",
+					"pivot": [3.58635, 8.63568, 7.78137],
+					"rotation": [12.45744, 0.65182, -7.47178],
+					"cubes": [
+						{"origin": [2.51239, 8.23707, 7.51783], "size": [3, 12, 3], "uv": [0, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "leftLegMushrooms",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [6.03028, 19.34688, 7.28054],
+					"rotation": [-14.52098, -1.66192, 9.49187]
+				},
+				{
+					"name": "leftLegMushroom0",
+					"parent": "leftLegMushrooms",
+					"pivot": [6.02356, 19.2786, 7.2981],
+					"cubes": [
+						{
+							"origin": [16.28028, 18.54688, 20.13054],
+							"size": [3, 2, 0],
+							"pivot": [9.83028, 22.64688, 15.53054],
+							"rotation": [170.35216, 40.94756, -172.51072],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						},
+						{
+							"origin": [3.83028, 18.64688, 23.53054],
+							"size": [3, 2, 0],
+							"pivot": [9.83028, 22.64688, 15.53054],
+							"rotation": [169.30633, -48.23314, -160.82879],
+							"uv": {
+								"north": {
+									"uv": [61, 1],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "fungalShellLeftLeg",
+					"pivot": [3.98635, 20.33568, 9.13137]
+				},
+				{
+					"name": "fungalShellRightLeg",
+					"parent": "fungalShell",
+					"pivot": [-5.10155, 8.53483, 7.76315],
+					"rotation": [12.5, 0, 15],
+					"cubes": [
+						{"origin": [-7.0765, 8.53743, 7.61811], "size": [3, 12, 3], "uv": [0, 32]}
+					]
+				},
+				{
+					"name": "rightLegMushrooms",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-7.9302, 15.98623, 6.58495],
+					"rotation": [-13.04552, -3.15578, -15.54219]
+				},
+				{
+					"name": "rightLegMushroom0",
+					"parent": "rightLegMushrooms",
+					"pivot": [-7.47632, 16.19279, 7.15412],
+					"cubes": [
+						{
+							"origin": [-9.28603, 13.63623, 6.65537],
+							"size": [4, 4, 0],
+							"pivot": [-4.2802, 12.63623, 6.68495],
+							"rotation": [2.02608, 11.10347, 1.07069],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [4, 4]
+								}
+							}
+						},
+						{
+							"origin": [-5.85586, 15.63623, 10.25965],
+							"size": [3, 2, 0],
+							"pivot": [-4.2802, 12.73623, 6.68495],
+							"rotation": [10.01841, -78.49673, -9.14079],
+							"uv": {
+								"north": {
+									"uv": [57, 4],
+									"uv_size": [3, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "fungalShellRightLeg",
+					"pivot": [-5.60155, 20.53483, 9.08815]
+				},
+				{
+					"name": "spores",
+					"parent": "root",
+					"pivot": [-0.5, 20, 7.8],
+					"cubes": [
+						{
+							"origin": [-20, 0, 7.8],
+							"size": [39, 40, 0],
+							"uv": {
+								"north": {
+									"uv": [89, 0],
+									"uv_size": [39, 40]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "particles",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"locators": {
+						"fungal_shell_helmet_wall": {
+							"offset": [-1, 22, 5],
+							"rotation": [0, 90, -180]
+						}
+					}
+				}
+			]
+		}
+	]
+}

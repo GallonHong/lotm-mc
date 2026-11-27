@@ -63,6 +63,7 @@ BEHAVIOR_PACKS = [
     ("extraction_bp", os.path.join(BASE_DIR, "apocalypse_extraction_addon", "extraction_bp")),
     ("daily_events_bp", os.path.join(BASE_DIR, "daily_world_events_addon", "daily_events_bp")),
     ("liufenjie_scene_bp", os.path.join(BASE_DIR, "liufenjie_scene_addon", "liufenjie_scene_bp")),
+    ("backrooms_bp", os.path.join(BASE_DIR, "backrooms_addon", "backrooms_bp")),
 ]
 
 RESOURCE_PACKS = [
@@ -76,6 +77,7 @@ RESOURCE_PACKS = [
     ("extraction_rp", os.path.join(BASE_DIR, "apocalypse_extraction_addon", "extraction_rp")),
     ("daily_events_rp", os.path.join(BASE_DIR, "daily_world_events_addon", "daily_events_rp")),
     ("natural_disasters_rp", os.path.join(BASE_DIR, "natural_disasters_standalone_addon", "standalone_disasters_rp")),
+    ("backrooms_rp", os.path.join(BASE_DIR, "backrooms_addon", "backrooms_rp")),
     ("test_guns_rp", os.path.join(BASE_DIR, "test_guns_2d_addon", "test_guns_rp")),
 ]
 

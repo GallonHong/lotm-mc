@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.hockey.goals": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            { "blue": "query.property('vol_arcade:goal_blue')" },
+            { "red": "query.property('vol_arcade:goal_red')" }
+          ]
+        },
+        "blue": {
+          "animations": ["blue_goal"],
+          "transitions": [{ "idle": "!query.property('vol_arcade:goal_blue')" }]
+        },
+        "red": {
+          "animations": ["red_goal"],
+          "transitions": [{ "idle": "!query.property('vol_arcade:goal_red')" }]
+        }
+      }
+    }
+  }
+}

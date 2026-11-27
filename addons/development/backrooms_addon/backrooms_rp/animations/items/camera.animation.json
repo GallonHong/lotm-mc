@@ -1,0 +1,114 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xp_backrooms.camera.hold.tp": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": [62.5, 0, 0],
+					"position": [2.25, 20, -1],
+					"scale": 0.75
+				},
+				"flash": {
+					"position": [0, 0, 1],
+					"scale": 0.01
+				}
+			}
+		},
+		"animation.xp_backrooms.camera.hold.fp": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"rightItem": {
+					"rotation": [85.07352, 60.26251, -52.17845],
+					"position": [5, 21, 4]
+				},
+				"flash": {
+					"position": [0, 0, 1],
+					"scale": 0.01
+				}
+			}
+		},
+		"animation.xp_backrooms.camera.take_picture.fp": {
+			"animation_length": 0.625,
+			"bones": {
+				"flash": {
+					"position": {
+						"0.4167": [0, 0, 0],
+						"0.4583": [0, 0, -4],
+						"0.5": [0, 0, -4],
+						"0.5833": [0, 0, 0]
+					},
+					"scale": {
+						"0.4167": [1, 1, 1],
+						"0.4583": [100, 100, 100],
+						"0.5": [100, 100, 100],
+						"0.5833": [1, 1, 1]
+					}
+				}
+			}
+		},
+		"animation.xp_backrooms.camera.take_picture.tp": {
+			"animation_length": 1,
+			"bones": {
+				"camera": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": {
+							"pre": [25, 0, 0],
+							"post": [25, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2083": {
+							"post": [25, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.75": {
+							"post": [25, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.875": {
+							"post": [25, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.125": {
+							"pre": [0, -2, 1],
+							"post": [0, -2, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"0.2083": {
+							"post": [0, -2, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"0.75": {
+							"post": [0, -2, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"0.875": {
+							"post": [0, -2, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": [0, 0, 0]
+					}
+				},
+				"flash": {
+					"position": {
+						"0.4167": [0, 0, 0],
+						"0.4583": [0, 0, -4],
+						"0.5": [0, 0, -4],
+						"0.5833": [0, 0, 0]
+					},
+					"scale": {
+						"0.4167": [1, 1, 1],
+						"0.4583": [100, 100, 100],
+						"0.5": [100, 100, 100],
+						"0.5833": [1, 1, 1]
+					}
+				}
+			}
+		}
+	}
+}

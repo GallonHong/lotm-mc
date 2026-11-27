@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.vol_arcade.core.ghost": {
+      "geometry": "Array.geos[q.property('vol_arcade:ghost_geo')]",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Array.tex[q.property('vol_arcade:ghost_geo')]"],
+      "arrays": {
+        "textures": {
+          "Array.tex": [
+            "Texture.default",
+            "Texture.screen",
+            "Texture.pad",
+            "Texture.rack",
+            "Texture.pin_deck",
+            "Texture.iron",
+            "Texture.copper",
+            "Texture.glass"
+          ]
+        },
+        "geometries": {
+          "Array.geos": [
+            "geometry.default",
+            "geometry.screen",
+            "geometry.pad",
+            "geometry.rack",
+            "geometry.pin_deck",
+            "geometry.iron",
+            "geometry.copper",
+            "geometry.glass"
+          ]
+        }
+      },
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "q.property('vol_arcade:ghost_state') ? 1.0 : 0.35",
+        "g": "q.property('vol_arcade:ghost_state') ? 0.3 : 0.55",
+        "b": "q.property('vol_arcade:ghost_state') ? 0.3 : 1.0",
+        "a": 0.6
+      }
+    }
+  }
+}

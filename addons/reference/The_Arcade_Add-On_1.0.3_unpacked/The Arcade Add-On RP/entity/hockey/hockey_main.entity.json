@@ -1,0 +1,19 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:hockey_main",
+      "geometry": { "default": "geometry.vol_arcade.hockey.main" },
+      "textures": { "default": "textures/volcano/arcade/entity/hockey/hockey_main" },
+      "materials": { "default": "entity_alphatest" },
+      "render_controllers": ["controller.render.default"],
+      "animations": {
+        "score": "animation.vol_arcade.hockey.score",
+        "blue_goal": "animation.vol_arcade.hockey.blue_goal",
+        "red_goal": "animation.vol_arcade.hockey.red_goal",
+        "goals": "controller.animation.vol_arcade.hockey.goals"
+      },
+      "scripts": { "animate": ["score", "goals"] }
+    }
+  }
+}

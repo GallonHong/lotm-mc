@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:bloop_projectile",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/bosses/the_bloop/bloop_projectile"
+            },
+            "animations": {
+                "fly": "animation.mythicus_blp.bloop_projectile.fly"
+            },
+            "scripts": {
+                "animate": [
+                    "fly"
+                ]
+            },
+            "particle_effects": {
+                "trail": "mythicus_blp:bloop_projectile_trail"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.bloop_projectile"
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ]
+        }
+    }
+}

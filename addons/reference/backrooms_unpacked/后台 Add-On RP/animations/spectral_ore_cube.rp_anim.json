@@ -1,0 +1,181 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.spectral_ore_cube.bits_face": {
+			"loop": true,
+			"bones": {
+				"bit": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit12": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit2": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit3": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit4": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit5": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit6": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit7": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit8": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit9": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit10": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"bit11": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0]
+				},
+				"body": {
+					"rotation": ["query.camera_rotation(0)", "query.camera_rotation(1)", 0],
+					"position": [0, "-1+math.sin(q.anim_time*300)*0.3", 0],
+					"scale": "2+math.sin(q.anim_time*300)*0.1"
+				}
+			}
+		},
+		"animation.spectral_ore_cube.random_bits": {
+			"loop": true,
+			"bones": {
+				"bit": {
+					"position": ["math.random(-8,8)", -1, 8],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit2": {
+					"position": [-7.5, -1, "-0.25+math.random(-8.25,8.25)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit3": {
+					"position": [-7.5, "-9+math.random(-8,8)", -8],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit4": {
+					"position": [8.5, "-9+math.random(-8,8)", -8],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit5": {
+					"position": [8.5, -1, "-0.25+math.random(-8.25,8.25)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit6": {
+					"position": ["0.5+math.random(-7,7)", "-9+math.random(-7,7)", "0+math.random(-7,7)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit7": {
+					"position": [8.5, "-9+math.random(-8,8)", 8],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit8": {
+					"position": ["0.5+math.random(-8,8)", -1, -8],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit9": {
+					"position": [-7.5, -17, "-0.25+math.random(-8.25,8.25)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit10": {
+					"position": [8.5, -17, "-0.25+math.random(-8.25,8.25)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit11": {
+					"position": ["0.5+math.random(-8.25,8.25)", -17, 8],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit12": {
+					"position": ["0.5+math.random(-8,8)", -17, -8],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit13": {
+					"position": [-7.5, "-9+math.random(-8,8)", 8],
+					"scale": "1+math.sin(q.anim_time*540)*0.15"
+				}
+			}
+		},
+		"animation.spectral_ore_cube.pulse": {
+			"loop": true,
+			"bones": {
+				"pulse": {
+					"position": [0, 5, 0],
+					"scale": ["1+q.anim_time*45", "1.5+q.anim_time*45", "1+q.anim_time*45"]
+				},
+				"pulse2": {
+					"position": [0, 5, 0],
+					"scale": ["1+q.anim_time*40", "1.5+q.anim_time*40", "1+q.anim_time*40"]
+				},
+				"pulse3": {
+					"position": [0, 5, 0],
+					"scale": ["1+q.anim_time*35", "1.5+q.anim_time*35", "1+q.anim_time*35"]
+				},
+				"pulse4": {
+					"position": [0, 5, 0],
+					"scale": ["1+q.anim_time*30", "1.5+q.anim_time*30", "1+q.anim_time*30"]
+				},
+				"pulse5": {
+					"position": [0, 5, 0],
+					"scale": ["1+q.anim_time*25", "1.5+q.anim_time*25", "1+q.anim_time*25"]
+				}
+			}
+		},
+		"animation.spectral_entity_locator.random_bits": {
+			"loop": true,
+			"bones": {
+				"bit": {
+					"position": ["math.random(-8,8)", "math.random(-20,20)", "math.random(-8,8)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit2": {
+					"position": ["math.random(-8,8)", "math.random(-20,20)", "math.random(-8,8)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit3": {
+					"position": ["math.random(-8,8)", "math.random(-20,20)", "math.random(-8,8)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit4": {
+					"position": ["math.random(-8,8)", "math.random(-8,8)", "math.random(-8,8)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit5": {
+					"position": ["math.random(-12,12)", "math.random(-12,12)", "math.random(-12,12)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit6": {
+					"position": ["math.random(-12,12)", "math.random(-12,12)", "math.random(-12,12)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit7": {
+					"position": ["math.random(-12,12)", "math.random(-12,12)", "math.random(-12,12)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit8": {
+					"position": ["math.random(-12,12)", "math.random(-12,12)", "math.random(-12,12)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit9": {
+					"position": ["math.random(-12,12)", "math.random(-12,12)", "math.random(-12,12)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"bit10": {
+					"position": ["math.random(-12,12)", "math.random(-12,12)", "math.random(-12,12)"],
+					"scale": "01+math.sin(q.anim_time*540)*0.15"
+				},
+				"root": {
+					"position": [0, -8, 0]
+				}
+			}
+		}
+	}
+}

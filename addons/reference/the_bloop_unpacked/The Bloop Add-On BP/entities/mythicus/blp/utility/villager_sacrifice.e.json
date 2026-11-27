@@ -1,0 +1,55 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "mythicus_blp:villager_sacrifice",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "component_groups": {
+            "mythicus_blp:instant_despawn": {
+                "minecraft:instant_despawn": {
+                    "remove_child_entities": false
+                }
+            }
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_gravity": false,
+                "has_collision": false
+            },
+            "minecraft:breathable": {
+                "breathes_air": true,
+                "breathes_water": false,
+                "total_supply": 15,
+                "suffocate_time": 0
+            },
+            "minecraft:persistent": {},
+            "minecraft:timer": {
+                "time": 30,
+                "looping": true,
+                "time_down_event": {
+                    "event": "mythicus_blp:despawn",
+                    "target": "self"
+                }
+            },
+            "minecraft:transient": {},
+            "minecraft:type_family": {
+              "family": [
+                "inanimate",
+                "mythicus",
+                "mythicus_blp"
+              ]
+            }
+        },
+        "events": {
+            "mythicus_blp:despawn": {
+                "add": {
+                    "component_groups": [
+                        "mythicus_blp:instant_despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

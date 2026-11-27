@@ -1,0 +1,72 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "mythicus_blp:submarine",
+            "materials": {
+                "default": "entity_alphatest",
+                "additive": "entity_beam_additive"
+            },
+            "textures": {
+                "default": "textures/mythicus/blp/entity/vehicles/deep_sea_submarine"
+            },
+            "geometry": {
+                "default": "geometry.mythicus_blp.deep_sea_submarine"
+            },
+            "animations": {
+                "controller": "controller.animation.mythicus_blp.submarine",
+                "sfx_controller": "controller.animation.mythicus_blp.submarine.sfx",
+                "wheel": "animation.mythicus_blp.deep_sea_submarine.wheel",
+                "moving": "animation.mythicus_blp.deep_sea_submarine.move",
+                "move_start_sfx": "animation.mythicus_bl.deep_sea_submarine.start_sfx",
+                "move_end_sfx": "animation.mythicus_bl.deep_sea_submarine.end_sfx",
+                "move_loop_sfx": "animation.mythicus_bl.deep_sea_submarine.loop_sfx",
+                "light_aim": "animation.mythicus_blp.deep_sea_submarine.light_aim"
+            },
+            "render_controllers": [
+                "controller.render.mythicus_blp.submarine",
+                { "controller.render.mythicus_blp.submarine_lights": "query.has_rider" }
+            ],
+            "particle_effects": {
+                "bubbles": "mythicus_blp:sub_bubbles"
+            },
+            "sound_effects": {
+                "sub_loop": "mythicus_blp:submarine.loop",
+                "sub_init": "mythicus_blp:submarine.init",
+                "sub_end": "mythicus_blp:submarine.end"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.body_y_rotation = 0;",
+                    "v.speed = 0;",
+                    "v.vertical_speed = 0;",
+                    "v.v_moving = 0;",
+                    "v.yaw_speed = 0;",
+                    "v.wheel_rotation = 0;",
+                    "v.light_yaw = 0;",
+                    "v.light_pitch = 0;"
+                ],
+                "pre_animation": [
+                    "v.body_y_rotation = query.body_y_rotation;",
+                    "v.speed = query.property('mythicus_blp:speed');",
+                    "v.vertical_speed = query.vertical_speed;",
+                    "v.v_moving = (math.abs(v.vertical_speed) > 1) ? 1.0 : (v.v_moving * 0.85);",
+                    "v.yaw_speed = query.yaw_speed;",
+                    "v.wheel_rotation = math.abs(v.yaw_speed) > 0 ? v.wheel_rotation + (v.yaw_speed * 0.033) : v.wheel_rotation;",
+                    "v.wheel_rotation = math.abs(v.yaw_speed) == 0 ? math.abs(v.wheel_rotation <= 1) ? 0.5 : v.wheel_rotation/3 : v.wheel_rotation;",
+                    "v.light_yaw = query.property('mythicus_blp:light_yaw');",
+                    "v.light_pitch = query.property('mythicus_blp:light_pitch');"
+                ],
+                "animate": [
+                    "controller",
+                    "sfx_controller",
+                    "wheel",
+                    "light_aim"
+                ]
+            },
+            "spawn_egg": {
+                "texture": "mythicus_blp:egg_ds_submarine"
+            }
+        }
+    }
+}

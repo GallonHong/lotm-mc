@@ -1,0 +1,206 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.mythicus_blp.anglerfish.flop": {
+            "loop": true,
+            "bones": {
+                "root": {
+                    "rotation": [0, 0, "v.ZRot"],
+                    "position": [0, "(math.abs(math.cos(q.anim_time * 675)) * 1.5 - 3) * v.smooth_flop", 0]
+                },
+                "body": {
+                    "rotation": ["math.cos(q.anim_time * 1350) * 8", 0, "math.cos(q.anim_time * 1350 - 45) * 10"]
+                },
+                "body_2": {
+                    "rotation": ["math.cos(q.anim_time * 1350 - 30) * 12", 0, 0]
+                },
+                "tail": {
+                    "rotation": [0, "math.cos(q.anim_time * 1350 - 60) * 25", 0]
+                },
+                "fin_left": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 1350) * 20 + 15"]
+                },
+                "fin_right": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 1350) * -20 - 15"]
+                },
+                "jaw": {
+                    "rotation": ["math.cos(q.anim_time * 1350 - 20) * 8 + 4", 0, 0]
+                }
+            }
+        },
+        "animation.mythicus_blp.deep_sea_salmon.flop": {
+            "loop": true,
+            "bones": {
+                "root": {
+                    "rotation": [0, 0, "v.ZRot"],
+                    "position": [0, "(math.abs(math.cos(q.anim_time * 675)) * 1.5 - 3) * v.smooth_flop", 0]
+                },
+                "body": {
+                    "rotation": ["math.cos(q.anim_time * 1350) * 10", 0, 0]
+                },
+                "body_back": {
+                    "rotation": ["math.cos(q.anim_time * 1350 - 45) * 14", 0, "math.cos(q.anim_time * 1350 - 30) * 8"]
+                },
+                "tailfin": {
+                    "rotation": [0, "math.cos(q.anim_time * 1350 - 60) * 22", 0]
+                },
+                "tailfin_2": {
+                    "rotation": [0, "math.cos(q.anim_time * 1350 - 75) * 28", 0]
+                },
+                "leftFin": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 1350) * 18 + 12"]
+                },
+                "rightFin": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 1350) * -18 - 12"]
+                },
+                "dorsal_front": {
+                    "rotation": ["math.cos(q.anim_time * 1350 - 20) * 10", 0, 0]
+                },
+                "dorsal_back": {
+                    "rotation": ["math.cos(q.anim_time * 1350 - 40) * 12", 0, 0]
+                }
+            }
+        },
+        "animation.mythicus_blp.deep_sea_pufferfish.flop": {
+            "loop": true,
+            "bones": {
+                "root": {
+                    "rotation": [0, 0, "v.ZRot"],
+                    "position": [0, "(math.abs(math.cos(q.anim_time * 675)) * 1.5 - 3) * v.smooth_flop", 0]
+                },
+                "body": {
+                    "rotation": ["math.cos(q.anim_time * 1350) * 8", 0, 0]
+                },
+                "tail": {
+                    "rotation": [0, "math.cos(q.anim_time * 1350 - 30) * 18", 0]
+                },
+                "tail2": {
+                    "rotation": [0, "math.cos(q.anim_time * 1350 - 45) * 22", 0]
+                },
+                "tail3": {
+                    "rotation": [0, "math.cos(q.anim_time * 1350 - 60) * 26", 0]
+                },
+                "leftFin": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 1350) * 20 + 15"]
+                },
+                "rightFin": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 1350) * -20 - 15"]
+                }
+            }
+        },
+        "animation.mythicus_blp.deep_sea_nautilus.flop": {
+            "loop": true,
+            "bones": {
+                "nautilus": {
+                    "rotation": [0, 0, "v.ZRot"],
+                    "position": [0, "(math.abs(math.cos(q.anim_time * 300)) * 1 - 2) * v.smooth_flop", 0]
+                },
+                "body": {
+                    "rotation": ["math.cos(q.anim_time * 600) * 6", 0, 0]
+                },
+                "head": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 30) * 8", 0, 0]
+                },
+                "tentacle_1": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 20) * 14", 0, 0]
+                },
+                "tentacle_2": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 40) * 14", 0, 0]
+                },
+                "tentacle_3": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 60) * 14", 0, 0]
+                },
+                "tentacle_4": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 80) * 14", 0, 0]
+                },
+                "tentacle_5": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 100) * 14", 0, 0]
+                },
+                "tentacle_6": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 120) * 14", 0, 0]
+                },
+                "tentacle_7": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 140) * 14", 0, 0]
+                },
+                "tentacle_8": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 160) * 14", 0, 0]
+                },
+                "tentacle_9": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 180) * 14", 0, 0]
+                },
+                "tentacle_10": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 200) * 14", 0, 0]
+                }
+            }
+        },
+        "animation.mythicus_blp.deep_sea_squid.flop": {
+            "loop": true,
+            "bones": {
+                "body": {
+                    "rotation": [0, 0, "v.ZRot"],
+                    "position": [0, "(math.abs(math.cos(q.anim_time * 300)) * 3 - 18) * v.smooth_flop", 0]
+                },
+                "tentacle1": {
+                    "rotation": ["math.cos(q.anim_time * 600) * 12", 0, 0]
+                },
+                "tentacle2": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 30) * 12", 0, 0]
+                },
+                "tentacle3": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 60) * 12", 0, 0]
+                },
+                "tentacle4": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 90) * 12", 0, 0]
+                },
+                "tentacle5": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 120) * 12", 0, 0]
+                },
+                "tentacle6": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 150) * 12", 0, 0]
+                },
+                "tentacle7": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 180) * 12", 0, 0]
+                },
+                "tentacle8": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 210) * 12", 0, 0]
+                },
+                "little_tentacle_left": {
+                    "rotation": ["math.cos(q.anim_time * 600) * 18", 0, 0]
+                },
+                "little_tentacle_right": {
+                    "rotation": ["math.cos(q.anim_time * 600 - 90) * 18", 0, 0]
+                }
+            }
+        },
+        "animation.mythicus_blp.deep_sea_dolphin.flop": {
+            "loop": true,
+            "bones": {
+                "body": {
+                    "rotation": [0, 0, "v.ZRot"],
+                    "position": [0, "(math.abs(math.cos(q.anim_time * 450)) * 1.5 - 3) * v.smooth_flop", 0]
+                },
+                "head": {
+                    "rotation": ["math.cos(q.anim_time * 900) * 10", 0, 0]
+                },
+                "jaw": {
+                    "rotation": ["math.cos(q.anim_time * 900 - 15) * 6 + 3", 0, 0]
+                },
+                "tail": {
+                    "rotation": ["math.cos(q.anim_time * 900 - 45) * 15", 0, 0]
+                },
+                "tail_fin": {
+                    "rotation": ["math.cos(q.anim_time * 900 - 60) * 22", 0, 0]
+                },
+                "back_fin": {
+                    "rotation": ["math.cos(q.anim_time * 900 - 20) * 12", 0, 0]
+                },
+                "left_fin": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 900) * 20 + 12"]
+                },
+                "right_fin": {
+                    "rotation": [0, 0, "math.cos(q.anim_time * 900) * -20 - 12"]
+                }
+            }
+        }
+    }
+}

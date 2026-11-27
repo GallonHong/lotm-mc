@@ -1,0 +1,26 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "xp_backrooms:spectral_visor_pulse",
+            "materials": { "default": "spectral_visor_pulse" },
+            "textures": {
+                "default": "textures/xp/backrooms/misc/spectral_visor_pulse",
+                "fade_0": "textures/xp/backrooms/misc/spectral_visor_pulse_1",
+                "fade_1": "textures/xp/backrooms/misc/spectral_visor_pulse_2",
+                "fade_2": "textures/xp/backrooms/misc/spectral_visor_pulse_3",
+                "fade_3": "textures/xp/backrooms/misc/spectral_visor_pulse_4"
+            },
+            "geometry": {
+                "default": "geometry.xp_backrooms.spectral_visor.pulse"
+            },
+            "animations": { "pulse": "animation.spectral_ore_cube.pulse" },
+            "scripts": { "animate": ["pulse"] },
+            "render_controllers": [
+                "controller.render.xp_backrooms.spectral_visor.pulse",
+                "controller.render.xp_backrooms.spectral_visor.pulse.1",
+                "controller.render.xp_backrooms.spectral_visor.pulse.2"
+            ]
+        }
+    }
+}

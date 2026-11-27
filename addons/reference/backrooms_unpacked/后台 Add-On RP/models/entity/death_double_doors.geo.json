@@ -1,0 +1,166 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.xp_backrooms.death_double_doors",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 5,
+				"visible_bounds_height": 5.5,
+				"visible_bounds_offset": [0, 2.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"locators": {
+						"base2": {
+							"offset": [0, 0.1, 8],
+							"rotation": [0, 180, 0]
+						}
+					}
+				},
+				{
+					"name": "door_right",
+					"parent": "root",
+					"pivot": [-21, 0, -1.5],
+					"rotation": [0, 90, 0],
+					"cubes": [
+						{
+							"origin": [-24, 0, -1.5],
+							"size": [3, 45, 21],
+							"uv": {
+								"north": {"uv": [21, 21], "uv_size": [3, 45]},
+								"east": {"uv": [21, 21], "uv_size": [-21, 45]},
+								"south": {"uv": [45, 21], "uv_size": [3, 45]},
+								"west": {"uv": [24, 21], "uv_size": [21, 45]},
+								"up": {"uv": [21, 21], "uv_size": [3, -21]},
+								"down": {"uv": [24, 21], "uv_size": [3, -21]}
+							}
+						},
+						{
+							"origin": [-24, 23, 8.5],
+							"size": [3, 16, 7],
+							"uv": {
+								"north": {"uv": [96, 28], "uv_size": [3, 16]},
+								"south": {"uv": [99, 28], "uv_size": [3, 16]},
+								"up": {"uv": [96, 21], "uv_size": [3, 7]},
+								"down": {"uv": [99, 28], "uv_size": [3, -7]}
+							}
+						},
+						{
+							"origin": [-22.5, 23, 8.5],
+							"size": [0, 16, 7],
+							"uv": {
+								"west": {"uv": [102, 21], "uv_size": [7, 16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "door_left",
+					"parent": "root",
+					"pivot": [21, 0, -1.5],
+					"rotation": [0, 90, 0],
+					"cubes": [
+						{
+							"origin": [18, 0, -22.5],
+							"size": [3, 45, 21],
+							"uv": {
+								"north": {"uv": [69, 21], "uv_size": [3, 45]},
+								"east": {"uv": [93, 21], "uv_size": [-21, 45]},
+								"south": {"uv": [93, 21], "uv_size": [3, 45]},
+								"west": {"uv": [48, 21], "uv_size": [21, 45]},
+								"up": {"uv": [69, 0], "uv_size": [3, 21]},
+								"down": {"uv": [72, 21], "uv_size": [3, -21]}
+							}
+						},
+						{
+							"origin": [19.5, 23, -18.5],
+							"size": [0, 16, 7],
+							"uv": {
+								"west": {"uv": [102, 21], "uv_size": [7, 16]}
+							}
+						},
+						{
+							"origin": [18, 23, -18.5],
+							"size": [3, 16, 7],
+							"uv": {
+								"north": {"uv": [96, 28], "uv_size": [3, 16]},
+								"south": {"uv": [99, 28], "uv_size": [3, 16]},
+								"up": {"uv": [96, 21], "uv_size": [3, 7]},
+								"down": {"uv": [99, 28], "uv_size": [3, -7]}
+							}
+						}
+					]
+				},
+				{
+					"name": "door_frame",
+					"parent": "root",
+					"pivot": [-6, 31, -0.5],
+					"rotation": [0, 90, 0],
+					"cubes": [
+						{"origin": [-8, 0, -18.5], "size": [3, 48, 3], "uv": [0, 66]},
+						{"origin": [-8, 25.5, 4], "size": [3, 42, 3], "pivot": [-6.5, 46.5, 5.5], "rotation": [-90, 0, 0], "uv": [24, 66]},
+						{"origin": [-8, 0, 26.5], "size": [3, 48, 3], "uv": [12, 66]}
+					]
+				},
+				{
+					"name": "particles",
+					"parent": "root",
+					"pivot": [0, 0, -5],
+					"locators": {
+						"base": [0, 0, -5]
+					}
+				},
+				{
+					"name": "exit_ambience",
+					"parent": "root",
+					"pivot": [0, 0, -52],
+					"rotation": [180, 0, 0],
+					"locators": {
+						"center2": [0, -24, -51.75],
+						"center3": [0, -24, -59.75],
+						"center4": [0, -24, -67.25],
+						"center5": [0, -24, -75.25]
+					}
+				},
+				{
+					"name": "north",
+					"parent": "exit_ambience",
+					"pivot": [0, -63.75, -48],
+					"locators": {
+						"north": [0, -47.75, -48]
+					}
+				},
+				{
+					"name": "south",
+					"parent": "exit_ambience",
+					"pivot": [0, -0.25, -48],
+					"locators": {
+						"south": [0, -0.25, -48]
+					}
+				},
+				{
+					"name": "east",
+					"parent": "exit_ambience",
+					"pivot": [-23.75, -24, -48],
+					"rotation": [0, 0, -90],
+					"locators": {
+						"east": [-23.75, -24, -48]
+					}
+				},
+				{
+					"name": "west",
+					"parent": "exit_ambience",
+					"pivot": [23.75, -24, -48],
+					"rotation": [0, 0, 90],
+					"locators": {
+						"west": [23.75, -24, -48]
+					}
+				}
+			]
+		}
+	]
+}

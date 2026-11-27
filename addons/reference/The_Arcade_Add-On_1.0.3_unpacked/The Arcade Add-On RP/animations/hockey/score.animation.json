@@ -1,0 +1,138 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.hockey.score": {
+			"loop": true,
+			"bones": {
+				"score_blue0": {
+					"scale": "q.property('vol_arcade:score_blue') == 0"
+				},
+				"score_blue1": {
+					"scale": "q.property('vol_arcade:score_blue') == 1"
+				},
+				"score_blue2": {
+					"scale": "q.property('vol_arcade:score_blue') == 2"
+				},
+				"score_blue3": {
+					"scale": "q.property('vol_arcade:score_blue') == 3"
+				},
+				"score_blue4": {
+					"scale": "q.property('vol_arcade:score_blue') == 4"
+				},
+				"score_blue5": {
+					"scale": "q.property('vol_arcade:score_blue') == 5"
+				},
+				"score_blue6": {
+					"scale": "q.property('vol_arcade:score_blue') == 6"
+				},
+				"score_blue7": {
+					"scale": "q.property('vol_arcade:score_blue') == 7"
+				},
+				"score_blue8": {
+					"scale": "q.property('vol_arcade:score_blue') == 8"
+				},
+				"score_blue9": {
+					"scale": "q.property('vol_arcade:score_blue') == 9"
+				},
+				"score_red0": {
+					"scale": "q.property('vol_arcade:score_red') == 0"
+				},
+				"score_red1": {
+					"scale": "q.property('vol_arcade:score_red') == 1"
+				},
+				"score_red2": {
+					"scale": "q.property('vol_arcade:score_red') == 2"
+				},
+				"score_red3": {
+					"scale": "q.property('vol_arcade:score_red') == 3"
+				},
+				"score_red4": {
+					"scale": "q.property('vol_arcade:score_red') == 4"
+				},
+				"score_red5": {
+					"scale": "q.property('vol_arcade:score_red') == 5"
+				},
+				"score_red6": {
+					"scale": "q.property('vol_arcade:score_red') == 6"
+				},
+				"score_red7": {
+					"scale": "q.property('vol_arcade:score_red') == 7"
+				},
+				"score_red8": {
+					"scale": "q.property('vol_arcade:score_red') == 8"
+				},
+				"score_red9": {
+					"scale": "q.property('vol_arcade:score_red') == 9"
+				},
+				"scores_blue": {
+					"scale": "(q.property('vol_arcade:game_over') && math.mod(math.floor(q.life_time * 4), 2) >= 1) ? 0 : 0.66"
+				},
+				"scores_red": {
+					"scale": "(q.property('vol_arcade:game_over') && math.mod(math.floor(q.life_time * 4), 2) >= 1) ? 0 : 0.66"
+				}
+			}
+		},
+		"animation.vol_arcade.hockey.blue_goal": {
+			"animation_length": 0.65,
+			"bones": {
+				"scores_blue": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.2": ["-math.sin(q.anim_time*720)*5", 0, 0],
+						"0.5": ["-math.sin(q.anim_time*720)*5", 0, 0],
+						"0.65": [0, 0, 0]
+					},
+					"scale": {
+						"0.0": {
+							"post": [1, 1, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"0.175": {
+							"post": [1.3, 1.3, 1.3],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": {
+							"post": [1.25, 1.25, 1.25],
+							"lerp_mode": "catmullrom"
+						},
+						"0.65": {
+							"post": [1, 1, 1],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.vol_arcade.hockey.red_goal": {
+			"animation_length": 0.65,
+			"bones": {
+				"scores_red": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.2": ["-math.sin(q.anim_time*720)*5", 0, 0],
+						"0.5": ["-math.sin(q.anim_time*720)*5", 0, 0],
+						"0.65": [0, 0, 0]
+					},
+					"scale": {
+						"0.0": {
+							"post": [1, 1, 1],
+							"lerp_mode": "catmullrom"
+						},
+						"0.175": {
+							"post": [1.3, 1.3, 1.3],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": {
+							"post": [1.25, 1.25, 1.25],
+							"lerp_mode": "catmullrom"
+						},
+						"0.65": {
+							"post": [1, 1, 1],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		}
+	}
+}

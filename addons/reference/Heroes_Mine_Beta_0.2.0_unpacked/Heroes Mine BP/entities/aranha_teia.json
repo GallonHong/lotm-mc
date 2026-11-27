@@ -1,0 +1,53 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "aranha:teia",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "aranha:tam": {
+     "type": "float",
+     "range": [
+      0.2,
+      8
+     ],
+     "default": 1,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:collision_box": {
+    "width": 0,
+    "height": 0
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1
+   },
+   "minecraft:persistent": {},
+   "minecraft:type_family": {
+    "family": [
+     "aranha_teia",
+     "inanimate"
+    ]
+   }
+  }
+ }
+}

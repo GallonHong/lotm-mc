@@ -1,0 +1,27 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.player_fungal_shell": {
+            "arrays": {
+                "geometries": {
+                    "Array.geos": [
+                        "Geometry.fungal_shell_sitting",
+                        "Geometry.fungal_shell_laying",
+                        "Geometry.fungal_shell_boots_laying",
+                        "Geometry.fungal_shell_leggings_wall",
+                        "Geometry.fungal_shell_chest_sitting",
+                        "Geometry.fungal_shell_helmet_wall"
+                    ]
+                }
+            },
+            "geometry": "Array.geos[q.variant]",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.default"]
+        },
+        "controller.render.player_fungal_shell.head": {
+            "geometry": "Geometry.fungal_shell_head",
+            "materials": [{ "*": "Material.default" }],
+            "textures": ["Texture.default"]
+        }
+    }
+}

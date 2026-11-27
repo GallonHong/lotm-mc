@@ -1,0 +1,31 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.finearts_island_dimension.piranha.swim": {
+			"loop": true,
+			"bones": {
+				"body_back": {
+					"rotation": [0, "math.cos(q.anim_time * 200) * -21.75", 0]
+				},
+				"body_front": {
+					"rotation": [0, "math.cos(q.anim_time * 200) * 4.0", 0]
+				},
+				"tailfin": {
+					"rotation": [0, "math.cos(q.anim_time * 200) * -40.0", 0]
+				}
+			}
+		},
+		"animation.finearts_island_dimension.piranha.byte": {
+			"loop": true,
+			"animation_length": 4.4167,
+			"bones": {
+				"body_front": {
+					"scale": "1 + math.sin(q.anim_time * 1800) * 0.01"
+				},
+				"jaw": {
+					"rotation": ["10 - math.sin(q.anim_time * 2600) * 5", 0, 0]
+				}
+			}
+		}
+	}
+}

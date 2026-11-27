@@ -1,0 +1,60 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "mythicus_blp:ancient_anchor",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": "mythicus_blp:ancient_anchor_icon",
+            "minecraft:display_name": {
+                "value": "item.mythicus_blp:ancient_anchor.name"
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:hand_equipped": true,
+            "minecraft:allow_off_hand": false,
+            "minecraft:can_destroy_in_creative": true,
+            "minecraft:damage": 9,
+            "minecraft:durability": {
+                "max_durability": 5500,
+                "damage_chance": {
+                    "min": 0,
+                    "max": 0
+                }
+            },
+            "minecraft:repairable": {
+                "repair_items": [
+                    {
+                        "items": [
+                            "mythicus_blp:whale_oil",
+                            "minecraft:iron_ingot",
+                            "minecraft:lapis_lazuli"
+                        ]
+                    }
+                ]
+            },
+            "minecraft:digger": {
+                "use_efficiency": true,
+                "destroy_speeds": [
+                    {
+                        "block": {
+                            "tags": "q.any_tag('minecraft:is_pickaxe_item_destructible')"
+                        },
+                        "speed": 11
+                    }
+                ]
+            },
+            "minecraft:tags": {
+                "tags": [
+                    "minecraft:is_pickaxe",
+                    "minecraft:is_sword",
+                    "minecraft:is_tool",
+                    "mythicus_blp:anchor"
+                ]
+            },
+            "mythicus_blp:anchor_use": {}
+        }
+    }
+}

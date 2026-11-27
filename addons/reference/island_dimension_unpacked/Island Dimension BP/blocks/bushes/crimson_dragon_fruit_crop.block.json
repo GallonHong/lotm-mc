@@ -1,0 +1,237 @@
+{
+	"format_version": "1.21.120",
+	"minecraft:block": {
+		"description": {
+			"identifier": "finearts_island_dimension:crimson_dragon_fruit_crop",
+			"states": {
+				"finearts_island_dimension:growth": {
+					"values": {
+						"min": 0,
+						"max": 4
+					}
+				}
+			},
+			"menu_category": {
+				"category": "nature",
+				"group": "minecraft:itemGroup.name.crop"
+			}
+		},
+		"components": {
+			"tag:finearts_island_dimension:is_wilderness_harvestable": {},
+			"tag:minecraft:crop": {},
+			"minecraft:collision_box": false,
+			"minecraft:selection_box": {
+				"origin": [
+					-8,
+					0,
+					-8
+				],
+				"size": [
+					16,
+					16,
+					16
+				]
+			},
+			"minecraft:destructible_by_mining": {
+				"seconds_to_destroy": 0
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0
+			},
+			"finearts_island_dimension:crop_growth": {
+				"growth_state": "finearts_island_dimension:growth",
+				"max_growth": 4,
+				"min_light_level": 7,
+				"farmland_search_range": 1,
+				"farmland_speed_modifier": 1,
+				"farmland_moisture_speed_modifier": 2,
+				"neighboring_farmland_speed_multiplier": 0.25,
+				"crowding_speed_multiplier": 0.5,
+				"growth_speed_multiplier": 0.6,
+				"growth_on_fertilize": [
+					1,
+					2
+				],
+				"required_dimension": "finearts:island_dimension"
+			},
+			"minecraft:geometry": "geometry.finearts_island_dimension.crimson_dragon_fruit_crop",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "crop_crimson_dragon_fruit_stage_0",
+					"render_method": "alpha_test",
+					"ambient_occlusion": false,
+					"face_dimming": false
+				}
+			},
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"up"
+						],
+						"block_filter": [
+							"minecraft:dirt",
+							"minecraft:grass_block",
+							"minecraft:coarse_dirt",
+							"minecraft:podzol",
+							"minecraft:mycelium",
+							"minecraft:dirt_with_roots",
+							"minecraft:moss_block",
+							"minecraft:mud",
+							"minecraft:muddy_mangrove_roots"
+						]
+					}
+				]
+			},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"on_liquid_touches": "popped"
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:map_color": "#32a852",
+			"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/crimson_dragon_fruit_young.json"
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 0",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_crimson_dragon_fruit_stage_0",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/crimson_dragon_fruit_young.json",
+					"minecraft:selection_box": {
+						"origin": [
+							-6.5,
+							0,
+							-6.5
+						],
+						"size": [
+							13,
+							8,
+							13
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 1",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_crimson_dragon_fruit_stage_1",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/crimson_dragon_fruit_young.json",
+					"minecraft:selection_box": {
+						"origin": [
+							-6.5,
+							0,
+							-6.5
+						],
+						"size": [
+							13,
+							9,
+							13
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 2",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_crimson_dragon_fruit_stage_2",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/crimson_dragon_fruit_young.json",
+					"minecraft:selection_box": {
+						"origin": [
+							-6.5,
+							0,
+							-6.5
+						],
+						"size": [
+							13,
+							11,
+							13
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 3",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_crimson_dragon_fruit_stage_3",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/crimson_dragon_fruit_young.json",
+					"minecraft:selection_box": {
+						"origin": [
+							-6.5,
+							0,
+							-6.5
+						],
+						"size": [
+							13,
+							13,
+							13
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('finearts_island_dimension:growth') == 4",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "crop_crimson_dragon_fruit_stage_4",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/finearts/island_dimension/blocks/crops/crimson_dragon_fruit_mature.json",
+					"minecraft:selection_box": {
+						"origin": [
+							-6.5,
+							0,
+							-6.5
+						],
+						"size": [
+							13,
+							16,
+							13
+						]
+					}
+				}
+			}
+		]
+	}
+}

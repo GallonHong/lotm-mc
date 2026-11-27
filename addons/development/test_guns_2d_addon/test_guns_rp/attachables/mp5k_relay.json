@@ -8,11 +8,11 @@
         "enchanted": "entity_alphatest_glint"
       },
       "textures": {
-        "default": "textures/entity/epic_guns/mp5k_relay",
+        "default": "textures/entity/vep/mp5",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.epic_guns.mp5k_relay"
+        "default": "geometry.tg3d.vep_mp5"
       },
       "animations": {
         "hold_first": "animation.tg3d.hold_first",
@@ -24,8 +24,7 @@
         "still": "animation.tg3d.still",
         "weapon_action": "animation.tg3d.weapon_action",
         "tg3d_pose_direct": "animation.tg3d.pose_direct",
-        "tg3d_muzzle_direct": "animation.tg3d.muzzle_direct",
-        "epic_parts": "animation.epic_guns.mp5k_relay.parts"
+        "tg3d_muzzle_direct": "animation.tg3d.muzzle_direct"
       },
       "scripts": {
         "animate": [
@@ -43,7 +42,6 @@
           {
             "aim_first": "context.is_first_person"
           },
-          "epic_parts",
           {
             "aim_third": "!context.is_first_person && variable.tg3d_aim"
           }

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:item": {
+  "description": {
+   "identifier": "octo:sapatos",
+   "menu_category": {
+    "category": "equipment",
+    "group": "minecraft:itemGroup.name.boots"
+   }
+  },
+  "components": {
+   "minecraft:icon": "octo_sapatos",
+   "minecraft:display_name": {
+    "value": "Sapatos do Doutor Octopus"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:wearable": {
+    "slot": "slot.armor.feet",
+    "protection": 2
+   },
+   "minecraft:durability": {
+    "max_durability": 900
+   },
+   "minecraft:enchantable": {
+    "slot": "armor_feet",
+    "value": 10
+   },
+   "minecraft:tags": {
+    "tags": [
+     "octo:traje"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,2158 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:bacteria",
+            "is_experimental": false,
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                // Set by proximity sensor when an itemPrinterLoud is nearby
+                "xp_backrooms:printer_nearby": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": false
+                },
+                //* Returns true when the player is killed by this entity
+                "xp_backrooms:is_doing_takedown": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+                "xp_backrooms:entity_state": {
+                    "client_sync": true,
+                    "default": "idle",
+                    "type": "enum",
+                    "values": [
+                        "idle",
+                        "triggered",
+                        "chasing",
+                        "searching",
+                        "interacting",
+                        "inspection",
+                        "locker_search"
+                    ]
+                },
+                "xp_backrooms:occupied_locker_search": {
+                    "client_sync": true,
+                    "type": "bool",
+                    "default": false
+                },
+                "xp_backrooms:approaching_direction": {
+                    "client_sync": true,
+                    "default": "left",
+                    "type": "enum",
+                    "values": ["right", "left"]
+                },
+                "xp_backrooms:triggered_rotation": {
+                    "client_sync": true,
+                    "default": 0.0,
+                    "type": "float",
+                    "range": [-180.0, 180.0]
+                }
+            },
+            "scripts": {
+                "animate": ["on_target", "printer_nearby"]
+            },
+            "animations": {
+                "on_target": "controller.animation.xp_backrooms.bacteria.on_target",
+                "printer_nearby": "controller.animation.xp_backrooms.bacteria.printer_nearby"
+            }
+        },
+        "components": {
+            //  Attributes and Statistics //
+            "minecraft:health": { "value": 300, "max": 300 },
+            "minecraft:attack": { "damage": 0 },
+
+            "minecraft:mob_effect_immunity": {
+                "mob_effects": [
+                    "absorption",
+                    "bad_omen",
+                    "conduit_power",
+                    "fatal_poison",
+                    "fire_resistance",
+                    "haste",
+                    "health_boost",
+                    "hunger",
+                    "instant_health",
+                    "jump_boost",
+                    "levitation",
+                    "mining_fatigue",
+                    "nausea",
+                    "night_vision",
+                    "poison",
+                    "regeneration",
+                    "resistance",
+                    "saturation",
+                    "slow_falling",
+                    "speed",
+                    "strength",
+                    "village_hero",
+                    "water_breathing",
+                    "wither"
+                ]
+                // Yes, all effects; source: vanilla_data/mojang-effect
+                // except invisibility and instant_damage
+            },
+            "minecraft:spell_effects": {
+                "add_effects": [
+                    // This keeps it hidden until it we actually allow it to stay spawned
+                    {
+                        "effect": "invisibility",
+                        "duration": 1,
+                        "visible": false
+                    },
+                    // This fixes the bug of having min health allowing one initial hit
+                    {
+                        "effect": "instant_damage",
+                        "duration": 1,
+                        "amplifier": 0,
+                        "visible": false
+                    }
+                ]
+            },
+
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "on_damage": {
+                            "filters": {
+                                "test": "has_damage",
+                                "value": "self_destruct",
+                                "operator": "not"
+                            }
+                        },
+                        "deals_damage": "yes"
+                    }
+                ]
+            },
+            "minecraft:fire_immune": {},
+            // "minecraft:knockback_resistance": { "value": 1, "max": 1 },
+            "minecraft:reflect_projectiles": {
+                "reflected_projectiles": [
+                    "xp_bottle",
+                    "thrown_trident",
+                    "shulker_bullet",
+                    "dragon_fireball",
+                    "arrow",
+                    "snowball",
+                    "egg",
+                    "fireball",
+                    "splash_potion",
+                    "ender_pearl",
+                    "wither_skull",
+                    "wither_skull_dangerous",
+                    "small_fireball",
+                    "lingering_potion",
+                    "llama_spit",
+                    "fireworks_rocket",
+                    "fishing_hook"
+                ],
+                "azimuth_angle": "180.0 + Math.random(-20.0, 20.0)",
+                "reflection_scale": "0.105"
+            },
+
+            "minecraft:type_family": {
+                "family": [
+                    "bacteria",
+                    "backroomsMonster",
+                    "monster",
+                    "mob",
+                    "xp_backrooms:boat_breaking"
+                ]
+            },
+            "minecraft:experience_reward": {
+                "on_death": "query.last_hit_by_player ? 25 + math.Random(10, 15) : 0"
+            },
+
+            // Movement and Navigation //
+            "minecraft:navigation.walk": {
+                "avoid_water": true,
+                "can_break_doors": true,
+                "can_pass_doors": true,
+                "blocks_to_avoid": [
+                    {
+                        "tags": "query.any_tag('xp_backrooms:unwalkable')"
+                    }
+                ]
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:jump.static": {},
+            "minecraft:can_climb": {},
+
+            "minecraft:follow_range": { "value": 64 },
+
+            // Entity Core //
+            "minecraft:variant": {
+                // See "xp_backrooms:spawned_naturally" and "xp_backrooms:spawned_by_player"
+                // component groups.
+                "value": 0
+            },
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:physics": { "has_collision": true, "has_gravity": true },
+            "minecraft:pushable": {
+                "is_pushable": true,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:on_target_acquired": {
+                "event": "xp_backrooms:set_target",
+                "target": "self"
+            },
+            "minecraft:on_target_escape": {
+                "event": "xp_backrooms:clear_target",
+                "target": "self"
+            },
+            "minecraft:movement_sound_distance_offset": {
+                "value": 0.6
+            }
+        },
+
+        "component_groups": {
+            "xp_backrooms:instant_despawn": { "minecraft:instant_despawn": {} },
+
+            "xp_backrooms:general": {
+                "minecraft:collision_box": {
+                    // The hitbox shouldn't be bigger than 3 blocks because we want to let bacteria go
+                    // through the 3 blocks tall doors
+                    "height": 2.9,
+                    "width": 0.75
+                },
+                "minecraft:movement": {
+                    "value": 0.41
+                },
+                "minecraft:underwater_movement": {
+                    "value": 0.16
+                },
+
+                // General Behaviours //
+                "minecraft:behavior.hurt_by_target": {
+                    "priority": 0
+                },
+                "minecraft:behavior.break_door": {
+                    "priority": 3,
+                    "speed_multiplier": 1
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 5,
+                    "speed_multiplier": 0.385
+                },
+                "minecraft:behavior.random_look_around": {
+                    "priority": 6
+                }
+            },
+            "xp_backrooms:is_doing_takedown": {
+                "minecraft:collision_box": { "height": 0, "width": 0.0 },
+                "minecraft:movement": { "value": 0.0 },
+                "minecraft:timer": {
+                    // Max time to do takedown -- this acts as fallback
+                    "time": 5.0,
+                    "looping": true,
+                    "time_down_event": {
+                        // Re-setup after doing takedown
+                        "event": "xp_backrooms:is_done_takedown",
+                        "target": "self"
+                    }
+                }
+            },
+
+            "xp_backrooms:is_not_triggered.printer_target": {
+                // Used only when the target of the bacteria is a printer entity.
+                // It reduces the reach_multiplier to 1. This fixes the issue of
+                // the bacteria getting stuck behind the wall of the printer room
+                // trying to reach the printer.
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "event": "xp_backrooms:is_not_triggered.not_printer_target",
+                            "target": "self",
+                            "filters": {
+                                "any_of": [
+                                    {
+                                        "test": "has_target",
+                                        "value": false
+                                    },
+                                    {
+                                        "none_of": [
+                                            {
+                                                "test": "is_family",
+                                                "subject": "target",
+                                                "value": "itemPrinterLoud"
+                                            },
+                                            {
+                                                "test": "is_family",
+                                                "subject": "target",
+                                                "value": "distractorEntity"
+                                            },
+                                            {
+                                                "test": "is_family",
+                                                "subject": "target",
+                                                "value": "lockerTarget"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "minecraft:behavior.delayed_attack": {
+                    "priority": 2,
+                    "reach_multiplier": 1.0,
+                    "random_stop_interval": 0,
+                    "require_complete_path": false,
+                    "track_target": true,
+                    "attack_duration": 1,
+                    "hit_delay_pct": 0.23
+                }
+            },
+            "xp_backrooms:is_not_triggered.not_printer_target": {
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "event": "xp_backrooms:is_not_triggered.printer_target",
+                            "target": "self",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "has_target",
+                                        "value": true
+                                    },
+                                    {
+                                        "any_of": [
+                                            {
+                                                "test": "is_family",
+                                                "subject": "target",
+                                                "value": "itemPrinterLoud"
+                                            },
+                                            {
+                                                "test": "is_family",
+                                                "subject": "target",
+                                                "value": "distractorEntity"
+                                            },
+                                            {
+                                                "test": "is_family",
+                                                "subject": "target",
+                                                "value": "lockerTarget"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "minecraft:behavior.delayed_attack": {
+                    "priority": 2,
+                    "reach_multiplier": 6.0,
+                    "random_stop_interval": 0,
+                    "require_complete_path": false,
+                    "track_target": true,
+                    "attack_duration": 1,
+                    "hit_delay_pct": 0.23
+                }
+            },
+            "xp_backrooms:is_triggered": {
+                // just added so entity won't attack if any player is nearby
+                "minecraft:behavior.melee_attack": {
+                    "priority": 2,
+                    "speed_multiplier": 1.25,
+                    "track_target": false,
+                    "reach_multiplier": 0.0
+                }
+            },
+
+            // Block Breaking Behavior //
+            "xp_backrooms:break_blocks": {
+                "minecraft:break_blocks": {
+                    "breakable_blocks": [
+                        "acacia_door",
+                        "acacia_fence",
+                        "acacia_fence_gate",
+                        "acacia_hanging_sign",
+                        "acacia_leaves",
+                        "acacia_log",
+                        "acacia_planks",
+                        "acacia_pressure_plate",
+                        "acacia_sapling",
+                        "acacia_standing_sign",
+                        "acacia_slab",
+                        "acacia_stairs",
+                        "acacia_trapdoor",
+                        "acacia_wall_sign",
+                        "acacia_wood",
+                        "element_89",
+                        "activator_rail",
+                        "air",
+                        "allium",
+                        "element_13",
+                        "element_95",
+                        "amethyst_cluster",
+                        "ancient_debris",
+                        "andesite",
+                        "andesite_slab",
+                        "andesite_stairs",
+                        "andesite_wall",
+                        "element_51",
+                        "anvil",
+                        "element_18",
+                        "element_33",
+                        "element_85",
+                        "azalea",
+                        "azalea_leaves",
+                        "azure_bluet",
+                        "bamboo",
+                        "bamboo_button",
+                        "bamboo_door",
+                        "bamboo_fence",
+                        "bamboo_fence_gate",
+                        "bamboo_hanging_sign",
+                        "bamboo_mosaic",
+                        "bamboo_mosaic_slab",
+                        "bamboo_mosaic_stairs",
+                        "bamboo_planks",
+                        "bamboo_pressure_plate",
+                        "bamboo_sapling",
+                        "bamboo_standing_sign",
+                        "bamboo_slab",
+                        "bamboo_stairs",
+                        "bamboo_trapdoor",
+                        "bamboo_wall_sign",
+                        "element_56",
+                        "barrel",
+                        "basalt",
+                        "beacon",
+                        "bed",
+                        "bee_nest",
+                        "beehive",
+                        "beetroot",
+                        "bell",
+                        "element_97",
+                        "element_4",
+                        "big_dripleaf",
+                        "birch_button",
+                        "birch_door",
+                        "birch_fence",
+                        "birch_fence_gate",
+                        "birch_hanging_sign",
+                        "birch_leaves",
+                        "birch_log",
+                        "birch_planks",
+                        "birch_pressure_plate",
+                        "birch_sapling",
+                        "birch_standing_sign",
+                        "birch_slab",
+                        "birch_stairs",
+                        "birch_trapdoor",
+                        "birch_wall_sign",
+                        "birch_wood",
+                        "element_83",
+                        "black_candle",
+                        "black_candle_cake",
+                        "black_carpet",
+                        "black_concrete",
+                        "black_concrete_powder",
+                        "black_glazed_terracotta",
+                        "black_shulker_box",
+                        "black_stained_glass",
+                        "black_stained_glass_pane",
+                        "black_terracotta",
+                        "black_wool",
+                        "blackstone",
+                        "blackstone_slab",
+                        "blackstone_stairs",
+                        "blackstone_wall",
+                        "blast_furnace",
+                        "amethyst_block",
+                        "bamboo_block",
+                        "coal_block",
+                        "copper_block",
+                        "diamond_block",
+                        "emerald_block",
+                        "gold_block",
+                        "iron_block",
+                        "lapis_block",
+                        "netherite_block",
+                        "quartz_block",
+                        "raw_copper_block",
+                        "raw_gold_block",
+                        "raw_iron_block",
+                        "redstone_block",
+                        "resin_block",
+                        "stripped_bamboo_block",
+                        "blue_candle",
+                        "blue_candle_cake",
+                        "blue_carpet",
+                        "blue_concrete",
+                        "blue_concrete_powder",
+                        "blue_glazed_terracotta",
+                        "blue_ice",
+                        "blue_orchid",
+                        "blue_shulker_box",
+                        "blue_stained_glass",
+                        "blue_stained_glass_pane",
+                        "blue_terracotta",
+                        "colored_torch_blue",
+                        "blue_wool",
+                        "element_107",
+                        "bone_block",
+                        "bookshelf",
+                        "element_5",
+                        "brain_coral",
+                        "brain_coral_block",
+                        "brain_coral_fan",
+                        "brain_coral_wall_fan",
+                        "brewing_stand",
+                        "brick_slab",
+                        "brick_stairs",
+                        "brick_wall",
+                        "brick_block",
+                        "deprecated_anvil",
+                        "element_35",
+                        "brown_candle",
+                        "brown_candle_cake",
+                        "brown_carpet",
+                        "brown_concrete",
+                        "brown_concrete_powder",
+                        "brown_glazed_terracotta",
+                        "brown_mushroom",
+                        "brown_mushroom_block",
+                        "brown_shulker_box",
+                        "brown_stained_glass",
+                        "brown_stained_glass_pane",
+                        "brown_terracotta",
+                        "brown_wool",
+                        "bubble_column",
+                        "bubble_coral",
+                        "bubble_coral_block",
+                        "bubble_coral_fan",
+                        "bubble_coral_wall_fan",
+                        "budding_amethyst",
+                        "cactus",
+                        "element_48",
+                        "cake",
+                        "calcite",
+                        "element_20",
+                        "calibrated_sculk_sensor",
+                        "element_98",
+                        "camera",
+                        "campfire",
+                        "candle",
+                        "candle_cake",
+                        "element_6",
+                        "carrots",
+                        "cartography_table",
+                        "carved_pumpkin",
+                        "cauldron",
+                        "cave_vines",
+                        "cave_vines_body_with_berries",
+                        "cave_vines_head_with_berries",
+                        "element_58",
+                        "element_55",
+                        "chain",
+                        "chalkboard",
+                        "cherry_button",
+                        "cherry_door",
+                        "cherry_fence",
+                        "cherry_fence_gate",
+                        "cherry_hanging_sign",
+                        "cherry_leaves",
+                        "cherry_log",
+                        "cherry_planks",
+                        "cherry_pressure_plate",
+                        "cherry_sapling",
+                        "cherry_standing_sign",
+                        "cherry_slab",
+                        "cherry_stairs",
+                        "cherry_trapdoor",
+                        "cherry_wall_sign",
+                        "cherry_wood",
+                        "chest",
+                        "chipped_anvil",
+                        "chiseled_bookshelf",
+                        "chiseled_copper",
+                        "chiseled_deepslate",
+                        "chiseled_nether_bricks",
+                        "chiseled_polished_blackstone",
+                        "deprecated_purpur_block_1",
+                        "chiseled_quartz_block",
+                        "chiseled_red_sandstone",
+                        "chiseled_resin_bricks",
+                        "chiseled_sandstone",
+                        "chiseled_stone_bricks",
+                        "chiseled_tuff",
+                        "chiseled_tuff_bricks",
+                        "element_17",
+                        "chorus_flower",
+                        "chorus_plant",
+                        "element_24",
+                        "clay",
+                        "client_request_placeholder_block",
+                        "closed_eyeblossom",
+                        "coal_ore",
+                        "coarse_dirt",
+                        "element_27",
+                        "cobbled_deepslate",
+                        "cobbled_deepslate_slab",
+                        "cobbled_deepslate_stairs",
+                        "cobbled_deepslate_wall",
+                        "cobblestone",
+                        "cobblestone_slab",
+                        "stone_stairs",
+                        "cobblestone_wall",
+                        "web",
+                        "cocoa",
+                        "composter",
+                        "compound_creator",
+                        "conduit",
+                        "element_112",
+                        "element_29",
+                        "copper_bulb",
+                        "copper_door",
+                        "copper_grate",
+                        "copper_ore",
+                        "copper_trapdoor",
+                        "cornflower",
+                        "cracked_deepslate_bricks",
+                        "cracked_deepslate_tiles",
+                        "cracked_nether_bricks",
+                        "cracked_polished_blackstone_bricks",
+                        "cracked_stone_bricks",
+                        "crafter",
+                        "crafting_table",
+                        "creaking_heart",
+                        "creeper_head",
+                        "crimson_button",
+                        "crimson_door",
+                        "crimson_fence",
+                        "crimson_fence_gate",
+                        "crimson_fungus",
+                        "crimson_hanging_sign",
+                        "crimson_hyphae",
+                        "crimson_nylium",
+                        "crimson_planks",
+                        "crimson_pressure_plate",
+                        "crimson_roots",
+                        "crimson_standing_sign",
+                        "crimson_slab",
+                        "crimson_stairs",
+                        "crimson_stem",
+                        "crimson_trapdoor",
+                        "crimson_wall_sign",
+                        "crying_obsidian",
+                        "element_96",
+                        "cut_copper",
+                        "cut_copper_slab",
+                        "cut_copper_stairs",
+                        "cut_red_sandstone",
+                        "cut_red_sandstone_slab",
+                        "cut_sandstone",
+                        "cut_sandstone_slab",
+                        "cyan_candle",
+                        "cyan_candle_cake",
+                        "cyan_carpet",
+                        "cyan_concrete",
+                        "cyan_concrete_powder",
+                        "cyan_glazed_terracotta",
+                        "cyan_shulker_box",
+                        "cyan_stained_glass",
+                        "cyan_stained_glass_pane",
+                        "cyan_terracotta",
+                        "cyan_wool",
+                        "damaged_anvil",
+                        "dandelion",
+                        "dark_oak_button",
+                        "dark_oak_door",
+                        "dark_oak_fence",
+                        "dark_oak_fence_gate",
+                        "dark_oak_hanging_sign",
+                        "dark_oak_leaves",
+                        "dark_oak_log",
+                        "dark_oak_planks",
+                        "dark_oak_pressure_plate",
+                        "dark_oak_sapling",
+                        "darkoak_standing_sign",
+                        "dark_oak_slab",
+                        "dark_oak_stairs",
+                        "dark_oak_trapdoor",
+                        "darkoak_wall_sign",
+                        "dark_oak_wood",
+                        "dark_prismarine",
+                        "dark_prismarine_slab",
+                        "dark_prismarine_stairs",
+                        "element_110",
+                        "daylight_detector",
+                        "dead_brain_coral",
+                        "dead_brain_coral_block",
+                        "dead_brain_coral_fan",
+                        "dead_brain_coral_wall_fan",
+                        "dead_bubble_coral",
+                        "dead_bubble_coral_block",
+                        "dead_bubble_coral_fan",
+                        "dead_bubble_coral_wall_fan",
+                        "deadbush",
+                        "dead_fire_coral",
+                        "dead_fire_coral_block",
+                        "dead_fire_coral_fan",
+                        "dead_fire_coral_wall_fan",
+                        "dead_horn_coral",
+                        "dead_horn_coral_block",
+                        "dead_horn_coral_fan",
+                        "dead_horn_coral_wall_fan",
+                        "dead_tube_coral",
+                        "dead_tube_coral_block",
+                        "dead_tube_coral_fan",
+                        "dead_tube_coral_wall_fan",
+                        "decorated_pot",
+                        "deepslate",
+                        "deepslate_brick_slab",
+                        "deepslate_brick_stairs",
+                        "deepslate_brick_wall",
+                        "deepslate_bricks",
+                        "deepslate_coal_ore",
+                        "deepslate_copper_ore",
+                        "deepslate_diamond_ore",
+                        "deepslate_emerald_ore",
+                        "deepslate_gold_ore",
+                        "deepslate_iron_ore",
+                        "deepslate_lapis_ore",
+                        "deepslate_redstone_ore",
+                        "deepslate_tile_slab",
+                        "deepslate_tile_stairs",
+                        "deepslate_tile_wall",
+                        "deepslate_tiles",
+                        "detector_rail",
+                        "diamond_ore",
+                        "diorite",
+                        "diorite_slab",
+                        "diorite_stairs",
+                        "diorite_wall",
+                        "dirt",
+                        "grass_path",
+                        "dispenser",
+                        "acacia_double_slab",
+                        "andesite_double_slab",
+                        "bamboo_mosaic_double_slab",
+                        "bamboo_double_slab",
+                        "birch_double_slab",
+                        "blackstone_double_slab",
+                        "brick_double_slab",
+                        "cherry_double_slab",
+                        "cobbled_deepslate_double_slab",
+                        "cobblestone_double_slab",
+                        "crimson_double_slab",
+                        "double_cut_copper_slab",
+                        "cut_red_sandstone_double_slab",
+                        "cut_sandstone_double_slab",
+                        "dark_oak_double_slab",
+                        "dark_prismarine_double_slab",
+                        "deepslate_brick_double_slab",
+                        "deepslate_tile_double_slab",
+                        "diorite_double_slab",
+                        "end_stone_brick_double_slab",
+                        "exposed_double_cut_copper_slab",
+                        "granite_double_slab",
+                        "jungle_double_slab",
+                        "mangrove_double_slab",
+                        "mossy_cobblestone_double_slab",
+                        "mossy_stone_brick_double_slab",
+                        "mud_brick_double_slab",
+                        "nether_brick_double_slab",
+                        "oak_double_slab",
+                        "oxidized_double_cut_copper_slab",
+                        "pale_oak_double_slab",
+                        "petrified_oak_double_slab",
+                        "polished_andesite_double_slab",
+                        "polished_blackstone_brick_double_slab",
+                        "polished_blackstone_double_slab",
+                        "polished_deepslate_double_slab",
+                        "polished_diorite_double_slab",
+                        "polished_granite_double_slab",
+                        "polished_tuff_double_slab",
+                        "prismarine_brick_double_slab",
+                        "prismarine_double_slab",
+                        "purpur_double_slab",
+                        "quartz_double_slab",
+                        "red_nether_brick_double_slab",
+                        "red_sandstone_double_slab",
+                        "resin_brick_double_slab",
+                        "sandstone_double_slab",
+                        "smooth_quartz_double_slab",
+                        "smooth_red_sandstone_double_slab",
+                        "smooth_sandstone_double_slab",
+                        "smooth_stone_double_slab",
+                        "spruce_double_slab",
+                        "stone_brick_double_slab",
+                        "normal_stone_double_slab",
+                        "tuff_brick_double_slab",
+                        "tuff_double_slab",
+                        "warped_double_slab",
+                        "waxed_double_cut_copper_slab",
+                        "waxed_exposed_double_cut_copper_slab",
+                        "waxed_oxidized_double_cut_copper_slab",
+                        "waxed_weathered_double_cut_copper_slab",
+                        "weathered_double_cut_copper_slab",
+                        "dragon_egg",
+                        "dragon_head",
+                        "dried_kelp_block",
+                        "dripstone_block",
+                        "dropper",
+                        "element_105",
+                        "element_66",
+                        "element_99",
+                        "element_constructor",
+                        "emerald_ore",
+                        "enchanting_table",
+                        "end_gateway",
+                        "end_portal",
+                        "end_portal_frame",
+                        "end_rod",
+                        "end_stone",
+                        "end_stone_brick_slab",
+                        "end_brick_stairs",
+                        "end_stone_brick_wall",
+                        "end_bricks",
+                        "ender_chest",
+                        "element_68",
+                        "element_63",
+                        "exposed_chiseled_copper",
+                        "exposed_copper",
+                        "exposed_copper_bulb",
+                        "exposed_copper_door",
+                        "exposed_copper_grate",
+                        "exposed_copper_trapdoor",
+                        "exposed_cut_copper",
+                        "exposed_cut_copper_slab",
+                        "exposed_cut_copper_stairs",
+                        "farmland",
+                        "element_100",
+                        "fern",
+                        "fire",
+                        "fire_coral",
+                        "fire_coral_block",
+                        "fire_coral_fan",
+                        "fire_coral_wall_fan",
+                        "element_114",
+                        "fletching_table",
+                        "flower_pot",
+                        "flowering_azalea",
+                        "azalea_leaves_flowered",
+                        "element_9",
+                        "element_87",
+                        "frog_spawn",
+                        "frosted_ice",
+                        "furnace",
+                        "element_64",
+                        "element_31",
+                        "element_32",
+                        "gilded_blackstone",
+                        "glass",
+                        "glass_pane",
+                        "glow_frame",
+                        "glow_lichen",
+                        "glowingobsidian",
+                        "glowstone",
+                        "element_79",
+                        "gold_ore",
+                        "granite",
+                        "granite_slab",
+                        "granite_stairs",
+                        "granite_wall",
+                        "grass_block",
+                        "gravel",
+                        "gray_candle",
+                        "gray_candle_cake",
+                        "gray_carpet",
+                        "gray_concrete",
+                        "gray_concrete_powder",
+                        "gray_glazed_terracotta",
+                        "gray_shulker_box",
+                        "gray_stained_glass",
+                        "gray_stained_glass_pane",
+                        "gray_terracotta",
+                        "gray_wool",
+                        "green_candle",
+                        "green_candle_cake",
+                        "green_carpet",
+                        "green_concrete",
+                        "green_concrete_powder",
+                        "green_glazed_terracotta",
+                        "green_shulker_box",
+                        "green_stained_glass",
+                        "green_stained_glass_pane",
+                        "green_terracotta",
+                        "colored_torch_green",
+                        "green_wool",
+                        "grindstone",
+                        "element_72",
+                        "hanging_roots",
+                        "hard_black_stained_glass",
+                        "hard_black_stained_glass_pane",
+                        "hard_blue_stained_glass",
+                        "hard_blue_stained_glass_pane",
+                        "hard_brown_stained_glass",
+                        "hard_brown_stained_glass_pane",
+                        "hard_cyan_stained_glass",
+                        "hard_cyan_stained_glass_pane",
+                        "hard_glass",
+                        "hard_glass_pane",
+                        "hard_gray_stained_glass",
+                        "hard_gray_stained_glass_pane",
+                        "hard_green_stained_glass",
+                        "hard_green_stained_glass_pane",
+                        "hard_light_blue_stained_glass",
+                        "hard_light_blue_stained_glass_pane",
+                        "hard_light_gray_stained_glass",
+                        "hard_light_gray_stained_glass_pane",
+                        "hard_lime_stained_glass",
+                        "hard_lime_stained_glass_pane",
+                        "hard_magenta_stained_glass",
+                        "hard_magenta_stained_glass_pane",
+                        "hard_orange_stained_glass",
+                        "hard_orange_stained_glass_pane",
+                        "hard_pink_stained_glass",
+                        "hard_pink_stained_glass_pane",
+                        "hard_purple_stained_glass",
+                        "hard_purple_stained_glass_pane",
+                        "hard_red_stained_glass",
+                        "hard_red_stained_glass_pane",
+                        "hard_white_stained_glass",
+                        "hard_white_stained_glass_pane",
+                        "hard_yellow_stained_glass",
+                        "hard_yellow_stained_glass_pane",
+                        "element_108",
+                        "hay_block",
+                        "chemical_heat",
+                        "heavy_core",
+                        "heavy_weighted_pressure_plate",
+                        "element_2",
+                        "element_67",
+                        "honey_block",
+                        "honeycomb_block",
+                        "hopper",
+                        "horn_coral",
+                        "horn_coral_block",
+                        "horn_coral_fan",
+                        "horn_coral_wall_fan",
+                        "element_1",
+                        "ice",
+                        "element_49",
+                        "infested_chiseled_stone_bricks",
+                        "infested_cobblestone",
+                        "infested_cracked_stone_bricks",
+                        "infested_deepslate",
+                        "infested_mossy_stone_bricks",
+                        "infested_stone",
+                        "infested_stone_bricks",
+                        "info_update",
+                        "info_update2",
+                        "daylight_detector_inverted",
+                        "invisible_bedrock",
+                        "element_53",
+                        "element_77",
+                        "element_26",
+                        "iron_bars",
+                        "iron_door",
+                        "iron_ore",
+                        "iron_trapdoor",
+                        "frame",
+                        "lit_pumpkin",
+                        "jigsaw",
+                        "jukebox",
+                        "jungle_button",
+                        "jungle_door",
+                        "jungle_fence",
+                        "jungle_fence_gate",
+                        "jungle_hanging_sign",
+                        "jungle_leaves",
+                        "jungle_log",
+                        "jungle_planks",
+                        "jungle_pressure_plate",
+                        "jungle_sapling",
+                        "jungle_standing_sign",
+                        "jungle_slab",
+                        "jungle_stairs",
+                        "jungle_trapdoor",
+                        "jungle_wall_sign",
+                        "jungle_wood",
+                        "kelp",
+                        "element_36",
+                        "lab_table",
+                        "ladder",
+                        "lantern",
+                        "element_57",
+                        "lapis_ore",
+                        "large_amethyst_bud",
+                        "large_fern",
+                        "element_103",
+                        "element_82",
+                        "lectern",
+                        "lever",
+                        "light_blue_candle",
+                        "light_blue_candle_cake",
+                        "light_blue_carpet",
+                        "light_blue_concrete",
+                        "light_blue_concrete_powder",
+                        "light_blue_glazed_terracotta",
+                        "light_blue_shulker_box",
+                        "light_blue_stained_glass",
+                        "light_blue_stained_glass_pane",
+                        "light_blue_terracotta",
+                        "light_blue_wool",
+                        "light_gray_candle",
+                        "light_gray_candle_cake",
+                        "light_gray_carpet",
+                        "light_gray_concrete",
+                        "light_gray_concrete_powder",
+                        "silver_glazed_terracotta",
+                        "light_gray_shulker_box",
+                        "light_gray_stained_glass",
+                        "light_gray_stained_glass_pane",
+                        "light_gray_terracotta",
+                        "light_gray_wool",
+                        "light_weighted_pressure_plate",
+                        "lightning_rod",
+                        "lilac",
+                        "lily_of_the_valley",
+                        "waterlily",
+                        "lime_candle",
+                        "lime_candle_cake",
+                        "lime_carpet",
+                        "lime_concrete",
+                        "lime_concrete_powder",
+                        "lime_glazed_terracotta",
+                        "lime_shulker_box",
+                        "lime_stained_glass",
+                        "lime_stained_glass_pane",
+                        "lime_terracotta",
+                        "lime_wool",
+                        "lit_blast_furnace",
+                        "lit_deepslate_redstone_ore",
+                        "lit_furnace",
+                        "lit_redstone_lamp",
+                        "lit_redstone_ore",
+                        "lit_smoker",
+                        "element_3",
+                        "element_116",
+                        "lodestone",
+                        "loom",
+                        "element_71",
+                        "magenta_candle",
+                        "magenta_candle_cake",
+                        "magenta_carpet",
+                        "magenta_concrete",
+                        "magenta_concrete_powder",
+                        "magenta_glazed_terracotta",
+                        "magenta_shulker_box",
+                        "magenta_stained_glass",
+                        "magenta_stained_glass_pane",
+                        "magenta_terracotta",
+                        "magenta_wool",
+                        "magma",
+                        "element_12",
+                        "element_25",
+                        "mangrove_button",
+                        "mangrove_door",
+                        "mangrove_fence",
+                        "mangrove_fence_gate",
+                        "mangrove_hanging_sign",
+                        "mangrove_leaves",
+                        "mangrove_log",
+                        "mangrove_planks",
+                        "mangrove_pressure_plate",
+                        "mangrove_propagule",
+                        "mangrove_roots",
+                        "mangrove_standing_sign",
+                        "mangrove_slab",
+                        "mangrove_stairs",
+                        "mangrove_trapdoor",
+                        "mangrove_wall_sign",
+                        "mangrove_wood",
+                        "material_reducer",
+                        "medium_amethyst_bud",
+                        "element_109",
+                        "melon_block",
+                        "melon_stem",
+                        "element_101",
+                        "element_80",
+                        "element_42",
+                        "mob_spawner",
+                        "element_115",
+                        "moss_block",
+                        "moss_carpet",
+                        "mossy_cobblestone",
+                        "mossy_cobblestone_slab",
+                        "mossy_cobblestone_stairs",
+                        "mossy_cobblestone_wall",
+                        "mossy_stone_brick_slab",
+                        "mossy_stone_brick_stairs",
+                        "mossy_stone_brick_wall",
+                        "mossy_stone_bricks",
+                        "moving_block",
+                        "mud",
+                        "mud_brick_slab",
+                        "mud_brick_stairs",
+                        "mud_brick_wall",
+                        "mud_bricks",
+                        "muddy_mangrove_roots",
+                        "mushroom_stem",
+                        "mycelium",
+                        "element_60",
+                        "element_10",
+                        "element_93",
+                        "nether_brick_fence",
+                        "nether_brick_slab",
+                        "nether_brick_stairs",
+                        "nether_brick_wall",
+                        "nether_brick",
+                        "nether_gold_ore",
+                        "portal",
+                        "quartz_ore",
+                        "netherreactor",
+                        "nether_sprouts",
+                        "nether_wart",
+                        "nether_wart_block",
+                        "netherrack",
+                        "element_28",
+                        "element_113",
+                        "element_41",
+                        "element_7",
+                        "element_102",
+                        "noteblock",
+                        "wooden_button",
+                        "wooden_door",
+                        "oak_fence",
+                        "fence_gate",
+                        "oak_hanging_sign",
+                        "oak_leaves",
+                        "oak_log",
+                        "oak_planks",
+                        "wooden_pressure_plate",
+                        "oak_sapling",
+                        "standing_sign",
+                        "oak_slab",
+                        "oak_stairs",
+                        "trapdoor",
+                        "wall_sign",
+                        "oak_wood",
+                        "observer",
+                        "obsidian",
+                        "ochre_froglight",
+                        "element_118",
+                        "open_eyeblossom",
+                        "orange_candle",
+                        "orange_candle_cake",
+                        "orange_carpet",
+                        "orange_concrete",
+                        "orange_concrete_powder",
+                        "orange_glazed_terracotta",
+                        "orange_shulker_box",
+                        "orange_stained_glass",
+                        "orange_stained_glass_pane",
+                        "orange_terracotta",
+                        "orange_tulip",
+                        "orange_wool",
+                        "element_76",
+                        "oxeye_daisy",
+                        "oxidized_chiseled_copper",
+                        "oxidized_copper",
+                        "oxidized_copper_bulb",
+                        "oxidized_copper_door",
+                        "oxidized_copper_grate",
+                        "oxidized_copper_trapdoor",
+                        "oxidized_cut_copper",
+                        "oxidized_cut_copper_slab",
+                        "oxidized_cut_copper_stairs",
+                        "element_8",
+                        "packed_ice",
+                        "packed_mud",
+                        "pale_hanging_moss",
+                        "pale_moss_block",
+                        "pale_moss_carpet",
+                        "pale_oak_button",
+                        "pale_oak_door",
+                        "pale_oak_fence",
+                        "pale_oak_fence_gate",
+                        "pale_oak_hanging_sign",
+                        "pale_oak_leaves",
+                        "pale_oak_log",
+                        "pale_oak_planks",
+                        "pale_oak_pressure_plate",
+                        "pale_oak_sapling",
+                        "pale_oak_standing_sign",
+                        "pale_oak_slab",
+                        "pale_oak_stairs",
+                        "pale_oak_trapdoor",
+                        "pale_oak_wall_sign",
+                        "pale_oak_wood",
+                        "element_46",
+                        "pearlescent_froglight",
+                        "peony",
+                        "petrified_oak_slab",
+                        "element_15",
+                        "piglin_head",
+                        "pink_candle",
+                        "pink_candle_cake",
+                        "pink_carpet",
+                        "pink_concrete",
+                        "pink_concrete_powder",
+                        "pink_glazed_terracotta",
+                        "pink_petals",
+                        "pink_shulker_box",
+                        "pink_stained_glass",
+                        "pink_stained_glass_pane",
+                        "pink_terracotta",
+                        "pink_tulip",
+                        "pink_wool",
+                        "piston",
+                        "piston_arm_collision",
+                        "pitcher_crop",
+                        "pitcher_plant",
+                        "element_78",
+                        "player_head",
+                        "element_94",
+                        "podzol",
+                        "pointed_dripstone",
+                        "polished_andesite",
+                        "polished_andesite_slab",
+                        "polished_andesite_stairs",
+                        "polished_basalt",
+                        "polished_blackstone",
+                        "polished_blackstone_brick_slab",
+                        "polished_blackstone_brick_stairs",
+                        "polished_blackstone_brick_wall",
+                        "polished_blackstone_bricks",
+                        "polished_blackstone_button",
+                        "polished_blackstone_pressure_plate",
+                        "polished_blackstone_slab",
+                        "polished_blackstone_stairs",
+                        "polished_blackstone_wall",
+                        "polished_deepslate",
+                        "polished_deepslate_slab",
+                        "polished_deepslate_stairs",
+                        "polished_deepslate_wall",
+                        "polished_diorite",
+                        "polished_diorite_slab",
+                        "polished_diorite_stairs",
+                        "polished_granite",
+                        "polished_granite_slab",
+                        "polished_granite_stairs",
+                        "polished_tuff",
+                        "polished_tuff_slab",
+                        "polished_tuff_stairs",
+                        "polished_tuff_wall",
+                        "element_84",
+                        "poppy",
+                        "element_19",
+                        "potatoes",
+                        "powder_snow",
+                        "powered_comparator",
+                        "golden_rail",
+                        "powered_repeater",
+                        "element_59",
+                        "prismarine",
+                        "prismarine_brick_slab",
+                        "prismarine_bricks_stairs",
+                        "prismarine_bricks",
+                        "prismarine_slab",
+                        "prismarine_stairs",
+                        "prismarine_wall",
+                        "element_61",
+                        "element_91",
+                        "pumpkin",
+                        "pumpkin_stem",
+                        "purple_candle",
+                        "purple_candle_cake",
+                        "purple_carpet",
+                        "purple_concrete",
+                        "purple_concrete_powder",
+                        "purple_glazed_terracotta",
+                        "purple_shulker_box",
+                        "purple_stained_glass",
+                        "purple_stained_glass_pane",
+                        "purple_terracotta",
+                        "colored_torch_purple",
+                        "purple_wool",
+                        "purpur_block",
+                        "purpur_pillar",
+                        "purpur_slab",
+                        "purpur_stairs",
+                        "quartz_bricks",
+                        "quartz_pillar",
+                        "quartz_slab",
+                        "quartz_stairs",
+                        "element_88",
+                        "element_86",
+                        "rail",
+                        "red_candle",
+                        "red_candle_cake",
+                        "red_carpet",
+                        "red_concrete",
+                        "red_concrete_powder",
+                        "red_glazed_terracotta",
+                        "red_mushroom",
+                        "red_mushroom_block",
+                        "red_nether_brick_slab",
+                        "red_nether_brick_stairs",
+                        "red_nether_brick_wall",
+                        "red_nether_brick",
+                        "red_sand",
+                        "red_sandstone",
+                        "red_sandstone_slab",
+                        "red_sandstone_stairs",
+                        "red_sandstone_wall",
+                        "red_shulker_box",
+                        "red_stained_glass",
+                        "red_stained_glass_pane",
+                        "red_terracotta",
+                        "colored_torch_red",
+                        "red_tulip",
+                        "red_wool",
+                        "redstone_lamp",
+                        "redstone_ore",
+                        "redstone_torch",
+                        "redstone_wire",
+                        "reinforced_deepslate",
+                        "reserved6",
+                        "resin_brick_slab",
+                        "resin_brick_stairs",
+                        "resin_brick_wall",
+                        "resin_bricks",
+                        "resin_clump",
+                        "respawn_anchor",
+                        "element_75",
+                        "element_45",
+                        "element_111",
+                        "dirt_with_roots",
+                        "rose_bush",
+                        "element_37",
+                        "element_44",
+                        "element_104",
+                        "element_62",
+                        "sand",
+                        "sandstone",
+                        "sandstone_slab",
+                        "sandstone_stairs",
+                        "sandstone_wall",
+                        "scaffolding",
+                        "element_21",
+                        "sculk",
+                        "sculk_catalyst",
+                        "sculk_sensor",
+                        "sculk_shrieker",
+                        "sculk_vein",
+                        "sea_lantern",
+                        "sea_pickle",
+                        "element_106",
+                        "seagrass",
+                        "element_34",
+                        "short_grass",
+                        "shroomlight",
+                        "undyed_shulker_box",
+                        "element_14",
+                        "element_47",
+                        "skeleton_skull",
+                        "slime",
+                        "small_amethyst_bud",
+                        "small_dripleaf_block",
+                        "smithing_table",
+                        "smoker",
+                        "smooth_basalt",
+                        "deprecated_purpur_block_2",
+                        "smooth_quartz",
+                        "smooth_quartz_slab",
+                        "smooth_quartz_stairs",
+                        "smooth_red_sandstone",
+                        "smooth_red_sandstone_slab",
+                        "smooth_red_sandstone_stairs",
+                        "smooth_sandstone",
+                        "smooth_sandstone_slab",
+                        "smooth_sandstone_stairs",
+                        "smooth_stone",
+                        "smooth_stone_slab",
+                        "sniffer_egg",
+                        "snow_layer",
+                        "snow",
+                        "element_11",
+                        "soul_campfire",
+                        "soul_fire",
+                        "soul_lantern",
+                        "soul_sand",
+                        "soul_soil",
+                        "soul_torch",
+                        "sponge",
+                        "spore_blossom",
+                        "spruce_button",
+                        "spruce_door",
+                        "spruce_fence",
+                        "spruce_fence_gate",
+                        "spruce_hanging_sign",
+                        "spruce_leaves",
+                        "spruce_log",
+                        "spruce_planks",
+                        "spruce_pressure_plate",
+                        "spruce_sapling",
+                        "spruce_standing_sign",
+                        "spruce_slab",
+                        "spruce_stairs",
+                        "spruce_trapdoor",
+                        "spruce_wall_sign",
+                        "spruce_wood",
+                        "standing_banner",
+                        "sticky_piston",
+                        "sticky_piston_arm_collision",
+                        "stone",
+                        "stone_brick_slab",
+                        "stone_brick_stairs",
+                        "stone_brick_wall",
+                        "stone_bricks",
+                        "stone_button",
+                        "stone_pressure_plate",
+                        "normal_stone_slab",
+                        "normal_stone_stairs",
+                        "stonecutter",
+                        "stonecutter_block",
+                        "stripped_acacia_log",
+                        "stripped_acacia_wood",
+                        "stripped_birch_log",
+                        "stripped_birch_wood",
+                        "stripped_cherry_log",
+                        "stripped_cherry_wood",
+                        "stripped_crimson_hyphae",
+                        "stripped_crimson_stem",
+                        "stripped_dark_oak_log",
+                        "stripped_dark_oak_wood",
+                        "stripped_jungle_log",
+                        "stripped_jungle_wood",
+                        "stripped_mangrove_log",
+                        "stripped_mangrove_wood",
+                        "stripped_oak_log",
+                        "stripped_oak_wood",
+                        "stripped_pale_oak_log",
+                        "stripped_pale_oak_wood",
+                        "stripped_spruce_log",
+                        "stripped_spruce_wood",
+                        "stripped_warped_hyphae",
+                        "stripped_warped_stem",
+                        "element_38",
+                        "reeds",
+                        "element_16",
+                        "sunflower",
+                        "suspicious_gravel",
+                        "suspicious_sand",
+                        "sweet_berry_bush",
+                        "tall_grass",
+                        "element_73",
+                        "target",
+                        "element_43",
+                        "element_52",
+                        "element_117",
+                        "element_65",
+                        "hardened_clay",
+                        "element_81",
+                        "element_90",
+                        "element_69",
+                        "element_50",
+                        "tinted_glass",
+                        "element_22",
+                        "tnt",
+                        "torch",
+                        "torchflower",
+                        "torchflower_crop",
+                        "trapped_chest",
+                        "trial_spawner",
+                        "trip_wire",
+                        "tripwire_hook",
+                        "tube_coral",
+                        "tube_coral_block",
+                        "tube_coral_fan",
+                        "tube_coral_wall_fan",
+                        "tuff",
+                        "tuff_brick_slab",
+                        "tuff_brick_stairs",
+                        "tuff_brick_wall",
+                        "tuff_bricks",
+                        "tuff_slab",
+                        "tuff_stairs",
+                        "tuff_wall",
+                        "element_74",
+                        "turtle_egg",
+                        "twisting_vines",
+                        "underwater_tnt",
+                        "underwater_torch",
+                        "unknown",
+                        "element_0",
+                        "unlit_redstone_torch",
+                        "unpowered_comparator",
+                        "unpowered_repeater",
+                        "element_92",
+                        "element_23",
+                        "vault",
+                        "verdant_froglight",
+                        "vine",
+                        "wall_banner",
+                        "warped_button",
+                        "warped_door",
+                        "warped_fence",
+                        "warped_fence_gate",
+                        "warped_fungus",
+                        "warped_hanging_sign",
+                        "warped_hyphae",
+                        "warped_nylium",
+                        "warped_planks",
+                        "warped_pressure_plate",
+                        "warped_roots",
+                        "warped_standing_sign",
+                        "warped_slab",
+                        "warped_stairs",
+                        "warped_stem",
+                        "warped_trapdoor",
+                        "warped_wall_sign",
+                        "warped_wart_block",
+                        "waxed_copper",
+                        "waxed_chiseled_copper",
+                        "waxed_copper_bulb",
+                        "waxed_copper_door",
+                        "waxed_copper_grate",
+                        "waxed_copper_trapdoor",
+                        "waxed_cut_copper",
+                        "waxed_cut_copper_slab",
+                        "waxed_cut_copper_stairs",
+                        "waxed_exposed_chiseled_copper",
+                        "waxed_exposed_copper",
+                        "waxed_exposed_copper_bulb",
+                        "waxed_exposed_copper_door",
+                        "waxed_exposed_copper_grate",
+                        "waxed_exposed_copper_trapdoor",
+                        "waxed_exposed_cut_copper",
+                        "waxed_exposed_cut_copper_slab",
+                        "waxed_exposed_cut_copper_stairs",
+                        "waxed_oxidized_chiseled_copper",
+                        "waxed_oxidized_copper",
+                        "waxed_oxidized_copper_bulb",
+                        "waxed_oxidized_copper_door",
+                        "waxed_oxidized_copper_grate",
+                        "waxed_oxidized_copper_trapdoor",
+                        "waxed_oxidized_cut_copper",
+                        "waxed_oxidized_cut_copper_slab",
+                        "waxed_oxidized_cut_copper_stairs",
+                        "waxed_weathered_chiseled_copper",
+                        "waxed_weathered_copper",
+                        "waxed_weathered_copper_bulb",
+                        "waxed_weathered_copper_door",
+                        "waxed_weathered_copper_grate",
+                        "waxed_weathered_copper_trapdoor",
+                        "waxed_weathered_cut_copper",
+                        "waxed_weathered_cut_copper_slab",
+                        "waxed_weathered_cut_copper_stairs",
+                        "weathered_chiseled_copper",
+                        "weathered_copper",
+                        "weathered_copper_bulb",
+                        "weathered_copper_door",
+                        "weathered_copper_grate",
+                        "weathered_copper_trapdoor",
+                        "weathered_cut_copper",
+                        "weathered_cut_copper_slab",
+                        "weathered_cut_copper_stairs",
+                        "weeping_vines",
+                        "wet_sponge",
+                        "wheat",
+                        "white_candle",
+                        "white_candle_cake",
+                        "white_carpet",
+                        "white_concrete",
+                        "white_concrete_powder",
+                        "white_glazed_terracotta",
+                        "white_shulker_box",
+                        "white_stained_glass",
+                        "white_stained_glass_pane",
+                        "white_terracotta",
+                        "white_tulip",
+                        "white_wool",
+                        "wither_rose",
+                        "wither_skeleton_skull",
+                        "element_54",
+                        "yellow_candle",
+                        "yellow_candle_cake",
+                        "yellow_carpet",
+                        "yellow_concrete",
+                        "yellow_concrete_powder",
+                        "yellow_glazed_terracotta",
+                        "yellow_shulker_box",
+                        "yellow_stained_glass",
+                        "yellow_stained_glass_pane",
+                        "yellow_terracotta",
+                        "yellow_wool",
+                        "element_70",
+                        "element_39",
+                        "element_30",
+                        "element_40",
+                        "zombie_head"
+                    ]
+                }
+            },
+
+            "xp_backrooms:is_searching": {
+                // Usually active druing 'general' and and 'is_searching' states
+                "minecraft:home": {
+                    "restriction_radius": 30,
+                    "restriction_type": "random_movement"
+                },
+                "minecraft:behavior.move_towards_home_restriction": {
+                    "priority": 4,
+                    "speed_multiplier": 0.385
+                }
+            },
+
+            "xp_backrooms:target_sensor": {
+                "minecraft:target_nearby_sensor": {
+                    "inside_range": 2,
+                    "on_inside_range": {
+                        "event": "xp_backrooms:set_printer_nearby_true",
+                        "target": "self",
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "target",
+                                    "value": "itemPrinterLoud"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "minecraft:behavior.nearest_prioritized_attackable_target": {
+                    "priority": 1,
+                    "must_reach": false,
+                    "set_persistent": false,
+                    "reselect_targets": true,
+                    "entity_types": [
+                        {
+                            "priority": 0,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "enum_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:entity_state",
+                                        "operator": "!=",
+                                        "value": "inspection"
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "is_sneaking",
+                                        "subject": "other"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.custom"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.in_locker"
+                                    }
+                                ]
+                            },
+                            "must_see": true,
+                            "must_see_forget_duration": 5,
+                            "max_dist": 12.5, // sneaking multiplies this value by 0.8x, and we want 10 block range
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 1
+                        },
+                        {
+                            "priority": 0,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "enum_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:entity_state",
+                                        "operator": "!=",
+                                        "value": "inspection"
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "is_sneaking",
+                                        "subject": "other",
+                                        "operator": "not"
+                                    },
+                                    {
+                                        "test": "is_sprinting",
+                                        "subject": "other",
+                                        "operator": "not"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.custom"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.in_locker"
+                                    }
+                                ]
+                            },
+                            "must_see": true,
+                            "must_see_forget_duration": 5,
+                            "max_dist": 32,
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 1
+                        },
+                        {
+                            "priority": 0,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "enum_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:entity_state",
+                                        "operator": "!=",
+                                        "value": "inspection"
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "is_sprinting",
+                                        "subject": "other"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.custom"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "operator": "!=",
+                                        "value": "xp_backrooms:player.hiding.in_locker"
+                                    }
+                                ]
+                            },
+                            "must_see": false,
+                            "must_see_forget_duration": 5,
+                            "max_dist": 48,
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 1
+                        },
+
+                        // Item printer
+                        {
+                            "priority": 1,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "bool_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:printer_nearby",
+                                        "value": false
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "itemPrinterLoud"
+                                    }
+                                ]
+                            },
+                            "max_dist": 64,
+                            "must_see": false,
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 1
+                        },
+
+                        // Distraction entities
+                        {
+                            "priority": 0,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "enum_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:entity_state",
+                                        "value": "inspection"
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "distractorEntity"
+                                    },
+                                    {
+                                        "test": "int_property",
+                                        "subject": "other",
+                                        "domain": "xp_backrooms:distraction_priority",
+                                        "operator": "==",
+                                        "value": 3
+                                    }
+                                ]
+                            },
+                            "max_dist": 128, // Critical Distraction
+                            "must_see": false,
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 0.8
+                        },
+                        {
+                            "priority": 2,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "enum_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:entity_state",
+                                        "value": "inspection"
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "distractorEntity"
+                                    },
+                                    {
+                                        "test": "int_property",
+                                        "subject": "other",
+                                        "domain": "xp_backrooms:distraction_priority",
+                                        "operator": "==",
+                                        "value": 2
+                                    }
+                                ]
+                            },
+                            "max_dist": 64, // Loud Distraction
+                            "must_see": false,
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 0.65
+                        },
+                        {
+                            "priority": 3,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "enum_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:entity_state",
+                                        "value": "inspection"
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "distractorEntity"
+                                    },
+                                    {
+                                        "test": "int_property",
+                                        "subject": "other",
+                                        "domain": "xp_backrooms:distraction_priority",
+                                        "operator": "==",
+                                        "value": 1
+                                    }
+                                ]
+                            },
+                            "max_dist": 24, // Sound/normal Distraction
+                            "must_see": false,
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 0.55
+                        },
+
+                        // Locker target (only when searching)
+                        {
+                            "priority": 1,
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "enum_property",
+                                        "subject": "self",
+                                        "domain": "xp_backrooms:entity_state",
+                                        "value": "searching"
+                                    },
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "lockerTarget"
+                                    }
+                                ]
+                            },
+                            "max_dist": 64,
+                            "must_see": false,
+                            "reevaluate_description": true,
+                            "sprint_speed_multiplier": 0.0
+                        }
+                    ]
+                }
+            },
+            "xp_backrooms:spawned_naturally": {
+                // While using dummy properties to save entity's state is usually a bad practice,
+                // they have an advantage of being assigned instantly after spawning (unlike
+                // tags a and custom properties). We use this property here to do some tests
+                // when world.afterEvents.entitySpawn is triggered.
+                "minecraft:variant": {
+                    "value": 0
+                },
+                "minecraft:despawn": {
+                    "despawn_from_chance": false,
+                    "despawn_from_distance": {
+                        "min_distance": 256
+                    },
+                    "despawn_from_inactivity": true,
+                    "despawn_from_simulation_edge": true,
+                    "min_range_inactivity_timer": 30,
+                    "remove_child_entities": false
+                }
+            },
+            "xp_backrooms:spawned_by_player": {
+                "minecraft:variant": {
+                    "value": 1
+                },
+                "minecraft:persistent": {}
+            },
+
+            "xp_backrooms:is_interacting": {
+                "minecraft:movement": {
+                    "value": 0.0
+                },
+                "minecraft:pushable": {
+                    "is_pushable": false,
+                    "is_pushable_by_piston": false
+                }
+            }
+        },
+
+        "events": {
+            "xp_backrooms:entity_spawn": {
+                // Used in spawn rules
+                "sequence": [
+                    { "trigger": "xp_backrooms:bacteria_setup" },
+                    {
+                        "add": {
+                            "component_groups": [
+                                "xp_backrooms:spawned_naturally"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "minecraft:entity_spawned": {
+                "sequence": [
+                    { "trigger": "xp_backrooms:bacteria_setup" },
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "player"
+                        },
+                        "add": {
+                            "component_groups": [
+                                "xp_backrooms:spawned_by_player"
+                            ]
+                        }
+                    },
+                    {
+                        // Using summon command counts as spawning naturally,
+                        // but desn't trigger the despawn from
+                        // "spawningGracePeriod" after entering the Backrooms.
+                        "filters": {
+                            "test": "is_family",
+                            "operator": "!=",
+                            // Technically there is no 'subject' here but in that case
+                            // it will also return true.
+                            "subject": "other",
+                            "value": "player"
+                        },
+                        "add": {
+                            "component_groups": [
+                                "xp_backrooms:spawned_naturally"
+                            ]
+                        }
+                    }
+                ]
+            },
+
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": { "component_groups": ["xp_backrooms:instant_despawn"] }
+            },
+
+            "xp_backrooms:bacteria_setup": {
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:general",
+                        "xp_backrooms:target_sensor"
+                    ]
+                }
+            },
+
+            "xp_backrooms:is_doing_takedown": {
+                "set_property": {
+                    "xp_backrooms:is_doing_takedown": true
+                },
+                "add": {
+                    "component_groups": ["xp_backrooms:is_doing_takedown"]
+                },
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:general",
+                        "xp_backrooms:target_sensor"
+                    ]
+                }
+            },
+            "xp_backrooms:is_done_takedown": {
+                "set_property": {
+                    "xp_backrooms:is_doing_takedown": false
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:general",
+                        "xp_backrooms:target_sensor"
+                    ]
+                },
+                "remove": {
+                    "component_groups": ["xp_backrooms:is_doing_takedown"]
+                }
+            },
+
+            "xp_backrooms:is_triggered": {
+                "add": {
+                    "component_groups": ["xp_backrooms:is_triggered"]
+                },
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:is_not_triggered.not_printer_target",
+                        "xp_backrooms:is_not_triggered.printer_target"
+                    ]
+                }
+            },
+
+            "xp_backrooms:is_chasing": {
+                "remove": {
+                    "component_groups": ["xp_backrooms:is_triggered"]
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:is_not_triggered.not_printer_target",
+                        "xp_backrooms:break_blocks"
+                    ]
+                }
+            },
+
+            "xp_backrooms:is_searching": {
+                "trigger": "xp_backrooms:is_not_triggered.not_printer_target",
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:break_blocks"
+                    ]
+                },
+                "add": {
+                    "component_groups": ["xp_backrooms:is_searching"]
+                }
+            },
+            "xp_backrooms:stop_searching": {
+                "remove": {
+                    "component_groups": ["xp_backrooms:is_searching"]
+                }
+            },
+
+            "xp_backrooms:is_interacting": {
+                "remove": {
+                    "component_groups":[
+                        "xp_backrooms:general",
+                        "xp_backrooms:is_not_triggered.not_printer_target",
+                        "xp_backrooms:is_not_triggered.printer_target",
+                        "xp_backrooms:is_triggered",
+                        "xp_backrooms:break_blocks"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:is_interacting"
+                    ]
+                }
+            },
+            "xp_backrooms:stop_interacting": {
+                "add": {
+                    "component_groups": ["xp_backrooms:general"]
+                },
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:is_interacting"
+                    ]
+                }
+            },
+            "xp_backrooms:set_target": {
+                "sequence": [
+                    {
+                        "queue_command": {
+                            "command": [
+                                "tag @e remove xp_backrooms_bacteria_target",
+                                "tag @s add xp_backrooms_bacteria_target"
+                            ],
+                            "target": "target"
+                        }
+                    },
+                    {
+                        "queue_command": {
+                            "command": "scriptevent xp_backrooms:bacteria.set_target @e[c=1,tag=xp_backrooms_bacteria_target]",
+                            "target": "self"
+                        }
+                    }
+                ]
+            },
+            "xp_backrooms:clear_target": {
+                "queue_command": {
+                    "command": "scriptevent xp_backrooms:bacteria.clear_target",
+                    "target": "self"
+                }
+            },
+            "xp_backrooms:reset_printer_nearby": {
+                "set_property": {
+                    "xp_backrooms:printer_nearby": false
+                }
+            },
+            "xp_backrooms:set_printer_nearby_true": {
+                "set_property": {
+                    "xp_backrooms:printer_nearby": true
+                }
+            },
+
+            // switching between printer and not printer target
+            "xp_backrooms:is_not_triggered.not_printer_target": {
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:is_not_triggered.printer_target"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:is_not_triggered.not_printer_target"
+                    ]
+                }
+            },
+            "xp_backrooms:is_not_triggered.printer_target": {
+                "remove": {
+                    "component_groups": [
+                        "xp_backrooms:is_not_triggered.not_printer_target"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "xp_backrooms:is_not_triggered.printer_target"
+                    ]
+                }
+            }
+        }
+    }
+}

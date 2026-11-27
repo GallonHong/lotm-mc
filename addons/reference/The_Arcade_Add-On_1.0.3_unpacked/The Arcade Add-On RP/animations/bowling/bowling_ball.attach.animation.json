@@ -1,0 +1,64 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.vol_arcade.bowling.ball.charge": {
+			"loop": true,
+			"bones": {
+				"ball": {
+					"rotation": [-68.287, -4.633, -2.0389],
+					"position": [4.48853, 0.66813, -6.66757]
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.ball.velocity": {
+			"loop": true,
+			"bones": {
+				"bowling_vel1": {
+					"scale": "math.round(math.clamp(variable.charge * 6, 0, 1))"
+				},
+				"bowling_vel2": {
+					"scale": "math.round(math.clamp(variable.charge * 6 - 1, 0, 1))"
+				},
+				"bowling_vel3": {
+					"scale": "math.round(math.clamp(variable.charge * 6 - 2, 0, 1))"
+				},
+				"bowling_vel4": {
+					"scale": "math.round(math.clamp(variable.charge * 6 - 3, 0, 1))"
+				},
+				"bowling_vel5": {
+					"scale": "math.round(math.clamp(variable.charge * 6 - 4, 0, 1))"
+				},
+				"bowling_vel6": {
+					"scale": "math.round(math.clamp(variable.charge * 6 - 5, 0, 1))"
+				},
+				"bowling_vel": {
+					"rotation": [0, 0, 0],
+					"position": [0, 1, 0],
+					"scale": [0.5, "1+math.clamp((v.charge-0.5)*2, 0, 1)*1", 1]
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.ball.first_person": {
+			"loop": true,
+			"bones": {
+				"ball": {
+					"rotation": [-270, 25, -180],
+					"position": [-9.42106, 1.07148, -5.59435],
+					"scale": 0.75
+				}
+			}
+		},
+		"animation.vol_arcade.bowling.ball.third_person": {
+			"loop": true,
+			"bones": {
+				"ball": {
+					"rotation": [-45, 0, -90],
+					"position": [0, -8, -2]
+				},
+				"bowling_vel": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

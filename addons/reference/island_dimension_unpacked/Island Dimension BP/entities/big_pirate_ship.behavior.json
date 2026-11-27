@@ -1,0 +1,143 @@
+{
+    "format_version": "1.20.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "finearts_island_dimension:big_pirate_ship",
+            "is_summonable": true,
+            "is_spawnable": true,
+            "is_experimental": false
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_gravity": true,
+                "has_collision": true
+            },
+            "minecraft:collision_box": {
+                "width": 4.5,
+                "height": 1.4
+            },
+            "minecraft:behavior.rise_to_liquid_level": {
+                "priority": 0,
+                "liquid_y_offset": 0.025,
+                "rise_delta": 0.015,
+                "sink_delta": 0.015
+            },
+            "minecraft:underwater_movement": {
+                "value": 0.08
+            },
+            "minecraft:navigation.walk": {
+                "can_sink": false
+            },
+            "minecraft:input_ground_controlled": {},
+            "minecraft:movement": {
+                "value": 0.1
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:is_collidable": {},
+            "minecraft:rideable": {
+                "seat_count": 4,
+                "interact_text": "action.interact.enter_boat",
+                "seats": [
+                    {
+                        "position": [0, 2, -1.6]
+                    },
+                    {
+                        "position": [0, 1.5, 1.6]
+                    },
+                    {
+                        "position": [1, 2, -2.2]
+                    },
+                    {
+                        "position": [-1, 2, -2.2]
+                    }
+                ]
+            }
+        },
+        "component_groups": {
+            "healthy_state": {
+                "minecraft:damage_sensor": {
+                    "triggers": {
+                        "cause": "all",
+                        "deals_damage": false,
+                        "on_damage": {
+                            "filters": { "test": "is_family", "subject": "other", "value": "player" },
+                            "event": "finearts:take_hit_1"
+                        }
+                    }
+                }
+            },
+            "hit_state_1": {
+                "minecraft:damage_sensor": {
+                    "triggers": {
+                        "cause": "all",
+                        "deals_damage": false,
+                        "on_damage": {
+                            "filters": { "test": "is_family", "subject": "other", "value": "player" },
+                            "event": "finearts:take_hit_2"
+                        }
+                    }
+                }
+            },
+            "hit_state_2": {
+                "minecraft:damage_sensor": {
+                    "triggers": {
+                        "cause": "all",
+                        "deals_damage": false,
+                        "on_damage": {
+                            "filters": { "test": "is_family", "subject": "other", "value": "player" },
+                            "event": "finearts:despawn_ship"
+                        }
+                    }
+                }
+            },
+            "ship_despawn_group": {
+                "minecraft:instant_despawn": {}
+            },
+            "waiting_despawn_state": {
+                "minecraft:timer": {
+                    "looping": false,
+                    "time": 0.05,
+                    "time_down_event": {
+                        "event": "finearts:despawn_ship_final",
+                        "target": "self"
+                    }
+                }
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": [ "healthy_state" ]
+                }
+            },
+            "finearts:take_hit_1": {
+                "remove": { "component_groups": [ "healthy_state" ] },
+                "add": { "component_groups": [ "hit_state_1" ] },
+                "queue_command": {
+                    "command": ["playsound dig.wood @a ~ ~ ~"],
+                    "target": "self"
+                }
+            },
+            "finearts:take_hit_2": {
+                "remove": { "component_groups": [ "hit_state_1" ] },
+                "add": { "component_groups": [ "hit_state_2" ] },
+                "queue_command": {
+                    "command": ["playsound dig.wood @a ~ ~ ~"],
+                    "target": "self"
+                }
+            },
+            "finearts:despawn_ship": {
+                "remove": { "component_groups": [ "hit_state_2" ] },
+                "add": { "component_groups": [ "waiting_despawn_state" ] },
+                "queue_command": {
+                    "command": ["loot spawn ~ ~ ~ loot finearts/island_dimension/entities/big_pirate_ship_drop"],
+                    "target": "self"
+                }
+            },
+            "finearts:despawn_ship_final": {
+                "remove": { "component_groups": [ "waiting_despawn_state" ] },
+                "add": { "component_groups": [ "ship_despawn_group" ] }
+            }
+        }
+    }
+}

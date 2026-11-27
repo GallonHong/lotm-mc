@@ -1,0 +1,126 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "finearts_island_dimension:crow",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "is_experimental": false
+        },
+        "component_groups": {},
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "crow",
+                    "mob"
+                ]
+            },
+            "minecraft:health": {
+                "value": 10,
+                "max": 10
+            },
+            "minecraft:collision_box": {
+                "width": 0.6,
+                "height": 1.8
+            },
+            "minecraft:physics": {},
+            "minecraft:movement": {
+                "value": 0.4
+            },
+            "minecraft:can_fly": {},
+            "minecraft:movement.fly": {},
+            "minecraft:navigation.fly": {
+                "can_path_from_air": true,
+                "can_path_over_water": false,
+                "can_breach": true,
+                "can_sink": false,
+                "can_swim": true,
+                "avoid_damage_blocks": true,
+                "avoid_water": true,
+                "blocks_to_avoid": [
+                    "minecraft:water",
+                    "minecraft:flowing_water"
+                ]
+            },
+            "minecraft:behavior.float": {
+                "priority": 0
+            },
+            "minecraft:behavior.avoid_block": {
+                "priority": 0,
+                "search_range": 8,
+                "search_height": 6,
+                "target_selection_method": "nearest",
+                "tick_interval": 1,
+                "walk_speed_modifier": 1.5,
+                "sprint_speed_modifier": 2,
+                "target_blocks": [
+                    "minecraft:water",
+                    "minecraft:flowing_water"
+                ]
+            },
+            "minecraft:behavior.move_to_land": {
+                "priority": 1,
+                "search_range": 32,
+                "search_height": 16,
+                "search_count": 80,
+                "goal_radius": 2,
+                "speed_multiplier": 2
+            },
+            "minecraft:behavior.avoid_mob_type": {
+                "priority": 2,
+                "avoid_target_xz": 20,
+                "avoid_target_y": 10,
+                "max_flee": 10,
+                "sprint_distance": 10,
+                "ignore_visibility": true,
+                "probability_per_strength": 0,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "any_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "player"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "scarecrow"
+                                }
+                            ]
+                        },
+                        "max_dist": 10,
+                        "walk_speed_multiplier": 1.5,
+                        "sprint_speed_multiplier": 2
+                    }
+                ]
+            },
+            "minecraft:behavior.random_fly": {
+                "priority": 4,
+                "xz_dist": 15,
+                "y_dist": 5,
+                "y_offset": 1,
+                "speed_multiplier": 1.25,
+                "can_land_on_trees": true,
+                "avoid_damage_blocks": true
+            },
+            "minecraft:behavior.look_at_player": {
+                "priority": 7,
+                "look_distance": 6
+            },
+            "minecraft:behavior.random_look_around": {
+                "priority": 8
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "fall",
+                        "deals_damage": false
+                    }
+                ]
+            }
+        },
+        "events": {}
+    }
+}

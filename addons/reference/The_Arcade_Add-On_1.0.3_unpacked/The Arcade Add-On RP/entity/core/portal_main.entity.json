@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vol_arcade:portal_main",
+      "geometry": {
+        "default": "geometry.vol_arcade.core.pocket_arcade_portal",
+        "screen_0": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f0",
+        "screen_1": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f1",
+        "screen_2": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f2",
+        "screen_3": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f3",
+        "screen_4": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f4",
+        "screen_5": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f5",
+        "screen_6": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f6",
+        "screen_7": "geometry.vol_arcade.core.pocket_arcade_portal_screen_f7"
+      },
+      "textures": {
+        "default": "textures/volcano/arcade/entity/core/pocket_arcade_portal",
+        "portal": "textures/volcano/arcade/entity/core/portal_screen"
+      },
+      "materials": { "default": "entity_emissive_alpha_one_sided" },
+      "render_controllers": [
+        "controller.render.vol_arcade.core.portal_main",
+        "controller.render.vol_arcade.core.portal_screen"
+      ],
+      "particle_effects": { "ambient": "vol_arcade:portal_ambient" },
+      "animations": { "ambient": "animation.vol_arcade.core.portal.ambient" },
+      "scripts": { "animate": ["ambient"] }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.mythicus_blp.deep_sea_squid": {
+            "initial_state": "swimming",
+            "states": {
+                "swimming": {
+                    "animations": ["swim"],
+                    "transitions": [
+                        { "hurt": "v.hurt" }
+                    ]
+                },
+                "hurt": {
+                    "animations": ["swim"],
+                    "particle_effects": [
+                        { "effect": "ink", "locator": "body" }
+                    ],
+                    "transitions": [
+                        { "swimming": "!v.hurt" }
+                    ]
+                }
+            }
+        }
+    }
+}

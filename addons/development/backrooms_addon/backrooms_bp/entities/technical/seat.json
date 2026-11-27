@@ -1,0 +1,139 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "xp_backrooms:seat_entity",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "xp_backrooms:bed": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": false
+                }
+            },
+
+            "scripts": {
+                "animate": [
+                    {
+                        "bed": "q.property('xp_backrooms:bed')"
+                    }
+                ]
+            },
+            "animations": {
+                "bed": "controller.animation.xp_backrooms.bed"
+            }
+        },
+
+        "components": {
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:type_family": {
+                "family": ["inanimate", "backroomsTechnical", "seat"]
+            },
+
+            "minecraft:damage_sensor": {
+                "triggers": [{ "cause": "all", "deals_damage": "no" }]
+            },
+            "minecraft:collision_box": { "height": 0, "width": 0 },
+            "minecraft:fire_immune": {},
+            "minecraft:health": { "value": 1, "max": 1, "min": 1 },
+
+            "minecraft:environment_sensor": {
+                "triggers": {
+                    "event": "xp_backrooms:seat.gained_rider",
+                    "target": "self",
+                    "filters": { "test": "rider_count", "value": 1 }
+                }
+            },
+            "minecraft:inside_block_notifier": {
+                "block_list": [
+                    {
+                        "block": { "name": "xp_backrooms:metal_chair" },
+                        "exited_block_event": {
+                            "event": "xp_backrooms:instant_despawn",
+                            "target": "self"
+                        }
+                    }
+                ]
+            }
+        },
+
+        "component_groups": {
+            "xp_backrooms:instant_despawn": { "minecraft:instant_despawn": {} },
+
+            "xp_backrooms:seat.has_rider": {
+                "minecraft:environment_sensor": {
+                    "triggers": {
+                        "filters": { "test": "rider_count", "value": 0 },
+                        "event": "xp_backrooms:instant_despawn",
+                        "target": "self"
+                    }
+                }
+            },
+
+
+            "xp_backrooms:seat.unlocked_rotation": {
+                "minecraft:rideable": {
+                    "controlling_seat": 0,
+                    "seat_count": 1,
+                    "interact_text": "",
+                    "seats": [ { "position": [0, 0.0, 0] } ]
+                }
+            },
+
+            "xp_backrooms:seat.locked_rotation": {
+                "minecraft:rideable": {
+                    "controlling_seat": 0,
+                    "seat_count": 1,
+                    "interact_text": "",
+                    "seats": [
+                        {
+                            "position": [0, 0.0, 0],
+                            "lock_rider_rotation": 0,
+                            "rotate_rider_by": "q.ride_head_y_rotation - 180"
+                        }
+                    ]
+                }
+            }
+        },
+
+        "events": {
+            "minecraft:entity_spawned": {
+                "trigger": "xp_backrooms:seat.unlock_rotation"
+            },
+
+            "xp:instant_despawn": {
+                "trigger": "xp_backrooms:instant_despawn"
+            },
+            "xp_backrooms:instant_despawn": {
+                "add": { "component_groups": ["xp_backrooms:instant_despawn"] }
+            },
+
+            "xp_backrooms:seat.gained_rider": {
+                "add": { "component_groups": ["xp_backrooms:seat.has_rider"] }
+            },
+            "xp_backrooms:seat.lock_rotation": {
+                "add": { "component_groups": ["xp_backrooms:seat.locked_rotation"] },
+                "remove": { "component_groups": ["xp_backrooms:seat.unlocked_rotation"] }
+            },
+            "xp_backrooms:seat.unlock_rotation": {
+                "add": { "component_groups": ["xp_backrooms:seat.unlocked_rotation"] },
+                "remove": { "component_groups": ["xp_backrooms:seat.locked_rotation"] }
+            },
+
+            "xp_backrooms:bed": {
+                "trigger": "xp_backrooms:seat.unlock_rotation",
+                "set_property": { "xp_backrooms:bed": true }
+            }
+        }
+    }
+}

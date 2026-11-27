@@ -1,0 +1,180 @@
+{
+ "namespace": "how_to_play",
+
+ "how_to_play_screen@common.base_screen": {
+  "$screen_content": "how_to_play.how_to_play_screen_content",
+  "button_mappings": [
+   {
+    "from_button_id": "button.menu_cancel",
+    "to_button_id": "button.menu_exit",
+    "mapping_type": "global"
+   }
+  ]
+ },
+
+ "how_to_play_screen_content@common_dialogs.main_panel_no_buttons": {
+  "size": [ "90%", "90%" ],
+  "$text_name": "§l§6《我的明日》全系统生存指南§r",
+  "$show_close_button": true,
+  "$child_control": "how_to_play.guide_scroll"
+ },
+
+ "guide_scroll@common.scrolling_panel": {
+  "size": [ "100% - 8px", "100% - 8px" ],
+  "$scrolling_content": "how_to_play.guide_stack",
+  "$scroll_size": [ 5, "100% - 4px" ],
+  "$show_background": false
+ },
+
+ "guide_banner_box": {
+  "type": "panel",
+  "size": [ "100%", 58 ],
+  "controls": [
+   {
+    "banner": {
+     "type": "image",
+     "texture": "textures/ui/apocalypse/bp_banner",
+     "size": [ "100%", 54 ],
+     "bilinear": true
+    }
+   },
+   {
+    "overlay_title": {
+     "type": "label",
+     "text": "§l§f《我的明日》生存百科手册§r\n§e涵盖地图分区 / 福利抽奖 / 枪械护甲 / 副本灾害 / 城市摸金 / 后室 / 载具街机",
+     "shadow": true,
+     "text_alignment": "center",
+     "size": [ "94%", "100%c" ]
+    }
+   }
+  ]
+ },
+
+ "guide_chapter": {
+  "type": "stack_panel",
+  "orientation": "vertical",
+  "size": [ "100%", "100%c" ],
+  "$chapter_title": "",
+  "$chapter_body": "",
+  "$icon_1": "textures/ui/World",
+  "$icon_2": "textures/ui/gift_square",
+  "$icon_3": "textures/items/gold_ingot",
+  "controls": [
+   {
+    "header_row": {
+     "type": "stack_panel",
+     "orientation": "horizontal",
+     "size": [ "100%", 24 ],
+     "controls": [
+      {
+       "ic1": { "type": "image", "texture": "$icon_1", "size": [ 18, 18 ] }
+      },
+      { "sp1": { "type": "panel", "size": [ 4, 1 ] } },
+      {
+       "ic2": { "type": "image", "texture": "$icon_2", "size": [ 18, 18 ] }
+      },
+      { "sp2": { "type": "panel", "size": [ 4, 1 ] } },
+      {
+       "ic3": { "type": "image", "texture": "$icon_3", "size": [ 18, 18 ] }
+      },
+      { "sp3": { "type": "panel", "size": [ 8, 1 ] } },
+      {
+       "title_lbl": {
+        "type": "label",
+        "text": "$chapter_title",
+        "shadow": true,
+        "size": [ "fill", 20 ],
+        "font_size": "large"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "body_lbl": {
+     "type": "label",
+     "text": "$chapter_body",
+     "shadow": false,
+     "color": [ 0.92, 0.92, 0.92 ],
+     "size": [ "100%", "100%c" ]
+    }
+   },
+   {
+    "divider": {
+     "type": "panel",
+     "size": [ "100%", 10 ]
+    }
+   }
+  ]
+ },
+
+ "guide_stack": {
+  "type": "stack_panel",
+  "orientation": "vertical",
+  "size": [ "100% - 8px", "100%c" ],
+  "controls": [
+   { "banner@how_to_play.guide_banner_box": {} },
+   { "pad0": { "type": "panel", "size": [ "100%", 6 ] } },
+
+   {
+    "ch1@how_to_play.guide_chapter": {
+     "$icon_1": "textures/ui/apocalypse/home",
+     "$icon_2": "textures/ui/apocalypse/welfare",
+     "$icon_3": "textures/ui/apocalypse/hope_post",
+     "$chapter_title": "§l§e第一章 · 幸存者入门、地图分区与日常福利§r",
+     "$chapter_body": "§6[便携终端] §f使用背包中的指南针即可打开《我的明日》主菜单。\n§6[世界地图分区] §f主世界分为【安全区营地】（禁 PVP 与自然灾害，含补给/商店/工作台）、【法制区】（适度保护）与【危险区废墟】（高风险高回报，可在指南针顶部实时查看当前区块坐标与区域状态）。\n§6[日常福利系统] §f在主菜单「每日福利 / 战令 / 抽奖」中可完成：\n  §a- 每日签到与每日任务：§f稳定获取金币、基础零件与活跃度奖励。\n  §a- 希望报：§f查看废土每日头条、世界事件播报与幸存者投稿。\n  §a- 战令系统：§f完成日常与战斗目标升级战令，解锁限定枪械/游戏券/物资。\n  §a- 幸运抽奖与保底：§f各奖池独立累计保底次数，达到保底必出对应高阶大奖。\n§6[经济与传送] §f支持个人银行、玩家寄卖行、公共传送点、Home 与 TPA（进入副本/摸金/PVP/周本/后室后自动锁定传送防作弊）。"
+    }
+   },
+
+   {
+    "ch2@how_to_play.guide_chapter": {
+     "$icon_1": "textures/items/vep_ump45",
+     "$icon_2": "textures/items/flash_shield",
+     "$icon_3": "textures/mythicus/blp/items/armor/deep_sea_chestplate",
+     "$chapter_title": "§l§b第二章 · 枪械、配件与战术护甲§r",
+     "$chapter_body": "§6[枪械品质与打造] §f武器分为普通（白/绿）、稀有（蓝）、史诗（紫）、传说（橙/红）四档。蓝图可通过摸金、抽奖、周本或商城获取后打造，耐久可用对应零件或铁锭修复。\n§6[战术动作] §f潜行（下蹲）可精准开镜瞄准；部分冲锋枪如 §5UMP45「惊心动魄」§f 支持疾跑边跑边射且无扩散惩罚。\n§6[G52 战术闪光盾] §f右键释放强光致盲并定身前方怪物 3.5 秒（对后室怪物同样有效）；潜行正面举盾可大幅减伤并格挡后室一击必杀。\n§6[史诗护甲体系] §f高品质护甲提供额外生命上限（最高叠加至 100 HP）、枪械终伤减免与暴击率加成；§5史诗深海潜水服 4 件套§f 附带水下呼吸、水下夜视与水下疾速被动。"
+    }
+   },
+
+   {
+    "ch3@how_to_play.guide_chapter": {
+     "$icon_1": "textures/ui/apocalypse/dungeon",
+     "$icon_2": "textures/ui/apocalypse/world_event",
+     "$icon_3": "textures/ui/warning_alex",
+     "$chapter_title": "§l§a第三章 · 普通副本、突发事件、自然灾害与四季生存§r",
+     "$chapter_body": "§6[普通副本] §f在主菜单「副本行动」中可单人进入或由队长发起全队 Ready 挑战，通关获得零件、金币与装备。\n§6[突发事件] §f废土中会定时刷新每日世界事件与空投/感染潮，留意聊天栏与希望报提示前往争夺。\n§6[自然灾害与四季生存] §f主世界与摸金都市会随四季更替出现昼夜温差与自然灾害（极寒、酸雨、沙尘暴、陨石等）；注意穿戴保暖/防护装备或躲入室内与安全区。\n§e[隔离保护] §f安全区营地与后室内部均自动免疫自然灾害。"
+    }
+   },
+
+   {
+    "ch4@how_to_play.guide_chapter": {
+     "$icon_1": "textures/ui/apocalypse/extraction",
+     "$icon_2": "textures/ui/World",
+     "$icon_3": "textures/items/gold_ingot",
+     "$chapter_title": "§l§6第四章 · 城市摸金（Extraction City）§r",
+     "$chapter_body": "§6[入场与空投] §f在「战斗玩法 -> 城市摸金」选择城区落点空降入场，携带缓降保护。\n§6[搜刮与威胁] §f城市各街区分布普通至神话级物资箱，同时巡逻着强化突变体与高防精英，注意观察弹药与护甲耐久。\n§6[绿色撤离点] §f搜刮完毕后前往地图标注的地铁口、断桥、停机坪等绿色信标撤离点，坚守倒计时结束即可安全带出全部战利品。"
+    }
+   },
+
+   {
+    "ch5@how_to_play.guide_chapter": {
+     "$icon_1": "textures/xp/backrooms/items/almond_water_bottle",
+     "$icon_2": "textures/xp/backrooms/items/equipment/spectral_visor",
+     "$icon_3": "textures/xp/backrooms/items/equipment/hazmat_suit_chestplate",
+     "$chapter_title": "§l§5第五章 · 后室异常空间（Backrooms）§r",
+     "$chapter_body": "§6[解锁方式] §f菜单初始显示为「？？？」，需在世界探索并切入一次后室后永久解锁，之后即可从战斗菜单直接切入 Level 0。\n§6[区域规则] §f后室内禁止破坏方块、禁止指南针/TPA 秒传。包含 §eLevel 0 黄色迷宫§f 与高危 §c死亡层级（暗区跑酷）§f。\n§6[实体与战斗] §f细菌（300 HP）、笑魇（160 HP）、死亡实体（500 HP）均可用枪击杀并掉落 §b1~4 张街机游戏券§f；面灵（140/100/90 HP）不掉券。被击杀怪物会定时重新刷新。\n§6[搜刮与生存] §f首次进入赠送蓝色稀有 §9光谱面罩§f（佩戴夜视并显形笑魇）。储物柜、抽屉与尸体 §e每 30 分钟自然刷新§f，搜刮额外获得 §b1~2 张游戏券§f，有概率开出 §5UMP45「惊心动魄」§f！§9杏仁水§f 饮用可恢复 6 饥饿与 6 生命、附加 4 秒生命恢复并净化中毒/反胃/虚弱/失明等负面状态。\n§6[撤离方法] §f在菜单启动 §b10 秒空间信标§f（需在 2.5 格内坚守，遇袭或离开范围中断），或跑通死亡层级终点双开门逃生。"
+    }
+   },
+
+   {
+    "ch6@how_to_play.guide_chapter": {
+     "$icon_1": "textures/ui/icon_multiplayer",
+     "$icon_2": "textures/makercamp/dr/items/summoner_drone",
+     "$icon_3": "textures/volcano/arcade/items/core_ticket",
+     "$chapter_title": "§l§d第六章 · 突变体周本、PVP、载具、无人机与街机商城§r",
+     "$chapter_body": "§6[突变体周本] §f1–8 人独立候场，全员准备后迎战顶级高血量 Boss，掉落高阶核心与稀有蓝图。\n§6[废土争夺战] §f系统统一补给的 PVP 玩法，死亡保留本局配装。\n§6[载具与无人机] §f打造越野车、摩托、皮卡、直升机等载具加速跑图；配置 T1–T3 芯片驱动货运、急救或突击无人机协同作战。\n§6[街机与游戏券商城] §f通过街机小游戏或击败后室高危实体、搜刮后室柜子/尸体获取 §b街机游戏券§f，可在商城兑换每日金币袋/弹药、每周限量 §5史诗危险品防护服 4 件套§f（集齐激活常驻夜视与疾速 I）以及不限量 §9光谱面罩§f。"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:ball_drop_main",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "vol_arcade:press": { "type": "bool", "default": false, "client_sync": true },
+        "vol_arcade:started": { "type": "bool", "default": false, "client_sync": true },
+        "vol_arcade:timer": { "type": "float", "range": [0.0, 1.0], "default": 0.0, "client_sync": true },
+        "vol_arcade:balls": { "type": "int", "range": [0, 99], "default": 0, "client_sync": true },
+        "vol_arcade:goals": { "type": "int", "range": [0, 99], "default": 0, "client_sync": true },
+        "vol_arcade:game_over": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:interact": { "interactions": [{ "swing": true }] },
+      "minecraft:damage_sensor": { "triggers": [{ "deals_damage": "no" }] },
+      "minecraft:type_family": { "family": ["inv"] },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [{ "height": 3.0, "width": 1.5, "pivot": [0.0, 1.5, 0.0] }]
+      },
+      "minecraft:collision_box": { "width": 0.0, "height": 0.0 },
+      "minecraft:health": { "value": 100, "max": 100 },
+      "minecraft:physics": { "has_collision": false, "has_gravity": false },
+      "minecraft:knockback_resistance": { "value": 1 }
+    }
+  }
+}

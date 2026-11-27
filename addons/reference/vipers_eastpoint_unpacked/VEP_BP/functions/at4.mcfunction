@@ -1,0 +1,1 @@
+scoreboard objectives add at4 dummy at4

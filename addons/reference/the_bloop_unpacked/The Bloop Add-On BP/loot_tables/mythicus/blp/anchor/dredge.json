@@ -1,0 +1,234 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "minecraft:prismarine_shard",
+                    "weight": 16,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 3 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:prismarine_crystals",
+                    "weight": 13,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:ink_sac",
+                    "weight": 12,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 3 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:glow_ink_sac",
+                    "weight": 5,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:seagrass",
+                    "weight": 7,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 4 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:kelp",
+                    "weight": 7,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 4 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:sea_pickle",
+                    "weight": 5,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:sugar_cane",
+                    "weight": 4,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:dried_kelp",
+                    "weight": 4,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 2, "max": 4 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:copper_ingot",
+                    "weight": 4,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:raw_copper",
+                    "weight": 4,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:rotten_flesh",
+                    "weight": 4,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:bone",
+                    "weight": 3,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:amethyst_shard",
+                    "weight": 4,
+                    "functions": [
+                        {
+                            "function": "set_count",
+                            "count": { "min": 1, "max": 2 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:tropical_fish",
+                    "weight": 3
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:iron_ingot",
+                    "weight": 3
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:gold_ingot",
+                    "weight": 3
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:emerald",
+                    "weight": 3
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:turtle_scute",
+                    "weight": 2
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:ender_pearl",
+                    "weight": 2
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:echo_shard",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:heart_of_the_sea",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:trident",
+                    "weight": 1,
+                    "functions": [
+                        {
+                            "function": "set_damage",
+                            "damage": { "min": 0.3, "max": 0.9 }
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:totem_of_undying",
+                    "weight": 1
+                },
+                {
+                    "type": "loot_table",
+                    "name": "loot_tables/gameplay/fishing/fish.json",
+                    "weight": 12
+                },
+                {
+                    "type": "loot_table",
+                    "name": "loot_tables/gameplay/fishing/junk.json",
+                    "weight": 8
+                },
+                {
+                    "type": "loot_table",
+                    "name": "loot_tables/gameplay/fishing/treasure.json",
+                    "weight": 4
+                }
+            ]
+        }
+    ]
+}

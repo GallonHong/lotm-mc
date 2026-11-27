@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.vol_arcade.hockey.disc": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            { "fall_blue": "query.property('vol_arcade:falling') && !query.property('vol_arcade:fall_red')" },
+            { "fall_red": "query.property('vol_arcade:falling') && query.property('vol_arcade:fall_red')" },
+            { "return": "query.property('vol_arcade:ghost')" }
+          ]
+        },
+        "fall_blue": {
+          "animations": ["disc_fall_blue"],
+          "transitions": [
+            { "return": "query.property('vol_arcade:ghost')" },
+            { "idle": "!query.property('vol_arcade:falling')" }
+          ]
+        },
+        "fall_red": {
+          "animations": ["disc_fall_red"],
+          "transitions": [
+            { "return": "query.property('vol_arcade:ghost')" },
+            { "idle": "!query.property('vol_arcade:falling')" }
+          ]
+        },
+        "return": {
+          "animations": ["disc_return"],
+          "transitions": [{ "idle": "!query.property('vol_arcade:ghost')" }]
+        }
+      }
+    }
+  }
+}

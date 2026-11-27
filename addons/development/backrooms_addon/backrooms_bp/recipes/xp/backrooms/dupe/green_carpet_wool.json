@@ -1,0 +1,34 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "xp_backrooms:green_carpet_wool"
+    },
+    "priority": 1,
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MMM",
+      "MBM",
+      "MMM"
+    ],
+    "key": {
+      "M": {
+        "tag": "minecraft:wool"
+      },
+      "B": {
+        "item": "xp_backrooms:green_carpet"
+      }
+    },
+    "result": {
+      "item": "xp_backrooms:green_carpet",
+      "count": 9
+    },
+    "unlock": [
+      {
+        "item": "xp_backrooms:green_carpet"
+      }
+    ]
+  }
+}

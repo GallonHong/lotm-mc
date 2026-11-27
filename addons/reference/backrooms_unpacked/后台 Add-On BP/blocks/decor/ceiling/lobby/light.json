@@ -1,0 +1,152 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:lobby_ceiling_light",
+            "menu_category": {
+                "category": "none"
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:light.is_lit": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:light.is_flickering": [
+                    false,
+                    true
+                ],
+                "xp_backrooms:light.can_break": [
+                    true,
+                    false
+                ],
+                "xp_backrooms:light.is_broken": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "minecraft:geometry.full_block"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "xp_backrooms:lobby_ceiling_light.off"
+                }
+            },
+            "minecraft:map_color": "#FFFFFF",
+            "xp_backrooms:lamp.flickering": {},
+            "minecraft:light_dampening": 15,
+            "minecraft:tick": {
+                "interval_range": [
+                    100,
+                    100
+                ],
+                "looping": true
+            },
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": false,
+                "allows_wire_to_step_down": true
+            }
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.5
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "xp_backrooms:lamp.interaction": {}
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:light.is_lit')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:lobby_ceiling_light.off"
+                        }
+                    },
+                    "minecraft:destruction_particles": {
+                        "texture": "xp_backrooms:lobby_ceiling_light.off"
+                    },
+                    "minecraft:map_color": "#6E5D25"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:light.is_lit')",
+                "components": {
+                    "minecraft:light_emission": 15,
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:lobby_ceiling_light.on"
+                        }
+                    },
+                    "minecraft:destruction_particles": {
+                        "texture": "xp_backrooms:lobby_ceiling_light.on"
+                    },
+                    "xp_backrooms:lamp.interaction": {},
+                    "xp_backrooms:lamp.flickering": {},
+                    "xp_backrooms:lamp.ticking": {},
+                    "xp_backrooms:lamp.volatile": {},
+                    "minecraft:map_color": "#FCFCF8"
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:light.is_flickering')",
+                "components": {
+                    "minecraft:tick": {
+                        "interval_range": [
+                            2,
+                            15
+                        ],
+                        "looping": true
+                    },
+                    "xp_backrooms:lamp.flickering": {}
+                }
+            },
+            {
+                "condition": "query.block_state('xp_backrooms:light.is_broken')",
+                "components": {
+                    "minecraft:light_emission": 0,
+                    "minecraft:geometry": {
+                        "identifier": "minecraft:geometry.full_block"
+                    },
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "xp_backrooms:lobby_ceiling_light.broken"
+                        }
+                    },
+                    "minecraft:destruction_particles": {
+                        "texture": "xp_backrooms:lobby_ceiling_light.broken"
+                    },
+                    "minecraft:map_color": "#615221"
+                }
+            }
+        ]
+    }
+}

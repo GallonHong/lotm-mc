@@ -1,0 +1,59 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "xp_backrooms:damp_carpet",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "states": {
+                "xp_backrooms:block.naturally_placed": [false, true]
+            }
+        },
+
+        "components": {
+            "minecraft:light_dampening": 15,
+            "minecraft:map_color": "#b1a023",
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": true
+            },
+            "tag:minecraft:is_shears_item_destructible": {}
+        },
+
+        "permutations": [
+            // Natural/Printed //
+            {
+                "condition": "query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": false,
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/empty.json",
+                    "minecraft:movable": {
+                        "movement_type": "immovable"
+                    }
+                }
+            },
+            {
+                "condition": "!query.block_state('xp_backrooms:block.naturally_placed')",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 1.2,
+                        "item_specific_speeds": [
+                            {
+                                "item": {
+                                    "tags": "q.all_tags('minecraft:is_shears')"
+                                },
+                                "destroy_speed": 0.25
+                            }
+                        ]
+                    },
+                    "minecraft:destructible_by_explosion": {
+                        "explosion_resistance": 3
+                    },
+                    "minecraft:flammable": true
+                }
+            }
+        ]
+    }
+}

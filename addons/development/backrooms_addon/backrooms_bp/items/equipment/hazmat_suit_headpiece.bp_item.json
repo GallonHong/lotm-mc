@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "xp_backrooms:hazmat_suit_headpiece",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.helmet"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "xp_backrooms:hazmat_suit_headpiece"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 4
+      },
+      "minecraft:durability": {
+        "damage_chance": {
+          "min": 10,
+          "max": 50
+        },
+        "max_durability": 450
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "xp_backrooms:hazmat_suit_headpiece"
+            ],
+            "repair_amount": "c.other->q.remaining_durability + 0.05 * c.other->q.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_head",
+        "value": 3
+      },
+      "minecraft:display_name": {
+        "value": "§5危险品防护面罩 [史诗]§r\n§7被动: 4点护甲，隔绝后室霉菌毒气；集齐4件激活【后室适应】夜视与疾速I§r\n§8§o“M.E.G. 封存的黄色全封闭防化头盔，滤毒罐内仍残留着潮湿地毯的气味。”§r\n§e暴击率 +5个百分点§r\n§c最大生命 +16 HP§r §7(红心容量，合计上限100；穿戴不回血)§r"
+      }
+    }
+  }
+}

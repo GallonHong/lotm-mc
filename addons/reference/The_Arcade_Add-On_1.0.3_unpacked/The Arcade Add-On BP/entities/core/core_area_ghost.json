@@ -1,0 +1,91 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "vol_arcade:core_area_ghost",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "vol_arcade:area_w": {
+          "type": "float",
+          "range": [
+            1.0,
+            32.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "vol_arcade:area_h": {
+          "type": "float",
+          "range": [
+            1.0,
+            32.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "vol_arcade:area_d": {
+          "type": "float",
+          "range": [
+            1.0,
+            32.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "vol_arcade:ghost_mode": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 1,
+          "client_sync": true
+        },
+        "vol_arcade:ghost_state": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "inv",
+          "core_area_ghost"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:scale": {
+        "value": 1
+      },
+      "minecraft:health": {
+        "value": 100,
+        "max": 100
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    }
+  }
+}

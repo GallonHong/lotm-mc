@@ -1,0 +1,92 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "mythicus_blp:tiki_pole_spruce",
+            "menu_category": {
+                "category": "construction"
+            }
+        },
+        "components": {
+            "minecraft:geometry": "geometry.mythicus_blp.tiki_pole",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mythicus_blp:tiki_pole_spruce",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:collision_box": {
+                "origin": [-2, 0, -2],
+                "size": [4, 16, 4]
+            },
+            "minecraft:selection_box": {
+                "origin": [-2, 0, -2],
+                "size": [4, 16, 4]
+            },
+            "minecraft:placement_filter": {
+                "conditions": [
+                    {
+                        "allowed_faces": ["up"]
+                    }
+                ]
+            },
+            "tag:mythicus:is_axe_item_destructible": {},
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2.5,
+                "item_specific_speeds": [
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:wooden_tier')"
+                        },
+                        "destroy_speed": 1.5
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:stone_tier')"
+                        },
+                        "destroy_speed": 0.75
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:iron_tier')"
+                        },
+                        "destroy_speed": 0.5
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:golden_tier')"
+                        },
+                        "destroy_speed": 0.25
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:diamond_tier')"
+                        },
+                        "destroy_speed": 0.4
+                    },
+                    {
+                        "item": {
+                            "tags": "q.all_tags('minecraft:is_axe', 'minecraft:netherite_tier')"
+                        },
+                        "destroy_speed": 0.35
+                    }
+                ]
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 2
+            },
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "none"
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            }
+        }
+    }
+}

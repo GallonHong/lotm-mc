@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "vol_arcade:cabinet_screen" },
+    "tags": ["crafting_table"],
+    "pattern": ["III", "ITI", " R "],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "T": { "item": "minecraft:glass" },
+      "R": { "item": "minecraft:redstone" }
+    },
+    "unlock": [{ "item": "vol_arcade:cabinet_core" }],
+    "result": { "item": "vol_arcade:cabinet_screen", "count": 1 }
+  }
+}

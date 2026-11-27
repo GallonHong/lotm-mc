@@ -1,0 +1,23 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.xp_backrooms.player_fungal_shell.pushed_by_water": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        { "pushed_by_water": "math.abs(q.position_delta(0))>0.005 || math.abs(q.position_delta(1))>0.005 || math.abs(q.position_delta(2))>0.005" }
+                    ]
+                },
+                "pushed_by_water": {
+                    "animations": [
+                        "a.lock_position"
+                    ],
+                    "transitions": [
+                        { "default": "!(math.abs(q.position_delta(0))>0.005 || math.abs(q.position_delta(1))>0.005 || math.abs(q.position_delta(2))>0.005)" }
+                    ]
+                }
+            }
+        }
+    }
+}
