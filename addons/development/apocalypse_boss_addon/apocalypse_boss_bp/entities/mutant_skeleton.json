@@ -5,267 +5,919 @@
    "identifier": "apoc_boss:mutant_skeleton",
    "is_spawnable": true,
    "is_summonable": true,
-   "is_experimental": false
-  },
-  "components": {
-   "minecraft:is_hidden_when_invisible": {},
-   "minecraft:nameable": {
-    "always_show": true,
-    "default_trigger": {
-     "trigger": "minecraft:on_named"
+   "is_experimental": false,
+   "properties": {
+    "manalabs_zombie:hovering": {
+     "client_sync": true,
+     "default": false,
+     "type": "bool"
+    },
+    "manalabs_zombie:digging_out": {
+     "type": "bool",
+     "client_sync": true,
+     "default": true
+    },
+    "manalabs_zombie:last_dmg_player": {
+     "type": "bool",
+     "default": false
     }
    },
-   "minecraft:health": {
-    "value": 800,
-    "max": 800
+   "animations": {
+    "death": "controller.animation.manalabs_zombie.doc_zombie.death"
    },
-   "minecraft:scale": {
-    "value": 1.5
+   "scripts": {
+    "animate": [
+     "death"
+    ]
+   }
+  },
+  "component_groups": {
+   "manalabs_zombie:despawn": {
+    "minecraft:instant_despawn": {}
    },
-   "minecraft:boss": {
-    "name": "枯骨巨煞 (Mutant Skeleton)",
-    "should_darken_sky": true,
-    "hud_range": 64
+   "manalabs_zombie:dead": {
+    "minecraft:movement": {
+     "value": 0,
+     "max": 0
+    },
+    "minecraft:pushable": {
+     "is_pushable": false,
+     "is_pushable_by_piston": false
+    },
+    "minecraft:collision_box": {
+     "height": 0,
+     "width": 0
+    },
+    "minecraft:body_rotation_blocked": {}
    },
-   "minecraft:knockback_resistance": {
-    "value": 1.0
+   "manalabs_zombie:digging_out": {
+    "minecraft:movement": {
+     "value": 0
+    },
+    "minecraft:pushable": {
+     "is_pushable": false,
+     "is_pushable_by_piston": false
+    },
+    "minecraft:collision_box": {
+     "height": 0,
+     "width": 0
+    },
+    "minecraft:timer": {
+     "time": 3.85,
+     "looping": false,
+     "time_down_event": {
+      "event": "manalabs_zombie:stop_digging_out",
+      "target": "self"
+     }
+    },
+    "minecraft:body_rotation_blocked": {}
    },
-   "minecraft:collision_box": {
-    "width": 1.2,
-    "height": 3.2
+   "manalabs_zombie:dug_out": {
+    "minecraft:pushable": {
+     "is_pushable": false,
+     "is_pushable_by_piston": false
+    },
+    "minecraft:collision_box": {
+     "height": 6,
+     "width": 0.1
+    },
+    "minecraft:movement": {
+     "value": 0.3
+    }
    },
-   "minecraft:movement": {
-    "value": 0.35
+   "manalabs_zombie:on_ground": {
+    "minecraft:custom_hit_test": {
+     "hitboxes": [
+      {
+       "width": 2,
+       "height": 2,
+       "pivot": [
+        0,
+        2,
+        0
+       ]
+      }
+     ]
+    },
+    "minecraft:environment_sensor": {
+     "triggers": [
+      {
+       "event": "manalabs_zombie:push_away_attack",
+       "target": "self",
+       "filters": {
+        "test": "target_distance",
+        "operator": "<=",
+        "value": 6
+       }
+      },
+      {
+       "event": "manalabs_zombie:start_hovering",
+       "target": "self",
+       "filters": {
+        "test": "actor_health",
+        "operator": "<=",
+        "value": 250
+       }
+      }
+     ]
+    }
    },
-   "minecraft:navigation.walk": {
-    "can_path_over_water": true,
-    "can_pass_doors": true,
-    "can_break_doors": true,
-    "avoid_water": false
+   "manalabs_zombie:hovering": {
+    "minecraft:custom_hit_test": {
+     "hitboxes": [
+      {
+       "width": 2,
+       "height": 2,
+       "pivot": [
+        0,
+        5.2,
+        0
+       ]
+      }
+     ]
+    }
    },
-   "minecraft:movement.basic": {},
-   "minecraft:jump.static": {},
-   "minecraft:can_climb": {},
-   "minecraft:attack": {
-    "damage": 9
+   "manalabs_zombie:push_away_attack": {
+    "minecraft:behavior.knockback_roar": {
+     "priority": 0,
+     "attack_time": 0.75,
+     "cooldown_time": 0,
+     "duration": 1,
+     "knockback_damage": 10,
+     "knockback_horizontal_strength": 6,
+     "knockback_vertical_strength": 3,
+     "knockback_range": 15,
+     "on_roar_end": {
+      "event": "manalabs_zombie:remove_push_away_attack",
+      "target": "self"
+     },
+     "damage_filters": {
+      "test": "is_family",
+      "subject": "other",
+      "value": "player"
+     },
+     "knockback_filters": {
+      "test": "is_family",
+      "subject": "other",
+      "value": "player"
+     }
+    }
    },
+   "manalabs_zombie:summon_attack": {
+    "minecraft:behavior.summon_entity": {
+     "priority": 0,
+     "summon_choices": [
+      {
+       "weight": 1,
+       "cast_duration": 1,
+       "cooldown_time": 20,
+       "do_casting": true,
+       "min_activation_range": 5,
+       "max_activation_range": 512,
+       "sequence": [
+        {
+         "base_delay": 0.75,
+         "entity_type": "manalabs_zombie:drone",
+         "entity_lifespan": -1,
+         "num_entities_spawned": 1,
+         "shape": "line",
+         "target": "self",
+         "size": 1,
+         "summon_cap": 10,
+         "summon_cap_radius": 100
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "manalabs_zombie:blaze_sprayer_on_hover": {
+    "minecraft:variant": {
+     "value": 0
+    },
+    "minecraft:shooter": {
+     "def": "manalabs_zombie:fire_charge_doc_zombie<manalabs_zombie:on_hover>"
+    },
+    "minecraft:behavior.ranged_attack": {
+     "priority": 1,
+     "charge_charged_trigger": 0,
+     "charge_shoot_trigger": 0.8,
+     "burst_interval": 0.1,
+     "burst_shots": 21,
+     "attack_radius_min": 5,
+     "attack_radius": 15
+    }
+   },
+   "manalabs_zombie:blaze_sprayer_on_ground": {
+    "minecraft:variant": {
+     "value": 0
+    },
+    "minecraft:shooter": {
+     "def": "manalabs_zombie:fire_charge_doc_zombie<manalabs_zombie:on_ground>"
+    },
+    "minecraft:behavior.ranged_attack": {
+     "priority": 1,
+     "charge_charged_trigger": 0,
+     "charge_shoot_trigger": 0.8,
+     "burst_interval": 0.1,
+     "burst_shots": 21,
+     "attack_radius_min": 5,
+     "attack_radius": 15
+    }
+   },
+   "manalabs_zombie:potion_throw_on_ground": {
+    "minecraft:variant": {
+     "value": 1
+    },
+    "minecraft:shooter": {
+     "power": 0.75,
+     "def": "minecraft:splash_potion",
+     "aux_val": 23,
+     "sound": "throw",
+     "projectiles": [
+      {
+       "def": "minecraft:splash_potion",
+       "aux_val": 17,
+       "filters": {
+        "all_of": [
+         {
+          "test": "target_distance",
+          "subject": "self",
+          "value": 8.0,
+          "operator": ">="
+         },
+         {
+          "none_of": [
+           {
+            "test": "has_mob_effect",
+            "subject": "other",
+            "value": "slowness"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "def": "minecraft:splash_potion",
+       "aux_val": 25,
+       "filters": {
+        "all_of": [
+         {
+          "test": "actor_health",
+          "subject": "other",
+          "value": 8,
+          "operator": ">="
+         },
+         {
+          "none_of": [
+           {
+            "test": "has_mob_effect",
+            "subject": "other",
+            "value": "poison"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "def": "minecraft:splash_potion",
+       "aux_val": 34,
+       "filters": {
+        "all_of": [
+         {
+          "test": "target_distance",
+          "subject": "self",
+          "value": 3,
+          "operator": "<="
+         },
+         {
+          "none_of": [
+           {
+            "test": "has_mob_effect",
+            "subject": "other",
+            "value": "weakness"
+           }
+          ]
+         }
+        ]
+       },
+       "chance": 0.25
+      }
+     ],
+     "magic": true
+    },
+    "minecraft:behavior.ranged_attack": {
+     "priority": 1,
+     "charge_charged_trigger": 0,
+     "charge_shoot_trigger": 0.6,
+     "attack_radius_min": 5,
+     "attack_radius": 15
+    }
+   },
+   "manalabs_zombie:potion_throw_on_hover": {
+    "minecraft:variant": {
+     "value": 1
+    },
+    "minecraft:shooter": {
+     "power": 0.75,
+     "def": "minecraft:splash_potion",
+     "aux_val": 23,
+     "sound": "throw",
+     "projectiles": [
+      {
+       "def": "minecraft:splash_potion",
+       "aux_val": 17,
+       "filters": {
+        "all_of": [
+         {
+          "test": "target_distance",
+          "subject": "self",
+          "value": 8.0,
+          "operator": ">="
+         },
+         {
+          "none_of": [
+           {
+            "test": "has_mob_effect",
+            "subject": "other",
+            "value": "slowness"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "def": "minecraft:splash_potion",
+       "aux_val": 25,
+       "filters": {
+        "all_of": [
+         {
+          "test": "actor_health",
+          "subject": "other",
+          "value": 8,
+          "operator": ">="
+         },
+         {
+          "none_of": [
+           {
+            "test": "has_mob_effect",
+            "subject": "other",
+            "value": "poison"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "def": "minecraft:splash_potion",
+       "aux_val": 34,
+       "filters": {
+        "all_of": [
+         {
+          "test": "target_distance",
+          "subject": "self",
+          "value": 3,
+          "operator": "<="
+         },
+         {
+          "none_of": [
+           {
+            "test": "has_mob_effect",
+            "subject": "other",
+            "value": "weakness"
+           }
+          ]
+         }
+        ]
+       },
+       "chance": 0.25
+      }
+     ],
+     "magic": true
+    },
+    "minecraft:behavior.ranged_attack": {
+     "priority": 1,
+     "charge_charged_trigger": 0,
+     "charge_shoot_trigger": 0.6,
+     "attack_radius_min": 5,
+     "attack_radius": 15
+    }
+   },
+   "manalabs_zombie:syringe_throw_on_ground": {
+    "minecraft:variant": {
+     "value": 2
+    },
+    "minecraft:shooter": {
+     "def": "manalabs_zombie:syringe_projectile<manalabs_zombie:on_ground>"
+    },
+    "minecraft:behavior.ranged_attack": {
+     "priority": 1,
+     "charge_charged_trigger": 0,
+     "charge_shoot_trigger": 0.2,
+     "attack_radius_min": 5,
+     "attack_radius": 15,
+     "burst_interval": 0.3,
+     "burst_shots": 3
+    }
+   },
+   "manalabs_zombie:syringe_throw_on_hover": {
+    "minecraft:variant": {
+     "value": 2
+    },
+    "minecraft:shooter": {
+     "def": "manalabs_zombie:syringe_projectile<manalabs_zombie:on_hover>"
+    },
+    "minecraft:behavior.ranged_attack": {
+     "priority": 1,
+     "charge_charged_trigger": 0,
+     "charge_shoot_trigger": 0.2,
+     "attack_radius_min": 5,
+     "attack_radius": 15,
+     "burst_interval": 0.3,
+     "burst_shots": 3
+    }
+   },
+   "manalabs_zombie:randomize_attacks": {
+    "minecraft:timer": {
+     "time": 10,
+     "looping": true,
+     "time_down_event": {
+      "event": "manalabs_zombie:randomize_attack",
+      "target": "self"
+     }
+    }
+   }
+  },
+  "components": {
    "minecraft:damage_sensor": {
     "triggers": [
      {
-      "cause": "fall",
-      "deals_damage": false
+      "deals_damage": true,
+      "on_damage": {
+       "filters": [
+        {
+         "any_of": [
+          {
+           "test": "is_family",
+           "subject": "other",
+           "operator": "==",
+           "value": "player"
+          },
+          {
+           "test": "is_family",
+           "subject": "damager",
+           "operator": "==",
+           "value": "manalabs_zombie_fire_charge_projectile"
+          }
+         ]
+        }
+       ],
+       "target": "self",
+       "event": "manalabs_zombie:last_dmg_player"
+      }
      },
      {
-      "cause": "drowning",
-      "deals_damage": false
-     },
-     {
-      "cause": "suffocation",
-      "deals_damage": false
+      "deals_damage": true,
+      "on_damage": {
+       "filters": [
+        {
+         "test": "is_family",
+         "subject": "other",
+         "operator": "!=",
+         "value": "player"
+        }
+       ],
+       "target": "self",
+       "event": "manalabs_zombie:last_dmg_not_player"
+      }
      }
     ]
-   },
-   "minecraft:experience_reward": {
-    "on_death": "300"
-   },
-   "minecraft:loot": {
-    "table": "loot_tables/boss/mutant_skeleton.json"
    },
    "minecraft:type_family": {
     "family": [
      "monster",
-     "undead",
-     "skeleton",
      "boss",
-     "apoc_boss"
+     "apoc_boss",
+     "manalabs_zombie_doc_zombie",
+     "zombie",
+     "undead"
     ]
    },
-   "minecraft:physics": {},
-   "minecraft:pushable": {
-    "is_pushable": false,
-    "is_pushable_by_piston": false
+   "minecraft:boss": {
+    "name": "僵尸博士",
+    "should_darken_sky": true,
+    "hud_range": 64
+   },
+   "minecraft:health": {
+    "value": 1100,
+    "max": 1100
+   },
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "breathes_air": true
+   },
+   "minecraft:physics": {
+    "has_collision": true,
+    "has_gravity": true
+   },
+   "minecraft:knockback_resistance": {
+    "value": 0.8
+   },
+   "minecraft:movement.generic": {
+    "max_turn": 10
+   },
+   "minecraft:navigation.walk": {
+    "avoid_damage_blocks": false,
+    "avoid_portals": false,
+    "avoid_sun": false,
+    "avoid_water": true,
+    "blocks_to_avoid": [],
+    "can_breach": false,
+    "can_break_doors": false,
+    "can_jump": true,
+    "can_open_doors": false,
+    "can_open_iron_doors": false,
+    "can_pass_doors": false,
+    "can_path_from_air": false,
+    "can_path_over_lava": false,
+    "can_path_over_water": false,
+    "can_sink": true,
+    "can_swim": false,
+    "can_walk": true,
+    "can_walk_in_lava": false,
+    "is_amphibious": false
+   },
+   "minecraft:jump.static": {
+    "jump_power": 0.46
+   },
+   "minecraft:behavior.random_stroll": {
+    "priority": 4,
+    "interval": 20,
+    "speed_multiplier": 0.5
+   },
+   "minecraft:attack": {
+    "damage": 12
    },
    "minecraft:follow_range": {
     "value": 64,
     "max": 64
    },
    "minecraft:behavior.nearest_attackable_target": {
-     "priority": 1,
-     "must_see": false,
-     "within_radius": 64.0,
-     "entity_types": [
-       {
-         "filters": {
-           "all_of": [
-             {
-               "test": "is_family",
-               "subject": "other",
-               "value": "player"
-             },
-             {
-               "none_of": [
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed_pending"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed_waiting"
-                 }
-               ]
-             }
-           ]
-         },
-         "max_dist": 64,
-         "reevaluate_description": true
-       },
-       {
-         "filters": {
-           "all_of": [
-             {
-               "test": "is_family",
-               "subject": "other",
-               "value": "irongolem"
-             },
-             {
-               "none_of": [
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed_pending"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed_waiting"
-                 }
-               ]
-             }
-           ]
-         },
-         "max_dist": 48,
-         "reevaluate_description": true
-       }
-     ],
-     "persist_time": 0,
-     "reselect_targets": true
-   },
-   "minecraft:behavior.hurt_by_target": {
-     "priority": 2,
-     "entity_types": [
-       {
-         "filters": {
-           "none_of": [
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "apoc:downed"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "apoc:downed_pending"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "pvp:downed"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "pvp:downed_waiting"
-             }
-           ]
-         },
-         "reevaluate_description": true
-       }
-     ]
-   },
-   "minecraft:behavior.melee_attack": {
-    "priority": 3,
-    "speed_multiplier": 1.2,
-    "track_target": true,
-    "reach_multiplier": 1.6
-   },
-   "minecraft:behavior.random_stroll": {
-    "priority": 7,
-    "speed_multiplier": 0.8
-   },
-   "minecraft:behavior.look_at_player": {
-    "priority": 8,
-    "look_distance": 12
-   },
-   "minecraft:behavior.random_look_around": {
-    "priority": 9
-   }
-  },
-  "component_groups": {
-   "apoc_boss:calm": {
-    "minecraft:behavior.nearest_attackable_target": {
-      "priority": 99,
-      "entity_types": [
+    "priority": 2,
+    "must_reach": false,
+    "must_see": false,
+    "must_see_forget_duration": 3,
+    "reselect_targets": true,
+    "entity_types": [
+     {
+      "filters": {
+       "all_of": [
         {
-          "filters": {
-            "none_of": [
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "apoc:downed"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "apoc:downed_pending"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "pvp:downed"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "pvp:downed_waiting"
-              }
-            ]
+         "test": "is_family",
+         "subject": "other",
+         "value": "player"
+        },
+        {
+         "none_of": [
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "apoc:downed"
           },
-          "reevaluate_description": true
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "apoc:downed_pending"
+          },
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "pvp:downed"
+          },
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "pvp:downed_waiting"
+          }
+         ]
         }
-      ],
-      "persist_time": 0,
-      "reselect_targets": true
-    }
+       ]
+      }
+     },
+     {
+      "filters": {
+       "all_of": [
+        {
+         "any_of": [
+          {
+           "test": "is_family",
+           "subject": "other",
+           "value": "villager"
+          },
+          {
+           "test": "is_family",
+           "subject": "other",
+           "value": "wandering_trader"
+          }
+         ]
+        },
+        {
+         "none_of": [
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "apoc:downed"
+          },
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "apoc:downed_pending"
+          },
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "pvp:downed"
+          },
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "pvp:downed_waiting"
+          }
+         ]
+        }
+       ]
+      },
+      "max_dist": 35,
+      "must_see": false
+     }
+    ]
+   },
+   "minecraft:movement": {
+    "value": 0.32
+   },
+   "minecraft:loot": {
+    "table": "loot_tables/boss/mutant_skeleton.json"
+   },
+   "minecraft:experience_reward": {
+    "on_death": "300"
    }
   },
   "events": {
-   "minecraft:stop_aggro": {
+   "manalabs_zombie:despawn": {
     "add": {
      "component_groups": [
-      "apoc_boss:calm"
+      "manalabs_zombie:despawn"
      ]
+    }
+   },
+   "minecraft:entity_spawned": {
+    "sequence": [
+     {
+      "trigger": {
+       "event": "manalabs_zombie:start_digging_out",
+       "target": "self"
+      }
+     }
+    ]
+   },
+   "manalabs_zombie:start_hovering": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:hovering"
+     ]
+    },
+    "remove": {
+     "component_groups": [
+      "manalabs_zombie:on_ground"
+     ]
+    },
+    "set_property": {
+     "manalabs_zombie:hovering": true
+    }
+   },
+   "manalabs_zombie:stop_hovering": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:on_ground"
+     ]
+    },
+    "remove": {
+     "component_groups": [
+      "manalabs_zombie:hovering"
+     ]
+    },
+    "set_property": {
+     "manalabs_zombie:hovering": false
+    }
+   },
+   "manalabs_zombie:randomize_attack": {
+    "sequence": [
+     {
+      "add": {
+       "component_groups": [
+        "manalabs_zombie:randomize_attacks"
+       ]
+      }
+     },
+     {
+      "filters": {
+       "test": "bool_property",
+       "domain": "manalabs_zombie:hovering",
+       "value": false
+      },
+      "randomize": [
+       {
+        "weight": 1,
+        "add": {
+         "component_groups": [
+          "manalabs_zombie:blaze_sprayer_on_ground"
+         ]
+        },
+        "remove": {
+         "component_groups": [
+          "manalabs_zombie:potion_throw_on_ground",
+          "manalabs_zombie:syringe_throw_on_ground",
+          "manalabs_zombie:blaze_sprayer_on_hover",
+          "manalabs_zombie:syringe_throw_on_hover",
+          "manalabs_zombie:potion_throw_on_hover"
+         ]
+        }
+       },
+       {
+        "weight": 1,
+        "add": {
+         "component_groups": [
+          "manalabs_zombie:potion_throw_on_ground"
+         ]
+        },
+        "remove": {
+         "component_groups": [
+          "manalabs_zombie:blaze_sprayer_on_ground",
+          "manalabs_zombie:syringe_throw_on_ground",
+          "manalabs_zombie:blaze_sprayer_on_hover",
+          "manalabs_zombie:syringe_throw_on_hover",
+          "manalabs_zombie:potion_throw_on_hover"
+         ]
+        }
+       },
+       {
+        "weight": 1,
+        "add": {
+         "component_groups": [
+          "manalabs_zombie:syringe_throw_on_ground"
+         ]
+        },
+        "remove": {
+         "component_groups": [
+          "manalabs_zombie:potion_throw_on_ground",
+          "manalabs_zombie:blaze_sprayer_on_ground",
+          "manalabs_zombie:blaze_sprayer_on_hover",
+          "manalabs_zombie:syringe_throw_on_hover",
+          "manalabs_zombie:potion_throw_on_hover"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "filters": {
+       "test": "bool_property",
+       "domain": "manalabs_zombie:hovering",
+       "value": true
+      },
+      "randomize": [
+       {
+        "weight": 1,
+        "add": {
+         "component_groups": [
+          "manalabs_zombie:blaze_sprayer_on_hover"
+         ]
+        },
+        "remove": {
+         "component_groups": [
+          "manalabs_zombie:potion_throw_on_hover",
+          "manalabs_zombie:syringe_throw_on_hover",
+          "manalabs_zombie:blaze_sprayer_on_ground",
+          "manalabs_zombie:syringe_throw_on_ground",
+          "manalabs_zombie:potion_throw_on_ground"
+         ]
+        }
+       },
+       {
+        "weight": 1,
+        "add": {
+         "component_groups": [
+          "manalabs_zombie:potion_throw_on_hover"
+         ]
+        },
+        "remove": {
+         "component_groups": [
+          "manalabs_zombie:blaze_sprayer_on_hover",
+          "manalabs_zombie:syringe_throw_on_hover",
+          "manalabs_zombie:blaze_sprayer_on_ground",
+          "manalabs_zombie:syringe_throw_on_ground",
+          "manalabs_zombie:potion_throw_on_ground"
+         ]
+        }
+       },
+       {
+        "weight": 1,
+        "add": {
+         "component_groups": [
+          "manalabs_zombie:syringe_throw_on_hover"
+         ]
+        },
+        "remove": {
+         "component_groups": [
+          "manalabs_zombie:potion_throw_on_hover",
+          "manalabs_zombie:blaze_sprayer_on_hover",
+          "manalabs_zombie:blaze_sprayer_on_ground",
+          "manalabs_zombie:syringe_throw_on_ground",
+          "manalabs_zombie:potion_throw_on_ground"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "manalabs_zombie:remove_push_away_attack": {
+    "remove": {
+     "component_groups": [
+      "manalabs_zombie:push_away_attack"
+     ]
+    }
+   },
+   "manalabs_zombie:push_away_attack": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:push_away_attack"
+     ]
+    }
+   },
+   "manalabs_zombie:dead": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:dead"
+     ]
+    },
+    "remove": {
+     "component_groups": [
+      "manalabs_zombie:randomize_attacks",
+      "manalabs_zombie:syringe_throw_on_hover",
+      "manalabs_zombie:potion_throw_on_hover",
+      "manalabs_zombie:blaze_sprayer_on_hover",
+      "manalabs_zombie:blaze_sprayer_on_ground",
+      "manalabs_zombie:syringe_throw_on_ground",
+      "manalabs_zombie:potion_throw_on_ground"
+     ]
+    }
+   },
+   "manalabs_zombie:start_digging_out": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:digging_out"
+     ]
+    },
+    "remove": {
+     "component_groups": [
+      "manalabs_zombie:dug_out"
+     ]
+    },
+    "set_property": {
+     "manalabs_zombie:digging_out": true
+    }
+   },
+   "manalabs_zombie:stop_digging_out": {
+    "remove": {
+     "component_groups": [
+      "manalabs_zombie:digging_out"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:dug_out",
+      "manalabs_zombie:summon_attack",
+      "manalabs_zombie:on_ground",
+      "manalabs_zombie:randomize_attacks"
+     ]
+    },
+    "set_property": {
+     "manalabs_zombie:digging_out": false
+    }
+   },
+   "manalabs_zombie:last_dmg_player": {
+    "set_property": {
+     "manalabs_zombie:last_dmg_player": true
+    }
+   },
+   "manalabs_zombie:last_dmg_not_player": {
+    "set_property": {
+     "manalabs_zombie:last_dmg_player": false
     }
    }
   }

@@ -23,6 +23,7 @@ import { WantedManager } from "./modules/wanted.js";
 import { PlayerVendingManager } from "./modules/player_vending.js";
 import { CombatAttributesManager } from "./modules/combat_attributes.js";
 import { SafeZoneMobSuppression } from "./modules/safe_zone_mob_suppression.js";
+import { BattlePassManager } from "./modules/battle_pass.js";
 
 const compassMenuTicks = new Map();
 const compassMenuRequests = new Map();
@@ -242,6 +243,9 @@ function handleChat(event) {
  if (PvPManager.isParticipant(player) && message.startsWith("!")) { if ("cancel" in event) event.cancel=true; system.run(()=>PvPManager.openMenu(player)); return; }
  const routes = {
   "!menu": () => ServerMenuManager.openMainMenu(player),
+  "!bp": () => BattlePassManager.openMenu(player),
+  "!battlepass": () => BattlePassManager.openMenu(player),
+  "!战令": () => BattlePassManager.openMenu(player),
   "!cd": () => ServerMenuManager.openMainMenu(player),
   "!caidan": () => ServerMenuManager.openMainMenu(player),
   "!菜单": () => ServerMenuManager.openMainMenu(player),
@@ -302,6 +306,13 @@ if (scriptEvents?.subscribe) {
   // Share the same debounce as native compass events: Apocalypse Life also forwards sapi:open.
   if (["system:menu", "gui:menu", "menu:open", "sapi:open"].includes(id)) requestCompassMenu(player);
   else if (id === "sapi:battle") ServerMenuManager.openBattleMenu(player);
+  else if (id === "sapi:bp") BattlePassManager.openMenu(player, message || "rewards");
+  else if (id === "sapi:bp_event") {
+   const parts = String(message || "").split("|");
+   const eventKey = parts[0]?.trim();
+   const amt = Math.max(1, Math.floor(Number(parts[1] || 1) || 1));
+   if (eventKey) BattlePassManager.recordEvent(player, eventKey, amt);
+  }
   else if (["system:shop", "gui:shop", "shop:open"].includes(id)) ShopManager.openShopCategoryUI(player);
   else if (id === "sapi:shop") ShopManager.openCategoryById(player, message || "all");
   else if (["system:land", "gui:land", "land:open"].includes(id)) LandManager.openPlotMainUI(player);

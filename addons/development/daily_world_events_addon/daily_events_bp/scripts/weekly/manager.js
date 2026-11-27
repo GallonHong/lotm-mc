@@ -184,7 +184,7 @@ export class WeeklyRaidManager {
   try{if(success)this.settle(r);}catch(e){console.warn(`[Weekly] reward settlement deferred: ${e}`);this.removeBoss(r);for(const m of r.members){const p=online(m.name);if(p)this.restore(p);}this.broadcast(r,"奖励记录暂未保存成功，结算已保留等待重试，请勿重复领取。");return;}
   this.broadcast(r,success?"挑战成功！每周按最高难度补差结算，奖励可在周本菜单补领。":`挑战结束：${reason}`);
   this.removeBoss(r);this.rooms.delete(r.id);this.persist();
-  for(const m of r.members){const p=online(m.name);if(p){this.restore(p);WeeklyRewards.claimPending(p);}}
+  for(const m of r.members){const p=online(m.name);if(p){this.restore(p);WeeklyRewards.claimPending(p);if(success&&m.status!=="left")try{p.runCommand("scriptevent sapi:bp_event weekly_raid_clear");}catch{}}}
  }
  static removeBoss(r) {try{const e=world.getEntity(r.bossEntityId);if(valid(e))e.remove();}catch{}}
  static cleanStaleBosses() {

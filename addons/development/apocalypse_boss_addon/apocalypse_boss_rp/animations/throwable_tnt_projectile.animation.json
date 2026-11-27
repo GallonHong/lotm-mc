@@ -1,0 +1,30 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.manalabs_zombie.throwable_tnt_projectile.flying": {
+   "loop": true,
+   "bones": {
+    "body": {
+     "rotation": [
+      "-q.target_x_rotation",
+      "-q.body_y_rotation",
+      0
+     ]
+    },
+    "projectile": {
+     "rotation": [
+      "q.is_on_ground ? 0 : q.anim_time*720",
+      0,
+      0
+     ]
+    }
+   },
+   "particle_effects": {
+    "0.0": {
+     "effect": "fuse",
+     "locator": "locator"
+    }
+   }
+  }
+ }
+}

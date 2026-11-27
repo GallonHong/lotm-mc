@@ -11,7 +11,7 @@ export const Config = {
   fallbackMenuItem: "sapi:menu_compass",
   menuItemName: "§r§l§6快捷导航菜单 §f(右键使用)",
   giveMenuItemOnJoin: true,
-  chatPrefixes: ["!menu", "!cd", "!caidan", "！菜单", "!shop", "!land", "!lottery", "!market", "!ah", "!pay", "!money", "!warp", "!spawn", "!home", "!tpa", "!back", "!daily", "!dungeon", "!redeem", "!region", "!audit"],
+  chatPrefixes: ["!menu", "!cd", "!caidan", "！菜单", "!bp", "!battlepass", "!战令", "!shop", "!land", "!lottery", "!market", "!ah", "!pay", "!money", "!warp", "!spawn", "!home", "!tpa", "!back", "!daily", "!dungeon", "!redeem", "!region", "!audit"],
  },
  teleport: {
   maxWarps: 50, cooldownSeconds: 2, safeSearchRadiusY: 16, safeSearchRadiusXZ: 4,

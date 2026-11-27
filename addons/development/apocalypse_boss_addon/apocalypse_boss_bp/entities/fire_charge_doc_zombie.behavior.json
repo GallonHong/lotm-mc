@@ -1,0 +1,141 @@
+{
+ "format_version": "1.20.80",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "manalabs_zombie:fire_charge_doc_zombie",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "is_experimental": false
+  },
+  "component_groups": {
+   "manalabs_zombie:despawn": {
+    "minecraft:instant_despawn": {}
+   },
+   "manalabs_zombie:explode": {
+    "minecraft:explode": {
+     "fuse_length": 0,
+     "fuse_lit": true,
+     "power": 1,
+     "causes_fire": true,
+     "fire_affected_by_griefing": true,
+     "destroy_affected_by_griefing": true
+    }
+   },
+   "manalabs_zombie:on_hover": {
+    "minecraft:projectile": {
+     "on_hit": {
+      "impact_damage": {
+       "damage": 3,
+       "knockback": true,
+       "catch_fire": true,
+       "semi_random_diff_damage": false
+      },
+      "catch_fire": true,
+      "remove_on_hit": {}
+     },
+     "gravity": 0.0,
+     "inertia": 1,
+     "power": 0.9,
+     "offset": [
+      0,
+      5.2,
+      0
+     ],
+     "catch_fire": true,
+     "fire_affected_by_griefing": true,
+     "uncertainty_base": 1,
+     "uncertainty_multiplier": 0.2
+    }
+   },
+   "manalabs_zombie:on_ground": {
+    "minecraft:projectile": {
+     "on_hit": {
+      "impact_damage": {
+       "damage": 3,
+       "knockback": true,
+       "catch_fire": true,
+       "semi_random_diff_damage": false
+      },
+      "catch_fire": true,
+      "remove_on_hit": {}
+     },
+     "gravity": 0.0,
+     "inertia": 1,
+     "power": 0.9,
+     "offset": [
+      0,
+      2.2,
+      0
+     ],
+     "catch_fire": true,
+     "fire_affected_by_griefing": true,
+     "uncertainty_base": 1,
+     "uncertainty_multiplier": 0.2
+    }
+   }
+  },
+  "components": {
+   "minecraft:collision_box": {
+    "width": 0.15,
+    "height": 0.15
+   },
+   "minecraft:physics": {
+    "has_gravity": false
+   },
+   "minecraft:dimension_bound": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:timer": {
+    "time": 5,
+    "looping": true,
+    "time_down_event": {
+     "event": "manalabs_zombie:despawn",
+     "target": "self"
+    }
+   },
+   "minecraft:scale": {
+    "value": 1.0
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   }
+  },
+  "events": {
+   "manalabs_zombie:despawn": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:despawn"
+     ]
+    }
+   },
+   "manalabs_zombie:explode": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:explode"
+     ]
+    }
+   },
+   "manalabs_zombie:on_hover": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:on_hover"
+     ]
+    }
+   },
+   "manalabs_zombie:on_ground": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:on_ground"
+     ]
+    }
+   }
+  }
+ }
+}

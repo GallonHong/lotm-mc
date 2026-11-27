@@ -1,42 +1,103 @@
 {
-  "format_version": "1.10.0",
-  "minecraft:client_entity": {
-    "description": {
-      "identifier": "apoc_boss:mutant_iron_golem",
-      "materials": {
-        "default": "entity_alphatest"
-      },
-      "textures": {
-        "default": "textures/entity/apoc_original/iron_terminator"
-      },
-      "geometry": {
-        "default": "geometry.apoc_boss.iron_terminator_original_v1"
-      },
-      "render_controllers": [
-        "controller.render.apoc_boss.iron_original"
-      ],
-      "animations": {
-        "idle": "animation.apoc_boss.iron_original.idle",
-        "walk": "animation.apoc_boss.iron_original.walk",
-        "attack": "animation.apoc_boss.iron_original.attack",
-        "look": "animation.apoc_boss.iron_original.look"
-      },
-      "scripts": {
-        "animate": [
-          "idle",
-          {
-            "walk": "query.modified_move_speed > 0.01"
-          },
-          {
-            "attack": "variable.attack_time > 0.0"
-          },
-          "look"
-        ]
-      },
-      "spawn_egg": {
-        "base_color": "#292D30",
-        "overlay_color": "#9A3826"
-      }
-    }
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "apoc_boss:mutant_iron_golem",
+   "textures": {
+    "default": "textures/entity/death_angel/gojidraw_queen_death_angel",
+    "burn": "textures/entity/death_angel/gojidraw_queen_death_angel_burn"
+   },
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "spinspits": "entity_beam_additive"
+   },
+   "geometry": {
+    "default": "geometry.gojidraw_queen_death_angel"
+   },
+   "sound_effects": {
+    "stun": "mob.death_angel.stun",
+    "call": "mob.death_angel.queen_call",
+    "queen_attack1": "mob.death_angel.queen_attack1",
+    "trigger": "mob.death_angel.trigger",
+    "roar": "mob.queen_death_angel.roar",
+    "eat": "random.eat",
+    "clicking": "mob.death_angel.clicking",
+    "sniff": "mob.death_angel.sniff"
+   },
+   "particle_effects": {
+    "qp_attack_impact": "gojidraw:qp_attack_impact",
+    "sleep_particle": "gojidraw:qp_sleep_particle2",
+    "queen_death_angel_attack1": "gojidraw:queen_death_angel_attack1",
+    "queen_death_angel_attack2": "gojidraw:queen_death_angel_attack2",
+    "shockwave_ground_range": "goji:shockwave_ground_range",
+    "shockwave_ground_range2": "goji:shockwave_ground_range2",
+    "water": "death_angel:water",
+    "step": "death_angel:dust",
+    "step2": "goji:da_rock_dust",
+    "blood": "goji:blood_splat",
+    "d_g_flame_particle1": "goji:d_g_flame_particle1",
+    "d_g_flame_particle2": "goji:d_g_flame_particle2"
+   },
+   "scripts": {
+    "animate": [
+     "hurt_controller",
+     "look_at_target",
+     "movement_controls",
+     "wall_climb",
+     "ro",
+     {
+      "inflame": "query.skin_id==1"
+     },
+     {
+      "angry_or_calm": "query.variant==0"
+     },
+     "melee_attack_controller",
+     "attack"
+    ]
+   },
+   "animations": {
+    "call": "animation.gojidraw_queen_death_angel.call",
+    "look_at_target": "animation.gojidraw_death_angel.looking",
+    "drowning_st1": "animation.gojidraw_queen_death_angel.in_water",
+    "drowning_st2": "animation.gojidraw_queen_death_angel.not",
+    "rest": "animation.gojidraw_queen_death_angel.rest",
+    "ro": "animation.gojidraw_death_angel.ro",
+    "stun": "animation.gojidraw_queen_death_angel.stun",
+    "stun2": "animation.gojidraw_queen_death_angel.stun2",
+    "hurt": "animation.gojidraw_death_angel.hurt",
+    "trigger": "animation.gojidraw_death_angel.trigger",
+    "trigger2": "animation.gojidraw_death_angel.trigger2",
+    "eat": "animation.gojidraw_death_angel.eat",
+    "inflame": "animation.gojidraw_death_angel.inflame",
+    "angry_or_calm": "controller.animation.gojidraw_death_angel.angry_or_calm",
+    "leap_attack": "animation.gojidraw_queen_death_angel.attack1",
+    "leap_attack2": "animation.gojidraw_queen_death_angel.attack2",
+    "leap_attack3": "animation.gojidraw_queen_death_angel.attack1",
+    "angry": "animation.gojidraw_queen_death_angel.angry",
+    "calm": "animation.gojidraw_queen_death_angel.calm",
+    "climbing": "animation.gojidraw_death_angel.climbing",
+    "wall_climb": "controller.animation.gojidraw_death_angel.wall_climb",
+    "roar": "animation.gojidraw_queen_death_angel.roar2",
+    "movement_controls": "controller.animation.gojidraw_death_angel.st",
+    "walk": "animation.gojidraw_queen_death_angel.walk",
+    "run": "animation.gojidraw_queen_death_angel.run",
+    "run2": "animation.gojidraw_queen_death_angel.run2",
+    "controller_jump": "controller.animation.gojidraw_death_angel.up",
+    "controller_fall": "controller.animation.gojidraw_death_angel.dn",
+    "controller_land": "controller.animation.gojidraw_death_angel.land",
+    "jump_timer": "animation.jump_timer",
+    "jump": "animation.gojidraw_death_angel.jump",
+    "fall": "animation.gojidraw_death_angel.fall",
+    "land": "animation.gojidraw_death_angel.land",
+    "idle": "animation.gojidraw_queen_death_angel.idle"
+   },
+   "render_controllers": [
+    "controller.render.skin_death_angel"
+   ],
+   "spawn_egg": {
+    "base_color": "#292D30",
+    "overlay_color": "#9A3826"
+   }
   }
+ }
 }

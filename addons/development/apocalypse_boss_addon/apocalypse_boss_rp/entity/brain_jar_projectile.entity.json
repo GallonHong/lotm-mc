@@ -1,0 +1,31 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "manalabs_zombie:brain_jar_projectile",
+   "materials": {
+    "default": "entity_alphatest",
+    "liquid": "entity_beam_additive"
+   },
+   "textures": {
+    "default": "textures/manalabs/zombie/entity/brain_jar_projectile"
+   },
+   "geometry": {
+    "default": "geometry.manalabs_zombie.brain_jar_projectile"
+   },
+   "animations": {
+    "rotation": "animation.manalabs_zombie.brain_jar_projectile.rotation",
+    "bubbles_on": "animation.manalabs_zombie.brain_jar_projectile.bubble_on",
+    "bubbles_off": "animation.manalabs_zombie.brain_jar_projectile.bubble_off"
+   },
+   "scripts": {
+    "animate": [
+     "bubbles_on"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.manalabs_zombie.brain_jar_projectile"
+   ]
+  }
+ }
+}

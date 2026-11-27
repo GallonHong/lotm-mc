@@ -220,6 +220,104 @@ export class LandManager {
   return { ok: true, guild: freshGuild, plot: plotInfo };
  }
 
+ static expandGuildPlot(player, guild, targetWidth, targetLength) {
+  if (!allowOrdinaryAction(player)) return { ok: false, reason: "当前状态无法扩张地皮。" };
+  const freshGuild = SocialStore.getGuild(guild?.id);
+  if (!freshGuild || !freshGuild.plot) return { ok: false, reason: "公会尚未购买地皮。" };
+
+  const oldPlot = freshGuild.plot;
+  const maxW = Config.guildLand?.maxWidth || 6;
+  const maxL = Config.guildLand?.maxLength || 6;
+  const newW = Math.max(oldPlot.width, Math.min(maxW, Math.floor(targetWidth)));
+  const newL = Math.max(oldPlot.length, Math.min(maxL, Math.floor(targetLength)));
+  if (newW === oldPlot.width && newL === oldPlot.length) {
+   return { ok: false, reason: "请选择比当前更大的宽度或长度。" };
+  }
+
+  const newMinX = oldPlot.minChunkX;
+  const newMaxX = oldPlot.minChunkX + newW - 1;
+  const newMinZ = oldPlot.minChunkZ;
+  const newMaxZ = oldPlot.minChunkZ + newL - 1;
+  const dimId = oldPlot.dimension;
+
+  for (let cx = newMinX; cx <= newMaxX; cx++) {
+   for (let cz = newMinZ; cz <= newMaxZ; cz++) {
+    const insideOld = cx >= oldPlot.minChunkX && cx <= oldPlot.maxChunkX && cz >= oldPlot.minChunkZ && cz <= oldPlot.maxChunkZ;
+    if (insideOld) continue;
+    const existing = this.getPlot(dimId, cx, cz);
+    if (existing) {
+     return { ok: false, reason: `扩张区块 [${cx}, ${cz}] 已被 ${existing.ownerName} 占领。` };
+    }
+    if (!RegionManager.isLandClaimAllowed(dimId, cx, cz)) {
+     return { ok: false, reason: `扩张区块 [${cx}, ${cz}] 与管理员保护区重叠。` };
+    }
+    if (Integration.isApocalypseSafeChunk(dimId, cx, cz)) {
+     return { ok: false, reason: `扩张区块 [${cx}, ${cz}] 与安全区重叠。` };
+    }
+    const zone = Integration.resolveCurrentZone(dimId, { x: cx * 16 + 8, y: 64, z: cz * 16 + 8 });
+    if (zone.type !== "outlaw") {
+     return { ok: false, reason: `公会地皮只能向非法制区扩张，区块 [${cx}, ${cz}] 属于 ${zone.name}。` };
+    }
+   }
+  }
+
+  const newTotalPrice = this.calculateGuildPlotPrice(newW, newL);
+  const oldCost = Number(oldPlot.cost || this.calculateGuildPlotPrice(oldPlot.width, oldPlot.length));
+  const diffPrice = Math.max(Config.guildLand?.pricePerChunk || 20000, newTotalPrice - oldCost);
+  if (freshGuild.treasury < diffPrice) {
+   return { ok: false, reason: `公会资金不足！扩张补差需要 ${Utils.formatCurrency(diffPrice)}，当前仅有 ${Utils.formatCurrency(freshGuild.treasury)}。` };
+  }
+
+  freshGuild.treasury -= diffPrice;
+  const updatedPlot = {
+   ...oldPlot,
+   minChunkX: newMinX,
+   maxChunkX: newMaxX,
+   minChunkZ: newMinZ,
+   maxChunkZ: newMaxZ,
+   width: newW,
+   length: newL,
+   cost: oldCost + diffPrice,
+   center: {
+    x: (newMinX * 16 + newMaxX * 16 + 16) / 2,
+    y: oldPlot.center?.y ?? Math.floor(player.location.y),
+    z: (newMinZ * 16 + newMaxZ * 16 + 16) / 2,
+   },
+  };
+  freshGuild.plot = updatedPlot;
+
+  for (let cx = newMinX; cx <= newMaxX; cx++) {
+   for (let cz = newMinZ; cz <= newMaxZ; cz++) {
+    const existing = this.getPlot(dimId, cx, cz);
+    this.savePlot({
+     id: Utils.getPlotKey(dimId, cx, cz),
+     isGuildPlot: true,
+     guildId: freshGuild.id,
+     ownerId: `guild:${freshGuild.id}`,
+     ownerName: `[${freshGuild.tag}] ${freshGuild.name}`,
+     name: `${freshGuild.name} 公会地皮`,
+     dimension: dimId,
+     chunkX: cx,
+     chunkZ: cz,
+     minChunkX: newMinX,
+     maxChunkX: newMaxX,
+     minChunkZ: newMinZ,
+     maxChunkZ: newMaxZ,
+     width: newW,
+     length: newL,
+     members: existing?.members || [],
+     flags: existing?.flags || { allowBreak: false, allowPlace: false, allowInteract: false, allowAttackEntity: false, allowExplosion: false },
+     claimedAt: existing?.claimedAt || oldPlot.createdAt || Date.now(),
+    });
+   }
+  }
+
+  SocialStore.saveGuild(freshGuild);
+  AuditManager.log("guild_land_expand", player, freshGuild.name, `${dimId} ${oldPlot.width}x${oldPlot.length}->${newW}x${newL} diff=${diffPrice}`);
+  this.showBoundsParticles(player, this.getGuildPlotBounds(updatedPlot), { kind: "guild" });
+  return { ok: true, guild: freshGuild, plot: updatedPlot, diffPrice };
+ }
+
  static releaseGuildPlot(player, guild) {
   if (!allowOrdinaryAction(player)) return { ok: false, reason: "当前状态无法操作。" };
   const freshGuild = SocialStore.getGuild(guild?.id);

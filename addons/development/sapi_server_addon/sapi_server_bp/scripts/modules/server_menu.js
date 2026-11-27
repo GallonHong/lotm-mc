@@ -18,6 +18,7 @@ import { ItemCleanupManager } from "./item_cleanup.js";
 import { SocialManager } from "./social.js";
 import { WantedManager } from "./wanted.js";
 import { CombatAttributesManager } from "./combat_attributes.js";
+import { BattlePassManager } from "./battle_pass.js";
 
 /** 服务器 Add-on 菜单。LOTM 功能只通过跨包事件调用，不直接导入 LOTM 源码。 */
 export class ServerMenuManager {

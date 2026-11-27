@@ -10,6 +10,7 @@ import { LandManager } from "./land.js";
 import { MarketManager } from "./market.js";
 import { WantedManager } from "./wanted.js";
 import { AuditManager } from "./audit.js";
+import { BattlePassManager } from "./battle_pass.js";
 
 const BLOCK_ID = "sapi:player_vending_machine";
 const ITEM_ID = "sapi:player_vending_machine_deployer";
@@ -373,6 +374,7 @@ export class PlayerVendingManager {
    this.save(latest);
    Integration.recordDailySale(latest.ownerName, total);
    try { player.runCommand("scriptevent daily:vending_buy"); } catch {}
+   BattlePassManager.recordEvent(player, "player_trade", 1);
    AuditManager.log("vending_sale", player, latest.id, `${selected.typeId} x${amount} total=${total} seller=${latest.ownerName}`);
    Utils.tell(player, `§a购买成功，共支付 ${Utils.formatCurrency(total)}。`);
    Utils.sound.buy(player);

@@ -1,46 +1,104 @@
 {
-  "format_version": "1.10.0",
-  "minecraft:client_entity": {
-    "description": {
-      "identifier": "apoc_boss:mutant_enderman",
-      "materials": {
-        "default": "entity_alphatest",
-        "eyes": "entity_emissive_alpha"
-      },
-      "textures": {
-        "default": "textures/entity/apoc/mutant_enderman",
-        "eyes": "textures/entity/apoc/mutant_enderman_eyes"
-      },
-      "geometry": {
-        "default": "geometry.apoc.mobs.mutant_enderman"
-      },
-      "animations": {
-        "idle": "animation.apoc.mobs.mutant_enderman.idle",
-        "walk": "animation.apoc.mobs.mutant_enderman.walk",
-        "attack": "animation.apoc.mobs.mutant_enderman.attack",
-        "look_at_target": "animation.apoc.mobs.mutant_enderman.look_at_target"
-      },
-      "render_controllers": [
-        "controller.render.apoc.default",
-        "controller.render.apoc.mobs.eyes"
-      ],
-      "enable_attachables": true,
-      "spawn_egg": {
-        "texture": "apoc_shared_boss_mutant_enderman_egg",
-        "texture_index": 0
-      },
-      "scripts": {
-        "animate": [
-          "idle",
-          {
-            "walk": "query.modified_move_speed > 0.01"
-          },
-          {
-            "attack": "variable.attack_time > 0.0"
-          },
-          "look_at_target"
-        ]
-      }
-    }
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "apoc_boss:mutant_enderman",
+   "textures": {
+    "default": "textures/entity/death_angel/gojidraw_death_angel",
+    "burn": "textures/entity/death_angel/gojidraw_death_angel_burn"
+   },
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "spinspits": "entity_beam_additive"
+   },
+   "geometry": {
+    "default": "geometry.gojidraw_death_angel"
+   },
+   "sound_effects": {
+    "stun": "mob.death_angel.stun",
+    "eat": "mob.death_angel.eat",
+    "leap_attack": "mob.death_angel.leap_attack",
+    "trigger": "mob.death_angel.trigger",
+    "roar": "mob.death_angel.roar",
+    "clicking": "mob.death_angel.clicking",
+    "drowning": "mob.death_angel.drowning",
+    "sniff": "mob.death_angel.sniff"
+   },
+   "particle_effects": {
+    "qp_attack_impact": "gojidraw:qp_attack_impact",
+    "sleep_particle": "gojidraw:qp_sleep_particle",
+    "shockwave_ground_range": "goji:shockwave_ground_range",
+    "water": "death_angel:water",
+    "da_eat": "gojidraw:da_eat",
+    "step": "death_angel:dust",
+    "step2": "goji:da_rock_dust",
+    "blood": "goji:blood_splat",
+    "d_g_flame_particle1": "goji:d_g_flame_particle1",
+    "d_g_flame_particle2": "goji:d_g_flame_particle2"
+   },
+   "scripts": {
+    "animate": [
+     "hurt_controller",
+     "look_at_target",
+     "movement_controls",
+     "wall_climb",
+     "ro",
+     {
+      "inflame": "query.skin_id==1"
+     },
+     {
+      "angry_or_calm": "query.variant == 0 && !query.is_in_water"
+     },
+     "melee_attack_controller",
+     "attack"
+    ],
+    "scale": "0.8"
+   },
+   "animations": {
+    "look_at_target": "animation.gojidraw_death_angel.looking",
+    "rest": "animation.gojidraw_death_angel.rest",
+    "death_cancel": "animation.gojidraw_death_angel.death_cancel",
+    "death": "animation.gojidraw_death_angel.death",
+    "ro": "animation.gojidraw_death_angel.ro",
+    "stun": "animation.gojidraw_death_angel.stun",
+    "stun2": "animation.gojidraw_death_angel.stun2",
+    "hurt": "animation.gojidraw_death_angel.hurt",
+    "trigger": "animation.gojidraw_death_angel.trigger",
+    "trigger2": "animation.gojidraw_death_angel.trigger2",
+    "eat": "animation.gojidraw_death_angel.eat",
+    "inflame": "animation.gojidraw_death_angel.inflame",
+    "angry_or_calm": "controller.animation.gojidraw_death_angel.angry_or_calm",
+    "leap_attack": "animation.gojidraw_death_angel.leap_attack",
+    "leap_attack2": "animation.gojidraw_death_angel.leap_attack2",
+    "leap_attack3": "animation.gojidraw_death_angel.leap_attack3",
+    "angry": "animation.gojidraw_death_angel.angry",
+    "calm": "animation.gojidraw_death_angel.calm",
+    "climbing": "animation.gojidraw_death_angel.climbing",
+    "wall_climb": "controller.animation.gojidraw_death_angel.wall_climb",
+    "sniff_controller": "controller.animation.warden.sniff",
+    "sniff": "animation.gojidraw_death_angel.sniff",
+    "roar": "animation.gojidraw_death_angel.roar2",
+    "movement_controls": "controller.animation.gojidraw_death_angel.st",
+    "walk": "animation.gojidraw_death_angel.walk",
+    "run": "animation.gojidraw_death_angel.run",
+    "run2": "animation.gojidraw_death_angel.run2",
+    "melee_attack_controller": "controller.animation.warden.melee_attacking",
+    "melee_attack": "animation.gojidraw_death_angel.attack",
+    "drowning_st1": "animation.gojidraw_death_angel.drowning_st1",
+    "drowning_st2": "animation.gojidraw_death_angel.drowning_st2",
+    "jump_timer": "animation.jump_timer",
+    "jump": "animation.gojidraw_death_angel.jump",
+    "fall": "animation.gojidraw_death_angel.fall",
+    "land": "animation.gojidraw_death_angel.land",
+    "idle": "animation.gojidraw_death_angel.idle"
+   },
+   "render_controllers": [
+    "controller.render.skin_death_angel"
+   ],
+   "spawn_egg": {
+    "texture": "apoc_shared_boss_mutant_enderman_egg",
+    "texture_index": 0
+   }
   }
+ }
 }

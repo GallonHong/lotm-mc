@@ -3,6 +3,14 @@ import { world } from "@minecraft/server";
 import { CONFIG } from "../config.js";
 import { assignMobArmor } from "../mobArmor.js";
 
+const DUNGEON_MOB_LABELS = Object.freeze({
+ basic: "普通感染者", runner: "疾行感染者", spitter: "喷吐者", shrieker: "尖啸者",
+ charger: "冲锋者", hunter: "猎手", mutant: "变异感染者", heavy: "重型感染者", raider: "持枪掠夺者",
+ tyrant: "重装暴君", broodmother: "召唤母体", fog_man: "雾中人", goatman: "山羊人", siren_head: "警笛头",
+ mutant_drowned: "暴食者", mutant_zombie: "血肉缝合体", mutant_skeleton: "僵尸博士",
+ mutant_lobber: "爆破拆迁者", mutant_enderman: "死亡天使", mutant_iron_golem: "死亡天使女王",
+});
+
 function parseArray(raw) {
  try {
   const value = typeof raw === "string" ? JSON.parse(raw) : [];
@@ -267,6 +275,9 @@ export class IntegrationBridge {
      entity.addTag("apoc_hostile");
      entity.addTag("apoc_director");
     }
+    const label = DUNGEON_MOB_LABELS[mobKey] || mobKey;
+    entity.nameTag = apocalypseBossOnly ? `§4[副本首领] §c${label}` : `§c[副本敌人] §f${label}`;
+    entity.nameTagVisible = true;
     if (mobKey === "runner" && !String(entity.typeId).startsWith("apoc:")) entity.addEffect("speed", 999999, { amplifier: 1, showParticles: false });
     if (mobKey === "heavy" && !String(entity.typeId).startsWith("apoc:")) entity.addEffect("resistance", 999999, { amplifier: 1, showParticles: false });
     spawned++;

@@ -1,0 +1,36 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.skin_death_angel": {
+   "arrays": {
+    "textures": {
+     "Array.skins": [
+      "Texture.default",
+      "Texture.burn"
+     ]
+    }
+   },
+   "is_hurt_color": {
+    "r": "0.55",
+    "g": "0.0",
+    "b": "0.0",
+    "a": "0.5"
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "Spinspits": "Material.Spinspits"
+    },
+    {
+     "Spinspits2": "Material.spinspits"
+    }
+   ],
+   "textures": [
+    "Array.skins[query.skin_id]"
+   ]
+  }
+ }
+}

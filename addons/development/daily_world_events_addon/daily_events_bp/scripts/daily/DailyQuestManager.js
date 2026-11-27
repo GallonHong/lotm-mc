@@ -180,6 +180,7 @@ export class DailyQuestManager {
 
  static onArcadePlayed(player) {
   this.advance(player, quest => quest.type === "arcade_play", 1, "游玩游乐机");
+  try { player.runCommand("scriptevent sapi:bp_event arcade_play"); } catch {}
  }
 
  static onVendingBuy(player) {
@@ -210,6 +211,9 @@ export class DailyQuestManager {
    } else if (RewardManager.hasClaimed(player, uniqueId)) quest.claimed = true;
   }
   this.saveState(player, state);
+  if (claimed > 0) {
+   try { player.runCommand(`scriptevent sapi:bp_event daily_quest_complete|${claimed}`); } catch {}
+  }
   return claimed;
  }
 
@@ -222,7 +226,10 @@ export class DailyQuestManager {
   const uniqueId = `daily:${state.dayKey}:activity:${value}`;
   if (!RewardManager.grant(player, milestone.rewardId, uniqueId, "daily_activity")) return false;
   state.activityClaims.push(value);
-  if (value === 100) state.finalRewardClaimed = true;
+  if (value === 100) {
+   state.finalRewardClaimed = true;
+   try { player.runCommand("scriptevent sapi:bp_event daily_activity_100"); } catch {}
+  }
   this.saveState(player, state);
   return true;
  }

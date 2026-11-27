@@ -3,6 +3,7 @@ import { SocialStore, normalizePlayerName } from "../data/socialStore.js";
 import { Config } from "../config.js";
 import { Utils } from "../utils.js";
 import { AuditManager } from "./audit.js";
+import { BattlePassManager } from "./battle_pass.js";
 
 const WAR_STATE_KEY = "sapi:social:guild_wars:v1";
 
@@ -177,6 +178,8 @@ export class GuildWarManager {
 		saveWarState(state);
 		broadcastGuild(targetGuild, `§c[公会战书] §6[${fromGuild.tag}] ${fromGuild.name} §e向本公会发起宣战！请会长前往「公会 -> 公会战争」选择承认应战或拒绝。`);
 		AuditManager.log("guild_war_declare", leaderPlayer, targetGuild.name, fromGuild.name);
+		BattlePassManager.recordEvent(leaderPlayer, "guild_war_action", 1);
+		BattlePassManager.recordEvent(leaderPlayer, "guild_active", 1);
 		return { ok: true };
 	}
 
@@ -221,6 +224,11 @@ export class GuildWarManager {
 			Utils.sound.warn(p);
 		}
 		AuditManager.log("guild_war_accept", leaderPlayer, fromGuild.name, targetGuild.name);
+		try {
+			leaderPlayer?.runCommand?.(`scriptevent daily:hope_news 公会宣战爆发：[${fromGuild.tag}] VS [${targetGuild.tag}]|${fromGuild.name} 与 ${targetGuild.name} 正式进入公会战备战阶段！|荒野战区|3`);
+		} catch {}
+		BattlePassManager.recordEvent(leaderPlayer, "guild_war_action", 1);
+		BattlePassManager.recordEvent(leaderPlayer, "guild_active", 1);
 		return { ok: true, war };
 	}
 
@@ -298,6 +306,7 @@ export class GuildWarManager {
 			war.lootedCoins[kGuild.id] = Number(war.lootedCoins[kGuild.id] || 0) + stolen;
 		}
 		saveWarState(state);
+		BattlePassManager.recordEvent(killer, "guild_war_action", 1);
 
 		const stealMsg = stolen > 0 ? `并掠夺敌方公会资金 §6${stolen} 金币` : "";
 		broadcastGuild(kGuild, `§a[公会战报] §e${killer.name} §a击杀了敌对公会 §c[${vGuild.tag}] ${victim.name}§a！${stealMsg}`);

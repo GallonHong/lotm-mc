@@ -1,0 +1,56 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "manalabs_zombie:drone",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/manalabs/zombie/entity/drone"
+   },
+   "geometry": {
+    "default": "geometry.manalabs_zombie.drone"
+   },
+   "animations": {
+    "thruster_on": "animation.manalabs_zombie.drone.thruster_on",
+    "idle": "animation.manalabs_zombie.drone.idle",
+    "move": "animation.manalabs_zombie.drone.move",
+    "attack": "animation.manalabs_zombie.drone.attack",
+    "hit": "animation.manalabs_zombie.drone.hit",
+    "death": "animation.manalabs_zombie.drone.death",
+    "explode": "animation.manalabs_zombie.drone.explode",
+    "ac.general": "controller.animation.manalabs_zombie.drone.general",
+    "ac.hit": "controller.animation.manalabs_zombie.drone.hit",
+    "ac.attack": "controller.animation.manalabs_zombie.drone.attack",
+    "ac.explode": "controller.animation.manalabs_zombie.drone.explode"
+   },
+   "scripts": {
+    "animate": [
+     "thruster_on",
+     "ac.general",
+     "ac.hit",
+     "ac.attack",
+     "ac.explode"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "sound_effects": {
+    "angry": "manalabs_zombie.hover_bot.angry",
+    "spawn": "manalabs_zombie.hover_bot.spawn",
+    "death": "manalabs_zombie.hover_bot.death",
+    "hurt": "manalabs_zombie.hover_bot.hurt",
+    "flame_attack": "manalabs_zombie.doc_zombie.flame_attack",
+    "attack_charge": "manalabs_zombie.doc_zombie.attack_charge",
+    "turn_on": "manalabs_zombie.hover_bot.turn_on",
+    "rocket_engine": "manalabs_zombie.doc_zombie.rocket_fall"
+   },
+   "spawn_egg": {
+    "base_color": "#288483",
+    "overlay_color": "#2B7135"
+   }
+  }
+ }
+}

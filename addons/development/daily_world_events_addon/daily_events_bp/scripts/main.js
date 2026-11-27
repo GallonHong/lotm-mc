@@ -182,6 +182,7 @@ function handleEntityDeath(event) {
   if (recognizedBosses.has(dead.typeId)) {
    DailyQuestManager.onBossKill(player, dead.typeId);
    HopePostManager.record(player, "bosses", 1);
+   try { player.runCommand("scriptevent sapi:bp_event boss_kill"); } catch {}
   }
   WorldEventManager.recordCombat(dead, player, 0, true);
   DungeonManager.recordCombat(dead, player, 0, true);
@@ -290,7 +291,7 @@ subscribe(world.afterEvents?.playerSpawn, "playerSpawn", event => {
    HopePostManager.onPlayerInitialSpawn(event.player, event.initialSpawn);
    const pending = RewardManager.pendingCount(event.player);
    if (pending) event.player.sendMessage(`§e[生存联盟] 你有 ${pending} 项待发物资，可在委托菜单重试领取。`);
-  } catch {}
+  } catch (err) { console.warn(`[DailyEvents] playerSpawn error: ${err}`); }
  }, 20);
 });
 
@@ -385,6 +386,10 @@ subscribe(system.afterEvents?.scriptEventReceive, "scriptEventReceive", event =>
  }, 2);
  else if (id === "daily:help") system.runTimeout(() => DailyMenu.openHelp(player), 2);
  else if (id === "daily:news") system.runTimeout(() => DailyMenu.openNews(player), 2);
+ else if (id === "daily:hope_news") {
+  const parts = String(message || "").split("|");
+  if (parts[0] && parts[1]) DailyNewsManager.publishCustomEvent(parts[0], parts[1], parts[2] || "幸存者联盟", Number(parts[3] || 1));
+ }
  else if (id === "daily:hope_post") system.runTimeout(() => HopePostManager.open(player, () => DailyMenu.open(player), isAdmin(player)), 2);
  else if (id === "daily:news_admin" && isAdmin(player)) system.runTimeout(() => DailyAdminMenu.startNewsEvent(player), 2);
  else if (id === "daily:merchant") MerchantMenu.openCategory(player, message || "all");

@@ -144,6 +144,19 @@ function isBlockedInSafeZone(entity) {
 	if (id.startsWith("minecraft:") && !SAFE_WHITELIST_TYPES.has(id)) {
 		return true;
 	}
+	if (
+		id.startsWith("zombie:") ||
+		id.startsWith("apoc_mobs:") ||
+		id.startsWith("infected:") ||
+		id.startsWith("gojidraw:") ||
+		id.startsWith("apoc_boss:")
+	) {
+		return true;
+	}
+	try {
+		const fam = entity.getComponent("minecraft:type_family");
+		if (fam?.hasTypeFamily?.("monster")) return true;
+	} catch {}
 
 	return false;
 }
@@ -151,7 +164,34 @@ function isBlockedInSafeZone(entity) {
 export class SafeZoneMobSuppression {
 	static init() {
 		this.registerListeners();
-		console.warn("[SafeZoneMobSuppression] Initialized event-driven vanilla mob suppression.");
+		this.startWanderCleanup();
+		console.warn("[SafeZoneMobSuppression] Initialized event-driven + safe-zone wander suppression.");
+	}
+
+	static startWanderCleanup() {
+		system.runInterval(() => {
+			for (const player of world.getAllPlayers()) {
+				try {
+					const dim = player.dimension;
+					const pZone = Integration.resolveCurrentZone(dim.id, player.location);
+					if (pZone.type !== "safe") continue;
+					const monsters = dim.getEntities({
+						location: player.location,
+						maxDistance: 36,
+						families: ["monster"],
+					});
+					for (const mob of monsters) {
+						try {
+							if (!mob.isValid() || mob.hasTag("manual_placed") || mob.hasTag("daily_event_entity") || mob.hasTag("sapi_npc")) continue;
+							const mZone = Integration.resolveCurrentZone(dim.id, mob.location);
+							if (mZone.type === "safe") {
+								mob.remove();
+							}
+						} catch {}
+					}
+				} catch {}
+			}
+		}, 100);
 	}
 
 	static registerListeners() {

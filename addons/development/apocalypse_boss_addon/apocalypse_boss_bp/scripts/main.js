@@ -61,30 +61,26 @@ class BossSkillEngine {
   const dz = tLoc.z - bLoc.z;
   const dist = Math.hypot(dx, dz);
 
-  // 1. 变异暴食者 (Mutant Drowned) -> 水龙卷聚怪突刺 + 引雷重击
+  // 1. 暴食者 (原 Mutant Drowned) -> 深渊吞噬拉拽
   if (typeId === 'apoc_boss:mutant_drowned') {
    try {
-    // 咆哮蓄力
     dim.playSound('mob.drowned.say', bLoc, { volume: 2.0, pitch: 0.6 });
     dim.spawnParticle('minecraft:water_splash_particle', { x: bLoc.x, y: bLoc.y + 1, z: bLoc.z });
 
-    // 技能1: 深渊水浪吸聚 (漩涡吸怪)
     for (const p of dim.getEntities({ location: bLoc, maxDistance: 16, families: ['player'] })) {
      if (isCombatExcluded(p)) continue;
      const pLoc = p.location;
      const pullX = (bLoc.x - pLoc.x) * 0.15;
      const pullZ = (bLoc.z - pLoc.z) * 0.15;
      p.applyImpulse({ x: pullX, y: 0.2, z: pullZ });
-     p.onScreenDisplay?.setActionBar?.('§b变异暴食者 发动了【深海怒涛】漩涡强行吸附!§r');
+     p.onScreenDisplay?.setActionBar?.('§b暴食者 发动了【深渊吞噬】强行拉拽!§r');
     }
 
-    // 技能2: 延迟 1 秒后召唤水柱与三叉戟穿刺
     system.runTimeout(() => {
      if (!boss.isValid() || isCombatExcluded(target)) return;
      dim.playSound('item.trident.thunder', bLoc, { volume: 2.5, pitch: 0.9 });
      dim.spawnParticle('minecraft:critical_hit_emitter', { x: bLoc.x, y: bLoc.y + 1.5, z: bLoc.z });
 
-     // 正面锥形水波冲击
      for (const p of dim.getEntities({ location: bLoc, maxDistance: 10, families: ['player'] })) {
      if (isCombatExcluded(p)) continue;
       p.applyDamage(8, { cause: 'magic', damagingEntity: boss });
@@ -94,7 +90,7 @@ class BossSkillEngine {
    } catch (e) {}
   }
 
-  // 2. 泰坦巨尸 (Mutant Zombie) -> 大地裂地重震 (Earthquake Smash)
+  // 2. 血肉缝合体 (原 Mutant Zombie) -> 大地裂地重震
   else if (typeId === 'apoc_boss:mutant_zombie') {
    try {
     dim.playSound('mob.zombie.say', bLoc, { volume: 2.5, pitch: 0.5 });
@@ -104,20 +100,19 @@ class BossSkillEngine {
     for (const p of dim.getEntities({ location: bLoc, maxDistance: 12, families: ['player'] })) {
      if (isCombatExcluded(p)) continue;
      p.applyDamage(10, { cause: 'entityAttack', damagingEntity: boss });
-     p.applyKnockback(0, 0, 0.2, 1.1); // 击飞至空中
+     p.applyKnockback(0, 0, 0.2, 1.1);
      p.addEffect('slowness', 60, { amplifier: 2, showParticles: true });
-     p.onScreenDisplay?.setActionBar?.('§c泰坦巨尸 发动【裂地重震】! 行动力受损!§r');
+     p.onScreenDisplay?.setActionBar?.('§c血肉缝合体 发动【裂地重震】! 行动力受损!§r');
     }
    } catch (e) {}
   }
 
-  // 3. 枯骨巨煞 (Mutant Skeleton) -> 骨刺齐射 (Bone Rain)
+  // 3. 僵尸博士 (原 Mutant Skeleton) -> 生化弹幕压制
   else if (typeId === 'apoc_boss:mutant_skeleton') {
    try {
     dim.playSound('mob.skeleton.say', bLoc, { volume: 2.0, pitch: 0.7 });
     dim.playSound('random.bow', bLoc, { volume: 1.8, pitch: 0.8 });
 
-    // 散射骨刺弹幕
     for (let i = -2; i <= 2; i++) {
      const angle = Math.atan2(dz, dx) + (i * 0.2);
      const spdX = Math.cos(angle) * 1.5;
@@ -130,11 +125,11 @@ class BossSkillEngine {
       proj.shoot({ x: spdX, y: 0.1, z: spdZ });
      }
     }
-    target.onScreenDisplay?.setActionBar?.('§7枯骨巨煞 发动了【穿甲骨箭齐射】!§r');
+    target.onScreenDisplay?.setActionBar?.('§7僵尸博士 发动了【生化针剂齐射】!§r');
    } catch (e) {}
   }
 
-  // 4. 恶疫憎恶 (Mutant Lobber) -> 剧毒酸液轰炸 (Acid Bomb)
+  // 4. 爆破拆迁者 (原 Mutant Lobber) -> 爆破冲击波
   else if (typeId === 'apoc_boss:mutant_lobber') {
    try {
     dim.playSound('random.bow', bLoc, { volume: 1.5, pitch: 0.6 });
@@ -146,18 +141,17 @@ class BossSkillEngine {
      p.addEffect('poison', 100, { amplifier: 1, showParticles: true });
      p.addEffect('weakness', 100, { amplifier: 1, showParticles: true });
      p.applyDamage(6, { cause: 'magic', damagingEntity: boss });
-     p.onScreenDisplay?.setActionBar?.('§2受到 恶疫憎恶 剧毒酸液腐蚀!§r');
+     p.onScreenDisplay?.setActionBar?.('§2受到 爆破拆迁者 爆破震荡波冲击!§r');
     }
    } catch (e) {}
   }
 
-  // 5. 虚空漫游者 (Mutant Enderman) -> 空间瞬移背刺 (Void Blink)
+  // 5. 死亡天使 (原 Mutant Enderman) -> 瞬步追猎背刺
   else if (typeId === 'apoc_boss:mutant_enderman') {
    try {
     dim.playSound('mob.endermen.portal', bLoc, { volume: 2.0, pitch: 0.8 });
     dim.spawnParticle('minecraft:portal_reverse_particle', bLoc);
 
-    // 瞬间折跃到目标身后
     const behindPos = {
      x: tLoc.x - (dx / Math.max(0.1, dist)) * 2.0,
      y: tLoc.y,
@@ -170,11 +164,11 @@ class BossSkillEngine {
 
     target.applyDamage(12, { cause: 'entityAttack', damagingEntity: boss });
     target.applyKnockback(dx * 0.2, dz * 0.2, 0.8, 0.3);
-    target.onScreenDisplay?.setActionBar?.('§5虚空漫游者 发动了【虚空折跃背刺】!§r');
+    target.onScreenDisplay?.setActionBar?.('§5死亡天使 发动了【高速追猎突袭】!§r');
    } catch (e) {}
   }
 
-  // 6. 钢铁终结者 (Mutant Iron Golem) -> 地刺突击 (Spike Burst)
+  // 6. 死亡天使女王 (原 Mutant Iron Golem) -> 震地咆哮突刺
   else if (typeId === 'apoc_boss:mutant_iron_golem') {
    try {
     dim.playSound('mob.irongolem.hit', bLoc, { volume: 2.5, pitch: 0.6 });
@@ -185,7 +179,7 @@ class BossSkillEngine {
      if (isCombatExcluded(p)) continue;
      p.applyDamage(14, { cause: 'contact', damagingEntity: boss });
      p.applyKnockback(0, 0, 0, 1.3);
-     p.onScreenDisplay?.setActionBar?.('§6钢铁终结者 发动【合金地刺突刺】重击震飞!§r');
+     p.onScreenDisplay?.setActionBar?.('§6死亡天使女王 发动【女王震地裂击】!§r');
     }
    } catch (e) {}
   }

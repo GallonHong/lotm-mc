@@ -63,9 +63,9 @@ function show(player, form, callback, attempt = 0) {
  system.runTimeout(() => form.show(player).then(result => {
   if (isPvpPlayer(player)) return;
   if (!result.canceled) return callback(result);
-  if (isUserBusy(result) && attempt < 8) show(player, form, callback, attempt + 1);
+  if (isUserBusy(result) && attempt < 20) show(player, form, callback, attempt + 1);
  }).catch(error => {
-  if (isUserBusy(error) && attempt < 8) show(player, form, callback, attempt + 1);
+  if (isUserBusy(error) && attempt < 20) show(player, form, callback, attempt + 1);
  }), attempt === 0 ? 2 : 20);
 }
 
@@ -263,8 +263,20 @@ export class HopePostManager {
 
  static openCommunityList(player, issue, onBack, admin) {
   const articles = issue.articles.filter(article => article.type === "player");
-  if (!articles.length) articles.push({ title: "欢迎幸存者投稿", author: "希望报编辑部", body: "本期暂无幸存者投稿。可从希望报的【我要登刊】入口提交明日稿件。" });
-  this.openArticleList(player, "§l§6市民快讯 · 本期全部投稿", articles, () => this.open(player, onBack, admin), onBack);
+  if (!articles.length) articles.push({ title: "欢迎幸存者投稿", author: "希望报编辑部", body: "本期暂无幸存者投稿。点击下方【我要投稿】即可提交明日见报稿件。" });
+  const form = new ActionFormData().title("§l§6市民快讯 · 本期全部投稿").body(`§7共 ${articles.length} 篇 · 点击阅读全文，或直接投稿`);
+  form.button(`§l§a【我要投稿】次日全服见报\n§r§8登刊费 ${CONFIG.hopePostPublicationFee || 10000} 金币`, "textures/ui/icon_book_writable");
+  for (const article of articles) form.button(`${article.title}\n§r§8${article.author || "希望报编辑部"}`, "textures/ui/icon_book_writable");
+  form.button("§8返回希望报", "textures/ui/undo");
+  show(player, form, result => {
+   if (result.selection === 0) return this.openSubmission(player, onBack, admin);
+   const article = articles[result.selection - 1];
+   if (!article) return this.open(player, onBack, admin);
+   const detail = new MessageFormData().title(article.title).body(`§8撰稿：${article.author}\n\n§e${article.body}`)
+    .button1("§a返回列表").button2("§8返回希望报");
+   show(player, detail, response => response.selection === 0
+    ? this.openCommunityList(player, issue, onBack, admin) : this.open(player, onBack, admin));
+  });
  }
 
  static isAdmin(player) {
@@ -359,7 +371,7 @@ export class HopePostManager {
   system.runTimeout(() => {
    if (!valid(player)) return;
    this.open(player);
-  }, 70);
+  }, 100);
  }
 
  static openArticle(player, issue, article, onBack, admin) {

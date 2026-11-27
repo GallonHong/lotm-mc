@@ -30,6 +30,7 @@ const APOCALYPSE_PRESET_ZONES = Object.freeze([
  { name: "安全区 3", type: "safe", dimension: "minecraft:overworld", minX: 1942, maxX: 2087, minZ: 1273, maxZ: 1465, priority: 500 },
  { name: "法制区 1", type: "law", dimension: "minecraft:overworld", minX: 3450, maxX: 3869, minZ: 2033, maxZ: 2478, priority: 300 },
  { name: "法制区 2", type: "law", dimension: "minecraft:overworld", minX: 1687, maxX: 2250, minZ: 2509, maxZ: 3127, priority: 300 },
+ { name: "副本隔离区", type: "safe", dimension: "minecraft:overworld", minX: 99950, maxX: 101100, minZ: 99950, maxZ: 100350, priority: 500 },
 ]);
 
 function parseArray(raw) {

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.16.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "manalabs_zombie:throwable_tnt_projectile",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "geometry": {
+    "default": "geometry.manalabs_zombie.throwable_tnt_projectile"
+   },
+   "textures": {
+    "default": "textures/manalabs/zombie/attachables/throwable_tnt"
+   },
+   "animations": {
+    "flying": "animation.manalabs_zombie.throwable_tnt_projectile.flying"
+   },
+   "scripts": {
+    "animate": [
+     "flying"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "particle_effects": {
+    "fuse": "manalabs_zombie:fire_tnt_trail"
+   },
+   "spawn_egg": {
+    "texture": "manalabs_zombie_throwable_tnt_spawn_egg",
+    "texture_index": 0
+   }
+  }
+ }
+}

@@ -637,10 +637,12 @@ export class DungeonManager {
   if (nearbyPlayers.length) instance.lastPlayerTick = system.currentTick;
   else if (system.currentTick - instance.lastPlayerTick > template.abandonTicks) return this.finish(instance, false, "队伍已离开副本");
 
-  // 防止普通 SpawnDirector 单位进入实例；副本怪必须持有实例 tag。
+  // 防止普通 SpawnDirector 单位与自然刷新的原版敌对生物进入副本实例
   const query = arenaQuery(instance, template);
-  for (const entity of dimension.getEntities({ location: query.center, maxDistance: query.radius, tags: ["apoc_director"] })) {
-   try { if (!entity.hasTag(instance.tag)) entity.remove(); } catch {}
+  for (const entity of dimension.getEntities({ location: query.center, maxDistance: query.radius, families: ["monster"] })) {
+   try {
+    if (!entity.hasTag(instance.tag) && !entity.hasTag(DUNGEON_ENTITY_TAG)) entity.remove();
+   } catch {}
   }
 
   const stage = template.stages[instance.stageIndex];
@@ -667,15 +669,48 @@ export class DungeonManager {
   if (stage.type === "defend") {
    this.tickDefense(instance, stage);
    const elapsed = system.currentTick - instance.stageData.startedTick;
-   if (elapsed >= stageTicks(stage) && this.enemies(instance).length === 0) this.beginStage(instance, instance.stageIndex + 1);
+   const allWavesSpawned = (instance.stageData.spawnedWaves?.length || 0) >= (stage.waves || []).length;
+   const remaining = this.enemies(instance).length;
+   if (remaining === 0 && ((allWavesSpawned && instance.stageHadEnemies) || elapsed >= stageTicks(stage))) {
+    this.beginStage(instance, instance.stageIndex + 1);
+   }
    return;
   }
 
   const enemies = this.enemies(instance);
-  if (enemies.length) { instance.stageHadEnemies = true; return; }
-  if (system.currentTick < instance.waitUntil) return;
+  if (enemies.length) {
+   instance.stageHadEnemies = true;
+   this.keepDungeonEnemiesGrouped(instance, stage, enemies, nearbyPlayers);
+   return;
+  }
   if (instance.stageHadEnemies) return this.beginStage(instance, instance.stageIndex + 1);
+  if (system.currentTick < instance.waitUntil) return;
   this.finish(instance, false, "确认性生成没有产生任何敌人，请检查 Apocalypse Mobs 或副本刷怪坐标");
+ }
+
+ static keepDungeonEnemiesGrouped(instance, stage, enemies, nearbyPlayers) {
+  const elapsed = system.currentTick - (instance.stageData?.startedTick || 0);
+  if (elapsed % 30 !== 0) return;
+  const anchorPlayer = nearbyPlayers[0];
+  const fallbackPoint = stage.groups?.[0]?.spawnPoint ? this.spawnPoint(instance, stage.groups[0].spawnPoint) : null;
+  const targetAnchor = anchorPlayer?.location || fallbackPoint;
+  if (!targetAnchor) return;
+  const dim = world.getDimension(instance.slot.dimension);
+  const highlight = enemies.length <= 5;
+  let offset = 0;
+  for (const enemy of enemies) {
+   try {
+    if (highlight) dim.spawnParticle("minecraft:totem_particle", { x: enemy.location.x, y: enemy.location.y + 2.1, z: enemy.location.z });
+    if (distanceSquared(enemy.location, targetAnchor) > 24 * 24) {
+     const angle = (offset++ % 8) * Math.PI / 4;
+     enemy.teleport({
+      x: targetAnchor.x + Math.cos(angle) * 6,
+      y: targetAnchor.y,
+      z: targetAnchor.z + Math.sin(angle) * 6
+     });
+    }
+   } catch {}
+  }
  }
 
  static tickDefense(instance, stage) {
@@ -1005,6 +1040,7 @@ export class DungeonManager {
     DailyQuestManager.onDungeonSuccess(player, template.id);
     HopePostManager.record(player, "dungeons", 1);
     try { player.runCommand(`scriptevent story:dungeon_complete ${template.id}`); } catch {}
+    try { player.runCommand("scriptevent sapi:bp_event dungeon_clear"); } catch {}
     player.sendMessage(`§a副本通关：${template.name}（贡献 ${score.toFixed(1)}）`);
    } else if (success) {
     player.sendMessage(`§e副本已通关，但贡献 ${score.toFixed(1)} 未达到 ${template.minimumContribution}，不发放完整奖励。`);

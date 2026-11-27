@@ -1,0 +1,87 @@
+{
+ "format_version": "1.20.80",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "manalabs_zombie:drone_projectile",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "is_experimental": false
+  },
+  "component_groups": {
+   "manalabs_zombie:despawn": {
+    "minecraft:instant_despawn": {}
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "manalabs_zombie_drone_projectile",
+     "inanimate",
+     "manalabs"
+    ]
+   },
+   "minecraft:timer": {
+    "time": 5,
+    "looping": true,
+    "time_down_event": {
+     "event": "manalabs_zombie:despawn",
+     "target": "self"
+    }
+   },
+   "minecraft:projectile": {
+    "on_hit": {
+     "impact_damage": {
+      "damage": 4
+     },
+     "remove_on_hit": {}
+    },
+    "gravity": 0,
+    "inertia": 1,
+    "power": 2,
+    "offset": [
+     0,
+     2,
+     0
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.15,
+    "height": 0.1
+   },
+   "minecraft:scale": {
+    "value": 1.0
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": -20,
+    "inhale_time": 0,
+    "breathes_air": true,
+    "breathes_solids": true
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:physics": {
+    "has_gravity": false
+   }
+  },
+  "events": {
+   "manalabs_zombie:despawn": {
+    "add": {
+     "component_groups": [
+      "manalabs_zombie:despawn"
+     ]
+    }
+   }
+  }
+ }
+}

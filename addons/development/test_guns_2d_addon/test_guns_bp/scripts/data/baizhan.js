@@ -1,7 +1,7 @@
 /** Shared gameplay constants and deterministic geometry helpers. */
 export const BAIZHAN = Object.freeze({
  id: 'test_gun:baizhan', mountId: 'test_gun:baizhan_mount', ammoId: 'test_gun:ammo_belt_100',
- deployTicks: 20, handFireTicks: 4, mountedFireTicks: 3, range: 80,
+ deployTicks: 20, handFireTicks: 2, mountedFireTicks: 1, range: 80,
  maxPenetrations: 2, guardTicks: 12, maxPending: 128,
  splashRadius: 2.5, splashDamage: 10, burnDamage: 3, burnInterval: 20, burnTicks: 60,
  maxBurstTicks: 200, mountedMuzzleReach: 25.1 / 16, mountedPivotHeight: 18 / 16,

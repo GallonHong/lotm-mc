@@ -5,6 +5,7 @@ import { Config } from "../config.js";
 import { Utils } from "../utils.js";
 import { EconomyManager } from "./economy.js";
 import { Integration } from "./integration.js";
+import { BattlePassManager } from "./battle_pass.js";
 
 const INDEX_KEY = "sapi:market:index:v1";
 const LISTING_PREFIX = "sapi_market_listing_";
@@ -409,6 +410,7 @@ export class MarketManager {
     this.queuePayout(latest.sellerName, sellerIncome);
    }
    Utils.tell(player, `§a购买成功：${this.getDisplayName(latest)} x${quantity}，支付 ${Utils.formatCurrency(total)}。`);
+   BattlePassManager.recordEvent(player, "player_trade", 1);
    Utils.sound.buy(player);
    onBack?.();
   });

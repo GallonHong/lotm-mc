@@ -637,6 +637,11 @@ export class DamageHandler {
   const finalDamage = this.calculateArmorReduction(currentDamage, armorPoints, finalPenetration, floorRatio, blockedDamage > 0 || gun.isFlamethrower || gun.damageOverTime);
 
   // 5. 施加无敌帧穿透伤害 (EntityDamageCause.override)
+  const isFlame = !!(gun.isFlamethrower || gun.id === 'test_gun:flamethrower');
+  let preVel = null;
+  if (isFlame) {
+   try { preVel = target.getVelocity(); } catch {}
+  }
   const kbResistance = ArmorEngine.getKnockbackResistance(target);
   try {
    const damageOptions = {
@@ -647,6 +652,16 @@ export class DamageHandler {
    if (headshot) DamageIndicator.markHeadshot(target.id);
    const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, finalDamage, damageOptions, currentDamage, activeShieldSlot, blockedDamage));
    if (applied !== true) return false;
+   if (isFlame && preVel) {
+    try {
+     const postVel = target.getVelocity();
+     target.applyImpulse({
+      x: preVel.x - postVel.x,
+      y: Math.min(0, preVel.y - postVel.y),
+      z: preVel.z - postVel.z,
+     });
+    } catch {}
+   }
    if (target.typeId === 'minecraft:player') {
     try {
      const tGene = readGeneCombatAttributes(target);

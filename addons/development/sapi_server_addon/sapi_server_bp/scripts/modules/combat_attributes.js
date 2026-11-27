@@ -2,6 +2,7 @@ import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { EconomyManager } from "./economy.js";
 import { Utils } from "../utils.js";
+import { BattlePassManager } from "./battle_pass.js";
 
 /**
  * 幸存者战斗潜能属性定义表
@@ -341,6 +342,9 @@ export class CombatAttributesManager {
 			} catch {}
 
 			Utils.tell(player, `§a[强化成功] ${def.name} 提升至 Lv.${stats[attrKey]}！当前效果: ${def.getStatText(stats[attrKey])}`);
+			const totalTalentLevel = Object.values(stats).reduce((sum, lv) => sum + (Number(lv) || 0), 0);
+			BattlePassManager.recordEvent(player, "talent_upgrade", 1);
+			BattlePassManager.syncProgress(player, "talent_total_level", totalTalentLevel);
 			this.openMenu(player, onBack);
 		} else {
 			Utils.tell(player, "§c[系统] 交易处理失败，请稍后重试。");

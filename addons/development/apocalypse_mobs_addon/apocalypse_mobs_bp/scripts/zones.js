@@ -66,6 +66,15 @@ export const PRESET_ZONES = Object.freeze([
   min: { x: 1687, y: -64, z: 2509 },
   max: { x: 2250, y: 320, z: 3127 },
   priority: 300
+ },
+ {
+  id: "apoc_zone_dungeon_slots",
+  name: "副本隔离区",
+  type: "safe",
+  dimension: "minecraft:overworld",
+  min: { x: 99950, y: -64, z: 99950 },
+  max: { x: 101100, y: 320, z: 100350 },
+  priority: 500
  }
 ]);
 

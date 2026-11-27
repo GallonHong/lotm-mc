@@ -168,6 +168,24 @@ export class DailyNewsManager {
   const state = entry.phase === "active" ? "§c进行中" : entry.phase === "success" ? "§a已解决" : "§8已失败";
   return `${state} §6${entry.headline}\n§7${timeText(entry.publishedAt)} | ${entry.locationName} | ${coordinateText(entry.location)}\n§f${entry.message}`;
  }
+
+ static publishCustomEvent(headline, message, locationName = "幸存者联盟", danger = 1) {
+  const entry = this.record({
+   instanceId: `custom_${Date.now().toString(36)}`,
+   presetId: "custom",
+   templateId: "custom",
+   phase: "success",
+   category: "联盟快讯",
+   headline: clean(headline, "联盟最新动态", 28),
+   message: clean(message, "", 160),
+   danger: Math.max(1, Number(danger) || 1),
+   dimension: "overworld",
+   locationName: clean(locationName, "幸存者联盟", 24),
+   location: { x: 0, y: 64, z: 0 },
+  });
+  this.broadcast(entry, false);
+  return entry;
+ }
 }
 
 export { NEWS_PRESETS };

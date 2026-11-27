@@ -1603,7 +1603,7 @@ system.runInterval(() => {
    extractionJobs.delete(player.id); player.sendMessage("§c[撤离] 已离开撤离点，倒计时取消。"); continue;
   }
   const elapsed = system.currentTick - job.startedTick;
-  if (elapsed >= CONFIG.extractionSeconds * 20) { extractionJobs.delete(player.id); returnPlayer(player, "撤离成功，已保全全部携带物资。"); }
+  if (elapsed >= CONFIG.extractionSeconds * 20) { extractionJobs.delete(player.id); try { player.runCommand("scriptevent sapi:bp_event extraction_success"); } catch {} returnPlayer(player, "撤离成功，已保全全部携带物资。"); }
  }
 }, 10);
 

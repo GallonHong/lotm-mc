@@ -44,7 +44,7 @@ const CFG = {
 const EYE = 1.62;
 const ANCHOR_OUT = 3 / 16;
 const FALL_RESISTANCE = 2.5;
-const PUNCH = 3.5;
+const PUNCH = 15;
 const HOLD_STRIKE = 6;
 
 const STATE = new Map();
@@ -610,7 +610,7 @@ function tickPlayer(player) {
   }
   st.prevJump = jump;
 
-  // 空手长按潜行蓄力重击（非悬空模式下）
+  // 空手长按潜行蓄力重击（非悬空模式下）：松开潜行或左键均可释放
   const bareHand = heldId(player) === undefined;
   if (!st.retracted && !st.lift && bareHand && sneak) {
     if (!st.prevSneak) st.sneakStart = now;
@@ -618,7 +618,16 @@ function tickPlayer(player) {
       startJab(player, st, 8);
     }
   } else {
-    if (st.sneakStart !== undefined || st.chargeReady) {
+    if (st.chargeReady && !sneak && bareHand && !st.retracted) {
+      for (const t of st.t) {
+        if (isStriking(t) && (t.jab & 3) === 1) {
+          t.strikeFinished = true;
+          break;
+        }
+      }
+      st.chargeReady = false;
+      st.sneakStart = undefined;
+    } else if (st.sneakStart !== undefined || st.chargeReady) {
       cancelPendingStrike(st);
     }
   }
@@ -847,6 +856,26 @@ world.afterEvents.playerInteractWithEntity?.subscribe((ev) => {
   if (st.retracted) return;
   if (st.t.some((t) => t.hooked)) release(p, st);
   else startJab(p, st, 4);
+});
+
+// 空手长按/右键方块：快刺或潜行抓取（跳过箱子/门等交互方块）
+const BLOCK_INTERACT_SKIP = /chest|barrel|shulker|door|trapdoor|gate|button|lever|furnace|crafting_table|anvil|bed|hopper|dispenser|dropper|enchanting|brewing|beacon|lectern|vending|piano|safe/;
+world.afterEvents.playerInteractWithBlock?.subscribe((ev) => {
+  const p = ev.player;
+  if (!wearing(p) || heldId(p) !== undefined) return;
+  const blkId = String(ev.block?.typeId || "");
+  if (blkId && BLOCK_INTERACT_SKIP.test(blkId)) return;
+  const st = stateOf(p);
+  if (st.retracted) return;
+  const now = system.currentTick;
+  if (st.lastBlockTapTick !== undefined && now - st.lastBlockTapTick < 6) return;
+  st.lastBlockTapTick = now;
+  if (p.isSneaking) {
+    if (st.t.some((t) => t.hooked)) release(p, st);
+    else startJab(p, st, 4);
+  } else {
+    startJab(p, st, 0);
+  }
 });
 
 world.beforeEvents.entityHurt?.subscribe((ev) => {

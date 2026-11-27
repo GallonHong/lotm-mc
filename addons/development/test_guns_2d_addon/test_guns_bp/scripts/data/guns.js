@@ -462,8 +462,8 @@ export const GUNS = [
  }
  ,{
   id: 'test_gun:baizhan', name: '百战', tier: 'legendary', type: 'lmg',
-  mode: FireMode.AUTO, maxAmmo: 100, initialAmmo: 0, fireRate: 4, shootPower: 14,
-  recoil: 0.30, reloadTime: 80, shootSound: 'test_gun.pkm_shoot',
+  mode: FireMode.AUTO, maxAmmo: 100, initialAmmo: 0, fireRate: 2, shootPower: 14,
+  recoil: 0.08, reloadTime: 80, shootSound: 'test_gun.pkm_shoot',
   ammoTypeId: 'test_gun:ammo_belt_100', projectileTypeId: 'test_gun:bullet_rifle',
   isBaizhan: true, hasSkill: false,
   stats: { damage: 27, headshotMultiplier: 1.5, armorPenetration: 0.42, damageDropOff: 0.008, maxRange: 80, knockback: { x: 0.3, y: 0.1 } }

@@ -64,6 +64,7 @@ export class DailyMenu {
    .button("§l§4每日突发事件", "textures/ui/infobulb")
    .button("§l§c进入副本行动", "textures/ui/warning_alex")
    .button("§l§a领取待发物资", "textures/ui/inventory_icon")
+   .button("§l§6幸存者通行证", "textures/items/nether_star")
    .button("§l§7任务说明", "textures/ui/infobulb");
   show(player, form, result => {
    if (result.selection === 0) this.openQuests(player);
@@ -79,6 +80,8 @@ export class DailyMenu {
     const count = RewardManager.claimPending(player);
     player.sendMessage(count ? `§a已补发 ${count} 项物资。` : "§7暂无可补发物资，或背包空间仍不足。");
     this.open(player);
+   } else if (result.selection === 7) {
+    try { player.runCommand("scriptevent sapi:bp"); } catch {}
    } else this.openHelp(player);
   });
  }

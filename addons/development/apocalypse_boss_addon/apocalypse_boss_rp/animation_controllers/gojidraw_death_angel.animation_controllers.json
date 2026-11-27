@@ -1,0 +1,601 @@
+{
+ "format_version": "1.19.0",
+ "animation_controllers": {
+  "controller.animation.dead_queen_death_angel.st": {
+   "states": {
+    "default": {
+     "animations": [
+      "not"
+     ],
+     "transitions": [
+      {
+       "death": "!query.is_alive"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "death": {
+     "animations": [
+      "death_cancel"
+     ],
+     "transitions": [],
+     "blend_transition": 0
+    }
+   }
+  },
+  "controller.animation.gojidraw_death_angel.st": {
+   "states": {
+    "default": {
+     "animations": [
+      "idle"
+     ],
+     "transitions": [
+      {
+       "move": "query.ground_speed > 0.05 && !query.has_target && !query.is_in_water && !query.is_wall_climbing"
+      },
+      {
+       "rest": "query.is_sitting"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "swim": "query.is_in_water"
+      },
+      {
+       "rest": "query.is_sitting"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "climb": "query.is_wall_climbing && !query.is_in_water"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "eat": "query.is_grazing"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "charge": "query.ground_speed >= 0.2 && query.has_target && !query.is_in_water && !query.is_wall_climbing"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "eat": {
+     "animations": [
+      "eat",
+      "angry"
+     ],
+     "transitions": [
+      {
+       "default": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "rest": {
+     "animations": [
+      "rest"
+     ],
+     "transitions": [
+      {
+       "default": "!query.is_sitting"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "swim": "query.is_in_water"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.4
+    },
+    "climb": {
+     "animations": [
+      "climbing",
+      "run",
+      "run2"
+     ],
+     "transitions": [
+      {
+       "default": "!query.is_wall_climbing || query.is_in_water"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "swim": "query.is_in_water"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "eat": "query.is_grazing"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "move": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "default": "query.ground_speed <= 0.05"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "swim": "query.is_in_water"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "rest": "query.is_sitting"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "charge": "query.has_target && query.ground_speed > 0.1"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.4,
+     "blend_via_shortest_path": true
+    },
+    "charge": {
+     "animations": [
+      "run",
+      "run2"
+     ],
+     "transitions": [
+      {
+       "move": "query.ground_speed > 0.05 && !query.has_target && !query.is_in_water && !query.is_wall_climbing"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "swim": "query.is_in_water"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "rest": "query.is_sitting"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "default": "query.ground_speed <= 0.05 || !query.has_target || query.is_in_water || query.is_wall_climbing"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "roar": {
+     "animations": [
+      "roar",
+      "idle"
+     ],
+     "transitions": [
+      {
+       "default": "query.mark_variant != 1"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.6
+    },
+    "leap_attack": {
+     "animations": [
+      "leap_attack"
+     ],
+     "transitions": [
+      {
+       "default": "query.mark_variant != 2"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "leap_attack2": {
+     "animations": [
+      "leap_attack2"
+     ],
+     "transitions": [
+      {
+       "default": "query.mark_variant != 3"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "leap_attack3": {
+     "animations": [
+      "leap_attack3"
+     ],
+     "transitions": [
+      {
+       "default": "query.mark_variant != 4"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "stun": {
+     "animations": [
+      "stun",
+      "stun2",
+      "hurt",
+      "idle"
+     ],
+     "transitions": [
+      {
+       "default": "query.mark_variant != 5"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "drown": {
+     "animations": [
+      "drowning_st1",
+      "drowning_st2"
+     ],
+     "transitions": [
+      {
+       "default": "query.mark_variant != 6"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "stun": "query.mark_variant == 5"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "swim": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "default": "!query.is_in_water"
+      },
+      {
+       "death": "!query.is_alive"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "climb": "query.is_wall_climbing && !query.is_in_water"
+      },
+      {
+       "leap_attack": "query.mark_variant == 2"
+      },
+      {
+       "eat": "query.is_grazing"
+      },
+      {
+       "leap_attack2": "query.mark_variant == 3"
+      },
+      {
+       "leap_attack3": "query.mark_variant == 4"
+      },
+      {
+       "drown": "query.mark_variant == 6"
+      },
+      {
+       "charge": "query.ground_speed > 0.2 && query.has_target && !query.is_wall_climbing && !query.is_in_water"
+      },
+      {
+       "move": "query.ground_speed > 0.05 && !query.has_target && !query.is_wall_climbing && !query.is_in_water"
+      },
+      {
+       "climb": "query.is_wall_climbing && !query.is_in_water"
+      }
+     ],
+     "blend_transition": 0.3
+    },
+    "death": {
+     "animations": [
+      "death",
+      "death_cancel"
+     ],
+     "transitions": [],
+     "blend_transition": 0
+    }
+   }
+  },
+  "controller.animation.gojidraw_death_angel.angry_or_calm": {
+   "initial_state": "calm",
+   "states": {
+    "calm": {
+     "animations": [
+      "calm"
+     ],
+     "particle_effects": [
+      {
+       "effect": ""
+      }
+     ],
+     "transitions": [
+      {
+       "angry": "query.has_target"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "swim": "query.is_in_water"
+      },
+      {
+       "rest": "query.is_sitting"
+      }
+     ],
+     "blend_transition": 0.35,
+     "blend_via_shortest_path": true
+    },
+    "angry": {
+     "animations": [
+      "angry",
+      "trigger",
+      "trigger2"
+     ],
+     "transitions": [
+      {
+       "calm": "!query.has_target"
+      },
+      {
+       "roar": "query.mark_variant == 1"
+      },
+      {
+       "swim": "query.is_in_water"
+      }
+     ],
+     "blend_transition": 0.35,
+     "blend_via_shortest_path": true
+    },
+    "roar": {
+     "animations": [
+      "angry"
+     ],
+     "transitions": [
+      {
+       "calm": "query.mark_variant != 1"
+      },
+      {
+       "swim": "query.is_in_water"
+      }
+     ],
+     "blend_transition": 0.35
+    },
+    "rest": {
+     "animations": [
+      "not"
+     ],
+     "transitions": [
+      {
+       "calm": "!query.is_sitting"
+      },
+      {
+       "angry": "query.has_target"
+      },
+      {
+       "swim": "query.is_in_water"
+      }
+     ],
+     "blend_transition": 0.6
+    },
+    "swim": {
+     "animations": [
+      "not"
+     ],
+     "transitions": [
+      {
+       "calm": "!query.is_in_water"
+      }
+     ],
+     "blend_transition": 0.3
+    }
+   }
+  },
+  "controller.animation.gojidraw_death_angel.swim": {
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "swim": "query.is_in_water"
+      }
+     ],
+     "blend_transition": 0.3,
+     "blend_via_shortest_path": true
+    },
+    "swim": {
+     "animations": [
+      "swim"
+     ],
+     "transitions": [
+      {
+       "default": "!query.is_in_water"
+      }
+     ],
+     "blend_transition": 0.3,
+     "blend_via_shortest_path": true
+    }
+   }
+  }
+ }
+}
