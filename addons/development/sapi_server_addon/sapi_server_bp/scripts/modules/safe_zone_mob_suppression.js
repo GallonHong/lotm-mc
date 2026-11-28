@@ -164,39 +164,7 @@ function isBlockedInSafeZone(entity) {
 export class SafeZoneMobSuppression {
 	static init() {
 		this.registerListeners();
-		this.startWanderCleanup();
-		console.warn("[SafeZoneMobSuppression] Initialized event-driven + safe-zone wander suppression.");
-	}
-
-	static startWanderCleanup() {
-		system.runInterval(() => {
-			const scannedCells = new Set();
-			for (const player of world.getAllPlayers()) {
-				try {
-					const dim = player.dimension;
-					const loc = player.location;
-					const cellKey = `${dim.id}:${Math.floor(loc.x / 16)}:${Math.floor(loc.z / 16)}`;
-					if (scannedCells.has(cellKey)) continue;
-					const pZone = Integration.resolveCurrentZone(dim.id, loc);
-					if (pZone.type !== "safe") continue;
-					scannedCells.add(cellKey);
-					const monsters = dim.getEntities({
-						location: loc,
-						maxDistance: 24,
-						families: ["monster"],
-					});
-					for (const mob of monsters) {
-						try {
-							if (!mob.isValid() || mob.hasTag("manual_placed") || mob.hasTag("daily_event_entity") || mob.hasTag("sapi_npc")) continue;
-							const mZone = Integration.resolveCurrentZone(dim.id, mob.location);
-							if (mZone.type === "safe") {
-								mob.remove();
-							}
-						} catch {}
-					}
-				} catch {}
-			}
-		}, 200);
+		console.warn("[SafeZoneMobSuppression] Initialized pure event-driven suppression.");
 	}
 
 	static registerListeners() {

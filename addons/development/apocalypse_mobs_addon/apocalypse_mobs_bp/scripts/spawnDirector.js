@@ -79,6 +79,27 @@ function isLiquid(block) {
  return id.includes("water") || id.includes("lava");
 }
 
+function isRoofOrBlockedFloor(block) {
+ if (!block || isAir(block) || isLiquid(block)) return true;
+ const id = String(block.typeId || "");
+ return id.includes("leaves") || id.includes("slab") || id.includes("stairs") ||
+  id.includes("glass") || id.includes("fence") || id.includes("wall") ||
+  id.includes("iron_bars") || id.includes("trapdoor") || id.includes("carpet") ||
+  id.includes("bed") || id.includes("wool") || id.includes("rail") ||
+  id.includes("torch") || id.includes("lantern") || id.includes("chest") ||
+  id.includes("barrel") || id.includes("loot_crate") || id.includes("spawner");
+}
+
+function isHollowRoof(dimension, x, floorY, z) {
+ try {
+  const b1 = dimension.getBlock({ x, y: floorY - 1, z });
+  const b2 = dimension.getBlock({ x, y: floorY - 2, z });
+  return isAir(b1) || isAir(b2);
+ } catch {
+  return true;
+ }
+}
+
 function chooseWeighted(pool) {
  const entries = Object.entries(pool).filter(([, weight]) => weight > 0);
  const total = entries.reduce((sum, [, weight]) => sum + weight, 0);
@@ -273,23 +294,36 @@ export class SpawnDirector {
  }
 
  static findGround(dimension, center, minDistance = CONFIG.spawnMinDistance, maxDistance = CONFIG.spawnMaxDistance) {
+  const baseY = Math.floor(center.y);
   for (let attempt = 0; attempt < 10; attempt++) {
    const angle = Math.random() * Math.PI * 2;
    const radius = minDistance + Math.random() * (maxDistance - minDistance);
    const x = Math.floor(center.x + Math.cos(angle) * radius);
    const z = Math.floor(center.z + Math.sin(angle) * radius);
-   const baseY = Math.floor(center.y);
-   for (let offset = 14; offset >= -28; offset--) {
-    const y = baseY + offset;
-    try {
-     const floor = dimension.getBlock({ x, y: y - 1, z });
-     const feet = dimension.getBlock({ x, y, z });
-     const head = dimension.getBlock({ x, y: y + 1, z });
-     if (floor && !isAir(floor) && !isLiquid(floor) && isAir(feet) && isAir(head)) {
-      return { x: x + 0.5, y, z: z + 0.5 };
+   try {
+    const top = dimension.getTopmostBlock({ x, z });
+    if (top) {
+     const topY = Math.floor(top.location.y);
+     // 1. 优先地表实心地面（非屋顶/树叶/半砖，且脚下两格非中空）
+     if (Math.abs(topY - baseY) <= 28 && !isRoofOrBlockedFloor(top) && !isHollowRoof(dimension, x, topY, z)) {
+      const feet = dimension.getBlock({ x, y: topY + 1, z });
+      const head = dimension.getBlock({ x, y: topY + 2, z });
+      if (isAir(feet) && isAir(head)) return { x: x + 0.5, y: topY + 1, z: z + 0.5 };
      }
-    } catch {}
-   }
+     // 2. 仅当玩家位于地下洞穴时，才在玩家同层附近找实心洞穴地面
+     if (baseY < topY - 4) {
+      for (let offset = 2; offset >= -8; offset--) {
+       const y = baseY + offset;
+       if (y >= topY - 2) continue;
+       const floor = dimension.getBlock({ x, y: y - 1, z });
+       if (isRoofOrBlockedFloor(floor) || isHollowRoof(dimension, x, y - 1, z)) continue;
+       const feet = dimension.getBlock({ x, y, z });
+       const head = dimension.getBlock({ x, y: y + 1, z });
+       if (isAir(feet) && isAir(head)) return { x: x + 0.5, y, z: z + 0.5 };
+      }
+     }
+    }
+   } catch {}
   }
   return null;
  }

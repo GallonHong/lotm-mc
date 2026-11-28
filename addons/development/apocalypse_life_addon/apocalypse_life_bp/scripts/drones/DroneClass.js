@@ -586,6 +586,13 @@ export class DroneClass {
      const dist = Math.hypot(nextPos.x - player.location.x, nextPos.y - player.location.y, nextPos.z - player.location.z);
      const maxDist = 96;
 
+     if (currentTick % 10 === 0) {
+      try {
+       const fuelPct = Math.max(0, Math.min(100, Math.round((drone.fuel / (drone.maxFuel || 100)) * 100)));
+       player.onScreenDisplay.setActionBar(`§b[无人机手操] §f电量: §e${fuelPct}% §7| §f距离: §a${Math.round(dist)}m §7| 右键开火`);
+      } catch {}
+     }
+
      if (dist <= maxDist) {
       try {
        entity.teleport(nextPos, { checkForBlocks: true, dimension: entity.dimension });

@@ -50,8 +50,8 @@ export const DUNGEON_TEMPLATES = Object.freeze({
     "§7品质主要影响耐久、操控和特殊能力；弹药不通用，AK74U 使用步枪弹。蓝图是正式合成枪械的前提。"
    ] },
    { type: "eliminate", name: "第一次射击", groups: [{ mobKey: "basic", count: 3, spawnPoint: "road" }] },
-   { type: "checkpoint", name: "检查公路补给", checkpoint: "crate", hint: "前往公路物资箱位置。" },
-   { type: "interact", name: "开启普通物资箱", checkpoint: "crate", crateTier: "common", hint: "点击脚下生成的普通物资箱；每名玩家奖励独立结算。" },
+   { type: "checkpoint", name: "检查公路补给", checkpoint: "crate", hint: "前往公路刷怪笼（补给点）位置。" },
+   { type: "interact", name: "刷怪笼改造成物资箱", checkpoint: "crate", spawnAsSpawner: true, crateTier: "scavenger", hint: "主世界与摸金都市的刷怪笼都是隐藏物资箱！先右键刷怪笼将其变为物资箱，再右键开启。" },
    { type: "checkpoint", name: "抵达车库", checkpoint: "garage", hint: "到车库寻找还能启动的载具。" },
    { type: "route", name: "载具转移", route: ["drive_1", "drive_2"], vehicleId: "ab_ve:motorcycle", vehicleSpawnPoint: "garage", hint: "驾驶生存摩托依次通过两个标记；未安装载具包时可步行完成。" },
    { type: "defend", name: "最低强度尸潮", durationTicks: 360, defensePoint: "defense_center", defenseLeashRadius: 24, waves: [
@@ -61,7 +61,7 @@ export const DUNGEON_TEMPLATES = Object.freeze({
    { type: "disaster", name: "电磁风暴避险", disasterId: "lightning", difficulty: 0, durationTicks: 300, messages: ["§d林岚：§f‘自然灾害会随机发生。雷暴来临时远离高处和开阔地，寻找实体屋顶。’"] },
    { type: "checkpoint", name: "启动撤离电台", checkpoint: "tower", hint: "到电台发出撤离信号。" },
    { type: "briefing", name: "摸金模式说明", durationTicks: 140, messages: [
-    "§6林岚：§f‘摸金都市可随时进入：随机出生、搜刮不同品质箱子，再按左上角定时导航与绿色光柱前往撤离点。’",
+    "§6林岚：§f‘摸金都市可随时进入：随机出生、右键刷怪笼搜刮不同品质物资箱，再按左上角定时导航与绿色光柱前往撤离点。’",
     "§7摸金都市死亡会损失非保险物资；撤离成功才把战利品安全带回。副本按各自规则结算。"
    ] },
    { type: "checkpoint", name: "完成第一次撤离", checkpoint: "evac", hint: "前往最后的道路撤离标记。" }

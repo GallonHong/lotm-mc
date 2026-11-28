@@ -474,7 +474,11 @@ export class DungeonManager {
   const location = absolutePoint(instance.slot.origin, checkpoint.offset);
   try {
    const block = world.getDimension(instance.slot.dimension).getBlock(location);
-   block?.setPermutation(BlockPermutation.resolve(`daily:loot_crate_${stage.crateTier || "common"}`, { "daily:opened": false }));
+   if (stage.spawnAsSpawner) {
+    block?.setPermutation(BlockPermutation.resolve("minecraft:mob_spawner"));
+   } else {
+    block?.setPermutation(BlockPermutation.resolve(`daily:loot_crate_${stage.crateTier || "common"}`, { "daily:opened": false }));
+   }
    instance.stageData.crateLocation = location;
   } catch (error) {
    console.warn(`[DailyEvents][Dungeon] crate placement failed: ${error}`);
@@ -835,7 +839,11 @@ export class DungeonManager {
   if (!target || !sameDimension(block.dimension.id, instance.slot.dimension) || distanceSquared(block.location, target) > 4) return false;
   if (!String(block.typeId).startsWith("daily:loot_crate_")) return false;
   for (const id of instance.participantIds) instance.participantScores[id] = Number(instance.participantScores[id] || 0) + 1;
-  this.sendStageMessages(instance, ["§a已完成物资箱教学。普通箱可直接开启，神话箱需要补给卡。"]);
+  this.sendStageMessages(instance, [
+   stage.spawnAsSpawner
+    ? "§a已完成刷怪笼→物资箱教学！在主世界和摸金都市看到刷怪笼，直接右键即可变为物资箱（普通箱可直接开，神话箱需要补给密钥）。"
+    : "§a已完成物资箱教学。普通箱可直接开启，神话箱需要补给卡。"
+  ]);
   system.runTimeout(() => {
    if (this.active.has(instance.instanceId) && instance.stageIndex === template.stages.indexOf(stage)) this.beginStage(instance, instance.stageIndex + 1);
   }, 2);

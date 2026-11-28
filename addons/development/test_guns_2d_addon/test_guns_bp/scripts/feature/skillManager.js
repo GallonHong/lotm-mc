@@ -326,36 +326,82 @@ export class SkillManager {
    this.skillCooldowns.set(player.id, cd - 1);
   }
 
-  // Javelin 潜行瞄准与锁定进度（潜行即是瞄准也是释放技能，锁定需 24 ticks = 1.2s）
+  // Javelin 潜行瞄准与锁定进度（粘滞锁定 + 窄捕获/宽维持 + 脱靶宽限，锁定需 24 ticks = 1.2s）
   if (currentGun?.isJavelin && player.isSneaking) {
    const dim = player.dimension;
    const head = player.getHeadLocation();
    const view = player.getViewDirection();
-   let best = null;
-   let bestScore = -1;
-   try {
-    const candidates = dim.getEntities({ location: head, maxDistance: 90, excludeTypes: ['minecraft:player', 'minecraft:item', 'minecraft:xp_orb', 'minecraft:armor_stand'] });
-    for (const ent of candidates) {
-     if (!ent?.isValid || ent.id === player.id) continue;
-     if (ent.typeId?.startsWith('daily:lore_npc_')) continue;
-     if (isProtectedTeammate(player, ent)) continue;
-     if (!ent.getComponent('minecraft:health')) continue;
-     const dx = ent.location.x - head.x, dy = (ent.location.y + 0.9) - head.y, dz = ent.location.z - head.z;
-     const dist = Math.hypot(dx, dy, dz);
-     if (dist < 2 || dist > 90) continue;
-     const dot = (dx * view.x + dy * view.y + dz * view.z) / dist;
-     if (dot < 0.85) continue;
-     const score = dot * 100 - dist * 0.2;
-     if (score > bestScore) { bestScore = score; best = ent; }
+   const isLockableTarget = (ent) => {
+    if (!ent?.isValid || ent.id === player.id) return false;
+    const tid = String(ent.typeId || '');
+    if (!tid || tid === 'minecraft:player' || tid === 'minecraft:item' || tid === 'minecraft:xp_orb' || tid === 'minecraft:armor_stand' || tid === 'minecraft:npc' || tid === 'minecraft:villager' || tid === 'minecraft:villager_v2' || tid === 'minecraft:wandering_trader') return false;
+    if (tid.startsWith('daily:lore_npc_')) return false;
+    try { if (ent.hasTag?.('sapi_npc') || ent.hasTag?.('vendor')) return false; } catch {}
+    if (isProtectedTeammate(player, ent)) return false;
+    const hp = ent.getComponent('minecraft:health');
+    if (!hp || hp.currentValue <= 0) return false;
+    // 允许锁定无人机、载具、以及各类敌对生物/Boss
+    if (tid.startsWith('ab_dr:') || tid.startsWith('ab_ve:')) {
+     return !tid.includes('vending') && !tid.includes('piano') && !tid.includes('medical_station');
     }
-   } catch {}
-   if (best) {
-    let lock = this.javelinLocks.get(player.id);
-    if (!lock || lock.targetId !== best.id) {
-     lock = { targetId: best.id, ticks: 0, locked: false };
+    if (tid.startsWith('apoc:') || tid.startsWith('apoc_boss:') || tid.startsWith('apoc_mobs:') || tid.startsWith('xp_backrooms:') || tid.startsWith('zombie:') || tid.startsWith('infected:') || tid.startsWith('gojidraw:')) return true;
+    try {
+     const fam = ent.getComponent('minecraft:type_family');
+     if (fam?.hasTypeFamily?.('monster') || fam?.hasTypeFamily?.('boss') || fam?.hasTypeFamily?.('apoc_boss') || fam?.hasTypeFamily?.('undead')) return true;
+    } catch {}
+    return false;
+   };
+
+   let best = null;
+   let lock = this.javelinLocks.get(player.id);
+   // 1. 粘滞保持：已有目标时仅校验该目标，绝不因旁边的怪乱跳
+   if (lock?.targetId) {
+    let existing = null;
+    try { existing = world.getEntity(lock.targetId); } catch {}
+    if (existing && existing.dimension?.id === dim.id && isLockableTarget(existing)) {
+     const dx = existing.location.x - head.x, dy = (existing.location.y + 0.9) - head.y, dz = existing.location.z - head.z;
+     const dist = Math.hypot(dx, dy, dz);
+     const dot = dist > 0.001 ? (dx * view.x + dy * view.y + dz * view.z) / dist : 0;
+     if (dist >= 2 && dist <= 95 && dot >= 0.82) {
+      lock.missTicks = 0;
+      best = existing;
+     } else if (dist >= 2 && dist <= 95 && (lock.missTicks || 0) < 8) {
+      lock.missTicks = (lock.missTicks || 0) + 1;
+      best = existing;
+     } else {
+      this.javelinLocks.delete(player.id);
+      lock = null;
+     }
+    } else {
+     this.javelinLocks.delete(player.id);
+     lock = null;
+    }
+   }
+
+   // 2. 无已锁目标时，用窄捕获角 (dot >= 0.94) 精准选准星中心最近目标
+   if (!best) {
+    let bestScore = -1;
+    try {
+     const candidates = dim.getEntities({ location: head, maxDistance: 90, excludeTypes: ['minecraft:player', 'minecraft:item', 'minecraft:xp_orb', 'minecraft:armor_stand'] });
+     for (const ent of candidates) {
+      if (!isLockableTarget(ent)) continue;
+      const dx = ent.location.x - head.x, dy = (ent.location.y + 0.9) - head.y, dz = ent.location.z - head.z;
+      const dist = Math.hypot(dx, dy, dz);
+      if (dist < 2 || dist > 90) continue;
+      const dot = (dx * view.x + dy * view.y + dz * view.z) / dist;
+      if (dot < 0.94) continue;
+      const score = dot * 1000 - dist * 0.05;
+      if (score > bestScore) { bestScore = score; best = ent; }
+     }
+    } catch {}
+    if (best) {
+     lock = { targetId: best.id, ticks: 0, locked: false, missTicks: 0 };
      this.javelinLocks.set(player.id, lock);
     }
-    if (!lock.locked) {
+   }
+
+   if (best && lock) {
+    if (!lock.locked && (lock.missTicks || 0) === 0) {
      lock.ticks++;
      if (lock.ticks >= 24) {
       lock.locked = true;
@@ -366,7 +412,6 @@ export class SkillManager {
     }
     if (system.currentTick % 4 === 0) {
      try {
-      const dim = player.dimension;
       const el = best.location;
       dim.spawnParticle(lock.locked ? 'test_gun:enemy_locked_mark' : 'test_gun:enemy_mark', { x: el.x, y: el.y + 2.2, z: el.z });
       if (lock.locked && system.currentTick % 12 === 0) {

@@ -1,0 +1,55 @@
+{
+  "namespace": "hud",
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "apoc_tactical_crosshair_factory@hud.apoc_tactical_crosshair_factory": {}
+          }
+        ]
+      }
+    ]
+  },
+  "apoc_tactical_crosshair_factory": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "factory": {
+      "name": "hud_actionbar_text_factory",
+      "control_ids": {
+        "hud_actionbar_text": "apoc_tactical_crosshair@hud.apoc_tactical_crosshair"
+      }
+    }
+  },
+  "apoc_tactical_crosshair": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "property_bag": {
+      "#ab_raw": "$actionbar_text"
+    },
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_property_name": "(((not ((#ab_raw - '弹药:') = #ab_raw)) or (not ((#ab_raw - '无人机手操') = #ab_raw))) and ((#ab_raw - '[开镜]') = #ab_raw))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "crosshair_image": {
+          "type": "image",
+          "texture": "textures/ui/tactical_crosshair",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [0, 0],
+          "size": [32, 32],
+          "layer": 25
+        }
+      }
+    ]
+  }
+}

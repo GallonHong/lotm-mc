@@ -66,7 +66,9 @@ export function showAmmoHUD(player, gun, currentAmmo, status = '') {
  }
 
  const durStr = formatDurabilityString(player, gun);
- const text = `§6[${gun.name}]§r§e弹药:§r${ammoColor}${currentAmmo}§r/§f${gun.maxAmmo}§r§f(备弹: ${reserveStr})§r${passiveStr}${durStr}${status ? ` §f|§r${status}` : ''}`;
+ const isScoped = player?.isSneaking && (gun.id === 'test_gun:wa2000' || gun.id === 'test_gun:javelin' || gun.id === 'test_gun:m82');
+ const scopeTag = isScoped ? ' §7[开镜]' : '';
+ const text = `§6[${gun.name}]§r§e弹药:§r${ammoColor}${currentAmmo}§r/§f${gun.maxAmmo}§r§f(备弹: ${reserveStr})§r${passiveStr}${durStr}${scopeTag}${status ? ` §f|§r${status}` : ''}`;
  updateActionBar(player, text);
 }
 

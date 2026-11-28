@@ -169,7 +169,10 @@ export class WeeklyRaidManager {
   const receipt=load(p,RETURN),r=this.getPlayerRoom(p),m=r?.members.find(x=>key(x)===key(p));
   if(!r || !m || r.state==="finishing" || m.status==="left" || m.status==="dead"){this.restore(p);WeeklyRewards.claimPending(p);return;}
   if(r.state==="lobby") {removeTags(p);p.addTag("weekly:admission");p.addTag(`weekly:room:${r.id}`);m.ready=false;this.persist();return;}
-  if(!initialSpawn) {this.handleDeath(p);this.restore(p);return;}
+  if(!initialSpawn) {
+   if(downed(p) || !p.hasTag("apoc:true_death")) return;
+   this.handleDeath(p);this.restore(p);return;
+  }
   if(receipt?.session!==r.session){m.status="left";this.persist();removeTags(p);return;}
   m.id=p.id;m.offlineSince=0;
   const slot=getMapSlot(r.bossId);

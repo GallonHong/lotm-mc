@@ -100,9 +100,12 @@ system.runInterval(() => {
 }, CONFIG.spawnInterval);
 
 system.runInterval(() => {
- try { SpawnDirector.cleanupFarEntities(); } catch {}
  try { WorldEventDirector.tick(); } catch (error) { console.warn(`[Apocalypse][Event] tick error: ${error}`); }
 }, 40);
+
+system.runInterval(() => {
+ try { SpawnDirector.cleanupFarEntities(); } catch {}
+}, 200);
 
 system.runInterval(() => {
  try { WorldEventDirector.maybeTrigger(); } catch (error) { console.warn(`[Apocalypse][Event] trigger check error: ${error}`); }

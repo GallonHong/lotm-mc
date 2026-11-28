@@ -637,6 +637,7 @@ export class DamageHandler {
   const finalDamage = this.calculateArmorReduction(currentDamage, armorPoints, finalPenetration, floorRatio, blockedDamage > 0 || gun.isFlamethrower || gun.damageOverTime);
 
   // 5. 施加无敌帧穿透伤害 (EntityDamageCause.override)
+  const isFlame = !!(gun.isFlamethrower || gun.id === 'test_gun:flamethrower');
   const kbResistance = ArmorEngine.getKnockbackResistance(target);
   try {
    const damageOptions = {
@@ -647,6 +648,14 @@ export class DamageHandler {
    if (headshot) DamageIndicator.markHeadshot(target.id);
    const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, finalDamage, damageOptions, currentDamage, activeShieldSlot, blockedDamage));
    if (applied !== true) return false;
+   if (isFlame) {
+    try {
+     target.clearVelocity();
+     system.run(() => {
+      if (isEntityValid(target)) target.clearVelocity();
+     });
+    } catch {}
+   }
    if (target.typeId === 'minecraft:player') {
     try {
      const tGene = readGeneCombatAttributes(target);
@@ -767,7 +776,7 @@ export class DamageHandler {
      if (isEntityValid(target)) target.clearVelocity();
     });
    } catch {}
-  } else if (stats.knockback && shooter && isEntityValid(shooter)) {
+  } else if (!isFlame && stats.knockback && shooter && isEntityValid(shooter)) {
    try {
     const remainingFactor = Math.max(0, 1.0 - kbResistance);
     if (remainingFactor > 0.02) {

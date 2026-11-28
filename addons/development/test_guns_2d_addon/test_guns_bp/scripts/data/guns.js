@@ -250,7 +250,7 @@ export const GUNS = [
   isGrenadeLauncher: true,
   misfireChance: 0.10,
   hasSkill: false,
-  stats: { damage: 48.0, heSplashDamage: 50.0, heRadius: 4.2, armorPenetration: 0.35, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
+  stats: { damage: 48.0, heSplashDamage: 50.0, heRadius: 4.2, armorPenetration: 0.35, damageDropOff: 0, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
  },
 
  // Epic Quality
@@ -407,7 +407,7 @@ export const GUNS = [
   skillName: '饱和轰炸',
   skillCooldownSec: 20,
   skillDurationSec: 1.0,
-  stats: { damage: 84, heSplashDamage: 90.0, heRadius: 6.0, armorPenetration: 0.50, maxRange: 65, knockback: { x: 1.2, y: 0.6 } }
+  stats: { damage: 84, heSplashDamage: 90.0, heRadius: 6.0, armorPenetration: 0.50, damageDropOff: 0, maxRange: 65, knockback: { x: 1.2, y: 0.6 } }
  },
  {
   id: 'test_gun:arc_emitter',
@@ -456,9 +456,9 @@ export const GUNS = [
   id: 'test_gun:liegui', name: '裂轨', tier: 'legendary', type: 'energy',
   mode: FireMode.SEMI, maxAmmo: 4, fireRate: 12, shootPower: 10,
   recoil: 0.08, reloadTime: 52, shootSound: 'test_gun.arc_shoot',
-  ammoTypeId: 'test_gun:ammo_battery', projectileTypeId: 'test_gun:liegui_slug',
-  isRailCannon: true, hasSkill: true, skillName: '裂空音波', skillCooldownSec: 30,
-  stats: { damage: 150, headshotMultiplier: 1, armorPenetration: 0.35, damageDropOff: 0, maxRange: 56, knockback: { x: 0.4, y: 0.1 } }
+  ammoTypeId: 'test_gun:ammo_40mm', projectileTypeId: 'test_gun:liegui_slug',
+  isRailCannon: true, hasSkill: true, skillName: '裂空音波', skillCooldownSec: 2,
+  stats: { damage: 230, headshotMultiplier: 1, armorPenetration: 0.35, damageDropOff: 0, maxRange: 56, knockback: { x: 0.4, y: 0.1 } }
  }
  ,{
   id: 'test_gun:baizhan', name: '百战', tier: 'mythic', type: 'lmg',
@@ -517,10 +517,10 @@ export const GUNS = [
  {
   id: 'test_gun:javelin', visualIndex: 33, name: 'Javelin「标枪导弹」', tier: 'legendary', type: 'special',
   mode: FireMode.SEMI, maxAmmo: 1, fireRate: 20, shootPower: 2.0,
-  recoil: 0.60, reloadTime: 55, shootSound: 'test_gun.rpg_shoot',
+  recoil: 0.60, reloadTime: 30, shootSound: 'test_gun.rpg_shoot',
   ammoTypeId: 'test_gun:ammo_rocket', projectileTypeId: 'test_gun:bullet_rocket',
   isRocketLauncher: true, isJavelin: true, noBlockBreak: true, hasSkill: false,
-  stats: { damage: 130, heSplashDamage: 110, heRadius: 6.5, armorPenetration: 0.85, maxRange: 100, knockback: { x: 1.2, y: 0.5 } }
+  stats: { damage: 300, heSplashDamage: 250, heRadius: 6.5, armorPenetration: 0.85, damageDropOff: 0, maxRange: 100, knockback: { x: 1.2, y: 0.5 } }
  },
  {
   id: 'test_gun:mp7', visualIndex: 34, name: 'MP7「潜行突击」', tier: 'epic', type: 'smg',

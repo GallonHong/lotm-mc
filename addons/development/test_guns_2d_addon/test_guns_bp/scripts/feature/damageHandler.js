@@ -644,10 +644,6 @@ export class DamageHandler {
 
   // 5. 施加无敌帧穿透伤害 (EntityDamageCause.override)
   const isFlame = !!(gun.isFlamethrower || gun.id === 'test_gun:flamethrower');
-  let preVel = null;
-  if (isFlame) {
-   try { preVel = target.getVelocity(); } catch {}
-  }
   const kbResistance = ArmorEngine.getKnockbackResistance(target);
   try {
    const damageOptions = {
@@ -658,13 +654,11 @@ export class DamageHandler {
    if (headshot) DamageIndicator.markHeadshot(target.id);
    const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, finalDamage, damageOptions, currentDamage, activeShieldSlot, blockedDamage));
    if (applied !== true) return false;
-   if (isFlame && preVel) {
+   if (isFlame) {
     try {
-     const postVel = target.getVelocity();
-     target.applyImpulse({
-      x: preVel.x - postVel.x,
-      y: Math.min(0, preVel.y - postVel.y),
-      z: preVel.z - postVel.z,
+     target.clearVelocity();
+     system.run(() => {
+      if (isEntityValid(target)) target.clearVelocity();
      });
     } catch {}
    }
@@ -789,7 +783,7 @@ export class DamageHandler {
      if (isEntityValid(target)) target.clearVelocity();
     });
    } catch {}
-  } else if (stats.knockback && shooter && isEntityValid(shooter)) {
+  } else if (!isFlame && stats.knockback && shooter && isEntityValid(shooter)) {
    try {
     const remainingFactor = Math.max(0, 1.0 - kbResistance);
     if (remainingFactor > 0.02) {

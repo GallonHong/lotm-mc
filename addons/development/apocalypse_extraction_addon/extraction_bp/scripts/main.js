@@ -236,7 +236,54 @@ function isAir(block) {
 function isUnsafeFloor(block) {
  const id = String(block?.typeId || "");
  return !block || isAir(block) || id.includes("water") || id.includes("lava") ||
-  id.includes("leaves") || id.includes("glass_pane") || id.includes("fence");
+  id.includes("leaves") || id.includes("glass") || id.includes("fence") ||
+  id.includes("slab") || id.includes("stairs") || id.includes("wall") ||
+  id.includes("iron_bars") || id.includes("trapdoor") || id.includes("carpet") ||
+  id.includes("bed") || id.includes("wool") || id.includes("loot_crate") || id.includes("spawner");
+}
+
+function findExtractionMobSpot(dimension, player, allowIndoor = true) {
+ const surfaceY = CONFIG.cityBaseY + 1;
+ const wantIndoor = allowIndoor && Math.random() < 0.10;
+ const px = player.location.x;
+ const py = Math.floor(player.location.y);
+ const pz = player.location.z;
+
+ for (let attempt = 0; attempt < 8; attempt++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = wantIndoor ? (12 + Math.random() * 14) : (18 + Math.random() * 18);
+  const x = Math.floor(px + Math.cos(angle) * radius);
+  const z = Math.floor(pz + Math.sin(angle) * radius);
+  try {
+   const top = dimension.getTopmostBlock({ x, z });
+   const topY = top ? Math.floor(top.location.y) : surfaceY;
+
+   // 10% 室内房间刷新：要求头顶上方至少有屋顶/楼板遮挡 (floorY <= topY - 3)，杜绝露天屋顶
+   if (wantIndoor && topY >= surfaceY + 4) {
+    const startY = Math.max(surfaceY, Math.min(py, topY - 3));
+    for (const dy of [0, -1, 1, -2, 2, -3, 3]) {
+     const floorY = startY + dy;
+     if (floorY < surfaceY || floorY > topY - 3) continue;
+     const floor = dimension.getBlock({ x, y: floorY, z });
+     if (isUnsafeFloor(floor)) continue;
+     const feet = dimension.getBlock({ x, y: floorY + 1, z });
+     const head = dimension.getBlock({ x, y: floorY + 2, z });
+     if (isAir(feet) && isAir(head)) return { x: x + 0.5, y: floorY + 1, z: z + 0.5 };
+    }
+   }
+
+   // 90% 街道地面刷新（含室内回退）：仅查街道高度 ±2 格，绝不上高楼屋顶
+   for (const dy of [0, 1, -1, 2, -2]) {
+    const floorY = surfaceY + dy;
+    const floor = dimension.getBlock({ x, y: floorY, z });
+    if (isUnsafeFloor(floor)) continue;
+    const feet = dimension.getBlock({ x, y: floorY + 1, z });
+    const head = dimension.getBlock({ x, y: floorY + 2, z });
+    if (isAir(feet) && isAir(head)) return { x: x + 0.5, y: floorY + 1, z: z + 0.5 };
+   }
+  } catch {}
+ }
+ return null;
 }
 
 function standingGround(dimension, x, z, preferredY = CONFIG.cityBaseY) {
@@ -1387,14 +1434,7 @@ function spawnExtractionMob(player) {
  const choice = weighted(CONFIG.mobPool);
  const count = nearby.length < 4 ? 2 : 1;
  for (let index = 0; index < count; index++) {
-  const angle = Math.random() * Math.PI * 2;
-  const radius = 18 + Math.random() * 18;
-  const location = safeGround(
-   player.dimension,
-   player.location.x + Math.cos(angle) * radius,
-   player.location.z + Math.sin(angle) * radius,
-   10
-  );
+  const location = findExtractionMobSpot(player.dimension, player, true);
   if (!location) continue;
   try {
    const entity = player.dimension.spawnEntity(APOCALYPSE_MOBS[choice.key] || APOCALYPSE_MOBS.mutant, location);
@@ -1420,8 +1460,7 @@ function spawnHordeWave(player, wave) {
  ];
  let spawned = 0;
  for (const key of waves[Math.max(0, Math.min(2, wave - 1))]) {
-  const angle = Math.random() * Math.PI * 2;
-  const location = safeGround(player.dimension, player.location.x + Math.cos(angle) * (18 + Math.random() * 12), player.location.z + Math.sin(angle) * (18 + Math.random() * 12), 12);
+  const location = findExtractionMobSpot(player.dimension, player, false);
   if (!location) continue;
   try {
    const entity = player.dimension.spawnEntity(APOCALYPSE_MOBS[key], location);
@@ -1454,16 +1493,6 @@ function tickHorde(allowStart = false) {
   world.sendMessage("§a[摸金尸潮] 尸潮已被击退，城区暂时恢复平静。");
   activeHorde = null;
   nextHordeAllowedTick = now + CONFIG.hordeCooldownTicks;
- }
-}
-
-function cleanupVanillaHostiles(dimension) {
- for (const typeId of VANILLA_HOSTILES) {
-  let entities = [];
-  try { entities = dimension.getEntities({ type: typeId }); } catch {}
-  for (const entity of entities) {
-   try { if (!entity.hasTag("apoc_extraction_allowed")) entity.remove(); } catch {}
-  }
  }
 }
 
@@ -1517,7 +1546,7 @@ subscribe(world.afterEvents?.entityHurt, "entityHurt", event => {
  if (player?.typeId !== "minecraft:player" || !extractionSessionActive(player, backpackSnapshots.get(player.id))) return;
  try {
   const health = player.getComponent("minecraft:health");
-  if (health && health.currentValue <= 0) {
+  if (health && health.currentValue <= 0 && player.hasTag?.("apoc:true_death")) {
    const cached = backpackSnapshots.get(player.id);
    dropBackpack(player, cached?.location, extractionDimension(), true);
   }
@@ -1568,16 +1597,6 @@ subscribe(world.afterEvents?.playerSpawn, "playerSpawn", event => {
   insuredReturns.delete(event.player.id);
   returnPlayer(event.player, "行动失败，已返回安全区域；背包物资留在死亡地点。");
  }, 20);
-});
-
-subscribe(world.afterEvents?.entitySpawn, "entitySpawn", event => {
- const entity = event.entity;
- if (!entity || !VANILLA_HOSTILES.has(entity.typeId)) return;
- system.run(() => {
-  try {
-   if (entity.dimension.id === CONFIG.dimensionId && !entity.hasTag("apoc_extraction_allowed")) entity.remove();
-  } catch {}
- });
 });
 
 subscribe(world.beforeEvents?.chatSend, "chatSend", event => {
@@ -1679,54 +1698,44 @@ system.runInterval(() => {
  }
 }, 10);
 
-system.runInterval(enforceKeepInventory, 200);
+const spawnerInteractCooldown = new Map();
 
-const spawnerScanState = new Map();
-
-function pickProbabilisticCrateBlock() {
+function pickProbabilisticCrate() {
  const r = Math.random();
- if (r < 0.25) return "minecraft:air";
- if (r < 0.70) return CRATE_BLOCK_BY_TIER.common;
- if (r < 0.88) return CRATE_BLOCK_BY_TIER.rare;
- if (r < 0.97) return CRATE_BLOCK_BY_TIER.epic;
- return CRATE_BLOCK_BY_TIER.legendary;
+ if (r < 0.60) return { blockId: CRATE_BLOCK_BY_TIER.common, label: "§f普通物资箱" };
+ if (r < 0.84) return { blockId: CRATE_BLOCK_BY_TIER.rare, label: "§b稀有物资箱" };
+ if (r < 0.96) return { blockId: CRATE_BLOCK_BY_TIER.epic, label: "§5史诗物资箱" };
+ return { blockId: CRATE_BLOCK_BY_TIER.legendary, label: "§6传奇物资箱" };
 }
 
-function scanNearbySpawnersStep(player) {
- if (!player?.isValid || player.dimension?.id !== CONFIG.dimensionId) return;
- const loc = player.location;
- const px = Math.floor(loc.x), py = Math.floor(loc.y), pz = Math.floor(loc.z);
- let state = spawnerScanState.get(player.id);
- if (!state) {
-  state = { x: px, y: py, z: pz, dy: -2, active: true };
-  spawnerScanState.set(player.id, state);
- } else if (!state.active) {
-  const distSq = (px - state.x) ** 2 + (py - state.y) ** 2 + (pz - state.z) ** 2;
-  if (distSq < 36) return;
-  state.x = px; state.y = py; state.z = pz; state.dy = -2; state.active = true;
- }
+subscribe(world.beforeEvents?.playerInteractWithBlock, "extractionSpawnerInteract", event => {
+ const player = event.player;
+ const block = event.block;
+ if (!player?.isValid || !block?.isValid) return;
+ if (player.dimension?.id !== CONFIG.dimensionId || pvpParticipant(player)) return;
+ if (block.typeId !== "minecraft:mob_spawner" && block.typeId !== "minecraft:monster_spawner") return;
+ event.cancel = true;
+ const key = `${block.location.x},${block.location.y},${block.location.z}`;
+ const now = system.currentTick;
+ if ((spawnerInteractCooldown.get(key) || 0) >= now) return;
+ spawnerInteractCooldown.set(key, now + 5);
+ const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
  const dim = player.dimension;
- const y = state.y + state.dy;
- if (y >= 4 && y <= 319) {
-  for (let dx = -6; dx <= 6; dx++) {
-   for (let dz = -6; dz <= 6; dz++) {
-    let block;
-    try { block = dim.getBlock({ x: state.x + dx, y, z: state.z + dz }); } catch { continue; }
-    if (block?.typeId === "minecraft:mob_spawner") {
-     try { block.setType(pickProbabilisticCrateBlock()); } catch {}
-    }
-   }
-  }
- }
- state.dy++;
- if (state.dy > 4) state.active = false;
-}
+ system.run(() => {
+  try {
+   const target = dim.getBlock(loc);
+   if (!target || (target.typeId !== "minecraft:mob_spawner" && target.typeId !== "minecraft:monster_spawner")) return;
+   const rolled = pickProbabilisticCrate();
+   target.setType(rolled.blockId);
+   try { dim.playSound("block.barrel.open", loc); } catch {}
+   try { player.onScreenDisplay?.setActionBar(`§a[摸金都市] 已转换为 ${rolled.label}§a，再次右键开启！`); } catch {}
+  } catch {}
+ });
+});
 
 system.runInterval(() => {
  const players = world.getAllPlayers().filter(player => !pvpParticipant(player) && player.dimension.id === CONFIG.dimensionId);
- if (players.length) cleanupVanillaHostiles(players[0].dimension);
  for (const player of players) {
-  try { scanNearbySpawnersStep(player); } catch {}
   try { spawnExtractionMob(player); } catch {}
  }
 }, CONFIG.hostileSpawnIntervalTicks);

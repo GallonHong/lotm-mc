@@ -1,5 +1,5 @@
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "./pvpIsolation.js";
-import { world, system, ItemStack } from "@minecraft/server";
+import { world, system, ItemStack, BlockPermutation } from "@minecraft/server";
 import { CONFIG, MOB_TARGETS } from "./config.js";
 import { DailyQuestManager } from "./daily/DailyQuestManager.js";
 import { RewardManager } from "./rewards/RewardManager.js";
@@ -151,8 +151,7 @@ function handleNpcInteraction(player, target) {
 function handleEntityDeath(event) {
  const dead = event.deadEntity;
  if (!dead) return;
- if (dead.typeId === "minecraft:player") WeeklyRaidManager.handleDeath(dead);
- else if (WeeklyRaidManager.handleBossDeath(dead)) return;
+ if (dead.typeId !== "minecraft:player" && WeeklyRaidManager.handleBossDeath(dead)) return;
  let deadDimId = null;
  let deadLoc = null;
  try {
@@ -160,8 +159,9 @@ function handleEntityDeath(event) {
   deadLoc = dead.location ? { x: dead.location.x, y: dead.location.y, z: dead.location.z } : null;
  } catch {}
  if (dead.typeId === "minecraft:player") {
-  // 若玩家处于倒地待抢救状态，并非真实死亡，暂不计入副本死亡次数
+  // 若玩家处于倒地待抢救状态，并非真实死亡，周本与副本均暂不计入阵亡/失败
   if (dead.hasTag && !dead.hasTag("apoc:true_death")) return;
+  WeeklyRaidManager.handleDeath(dead);
   WorldEventManager.onPlayerDeath(dead);
   DungeonManager.onPlayerDeath(dead);
  }
@@ -207,6 +207,7 @@ function handleCrateCommand(player, rawAction = "give") {
   if (mode === "on") {
    LegacyCrateBackfillManager.setEnabled(true);
    const queued = LegacyCrateBackfillManager.enqueueAroundPlayers();
+   ensureMigrationPump();
    return player.sendMessage(`§a[旧地图补箱] 已开启，当前加入 ${queued} 个候选区块。请在需要补箱的旧区域移动探索，完成后务必输入 /scriptevent daily:crate backfill off。`);
   }
   if (mode === "off") {
@@ -219,6 +220,7 @@ function handleCrateCommand(player, rawAction = "give") {
  if (action === "scan") {
   if (!isAdmin(player)) return player.sendMessage("§c仅管理员可强制重扫刷怪笼。");
   const queued = SpawnerReplacementManager.enqueueAroundPlayer(player, true);
+  ensureMigrationPump();
   return player.sendMessage(`§a[废墟箱] 已强制把附近 ${queued} 个区块加入重扫队列；请在刷怪笼附近停留数秒。`);
  }
  if (action !== "give") return player.sendMessage("§e用法：/scriptevent daily:crate give、scan，或 backfill on/off/status");
@@ -443,7 +445,6 @@ system.runInterval(() => {
 }, CONFIG.eventTickTicks);
 
 system.runInterval(() => {
- try { WeeklySpawnGuard.sweep(); } catch (error) { console.warn(`[Weekly] spawn guard failed: ${error}`); }
  try { WeeklyRaidManager.tick(); } catch (error) { console.warn(`[Weekly] tick failed: ${error}`); }
  try { DungeonManager.tick(); } catch (error) { console.warn(`[DailyEvents] dungeon tick failed: ${error}`); }
 }, 10);
@@ -460,19 +461,59 @@ system.runInterval(() => {
  try { EntityLootCrateManager.scanAndSpawn(); } catch (error) { console.warn(`[DailyEvents] entity loot crate scan failed: ${error}`); }
 }, CONFIG.entityCrateSpawnScanTicks);
 
-system.runInterval(() => {
- try {
-  SpawnerReplacementManager.enqueueAroundPlayers();
-  LegacyCrateBackfillManager.enqueueAroundPlayers();
- } catch (error) { console.warn(`[DailyEvents] surface scan queue failed: ${error}`); }
-}, 100);
+const overworldSpawnerInteractCooldown = new Map();
+
+subscribe(world.beforeEvents?.playerInteractWithBlock, "overworldSpawnerInteract", event => {
+ const player = event.player;
+ const block = event.block;
+ if (!player?.isValid || !block?.isValid) return;
+ if (isPvpExcluded(player)) return;
+ if (String(player.dimension?.id || "").replace("minecraft:", "") !== "overworld") return;
+ if (block.typeId !== "minecraft:mob_spawner" && block.typeId !== "minecraft:monster_spawner") return;
+ if (isPvpArea(player.dimension.id, block.location)) return;
+ event.cancel = true;
+ const key = `${block.location.x},${block.location.y},${block.location.z}`;
+ const now = system.currentTick;
+ if ((overworldSpawnerInteractCooldown.get(key) || 0) >= now) return;
+ overworldSpawnerInteractCooldown.set(key, now + 5);
+ const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
+ const dim = player.dimension;
+ system.run(() => {
+  try {
+   const target = dim.getBlock(loc);
+   if (!target || (target.typeId !== "minecraft:mob_spawner" && target.typeId !== "minecraft:monster_spawner")) return;
+   target.setPermutation(BlockPermutation.resolve("daily:loot_crate_scavenger"));
+   try { dim.playSound("block.barrel.open", loc); } catch {}
+   try { player.onScreenDisplay?.setActionBar("§a[废墟搜刮] 已转换为 §e野外物资箱§a，再次右键开启！"); } catch {}
+  } catch {}
+ });
+});
+
+let migrationPumpId = null;
+
+function ensureMigrationPump() {
+ if (migrationPumpId !== null) return;
+ if (SpawnerReplacementManager.jobs.length === 0 && LegacyCrateBackfillManager.jobs.length === 0) return;
+ migrationPumpId = system.runInterval(() => {
+  try {
+   if (SpawnerReplacementManager.jobs.length > 0) SpawnerReplacementManager.tick();
+   if (LegacyCrateBackfillManager.jobs.length > 0) LegacyCrateBackfillManager.tick();
+   if (SpawnerReplacementManager.jobs.length === 0 && LegacyCrateBackfillManager.jobs.length === 0) {
+    system.clearRun(migrationPumpId);
+    migrationPumpId = null;
+   }
+  } catch (error) {
+   console.warn(`[DailyEvents] surface migration tick failed: ${error}`);
+  }
+ }, 1);
+}
 
 system.runInterval(() => {
+ if (!LegacyCrateBackfillManager.enabled) return;
  try {
-  SpawnerReplacementManager.tick();
-  LegacyCrateBackfillManager.tick();
- } catch (error) { console.warn(`[DailyEvents] surface migration tick failed: ${error}`); }
-}, 1);
+  if (LegacyCrateBackfillManager.enqueueAroundPlayers() > 0) ensureMigrationPump();
+ } catch (error) { console.warn(`[DailyEvents] surface scan queue failed: ${error}`); }
+}, 100);
 
 system.runInterval(() => {
  for (const player of world.getAllPlayers()) {

@@ -47,7 +47,7 @@
           }
         ],
         "pre_animation": [
-          "variable.tg3d_view_aim_y = 1.41;",
+          "variable.tg3d_view_aim_y = 5.91;",
           "variable.tg3d_view_aim_x = 5.0;",
           "variable.tg3d_sneaking = (context.owning_entity -> query.is_sneaking);",
           "variable.tg3d_sprinting = (context.owning_entity -> query.is_sprinting);",
@@ -75,7 +75,9 @@
         ]
       },
       "render_controllers": [
-        "controller.render.tg3d.original"
+        {
+          "controller.render.tg3d.original": "!context.is_first_person || !variable.tg3d_sneaking"
+        }
       ],
       "particle_effects": {
         "muzzle_flash": "test_gun:muzzle_flash_circle"

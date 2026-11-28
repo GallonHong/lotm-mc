@@ -75,7 +75,9 @@
         ]
       },
       "render_controllers": [
-        "controller.render.tg3d.original"
+        {
+          "controller.render.tg3d.original": "!context.is_first_person || !variable.tg3d_sneaking"
+        }
       ],
       "particle_effects": {
         "muzzle_flash": "test_gun:muzzle_flash_circle"

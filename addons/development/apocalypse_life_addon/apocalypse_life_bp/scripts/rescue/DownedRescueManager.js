@@ -575,7 +575,6 @@ export class DownedRescueManager {
 
   // 1. 强制确保持续即时复活 (保证倒地瞬间不弹出原版死亡停顿界面)
   this.enforceGamerules();
-  system.runInterval(() => this.enforceGamerules(), 200);
 
   // Remove only stale Life locks after reload/reconnect, not a pending respawn.
   const clearStaleLock = player => {

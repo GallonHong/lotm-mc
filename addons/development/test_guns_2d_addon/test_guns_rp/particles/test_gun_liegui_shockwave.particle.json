@@ -25,8 +25,8 @@
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          "0.1 + variable.rail_radius * math.min(1, variable.particle_age / 0.45)",
-          "0.1 + variable.rail_radius * math.min(1, variable.particle_age / 0.45)"
+          "variable.rail_radius * math.min(1, variable.particle_age / 0.40)",
+          "variable.rail_radius * math.min(1, variable.particle_age / 0.40)"
         ],
         "facing_camera_mode": "rotate_xyz",
         "uv": {

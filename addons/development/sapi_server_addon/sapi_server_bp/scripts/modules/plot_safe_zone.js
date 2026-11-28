@@ -35,18 +35,36 @@ export class PlotSafeZone {
   return null;
  }
 
+ static playerCache = new Map();
+
  static publish(player) {
+  const dim = String(player.dimension.id);
+  const cx = Math.floor(player.location.x / 16);
+  const cz = Math.floor(player.location.z / 16);
+  const cached = this.playerCache.get(player.id);
+  let bounds;
+  if (cached && cached.dim === dim && cached.cx === cx && cached.cz === cz) {
+   bounds = cached.bounds;
+   if (!bounds && !cached.hasTag) return;
+  } else {
+   bounds = this.find(dim, player.location);
+  }
   // Tags are visible across behavior packs; dynamic properties are pack-scoped.
   for (const tag of player.getTags()) if (tag.startsWith(PLOT_SAFE_TAG_PREFIX)) player.removeTag(tag);
-  const bounds = this.find(player.dimension.id, player.location);
-  if (bounds) player.addTag(PLOT_SAFE_TAG_PREFIX + JSON.stringify({ ...bounds, expires: Date.now() + 2500 }));
+  if (bounds) player.addTag(PLOT_SAFE_TAG_PREFIX + JSON.stringify({ ...bounds, expires: Date.now() + 5000 }));
+  this.playerCache.set(player.id, { dim, cx, cz, bounds, hasTag: !!bounds });
  }
 
  static start() {
+  try {
+   world.afterEvents?.playerLeave?.subscribe(ev => {
+    if (ev?.playerId) this.playerCache.delete(ev.playerId);
+   });
+  } catch {}
   system.runInterval(() => {
    for (const player of world.getAllPlayers()) {
     try { this.publish(player); } catch { /* Player may disconnect mid-tick. */ }
    }
-  }, 20);
+  }, 40);
  }
 }
