@@ -1,0 +1,46 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_mobikrussia_mobikrf",
+        "npc_name": "§l§4 Mobik",
+        "text": "выбери свой класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_1_6b45_vkpo_2",
+              "give @p ru:f_vkpo_emr",
+              "give @p ru:b_ranec_vkpo",
+              "give @p ru:h_kolpak_vkpo_red",
+              "give @p addon:ak74m",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:red_1"
+            ]
+          },
+          {
+            "name": "разведчик ",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_1_6b45_vkpo_2",
+              "give @p ru:f_vkpo_emr",
+              "give @p ru:b_ranec_vkpo",
+              "give @p addon:shapka",
+              "give @p addon:ak74m_hexagon",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:red_1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,342 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "tacz:tacz_ak74m",
+			"render_controllers": [
+				{
+					"controller.render.item.fp": "c.is_first_person && c.item_slot == 'main_hand'"
+				},
+				{
+					"controller.render.item.tp": "!c.is_first_person"
+				},
+				{
+					"controller.render.item.fp_scope_acog_ta31": "c.is_first_person && c.item_slot == 'main_hand' && v.scope == 2"
+				},
+				{
+					"controller.render.item.fp_scope_elcan_4x": "c.is_first_person && c.item_slot == 'main_hand' && v.scope == 3"
+				},
+				{
+					"controller.render.item.fp_ak47_scope_holo": "c.is_first_person && c.item_slot == 'main_hand' && v.scope == 4"
+				},
+				{
+					"controller.render.item.fp_ak47_scope_mkhd": "c.is_first_person && c.item_slot == 'main_hand' && v.scope == 5"
+				},
+				{
+					"controller.render.item.fp_ak47_scope_t2": "c.is_first_person && c.item_slot == 'main_hand' && v.scope == 6"
+				},
+				{
+					"controller.render.item.fp_muzzle_silencer_knight_qd": "c.is_first_person && c.item_slot == 'main_hand' && v.muzzle == 1"
+				}
+			],
+			"materials": {
+				"default": "entity_alphatest",
+				"glow": "entity_emissive_alpha",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"fp": "textures/entity/guns/tacz_ak74m",
+				"tp": "textures/entity/lods/tacz_ak74m",
+				"scope_acog_ta31": "textures/entity/attachments/scope_acog_ta31",
+				"scope_elcan_4x": "textures/entity/attachments/scope_elcan_4x",
+				"scope_holo": "textures/entity/attachments/scope_holo",
+				"scope_mkhd": "textures/entity/attachments/scope_mkhd",
+				"scope_t2": "textures/entity/attachments/scope_t2",
+				"muzzle_silencer_knight_qd": "textures/entity/attachments/muzzle_silencer_knight_qd",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"fp": "geometry.tacz_ak74m",
+				"tp": "geometry.tacz_ak74m_lod",
+				"scope_acog_ta31": "geometry.tacz_ak74m_scope_acog_ta31",
+				"scope_elcan_4x": "geometry.tacz_ak74m_scope_elcan_4x",
+				"scope_holo": "geometry.tacz_ak74m_scope_holo",
+				"scope_mkhd": "geometry.tacz_ak74m_scope_mkhd",
+				"scope_t2": "geometry.tacz_ak74m_scope_t2",
+				"muzzle_silencer_knight_qd": "geometry.tacz_ak74m_muzzle_silencer_knight_qd"
+			},
+			"animations": {
+				"idle": "animation.tacz_ak74m.idle",
+				"tp": "animation.tacz_ak74m.item_physics",
+				"sling": "animation.tacz_ak74m.sling",
+				"fire": "animation.tacz_ak74m.fire",
+				"fire2": "animation.tacz_ak74m.fire2",
+				"draw": "animation.tacz_ak74m.draw",
+				"unequip": "animation.tacz_ak74m.unequip",
+				"inspect": "animation.tacz_ak74m.inspect",
+				"emptyinspect": "animation.tacz_ak74m.emptyinspect",
+				"reload": "animation.tacz_ak74m.reload",
+				"reload_ads": "animation.tacz_ak74m.reload_ads",
+				"tacreload": "animation.tacz_ak74m.tacreload",
+				"tacreload_ads": "animation.tacz_ak74m.tacreload_ads",
+				"guns": "controller.animation.guns",
+				"walk": "controller.animation.viewmodel_walk",
+				"noanim": "animation.viewmodel_idle",
+				"sprint": "controller.animation.viewmodel_sprint",
+				"sprinting": "animation.viewmodel_sprint_rifle",
+				"ads": "animation.tacz_ak74m.ads",
+				"menu_preview": "animation.tacz_ak74m.menu_preview",
+				"menu": "controller.animation.gun.menu_preview",
+				"ads_acog_ta31": "animation.tacz_ak74m.ads_acog_ta31",
+				"ads_elcan_4x": "animation.tacz_ak74m.ads_elcan_4x",
+				"ads_holo": "animation.tacz_ak74m.ads_holo",
+				"ads_mkhd": "animation.tacz_ak74m.ads_mkhd",
+				"ads_t2": "animation.tacz_ak74m.ads_t2",
+				"mask_delay": "animation.tacz_ak74m.mask_delay",
+				"scope": "controller.animation.gun.ads_scoped",
+				"viewmodel_sway_x": "controller.animation.viewmodel_sway_x",
+				"viewmodel_sway_y": "controller.animation.viewmodel_sway_y",
+				"x0tox1": "animation.viewmodel_sway_x0tox1",
+				"x0tox2": "animation.viewmodel_sway_x0tox2",
+				"x0tox3": "animation.viewmodel_sway_x0tox3",
+				"x0tox4": "animation.viewmodel_sway_x0tox4",
+				"x0tox1_1": "animation.viewmodel_sway_x0tox1_1",
+				"x0tox2_1": "animation.viewmodel_sway_x0tox2_1",
+				"x0tox3_1": "animation.viewmodel_sway_x0tox3_1",
+				"x0tox4_1": "animation.viewmodel_sway_x0tox4_1",
+				"x1tox0": "animation.viewmodel_sway_x1tox0",
+				"x1tox2": "animation.viewmodel_sway_x1tox2",
+				"x1tox3": "animation.viewmodel_sway_x1tox3",
+				"x1tox4": "animation.viewmodel_sway_x1tox4",
+				"x1tox1_1": "animation.viewmodel_sway_x1tox1_1",
+				"x1tox2_1": "animation.viewmodel_sway_x1tox2_1",
+				"x1tox3_1": "animation.viewmodel_sway_x1tox3_1",
+				"x1tox4_1": "animation.viewmodel_sway_x1tox4_1",
+				"x2tox0": "animation.viewmodel_sway_x2tox0",
+				"x2tox1": "animation.viewmodel_sway_x2tox1",
+				"x2tox3": "animation.viewmodel_sway_x2tox3",
+				"x2tox4": "animation.viewmodel_sway_x2tox4",
+				"x2tox1_1": "animation.viewmodel_sway_x2tox1_1",
+				"x2tox2_1": "animation.viewmodel_sway_x2tox2_1",
+				"x2tox3_1": "animation.viewmodel_sway_x2tox3_1",
+				"x2tox4_1": "animation.viewmodel_sway_x2tox4_1",
+				"x3tox0": "animation.viewmodel_sway_x3tox0",
+				"x3tox1": "animation.viewmodel_sway_x3tox1",
+				"x3tox2": "animation.viewmodel_sway_x3tox2",
+				"x3tox4": "animation.viewmodel_sway_x3tox4",
+				"x3tox1_1": "animation.viewmodel_sway_x3tox1_1",
+				"x3tox2_1": "animation.viewmodel_sway_x3tox2_1",
+				"x3tox3_1": "animation.viewmodel_sway_x3tox3_1",
+				"x3tox4_1": "animation.viewmodel_sway_x3tox4_1",
+				"x4tox0": "animation.viewmodel_sway_x4tox0",
+				"x4tox1": "animation.viewmodel_sway_x4tox1",
+				"x4tox2": "animation.viewmodel_sway_x4tox2",
+				"x4tox3": "animation.viewmodel_sway_x4tox3",
+				"x4tox1_1": "animation.viewmodel_sway_x4tox1_1",
+				"x4tox2_1": "animation.viewmodel_sway_x4tox2_1",
+				"x4tox3_1": "animation.viewmodel_sway_x4tox3_1",
+				"x4tox4_1": "animation.viewmodel_sway_x4tox4_1",
+				"x1_1tox0": "animation.viewmodel_sway_x1_1tox0",
+				"x1_1tox1": "animation.viewmodel_sway_x1_1tox1",
+				"x1_1tox2": "animation.viewmodel_sway_x1_1tox2",
+				"x1_1tox3": "animation.viewmodel_sway_x1_1tox3",
+				"x1_1tox4": "animation.viewmodel_sway_x1_1tox4",
+				"x1_1tox2_1": "animation.viewmodel_sway_x1_1tox2_1",
+				"x1_1tox3_1": "animation.viewmodel_sway_x1_1tox3_1",
+				"x1_1tox4_1": "animation.viewmodel_sway_x1_1tox4_1",
+				"x2_1tox0": "animation.viewmodel_sway_x2_1tox0",
+				"x2_1tox1": "animation.viewmodel_sway_x2_1tox1",
+				"x2_1tox2": "animation.viewmodel_sway_x2_1tox2",
+				"x2_1tox3": "animation.viewmodel_sway_x2_1tox3",
+				"x2_1tox4": "animation.viewmodel_sway_x2_1tox4",
+				"x2_1tox1_1": "animation.viewmodel_sway_x2_1tox1_1",
+				"x2_1tox3_1": "animation.viewmodel_sway_x2_1tox3_1",
+				"x2_1tox4_1": "animation.viewmodel_sway_x2_1tox4_1",
+				"x3_1tox0": "animation.viewmodel_sway_x3_1tox0",
+				"x3_1tox1": "animation.viewmodel_sway_x3_1tox1",
+				"x3_1tox2": "animation.viewmodel_sway_x3_1tox2",
+				"x3_1tox3": "animation.viewmodel_sway_x3_1tox3",
+				"x3_1tox4": "animation.viewmodel_sway_x3_1tox4",
+				"x3_1tox1_1": "animation.viewmodel_sway_x3_1tox1_1",
+				"x3_1tox2_1": "animation.viewmodel_sway_x3_1tox2_1",
+				"x3_1tox4_1": "animation.viewmodel_sway_x3_1tox4_1",
+				"x4_1tox0": "animation.viewmodel_sway_x4_1tox0",
+				"x4_1tox1": "animation.viewmodel_sway_x4_1tox1",
+				"x4_1tox2": "animation.viewmodel_sway_x4_1tox2",
+				"x4_1tox3": "animation.viewmodel_sway_x4_1tox3",
+				"x4_1tox4": "animation.viewmodel_sway_x4_1tox4",
+				"x4_1tox1_1": "animation.viewmodel_sway_x4_1tox1_1",
+				"x4_1tox2_1": "animation.viewmodel_sway_x4_1tox2_1",
+				"x4_1tox3_1": "animation.viewmodel_sway_x4_1tox3_1",
+				"x1": "animation.viewmodel_sway_x1",
+				"x2": "animation.viewmodel_sway_x2",
+				"x3": "animation.viewmodel_sway_x3",
+				"x4": "animation.viewmodel_sway_x4",
+				"x0": "animation.viewmodel_sway_x0",
+				"x1_1": "animation.viewmodel_sway_x1_1",
+				"x2_1": "animation.viewmodel_sway_x2_1",
+				"x3_1": "animation.viewmodel_sway_x3_1",
+				"x4_1": "animation.viewmodel_sway_x4_1",
+				"y0toy1": "animation.viewmodel_sway_y0toy1",
+				"y0toy2": "animation.viewmodel_sway_y0toy2",
+				"y0toy3": "animation.viewmodel_sway_y0toy3",
+				"y0toy4": "animation.viewmodel_sway_y0toy4",
+				"y0toy1_1": "animation.viewmodel_sway_y0toy1_1",
+				"y0toy2_1": "animation.viewmodel_sway_y0toy2_1",
+				"y0toy3_1": "animation.viewmodel_sway_y0toy3_1",
+				"y0toy4_1": "animation.viewmodel_sway_y0toy4_1",
+				"y1toy0": "animation.viewmodel_sway_y1toy0",
+				"y1toy2": "animation.viewmodel_sway_y1toy2",
+				"y1toy3": "animation.viewmodel_sway_y1toy3",
+				"y1toy4": "animation.viewmodel_sway_y1toy4",
+				"y1toy1_1": "animation.viewmodel_sway_y1toy1_1",
+				"y1toy2_1": "animation.viewmodel_sway_y1toy2_1",
+				"y1toy3_1": "animation.viewmodel_sway_y1toy3_1",
+				"y1toy4_1": "animation.viewmodel_sway_y1toy4_1",
+				"y2toy0": "animation.viewmodel_sway_y2toy0",
+				"y2toy1": "animation.viewmodel_sway_y2toy1",
+				"y2toy3": "animation.viewmodel_sway_y2toy3",
+				"y2toy4": "animation.viewmodel_sway_y2toy4",
+				"y2toy1_1": "animation.viewmodel_sway_y2toy1_1",
+				"y2toy2_1": "animation.viewmodel_sway_y2toy2_1",
+				"y2toy3_1": "animation.viewmodel_sway_y2toy3_1",
+				"y2toy4_1": "animation.viewmodel_sway_y2toy4_1",
+				"y3toy0": "animation.viewmodel_sway_y3toy0",
+				"y3toy1": "animation.viewmodel_sway_y3toy1",
+				"y3toy2": "animation.viewmodel_sway_y3toy2",
+				"y3toy4": "animation.viewmodel_sway_y3toy4",
+				"y3toy1_1": "animation.viewmodel_sway_y3toy1_1",
+				"y3toy2_1": "animation.viewmodel_sway_y3toy2_1",
+				"y3toy3_1": "animation.viewmodel_sway_y3toy3_1",
+				"y3toy4_1": "animation.viewmodel_sway_y3toy4_1",
+				"y4toy0": "animation.viewmodel_sway_y4toy0",
+				"y4toy1": "animation.viewmodel_sway_y4toy1",
+				"y4toy2": "animation.viewmodel_sway_y4toy2",
+				"y4toy3": "animation.viewmodel_sway_y4toy3",
+				"y4toy1_1": "animation.viewmodel_sway_y4toy1_1",
+				"y4toy2_1": "animation.viewmodel_sway_y4toy2_1",
+				"y4toy3_1": "animation.viewmodel_sway_y4toy3_1",
+				"y4toy4_1": "animation.viewmodel_sway_y4toy4_1",
+				"y1_1toy0": "animation.viewmodel_sway_y1_1toy0",
+				"y1_1toy1": "animation.viewmodel_sway_y1_1toy1",
+				"y1_1toy2": "animation.viewmodel_sway_y1_1toy2",
+				"y1_1toy3": "animation.viewmodel_sway_y1_1toy3",
+				"y1_1toy4": "animation.viewmodel_sway_y1_1toy4",
+				"y1_1toy2_1": "animation.viewmodel_sway_y1_1toy2_1",
+				"y1_1toy3_1": "animation.viewmodel_sway_y1_1toy3_1",
+				"y1_1toy4_1": "animation.viewmodel_sway_y1_1toy4_1",
+				"y2_1toy0": "animation.viewmodel_sway_y2_1toy0",
+				"y2_1toy1": "animation.viewmodel_sway_y2_1toy1",
+				"y2_1toy2": "animation.viewmodel_sway_y2_1toy2",
+				"y2_1toy3": "animation.viewmodel_sway_y2_1toy3",
+				"y2_1toy4": "animation.viewmodel_sway_y2_1toy4",
+				"y2_1toy1_1": "animation.viewmodel_sway_y2_1toy1_1",
+				"y2_1toy3_1": "animation.viewmodel_sway_y2_1toy3_1",
+				"y2_1toy4_1": "animation.viewmodel_sway_y2_1toy4_1",
+				"y3_1toy0": "animation.viewmodel_sway_y3_1toy0",
+				"y3_1toy1": "animation.viewmodel_sway_y3_1toy1",
+				"y3_1toy2": "animation.viewmodel_sway_y3_1toy2",
+				"y3_1toy3": "animation.viewmodel_sway_y3_1toy3",
+				"y3_1toy4": "animation.viewmodel_sway_y3_1toy4",
+				"y3_1toy1_1": "animation.viewmodel_sway_y3_1toy1_1",
+				"y3_1toy2_1": "animation.viewmodel_sway_y3_1toy2_1",
+				"y3_1toy4_1": "animation.viewmodel_sway_y3_1toy4_1",
+				"y4_1toy0": "animation.viewmodel_sway_y4_1toy0",
+				"y4_1toy1": "animation.viewmodel_sway_y4_1toy1",
+				"y4_1toy2": "animation.viewmodel_sway_y4_1toy2",
+				"y4_1toy3": "animation.viewmodel_sway_y4_1toy3",
+				"y4_1toy4": "animation.viewmodel_sway_y4_1toy4",
+				"y4_1toy1_1": "animation.viewmodel_sway_y4_1toy1_1",
+				"y4_1toy2_1": "animation.viewmodel_sway_y4_1toy2_1",
+				"y4_1toy3_1": "animation.viewmodel_sway_y4_1toy3_1",
+				"y1": "animation.viewmodel_sway_y1",
+				"y2": "animation.viewmodel_sway_y2",
+				"y3": "animation.viewmodel_sway_y3",
+				"y4": "animation.viewmodel_sway_y4",
+				"y0": "animation.viewmodel_sway_y0",
+				"y1_1": "animation.viewmodel_sway_y1_1",
+				"y2_1": "animation.viewmodel_sway_y2_1",
+				"y3_1": "animation.viewmodel_sway_y3_1",
+				"y4_1": "animation.viewmodel_sway_y4_1",
+				"walk_forward": "animation.viewmodel_walk_forward_rifle",
+				"walk_sideway": "animation.viewmodel_walk_sideway",
+				"walk_backward": "animation.viewmodel_walk_backward",
+				"action_delay1": "animation.viewmodel_action_delay1",
+				"action_delay2": "animation.viewmodel_action_delay2",
+				"viewmodelup": "controller.animation.viewmodel.up",
+				"viewmodeldown": "controller.animation.viewmodel.down",
+				"viewmodelland": "controller.animation.viewmodel.land",
+				"viewmodel_up": "animation.viewmodel_up",
+				"viewmodel_down": "animation.viewmodel_down",
+				"viewmodel_normal": "animation.viewmodel_normal",
+				"viewmodel_recoil": "animation.viewmodel_recoil",
+				"viewmodel_recoil_up": "animation.viewmodel_recoil_up",
+				"viewmodel_recoil_sight": "animation.viewmodel_recoil_sight",
+				"recoil": "controller.animation.gun.recoil"
+			},
+			"scripts": {
+				"pre_animation": [
+					"v.draw = q.cooldown_time_remaining('attachable_draw');",
+					"v.inspect = q.cooldown_time_remaining('attachable_inspect');",
+					"v.emptyinspect = q.cooldown_time_remaining('attachable_emptyinspect');",
+					"v.tacreload = q.cooldown_time_remaining('attachable_tacreload');",
+					"v.reload = q.cooldown_time_remaining('attachable_reload');",
+					"v.attachable_fire1 = q.cooldown_time_remaining('attachable_fire1');",
+					"v.attachable_fire2 = q.cooldown_time_remaining('attachable_fire2');",
+					"v.unequip = q.cooldown_time_remaining('attachable_unequip');",
+					"v.menu_open = q.cooldown_time_remaining('attachable_menu');",
+					"v.scope = (q.get_name == (t.player_name ?? '')) ? (t.scope ?? 0) : (v.scope ?? 0);",
+					"v.muzzle = (q.get_name == (t.player_name ?? '')) ? (t.muzzle ?? 0) : (v.muzzle ?? 0);",
+					"v.stock = (q.get_name == (t.player_name ?? '')) ? (t.stock ?? 0) : (v.stock ?? 0);",
+					"v.grip = (q.get_name == (t.player_name ?? '')) ? (t.grip ?? 0) : (v.grip ?? 0);",
+					"v.magazine = (q.get_name == (t.player_name ?? '')) ? (t.magazine ?? 0) : (v.magazine ?? 0);",
+					"v.handguard = (q.get_name == (t.player_name ?? '')) ? (t.handguard ?? 0) : (v.handguard ?? 0);",
+					"v.walk_direction = (q.get_name == (t.player_name ?? '')) ? (t.walk_direction ?? 0) : (v.walk_direction ?? 0);",
+					"v.gunsway_x = (q.get_name == (t.player_name ?? '')) ? (t.gunsway_x ?? 0) : (v.gunsway_x ?? 0);",
+					"v.gunsway_y = (q.get_name == (t.player_name ?? '')) ? (t.gunsway_y ?? 0) : (v.gunsway_y ?? 0);",
+					"v.tp = (q.get_name == (t.player_name ?? '')) ? (t.tp ?? 0) : (v.tp ?? 0);"
+				],
+				"animate": [
+					{
+						"tp": "!c.is_first_person && v.tp == 0 && c.item_slot == 'main_hand'"
+					},
+					{
+						"sling": "c.item_slot != 'main_hand'"
+					},
+					{
+						"walk": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"sprint": "v.attachable_fire1 == 0 && v.attachable_fire2 == 0 && c.item_slot == 'main_hand'"
+					},
+					{
+						"viewmodelup": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"viewmodeldown": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"viewmodelland": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"viewmodel_sway_x": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"viewmodel_sway_y": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"scope": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"recoil": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"guns": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"menu": "c.is_first_person && c.item_slot == 'main_hand'"
+					}
+				]
+			},
+			"sound_effects": {
+				"tacz_ak74m.ak74m_inspect_end": "tacz_ak74m.ak74m_inspect_end",
+				"tacz_ak74m.ak74m_inspect_raise": "tacz_ak74m.ak74m_inspect_raise",
+				"tacz_ak74m.ak74m_inspect_rotate": "tacz_ak74m.ak74m_inspect_rotate",
+				"tacz_ak74m.ak74m_inspect_tilt": "tacz_ak74m.ak74m_inspect_tilt",
+				"tacz_ak74m.ak74m_reload_end": "tacz_ak74m.ak74m_reload_end",
+				"tacz_ak74m.ak74m_reload_mvmt": "tacz_ak74m.ak74m_reload_mvmt",
+				"tacz_ak74m.ak74m_reload_raise": "tacz_ak74m.ak74m_reload_raise"
+			}
+		}
+	}
+}

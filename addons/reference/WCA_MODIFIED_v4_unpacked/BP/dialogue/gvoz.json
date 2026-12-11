@@ -1,0 +1,40 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "gvoz_start",
+            "npc_name": "2S1 Gvozdika",
+            "text": "Бей врага!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:gvoz,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:gvoz_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Окраска ВСУ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1"
+                  ]
+               },
+               {
+                  "name": "Окраска обычная",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

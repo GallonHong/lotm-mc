@@ -20,15 +20,15 @@ export const GUNS = [
   shootPower: 12.0,
   recoil: 0.22,
   reloadTime: 48,
-  shootSound: 'test_gun.ak47_shoot',
+  shootSound: 'test_gun.native_ak47_shoot',
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: false,
-  stats: { damage: 9, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 80, knockback: { x: 0.45, y: 0.2 } }
+  stats: { damage: 9, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 80, knockback: { x: 0.225, y: 0.1 } }
  },
  {
   id: 'test_gun:ak74u',
-  name: 'AK-74U',
+  name: 'AK-74',
   tier: 'common',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -37,11 +37,11 @@ export const GUNS = [
   shootPower: 11.5,
   recoil: 0.18,
   reloadTime: 40,
-  shootSound: 'test_gun.ak74u_shoot',
+  shootSound: 'test_gun.native_ak74u_shoot',
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: false,
-  stats: { damage: 9, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 65, knockback: { x: 0.35, y: 0.15 } }
+  stats: { damage: 9, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 65, knockback: { x: 0.175, y: 0.075 } }
  },
  // M870 is blue/rare; keep its array position for existing visual-index compatibility.
  {
@@ -55,7 +55,7 @@ export const GUNS = [
   shootPower: 9.0,
   recoil: 0.55,
   reloadTime: 60,
-  shootSound: 'test_gun.m870_shoot',
+  shootSound: 'test_gun.native_shotgun_shoot',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
   hasSkill: false,
@@ -80,7 +80,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:bizon',
-  name: 'PP-19 Bizon',
+  name: 'TMP',
   tier: 'common',
   type: 'smg',
   mode: FireMode.AUTO,
@@ -89,11 +89,11 @@ export const GUNS = [
   shootPower: 10.0,
   recoil: 0.12,
   reloadTime: 50,
-  shootSound: 'test_gun.bizon_shoot',
+  shootSound: 'test_gun.native_bizon_shoot',
   ammoTypeId: 'test_gun:ammo_45acp',
   projectileTypeId: 'test_gun:bullet_smg',
   hasSkill: false,
-  stats: { damage: 6.75, headshotMultiplier: 1.5, armorPenetration: 0.20, damageDropOff: 0.03, maxRange: 50, knockback: { x: 0.15, y: 0.1 } }
+  stats: { damage: 6.75, headshotMultiplier: 1.5, armorPenetration: 0.20, damageDropOff: 0.03, maxRange: 50, knockback: { x: 0.075, y: 0.05 } }
  },
  {
   id: 'test_gun:glock',
@@ -106,34 +106,35 @@ export const GUNS = [
   shootPower: 10.0,
   recoil: 0.15,
   reloadTime: 28,
-  shootSound: 'test_gun.glock_shoot',
+  shootSound: 'test_gun.native_glock_shoot',
   ammoTypeId: 'test_gun:ammo_45acp',
   projectileTypeId: 'test_gun:bullet_smg',
   hasSkill: false,
-  stats: { damage: 4.5, headshotMultiplier: 1.5, armorPenetration: 0.15, damageDropOff: 0.035, maxRange: 40, knockback: { x: 0.15, y: 0.1 } }
+  stats: { damage: 4.5, headshotMultiplier: 1.5, armorPenetration: 0.15, damageDropOff: 0.035, maxRange: 40, knockback: { x: 0.075, y: 0.05 } }
  },
 
  // Rare Quality
  {
   id: 'test_gun:scarh',
-  name: 'SCAR-H',
+  name: 'M7 哨戒突击步枪',
   tier: 'rare',
   type: 'rifle',
   mode: FireMode.AUTO,
   maxAmmo: 20,
-  fireRate: 4,
+  fireRate: 5,
   shootPower: 13.5,
   recoil: 0.32,
   reloadTime: 45,
-  shootSound: 'test_gun.scarh_shoot',
+  shootSound: 'test_gun.m7_shoot',
+  apRoundChance: 0.20, apRoundPenetration: 0.70,
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: false,
-  stats: { damage: 13.5, headshotMultiplier: 1.85, armorPenetration: 0.40, damageDropOff: 0.012, maxRange: 90, knockback: { x: 0.55, y: 0.25 } }
+  stats: { damage: 16, headshotMultiplier: 1.85, armorPenetration: 0.32, damageDropOff: 0.012, maxRange: 90, knockback: { x: 0.275, y: 0.125 } }
  },
  {
   id: 'test_gun:arx',
-  name: 'ARX-160',
+  name: 'G36C',
   tier: 'rare',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -142,11 +143,11 @@ export const GUNS = [
   shootPower: 12.5,
   recoil: 0.14,
   reloadTime: 42,
-  shootSound: 'test_gun.arx_shoot',
+  shootSound: 'test_gun.native_arx_shoot',
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: false,
-  stats: { damage: 13.5, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 85, knockback: { x: 0.4, y: 0.18 } }
+  stats: { damage: 13.5, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 85, knockback: { x: 0.2, y: 0.09 } }
  },
  {
   id: 'test_gun:p90',
@@ -159,11 +160,11 @@ export const GUNS = [
   shootPower: 11.0,
   recoil: 0.10,
   reloadTime: 40,
-  shootSound: 'test_gun.p90_shoot',
+  shootSound: 'test_gun.native_p90_shoot',
   ammoTypeId: 'test_gun:ammo_45acp',
   projectileTypeId: 'test_gun:bullet_smg',
   hasSkill: false,
-  stats: { damage: 10.125, headshotMultiplier: 1.6, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 60, knockback: { x: 0.2, y: 0.1 } }
+  stats: { damage: 10.125, headshotMultiplier: 1.6, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 60, knockback: { x: 0.1, y: 0.05 } }
  },
  {
   id: 'test_gun:deagle',
@@ -180,11 +181,11 @@ export const GUNS = [
   ammoTypeId: 'test_gun:ammo_50cal',
   projectileTypeId: 'test_gun:bullet_heavy',
   hasSkill: false,
-  stats: { damage: 25.0, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.03, maxRange: 45, knockback: { x: 0.5, y: 0.25 } }
+  stats: { damage: 25.0, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.03, maxRange: 45, knockback: { x: 0.25, y: 0.125 } }
  },
  {
   id: 'test_gun:svd',
-  name: 'SVD Dragunov',
+  name: 'Mk 14 EBR',
   tier: 'rare',
   type: 'sniper',
   mode: FireMode.SEMI,
@@ -193,11 +194,11 @@ export const GUNS = [
   shootPower: 16.0,
   recoil: 0.65,
   reloadTime: 50,
-  shootSound: 'test_gun.svd_shoot',
+  shootSound: 'test_gun.native_svd_shoot',
   ammoTypeId: 'test_gun:ammo_50cal',
   projectileTypeId: 'test_gun:bullet_heavy',
   hasSkill: false,
-  stats: { damage: 36.0, headshotMultiplier: 1.8, armorPenetration: 0.55, damageDropOff: 0.008, maxRange: 100, knockback: { x: 0.8, y: 0.35 } }
+  stats: { damage: 36.0, headshotMultiplier: 1.8, armorPenetration: 0.55, damageDropOff: 0.008, maxRange: 100, knockback: { x: 0.4, y: 0.175 } }
  },
  {
   id: 'test_gun:m1014',
@@ -210,7 +211,7 @@ export const GUNS = [
   shootPower: 9.5,
   recoil: 0.50,
   reloadTime: 55,
-  shootSound: 'test_gun.m1014_shoot',
+  shootSound: 'test_gun.native_m1014_shoot',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
   hasSkill: false,
@@ -227,11 +228,11 @@ export const GUNS = [
   shootPower: 13.0,
   recoil: 0.20,
   reloadTime: 46,
-  shootSound: 'test_gun.rpk_shoot',
-  ammoTypeId: 'test_gun:ammo_rifle',
+  shootSound: 'test_gun.native_rpk_shoot',
+  ammoTypeId: 'test_gun:ammo_belt_100',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: false,
-  stats: { damage: 13.5, headshotMultiplier: 1.75, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 75, knockback: { x: 0.35, y: 0.15 } }
+  stats: { damage: 11, headshotMultiplier: 1.75, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 75, knockback: { x: 0.35, y: 0.15 } }
  },
  {
   id: 'test_gun:m79',
@@ -250,13 +251,13 @@ export const GUNS = [
   isGrenadeLauncher: true,
   misfireChance: 0.10,
   hasSkill: false,
-  stats: { damage: 48.0, heSplashDamage: 50.0, heRadius: 4.2, armorPenetration: 0.35, damageDropOff: 0, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
+  stats: { damage: 48.0, heSplashDamage: 50.0, heRadius: 4.2, armorPenetration: 0.32, damageDropOff: 0, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
  },
 
  // Epic Quality
  {
   id: 'test_gun:pkm',
-  name: 'PKM 烈焰重机枪',
+  name: 'Mk 48 烈焰重机枪',
   tier: 'epic',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -265,7 +266,7 @@ export const GUNS = [
   shootPower: 13.5,
   recoil: 0.18,
   reloadTime: 70,
-  shootSound: 'test_gun.pkm_shoot',
+  shootSound: 'test_gun.native_pkm_shoot',
   ammoTypeId: 'test_gun:ammo_belt_100',
   projectileTypeId: 'test_gun:bullet_rifle',
   isIncendiaryDot: true,
@@ -283,7 +284,7 @@ export const GUNS = [
   shootPower: 10.0,
   recoil: 0.45,
   reloadTime: 50,
-  shootSound: 'test_gun.m1014_shoot',
+  shootSound: 'test_gun.native_m1014_ward_shoot',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
   isArmorScaled: true,
@@ -292,7 +293,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:usas12',
-  name: 'USAS-12 嗜血狂潮',
+  name: 'AA-12 嗜血狂潮',
   tier: 'epic',
   type: 'shotgun',
   mode: FireMode.AUTO,
@@ -301,7 +302,7 @@ export const GUNS = [
   shootPower: 10.5,
   recoil: 0.38,
   reloadTime: 55,
-  shootSound: 'test_gun.m870_shoot',
+  shootSound: 'test_gun.tg3d_native_vep_aa12_shoot',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
   hasSkill: false,
@@ -331,7 +332,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:m82',
-  name: 'Barrett M82',
+  name: 'GM6 Lynx',
   tier: 'epic',
   explosiveChance: 0.20,
   type: 'sniper',
@@ -341,7 +342,7 @@ export const GUNS = [
   shootPower: 18.0,
   recoil: 0.85,
   reloadTime: 65,
-  shootSound: 'test_gun.m82_shoot',
+  shootSound: 'test_gun.tg3d_native_vep_gm6lynx_shoot',
   ammoTypeId: 'test_gun:ammo_50cal',
   projectileTypeId: 'test_gun:bullet_heavy',
   hasSkill: false,
@@ -351,7 +352,7 @@ export const GUNS = [
  // Legendary Quality
  {
   id: 'test_gun:ak47_commander',
-  name: 'AK-47 指挥官',
+  name: 'AKM「群星」',
   tier: 'legendary',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -360,17 +361,17 @@ export const GUNS = [
   shootPower: 12.0,
   recoil: 0.22,
   reloadTime: 40,
-  shootSound: 'test_gun.ak47_shoot',
+  shootSound: 'test_gun.akm_constellation_shoot',
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: true,
   skillName: '战术火炮空袭',
   skillCooldownSec: 30,
-  stats: { damage: 27, headshotMultiplier: 1.5, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 75, knockback: { x: 0.2, y: 0.1 } }
+  stats: { damage: 27, headshotMultiplier: 1.5, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 75, knockback: { x: 0.1, y: 0.05 } }
  },
  {
   id: 'test_gun:vector',
-  name: 'HK MP7',
+  name: 'M7 棱镜「暴走狂潮」',
   tier: 'legendary',
   type: 'smg',
   mode: FireMode.AUTO,
@@ -379,18 +380,18 @@ export const GUNS = [
   shootPower: 11.0,
   recoil: 0.08,
   reloadTime: 36,
-  shootSound: 'test_gun.vector_shoot',
+  shootSound: 'test_gun.prism_m7_shoot',
   ammoTypeId: 'test_gun:ammo_45acp',
   projectileTypeId: 'test_gun:bullet_smg',
   hasSkill: true,
   skillName: '暴走狂潮',
   skillCooldownSec: 25,
   skillDurationSec: 5.0,
-  stats: { damage: 20.25, headshotMultiplier: 1.6, armorPenetration: 0.25, damageDropOff: 0.025, maxRange: 60, knockback: { x: 0.18, y: 0.1 } }
+  stats: { damage: 20.25, headshotMultiplier: 1.6, armorPenetration: 0.25, damageDropOff: 0.025, maxRange: 60, knockback: { x: 0.09, y: 0.05 } }
  },
  {
   id: 'test_gun:mgl',
-  name: 'MGL 40mm',
+  name: 'M32 MGL 40mm',
   tier: 'legendary',
   type: 'special',
   mode: FireMode.SEMI,
@@ -399,7 +400,7 @@ export const GUNS = [
   shootPower: 1.45,
   recoil: 0.75,
   reloadTime: 35,
-  shootSound: 'test_gun.mgl_shoot',
+  shootSound: 'test_gun.native_mgl_shoot',
   ammoTypeId: 'test_gun:ammo_40mm',
   projectileTypeId: 'test_gun:bullet_grenade',
   isGrenadeLauncher: true,
@@ -429,7 +430,7 @@ export const GUNS = [
   skillBurnDurationSec: 6, // Existing burn-only damage effect: was 3 seconds.
   skillCooldownSec: 25,
   skillDurationSec: 1.0,
-  stats: { damage: 32.0, chainRadius: 8.0, maxChains: 4, decayRate: 0.20, armorPenetration: 0.40, maxRange: 25, knockback: { x: 0.3, y: 0.15 } }
+  stats: { damage: 32.0, chainRadius: 8.0, maxChains: 4, decayRate: 0.20, armorPenetration: 0.40, maxRange: 25, knockback: { x: 0.15, y: 0.075 } }
  },
  {
   id: 'test_gun:dbss',
@@ -462,8 +463,8 @@ export const GUNS = [
  }
  ,{
   id: 'test_gun:baizhan', name: '百战', tier: 'mythic', type: 'lmg',
-  mode: FireMode.AUTO, maxAmmo: 120, initialAmmo: 0, fireRate: 2, shootPower: 15,
-  recoil: 0.36, reloadTime: 75, shootSound: 'test_gun.pkm_shoot',
+  mode: FireMode.AUTO, maxAmmo: 120, fireRate: 2, shootPower: 15,
+  recoil: 0.36, reloadTime: 75, shootSound: 'test_gun.baizhan_shoot',
   ammoTypeId: 'test_gun:ammo_belt_100', projectileTypeId: 'test_gun:bullet_rifle',
   isBaizhan: true, hasSkill: false,
   stats: { damage: 32, headshotMultiplier: 1.6, armorPenetration: 0.48, damageDropOff: 0.006, maxRange: 85, knockback: { x: 0.35, y: 0.12 } }
@@ -474,25 +475,25 @@ export const GUNS = [
   mode: FireMode.AUTO, maxAmmo: 20, fireRate: 4, shootPower: 13.5,
   recoil: 0.32, reloadTime: 48, shootSound: 'test_gun.scarh_shoot',
   ammoTypeId: 'test_gun:ammo_rifle', projectileTypeId: 'test_gun:bullet_rifle', hasSkill: false,
-  stats: { damage: 18, headshotMultiplier: 1.85, armorPenetration: 0.45, damageDropOff: 0.012, maxRange: 90, knockback: { x: 0.55, y: 0.25 } }
+  stats: { damage: 20, headshotMultiplier: 1.85, armorPenetration: 0.45, damageDropOff: 0.012, maxRange: 90, knockback: { x: 0.275, y: 0.125 } }
  },
  {
-  id: 'test_gun:mp5k_relay', visualIndex: 28, name: 'MP5K「接力者」', tier: 'epic', type: 'smg',
+  id: 'test_gun:mp5k_relay', visualIndex: 28, name: 'MP5「接力者」', tier: 'epic', type: 'smg',
   mode: FireMode.AUTO, maxAmmo: 30, fireRate: 2, shootPower: 10.5,
   recoil: 0.13, reloadTime: 40, shootSound: 'test_gun.p90_shoot',
   ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg', hasSkill: false,
-  stats: { damage: 13.5, headshotMultiplier: 1.5, armorPenetration: 0.25, damageDropOff: 0.028, maxRange: 50, knockback: { x: 0.18, y: 0.1 } }
+  stats: { damage: 13.5, headshotMultiplier: 1.5, armorPenetration: 0.25, damageDropOff: 0.028, maxRange: 50, knockback: { x: 0.09, y: 0.05 } }
  },
  {
   id: 'test_gun:python_finale', visualIndex: 29, name: 'Python「谢幕」', tier: 'epic', type: 'pistol',
   mode: FireMode.SEMI, maxAmmo: 6, fireRate: 8, shootPower: 11.5,
   recoil: 0.38, reloadTime: 52, shootSound: 'test_gun.deagle_shoot',
   ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_heavy', hasSkill: false,
-  stats: { damage: 36, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 55, knockback: { x: 0.4, y: 0.2 } }
+  stats: { damage: 36, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 55, knockback: { x: 0.2, y: 0.1 } }
  },
  {
   id:'test_gun:flamethrower', visualIndex:30, name:'喷火器「热蚀」', tier:'epic', type:'special',
-  mode:FireMode.AUTO, maxAmmo:60, initialAmmo:0, fireRate:4,
+  mode:FireMode.AUTO, maxAmmo:60, fireRate:4,
   shootPower:0, recoil:0, reloadTime:60, shootSound:'test_gun.flamethrower_spray',
   ammoTypeId:'test_gun:high_pressure_fuel', isFlamethrower:true, hasSkill:false,
   disableCritical:false, disableHeadshot:true, fixedArmorPenetration:0.15,
@@ -504,12 +505,12 @@ export const GUNS = [
   recoil: 0.14, reloadTime: 38, shootSound: 'test_gun.vector_shoot',
   ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg', hasSkill: false,
   sprintFire: true,
-  stats: { damage: 17.5, headshotMultiplier: 1.65, armorPenetration: 0.32, damageDropOff: 0.022, maxRange: 60, knockback: { x: 0.22, y: 0.12 } }
+  stats: { damage: 17.5, headshotMultiplier: 1.65, armorPenetration: 0.32, damageDropOff: 0.022, maxRange: 60, knockback: { x: 0.11, y: 0.06 } }
  },
  {
   id: 'test_gun:m134', visualIndex: 32, name: 'M134「火神加特林」', tier: 'legendary', type: 'lmg',
   mode: FireMode.AUTO, maxAmmo: 200, fireRate: 0, shootPower: 13.0,
-  recoil: 0.28, reloadTime: 75, shootSound: 'test_gun.pkm_shoot',
+  recoil: 0.28, reloadTime: 75, shootSound: 'test_gun.m134_shoot',
   ammoTypeId: 'test_gun:ammo_belt_100', projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: true, skillName: '火神过载', skillCooldownSec: 30,
   stats: { damage: 16, headshotMultiplier: 1.5, armorPenetration: 0.36, damageDropOff: 0.01, maxRange: 75, knockback: { x: 0.22, y: 0.08 } }
@@ -525,18 +526,44 @@ export const GUNS = [
  {
   id: 'test_gun:mp7', visualIndex: 34, name: 'MP7「潜行突击」', tier: 'epic', type: 'smg',
   mode: FireMode.AUTO, maxAmmo: 40, fireRate: 2, shootPower: 11.5,
-  recoil: 0.11, reloadTime: 34, shootSound: 'test_gun.vector_shoot',
+  recoil: 0.11, reloadTime: 34, shootSound: 'test_gun.native_mp7_shoot',
   ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg', hasSkill: false,
-  stats: { damage: 16.5, headshotMultiplier: 1.65, armorPenetration: 0.38, damageDropOff: 0.022, maxRange: 60, knockback: { x: 0.18, y: 0.1 } }
+  stats: { damage: 16.5, headshotMultiplier: 1.65, armorPenetration: 0.38, damageDropOff: 0.022, maxRange: 60, knockback: { x: 0.09, y: 0.05 } }
  },
  {
   id: 'test_gun:wa2000', visualIndex: 35, name: 'WA2000「精密连狙」', tier: 'epic', type: 'sniper',
   mode: FireMode.SEMI, maxAmmo: 10, fireRate: 6, shootPower: 16.0,
-  recoil: 0.16, reloadTime: 46, shootSound: 'test_gun.svd_shoot',
+  recoil: 0.16, reloadTime: 46, shootSound: 'test_gun.native_wa2000_shoot',
   ammoTypeId: 'test_gun:ammo_50cal', projectileTypeId: 'test_gun:bullet_sniper', hasSkill: false,
-  stats: { damage: 56, headshotMultiplier: 2.1, armorPenetration: 0.50, damageDropOff: 0.005, maxRange: 130, knockback: { x: 0.4, y: 0.15 } }
+  stats: { damage: 56, headshotMultiplier: 2.1, armorPenetration: 0.50, damageDropOff: 0.005, maxRange: 130, knockback: { x: 0.2, y: 0.075 } }
+ },
+ {
+  id: 'test_gun:qbz95', visualIndex: 36, name: 'QBZ-95 守桥突击步枪', tier: 'rare', type: 'rifle',
+  mode: FireMode.AUTO, maxAmmo: 30, fireRate: 1, shootPower: 12, recoil: 0.22,
+  reloadTime: 45, shootSound: 'test_gun.qbz95_shoot', shootLoop: 'test_gun.qbz95_shootloop', shootEnd: 'test_gun.qbz95_shootend',
+  ammoTypeId: 'test_gun:ammo_rifle', projectileTypeId: 'test_gun:bullet_rifle', hasSkill: false,
+  stats: { damage: 11, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.015, maxRange: 75, knockback: { x: 0.2, y: 0.08 } }
+ },
+ {
+  id: 'test_gun:kc17_creation', visualIndex: 37, name: 'KC17「造物纪元」', tier: 'legendary', type: 'rifle',
+  mode: FireMode.AUTO, maxAmmo: 45, fireRate: 3, shootPower: 12.5,
+  recoil: 0.15, reloadTime: 37, shootSound: 'test_gun.native_arx_shoot',
+  ammoTypeId: 'test_gun:ammo_rifle', projectileTypeId: 'test_gun:bullet_rifle',
+  hasSkill: true, skillName: '轨道工坊', skillCooldownSec: 24, skillDurationSec: 6,
+  stats: { damage: 27, headshotMultiplier: 1.55, armorPenetration: 0.38, damageDropOff: 0.012, maxRange: 80, knockback: { x: 0.1, y: 0.05 } }
+ },
+ {
+  id: 'test_gun:dualblade_saint', visualIndex: 38, name: '双刃剑圣', tier: 'legendary', type: 'smg',
+  mode: FireMode.AUTO, maxAmmo: 32, fireRate: 2, shootPower: 11,
+  recoil: 0.12, reloadTime: 33, shootSound: 'test_gun.native_mp7_shoot',
+  ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg',
+  hasSkill: true, skillName: '绯光收刃', skillCooldownSec: 20, skillDurationSec: 5,
+  stats: { damage: 20.25, headshotMultiplier: 1.5, armorPenetration: 0.28, damageDropOff: 0.025, maxRange: 55, knockback: { x: 0.09, y: 0.05 } }
  }
 ];
+
+export const preparedSkillWeapons = new Set(['test_gun:vector', 'test_gun:kc17_creation', 'test_gun:dualblade_saint']);
+export const startUseSkillWeapons = new Set([...preparedSkillWeapons, 'test_gun:ak47_commander']);
 
 export function getGunById(id) {
  return GUNS.find(g => g.id === id);

@@ -1,0 +1,140 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.aircraft_player": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "start": "q.is_riding && query.is_item_name_any('slot.weapon.offhand',0,'addon:fair')"
+            }
+          ]
+        },
+        "start": {
+          "on_entry": [
+            "/execute as @p[c=1,r=2] at @s positioned ~ ~ ~ run title @s title hud.h",
+            "/playanimation @s animation.riding_bmp2d_navodchik",
+            "/effect @s[type=player,r=4] s 200 200 true",
+            "/effect @s[type=player,r=4] s 1 1 true"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            },
+            {
+              "stop": "q.is_riding && !query.is_item_name_any('slot.weapon.offhand',0,'addon:fair')"
+            }
+          ]
+        },
+        "stop": {
+          "on_entry": [
+            "/execute as @s[type=player] at @s positioned ~ ~ ~ run title @s title hud.h clear",
+            "/effect @s[type=player,r=4] d 0 200 true",
+            "/effect @s[type=player,r=4] d 0 1 true"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.su25": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "start": "query.has_player_rider"
+            }
+          ]
+        },
+        "start": {
+          "on_entry": [
+            "/clar @p[c=1,r=3] addon:su_kord_fire",
+            "/clar @p[c=1,r=3] addon:su_fabm_fire",
+            "/cear @p[c=1,r=3] addon:su_r60_fire",
+            "/lear @p[c=1,r=3] addon:su_r60_mag",
+            "/cear @p[c=1,r=3] addon:dron_up_fire",
+            "/cear @p[c=1,r=3] addon:dron_down_fire",
+            "/clar @p[c=1,r=3] addon:dron_left_fire",
+            "/clar @p[c=1,r=3] addon:dron_right_fire",
+            "/give @p[c=1,r=3] addon:su_kord_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/give @p[c=1,r=3] addon:su_fabm_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/give @p[c=1,r=3] addon:su_r60_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/give @p[c=1,r=3] addon:su_gh_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/give @p[c=1,r=3] addon:ka52_ltc2_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/give @p[c=1,r=3] addon:drn_down_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/give @p[c=1,r=3] addon:dron_left_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/give @p[c=1,r=3] addon:dron_right_fire 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_inventory\"}}",
+            "/replaceitem entity @p[c=1,r=3] slot.weapon.offhand 0 addon:fair 1 1 {\"minecraft:item_lock\":{\"mode\":\"lock_in_slot\"}}",
+            "/tag @p[c=1,r=3] add pt"
+          ],
+          "transitions": [
+            {
+              "default": "!query.has_player_rider"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.su25_player_2": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "kord": "query.is_riding && query.is_item_name_any('slot.weapon.mainhand',0,'addon:su_kord_fire') && query.is_using_item && query.all_animations_finished"
+            },
+            {
+              "fab": "query.is_riding && query.is_item_name_any('slot.weapon.mainhand',0,'addon:su_fabm_fire') && query.is_using_item && query.all_animations_finished"
+            },
+            {
+              "r60": "query.is_riding && query.is_item_name_any('slot.weapon.mainhand',0,'addon:su_r60_fire') && query.is_using_item && query.all_animations_finished"
+            }
+          ]
+        },
+        "kord": {
+          "animations": [
+            "su25_kord_fire"
+          ],
+          "transitions": [
+            {
+              "unfire": "query.all_animations_finished"
+            }
+          ]
+        },
+        "fab": {
+          "animations": [
+            "su25_fab_fire"
+          ],
+          "transitions": [
+            {
+              "unfire": "query.all_animations_finished"
+            }
+          ]
+        },
+        "r60": {
+          "animations": [
+            "su25_r60_fire"
+          ],
+          "transitions": [
+            {
+              "unfire": "query.all_animations_finished"
+            }
+          ]
+        },
+        "unfire": {
+          "on_entry": [
+            "/fill ^10 ^10 ^10 ^-10 ^-6 ^-10 air replace light_block",
+            "/event entity @s unfire"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

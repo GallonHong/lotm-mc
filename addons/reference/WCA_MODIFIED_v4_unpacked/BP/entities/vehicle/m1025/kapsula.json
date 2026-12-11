@@ -1,0 +1,152 @@
+{
+  "format_version": "1.19.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:m1025_kapsula",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "scripts": {
+        "animate": [
+        ]
+      },
+      "animations": {
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 1000,
+        "max": 1000
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [{
+          "cause": "fall",
+          "deals_damage": false
+        },
+        {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "damager",
+                    "operator": "==",
+                    "value": "bullet"
+                  }
+                ]
+              },
+              "deals_damage": true
+            },
+            "cause": "projectile",
+            "damage_multiplier": 0.1
+          }]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "M1025",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "addon:idi_nahuy",
+              "target": "self"
+            }
+          },
+          {
+            "interact_text": "Coloring",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "addon:kraska",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:rideable": {
+        "seat_count": 3,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [-0.5, 0.7, 0.75]
+           },
+           {
+             "position": [0.45, 0.7, -0.4]
+            },
+            {
+              "position": [-0.45, 0.7, -0.4]
+             }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","m1025" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 3.1,
+        "height": 2.6
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:on_death": {
+        "event": "death",
+        "target": "self"
+      }
+    },
+    "events": {
+      "addon:idi_nahuy": {
+				"queue_command": {
+					"command": [
+         "dialogue open @p[r=4,tag=!riding] @p[r=4,tag=!riding] m1025_start"
+          ]
+        }
+      },
+      "death": {
+				"queue_command": {
+					"command": [
+            "event entity @e[type=addon:m1025,c=1] death",
+            "summon addon:30mm2",
+         "kill @e[family=m1025,r=5,type=!addon:m1025]"
+         
+          ]
+        },
+        "add": {
+          "component_groups": [
+          "death"
+          ]
+        }
+      }
+    }
+  }
+}

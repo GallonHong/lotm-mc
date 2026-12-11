@@ -1,0 +1,36 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:com4a1",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/nato/com4a1"
+      },
+      "geometry": {
+        "default":  "geometry.com4a1"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.m16a1 = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"m16a1_controller": "c.is_first_person"},
+          {"m16a1_fire_controller": "variable.m16a1 && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "m16a1_controller": "controller.animation.m16a1",
+        "m16a1_reload": "animation.m16a1_reload_item",
+        "m16a1_reload2": "animation.m16a1_reload2"
+      },
+      "render_controllers": [ "controller.render.m16a1" ]
+    }
+  }
+}

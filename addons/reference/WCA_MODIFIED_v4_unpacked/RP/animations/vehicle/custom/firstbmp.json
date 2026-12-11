@@ -1,0 +1,297 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.bmp2_kord.new": {
+			"loop": true
+		},
+		"animation.tigr_m_kord_reload": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 5,
+			"bones": {
+				"stanok3": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [5, 0, 0],
+						"0.375": [5, 0, 0],
+						"0.6667": [0, 0, 0],
+						"1.0417": [0, 0, 0],
+						"1.3333": [5, 0, 0],
+						"2.4583": [5, 0, 0],
+						"2.7083": [0, 0, 0],
+						"4.2083": [0, 0, 0],
+						"4.4167": [0, 7.5, 0],
+						"4.5417": [0, 0, 0]
+					}
+				},
+				"krishkakord": {
+					"rotation": {
+						"0.125": [0, 0, 0],
+						"0.2917": [70, 0, 0],
+						"3.75": [70, 0, 0],
+						"3.9167": [0, 0, 0]
+					}
+				},
+				"korob": {
+					"rotation": {
+						"0.875": [0, 0, 0],
+						"1.0": [0, 0, 10],
+						"2.7917": [0, 0, 10],
+						"2.9167": [0, 0, 0]
+					},
+					"position": {
+						"0.7083": [0, 0, 0],
+						"0.8333": [-4, 0, 0],
+						"0.875": [-4, 0, 0],
+						"1.0": [-5, -3, 0],
+						"2.7917": [-5, -3, 0],
+						"2.9167": [-4, 0, 0],
+						"2.9583": [-4, 0, 0],
+						"3.125": [0, 0, 0]
+					},
+					"scale": {
+						"0.7083": [1, 1, 1],
+						"1.125": [1, 1, 1],
+						"1.2917": [0, 0, 0],
+						"2.4583": [0, 0, 0],
+						"2.6667": [1, 1, 1],
+						"3.125": [1, 1, 1]
+					}
+				},
+				"lentakord": {
+					"rotation": {
+						"2.375": [0, 0, -7.5],
+						"3.25": [0, 0, -7.5],
+						"3.4167": [0, 0, -32.5],
+						"3.5": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"2.375": [-1.5, -0.5, 0],
+						"3.25": [-1.5, -0.5, 0],
+						"3.4167": [2, 1.33, 0],
+						"3.5": [0, 0, 0]
+					},
+					"scale": {
+						"0.0": [0, 0, 0],
+						"2.3333": [0, 0, 0],
+						"2.375": {"pre": [0, 0, 0], "post": [1, 1, 1]}
+					}
+				},
+				"zatvor_dyorg_kord2": {
+					"position": {
+						"4.2083": [0, 0, 0],
+						"4.4167": [0, 0, -2.625],
+						"4.5": [0, 0, 0]
+					}
+				},
+				"zatvor_dyorg_kord": {
+					"position": {
+						"1.625": [0, 0, 0],
+						"4.2083": [0, 0, 0],
+						"4.4167": [0, 0, 3.5],
+						"4.5": [0, 0, 0]
+					}
+				},
+				"zatvor_dyorg_kord3": {
+					"position": {
+						"4.2083": [0, 0, 0],
+						"4.4167": [0, 0, -2.625],
+						"4.5": [0, 0, 0]
+					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "kordopen"
+				},
+				"0.2083": {
+					"effect": "kordvihod"
+				},
+				"2.1667": {
+					"effect": "kordvhod"
+				},
+				"3.375": {
+					"effect": "kordlenta"
+				},
+				"3.625": {
+					"effect": "kordclose"
+				},
+				"3.875": {
+					"effect": "kordzatvor"
+				}
+			}
+		},
+		"animation.bmp2_turret": {
+			"loop": true,
+			"bones": {
+				"turret": {
+					"position": [0, 15.25, 0],
+					"scale": 1.05
+				}
+			}
+		},
+		"animation.bmp2_turret_first": {
+			"loop": true,
+			"bones": {
+				"turret_penis": {
+					"rotation": ["0 + Math.sin(Math.max(-18.5, Math.min(30,variable.player_x_rotation))) * -90", 1, 0],
+					"position": [0, 0, "-6 - Math.sin(variable.player_x_rotation) * 5"]
+				},
+				"turret": {
+					"rotation": [0, "35.5+query.target_y_rotation", 0],
+					"position": [0, 12.25, 0],
+					"scale": 1.25
+				},
+				"stanok3": {
+					"rotation": [0, 1, 0],
+					"position": [-0.55, 0, 0]
+				}
+			}
+		},
+		"animation.bmp2_turret_first_2": {
+			"loop": true,
+			"bones": {
+				"turret": {
+					"rotation": [0, "177.5+query.target_y_rotation", 0],
+					"position": [0, 12.25, 0],
+					"scale": 1.25
+				},
+				"turret2": {
+					"rotation": ["0 + Math.sin(Math.max(-22.5, Math.min(45,variable.player_x_rotation))) * -90", 1, 0],
+					"position": [0, 0, "-6 - Math.sin(variable.player_x_rotation) * 5"]
+				},
+				"stanok3": {
+					"rotation": ["0 + Math.sin(Math.max(-22.5, Math.min(10,variable.player_x_rotation))) * 90", 0, 0],
+					"position": [0, 0, 0]
+				}
+			}
+		},
+		"animation.bmp2_kord_shoot2288": {
+			"animation_length": 0.1667,
+			"bones": {
+				"kord": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0417": [-0.5, "math.random(-0.2, 0.2)", "math.random(-0.2, 0.1)"],
+						"0.0833": [-0.5, -0.02802, 0],
+						"0.1667": [0, 0, 0]
+					},
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0417": {
+							"post": [0, 0, 6.25],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [0, 0, 10.52],
+							"lerp_mode": "catmullrom"
+						},
+						"0.125": {
+							"post": [0, 0, 17],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": [0, 0, 11]
+					}
+				},
+				"flash_tigr_m_kord": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0417": [0, 0, -4],
+						"0.0833": [0, 0, 0]
+					},
+					"scale": {
+						"0.0": [1, 1, 1],
+						"0.0417": [20, 15, 10],
+						"0.0833": [1, 1, 1]
+					}
+				},
+				"patron_kord": {
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [0.25, 0.25, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": [0, 0, 0]
+					}
+				},
+				"patron_kord3": {
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [0.25, 0.25, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": [0, 0, 0]
+					}
+				},
+				"patron_kord5": {
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [0.25, 0.25, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": [0, 0, 0]
+					}
+				},
+				"patron_kord2": {
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [0.25, 0.25, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": [0, 0, 0]
+					}
+				},
+				"patron_kord4": {
+					"position": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.0833": {
+							"post": [0.25, 0.25, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.1667": [0, 0, 0]
+					}
+				},
+				"Piska": {
+					"position": {
+						"0.0417": [0, 0, 1],
+						"0.0833": [0, 0, 6]
+					}
+				}
+			},
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "gazi_30mm222",
+						"locator": "fire"
+					},
+					{
+						"effect": "rpg7flash21111",
+						"locator": "fire"
+					}
+				]
+			}
+		}
+	}
+}

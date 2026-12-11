@@ -1,0 +1,28 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "m113_start",
+            "npc_name": "m113",
+            "text": "",
+            "buttons": [
+               {
+                  "name": "Driver",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:m113,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Passenger",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:m113_pass,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

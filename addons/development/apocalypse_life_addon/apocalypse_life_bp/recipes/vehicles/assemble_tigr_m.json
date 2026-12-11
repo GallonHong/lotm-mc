@@ -1,0 +1,51 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ab_ve:assemble_tigr_m"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GBR",
+      "ECD",
+      "AW "
+    ],
+    "key": {
+      "G": {
+        "item": "test_gun:part_barrel"
+      },
+      "B": {
+        "item": "survival_vehicle:blueprint_tigr_m"
+      },
+      "R": {
+        "item": "test_gun:part_receiver"
+      },
+      "E": {
+        "item": "survival_vehicle:vehicle_engine"
+      },
+      "C": {
+        "item": "survival_vehicle:vehicle_chassis"
+      },
+      "D": {
+        "item": "survival_vehicle:vehicle_battery"
+      },
+      "W": {
+        "item": "ab_ve:armored_wheel_set"
+      },
+      "A": {
+        "item": "ab_ve:armor_plate"
+      }
+    },
+    "result": {
+      "item": "ab_ve:tigr_m_spawner",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "survival_vehicle:blueprint_tigr_m"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:wz",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/wz"
+      },
+      "geometry": {
+        "default":  "geometry.wz"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.wz = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"wz_controller": "c.is_first_person"},
+          {"wz_fire_controller": "variable.wz && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "wz_controller": "controller.animation.wz",
+        "wz_reload": "animation.wz_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

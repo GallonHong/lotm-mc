@@ -10,7 +10,12 @@
             {
               "first_person_attack_controller": "(variable.attack_time > 0.0f && variable.item_use_normalized <= 0.0f) && query.get_equipped_item_name != 'map'"
             },
-            "first_person_base_pose",
+            {
+              "first_person_base_pose": "!variable.tg3d_trio_held"
+            },
+            {
+              "tg3d_trio_base": "variable.tg3d_trio_held > 0"
+            },
             {
               "first_person_empty_hand": "query.get_equipped_item_name(0, 1) != 'map'"
             },
@@ -30,13 +35,13 @@
               "first_person_breathing_bob": "variable.attack_time <= 0.0"
             },
             {
-              "tg3d_right_hand": "variable.is_holding_gun && !variable.is_using_vr && !variable.is_holding_liegui"
+              "tg3d_right_hand": "(!variable.tg3d_native_fp || query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:qbz95', 'test_gun:rpk', 'test_gun:scarh')) && variable.is_holding_gun && !variable.is_using_vr && !variable.is_holding_liegui"
             },
             {
               "liegui_right_hand": "variable.is_holding_gun && !variable.is_using_vr && variable.is_holding_liegui"
             },
             {
-              "tg3d_support_hand": "variable.is_holding_gun && variable.tg3d_free_offhand && !variable.is_using_vr && !variable.is_holding_liegui"
+              "tg3d_support_hand": "(!variable.tg3d_native_fp || query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:qbz95', 'test_gun:rpk', 'test_gun:scarh')) && variable.is_holding_gun && variable.tg3d_free_offhand && !variable.is_using_vr && !variable.is_holding_liegui"
             },
             {
               "liegui_support_hand": "variable.is_holding_gun && variable.tg3d_free_offhand && !variable.is_using_vr && variable.is_holding_liegui"
@@ -77,9 +82,23 @@
           "animations": [
             "humanoid_base_pose",
             "look_at_target_ui",
-            "move.arms",
+            {
+              "move.arms": "!(v.is_holding_gun || v.tg3d_trio_held)"
+            },
             "move.legs",
-            "cape"
+            "cape",
+            {
+              "gun_hold_tpp": "(v.is_holding_rifle || v.tg3d_trio_held) && !v.is_holding_liegui"
+            },
+            {
+              "liegui_hold_tpp": "v.is_holding_liegui"
+            },
+            {
+              "pistol_hold_tpp": "v.is_holding_pistol"
+            },
+            {
+              "gun_support_tpp": "(v.is_holding_gun || v.tg3d_trio_held) && v.tg3d_free_offhand"
+            }
           ],
           "transitions": [
             {
@@ -100,24 +119,15 @@
               "look_at_target": "!query.is_sleeping && !query.is_emoting"
             },
             {
-              "move.arms": "!variable.is_holding_gun"
+              "move.arms": "!(variable.is_holding_gun || v.tg3d_trio_held)"
             },
             "move.legs",
             "cape",
             {
-              "holding": "!variable.is_holding_gun"
+              "holding": "!(variable.is_holding_gun || v.tg3d_trio_held)"
             },
             {
-              "gun_hold_tpp": "variable.is_holding_rifle && !variable.is_holding_liegui"
-            },
-            {
-              "liegui_hold_tpp": "variable.is_holding_rifle && variable.is_holding_liegui"
-            },
-            {
-              "pistol_hold_tpp": "variable.is_holding_pistol"
-            },
-            {
-              "riding.arms": "query.is_riding && !variable.is_holding_gun"
+              "riding.arms": "query.is_riding && !(variable.is_holding_gun || v.tg3d_trio_held)"
             },
             {
               "riding.legs": "query.is_riding"
@@ -135,7 +145,7 @@
               "sneaking": "query.is_sneaking && !query.is_sleeping"
             },
             {
-              "bob": "!variable.is_holding_gun && !variable.is_holding_spyglass"
+              "bob": "!(variable.is_holding_gun || v.tg3d_trio_held) && !variable.is_holding_spyglass"
             },
             {
               "damage_nearby_mobs": "variable.damage_nearby_mobs"
@@ -144,22 +154,34 @@
               "bow_and_arrow": "query.has_target"
             },
             {
-              "swimming": "variable.swim_amount > 0.0 && !variable.is_holding_gun"
+              "swimming": "variable.swim_amount > 0.0 && !(variable.is_holding_gun || v.tg3d_trio_held)"
             },
             {
               "swimming.legs": "variable.swim_amount > 0.0"
             },
             {
-              "use_item_progress": "( variable.use_item_interval_progress > 0.0 ) || ( variable.use_item_startup_progress > 0.0 ) && !variable.is_brandishing_spear && !variable.is_holding_gun && !variable.is_holding_spyglass"
+              "use_item_progress": "(( variable.use_item_interval_progress > 0.0 ) || ( variable.use_item_startup_progress > 0.0 )) && !variable.is_brandishing_spear && !(variable.is_holding_gun || v.tg3d_trio_held) && !variable.is_holding_spyglass"
             },
             {
               "sleeping": "query.is_sleeping && query.is_alive"
             },
             {
-              "attack.positions": "variable.attack_time >= 0.0 && variable.item_use_normalized <= 0.0f && !variable.is_holding_gun"
+              "attack.positions": "variable.attack_time >= 0.0 && variable.item_use_normalized <= 0.0f && !(variable.is_holding_gun || v.tg3d_trio_held)"
             },
             {
-              "attack.rotations": "variable.attack_time >= 0.0 && variable.item_use_normalized <= 0.0f && !variable.is_holding_gun"
+              "attack.rotations": "variable.attack_time >= 0.0 && variable.item_use_normalized <= 0.0f && !(variable.is_holding_gun || v.tg3d_trio_held)"
+            },
+            {
+              "gun_hold_tpp": "(variable.is_holding_rifle || v.tg3d_trio_held) && !variable.is_holding_liegui"
+            },
+            {
+              "liegui_hold_tpp": "variable.is_holding_rifle && variable.is_holding_liegui"
+            },
+            {
+              "pistol_hold_tpp": "variable.is_holding_pistol"
+            },
+            {
+              "gun_support_tpp": "(v.is_holding_gun || v.tg3d_trio_held) && v.tg3d_free_offhand"
             },
             {
               "shield_block_main_hand": "query.blocking && query.get_equipped_item_name('off_hand') != 'shield' && query.get_equipped_item_name == 'shield'"

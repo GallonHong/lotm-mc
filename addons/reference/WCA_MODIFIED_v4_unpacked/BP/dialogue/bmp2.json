@@ -1,0 +1,50 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "bmp2_start",
+            "npc_name": "BMP-2",
+            "text": "Гойда, брат!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:bmp2,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:bmp2_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Десант",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:bmp2_kapsula,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]",
+                     "/effect @s[type=player,r=2] resistance 200 200 true",
+                     "/effect @s[type=player,r=2] health_boost 200 200 true",
+                     "/effect @s[type=player,r=2] invisibility 0 0 true"
+                  ]
+               },
+               {
+                  "name": "Окраска ВСУ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1"
+                  ]
+               },
+               {
+                  "name": "Окраска ВСРФ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

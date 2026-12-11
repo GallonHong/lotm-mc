@@ -1,5 +1,6 @@
 import { pvpCanAttack, isPvpParticipant } from './utils/pvpRules.js';
 import { getMuzzle, clipSegment } from './utils/muzzleUtils.js';
+import { GunVisuals } from './gunVisuals.js';
 import { RecoilManager } from './recoilManager.js';
 import { ShootManager } from './shoot.js';
 import { updateActionBar } from './ui.js';
@@ -39,10 +40,14 @@ export class SkillManager {
   }
  }
 
+ static isJavelinJammed(target) {
+  return target?.typeId === 'ab_ve:ka52' && target.getProperty('ab_ve:flares_active');
+ }
+
  static getJavelinTarget(player) {
   const lock = player ? this.javelinLocks.get(player.id) : null;
   if (!lock || !lock.locked || !lock.targetId) return null;
-  return lock.targetId;
+  return this.isJavelinJammed(world.getEntity(lock.targetId)) ? null : lock.targetId;
  }
 
  static isOverdriveActive(player) {
@@ -332,7 +337,7 @@ export class SkillManager {
    const head = player.getHeadLocation();
    const view = player.getViewDirection();
    const isLockableTarget = (ent) => {
-    if (!ent?.isValid || ent.id === player.id) return false;
+    if (!ent?.isValid || ent.id === player.id || this.isJavelinJammed(ent)) return false;
     const tid = String(ent.typeId || '');
     if (!tid || tid === 'minecraft:player' || tid === 'minecraft:item' || tid === 'minecraft:xp_orb' || tid === 'minecraft:armor_stand' || tid === 'minecraft:npc' || tid === 'minecraft:villager' || tid === 'minecraft:villager_v2' || tid === 'minecraft:wandering_trader') return false;
     if (tid.startsWith('daily:lore_npc_')) return false;
@@ -440,6 +445,7 @@ export class SkillManager {
     const sec = (overdrive.remainingTicks / 20).toFixed(1);
 
     fireBullet(player, overdrive.gun);
+    GunVisuals.fire(player, overdrive.gun);
 
     if (overdrive.gun.shootSound) {
      try {

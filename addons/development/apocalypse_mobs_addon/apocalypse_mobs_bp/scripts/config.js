@@ -49,7 +49,7 @@ export const ZONE_POOLS = Object.freeze({
  },
  outlaw: {
   maxPerPlayer: 14,
-  pool: { basic: 24, runner: 20, spitter: 12, shrieker: 3, charger: 9, hunter: 9, mutant: 10, heavy: 7, tyrant: 2, broodmother: 0, raider: 8, guard: 0 }
+  pool: { basic: 24, runner: 20, spitter: 12, shrieker: 3, charger: 9, hunter: 9, mutant: 10, heavy: 7, tyrant: 2, broodmother: 0, raider: 2, guard: 0 }
  }
 });
 

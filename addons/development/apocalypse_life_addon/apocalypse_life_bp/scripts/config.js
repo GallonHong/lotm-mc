@@ -17,6 +17,9 @@ export const Config = {
   refuelAmount: 100,  // 满装汽油桶提供的油量
   // 每 tick 燃油消耗速率 (20 ticks = 1秒)
   consumptionRates: {
+   "ab_ve:tigr_m": 0.018,
+   "ab_ve:btr4e": 0.022,
+   "ab_ve:ka52": 0.035,
    "ab_ve:helicopter": 0.025, // 约每秒 0.5 点 (~3.3分钟连续高强度滞空)
    "ab_ve:truck": 0.015,  // 约每秒 0.3 点 (~5.5分钟连续行驶)
    "ab_ve:ambulance": 0.015, // 约每秒 0.3 点

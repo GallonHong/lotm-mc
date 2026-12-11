@@ -1,0 +1,16 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.a10_gau_reload": {
+      "loop": false,
+      "animation_length": 6,
+      "timeline": {
+        "6.0": [
+          "/event entity @s a10_gau_reload_finish",
+          "/scoreboard players set @s a10_gau 0",
+          "/clear @p addon:bmp2_pkt_mag 0 1"
+        ]
+      }
+    }
+  }
+}

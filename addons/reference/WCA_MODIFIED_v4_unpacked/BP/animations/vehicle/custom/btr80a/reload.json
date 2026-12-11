@@ -1,0 +1,13 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.btr80a_m2hb_reload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 5.01,
+            "timeline": {
+                  "0.0": "/effect @e[type=addon:btr80a_turret,c=1] invisibility 0 1 true",
+                  "5": [  "/event entity @s btr80a_reload_finish", "/scoreboard players set @s btr80a_m2hb 0", "/clear @p addon:btr80a_m2hb_mag" ]
+            }
+        }
+    }
+}

@@ -1,11 +1,35 @@
+import { ordinaryMuzzleOffset } from './ordinaryMuzzle.js';
 import { MUZZLES } from '../../data/muzzles.js';
 import { resolveBlockRaycastHit } from './raycastUtils.js';
 
 const distance = (a, b) => Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
 
-// This is a world-space approximation of the third-person hand, not the
-// separately posed first-person camera model. Native locator particles follow
-// the actual animated muzzle in each view. Script API exposes neither locator.
+const cameraAim = new Map();
+const trioCamera = {
+ 'test_gun:kc17_creation': { hipScale: 1.09, adsScale: 0.88, hip: [3.65, 21.0, 9.3], ads: [-0.04, 23.55401, 8.8], pitch: 0, yaw: 0 },
+ 'test_gun:ak47_commander': { hipScale: 1.09, adsScale: 0.83, hip: [3.9, 21.4, 11.8], ads: [0, 24.62618, 10], pitch: 2, yaw: 5 },
+ 'test_gun:dualblade_saint': { hipScale: 1.29, adsScale: 0.91, hip: [4.0, 22.45, 10.6], ads: [0, 25.092685, 9.8], pitch: 2, yaw: 5 },
+};
+
+export function updateCameraMuzzlePose(player, gunId, canAim) {
+ if (!trioCamera[gunId]) { cameraAim.delete(player.id); return; }
+ const target = player.isSneaking && canAim ? 1 : 0;
+ const last = cameraAim.get(player.id);
+ const state = last?.gunId === gunId ? last : { gunId, from: 0, phase: 0, target: 0, elapsed: 0 };
+ if (state.target !== target) {
+  state.from = state.phase;
+  state.elapsed = 0;
+  state.target = target;
+ }
+ // Match the first-person camera's reversible Hermite ADS blend at simulation ticks.
+ const duration = target ? 0.18 : 0.14;
+ state.elapsed = Math.min(duration, state.elapsed + 0.05);
+ const t = state.elapsed / duration;
+ state.phase = state.from + (target - state.from) * t * t * (3 - 2 * t);
+ cameraAim.set(player.id, state);
+}
+
+// Convert the model locator to a camera-relative offset, then to world space.
 export function estimateMuzzle(player, gun) {
  const head = player.getHeadLocation();
  const v = player.getViewDirection();
@@ -24,9 +48,34 @@ export function estimateMuzzle(player, gun) {
  // right x forward points down for Bedrock's +Z south; invert to camera up.
  up.x *= -1; up.y *= -1; up.z *= -1;
  const model = MUZZLES[gun?.id] || [0, 2, -12];
- const lateral = 6 / 16 + model[0] * 0.85 / 16;
- const vertical = (20.393715 - 27.41 + model[1] * 0.85) / 16;
- const reach = (6.886207 - model[2] * 0.85) / 16;
+ let lateral, vertical, reach;
+ const pose = trioCamera[gun?.id];
+ if (pose) {
+  const aimState = cameraAim.get(player.id);
+  const aim = aimState?.gunId === gun.id ? aimState.phase : 0;
+  const hipWeight = 1 - aim;
+  const units = 0.9375 / 16;
+  const pitch = pose.pitch * hipWeight * Math.PI / 180;
+  const yaw = (pose.yaw * hipWeight - 180) * Math.PI / 180;
+  const scale = pose.hipScale * hipWeight + pose.adsScale * aim;
+  const [mx, my, mz] = model;
+  const tiltedY = my * Math.cos(pitch) - mz * Math.sin(pitch);
+  const tiltedZ = my * Math.sin(pitch) + mz * Math.cos(pitch);
+  lateral = (pose.hip[0] * hipWeight + pose.ads[0] * aim + scale * (mx * Math.cos(yaw) + tiltedZ * Math.sin(yaw))) * units;
+  vertical = (pose.hip[1] * hipWeight + pose.ads[1] * aim - 27.41 + scale * tiltedY) * units;
+  reach = (pose.hip[2] * hipWeight + pose.ads[2] * aim + scale * (tiltedZ * Math.cos(yaw) - mx * Math.sin(yaw))) * units;
+ } else {
+  const phase = player.getProperty?.('test_gun:ads_phase');
+  const aim = Number.isFinite(phase) ? Math.max(0, Math.min(1, phase / 12)) : Number(!!player.isSneaking);
+  const offset = ordinaryMuzzleOffset(gun?.id, aim);
+  if (offset) {
+   ({ lateral, vertical, reach } = offset);
+  } else {
+   lateral = 6 / 16 + model[0] * 0.85 / 16;
+   vertical = (20.393715 - 27.41 + model[1] * 0.85) / 16;
+   reach = (6.886207 - model[2] * 0.85) / 16;
+  }
+ }
  return {
   x: head.x + right.x * lateral + up.x * vertical + forward.x * reach,
   y: head.y + up.y * vertical + forward.y * reach,
@@ -48,7 +97,7 @@ export function clipSegment(dimension, start, end) {
   const resolved = resolveBlockRaycastHit(hit, direction);
   if (!resolved) return { location: start, blocked: true, reason: 'unavailable' };
   const travel = Math.max(0, Math.min(length, distance(start, resolved.surface) - 0.04));
-  return { location: { x: start.x + direction.x*travel, y: start.y + direction.y*travel, z: start.z + direction.z*travel }, blocked: true, reason: 'collision' };
+  return { location: { x: start.x + direction.x*travel, y: start.y + direction.y*travel, z: start.z + direction.z*travel }, blocked: true, reason: 'collision', contact: resolved };
  } catch {
   return { location: start, blocked: true, reason: 'unavailable' };
  }

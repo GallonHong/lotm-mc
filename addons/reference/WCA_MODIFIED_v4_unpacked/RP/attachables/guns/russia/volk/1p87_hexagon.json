@@ -1,0 +1,43 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:ak74volk1p87",
+      "materials": {
+        "default": "entity_alphatest",
+        "kalik": "spider",
+        "steklo": "slime_outer"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/ak74volk",
+        "pbs": "textures/guns/ak74volk",
+        "kalik": "textures/guns/1p87",
+        "steklo": "textures/guns/1p87_steklo"
+      },
+      "geometry": {
+        "default":  "geometry.ak74volk",
+        "pbs":  "geometry.pustota",
+        "kalik":  "geometry.1p87",
+        "steklo":  "geometry.1p87_steklo"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.aks74 = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"aks74_controller": "c.is_first_person"},
+          {"aks74_fire_controller": "variable.aks74 && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "aks74_controller": "controller.animation.aks74",
+        "aks74_reload": "animation.aks74_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow","controller.render.pbs","controller.render.kalik","controller.render.kalik_steklo" ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:mp40",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/mp40"
+      },
+      "geometry": {
+        "default":  "geometry.mp40"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.mp40 = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"mp40_controller": "c.is_first_person"},
+          {"mp40_fire_controller": "variable.mp40 && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "mp40_controller": "controller.animation.mp40",
+        "mp40_reload": "animation.mp40_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

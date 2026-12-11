@@ -1,0 +1,789 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.trio.hands": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "(v.tg3d_trio_held != 20 || !v.trio_camera || v.trio_action != 5)"
+        },
+        {
+          "rightSleeve": "(v.tg3d_trio_held != 20 || !v.trio_camera || v.trio_action != 5)"
+        },
+        {
+          "leftArm": "(v.tg3d_trio_held != 20 || !v.trio_camera || v.trio_action != 5) && (v.tg3d_free_offhand)"
+        },
+        {
+          "leftSleeve": "(v.tg3d_trio_held != 20 || !v.trio_camera || v.trio_action != 5) && (v.tg3d_free_offhand)"
+        }
+      ]
+    },
+    "controller.render.tg3d.trio.kc17_creation": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "flash_art": "Material.emissive"
+        },
+        {
+          "kc_12": "Material.emissive"
+        },
+        {
+          "kc_13": "Material.emissive"
+        },
+        {
+          "kc_177": "Material.emissive"
+        },
+        {
+          "kc_178": "Material.emissive"
+        },
+        {
+          "kc_184": "Material.emissive"
+        },
+        {
+          "kc_185": "Material.emissive"
+        },
+        {
+          "kc_191": "Material.emissive"
+        },
+        {
+          "kc_182": "Material.emissive"
+        },
+        {
+          "kc_183": "Material.emissive"
+        },
+        {
+          "kc_190": "Material.emissive"
+        },
+        {
+          "kc_171": "Material.emissive"
+        },
+        {
+          "kc_72": "Material.emissive"
+        },
+        {
+          "kc_73": "Material.emissive"
+        },
+        {
+          "kc_74": "Material.emissive"
+        },
+        {
+          "kc_75": "Material.emissive"
+        },
+        {
+          "kc_76": "Material.emissive"
+        },
+        {
+          "kc_77": "Material.emissive"
+        },
+        {
+          "kc_78": "Material.emissive"
+        },
+        {
+          "kc_79": "Material.emissive"
+        },
+        {
+          "kc_80": "Material.emissive"
+        },
+        {
+          "kc_81": "Material.emissive"
+        },
+        {
+          "kc_140": "Material.emissive"
+        },
+        {
+          "kc_82": "Material.emissive"
+        },
+        {
+          "kc_142": "Material.emissive"
+        },
+        {
+          "kc_83": "Material.emissive"
+        },
+        {
+          "kc_144": "Material.emissive"
+        },
+        {
+          "kc_84": "Material.emissive"
+        },
+        {
+          "kc_146": "Material.emissive"
+        },
+        {
+          "kc_85": "Material.emissive"
+        },
+        {
+          "kc_148": "Material.emissive"
+        },
+        {
+          "kc_86": "Material.emissive"
+        },
+        {
+          "kc_150": "Material.emissive"
+        },
+        {
+          "kc_87": "Material.emissive"
+        },
+        {
+          "kc_152": "Material.emissive"
+        },
+        {
+          "kc_88": "Material.emissive"
+        },
+        {
+          "kc_154": "Material.emissive"
+        },
+        {
+          "kc_89": "Material.emissive"
+        },
+        {
+          "kc_156": "Material.emissive"
+        },
+        {
+          "kc_90": "Material.emissive"
+        },
+        {
+          "kc_158": "Material.emissive"
+        },
+        {
+          "kc_17": "Material.emissive"
+        },
+        {
+          "kc_18": "Material.emissive"
+        },
+        {
+          "kc_19": "Material.emissive"
+        },
+        {
+          "kc_20": "Material.emissive"
+        },
+        {
+          "kc_21": "Material.emissive"
+        },
+        {
+          "kc_22": "Material.emissive"
+        },
+        {
+          "kc_3": "Material.emissive"
+        },
+        {
+          "kc_4": "Material.emissive"
+        },
+        {
+          "kc_5": "Material.emissive"
+        },
+        {
+          "kc_6": "Material.emissive"
+        },
+        {
+          "kc_7": "Material.emissive"
+        },
+        {
+          "kc_8": "Material.emissive"
+        },
+        {
+          "kc_9": "Material.emissive"
+        },
+        {
+          "kc_10": "Material.emissive"
+        },
+        {
+          "kc_11": "Material.emissive"
+        },
+        {
+          "kc_67": "Material.emissive"
+        },
+        {
+          "kc_121": "Material.emissive"
+        },
+        {
+          "kc_68": "Material.emissive"
+        },
+        {
+          "kc_123": "Material.emissive"
+        },
+        {
+          "kc_69": "Material.emissive"
+        },
+        {
+          "kc_125": "Material.emissive"
+        },
+        {
+          "kc_70": "Material.emissive"
+        },
+        {
+          "kc_127": "Material.emissive"
+        },
+        {
+          "kc_71": "Material.emissive"
+        },
+        {
+          "kc_129": "Material.emissive"
+        },
+        {
+          "kc_32": "Material.emissive"
+        },
+        {
+          "kc_25": "Material.emissive"
+        },
+        {
+          "kc_33": "Material.emissive"
+        },
+        {
+          "kc_26": "Material.emissive"
+        },
+        {
+          "kc_34": "Material.emissive"
+        },
+        {
+          "kc_27": "Material.emissive"
+        },
+        {
+          "kc_35": "Material.emissive"
+        },
+        {
+          "kc_28": "Material.emissive"
+        },
+        {
+          "kc_36": "Material.emissive"
+        },
+        {
+          "kc_29": "Material.emissive"
+        },
+        {
+          "kc_37": "Material.emissive"
+        },
+        {
+          "kc_30": "Material.emissive"
+        },
+        {
+          "kc_38": "Material.emissive"
+        },
+        {
+          "kc_31": "Material.emissive"
+        },
+        {
+          "kc_1": "Material.emissive"
+        },
+        {
+          "kc_12_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_13_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_177_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_178_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_184_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_185_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_191_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_182_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_183_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_190_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_171_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_72_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_73_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_74_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_75_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_76_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_77_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_78_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_79_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_80_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_81_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_140_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_82_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_142_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_83_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_144_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_84_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_146_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_85_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_148_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_86_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_150_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_87_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_152_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_88_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_154_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_89_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_156_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_90_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_158_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_17_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_18_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_19_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_20_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_21_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_22_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_3_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_4_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_5_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_6_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_7_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_8_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_9_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_10_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_11_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_67_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_121_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_68_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_123_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_69_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_125_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_70_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_127_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_71_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_129_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_32_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_25_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_33_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_26_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_34_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_27_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_35_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_28_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_36_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_29_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_37_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_30_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_38_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_31_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "kc_1_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "creation_chip_1": "Material.emissive"
+        },
+        {
+          "creation_chip_2": "Material.emissive"
+        },
+        {
+          "creation_chip_3": "Material.emissive"
+        },
+        {
+          "creation_chip_4": "Material.emissive"
+        },
+        {
+          "creation_workshop_prism": "Material.emissive"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "creation_chip_1": "v.trio_chips >= 1"
+        },
+        {
+          "creation_chip_2": "v.trio_chips >= 2"
+        },
+        {
+          "creation_chip_3": "v.trio_chips >= 3"
+        },
+        {
+          "creation_chip_4": "v.trio_chips >= 4"
+        },
+        {
+          "creation_workshop_prism": "v.trio_workshop"
+        },
+        {
+          "kc_113_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        },
+        {
+          "kc_1_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        },
+        {
+          "kc_67_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        },
+        {
+          "kc_68_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        },
+        {
+          "kc_121_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        },
+        {
+          "kc_123_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        },
+        {
+          "kc_31_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        },
+        {
+          "kc_38_mesh0": "!(v.art_fp ?? 0) || v.art_aim_phase < 0.3"
+        }
+      ]
+    },
+    "controller.render.tg3d.trio.dualblade_saint": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "crimson_wave": "Material.emissive"
+        },
+        {
+          "aim_holo": "Material.emissive"
+        },
+        {
+          "original_*": "Material.emissive"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "crimson_wave": "(v.art_fp ?? 0) && v.trio_kind == 5 && v.trio_duration >= 11"
+        },
+        {
+          "aim_holo": "v.art_fp && v.art_aim_phase > 0.01 && v.trio_kind != 2 && v.trio_kind != 5"
+        },
+        {
+          "original_*": "v.art_fp && v.trio_kind == 5 && v.trio_duration >= 9.9 && v.trio_duration < 11"
+        }
+      ]
+    },
+    "controller.render.tg3d.trio.creation_counter": {
+      "arrays": {
+        "textures": {
+          "Array.trio_ammo": [
+            "Texture.ammo_00",
+            "Texture.ammo_01",
+            "Texture.ammo_02",
+            "Texture.ammo_03",
+            "Texture.ammo_04",
+            "Texture.ammo_05",
+            "Texture.ammo_06",
+            "Texture.ammo_07",
+            "Texture.ammo_08",
+            "Texture.ammo_09",
+            "Texture.ammo_10",
+            "Texture.ammo_11",
+            "Texture.ammo_12",
+            "Texture.ammo_13",
+            "Texture.ammo_14",
+            "Texture.ammo_15",
+            "Texture.ammo_16",
+            "Texture.ammo_17",
+            "Texture.ammo_18",
+            "Texture.ammo_19",
+            "Texture.ammo_20",
+            "Texture.ammo_21",
+            "Texture.ammo_22",
+            "Texture.ammo_23",
+            "Texture.ammo_24",
+            "Texture.ammo_25",
+            "Texture.ammo_26",
+            "Texture.ammo_27",
+            "Texture.ammo_28",
+            "Texture.ammo_29",
+            "Texture.ammo_30",
+            "Texture.ammo_31",
+            "Texture.ammo_32",
+            "Texture.ammo_33",
+            "Texture.ammo_34",
+            "Texture.ammo_35",
+            "Texture.ammo_36",
+            "Texture.ammo_37",
+            "Texture.ammo_38",
+            "Texture.ammo_39",
+            "Texture.ammo_40",
+            "Texture.ammo_41",
+            "Texture.ammo_42",
+            "Texture.ammo_43",
+            "Texture.ammo_44",
+            "Texture.ammo_45"
+          ]
+        }
+      },
+      "geometry": "Geometry.counter",
+      "materials": [
+        {
+          "*": "Material.emissive"
+        }
+      ],
+      "textures": [
+        "Array.trio_ammo[math.floor(v.trio_ammo)]"
+      ]
+    },
+    "controller.render.tg3d.trio.kc17_holo": {
+      "geometry": "Geometry.holo",
+      "materials": [
+        {
+          "*": "Material.emissive"
+        }
+      ],
+      "textures": [
+        "Texture.holo"
+      ]
+    },
+    "controller.render.tg3d.trio.inspect_star_core": {
+      "geometry": "Geometry.inspect_star_core",
+      "materials": [
+        {
+          "*": "Material.tg3d_constellation_emissive"
+        }
+      ],
+      "textures": [
+        "Texture.inspect_star_core"
+      ],
+      "uv_anim": {
+        "offset": [
+          0,
+          "0.005 + 0.98 * math.clamp((v.star_core_time - 9.55) / 5.85, 0, 1)"
+        ],
+        "scale": [
+          1,
+          0.01
+        ]
+      }
+    },
+    "controller.render.tg3d.trio.ak47_commander": {
+      "geometry": "Geometry.first_person",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "flash": "Material.emissive"
+        },
+        {
+          "constellation_lamps": "Material.emissive"
+        },
+        {
+          "galleryOptic_glass_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "orbBase_glass_mesh0": "Material.mesh_translucent"
+        },
+        {
+          "inspectionOptic_glass_mesh0": "Material.mesh_translucent"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "galleryOptic_mesh0": false
+        },
+        {
+          "galleryOptic_glass_mesh0": false
+        },
+        {
+          "orbCore_mesh0": "!v.star_core_lit"
+        },
+        {
+          "inspectionOptic_glass_mesh0": "v.art_aim_phase < 0.15"
+        },
+        {
+          "constellation_grip_hand*": "!v.star_fallback_skin"
+        },
+        {
+          "constellation_support_hand*": "!v.star_fallback_skin && (c.owning_entity -> q.get_equipped_item_name('off_hand')) == ''"
+        }
+      ]
+    },
+    "controller.render.tg3d.kc17.web_burst": {
+      "geometry": "Geometry.web_burst",
+      "materials": [
+        {
+          "*": "Material.emissive"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.kc17_web_burst": [
+            "Texture.web_burst_0",
+            "Texture.web_burst_1",
+            "Texture.web_burst_2",
+            "Texture.web_burst_3",
+            "Texture.web_burst_4",
+            "Texture.web_burst_5",
+            "Texture.web_burst_6",
+            "Texture.web_burst_7"
+          ]
+        }
+      },
+      "textures": [
+        "Array.kc17_web_burst[math.clamp(math.floor(v.web_burst*7),0,7)]"
+      ]
+    }
+  }
+}

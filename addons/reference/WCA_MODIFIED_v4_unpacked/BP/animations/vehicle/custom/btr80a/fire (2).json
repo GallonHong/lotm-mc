@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.btr80a_m2hb_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.00,
+            "timeline": {
+                  "0.0": ["/function svet", "/camerashake add @s 0.1 0.1 rotational", "@s 30mm_bullet", "/particle addon:30mmflash ^0.1 ^0.3 ^2", "/particle addon:30mmflash2 ^0.1 ^0.3 ^2", "/particle mw:big_explosionvspuh2 ^0.1 ^0.3 ^2.4", "/particle addon:gaz30 ^0.1 ^0.3 ^2.4", "/particle addon:iskr2 ^0.1 ^0.3 ^2.4", "/playanimation @s animation.btr80_m2hb_fire", "/playsound addon.2a72 @a ^^^0.10 200 1", "/function btr80a_m2hb"]
+            }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "ham_start",
+            "npc_name": "Haimars",
+            "text": "Гойда, брат!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:ham,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:ham_turret,r=7,c=1]",
+                     "/playsound addon.open_new @a[r=5]"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

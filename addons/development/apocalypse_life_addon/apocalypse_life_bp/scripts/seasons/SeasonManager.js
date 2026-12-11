@@ -56,12 +56,7 @@ export class SeasonManager {
   * 获取当前季节基础数据
   */
  static getSeasonInfo() {
-  let currentDay = 0;
-  try {
-   currentDay = Math.floor(world.getDay());
-  } catch {
-   currentDay = 0;
-  }
+  const currentDay = Math.max(0, Math.floor(world.getDay?.() ?? world.getAbsoluteTime() / 24000));
 
   const seasonIndex = Math.floor(currentDay / DAYS_PER_SEASON) % 4;
   const seasonId = SEASON_ORDER[seasonIndex];
@@ -91,32 +86,19 @@ export class SeasonManager {
  static init() {
   console.warn("[SeasonManager] Apocalypse Season System initializing...");
   
-  // 初始同步一次全局属性
-  this.syncGlobalSeasonProperty();
-
-  // 每隔 100 Ticks 检查时令与全局属性广播
-  system.runInterval(() => {
-   this.syncGlobalSeasonProperty();
-   this.checkSeasonTransition();
-  }, 100);
- }
-
- /**
-  * 将当前季节格式化字符串写入全局动态属性，方便 SAPI Server 终端或其它包读取
-  */
- static syncGlobalSeasonProperty() {
-  try {
+  let publishedDay;
+  const update = () => {
    const info = this.getSeasonInfo();
-   world.setDynamicProperty("apoc:season_display", info.formatted);
-   world.setDynamicProperty("apoc:season_id", info.id);
-  } catch {}
+   if (publishedDay === info.currentDay) return;
+   world.getDimension("overworld").runCommand("scriptevent sapi:season_display " + info.formatted);
+   publishedDay = info.currentDay;
+   this.checkSeasonTransition(info);
+  };
+  system.run(update);
+  system.runInterval(update, 100);
  }
 
- /**
-  * 换季时全服广播友好通告（全彩零灰色字）
-  */
- static checkSeasonTransition() {
-  const info = this.getSeasonInfo();
+ static checkSeasonTransition(info) {
   if (this.lastNotifiedSeason === null) {
    this.lastNotifiedSeason = info.id;
    return;

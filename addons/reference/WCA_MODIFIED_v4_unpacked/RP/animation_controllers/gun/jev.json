@@ -1,0 +1,219 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.jev_fire": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"fire": "query.property('gun:fire') == 1"}
+					]
+				},
+				"fire": {
+					"animations": [
+						{"shoot": "v.jev"}
+					],
+					"transitions": [
+						{
+						  "fire": "query.property('gun:fire') == 1"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.jev_sneak": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.jev"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"jev_sneak": "v.jev"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"jev_reload_sneak": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"jev_reload2_sneak": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				}
+			}
+		},
+		"controller.animation.jev_third": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.jev"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"jev_third": "v.jev"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"jev_reload_third": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"jev_reload2_third": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"jev_aim_third": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"jev_sprint_third": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sprinting"},
+						{"hold": "q.is_using_item"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		},
+		"controller.animation.jev_2": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.jev"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"jev": "v.jev"}
+					],
+					"transitions": [
+						{"empty": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"empty": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"empty": {
+					"animations": [
+						{"jev_empty": "v.jev"},
+						{"jev_empty2": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				}
+			}
+		},
+		"controller.animation.jev": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.jev"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"jev": "v.jev"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"jev_reload": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"jev_reload2": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"jev_aim": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"jev_sprint": "v.jev"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sprinting"},
+						{"hold": "q.is_using_item"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		}
+	}
+}

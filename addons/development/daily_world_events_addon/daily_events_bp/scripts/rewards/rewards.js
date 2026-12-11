@@ -19,8 +19,11 @@ export const REWARD_REGISTRY = Object.freeze({
  event_mutant_nest_outlaw: { coins: 1000, items: [{ id: "minecraft:diamond", amount: 1 }, { id: "test_gun:part_barrel", amount: 1 }] },
  event_mercenary_blockade_outlaw: { coins: 1000, items: [{ id: "test_gun:ammo_rifle", amount: 32 }, { id: "minecraft:gold_ingot", amount: 4 }] },
  event_fog_man_hunt: { coins: 1000, items: [{ id: "test_gun:part_kevlar_sheet", amount: 1 }, { id: "minecraft:amethyst_shard", amount: 5 }] },
+ news_fog_man: { coins: 3000, items: [{ id: "test_gun:part_kevlar_sheet", amount: 2 }, { id: "minecraft:amethyst_shard", amount: 10 }] },
  event_goatman_hunt: { coins: 1000, items: [{ id: "test_gun:part_heavy_barrel", amount: 1 }, { id: "minecraft:gold_ingot", amount: 5 }] },
+ news_goatman: { coins: 3000, items: [{ id: "test_gun:part_heavy_barrel", amount: 2 }, { id: "minecraft:gold_ingot", amount: 10 }] },
  event_siren_head_hunt: { coins: 1000, items: [{ id: "test_gun:part_ion_thruster", amount: 1 }, { id: "minecraft:diamond", amount: 1 }] },
+ news_siren_head: { coins: 4000, items: [{ id: "test_gun:part_ion_thruster", amount: 2 }, { id: "minecraft:diamond", amount: 2 }] },
  event_rebel_invasion: { coins: 1000, items: [{ id: "minecraft:iron_block", amount: 1, name: "主城防卫物资" }, { id: "test_gun:ammo_rifle", amount: 32, name: "回收弹药" }] },
  dungeon_abandoned_clinic: {
   coins: 1200,
@@ -40,7 +43,7 @@ export const REWARD_REGISTRY = Object.freeze({
    { id: "test_gun:part_barrel", amount: 1, name: "枪管（AK47 半成品）" },
    { id: "test_gun:part_receiver", amount: 1, name: "机匣（AK47 半成品）" },
    { id: "test_gun:part_stock", amount: 1, name: "枪托（AK47 半成品）" },
-   { id: "test_gun:blueprint_mp5k_relay", amount: 1, name: "§9MP5K 接力者蓝图§r" }
+   { id: "test_gun:blueprint_mp5k_relay", amount: 1, name: "§9MP5 接力者蓝图§r" }
   ]
  },
  dungeon_outpost_defense: {
@@ -110,7 +113,7 @@ export const DUNGEON_TIER_REWARDS = Object.freeze({
 });
 
 export const DUNGEON_EPIC_BLUEPRINTS = Object.freeze([
- { id: "test_gun:blueprint_m82", amount: 1, name: "§5M82 Epic 蓝图" },
+ { id: "test_gun:blueprint_m82", amount: 1, name: "§5GM6 Lynx Epic 蓝图" },
  { id: "test_gun:blueprint_rpg", amount: 1, name: "§5RPG-7 Epic 蓝图" },
  { id: "test_gun:blueprint_riot_shield", amount: 1, name: "§5战术反甲防暴盾 Epic 蓝图" },
  { id: "test_gun:blueprint_katana", amount: 1, name: "§5武士刀 Epic 蓝图" },

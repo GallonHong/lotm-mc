@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:hk41_reload2",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/nato/hk41"
+      },
+      "geometry": {
+        "default":  "geometry.hk41"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.hk41 = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"hk41_controller": "c.is_first_person"},
+          {"hk41_controller_third": "!c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "hk41_controller": "controller.animation.hk41",
+        "hk41_controller_third": "controller.animation.hk41_third",
+        "hk41_reload2": "animation.hk41_reload2",
+        "hk41_reload2_third": "animation.hk41_reload2_third"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { MERCHANTS } from "../merchants/merchantConfig.js";
 import { NpcDialogue } from "./NpcDialogue.js";
 import { IntegrationBridge } from "../integration/IntegrationBridge.js";
 import { DungeonMenu } from "./DungeonMenu.js";
+import { NewsSchedule, publishNews } from "../events/NewsSchedule.js";
 import { DailyNewsManager } from "../events/DailyNewsManager.js";
 import { HopePostManager } from "../events/HopePostManager.js";
 
@@ -154,7 +155,7 @@ export class DailyAdminMenu {
   const form = new ActionFormData().title("§l§c日常与动态事件管理")
    .body(`§f事件节点：§e${EventNodeRegistry.getNodes().length}\n§f运行事件：§e${WorldEventManager.list().length}\n§7突发事件支持预设、地点名称、维度及手填 X/Y/Z。`);
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add("§l§4发布每日突发事件\n§r§8选择预设并手填事件坐标", "textures/ui/infobulb", () => this.startNewsEvent(player));
+  add("§l§4发布每日突发事件\n§r§8分类发布 · 每日排期", "textures/ui/infobulb", () => this.startNewsEvent(player));
   add("§l§6编辑希望报\n§r§8发布次日服务器公告", "textures/ui/icon_book_writable", () => HopePostManager.open(player, () => this.open(player), true));
   add("§a放置委托专员", "textures/ui/FriendsIcon", () => this.spawnCommissioner(player));
   add("§6放置商人 NPC", "textures/ui/MCStore_Gold_large", () => this.openMerchantSpawner(player));
@@ -237,9 +238,22 @@ export class DailyAdminMenu {
   });
  }
 
- static startNewsEvent(player) {
-  const presets = DailyNewsManager.presetList();
-  const form = new ActionFormData().title("§l§4选择突发事件预设").body("§7选择通报和事件类型，下一步可手动填写地点名称及完整坐标。");
+ static startNewsEvent(player, category = null) {
+  if (!isAdmin(player)) return;
+  const all = DailyNewsManager.presetList();
+  if (!category) {
+   const categories = [...new Set(all.map(p => p.category))];
+   const form = new ActionFormData().title("每日突发事件").body("选择通报类别，或管理已保存的每日排期。");
+   for (const name of categories) form.button(name);
+   form.button("管理每日排期").button("返回");
+   return show(player,form,({selection}) => {
+    if (categories[selection]) return this.startNewsEvent(player,categories[selection]);
+    if (selection === categories.length) return this.newsPlans(player);
+    this.open(player);
+   });
+  }
+  const presets = all.filter(p => p.category === category);
+  const form = new ActionFormData().title(category);
   for (const value of presets) {
    const template = EVENT_TEMPLATES[value.eventTemplateId];
    const scope = template?.zones?.includes("safe") ? "仅安全区" : template?.zones?.length === 1 && template.zones[0] === "outlaw" ? "仅非法制区" : "法制区/荒野";
@@ -248,53 +262,85 @@ export class DailyAdminMenu {
   form.button("§7返回", "textures/ui/undo");
   show(player, form, result => {
    const preset = presets[result.selection];
-   if (!preset) return this.open(player);
+   if (!preset) return this.startNewsEvent(player);
    this.configureNewsEvent(player, preset);
   });
  }
 
- static configureNewsEvent(player, preset) {
-  const currentDimension = Math.max(0, EVENT_DIMENSIONS.indexOf(player.dimension.id));
-  const form = new ModalFormData().title(preset.headline)
-   .textField("新闻地点名称", "例如：曙光主城南门", "未命名事件区域")
-   .dropdown("事件维度", EVENT_DIMENSION_NAMES, currentDimension)
-   .textField("X 坐标", "例如 1280", String(Number(player.location.x.toFixed(1))))
-   .textField("Y 坐标（会在上下 24 格内校正地面）", "例如 64", String(Number(player.location.y.toFixed(1))))
-   .textField("Z 坐标", "例如 -640", String(Number(player.location.z.toFixed(1))));
-  show(player, form, result => {
-   const [locationName, dimensionIndex, x, y, z] = result.formValues;
-   const dimensionId = EVENT_DIMENSIONS[Number(dimensionIndex) || 0];
-   const normalized = EventNodeRegistry.normalizeLocation(dimensionId, { x: Number(x), y: Number(y), z: Number(z) });
-   if (!normalized) {
-    player.sendMessage("§c坐标无效。X/Z 必须在世界边界内，Y 必须为 -64～319。");
-    return this.configureNewsEvent(player, preset);
-   }
-   this.prepareNewsEvent(player, preset, String(locationName || "未命名事件区域"), normalized.dimension, normalized.location);
+ static newsPlans(player) {
+  if (!isAdmin(player)) return;
+  const rows = NewsSchedule.list().sort((a,b) => a.time.localeCompare(b.time));
+  const form = new ActionFormData().title("每日排期").body(rows.length ? "选择排期进行管理。" : "尚无排期。选择事件后可设置每天发布时间。");
+  for (const row of rows) form.button(`${row.enabled ? "" : "[停用] "}${row.time} · ${row.name}\n${DailyNewsManager.presetList().find(p => p.id === row.presetId)?.headline || row.presetId}`);
+  form.button("返回");
+  show(player,form,({selection}) => {
+   const row = rows[selection];
+   if (!row) return this.startNewsEvent(player);
+   const menu = new ActionFormData().title(row.name).body(`每天 ${row.time} · ${row.dimension} · ${row.location.x}, ${row.location.y}, ${row.location.z}`)
+    .button("修改时间和地点").button(row.enabled ? "停用" : "启用").button("删除排期").button("返回");
+   show(player,menu,({selection}) => {
+    if (!isAdmin(player)) return;
+    const current = NewsSchedule.list().find(p => p.id === row.id);
+    if (!current) return this.newsPlans(player);
+    const preset = DailyNewsManager.presetList().find(p => p.id === current.presetId);
+    if (selection === 0 && preset) return this.configureNewsEvent(player,preset,current);
+    if (selection === 1) NewsSchedule.put({...current,enabled:!current.enabled});
+    if (selection === 2) NewsSchedule.remove(current.id);
+    this.newsPlans(player);
+   });
   });
  }
 
- static prepareNewsEvent(player, preset, locationName, dimensionId, requestedLocation) {
-  let dimension;
-  try { dimension = world.getDimension(dimensionId); }
-  catch { player.sendMessage("§c目标维度不可用。"); return this.open(player); }
-  const areaId = `daily_news_${Date.now().toString(36).slice(-8)}`;
-  const x = Math.floor(requestedLocation.x), y = Math.floor(requestedLocation.y), z = Math.floor(requestedLocation.z);
-  try { dimension.runCommand(`tickingarea remove ${areaId}`); } catch {}
-  try { dimension.runCommand(`tickingarea add ${x - 12} ${Math.max(-64, y - 32)} ${z - 12} ${x + 12} ${Math.min(319, y + 32)} ${z + 12} ${areaId} true`); } catch {}
-  player.sendMessage(`§e正在检查 ${locationName} 的区块与地面……`);
-  system.runTimeout(() => {
-   const location = EventNodeRegistry.resolveGround(dimensionId, requestedLocation);
-   if (!location) {
-    player.sendMessage("§c坐标附近没有找到可用地面，事件未发布。请调整 Y 或换到开阔位置。");
-   } else {
-    const node = { id: `manual_news_${Date.now().toString(36)}`, name: locationName, dimension: dimensionId, location, allowedEvents: [preset.eventTemplateId], cooldownUntil: 0, cooldownMinutes: 1 };
-    const started = WorldEventManager.start(node, preset.eventTemplateId, player, { newsPresetId: preset.id, locationName, waitForPlayers: true });
-    const adjusted = location.y !== requestedLocation.y ? `§7地面 Y 已校正为 ${location.y}。` : "";
-    player.sendMessage(started ? `§a新闻已发布；首名玩家在 2 分钟内抵达后事件正式启动。${adjusted}` : "§c事件启动失败：区域类型不兼容、Boss/Apocalypse Mobs 未启用，或附近已有事件。");
+ static configureNewsEvent(player, preset, existing = null) {
+  if (!isAdmin(player)) return;
+  const pos = existing?.location ?? player.location;
+  const dimension = existing?.dimension ?? player.dimension.id;
+  const form = new ModalFormData().title(preset.headline)
+   .textField("新闻地点名称", "例如：曙光主城南门", existing?.name || "未命名事件区域")
+   .dropdown("事件维度", EVENT_DIMENSION_NAMES, Math.max(0,EVENT_DIMENSIONS.indexOf(dimension)))
+   .textField("X 坐标", "1280", String(Number(pos.x.toFixed(1))))
+   .textField("Y 坐标（上下 24 格内校正地面）", "64", String(Number(pos.y.toFixed(1))))
+   .textField("Z 坐标", "-640", String(Number(pos.z.toFixed(1))));
+  if (!existing) form.dropdown("发布方式",["立即全服发布","每天定时发布"],0);
+  form.textField("每日时间（北京时间，立即发布可忽略）","HH:MM",existing?.time || "20:30");
+  show(player,form,({formValues}) => {
+   if (!isAdmin(player)) return;
+   const [name,index,x,y,z] = formValues;
+   const scheduled = existing || formValues[5] === 1;
+   const time = String(formValues[existing ? 5 : 6]).trim();
+   const normalized = [x,y,z].every(v => String(v).trim()) && EventNodeRegistry.normalizeLocation(EVENT_DIMENSIONS[index],{x,y,z});
+   if (!normalized || (scheduled && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))) {
+    player.sendMessage("§c请检查坐标和每日时间，时间格式为 HH:MM。");
+    return this.configureNewsEvent(player,preset,existing);
    }
-   system.runTimeout(() => { try { dimension.runCommand(`tickingarea remove ${areaId}`); } catch {} }, 100);
-   this.open(player);
-  }, 30);
+   const id = existing?.id || Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);
+   const plan = {id,presetId:preset.id,name:String(name).trim().slice(0,48) || "事件区域",...normalized,time,enabled:existing?.enabled ?? true};
+   this.prepareNewsEvent(player,preset,plan,Boolean(scheduled),Boolean(existing));
+  });
+ }
+
+ static prepareNewsEvent(player,preset,plan,scheduled,editing) {
+  const dimension = world.getDimension(plan.dimension);
+  const areaId = "daily_news_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6);
+  const x=Math.floor(plan.location.x), y=Math.floor(plan.location.y), z=Math.floor(plan.location.z);
+  try { dimension.runCommand(`tickingarea add ${x-12} ${Math.max(-64,y-32)} ${z-12} ${x+12} ${Math.min(319,y+32)} ${z+12} ${areaId} true`); } catch {}
+  system.runTimeout(() => {
+   try {
+    if (!isAdmin(player)) return;
+    const ground = EventNodeRegistry.resolveGround(plan.dimension,plan.location);
+    if (!ground) return player.sendMessage("§c没有找到可用地面，请调整坐标。");
+    plan.location = ground;
+    const template = EVENT_TEMPLATES[preset.eventTemplateId];
+    const zone = IntegrationBridge.resolveZone(plan.dimension,ground);
+    if ((zone.type === "safe" && !template.allowSafeZone) || (template.zones && !template.zones.includes(zone.type))) return player.sendMessage("§c该事件不能在所选区域发布。");
+    if (scheduled) {
+     if (editing && !NewsSchedule.list().some(p => p.id === plan.id)) return player.sendMessage("§c排期已删除。");
+     NewsSchedule.put(plan);
+     player.sendMessage(`§a已保存每日排期：${plan.time} · ${preset.headline}`);
+    } else player.sendMessage(publishNews(plan,undefined,player) ? "§a已全服通报，行动限时 10 分钟。" : "§c发布失败，请检查区域限制或附近活动。");
+   } catch (error) { console.warn("[DailyEvents] 新闻配置失败",error); try { player.sendMessage("§c保存或发布失败。"); } catch {} }
+   finally { try { dimension.runCommand(`tickingarea remove ${areaId}`); } catch {} }
+  },30);
  }
 
  static deleteNearbyNode(player) {

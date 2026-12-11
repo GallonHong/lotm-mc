@@ -25,3 +25,9 @@ export function isFrontalShieldHit(target, shooter) {
   return length < 0.1 || (dx * view.x + dz * view.z) / (length * facing) > -0.25;
  } catch { return false; }
 }
+
+export const RIOT_REFLECT = Object.freeze({category:'tg_riot_reflect', duration:100, cooldown:280});
+export function riotReflectActive(target) {
+ const remaining=target.getItemCooldown?.(RIOT_REFLECT.category) ?? 0;
+ return remaining > RIOT_REFLECT.cooldown - RIOT_REFLECT.duration && remaining <= RIOT_REFLECT.cooldown;
+}

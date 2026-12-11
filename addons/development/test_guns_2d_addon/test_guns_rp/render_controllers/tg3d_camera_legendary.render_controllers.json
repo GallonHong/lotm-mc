@@ -1,0 +1,110 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.camera.ak47_commander": {
+      "geometry": "Geometry.starfp_model",
+      "textures": [
+        "Texture.starfp_atlas"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "starfp_flash": "Material.kc17fp_emissive"
+        },
+        {
+          "starfp_constellation_lamps": "Material.kc17fp_emissive"
+        },
+        {
+          "starfp_galleryOptic_glass_mesh0": "Material.scope"
+        },
+        {
+          "starfp_orbBase_glass_mesh0": "Material.scope"
+        },
+        {
+          "starfp_inspectionOptic_glass_mesh0": "Material.scope"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "starfp_galleryOptic_mesh0": false
+        },
+        {
+          "starfp_galleryOptic_glass_mesh0": false
+        },
+        {
+          "starfp_orbCore_mesh0": "!v.star_core_lit"
+        },
+        {
+          "starfp_inspectionOptic_glass_mesh0": "v.trio_ads < 0.15"
+        },
+        {
+          "starfp_constellation_grip_hand*": false
+        },
+        {
+          "starfp_constellation_support_hand*": false
+        }
+      ]
+    },
+    "controller.render.tg3d.camera.dualblade_saint": {
+      "geometry": "Geometry.saintfp_model",
+      "textures": [
+        "Texture.saintfp_atlas"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "saintfp_crimson_wave": "Material.kc17fp_emissive"
+        },
+        {
+          "saintfp_aim_holo": "Material.kc17fp_emissive"
+        },
+        {
+          "saintfp_original_*": "Material.kc17fp_emissive"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "saintfp_crimson_wave": "1 && v.trio_action == 5 && v.tg3d_duration >= 11"
+        },
+        {
+          "saintfp_aim_holo": "v.trio_ads > 0.01 && v.trio_action != 2 && v.trio_action != 5"
+        },
+        {
+          "saintfp_original_*": "v.trio_action == 5 && v.tg3d_duration >= 9.9 && v.tg3d_duration < 11"
+        }
+      ]
+    },
+    "controller.render.tg3d.camera.starfp_skin_arms": {
+      "geometry": "Geometry.starfp_skin_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "starfp_constellation_support_hand_skin": "v.tg3d_free_offhand"
+        },
+        {
+          "starfp_constellation_support_hand_sleeve_skin": "v.tg3d_free_offhand"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ab_ve:assemble_btr4e"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GBH",
+      "ECR",
+      "WDW"
+    ],
+    "key": {
+      "G": {
+        "item": "test_gun:part_barrel"
+      },
+      "B": {
+        "item": "survival_vehicle:blueprint_btr4e"
+      },
+      "R": {
+        "item": "test_gun:part_receiver"
+      },
+      "E": {
+        "item": "survival_vehicle:vehicle_engine"
+      },
+      "C": {
+        "item": "survival_vehicle:vehicle_chassis"
+      },
+      "D": {
+        "item": "survival_vehicle:vehicle_battery"
+      },
+      "W": {
+        "item": "ab_ve:armored_wheel_set"
+      },
+      "H": {
+        "item": "test_gun:part_heavy_barrel"
+      }
+    },
+    "result": {
+      "item": "ab_ve:btr4e_spawner",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "survival_vehicle:blueprint_btr4e"
+      }
+    ]
+  }
+}

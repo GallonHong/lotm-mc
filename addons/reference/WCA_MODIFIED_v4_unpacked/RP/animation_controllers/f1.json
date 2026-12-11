@@ -1,0 +1,116 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.f1": {
+      "initial_state": "setup",
+      "states": {
+        "setup": {
+          "transitions": [
+            {
+              "f1": "variable.f1"
+            }]
+        },
+        "f1": {
+          "animations": [
+            {
+              "f1": "variable.f1"
+            }
+          ],
+          "transitions": [
+            {
+              "f1_use": "variable.f1 && query.equipped_item_any_tag('slot.weapon.mainhand','f1_use')"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "f1_use": {
+          "animations": [
+            {
+              "f1_use": "variable.f1"
+            }
+          ],
+          "transitions": [
+            {
+              "f1": "variable.f1 && query.all_animations_finished"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.f1_third": {
+      "initial_state": "setup",
+      "states": {
+        "setup": {
+          "transitions": [
+            {
+              "f1_third": "variable.f1"
+            }]
+        },
+        "f1": {
+          "animations": [
+            {
+              "f1_third": "variable.f1"
+            }
+          ],
+          "transitions": [
+            {
+              "f1_sprint_third": "variable.f1 && query.is_sprinting"
+            },
+            {
+              "f1_reload_third": "variable.f1 && query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+            },
+            {
+              "f1_scope_third": "variable.f1 && query.is_sneaking"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "f1_reload": {
+          "animations": [
+            {
+              "f1_reload_third": "variable.f1"
+            }
+          ],
+          "transitions": [
+            {
+              "f1_third": "variable.f1 && query.all_animations_finished"
+            }
+          ]
+        },
+        "f1_sprint": {
+          "animations": [
+            {
+              "f1_sprint_third": "variable.f1"
+            }
+          ],
+          "transitions": [
+            {
+              "f1_third": "variable.f1 && !query.is_sprinting"
+            },
+            {
+              "f1_scope_third": "variable.f1 && query.is_sneaking"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "f1_scope_third": {
+          "animations": [
+            {
+              "f1_scope_third": "variable.f1"
+            }
+          ],
+          "transitions": [
+            {
+              "f1_third": "variable.f1 && !query.is_sneaking"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        }
+      }
+    }
+  }
+}

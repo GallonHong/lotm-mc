@@ -11,7 +11,7 @@ import {
  DRONE_LEGENDARY_FEATURED_CANDIDATES,
  EPIC_PRESET_POOLS,
  LEGENDARY_PRESET_POOLS,
- MYTHIC_PRESET_POOL,
+ MYTHIC_PRESET_POOL, KA52_POOL, BAIZHAN_MYTHIC_PRESET,
 } from "../data/lotteryPools.js";
 
 const CUSTOM_POOLS_KEY = "sapi:lottery:custom_pools:v1";
@@ -23,6 +23,44 @@ const DRONE_LEGENDARY_FEATURED_KEY = "sapi:lottery:drone_leg_featured";
 const ACTIVE_EPIC_PRESET_KEY = "sapi:lottery:active_epic_preset";
 const ACTIVE_LEG_PRESET_KEY = "sapi:lottery:active_leg_preset";
 const MYTHIC_OCTO_OPEN_KEY = "sapi:lottery:mythic_octo_open";
+const WEAPON_FEATURES = {
+ "test_gun:blueprint_titan_chest": "被动：免疫击退，抵御爆炸伤害。",
+ "test_gun:blueprint_armor_mch_fc": "被动：阻断爆头额外伤害。",
+ "test_gun:blueprint_armor_ca_pvs31": "被动：双目夜视，降低爆头伤害。",
+ "test_gun:blueprint_armor_jpc_2": "被动：提高移动速度。",
+ "test_gun:blueprint_jetpack": "主动：双跳推进，随后缓降。",
+ "test_gun:blueprint_armor_mlt_hg2": "被动：脱战后恢复动能护盾。",
+ "test_gun:blueprint_armor_killa_6b13": "被动：近距离或受到霰弹攻击时额外减伤。",
+ "test_gun:blueprint_armor_ocf_gpnvg18": "被动：全景夜视，提高枪械暴击率。",
+ "test_gun:blueprint_armor_mob_chest": "被动：抵御爆炸，低血量时触发护盾。",
+ "test_gun:blueprint_armor_mob_pants": "被动：下蹲时减伤并稳定射击。",
+ "test_gun:blueprint_armor_mob_mask": "被动：阻断爆头额外伤害，抵御强光。",
+ "survival_vehicle:blueprint_tigr_m": "武器：车载重机枪。",
+ "survival_vehicle:blueprint_btr4e": "武器：车载机枪和 30 mm 机炮。",
+ "ab_dr:blueprint_guardian_angel": "技能：战场医疗支援。",
+ "ab_dr:blueprint_destroyer": "武器：多弹丸霰弹射击。",
+ "ab_dr:blueprint_reaper": "技能：腐蚀自爆。",
+ "ab_dr:blueprint_aurora": "武器：速射燃烧弹。",
+ "ab_dr:blueprint_abyssal": "技能：超频矩阵、干扰敌机。",
+ "test_gun:blueprint_pkm": "被动【硫磺烈焰】连续命中同一目标可将其点燃。",
+ "test_gun:blueprint_usas12": "被动【鲜血盛宴】命中吸血，满血后的溢出治疗转为吸收护盾。",
+ "test_gun:blueprint_m1014_ward": "被动【重装过载】穿戴护甲越厚，霰弹伤害越高。",
+ "test_gun:blueprint_flamethrower": "被动【持续灼烧】用火舌覆盖前方扇区，持续叠加灼烧。",
+ "test_gun:blueprint_flash_shield": "主动【战术闪光】使正面目标致盲、定身。",
+ "test_gun:blueprint_riot_shield": "主动【动能反伤】开启后 5 秒内反射正面格挡的伤害。",
+ "test_gun:blueprint_kc17_creation": "被动【构型】每命中3发获得1枚晶片，最多3枚。主动【轨道工坊】获得1枚晶片，随后6秒内触发跟击，冷却24秒。",
+ "test_gun:blueprint_dualblade_saint": "被动【交锋】在12格内连续两次命中同一目标，留下4秒刃印。主动【绯光收刃】开启后5秒内命中带印目标会触发交叉斩，并溅射周围3格，冷却20秒。",
+ "test_gun:blueprint_ak47_commander": "主动【战术火炮空袭】指定区域呼叫炮火支援。",
+ "test_gun:blueprint_dbss": "主动【红莲龙息·锁敌】向前方锥形区域释放龙息。",
+ "test_gun:blueprint_liegui": "主动【裂空音波】释放穿行的音波；普通攻击可蓄力。",
+ "test_gun:blueprint_baizhan": "架设压制：潜行架设机枪，架设后从弹链供弹。",
+ "test_gun:blueprint_mp7": "近战特长：低后坐、高射速，适合短距离连续射击。",
+ "test_gun:blueprint_m134": "主动【火神过载】强化接下来的连续射击，附带暴击和吸血。",
+ "test_gun:blueprint_javelin": "制导攻击：锁定目标后发射追踪导弹。",
+ "test_gun:blueprint_octo_arreio": "机械臂：展开四条机械臂参与战斗。",
+ "survival_vehicle:blueprint_ka52": "机载火控：机炮、S-8 火箭和旋风导弹可切换，副驾驶可释放干扰弹。"
+};
+
 const RARITY_IDS = ["common", "rare", "epic", "legendary", "mythic"];
 
 /**
@@ -31,25 +69,22 @@ const RARITY_IDS = ["common", "rare", "epic", "legendary", "mythic"];
  */
 export class LotteryManager {
  
- static sendHopePostSnapshot(player, nonce) {
-  if (!/^hp_[a-z0-9]+_[a-z0-9]+$/.test(String(nonce)) || nonce.length > 64) return;
-  const pools = this.getPools();
-  const text = value => String(value || "").replace(/§./g, "").replace(/[\r\n]/g, " ").slice(0, 120);
-  const poolNames = pools.map(pool => text(pool.name));
-  let body = "§l§6【101商会 · 当期开放军备卡池】§r\n\n";
-  for (const pool of pools) {
-   const name = text(pool.name);
-   body += `§6${name}§r\n`;
-   if (pool.adCopy) body += `§e${text(pool.adCopy)}\n`;
-   else if (pool.activeFeatured) body += `§e当前 UP：${text(pool.activeFeatured.name)}\n`;
-   body += `§7单抽 ${pool.singleCost} 金币 / 十连 ${pool.tenCost} 金币`;
-   if (pool.pityThreshold > 0) body += ` | 保底 ${pool.pityThreshold} 抽`;
-   body += "\n\n";
-   if (body.length > 1250) { body += "§8更多奖池请进入抽奖大厅查看。\n"; break; }
+ static sendHopePostSnapshot(player, request) {
+  const match = /^(hp_[a-z0-9]+_[a-z0-9]+)(?: (\d{1,8}))?$/.exec(String(request));
+  if (!match || match[1].length > 64) return;
+  const products = [];
+  for (const pool of this.getPools()) {
+   const eligible = this.getEligibleItems(pool);
+   const featured = eligible.filter(item => item.isPityTarget || item.key === pool.pityPrizeKey);
+   for (const item of featured.length ? featured : eligible) products.push({ pool, item });
   }
-  if (!pools.length) body += "§7当前暂无开放奖池，请等待管理员发布。\n\n";
-  body += "§8各奖池保底分别累计；概率与完整奖励请以抽奖终端为准。";
-  const packet = { version: 1, nonce, subtitle: (poolNames.join(" / ") || "查看当前开放奖池").slice(0, 100), body: body.slice(0, 1600) };
+  const day = Math.floor((Date.now() + 8 * 3600000) / 86400000);
+  const count = products.length;
+  const page = count ? (Number(match[2] ?? day) % count) : 0;
+  const product = products[page];
+  const title = product ? String(product.item.name || product.item.id).replace(/§./g, '').replace(/[\r\n]+/g, ' ').slice(0,120) : '本期暂无开放奖品';
+  const subtitle = product ? WEAPON_FEATURES[product.item.id] || '' : '';
+  const packet = {version:1, nonce:match[1], page, count, title, subtitle, body:subtitle || title, poolId:product?.pool.id};
   system.run(() => {
    try { player.runCommand(`scriptevent daily:hope_lottery_snapshot ${JSON.stringify(packet)}`); }
    catch (error) { console.warn(`[SAPI] Hope Post snapshot failed: ${error}`); }
@@ -71,6 +106,11 @@ export class LotteryManager {
  static getActiveLegPresetId() {
   try {
    const val = world.getDynamicProperty(ACTIVE_LEG_PRESET_KEY);
+   if (val === BAIZHAN_MYTHIC_PRESET.id) {
+    world.setDynamicProperty("sapi:lottery:baizhan_open",true);
+    this.setActiveLegPresetId("");
+    return "";
+   }
    if (val === "") return "";
    if (typeof val === "string" && LEGENDARY_PRESET_POOLS.some(p => p.id === val)) return val;
   } catch {}
@@ -143,6 +183,8 @@ export class LotteryManager {
    const lp = LEGENDARY_PRESET_POOLS.find(p => p.id === activeLegId);
    if (lp) presets.push({ ...lp, builtIn: true });
   }
+  if (world.getDynamicProperty("sapi:lottery:baizhan_open") === true) presets.push({...BAIZHAN_MYTHIC_PRESET,builtIn:true});
+  if (world.getDynamicProperty("sapi:lottery:ka52_open") === true) presets.push({...KA52_POOL,builtIn:true});
   if (this.isMythicOctoOpen()) {
    presets.push({ ...MYTHIC_PRESET_POOL, builtIn: true });
   }
@@ -285,6 +327,12 @@ export class LotteryManager {
   */
  static executeDraw(player, pool, count = 1, onComplete = null) {
   if (!allowOrdinaryAction(player)) return false;
+  const active = this.getPools().find(candidate => candidate.id === pool.id);
+  if (!active) {
+   Utils.tell(player, "§e此奖池已关闭，请重新选择。");
+   return this.openLotteryMainUI(player);
+  }
+  pool = active;
   const cost = count === 1 ? pool.singleCost : pool.tenCost;
 
   if (!EconomyManager.hasBalance(player, cost)) {
@@ -340,7 +388,7 @@ export class LotteryManager {
    if (rarityInfo.broadcast) {
     hasRareOrAbove = true;
     if (chosen.rarity === "mythic") {
-     Utils.broadcast(`§l§6[神话欧皇降临 ] §e玩家 §b${player.name} §e一发入魂抽中了限定神话武器：${chosen.name} §e！！！`);
+     Utils.broadcast(`§l§6[神话欧皇降临 ] §e玩家 §b${player.name} §e一发入魂抽中了限定神话奖励：${chosen.name} §e！！！`);
     } else {
      Utils.broadcast(`§e玩家 §b${player.name} §e在【${pool.name}】中欧气爆发，抽中了 ${rarityInfo.name} §e奖品：${chosen.name}！`);
     }
@@ -415,7 +463,7 @@ export class LotteryManager {
   if (!eligibleItems.length) content += "§8当前没有可用奖品。\n";
   const pityTargets = eligibleItems.filter(item => item.isPityTarget || item.key === pool.pityPrizeKey);
   if (pityTargets.length && pool.pityThreshold > 0) {
-   const targetText = pool.pityMode === "random_target" ? "随机限定 Epic 蓝图" : pool.activeFeatured?.name || pityTargets[0].name;
+   const targetText = pool.pityMode === "random_target" ? (pityTargets.length === 1 ? pityTargets[0].name : "随机限定蓝图") : pool.activeFeatured?.name || pityTargets[0].name;
    content += `\n§d保底规则：若前 ${Math.max(0, pool.pityThreshold - 1)} 抽未获得保底目标，第 ${pool.pityThreshold} 抽必定获得 ${targetText}。\n`;
   }
   content += `\n§8══════════════════════════════`;
@@ -504,6 +552,14 @@ export class LotteryManager {
     this.openAdminPoolManager(player, onBack);
    }
   );
+  for (const [key,preset] of [["sapi:lottery:ka52_open",KA52_POOL],["sapi:lottery:baizhan_open",BAIZHAN_MYTHIC_PRESET]]) {
+   const open=world.getDynamicProperty(key)===true;
+   add(`${preset.name} §r（${open?"已开启":"已关闭"}）`,preset.icon,()=>{
+    world.setDynamicProperty(key,!open);
+    Utils.broadcast(`${preset.name} §r${open?"已关闭":"已开放"}。`);
+    this.openAdminPoolManager(player,onBack);
+   });
+  }
   for (const pool of pools) {
    const pity = pool.pityThreshold > 0 && pool.pityPrizeKey ? `保底${pool.pityThreshold}抽` : "无保底";
    add(

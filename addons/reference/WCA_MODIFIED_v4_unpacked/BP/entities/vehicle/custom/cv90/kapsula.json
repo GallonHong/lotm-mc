@@ -1,0 +1,140 @@
+{
+  "format_version": "1.19.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:cv90_kapsula",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "scripts": {
+        "animate": [
+        ]
+      },
+      "animations": {
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 5500,
+        "max": 5500
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [{
+          "cause": "fall",
+          "deals_damage": false
+        },
+        {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "damager",
+                    "operator": "==",
+                    "value": "bullet"
+                  }
+                ]
+              },
+              "deals_damage": true
+            },
+            "cause": "projectile",
+            "damage_multiplier": 0.1
+          }]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "STRF CV-90",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "addon:idi_nahuy",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:rideable": {
+        "seat_count": 4,
+        "interact_text": "drive",
+        "seats": [
+          {
+            "position": [1, 0.9, -3.2]
+           },
+           {
+             "position": [1, 0.9, -2.4]
+            },
+            {
+             "position": [-1, 0.9, -3.2]
+            },
+            {
+              "position": [-1, 0.9,  -2.4]
+             }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","kapsula","cv90" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 4.3,
+        "height": 2.65
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:on_death": {
+        "event": "death",
+        "target": "self"
+      }
+    },
+    "events": {
+      "addon:idi_nahuy": {
+				"queue_command": {
+					"command": [
+         "dialogue open @p[r=4,tag=!riding] @p[r=4,tag=!riding] cv90_start"
+          ]
+        }
+      },
+      "death": {
+				"queue_command": {
+					"command": [
+            "event entity @e[type=addon:cv90,c=1] death",
+            "summon addon:30mm2",
+            "kill @e[family=cv90,r=5,type=!addon:cv90]"
+         
+          ]
+        },
+        "add": {
+          "component_groups": [
+          "death"
+          ]
+        }
+      }
+    }
+  }
+}
+ 

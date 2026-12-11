@@ -1,0 +1,74 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.ai2use": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 4.8333311,
+            "timeline": {
+                    "0.0": [ "/camerashake add @s 0.01 4.3583 rotational" ],
+                  "4.83333": "/clear @s addon:ai2 0 1",
+                "4.833331": [ "/effect @s regeneration 45 2 true" ]
+            }
+        },
+        "animation.ifakuse": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 4.8333311,
+            "timeline": {
+                    "0.0": [ "/camerashake add @s 0.01 4.3583 rotational" ],
+                  "4.83333": "/clear @s addon:ifak 0 1",
+                "4.833331": [ "/effect @s regeneration 45 2 true" ]
+            }
+        },
+        "animation.tm72": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:tm72", "/clear @s addon:tm72 0 1" ]
+            }
+        },
+        "animation.lep": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:lepestok ^1 ^ ^", "/clear @s addon:lep 0 1" ]
+            }
+        },
+        "animation.spawn_bmp1": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:min_turret ~ ~ ~", "/clear @s addon:spawn_2c12 0 1" ]
+            }
+        },
+        "animation.spawn_dhk": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:dhk_turret ~ ~ ~", "/clear @s addon:spawn_dhk 0 1" ]
+            }
+        },
+        "animation.spawn_ags": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:agss_turret ~ ~ ~", "/clear @s addon:spawn_ags 0 1" ]
+            }
+        },
+        "animation.spawn_ptrk": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:ptrk_turret ~ ~ ~", "/clear @s addon:spawn_ptrk 0 1" ]
+            }
+        },
+        "animation.aptechka": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 4.8751,
+            "timeline": {
+                "0.0": [ "/camerashake add @s 0.01 4.3583 rotational" ],
+              "4.875": "/clear @s addon:aptechka 0 1",
+            "4.8751": [ "/effect @s regeneration 45 2 true" ]
+        }
+        }
+    }
+}

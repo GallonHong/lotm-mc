@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:aek",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/aek"
+      },
+      "geometry": {
+        "default":  "geometry.aek"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.aek = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"aek_controller": "c.is_first_person"},
+          {"aek_fire_controller": "variable.aek && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "aek_controller": "controller.animation.aek",
+        "aek_reload": "animation.aek_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

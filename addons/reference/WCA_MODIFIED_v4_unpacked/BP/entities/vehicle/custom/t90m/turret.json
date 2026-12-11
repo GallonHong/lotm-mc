@@ -1,0 +1,131 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:t90m_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "t90a:kord_a": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t90a:tyha_a": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t90a:lom": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t90a:fyg": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t90a:kum": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t90a:pkt_a": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "tyha_a",
+          "lom",
+          "kum",
+          "fyg",
+          "pkt_a"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.t90m_turret",
+        "tyha_a": "controller.animation.t90a_tyha_a_turret",
+        "t90a_tyha_a_reload": "animation.t90a_tyha_a_reload",
+        "lom": "controller.animation.t90a_lom_turret",
+        "t90a_lom_reload": "animation.t90a_lom_reload",
+        "fyg": "controller.animation.t90a_fyg_turret",
+        "t90a_fyg_reload": "animation.t90a_fyg_reload",
+        "kum": "controller.animation.t90a_kum_turret",
+        "t90a_kum_reload": "animation.t90a_kum_reload",
+        "pkt_a": "controller.animation.t90a_pkt_a_turret",
+        "t90a_kord_a_reload": "animation.t90a_kord_a_reload",
+        "t90a_pkt_a_reload": "animation.t90a_pkt_a_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, 0.22, 0]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","t90m" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "t90a_reload": {"set_property":  {"t90a:kord_a": 1}},
+      "t90a_pkt_a_reload": {"set_property":  {"t90a:pkt_a": 1}},
+      "t90a_pkt_a_reload_finish": {"set_property":  {"t90a:pkt_a": 0}},
+      "t90a_lom_reload": {"set_property":  {"t90a:lom": 1}},
+      "t90a_lom_reload_finish": {"set_property":  {"t90a:lom": 0}},
+      "t90a_fyg_reload": {"set_property":  {"t90a:fyg": 1}},
+      "t90a_fyg_reload_finish": {"set_property":  {"t90a:fyg": 0}},
+      "t90a_kum_reload": {"set_property":  {"t90a:kum": 1}},
+      "t90a_kum_reload_finish": {"set_property":  {"t90a:kum": 0}},
+      "t90a_tyha_a_reload": {"set_property":  {"t90a:tyha_a": 1}},
+      "t90a_tyha_a_reload_finish": {"set_property":  {"t90a:tyha": 0}},
+      "t90a_reload_finish": {"set_property":  {"t90a:kord_a": 0}}
+    }
+  }
+}

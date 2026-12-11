@@ -1,0 +1,44 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.su341_kord_fire": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.075,
+      "timeline": {
+        "0.0": [
+          "/function svet",
+          "/camerashake add @s 0.11 0.1 rotational",
+          "@s s8ko_bullet",
+          "/playanimation @e[r=10] animation.ka52_fire_nar",
+          "/playsound addon.bm @a ^^^0.10 200 1"
+        ]
+      }
+    },
+    "animation.su34_aim_fire": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.1,
+      "timeline": {
+        "0.0": [
+          "/function svet",
+          "/camerashake add @s 0.11 0.1 rotational",
+          "/summon addon:napalm ~ ~-9.8 ~",
+          "/playanimation @e[r=10] animation.ka52_fire_vihr",
+          "/playsound addon.min_fire @a ^^^0.10 200 1"
+        ]
+      }
+    },
+    "animation.su341_r60_fire": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.1,
+      "timeline": {
+        "0.0": [
+          "/function svet",
+          "/camerashake add @s 0.11 0.1 rotational",
+          "/summon addon:vihr_bullet ~ ~-1 ~",
+          "/playanimation @e[r=10] animation.ka52_fire_vihr",
+          "/playsound addon.bm @a ^^^0.10 200 1"
+        ]
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { armorVehicles, installArmoredSeats } from "./vehicles/ArmoredVehicles.js";
 import { PvpLifeManager } from "./pvp/PvpLifeManager.js";
 import { participant } from "./pvp/PvpLifePolicy.js";
 import { DroneClass } from "./drones/DroneClass.js";
@@ -28,6 +29,7 @@ function initSubsystem(name, initialize) {
  catch (error) { console.error(`[ApocalypseLife] ${name} init failed: ${error?.stack || error}`); }
 }
 
+initSubsystem("ArmoredSeats", installArmoredSeats);
 initSubsystem("FoodManager", () => FoodManager.init());
 initSubsystem("VendingMachine", () => VendingMachine.init());
 initSubsystem("PianoSystem", () => PianoSystem.init());
@@ -187,13 +189,7 @@ subscribeAfterEvent("playerInteractWithEntity", (event) => {
  if (!heldItem) return;
 });
 
-const allVehicleTypeIds = [
- "ab_ve:truck",
- "ab_ve:motorcycle",
- "ab_ve:ambulance",
- "ab_ve:speedboat",
- "ab_ve:helicopter"
-];
+const allVehicleTypeIds = Object.values(VC.vehicles).flat().map(vehicle => vehicle.name);
 
 /**
  * 载具自毁大爆炸执行函数 (清空背包 + 真实爆炸 + 零掉落)
@@ -308,6 +304,8 @@ subscribeAfterEvent("projectileHitEntity", (event) => {
    damage = 35; // 重型狙击弹
   }
 
+  // Armored hulls already settle ordinary projectile damage through their native damage sensor.
+  if (damage !== 70 && armorVehicles[vehicle.typeId]) return;
   const healthComp = vehicle.getComponent("minecraft:health");
   if (healthComp) {
    const newHp = Math.max(0, healthComp.currentValue - damage);
@@ -482,9 +480,7 @@ if (system.afterEvents?.scriptEventReceive) {
 }
 
 // 6. 20 TPS 物理与动力主循环驱动
-system.runInterval(() => {
- VehicleClass.updateAllVehicles();
-}, 1);
+initSubsystem("VehicleTicker", () => VehicleClass.installVehicleTicker());
 
 // 8.1 严谨的主手物品获取函数（解决基岩版右键方块时 event.itemStack 经常为 undefined 的引擎特性）
 function getHeldMainhandItem(player) {

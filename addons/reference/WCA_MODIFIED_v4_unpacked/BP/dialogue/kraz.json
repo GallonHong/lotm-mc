@@ -1,0 +1,42 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "kraz_start",
+        "npc_name": "KrAZ-6322",
+        "text": "Выберите действие",
+        "buttons": [
+          {
+            "name": "Водитель",
+            "commands": [
+              "/ride @s start_riding @e[type=addon:kraz,r=5,c=1]"
+            ]
+          },
+          {
+            "name": "Пассажир",
+            "commands": [
+              "/ride @s start_riding @e[type=addon:kraz_pass,r=5,c=1]"
+            ]
+          },
+          {
+            "name": "Зелёный окрас",
+            "commands": [
+              "/event entity @e[type=addon:kraz,r=5,c=1] perekras0"
+            ]
+          },
+          {
+            "name": "Украинский окрас",
+            "commands": [
+              "/event entity @e[type=addon:kraz,r=5,c=1] perekras1"
+            ]
+          },
+          {
+            "name": "Закрыть",
+            "commands": []
+          }
+        ]
+      }
+    ]
+  }
+}

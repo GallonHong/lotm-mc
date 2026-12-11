@@ -1,3 +1,4 @@
+import { infectedPose } from "./infectedPose.js";
 import { isCombatExcluded } from "./downedTarget.js";
 import { isPvpPlayer, isPvpArea } from "./pvpIsolation.js";
 import { world, system, EntityDamageCause, ItemStack } from "@minecraft/server";
@@ -270,7 +271,10 @@ export class CombatAI {
 
  static tickSpitter(entity) {
   if (!valid(entity)) return;
-  if (isFlashDisabled(entity)) return this.resetDisabled(entity, this.spitters);
+  if (isFlashDisabled(entity)) {
+   if (this.spitters.get(entity.id)?.state === "aim") infectedPose(entity, "release");
+   return this.resetDisabled(entity, this.spitters);
+  }
   const now = system.currentTick;
   const state = this.spitters.get(entity.id) || { state: "search", nextTick: now };
   if (now < state.nextTick) return;
@@ -288,6 +292,7 @@ export class CombatAI {
   }
   face(entity, targetHead);
   if (state.state !== "aim") {
+   infectedPose(entity, "spit_ready");
    telegraph(entity);
    try { entity.dimension.playSound("mob.slime.squish", entity.location, { volume: 1.2, pitch: 0.6 }); } catch {}
    this.spitters.set(entity.id, { state: "aim", targetId: target.id, nextTick: now + 30 });
@@ -311,6 +316,7 @@ export class CombatAI {
     try { component.owner = entity; } catch {}
     component.shoot({ x: direction.x * 1.15, y: direction.y * 1.15, z: direction.z * 1.15 });
    } else projectile.applyImpulse({ x: direction.x * 1.15, y: direction.y * 1.15, z: direction.z * 1.15 });
+   try { entity.playAnimation("animation.apoc.infected_skill.spit", { controller: "apoc_infected_skill", stopExpression: "query.all_animations_finished" }); } catch {}
    entity.dimension.playSound("mob.llama.spit", origin, { volume: 1.3, pitch: 0.7 });
   } catch (error) {
    console.warn(`[Apocalypse][AI] 毒液投射失败: ${error}`);

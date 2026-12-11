@@ -4,6 +4,7 @@ import { CONFIG } from "../config.js";
 import { assignMobArmor } from "../mobArmor.js";
 
 const DUNGEON_MOB_LABELS = Object.freeze({
+ imperial_soldier: "帝国士兵", imperial_captain: "帝国巡逻队长",
  basic: "普通感染者", runner: "疾行感染者", spitter: "喷吐者", shrieker: "尖啸者",
  charger: "冲锋者", hunter: "猎手", mutant: "变异感染者", heavy: "重型感染者", raider: "持枪掠夺者",
  tyrant: "重装暴君", broodmother: "召唤母体", fog_man: "雾中人", goatman: "山羊人", siren_head: "警笛头",
@@ -48,6 +49,7 @@ const APOCALYPSE_MOBS = Object.freeze({
  hunter: "apoc:infected_hunter",
  tyrant: "apoc:infected_tyrant",
  broodmother: "apoc:infected_broodmother",
+ imperial_soldier: "apoc:imperial_patrol", imperial_captain: "apoc:imperial_patrol",
  raider: "apoc:raider_rifleman"
 });
 
@@ -79,6 +81,7 @@ const VANILLA_MOBS = Object.freeze({
  hunter: "minecraft:husk",
  tyrant: "minecraft:ravager",
  broodmother: "minecraft:ravager",
+ imperial_soldier: "minecraft:pillager", imperial_captain: "minecraft:pillager",
  raider: "minecraft:pillager"
 });
 
@@ -197,18 +200,24 @@ export class IntegrationBridge {
 
  static spawnEventMobs(dimension, center, mobKey, count, tags, minDistance, maxDistance) {
   if (isWeeklyArea(dimension.id, center, maxDistance ?? 15)) return 0;
+  if (APOCALYPSE_MOBS[mobKey] === "apoc:imperial_patrol")
+   return this.spawnGroundEventMobs(dimension,center,mobKey,count,tags,minDistance,maxDistance,false);
   if (this.isApocalypseAvailable() && this.enqueueSpawn(dimension.id, center, mobKey, count, [...tags, "daily_event_entity"], minDistance, maxDistance)) return count;
   return this.spawnFallback(dimension, center, mobKey, count, tags, minDistance, maxDistance);
  }
 
- /** 安全区入侵专用：绕过普通区域拒绝，但只给显式事件标签的单位使用。 */
- static spawnSafeZoneEventMobs(dimension, center, mobKey, count, tags, minDistance = 7, maxDistance = 16) {
+ static spawnSafeZoneEventMobs(dimension, center, mobKey, count, tags, minDistance, maxDistance) {
+  return this.spawnGroundEventMobs(dimension,center,mobKey,count,tags,minDistance,maxDistance,true);
+ }
+
+ static spawnGroundEventMobs(dimension, center, mobKey, count, tags, minDistance = 7, maxDistance = 16, allowSafe = false) {
   let spawned = 0;
   for (let index = 0; index < count; index++) {
    const angle = Math.random() * Math.PI * 2;
    const radius = minDistance + Math.random() * Math.max(1, maxDistance - minDistance);
    const location = findFallbackGround(dimension, center, angle, radius);
    if (!location || isWeeklyArea(dimension.id, location)) continue;
+   if (!allowSafe && this.isSafeZone(dimension.id,location)) continue;
    let entity = null;
    try { entity = dimension.spawnEntity(APOCALYPSE_MOBS[mobKey] || APOCALYPSE_MOBS.basic, location); } catch {}
    try { entity ||= dimension.spawnEntity(VANILLA_MOBS[mobKey] || VANILLA_MOBS.basic, location); } catch {}
@@ -216,7 +225,8 @@ export class IntegrationBridge {
    try {
     for (const tag of tags) entity.addTag(tag);
     entity.addTag("daily_event_entity");
-    entity.addTag("daily_allow_safe_zone");
+    if (allowSafe) entity.addTag("daily_allow_safe_zone");
+    if (mobKey === "imperial_captain") entity.addTag("daily_imperial_captain");
     if (String(entity.typeId).startsWith("apoc:")) {
      entity.addTag("apoc_hostile");
      entity.addTag("apoc_director");
@@ -231,13 +241,13 @@ export class IntegrationBridge {
   * 副本坐标由地图模板人工验证。副本必须立即知道实际生成数量，
   * 因此不经过异步请求队列，直接尝试生成 Apocalypse 实体并以原版实体兜底。
   */
- static spawnDungeonMobs(dimension, center, mobKey, count, tags, armorMaximum = 0) {
-  return this.spawnExact(dimension, center, mobKey, count, [...tags, "daily_event_entity"], true, false, armorMaximum);
+ static spawnDungeonMobs(dimension, center, mobKey, count, tags, armorMaximum = 0, requireApocalypse = false) {
+  return this.spawnExact(dimension, center, mobKey, count, [...tags, "daily_event_entity"], true, false, armorMaximum, requireApocalypse);
  }
 
  /** 最后的确认性补刷：优先直接生成 Apocalypse 实体，避免异步总线丢包导致空阶段。 */
- static forceDungeonMobs(dimension, center, mobKey, count, tags, armorMaximum = 0) {
-  return this.spawnExact(dimension, center, mobKey, count, [...tags, "daily_event_entity"], true, false, armorMaximum);
+ static forceDungeonMobs(dimension, center, mobKey, count, tags, armorMaximum = 0, requireApocalypse = false) {
+  return this.spawnExact(dimension, center, mobKey, count, [...tags, "daily_event_entity"], true, false, armorMaximum, requireApocalypse);
  }
 
  static spawnDungeonBosses(dimension, center, bossKey, count, tags, armorMaximum = 0) {
@@ -248,7 +258,7 @@ export class IntegrationBridge {
   return this.spawnExact(dimension, center, bossKey, count, [...tags, "daily_event_entity"], true, true, armorMaximum);
  }
 
- static spawnExact(dimension, center, mobKey, count, tags, preferApocalypse, apocalypseBossOnly = false, armorMaximum = null) {
+ static spawnExact(dimension, center, mobKey, count, tags, preferApocalypse, apocalypseBossOnly = false, armorMaximum = null, requireApocalypse = false) {
   let spawned = 0;
   for (let index = 0; index < count; index++) {
    const location = {
@@ -262,7 +272,7 @@ export class IntegrationBridge {
     const apocalypseId = apocalypseBossOnly ? APOCALYPSE_DUNGEON_BOSSES[mobKey] : (APOCALYPSE_MOBS[mobKey] || APOCALYPSE_MOBS.basic);
     if (apocalypseId) try { entity = dimension.spawnEntity(apocalypseId, location); } catch {}
    }
-   if (!apocalypseBossOnly) try { entity ||= dimension.spawnEntity(VANILLA_MOBS[mobKey] || VANILLA_MOBS.basic, location); } catch {}
+   if (!apocalypseBossOnly && !requireApocalypse) try { entity ||= dimension.spawnEntity(VANILLA_MOBS[mobKey] || VANILLA_MOBS.basic, location); } catch {}
    if (!entity) continue;
    try {
     for (const tag of tags) entity.addTag(tag);

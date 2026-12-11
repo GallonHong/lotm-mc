@@ -1,0 +1,203 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.fnmag_fire": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"fire": "query.property('gun:fire') == 1"}
+					]
+				},
+				"fire": {
+					"animations": [
+						{"shoot": "v.fnmag"}
+					],
+					"transitions": [
+						{
+						  "fire": "query.property('gun:fire') == 1"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.fnmag_sneak": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.fnmag"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"fnmag_sneak": "v.fnmag"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"},
+                        {"moving": "query.is_riding && query.ground_speed > 0.0"}
+					],
+					"blend_transition": 0.1
+				},
+                "moving": {
+                    "animations": [
+                        {"crawl2": "v.fnmag"}
+                    ],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "hold": "query.is_riding && query.ground_speed == 0.0"
+                        },
+                        {
+                            "default": "!query.is_riding"
+                        }
+                    ]
+                },
+				"reload": {
+					"animations": [
+						{"fnmag_reload_sneak": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"fnmag_reload2_sneak": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				}
+			}
+		},
+		"controller.animation.fnmag_third": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.fnmag"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"fnmag_third": "v.fnmag"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"fnmag_reload_third": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"fnmag_reload2_third": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"fnmag_aim_third": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"fnmag_sprint_third": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sprinting"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		},
+		"controller.animation.fnmag": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.fnmag"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"fnmag": "v.fnmag"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"fnmag_reload": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"fnmag_reload2": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"fnmag_aim": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"fnmag_sprint": "v.fnmag"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sprinting"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		}
+	}
+}

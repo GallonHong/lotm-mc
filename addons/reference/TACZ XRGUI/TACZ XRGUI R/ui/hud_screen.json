@@ -1,0 +1,559 @@
+{
+  "namespace": "hud",
+
+  "hud_title_text/title_frame": {
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "title",
+        "source_property_name": "((#text - 'ammo:') = #text)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "shaking_anim": {
+    "anim_type": "offset",
+    "from": [-0.5, -0.5],
+    "to": [0.5, 0.5],
+    "duration": 0.05,
+    "next": "@hud.shaking_anim_1"
+  },
+
+  "shaking_anim_1": {
+    "anim_type": "offset",
+    "from": [0.5, 0.5],
+    "to": [-0.5, 0.5],
+    "duration": 0.05,
+    "next": "@hud.shaking_anim_2"
+  },
+
+  "shaking_anim_2": {
+    "anim_type": "offset",
+    "from": [-0.5, 0.5],
+    "to": [0.5, -0.5],
+    "duration": 0.05,
+    "next": "@hud.shaking_anim_3"
+  },
+  
+  "shaking_anim_3": {
+    "anim_type": "offset",
+    "from": [0.5, -0.5],
+    "to": [-0.5, -0.5],
+    "duration": 0.05,
+    "next": "@hud.shaking_anim"
+  },
+
+  "overheat_anim": {
+    "anim_type": "color",
+    "from": [1, 0.2, 0],
+    "to": [1, 0.2, 0],
+    "duration": 0.5,
+    "next": "@hud.overheat_anim_1"
+  },
+
+  "overheat_anim_1": {
+    "anim_type": "color",
+    "from": [1, 1, 0.1],
+    "to": [1, 1, 0.1],
+    "duration": 0.5,
+    "next": "@hud.overheat_anim"
+  },
+
+  "red_text_alpha": {
+    "anim_type": "alpha",
+    "from": 1,
+    "to": 1,
+    "duration": 0.5,
+    "next": "@hud.yellow_text_alpha"
+  },
+
+  "yellow_text_alpha": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 0,
+    "duration": 0.5,
+    "next": "@hud.red_text_alpha"
+  },
+
+  "overheat_bar_base": {
+    "type": "image",
+    "$multiplier|default": 0.001,
+    "texture": "textures/hud/heat_base",
+    "$color_anim|default": [1, 1, 1],
+    "$offset_anim|default": [0, 0],
+    "$overheat_text|default": false,
+    "color": "$color_anim",
+    "offset": "$offset_anim",
+    "size": [64, 7],
+    "controls": [
+      {
+        "bar_panel": {
+          "type": "panel",
+          "size": ["100% - 4px", 4],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [2, 0],
+          "controls": [
+            {
+              "bar": {
+                "type": "image",
+                "alpha": 0.7,
+                "texture": "textures/hud/heat_bar",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "color": "$color_anim",
+                "size": [0, "100%"],
+                "property_bag": {
+                  "#color_6": [1, 1, 0.8, 1],
+                  "#color_7": [1, 1, 0.6, 1],
+                  "#color_8": [1, 1, 0.5, 1],
+                  "#color_9": [1, 1, 0.4, 1],
+                  "#color_10": [1, 1, 0.2, 1],
+                  "#color_11": [1, 1, 0, 1],
+                  "#color_12": [1, 0.9, 0, 1],
+                  "#color_13": [1, 0.8, 0, 1],
+                  "#color_14": [1, 0.7, 0, 1],
+                  "#color_15": [1, 0.6, 0, 1],
+                  "#color_16": [1, 0.5, 0, 1],
+                  "#color_17": [1, 0.4, 0, 1],
+                  "#color_18": [1, 0.3, 0, 1],
+                  "#color_19": [1, 0.2, 0, 1],
+                  "#color_20": [1, 0.1, 0, 1]
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "ammo_text_title",
+                    "source_property_name": "#overheat_value",
+                    "target_property_name": "#overheat_value"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#overheat_value * $multiplier)",
+                    "target_property_name": "#size_binding_x"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('#color_' + (#overheat_value / 50))",
+                    "target_property_name": "#color"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "overheat_text": {
+          "ignored": "(not $overheat_text)",
+          "type": "panel",
+          "offset": [0, 2],
+          "size": ["100%cm", "100%cm"],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "top_middle",
+          "controls": [
+            {
+              "text_red": {
+                "type": "label",
+                "alpha": "@hud.red_text_alpha",
+                "color": [1, 0.2, 0],
+                "text": "Overheat!",
+                "shadow": true
+              }
+            },
+            {
+              "text_yellow": {
+                "type": "label",
+                "alpha": "@hud.yellow_text_alpha",
+                "color": [1, 1, 0.1],
+                "text": "Overheat!",
+                "shadow": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "text": {
+          "ignored": "$overheat_text",
+          "type": "label",
+          "text": "#text",
+          "shadow": true,
+          "localize": false,
+          "offset": [0, 2],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "top_middle",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "ammo_text_title",
+              "source_property_name": "(#overheat_value + 0)",
+              "target_property_name": "#overheat_value"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#overheat_value / 10)",
+              "target_property_name": "#decimal"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#overheat_value - #decimal * 10)",
+              "target_property_name": "#fraction"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('§z' + #decimal + '.' + #fraction + '%')",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ],
+    "$state|default": 1,
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "ammo_text_title",
+        "source_property_name": "(#overheat_state = $state)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "overheat_bar": {
+    "type": "panel",
+    "size": ["100%cm", "100%cm"],
+    "offset": [0, 40],
+    "controls": [
+      {
+        "default@hud.overheat_bar_base": {}
+      },
+      {
+        "shooting@hud.overheat_bar_base": {
+          "$offset_anim": "@hud.shaking_anim",
+          "$state": 2
+        }
+      },
+      {
+        "overheat@hud.overheat_bar_base": {
+          "$color_anim": "@hud.overheat_anim",
+          "$overheat_text": true,
+          "$state": 3
+        }
+      },
+      {
+        "cooling@hud.overheat_bar_base": {
+          "$offset_anim": "@hud.shaking_anim",
+          "$color_anim": "@hud.overheat_anim",
+          "$overheat_text": true,
+          "$state": 4
+        }
+      }
+    ]
+  },
+
+  "ammo_counter_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "offset": [-30, -30],
+    "size": ["100%c", "100%cm"],
+    "controls": [
+      {
+        "gun_image": {
+          "type": "image",
+          "size": [48, "100%sm"],
+          "property_bag": {
+            "#color_1": [1, 0.2, 0, 1],
+            "#color_2": [1, 0.2, 0, 1]
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "ammo_text_title",
+              "source_property_name": "#texture_gun",
+              "target_property_name": "#texture"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "ammo_text_title",
+              "source_property_name": "(#ammo_count + 0)",
+              "target_property_name": "#ac"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "ammo_text_title",
+              "source_property_name": "#overheat_state",
+              "target_property_name": "#overheat_state"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('#color_' + (1 * (#overheat_state > 2) + 1 * (#ac = 0)))",
+              "target_property_name": "#color"
+            }
+          ]
+        }
+      },
+      {
+        "divider": {
+          "type": "panel",
+          "size": [10, "100%sm"],
+          "controls": [
+            {
+              "divider_image": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "offset": [0, 0],
+                "size": [1.5, "100%"]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ammo_counts_": {
+          "type": "stack_panel",
+          "size": ["100%cm", "100%c"],
+          "controls": [
+            {
+              "ammo_counts": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": ["100%c", "100%cm"],
+                "controls": [
+                  {
+                    "ammo_count": {
+                      "type": "label",
+                      "text": "#text",
+                      "font_scale_factor": 2,
+                      "property_bag": {
+                        "#color_1": [1, 1, 0.4, 1],
+                        "#color_2": [1, 0.2, 0, 1],
+                        "#color_3": [1, 0.2, 0, 1],
+                        "#color_11": [1, 0.2, 0, 1],
+                        "#color_12": [1, 0.2, 0, 1],
+                        "#color_13": [1, 0.2, 0, 1],
+                        "#pad_0": "§z00",
+                        "#pad_1": "§z0",
+                        "#pad_2": "§z"
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_control_name": "ammo_text_title",
+                          "source_property_name": "#overheat_state",
+                          "target_property_name": "#overheat_state"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_control_name": "ammo_text_title",
+                          "source_property_name": "(#ammo_count + 0)",
+                          "target_property_name": "#ac"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('#color_' + (10 * (#overheat_state > 2) + 1 * (#overheat_state > 0) + 2 * (#ac = 0)))",
+                          "target_property_name": "#color"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((#ac > 9) + (#ac > 99))",
+                          "target_property_name": "#pad"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(('#pad_' + #pad) + #ac)",
+                          "target_property_name": "#text"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "spacer": {
+                      "type": "panel",
+                      "size": [2, 0]
+                    }
+                  },
+                  {
+                    "total_count_": {
+                      "type": "stack_panel",
+                      "size": ["100%cm", "100%c"],
+                      "controls": [
+                        {
+                          "total_count": {
+                            "type": "label",
+                            "size": ["default", 10],
+                            "color": [0.8, 0.8, 0.8],
+                            "text": "#text",
+                            "property_bag": {
+                              "#pad_0": "§z000",
+                              "#pad_1": "§z00",
+                              "#pad_2": "§z0",
+                              "#pad_3": "§z"
+
+                            },
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "ammo_text_title",
+                                "source_property_name": "(#ammo_count_total + 0)",
+                                "target_property_name": "#ac"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "((#ac > 9) + (#ac > 99) + (#ac > 999))",
+                                "target_property_name": "#pad"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(('#pad_' + #pad) + #ac)",
+                                "target_property_name": "#text"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#ac > -1)",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "ammo_type_icon": {
+                            "type": "panel",
+                            "size": [10, 10],
+                            "controls": [
+                              {
+                                "image": {
+                                  "type": "image",
+                                  "size": [14, 14],
+                                  "bindings": [
+                                    {
+                                      "binding_type": "view",
+                                      "source_control_name": "ammo_text_title",
+                                      "source_property_name": "#texture_ammo",
+                                      "target_property_name": "#texture"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "credits": {
+                "type": "label",
+                "font_size": "small",
+                "color": [0.8, 0.8, 0.8],
+                "shadow": true,
+                "text": "REIM, Middy, ya_rifat"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "ammo_text_title",
+        "source_property_name": "(not (#texture_gun = ''))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "ammo_counter_root_panel": {
+    "type": "panel",
+    "controls": [
+      {"overheat_bar@hud.overheat_bar": {}},
+      {"ammo_text_title@hud.ammo_text_title": {}},
+      {"ammo_counter_panel@hud.ammo_counter_panel": {}}
+    ]
+  },
+
+  "ammo_text_title": {
+    "type": "panel",
+    "size": [0, 0],
+    "$update_string": "ammo:",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#preserved_text",
+        "binding_condition": "visibility_changed"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - $update_string) = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#preserved_text - $update_string)",
+        "target_property_name": "#data"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('%.50s' * #data - '\t')",
+        "target_property_name": "#texture_gun"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(('%.100s' * #data - '%.50s' * #data) - '\t')",
+        "target_property_name": "#texture_ammo"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#data - '%.100s' * #data)",
+        "target_property_name": "#counts"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#counts - ':')",
+        "target_property_name": "#ammo_count"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#counts - (':' + #ammo_count + ','))",
+        "target_property_name": "#ammo_count_total"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#counts - (':' + #ammo_count + ',' + #ammo_count_total))",
+        "target_property_name": "#overheat_counts"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((':' + #overheat_counts) - ':,' - ':')",
+        "target_property_name": "#overheat_state"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#overheat_counts - (',' + #overheat_state + ',') - ',' - ':')",
+        "target_property_name": "#overheat_value"
+      }
+    ]
+  },
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {"ammo_counter_root_panel@hud.ammo_counter_root_panel": {}}
+        ]
+      }
+    ]
+  }
+}

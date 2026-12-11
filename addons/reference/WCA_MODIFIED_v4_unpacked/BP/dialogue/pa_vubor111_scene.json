@@ -1,0 +1,56 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_vubor111_vubor_1",
+        "npc_name": "Ukraine ",
+        "text": "выбери фракцию:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "§l§6 Mobik",
+            "commands": [
+              "dialogue open @p[r=4] @p[r=4] pa_mobikukr_mobikukr",
+              "tag @p[r=4] add ykr",
+              "tag @p[r=4] remove rf"
+            ]
+          },
+          {
+            "name": "§l§6 8 ОП ССО",
+            "commands": [
+              "dialogue open @p[r=4,tag=ssoy] @p[r=4,tag=ssoy] sso_scene",
+              "tag @p[r=4] add ykr",
+              "tag @p[r=4] remove rf"
+            ]
+          },
+          {
+            "name": "§l§6 США",
+            "commands": [
+              "dialogue open @p[r=4,tag=usa] @p[r=4,tag=usa] usa_scene",
+              "tag @p[r=4] add ykr",
+              "tag @p[r=4] remove rf"
+            ]
+          },
+          {
+            "name": "§l§6 Azov",
+            "commands": [
+              "dialogue open @p[r=4,tag=azov] @p[r=4,tag=azov] pa_azov_azov",
+              "tag @p[r=4] add ykr",
+              "tag @p[r=4] remove rf"
+            ]
+          },
+          {
+            "name": "§l§6 3 ОШБр",
+            "commands": [
+              "dialogue open @p[r=4,tag=ohb] @p[r=4,tag=ohb] ohb_scene",
+              "tag @p[r=4] add ykr",
+              "tag @p[r=4] remove rf"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

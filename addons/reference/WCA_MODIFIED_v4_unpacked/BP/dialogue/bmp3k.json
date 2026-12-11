@@ -1,0 +1,55 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "bmp3k_start",
+            "npc_name": "BMP-3",
+            "text": "Гойда, брат!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:bmp3k,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:bmp3k_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Десант",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:bmp3k_kapsula,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]",
+                     "/effect @s[type=player,r=2] invisibility 0 0 true"
+                  ]
+               },
+               {
+                  "name": "Окраска обычная",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0"
+                  ]
+               },
+               {
+                  "name": "Окраска ВСУ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1"
+                  ]
+               },
+               {
+                  "name": "дальше",
+                  "commands": [
+                     "dialogue open @p[r=4] @p[r=4] bmp3k1_start",
+                     "/effect @e[type=addon:bre,r=5] health_boost 9999 50 true"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

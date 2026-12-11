@@ -162,7 +162,11 @@ export class LootCrateManager {
   if (!this.setOpened(block, true)) return true;
   this.states.set(coordinateKey, next);
   try { world.setDynamicProperty(propertyKey, JSON.stringify(next)); } catch {}
-  RewardManager.grantBundle(player, this.bundle(tier), `crate:${coordinateKey}:${readyAt}`, `loot_crate:${tier}`);
+  const bundle = this.bundle(tier);
+  if (block.dimension.id === "apoc_extract:city" && bundle.coins > 0) {
+   bundle.coins = Math.floor(bundle.coins * 0.5);
+  }
+  RewardManager.grantBundle(player, bundle, `crate:${coordinateKey}:${readyAt}`, `loot_crate:${tier}`);
   DailyQuestManager.onLootCrateOpened(player, tier);
   HopePostManager.record(player, "crates", 1);
   return true;

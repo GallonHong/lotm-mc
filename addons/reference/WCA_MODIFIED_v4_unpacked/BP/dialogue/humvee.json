@@ -1,0 +1,26 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "humvee_start",
+            "npc_name": "HUMVEE",
+            "text": "",
+            "buttons": [
+               {
+                  "name": "Driver",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:humvee,r=5,c=1]"
+                  ]
+               },
+               {
+                  "name": "Passenger",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:humvee_pass,r=5,c=1]"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

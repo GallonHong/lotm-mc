@@ -1,0 +1,47 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "sparta1_scene",
+        "npc_name": "Спарта",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Специалист ПВО",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_mordor_tac_urukhai",
+              "give @p ru:f_emr_atacs",
+              "give @p ru:b_gamma",
+              "give @p ru:h_6b47_lenta",
+              "give @p addon:ak74m",
+              "give @p addon:ugla 3",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Лидер",
+            "commands": [
+              "clear @p[tag=l]",
+              "give @p[tag=l] addon:l6b45_in_a_tacs_fg_camouflage",
+              "give @p[tag=l] ru:f_softshell_olive_atacs",
+              "give @p[tag=l] addon:backpack_atacs",
+              "give @p[tag=l] addo:a_helmet_6b47_in_a_tacs_fg_camouflage",
+              "give @p[tag=l] addon:asvalm",
+              "give @p[tag=l] addon:asval_mag 9",
+              "give @p[tag=l] addon:rgd5 4",
+              "give @p[tag=l] addon:ai2 4",
+              "give @p[tag=l] ua:white_5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "jep_start",
+            "npc_name": "JEP",
+            "text": "",
+            "buttons": [
+               {
+                  "name": "Driver",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:jep,r=5,c=1]"
+                  ]
+               },
+               {
+                  "name": "Passenger",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:jep_pass,r=5,c=1]"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

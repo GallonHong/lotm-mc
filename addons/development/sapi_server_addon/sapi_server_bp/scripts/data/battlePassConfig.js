@@ -26,7 +26,7 @@ export const BATTLE_PASS_CONFIG = {
     },
     {
       id: "test_gun:blueprint_mgl",
-      name: "MGL 榴弹发射器蓝图",
+      name: "M32 MGL 榴弹发射器蓝图",
       icon: "textures/items/blueprint_liegui",
       desc: "高爆连发榴弹发射器蓝图",
     },
@@ -316,7 +316,7 @@ export const BATTLE_PASS_LEVELS = (() => {
       };
     } else if (lv === 40) {
       reward = {
-        name: "终极武器蓝图二选一 (特斯拉 / MGL)",
+        name: "终极武器蓝图二选一 (特斯拉 / M32 MGL)",
         icon: "textures/items/arc_emitter",
         currency: 15000,
         finalBlueprintChoice: true,

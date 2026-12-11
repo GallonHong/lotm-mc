@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:bmp3",
+      "materials": {
+        "flash": "flash",
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/ussr/bmp3"
+      },
+      "geometry": {
+        "default": "geometry.bmp3"
+      },
+      "animations": {
+        "fire_2a72": "controller.animation.fire_bmp3_2a72",
+        "fire_2a70": "controller.animation.fire_bmp3_2a70",
+     "2a72_fire": "animation.2a72_fire",
+     "2a70_fire": "animation.2a70_fire",
+         "move": "animation.bmp3_move",
+         "dviglo": "animation.bmp3_dviglo",
+        "look_at_target": "animation.common.look_at_target_tunk",
+        "babah": "animation.bmp2d_babah"
+      },
+      "scripts": {
+       "animate": [
+        {"dviglo": "q.has_rider"},
+        "fire_2a72",
+        "fire_2a70",
+        {"move": "query.modified_move_speed"},
+         "look_at_target",
+          {"dim": "q.has_rider"},
+        {"babah": "!q.is_alive"}
+      ]
+      },
+      "render_controllers": [
+        {"controller.render.btr80": "q.is_alive"}
+      ],
+      "spawn_egg": {
+         "texture": "spawn_btr80",
+        "texture_index": 0
+      },
+	  
+	  "sound_effects": {
+      "btr80dviglo": "addon.bmp3_dviglo"
+	  },
+	  
+      "particle_effects": {
+      "dim": "addon:dviglo_dim",
+      "babah": "addon:babah"
+      }
+    }
+  }
+}

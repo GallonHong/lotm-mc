@@ -1,0 +1,399 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.native.gm6lynx.arms": {
+      "geometry": "Geometry.tg3d_native_gm6lynx_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [{"*": true}, {"gm6lynxlarm": "v.tg3d_free_offhand"}]
+    },
+    "controller.render.tg3d.native.gm6lynx.weapon": {
+      "geometry": "Geometry.tg3d_native_gm6lynx_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "sc2_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_gm6lynx"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "gm6lynxtp": false
+        },
+        {
+          "sc": false
+        },
+        {
+          "sc_ret": false
+        },
+        {
+          "sc1": false
+        },
+        {
+          "tpsc1": false
+        },
+        {
+          "sc1_ret": false
+        },
+        {
+          "sc2": true
+        },
+        {
+          "tpsc2": false
+        },
+        {
+          "sc3": false
+        },
+        {
+          "tpsc3": false
+        },
+        {
+          "sc3_core": false
+        },
+        {
+          "sc4": false
+        },
+        {
+          "tpsc4": false
+        },
+        {
+          "sc4_ret": false
+        },
+        {
+          "sc5": false
+        },
+        {
+          "tpsc5": false
+        },
+        {
+          "sc5_ret": false
+        },
+        {
+          "sc6": false
+        },
+        {
+          "tpsc6": false
+        },
+        {
+          "sc6_core": false
+        },
+        {
+          "sc7": false
+        },
+        {
+          "tpsc7": false
+        },
+        {
+          "sc7_core": false
+        },
+        {
+          "sc8": false
+        },
+        {
+          "tpsc8": false
+        },
+        {
+          "sc8_ret": false
+        },
+        {
+          "sc9": false
+        },
+        {
+          "tpsc9": false
+        },
+        {
+          "sc9_ret": false
+        },
+        {
+          "sc10": false
+        },
+        {
+          "tpsc10": false
+        },
+        {
+          "sc10_ret": false
+        },
+        {
+          "sc11": false
+        },
+        {
+          "tpsc11": false
+        },
+        {
+          "sc11_ret": false
+        },
+        {
+          "sc12": false
+        },
+        {
+          "tpsc12": false
+        },
+        {
+          "sc12_ret": false
+        },
+        {
+          "ug1": false
+        },
+        {
+          "tpug1": false
+        },
+        {
+          "ug2": false
+        },
+        {
+          "tpug2": false
+        },
+        {
+          "ug3": false
+        },
+        {
+          "tpug3": false
+        },
+        {
+          "ug4": false
+        },
+        {
+          "tpug4": false
+        },
+        {
+          "ug5": false
+        },
+        {
+          "tpug5": false
+        },
+        {
+          "sc_core": false
+        },
+        {
+          "sc1_core": false
+        },
+        {
+          "sc4_core": false
+        },
+        {
+          "sc5_core": false
+        },
+        {
+          "sc8_core": false
+        },
+        {
+          "sc9_core": false
+        },
+        {
+          "sc10_core": false
+        },
+        {
+          "sc11_core": false
+        },
+        {
+          "sc12_core": false
+        },
+        {
+          "sc2_ret": "v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": false
+        },
+        {
+          "sc6_ret": false
+        },
+        {
+          "sc7_ret": false
+        },
+        {
+          "sc13": false
+        },
+        {
+          "sc13_core": false
+        },
+        {
+          "tpsc13": false
+        },
+        {
+          "sc13_ret": false
+        },
+        {
+          "sc14": false
+        },
+        {
+          "sc14_core": false
+        },
+        {
+          "tpsc14": false
+        },
+        {
+          "sc14_ret": false
+        },
+        {
+          "sc15": false
+        },
+        {
+          "sc15_core": false
+        },
+        {
+          "tpsc15": false
+        },
+        {
+          "sc15_ret": false
+        },
+        {
+          "sc16": false
+        },
+        {
+          "sc16_core": false
+        },
+        {
+          "tpsc16": false
+        },
+        {
+          "sc16_ret": false
+        },
+        {
+          "sc17": false
+        },
+        {
+          "sc17_core": false
+        },
+        {
+          "tpsc17": false
+        },
+        {
+          "sc17_ret": false
+        },
+        {
+          "sc18": false
+        },
+        {
+          "sc18_core": false
+        },
+        {
+          "tpsc18": false
+        },
+        {
+          "sc18_ret": false
+        },
+        {
+          "sc19": false
+        },
+        {
+          "sc19_core": false
+        },
+        {
+          "tpsc19": false
+        },
+        {
+          "sc19_ret": false
+        },
+        {
+          "sc20": false
+        },
+        {
+          "sc20_core": false
+        },
+        {
+          "tpsc20": false
+        },
+        {
+          "sc20_ret": false
+        },
+        {
+          "mz1": false
+        },
+        {
+          "tpmz1": false
+        },
+        {
+          "sc_shell": false
+        },
+        {
+          "sc3_shell": false
+        },
+        {
+          "sc6_shell": false
+        },
+        {
+          "sc7_shell": false
+        },
+        {
+          "sc13_shell": false
+        },
+        {
+          "sc14_shell": false
+        },
+        {
+          "sc15_shell": false
+        },
+        {
+          "sc16_shell": false
+        },
+        {
+          "sc17_shell": false
+        },
+        {
+          "sc18_shell": false
+        },
+        {
+          "sc19_shell": false
+        },
+        {
+          "sc20_shell": false
+        },
+        {
+          "sc21": false
+        },
+        {
+          "sc21_gun": false
+        },
+        {
+          "tpsc21": false
+        },
+        {
+          "tpsc21_gun": false
+        },
+        {
+          "sc22": false
+        },
+        {
+          "sc22_sight": false
+        },
+        {
+          "sc22_bone10": false
+        },
+        {
+          "tpsc22": false
+        },
+        {
+          "tpsc22_sight": false
+        },
+        {
+          "tpsc22_bone10": false
+        },
+        {
+          "sc23": false
+        },
+        {
+          "sc23_zoom": false
+        },
+        {
+          "tpsc23": false
+        },
+        {
+          "tpsc23_zoom": false
+        }
+      ]
+    }
+  }
+}

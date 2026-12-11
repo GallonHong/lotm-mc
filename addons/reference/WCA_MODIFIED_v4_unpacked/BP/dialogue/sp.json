@@ -1,0 +1,100 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "sparta_scene",
+        "npc_name": "Спарта",
+        "text": "",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p addon:l6b45_in_a_tacs_fg_camouflage",
+              "give @p ru:f_softshell_olive_atacs",
+              "give @p addon:backpack_atacs",
+              "give @p addo:a_helmet_6b47_in_a_tacs_fg_camouflage",
+              "give @p addon:ak74m_zenit",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Разведчик",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_nazgul",
+              "give @p ru:f_atacs_gorka",
+              "give @p addon:backpack_atacs",
+              "give @p addon:somov_atacs",
+              "give @p addon:ak74m_zenit_hexagon",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Гранатамётчик",
+            "commands": [
+              "clear @p",
+              "give @p addon:l6b45_in_a_tacs_fg_camouflage",
+              "give @p ru:f_atacs",
+              "give @p addon:rpg_sumka",
+              "give @p addo:a_helmet_6b47_in_a_tacs_fg_camouflage",
+              "give @p addon:ak74m_zenit",
+              "give @p addon:rpoa 2",
+              "give @p addon:rpg7",
+              "give @p addon:pg7vl_item 4",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Пулемётчик",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_6b45_smersh_vkpo",
+              "give @p ru:f_emr_atacs",
+              "give @p ru:b_ranec_vkpo",
+              "give @p ru:h_6b47_vkpo",
+              "give @p addon:pkp_zenit",
+              "give @p addon:pkm_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Снайпер",
+            "commands": [
+              "clear @p",
+              "give @p item:camouflage_forest",
+              "give @p ru:f_atacs",
+              "give @p addon:backpack_atacs",
+              "give @p addon:somov_atacs",
+              "give @p addon:svds",
+              "give @p addon:svd_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "дальше",
+            "commands": [
+              "dialogue open @p @p sparta1_scene"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.saint.vent_fire": {
+      "geometry": "Geometry.saint_vent_fire",
+      "materials": [
+        {
+          "*": "Material.saint_vent_fire"
+        }
+      ],
+      "textures": [
+        "Texture.saint_vent_fire"
+      ],
+      "uv_anim": {
+        "scale": [
+          1,
+          0.125
+        ],
+        "offset": [
+          0,
+          "math.clamp(math.floor(v.saint_fire_age * 50),0,7) / 8"
+        ]
+      }
+    }
+  }
+}

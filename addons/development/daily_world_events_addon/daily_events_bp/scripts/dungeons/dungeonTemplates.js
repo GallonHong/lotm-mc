@@ -44,10 +44,10 @@ export const DUNGEON_TEMPLATES = Object.freeze({
    ] },
    { type: "checkpoint", name: "前往废弃工坊", checkpoint: "workbench", hint: "沿 RandS 街道前往工坊，寻找验证过的普通枪械蓝图。" },
    { type: "briefing", name: "蓝图与普通枪械", durationTicks: 120, loadout: [
-    { id: "test_gun:ak74u", amount: 1, name: "§f教学用 AK74U [普通]§r" }, { id: "test_gun:ammo_rifle", amount: 64, name: "§7教学步枪弹§r" }
+    { id: "test_gun:ak74u", amount: 1, name: "§f教学用 AK-74 [普通]§r" }, { id: "test_gun:ammo_rifle", amount: 64, name: "§7教学步枪弹§r" }
    ], messages: [
-    "§b林岚：§f‘这是普通品质 AK74U，只用于教学。电脑版右键、手机版长按使用键射击。’",
-    "§7品质主要影响耐久、操控和特殊能力；弹药不通用，AK74U 使用步枪弹。蓝图是正式合成枪械的前提。"
+    "§b林岚：§f‘这是普通品质 AK-74，只用于教学。电脑版右键、手机版长按使用键射击。’",
+    "§7品质主要影响耐久、操控和特殊能力；弹药不通用，AK-74 使用步枪弹。蓝图是正式合成枪械的前提。"
    ] },
    { type: "eliminate", name: "第一次射击", groups: [{ mobKey: "basic", count: 3, spawnPoint: "road" }] },
    { type: "checkpoint", name: "检查公路补给", checkpoint: "crate", hint: "前往公路刷怪笼（补给点）位置。" },
@@ -99,7 +99,7 @@ export const DUNGEON_TEMPLATES = Object.freeze({
     { atTicks: 120, groups: [{ mobKey: "runner", count: 3, spawnPoint: "east" }] },
     { atTicks: 240, groups: [{ mobKey: "basic", count: 5, spawnPoint: "west" }, { mobKey: "spitter", count: 1, spawnPoint: "south" }] }
    ] },
-   { type: "defend", name: "最后尸潮", durationTicks: 480, defensePoint: "defense_center", defenseLeashRadius: 28, waves: [
+   { type: "defend", name: "最后尸潮", barricade: { x: 72, y: 1, z: 74 }, durationTicks: 480, defensePoint: "defense_center", defenseLeashRadius: 28, waves: [
     { atTicks: 0, groups: [{ mobKey: "basic", count: 6, spawnPoint: "south" }, { mobKey: "runner", count: 2, spawnPoint: "east" }] },
     { atTicks: 180, groups: [{ mobKey: "charger", count: 1, spawnPoint: "north" }, { mobKey: "spitter", count: 2, spawnPoint: "west" }] },
     { atTicks: 320, groups: [{ mobKey: "heavy", count: 1, spawnPoint: "boss" }] }
@@ -141,7 +141,8 @@ export const DUNGEON_TEMPLATES = Object.freeze({
     { routeIndex: 0, groups: [{ mobKey: "basic", count: 7, spawnPoint: "market" }, { mobKey: "runner", count: 3, spawnPoint: "ambush" }] },
     { routeIndex: 1, groups: [{ mobKey: "basic", count: 8, spawnPoint: "ambush" }, { mobKey: "spitter", count: 2, spawnPoint: "market" }, { mobKey: "hunter", count: 1, spawnPoint: "ambush" }] }
    ] },
-   { type: "eliminate", name: "掠夺者阻击", groups: [{ mobKey: "raider", count: 3, spawnPoint: "ambush" }, { mobKey: "spitter", count: 1, spawnPoint: "market" }] },
+   { type: "eliminate", name: "清除尾随感染者", groups: [{ mobKey: "spitter", count: 1, spawnPoint: "market" }] },
+   { type: "eliminate", name: "帝国巡逻队阻击", groups: [{ mobKey: "imperial_soldier", count: 3, spawnPoint: "ambush" }] },
    { type: "disaster", name: "黑雨雷暴", disasterId: "lightning", difficulty: 3, durationTicks: 420, messages: ["§d气象台：§f‘强雷暴覆盖撤离道路。利用建筑和车辆残骸掩护，等待最强放电过去。’"] },
    { type: "route", name: "穿越黑雨街口", route: ["route_3", "evac"], escortEntity: "daily:survivor", reuseEscort: true, hint: "继续护送医生到直升机信标。", routeWaves: [
     { routeIndex: 0, groups: [{ mobKey: "basic", count: 9, spawnPoint: "storm" }, { mobKey: "runner", count: 4, spawnPoint: "ambush" }] },
@@ -154,9 +155,9 @@ export const DUNGEON_TEMPLATES = Object.freeze({
 
  convoy_escort: {
   ...rules,
-  id: "convoy_escort", name: "断桥公路·车队护送", category: "escort",
+  id: "convoy_escort", name: "断桥公路·车队护送", category: "escort", requireApocalypseMobs: true,
   difficulty: "进阶", armorMax: 20, recommendedPlayers: "2–4 人",
-  description: "驾驶或跟随补给车穿越加油站、仓库与废弃住宅，清除路障并在终点完成防守。",
+  description: "驾驶或跟随补给车穿越加油站、仓库与废弃住宅，突破帝国士兵的路障，在终点守住卸货区。",
   structureSize: { x: 124, y: 28, z: 116 },
   arenaBounds: { min: { x: -2, y: -4, z: -2 }, max: { x: 126, y: 34, z: 118 } },
   platform: { min: { x: -1, z: -1 }, max: { x: 124, z: 116 }, block: "minecraft:stone" },
@@ -176,20 +177,21 @@ export const DUNGEON_TEMPLATES = Object.freeze({
    cp("route_3", "维修车库", 43, 59, 6), cp("route_4", "工业区入口", 43, 75, 6), cp("route_5", "车队终点", 43, 91, 7)
   ],
   stages: [
-   { type: "briefing", name: "补给车发车", durationTicks: 80, messages: ["§b车队长：§f‘这批药品必须送到工业区。驾驶卡车或紧跟车辆，别让公路上的东西拖住我们。’"] },
+   { type: "briefing", name: "补给车发车", durationTicks: 80, messages: ["§b车队长：§f‘这批药品必须送到工业区。驾驶卡车或紧跟车辆，帝国士兵封了路，别让他们截停车队。’"] },
    { type: "route", name: "穿过加油站", route: ["route_1", "route_2"], vehicleId: "ab_ve:truck", vehicleSpawnPoint: "start", hint: "乘坐或跟随补给卡车通过前两个道路节点。", routeWaves: [
-    { routeIndex: 0, groups: [{ mobKey: "basic", count: 7, spawnPoint: "roadblock" }, { mobKey: "runner", count: 3, spawnPoint: "flank" }] },
-    { routeIndex: 1, groups: [{ mobKey: "basic", count: 8, spawnPoint: "flank" }, { mobKey: "runner", count: 4, spawnPoint: "roadblock" }, { mobKey: "spitter", count: 1, spawnPoint: "roadblock" }] }
+    { routeIndex: 0, groups: [{ mobKey: "imperial_soldier", count: 2, spawnPoint: "roadblock" }, { mobKey: "imperial_soldier", count: 1, spawnPoint: "flank" }] },
+    { routeIndex: 1, groups: [{ mobKey: "imperial_soldier", count: 2, spawnPoint: "flank" }, { mobKey: "imperial_soldier", count: 2, spawnPoint: "roadblock" }] }
    ] },
-   { type: "eliminate", name: "清除武装路障", groups: [{ mobKey: "raider", count: 3, spawnPoint: "roadblock" }, { mobKey: "basic", count: 3, spawnPoint: "flank" }] },
+   { type: "eliminate", name: "肃清路障侧翼", groups: [{ mobKey: "imperial_soldier", count: 2, spawnPoint: "flank" }] },
+   { type: "eliminate", name: "清除帝国路障", groups: [{ mobKey: "imperial_soldier", count: 2, spawnPoint: "roadblock" }] },
    { type: "route", name: "通过维修区", route: ["route_3", "route_4"], reuseVehicle: true, hint: "保护车辆继续通过车库和工业区入口。", routeWaves: [
-    { routeIndex: 0, groups: [{ mobKey: "basic", count: 8, spawnPoint: "garage" }, { mobKey: "runner", count: 4, spawnPoint: "flank" }] },
-    { routeIndex: 1, groups: [{ mobKey: "basic", count: 10, spawnPoint: "factory" }, { mobKey: "runner", count: 4, spawnPoint: "flank" }, { mobKey: "charger", count: 1, spawnPoint: "factory" }] }
+    { routeIndex: 0, groups: [{ mobKey: "imperial_soldier", count: 2, spawnPoint: "garage" }, { mobKey: "imperial_soldier", count: 1, spawnPoint: "flank" }] },
+    { routeIndex: 1, groups: [{ mobKey: "imperial_soldier", count: 3, spawnPoint: "factory" }, { mobKey: "imperial_soldier", count: 1, spawnPoint: "flank" }] }
    ] },
    { type: "defend", name: "终点卸货", durationTicks: 480, defensePoint: "defense_center", defenseLeashRadius: 26, waves: [
-    { atTicks: 0, groups: [{ mobKey: "basic", count: 5, spawnPoint: "defense_north" }] },
-    { atTicks: 160, groups: [{ mobKey: "runner", count: 3, spawnPoint: "defense_west" }, { mobKey: "spitter", count: 1, spawnPoint: "defense_east" }] },
-    { atTicks: 320, groups: [{ mobKey: "heavy", count: 1, spawnPoint: "defense_south" }, { mobKey: "raider", count: 2, spawnPoint: "defense_north" }] }
+    { atTicks: 0, groups: [{ mobKey: "imperial_soldier", count: 2, spawnPoint: "defense_north" }] },
+    { atTicks: 160, groups: [{ mobKey: "imperial_soldier", count: 1, spawnPoint: "defense_west" }, { mobKey: "imperial_soldier", count: 1, spawnPoint: "defense_east" }] },
+    { atTicks: 320, groups: [{ mobKey: "imperial_soldier", count: 1, spawnPoint: "defense_south" }, { mobKey: "imperial_soldier", count: 2, spawnPoint: "defense_north" }] }
    ] },
    { type: "checkpoint", name: "确认交付", checkpoint: "route_5", hint: "到车队终点完成药品交付。" }
   ],
@@ -218,13 +220,13 @@ export const DUNGEON_TEMPLATES = Object.freeze({
   stages: [
    { type: "eliminate", name: "清理 A 楼感染诊所", groups: [{ mobKey: "basic", count: 4, spawnPoint: "clinic_waiting" }, { mobKey: "runner", count: 2, spawnPoint: "clinic_ward" }] },
    { type: "checkpoint", name: "从诊所撤离", checkpoint: "clinic_gate", hint: "离开 A 楼，到诊所外集合点打卡。" },
-   { type: "eliminate", name: "街道阻击", groups: [{ mobKey: "basic", count: 5, spawnPoint: "street_left" }, { mobKey: "runner", count: 2, spawnPoint: "street_right" }, { mobKey: "raider", count: 1, spawnPoint: "street_right" }] },
+   { type: "eliminate", name: "街道阻击", groups: [{ mobKey: "basic", count: 5, spawnPoint: "street_left" }, { mobKey: "runner", count: 2, spawnPoint: "street_right" }, { mobKey: "hunter", count: 1, spawnPoint: "street_right" }] },
    { type: "checkpoint", name: "转移至 B 楼", checkpoint: "police_gate", hint: "沿道路前进，到警察局入口打卡。" },
-   { type: "eliminate", name: "肃清 B 楼警察局", groups: [{ mobKey: "basic", count: 4, spawnPoint: "police_lobby" }, { mobKey: "spitter", count: 2, spawnPoint: "police_side" }, { mobKey: "raider", count: 2, spawnPoint: "police_lobby" }] },
+   { type: "eliminate", name: "肃清 B 楼警察局", groups: [{ mobKey: "basic", count: 4, spawnPoint: "police_lobby" }, { mobKey: "spitter", count: 2, spawnPoint: "police_side" }, { mobKey: "runner", count: 2, spawnPoint: "police_lobby" }] },
    { type: "checkpoint", name: "穿越第二街区", checkpoint: "market_gate", hint: "继续前往废弃市场入口。" },
    { type: "eliminate", name: "市场感染巢穴", groups: [{ mobKey: "basic", count: 5, spawnPoint: "market_floor" }, { mobKey: "runner", count: 2, spawnPoint: "market_back" }, { mobKey: "mutant", count: 2, spawnPoint: "market_back" }] },
    { type: "checkpoint", name: "抵达最终封锁线", checkpoint: "garage_gate", hint: "离开市场，到维修车库集合。" },
-   { type: "eliminate", name: "车库最终清剿", groups: [{ mobKey: "heavy", count: 1, spawnPoint: "garage_center" }, { mobKey: "mutant", count: 2, spawnPoint: "garage_flank" }, { mobKey: "raider", count: 2, spawnPoint: "garage_center" }] }
+   { type: "eliminate", name: "车库最终清剿", groups: [{ mobKey: "heavy", count: 1, spawnPoint: "garage_center" }, { mobKey: "mutant", count: 2, spawnPoint: "garage_flank" }, { mobKey: "runner", count: 2, spawnPoint: "garage_center" }] }
   ],
   rewardId: "dungeon_abandoned_clinic", rewardTier: "normal", minimumContribution: 10
  },
@@ -286,7 +288,7 @@ export const DUNGEON_TEMPLATES = Object.freeze({
    { type: "checkpoint", name: "确认追猎路线", checkpoint: "track", hint: "在主路中央检查染血蹄印。" },
    { type: "boss", name: "赤角猎杀者", groups: [{ bossKey: "goatman", count: 1, spawnPoint: "goat_ring" }, { mobKey: "hunter", count: 3, spawnPoint: "hunt" }] },
    { type: "checkpoint", name: "开启炼钢厂闸门", checkpoint: "factory_gate", hint: "进入炼钢厂，切断异常能源核心。" },
-   { type: "boss", name: "失控钢铁巨像", groups: [{ bossKey: "mutant_iron_golem", count: 1, spawnPoint: "forge" }, { mobKey: "raider", count: 3, spawnPoint: "warehouse" }] }
+   { type: "boss", name: "失控钢铁巨像", groups: [{ bossKey: "mutant_iron_golem", count: 1, spawnPoint: "forge" }, { mobKey: "runner", count: 3, spawnPoint: "warehouse" }] }
   ],
   rewardId: "dungeon_redhorn_industrial", rewardTier: "nightmare", minimumContribution: 18, timeoutTicks: 36000
  },
@@ -377,7 +379,8 @@ export const DUNGEON_TEMPLATES = Object.freeze({
   checkpoints: [cp("lab", "黑箱实验室", 43, 44, 7), cp("reactor", "异常反应堆", 68, 68, 7), cp("nest", "母体培养舱", 43, 95, 8)],
   stages: [
    { type: "briefing", name: "终极样本失控", durationTicks: 110, messages: ["§5研究主管：§f‘实验场封锁协议已失效。空间读数不稳定；如果母体完成孵化，整个城区都会被感染。’"] },
-   { type: "eliminate", name: "突破安保隔离", groups: [{ mobKey: "mutant", count: 5, spawnPoint: "intake" }, { mobKey: "raider", count: 4, spawnPoint: "breach" }] },
+   { type: "eliminate", name: "突破帝国安保", groups: [{ mobKey: "imperial_soldier", count: 4, spawnPoint: "breach" }] },
+   { type: "eliminate", name: "清理失控样本", groups: [{ mobKey: "mutant", count: 5, spawnPoint: "intake" }] },
    { type: "checkpoint", name: "进入黑箱实验室", checkpoint: "lab", hint: "穿过隔离门，进入异常样本区。" },
    { type: "boss", name: "空间撕裂者", groups: [{ bossKey: "mutant_enderman", count: 1, spawnPoint: "rift" }, { mobKey: "hunter", count: 3, spawnPoint: "breach" }] },
    { type: "checkpoint", name: "过载反应堆", checkpoint: "reactor", hint: "在母体苏醒前过载异常反应堆。" },

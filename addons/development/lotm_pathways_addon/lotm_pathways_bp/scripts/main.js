@@ -2,10 +2,19 @@ import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { Utils } from "./utils.js";
 import { LotmManager } from "./modules/lotm.js";
+import { LotmHud } from "./modules/lotm_hud.js";
 import { Integration } from "./modules/integration.js";
 
+const VERSION = "1.4.10";
+const MENU_ITEMS = new Set(["minecraft:compass", "lotm:codex"]);
+
 function initLotm() {
-  console.warn("[LOTM Pathways] Initializing v1.4.0...");
+  console.warn(`[LOTM Pathways] Initializing v${VERSION}...`);
+  // 技能条操作桥：避免 lotm_hud.js 与 LotmManager 循环依赖
+  LotmHud.setBridge({
+    castSkill: (player, slot) => LotmManager.castHudSkill(player, slot),
+  });
+  LotmHud.init();
   LotmManager.init();
   Integration.startLotmHeartbeat();
   console.warn("[LOTM Pathways] Pathways, artifacts and integration bridge initialized.");
@@ -17,14 +26,19 @@ world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
   if (!Utils.isValid(player)) return;
   LotmManager.applyHealthProfile(player);
   if (initialSpawn && !Integration.isServerAvailable()) {
-    Utils.tell(player, "§5LOTM Pathways 已启用。手持罗盘右键或使用 /scriptevent lotm:open 打开非凡秘典。");
+    Utils.tell(player, "§5LOTM Pathways 已启用。手持罗盘或非凡秘典右键打开超凡菜单；快捷栏第 8/9 格留空即为技能键（屏幕右侧按钮），点按即可施法。");
     if (Utils.countItem(player, "minecraft:compass") === 0) Utils.giveItem(player, "minecraft:compass", 1, "§r§l§5非凡秘典导航", ["§7右键查看当前途径与能力"]);
+    if (Utils.countItem(player, "lotm:codex") === 0) Utils.giveItem(player, "lotm:codex", 1, "§r§l§5非凡秘典", ["§7右键打开超凡体系菜单"]);
   }
+});
+
+world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  LotmHud.onLeave(playerId);
 });
 
 world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
   if (!Utils.isValid(player) || !itemStack) return;
-  if (itemStack.typeId === "minecraft:compass") {
+  if (MENU_ITEMS.has(itemStack.typeId)) {
     if (!Integration.isServerAvailable()) system.run(() => LotmManager.openAbilityMenu(player));
     return;
   }
@@ -34,7 +48,7 @@ world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
 function handleInteract(event) {
   const { player, itemStack } = event;
   if (!Utils.isValid(player)) return;
-  if (itemStack?.typeId === "minecraft:compass" && !Integration.isServerAvailable()) {
+  if (itemStack && MENU_ITEMS.has(itemStack.typeId) && !Integration.isServerAvailable()) {
     event.cancel = true;
     system.run(() => LotmManager.openAbilityMenu(player));
     return;

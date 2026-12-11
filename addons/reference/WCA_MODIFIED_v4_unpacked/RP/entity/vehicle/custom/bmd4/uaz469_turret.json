@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:bmd4_turret",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/bmd4",
+        "ykr": "textures/entity/vehicle/bmd4"
+      },
+      "animations": {
+        "uaz469": "controller.animation.m1151_m2hb_turret",
+        "engine": "animation.mw_engine",
+        "engine_root": "controller.animation.tank_engine",
+        "reload": "animation.m1151_m2hb_reload"
+      },
+      "scripts": {
+        "animate": [
+        "turn",
+        "engine_root",
+        "uaz469"
+        ]
+      },
+      "geometry": {
+        "default": "geometry.bmd4_b",
+        "m2hb": "geometry.pustota"
+      },
+      "render_controllers": [
+        { "controller.render.perekras": "q.mark_variant != 2" }
+      ],
+			"sound_effects": {
+				"turret": "pnt.turret_turn"
+      },
+      "particle_effects": {
+        "gazi_30mm": "addon:gazi_30mm",
+        "rpg7flash2": "addon:rpg7flash2"
+      }
+    }
+  }
+}

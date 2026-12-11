@@ -1,0 +1,40 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "[TACZ] XRGUI GUN",
+		"description": "addon by project unity studio",
+		"uuid": "f7269d69-f8a5-4dad-9da1-4be328c1eb8d",
+		"version": [1, 0, 0],
+		"min_engine_version": [1, 21, 80]
+	},
+	"metadata": {
+		"authors": ["REIM, Middy, Ya_rifat"],
+		"generated_with": { "blockbench_block_wizard": ["1.5.2"] }
+	},
+	"modules": [{
+		"description": "Timeless and Classics Zero by REIM Team",
+		"type": "script",
+		"uuid": "cdfdf21e-651a-491d-8480-8991f63193a8",
+		"entry": "scripts/main.js",
+		"language": "javascript",
+		"version": [1, 0, 0]
+	}],
+	"dependencies": [
+		{
+			"uuid": "a506484b-e1a7-4f14-974b-d5a7f3df7db2",
+			"version": [1, 0, 0]
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "beta"
+		},
+		{
+			"module_name": "@minecraft/server-admin",
+			"version": "beta"
+		},
+		{
+			"module_name": "@minecraft/server-ui",
+			"version": "beta"
+		}
+	]
+}

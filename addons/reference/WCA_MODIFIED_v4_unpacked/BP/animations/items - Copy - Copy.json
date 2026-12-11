@@ -1,0 +1,74 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.ai21use": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 4.8333311,
+            "timeline": {
+                    "0.0": [ "/camerashake add @s 0.01 4.3583 rotational" ],
+                  "4.83333": "/clear @s addon:ai2 0 1",
+                "4.833331": [ "/effect @s regeneration 45 2 true" ]
+            }
+        },
+        "animation.ifak1use": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 4.8333311,
+            "timeline": {
+                    "0.0": [ "/camerashake add @s 0.01 4.3583 rotational" ],
+                  "4.83333": "/clear @s addon:ifak 0 1",
+                "4.833331": [ "/effect @s regeneration 45 2 true" ]
+            }
+        },
+        "animation.tm57": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:tm57", "/clear @s addon:tm57 0 1" ]
+            }
+        },
+        "animation.claymore11": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:claymore ^ ^ ^1", "/clear @s addon:claymore 0 1" ]
+            }
+        },
+        "animation.spawn_bmp11": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:min_turret ~ ~ ~", "/clear @s addon:spawn_2c12 0 1" ]
+            }
+        },
+        "animation.spawn_s1pg": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:spg ~ ~ ~", "/clear @s addon:spawn_spg 0 1" ]
+            }
+        },
+        "animation.spawn_mk119": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:mk19_turret ~ ~ ~", "/clear @s addon:spawn_mk19 0 1" ]
+            }
+        },
+        "animation.spawn_to1w": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.0,
+            "timeline": {
+                    "0.0": [ "/summon addon:tow ~ ~ ~", "/clear @s addon:spawn_tow 0 1" ]
+            }
+        },
+        "animation.aptech1ka": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 4.8751,
+            "timeline": {
+                "0.0": [ "/camerashake add @s 0.01 4.3583 rotational" ],
+              "4.875": "/clear @s addon:aptechka 0 1",
+            "4.8751": [ "/effect @s regeneration 45 2 true" ]
+        }
+        }
+    }
+}

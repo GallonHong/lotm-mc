@@ -1,0 +1,36 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "t64bm_start",
+            "npc_name": "T64BM",
+            "text": "Громи противника!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t64bm,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t64bm_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Десант",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t64bm_kapsula,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]",
+                     "/effect @s[type=player,r=2] invisibility 0 0 true"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

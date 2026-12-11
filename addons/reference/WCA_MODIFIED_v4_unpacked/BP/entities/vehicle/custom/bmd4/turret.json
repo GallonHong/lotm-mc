@@ -1,0 +1,112 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:bmd4_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "bmd4:kord": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:tyha": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:ptrk": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:of": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:ags": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:pkt": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "tyha",
+          "of",
+          "pkt"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.bmd4_turret",
+        "tyha": "controller.animation.btr_tyha_turret",
+        "of": "controller.animation.btrof_turret",
+        "pkt": "controller.animation.btr_pkt_turret",
+        "bmd4_kord_reload": "animation.bmd4_kord_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, 0.3, 0.1]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","bmd4" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "bmd4_reload": {"set_property":  {"bmd4:kord": 1}},
+      "bmd4_reload_finish": {"set_property":  {"bmd4:kord": 0}}
+    }
+  }
+}

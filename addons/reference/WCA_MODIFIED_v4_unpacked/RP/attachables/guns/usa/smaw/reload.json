@@ -1,0 +1,40 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:smaw_reload",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/smaw"
+      },
+      "geometry": {
+        "default":  "geometry.smaw"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.smaw = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"smaw_controller": "c.is_first_person"},
+          {"smaw_controller_third": "!c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "smaw": "animation.smaw_empty",
+        "smaw_sprint": "animation.smaw_empty",
+        "smaw_sprint_third": "animation.smaw_empty",
+        "smaw_third": "animation.smaw_empty",
+        "smaw_aim_third": "animation.smaw_empty",
+        "smaw_controller": "controller.animation.smaw",
+        "smaw_controller_third": "controller.animation.smaw_third",
+        "smaw_reload": "animation.smaw_reload",
+        "smaw_reload_third": "animation.smaw_reload"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

@@ -95,15 +95,15 @@ for (const bone of ["root", "body", "head", "leftArm", "rightArm", "leftLeg", "r
 }
 const infectedNames = ["infected_basic", "infected_runner", "infected_spitter", "infected_shrieker", "infected_charger", "infected_hunter", "infected_mutant", "infected_heavy", "infected_tyrant", "infected_broodmother"];
 const expectedGeos = {
-  infected_charger: "geometry.apoc.original_charger",
-  infected_tyrant: "geometry.apoc.original_tyrant",
-  infected_broodmother: "geometry.apoc.original_broodmother"
+  infected_charger: "geometry.apoc.ranzie_infected",
+  infected_tyrant: "geometry.apoc.ranzie_infected",
+  infected_broodmother: "geometry.apoc.ranzie_infected"
 };
 for (const name of infectedNames) {
   const server = json(join(bp, "entities", `${name}.json`))["minecraft:entity"];
   assert.deepEqual(server.description.properties["apoc:appearance"].range, [0, 7], `${name} appearance property missing`);
   const client = json(join(rp, "entity", `${name}.entity.json`))["minecraft:client_entity"].description;
-  const expGeo = expectedGeos[name] || "geometry.apoc.infected";
+  const expGeo = expectedGeos[name] || "geometry.apoc.infected_locomotion";
   assert.equal(client.geometry.default, expGeo, `${name} must use the namespaced geometry`);
   assert.equal(client.enable_attachables, true, `${name} must render equipped armor attachables`);
 }

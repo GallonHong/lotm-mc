@@ -147,22 +147,16 @@ export class GrenadeEngine {
         z: curPos.z + normDir.z * (moveDist * 0.8)
        };
       }
-     } catch {}
-    }
-
-    // 3. 方块实体/地形直接接触容错
-    if (!hasCollided) {
-     try {
-      const checkBlock = dim.getBlock(nextPos);
-      if (checkBlock && !checkBlock.isAir && !checkBlock.isLiquid) {
-       hasCollided = true;
-       impactLoc = {
-        x: curPos.x,
-        y: curPos.y + 0.25,
-        z: curPos.z
-       };
-      }
-     } catch {}
+     } catch {
+      // 仅在方块射线不可用时，用终点的实心方块或液体兜底。
+      try {
+       const block = dim.getBlock(nextPos);
+       if (block?.isSolid === true || block?.isLiquid === true) {
+        hasCollided = true;
+        impactLoc = { x: curPos.x, y: curPos.y + 0.25, z: curPos.z };
+       }
+      } catch {}
+     }
     }
 
     if (hasCollided && impactLoc) {
@@ -190,12 +184,12 @@ export class GrenadeEngine {
   this.activeGrenades = remaining;
  }
 
- static explode(dim, loc, shooterId, gun, directHitEntity, hitDir) {
+ static explode(dim, loc, shooterId, gun, directHitEntity, hitDir, vehicleImpact) {
   if (!dim || !loc) return;
   if (!Number.isFinite(loc.x) || !Number.isFinite(loc.y) || !Number.isFinite(loc.z)) return;
 
-  let shooter = null;
-  try {
+  let shooter = vehicleImpact?.owner ?? null;
+  if (!shooter) try {
    const all = world.getAllPlayers();
    shooter = all.find(p => p.id === shooterId) || null;
   } catch {}
@@ -246,13 +240,15 @@ export class GrenadeEngine {
   const maxSplash = stats.heSplashDamage || (isM79 ? 30.0 : 45.0);
 
   try {
-   const nearby = dim.getEntities({
+   const nearby = vehicleImpact?.targets ?? dim.getEntities({
     location: validLoc,
     maxDistance: radius
    });
 
    for (const ent of nearby) {
     if (!ent || !ent.isValid) continue;
+    if (vehicleImpact?.pveOnly && (ent.typeId === 'minecraft:player' || ent.typeId === 'test_gun:zu23_mount' ||
+        ent.typeId === 'test_gun:m777_mount' || !ent.getComponent('health'))) continue;
     if (shooter && ent.id === shooter.id) continue;
     if (directHitEntity && ent.id === directHitEntity.id) continue;
     if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;

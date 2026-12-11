@@ -1,4 +1,5 @@
 import { world, system, ItemStack } from "@minecraft/server";
+import { uiManager } from "@minecraft/server-ui";
 import { Config } from "./config.js";
 
 /**
@@ -24,6 +25,9 @@ export class Utils {
    */
   static showForm(player, form, callback, maxRetries = 5) {
     if (!player || !form) return;
+    // 先关闭该玩家残留的表单（例如挂起的移动端 HUD 表单），
+    // 避免新表单因 UserBusy 而打不开。HUD 循环会自动等待并恢复。
+    try { uiManager.closeAllForms(player); } catch { /* ignore */ }
     form.show(player).then((res) => {
       const invokeCallback = () => {
         try {
@@ -56,12 +60,14 @@ export class Utils {
 
   /**
    * 向指定玩家发送底部动作栏消息 (Actionbar)
-   * @param {import("@minecraft/server").Player} player 
-   * @param {string} text 
+   * 自动携带技能条显隐标记（尾部隐形格式码，供 HUD 按钮显隐绑定读取）
+   * @param {import("@minecraft/server").Player} player
+   * @param {string} text
    */
   static actionbar(player, text) {
     if (!player) return;
-    player.onScreenDisplay.setActionBar(text);
+    const marker = this.getProp(player, "lotm:hud_marker", "");
+    player.onScreenDisplay.setActionBar(`${text}${marker}`);
   }
 
   /**

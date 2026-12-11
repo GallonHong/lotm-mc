@@ -1,0 +1,92 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.viewmodel.up": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "up": "q.vertical_speed>0"
+            }
+          ]
+        },
+        "up": {
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "animations": [
+              "viewmodel_up"
+          ],
+          "transitions": [
+            {
+              "idle": "q.vertical_speed==0"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.viewmodel.down": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "down": "q.vertical_speed<0"
+            }
+          ]
+        },
+        "down": {
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "animations": [
+              "viewmodel_down"
+          ],
+          "transitions": [
+            {
+              "idle": "q.vertical_speed==0"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.viewmodel.land": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "midair": "!q.is_on_ground"
+            }
+          ]
+        },
+        "midair": {
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "land": "q.is_on_ground"
+            }
+          ]
+        },
+        "land": {
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "animations": [
+              "viewmodel_normal"
+          ],
+          "transitions": [
+            {
+              "idle": "q.any_animation_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

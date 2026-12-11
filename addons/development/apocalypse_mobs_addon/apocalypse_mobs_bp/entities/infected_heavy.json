@@ -6,21 +6,82 @@
       "is_spawnable": true,
       "is_summonable": true,
       "is_experimental": false,
-      "properties": { "apoc:appearance": { "type": "int", "range": [0, 7], "default": "math.random_integer(0, 7)", "client_sync": true } }
+      "properties": {
+        "apoc:appearance": {
+          "type": "int",
+          "range": [
+            0,
+            7
+          ],
+          "default": "math.random_integer(0, 7)",
+          "client_sync": true
+        }
+      }
     },
     "components": {
-      "minecraft:type_family": { "family": ["apoc_hostile", "infected", "heavy", "undead", "monster", "mob"] },
+      "minecraft:type_family": {
+        "family": [
+          "apoc_hostile",
+          "infected",
+          "heavy",
+          "undead",
+          "monster",
+          "mob"
+        ]
+      },
       "minecraft:nameable": {},
-      "minecraft:health": { "value": 200, "max": 200 },
-      "minecraft:equippable": { "slots": [{ "slot": 2, "accepted_items": [] }, { "slot": 3, "accepted_items": [] }, { "slot": 4, "accepted_items": [] }, { "slot": 5, "accepted_items": [] }] },
-      "minecraft:scale": { "value": 1.25 },
-      "minecraft:collision_box": { "width": 0.82, "height": 2.35 },
-      "minecraft:movement": { "value": 0.18 },
-      "minecraft:navigation.walk": { "can_path_over_water": true, "can_pass_doors": true, "avoid_damage_blocks": true },
-      "minecraft:movement.basic": {}, "minecraft:jump.static": {}, "minecraft:can_climb": {},
-      "minecraft:attack": { "damage": 10 },
-      "minecraft:knockback_resistance": { "value": 0.85 },
-      "minecraft:physics": { "has_gravity": true, "has_collision": true },
+      "minecraft:health": {
+        "value": 200,
+        "max": 200
+      },
+      "minecraft:equippable": {
+        "slots": [
+          {
+            "slot": 2,
+            "accepted_items": []
+          },
+          {
+            "slot": 3,
+            "accepted_items": []
+          },
+          {
+            "slot": 4,
+            "accepted_items": []
+          },
+          {
+            "slot": 5,
+            "accepted_items": []
+          }
+        ]
+      },
+      "minecraft:scale": {
+        "value": 1.25
+      },
+      "minecraft:collision_box": {
+        "width": 0.82,
+        "height": 2.35
+      },
+      "minecraft:movement": {
+        "value": 0.18
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_pass_doors": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:attack": {
+        "damage": 10
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.85
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
       "minecraft:behavior.hurt_by_target": {
         "priority": 1,
         "entity_types": [
@@ -61,9 +122,18 @@
             "filters": {
               "all_of": [
                 {
-                  "test": "is_family",
-                  "subject": "other",
-                  "value": "player"
+                  "any_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "imperial"
+                    }
+                  ]
                 },
                 {
                   "none_of": [
@@ -98,10 +168,78 @@
         "persist_time": 0,
         "reselect_targets": true
       },
-      "minecraft:behavior.melee_attack": { "priority": 3, "speed_multiplier": 0.95, "track_target": true },
-      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.65 },
-      "minecraft:behavior.random_look_around": { "priority": 7 },
-      "minecraft:despawn": { "despawn_from_distance": { "min_distance": 64, "max_distance": 96 } }
+      "minecraft:behavior.melee_attack": {
+        "priority": 3,
+        "speed_multiplier": 0.95,
+        "track_target": true
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.65
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {
+          "min_distance": 64,
+          "max_distance": 96
+        }
+      }
+    },
+    "component_groups": {
+      "apoc:extraction_breacher": {
+        "minecraft:annotation.break_door": {},
+        "minecraft:behavior.break_door": {
+          "priority": 3
+        },
+        "minecraft:break_blocks": {
+          "breakable_blocks": [
+            "minecraft:wooden_door",
+            "minecraft:spruce_door",
+            "minecraft:birch_door",
+            "minecraft:jungle_door",
+            "minecraft:acacia_door",
+            "minecraft:dark_oak_door",
+            "minecraft:mangrove_door",
+            "minecraft:cherry_door",
+            "minecraft:bamboo_door",
+            "minecraft:crimson_door",
+            "minecraft:warped_door",
+            "minecraft:iron_door",
+            "minecraft:trapdoor",
+            "minecraft:spruce_trapdoor",
+            "minecraft:birch_trapdoor",
+            "minecraft:jungle_trapdoor",
+            "minecraft:acacia_trapdoor",
+            "minecraft:dark_oak_trapdoor",
+            "minecraft:fence_gate",
+            "minecraft:spruce_fence_gate",
+            "minecraft:birch_fence_gate",
+            "minecraft:jungle_fence_gate",
+            "minecraft:acacia_fence_gate",
+            "minecraft:dark_oak_fence_gate",
+            "minecraft:glass",
+            "minecraft:glass_pane",
+            "minecraft:tinted_glass",
+            "minecraft:stained_glass",
+            "minecraft:stained_glass_pane",
+            "minecraft:planks",
+            "minecraft:oak_fence",
+            "minecraft:spruce_fence",
+            "minecraft:birch_fence"
+          ]
+        }
+      }
+    },
+    "events": {
+      "apoc:enable_extraction_breach": {
+        "add": {
+          "component_groups": [
+            "apoc:extraction_breacher"
+          ]
+        }
+      }
     }
   }
 }

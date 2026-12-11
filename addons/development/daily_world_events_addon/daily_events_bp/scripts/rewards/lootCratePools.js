@@ -166,8 +166,8 @@ export const LOOT_CRATE_POOLS = Object.freeze({
   bonusKeyChance: 0.15,
   requiredKey: { id: "daily:mythic_supply_key", name: "神话补给密钥" },
   entries: [
-   { weight: 28, id: "test_gun:blueprint_pkm", min: 1, max: 1, name: "§5【限定 Epic】PKM 蓝图" },
-   { weight: 28, id: "test_gun:blueprint_usas12", min: 1, max: 1, name: "§5【限定 Epic】USAS-12 蓝图" },
+   { weight: 28, id: "test_gun:blueprint_pkm", min: 1, max: 1, name: "§5【限定 Epic】Mk 48 蓝图" },
+   { weight: 28, id: "test_gun:blueprint_usas12", min: 1, max: 1, name: "§5【限定 Epic】AA-12 蓝图" },
    { weight: 28, id: "test_gun:blueprint_m1014_ward", min: 1, max: 1, name: "§5【限定 Epic】M1014 泰坦壁垒蓝图" },
    { weight: 28, id: "test_gun:blueprint_flash_shield", min: 1, max: 1, name: "§5【限定 Epic】G52 闪光盾蓝图" },
    { weight: 28, id: "test_gun:blueprint_titan_chest", min: 1, max: 1, name: "§5【限定 Epic】泰坦外骨骼蓝图" },
@@ -219,9 +219,9 @@ export const ENTITY_LOOT_CRATE_POOLS = Object.freeze({
    { weight: 200, id: "test_gun:part_fabric_rag", min: 1, max: 2 },
    { weight: 100, id: "test_gun:part_sewing_kit", min: 1, max: 1 },
    { weight: 100, id: "test_gun:part_drum_mag", min: 1, max: 1 },
-   { weight: 40, id: "test_gun:blueprint_arx", min: 1, max: 1, name: "§9ARX 蓝图" },
-   { weight: 40, id: "test_gun:blueprint_scarh", min: 1, max: 1, name: "§9SCAR-H 蓝图" },
-   { weight: 40, id: "test_gun:blueprint_svd", min: 1, max: 1, name: "§9SVD 蓝图" },
+   { weight: 40, id: "test_gun:blueprint_arx", min: 1, max: 1, name: "§9G36C 蓝图" },
+   { weight: 40, id: "test_gun:blueprint_scarh", min: 1, max: 1, name: "§9M7 哨戒突击步枪蓝图" },
+   { weight: 40, id: "test_gun:blueprint_svd", min: 1, max: 1, name: "§9Mk 14 EBR 蓝图" },
    { weight: 40, id: "test_gun:blueprint_deagle", min: 1, max: 1, name: "§9沙漠之鹰蓝图" },
    { weight: 40, id: "test_gun:blueprint_rpk", min: 1, max: 1, name: "§9RPK 蓝图" }
   ]
@@ -232,6 +232,12 @@ export const ENTITY_LOOT_CRATE_POOLS = Object.freeze({
   rollCounts: [{ weight: 15, count: 1 }, { weight: 55, count: 2 }, { weight: 30, count: 3 }],
   cooldownMinutes: 60,
   bonusEpicBlueprintChance: 0.01,
+  epicBlueprints: [
+   { id: "test_gun:blueprint_scarh_stripper", amount: 1, name: "§5SCAR-H「剥甲者」 Epic 蓝图" },
+   { id: "test_gun:blueprint_riot_shield", amount: 1, name: "§5战术反甲防暴盾 Epic 蓝图" },
+   { id: "test_gun:blueprint_katana", amount: 1, name: "§5武士刀 Epic 蓝图" },
+   { id: "test_gun:blueprint_kukri_machete", amount: 1, name: "§5弯刀 Epic 蓝图" }
+  ],
   coins: [
    { weight: 800, min: 1, max: 40 },
    { weight: 1200, min: 41, max: 80 },
@@ -271,9 +277,9 @@ export const ENTITY_LOOT_CRATE_POOLS = Object.freeze({
    { weight: 250, id: "test_gun:part_ceramic_plate", min: 1, max: 1 },
    { weight: 250, id: "test_gun:part_kevlar_sheet", min: 1, max: 1 },
    { weight: 200, id: "test_gun:part_shield_frame", min: 1, max: 1 },
-   { weight: 40, id: "test_gun:blueprint_arx", min: 1, max: 1, name: "§9ARX 蓝图" },
-   { weight: 40, id: "test_gun:blueprint_scarh", min: 1, max: 1, name: "§9SCAR-H 蓝图" },
-   { weight: 40, id: "test_gun:blueprint_svd", min: 1, max: 1, name: "§9SVD 蓝图" },
+   { weight: 40, id: "test_gun:blueprint_arx", min: 1, max: 1, name: "§9G36C 蓝图" },
+   { weight: 40, id: "test_gun:blueprint_scarh", min: 1, max: 1, name: "§9M7 哨戒突击步枪蓝图" },
+   { weight: 40, id: "test_gun:blueprint_svd", min: 1, max: 1, name: "§9Mk 14 EBR 蓝图" },
    { weight: 40, id: "test_gun:blueprint_deagle", min: 1, max: 1, name: "§9沙漠之鹰蓝图" },
    { weight: 40, id: "test_gun:blueprint_rpk", min: 1, max: 1, name: "§9RPK 蓝图" }
   ]

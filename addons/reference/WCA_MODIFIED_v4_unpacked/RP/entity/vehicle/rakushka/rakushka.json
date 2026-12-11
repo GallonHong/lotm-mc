@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:rakushka",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/rakushka",
+        "death": "textures/entity/vehicle/rakushka_death"
+      },
+      "geometry": {
+        "default": "geometry.rakushka",
+        "death": "geometry.rakushka_death"
+      },
+      "animations": {
+         "move": "animation.ural_move",
+         "rul": "animation.ural_rul",
+         "engine": "animation.ural_engine",
+         "engine_on": "animation.ural_engine_on",
+        "ural": "controller.animation.ural",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "ural",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.car": "q.mark_variant != 2" },
+        { "controller.render.car_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.car_engine",
+				"engine_on": "addon.car_engine_on"
+      },
+      "spawn_egg": {
+         "texture": "spawn_rakushka",
+        "texture_index": 0
+      }
+    }
+  }
+}

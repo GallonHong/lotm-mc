@@ -1,0 +1,64 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:uh60_turret",
+      "materials": {
+        "flash": "flash",
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/uh60",
+        "ykr": "textures/entity/vehicle/uh60"
+      },
+      "geometry": {
+        "default": "geometry.uh60"
+      },
+      "animations": {
+         "move": "animation.bre_move",
+         "rul2": "animation.btr22_rul",
+         "move": "animation.aria_pp.vortex.fly_up_magnet",
+         "on_ground": "animation.mi24.on_ground",
+         "retract_gear": "animation.mi24.retract_gear",
+         "mi24_controller": "controller.animation.mi24.move",
+         "mi24_on_ground_controller": "controller.animation.mi24.on_ground",
+         "mi24_retract_gear_controller": "controller.animation.mi24.retract_gear",
+         "engine": "animation.uaz469_engine",
+         "engine_on": "animation.uaz469_engine_on",
+        "uaz469": "controller.animation.uaz469",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "uaz469",
+       {"move":"q.modified_move_speed"},
+       "mi24_controller",
+       "mi24_on_ground_controller",
+       "mi24_retract_gear_controller",
+       "look_at_target",
+       "rul2"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.perekras": "q.mark_variant != 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.mi24",
+				"engine_on": "addon.mi24"
+      },
+      "particle_effects": {
+        "rpg7gazi": "addon:rpg7gazi",
+        "flash": "addon:ptyr_flash",
+        "iskr2": "addon:iskr2",
+        "big_explosionvspuh2": "addon:big_explosionvspuh2",
+        "gaz30": "addon:gaz30",
+        "tank": "tank:on_fire",
+        "iskri": "addon:iskri_dviglo"
+      },
+      "spawn_egg": {
+         "texture": "ah",
+        "texture_index": 0
+      }
+    }
+  }
+}

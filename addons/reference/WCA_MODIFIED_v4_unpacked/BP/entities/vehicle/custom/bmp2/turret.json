@@ -1,0 +1,106 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:bmp2_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "bmp2:kord": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bmp2:tyha": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+		  "addon:perekras": {
+			  "type": "int",
+			  "range": [0, 1],
+			  "default": 0,
+			  "client_sync": true
+        },
+        "bmp2:pkt": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "tyha",
+          "pkt"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.bmp2_turret",
+        "tyha": "controller.animation.bmp2_tyha_turret",
+        "bmp2_tyha_reload": "animation.bmp2_tyha_reload",
+        "pkt": "controller.animation.bmp2_pkt_turret",
+        "bmp2_kord_reload": "animation.bmp2_kord_reload",
+        "bmp2_pkt_reload": "animation.bmp2_pkt_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, -0.4, 0]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","bmp2" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "bmp2_reload": {"set_property":  {"bmp2:kord": 1}},
+      "bmp2_pkt_reload": {"set_property":  {"bmp2:pkt": 1}},
+      "bmp2_pkt_reload_finish": {"set_property":  {"bmp2:pkt": 0}},
+      "perekras0": {"set_property":  {"addon:perekras": 0}},
+      "perekras1": {"set_property":  {"addon:perekras": 1}},
+      "bmp2_tyha_reload": {"set_property":  {"bmp2:tyha": 1}},
+      "bmp2_tyha_reload_finish": {"set_property":  {"bmp2:tyha": 0}},
+      "bmp2_reload_finish": {"set_property":  {"bmp2:kord": 0}}
+    }
+  }
+}

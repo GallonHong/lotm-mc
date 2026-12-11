@@ -1,0 +1,4234 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.native.ak47.arms": {
+      "geometry": "Geometry.tg3d_native_ak47_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.ak47.weapon": {
+      "geometry": "Geometry.tg3d_native_ak47_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_ak47"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "ak47tp": "0"
+        },
+        {
+          "sc1": "1 == 1 && !0"
+        },
+        {
+          "tg3d_sc1_mount": "1 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 1 == 1"
+        },
+        {
+          "sc1_ret": "1 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "1 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 1 == 2"
+        },
+        {
+          "sc3": "1 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 1 == 3"
+        },
+        {
+          "sc3_core": "1 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "1 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 1 == 4"
+        },
+        {
+          "sc4_ret": "1 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "1 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 1 == 5"
+        },
+        {
+          "sc5_ret": "1 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "1 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 1 == 6"
+        },
+        {
+          "sc6_core": "1 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "1 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 1 == 7"
+        },
+        {
+          "sc7_core": "1 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "1 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 1 == 8"
+        },
+        {
+          "sc8_ret": "1 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "1 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 1 == 9"
+        },
+        {
+          "sc9_ret": "1 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "1 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 1 == 10"
+        },
+        {
+          "sc10_ret": "1 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "1 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 1 == 11"
+        },
+        {
+          "sc11_ret": "1 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "1 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 1 == 12"
+        },
+        {
+          "sc12_ret": "1 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "rail": "1 > 0 && !0"
+        },
+        {
+          "tri_rail": "0 > 0 && 0 < 6 && !0"
+        },
+        {
+          "sc1_core": false
+        },
+        {
+          "sc4_core": "1 == 4 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc5_core": "1 == 5 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc8_core": "1 == 8 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc9_core": "1 == 9 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_core": "1 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_core": "1 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_core": "1 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "1 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "1 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 1 == 13"
+        },
+        {
+          "sc13_core": "1 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "1 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 1 == 14"
+        },
+        {
+          "sc14_core": "1 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "1 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 1 == 15"
+        },
+        {
+          "sc15_core": "1 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "1 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 1 == 16"
+        },
+        {
+          "sc16_core": "1 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "1 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 1 == 17"
+        },
+        {
+          "sc17_core": "1 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "ug6": "0 == 6 && !0"
+        },
+        {
+          "tpug6": "0 && 0 == 6"
+        },
+        {
+          "ak_guard": "0 == 0 || 0 >= 6"
+        },
+        {
+          "ug7": "0 == 7 && !0"
+        },
+        {
+          "tpug7": "0 && 0 == 7"
+        },
+        {
+          "sc3_shell": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "1 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 1 == 18"
+        },
+        {
+          "sc18_zoom": "1 == 18 && !0"
+        },
+        {
+          "tpsc18_zoom": "0 && 1 == 18"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.ak74.arms": {
+      "geometry": "Geometry.tg3d_native_ak74_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.ak74.weapon": {
+      "geometry": "Geometry.tg3d_native_ak74_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_ak74"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "ak74tp": "0"
+        },
+        {
+          "sc1": "1 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 1 == 1"
+        },
+        {
+          "sc1_ret": "1 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "1 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 1 == 2"
+        },
+        {
+          "sc2_core": "1 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "1 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "1 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 1 == 3"
+        },
+        {
+          "sc3_core": "1 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "1 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 1 == 4"
+        },
+        {
+          "sc4_ret": "1 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "1 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 1 == 5"
+        },
+        {
+          "sc5_ret": "1 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "1 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 1 == 6"
+        },
+        {
+          "sc6_core": "1 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "1 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 1 == 7"
+        },
+        {
+          "sc7_core": "1 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "1 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 1 == 8"
+        },
+        {
+          "sc8_ret": "1 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "1 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 1 == 9"
+        },
+        {
+          "sc9_ret": "1 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "1 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 1 == 10"
+        },
+        {
+          "sc10_core": "1 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "1 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "1 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 1 == 11"
+        },
+        {
+          "sc11_core": "1 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "1 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "1 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 1 == 12"
+        },
+        {
+          "sc12_core": "1 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "1 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "1 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 1 == 13"
+        },
+        {
+          "sc13_core": "1 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "1 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 1 == 14"
+        },
+        {
+          "sc14_core": "1 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "1 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 1 == 15"
+        },
+        {
+          "sc15_core": "1 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "1 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 1 == 16"
+        },
+        {
+          "sc16_core": "1 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "1 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 1 == 17"
+        },
+        {
+          "sc17_core": "1 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "mz3": "0 == 3 && !0"
+        },
+        {
+          "tpmz3": "0 && 0 == 3"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "scopemount": "((1 == 1 || 1 == 2 || 1 == 3 || 1 == 4 || 1 == 5 || 1 == 6 || 1 == 7 || 1 == 8 || 1 == 9 || 1 == 10 || 1 == 11 || 1 == 12 || 1 == 13 || 1 == 14 || 1 == 15 || 1 == 16 || 1 == 17))"
+        },
+        {
+          "ak74_railedguard": "((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "launcher": "((0 && 1))"
+        },
+        {
+          "ak74_guard": "!((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "grenade": "((0 && 1))"
+        },
+        {
+          "sc3_shell": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "1 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 1 == 18"
+        },
+        {
+          "sc18_zoom": "1 == 18 && !0"
+        },
+        {
+          "tpsc18_zoom": "0 && 1 == 18"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.glock18.arms": {
+      "geometry": "Geometry.tg3d_native_glock18_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.glock18.weapon": {
+      "geometry": "Geometry.tg3d_native_glock18_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_glock18"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "glock18tp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug1_stock": "0 == 1 && !0"
+        },
+        {
+          "tpug1_stock": "0 && 0 == 1"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.m1014.arms": {
+      "geometry": "Geometry.tg3d_native_m1014_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.m1014.weapon": {
+      "geometry": "Geometry.tg3d_native_m1014_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_m1014"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "m1014tp": false
+        },
+        {
+          "sc1_ret": false
+        },
+        {
+          "sc1": false
+        },
+        {
+          "tpsc1": false
+        },
+        {
+          "sc2_ret": false
+        },
+        {
+          "sc2": false
+        },
+        {
+          "sc2_core": false
+        },
+        {
+          "tpsc2": false
+        },
+        {
+          "sc3_ret": false
+        },
+        {
+          "sc3": false
+        },
+        {
+          "sc3_core": false
+        },
+        {
+          "tpsc3": false
+        },
+        {
+          "sc4_ret": false
+        },
+        {
+          "sc4": false
+        },
+        {
+          "tpsc4": false
+        },
+        {
+          "sc5_ret": false
+        },
+        {
+          "sc5": false
+        },
+        {
+          "tpsc5": false
+        },
+        {
+          "sc6_ret": false
+        },
+        {
+          "sc6": false
+        },
+        {
+          "sc6_core": false
+        },
+        {
+          "tpsc6": false
+        },
+        {
+          "sc7_ret": false
+        },
+        {
+          "sc7": false
+        },
+        {
+          "sc7_core": false
+        },
+        {
+          "tpsc7": false
+        },
+        {
+          "sc8_ret": false
+        },
+        {
+          "sc8": false
+        },
+        {
+          "tpsc8": false
+        },
+        {
+          "sc9_ret": false
+        },
+        {
+          "sc9": false
+        },
+        {
+          "tpsc9": false
+        },
+        {
+          "sc10_ret": false
+        },
+        {
+          "sc10": false
+        },
+        {
+          "sc10_core": false
+        },
+        {
+          "tpsc10": false
+        },
+        {
+          "sc11_ret": false
+        },
+        {
+          "sc11": false
+        },
+        {
+          "sc11_core": false
+        },
+        {
+          "tpsc11": false
+        },
+        {
+          "sc12_ret": false
+        },
+        {
+          "sc12": false
+        },
+        {
+          "sc12_core": false
+        },
+        {
+          "tpsc12": false
+        },
+        {
+          "sc13_ret": false
+        },
+        {
+          "sc13": false
+        },
+        {
+          "sc13_core": false
+        },
+        {
+          "tpsc13": false
+        },
+        {
+          "sc14_ret": false
+        },
+        {
+          "sc14_core": false
+        },
+        {
+          "tpsc14": false
+        },
+        {
+          "sc15_ret": false
+        },
+        {
+          "sc15": false
+        },
+        {
+          "sc15_core": false
+        },
+        {
+          "tpsc15": false
+        },
+        {
+          "sc16_ret": false
+        },
+        {
+          "sc16": false
+        },
+        {
+          "sc16_core": false
+        },
+        {
+          "tpsc16": false
+        },
+        {
+          "sc17_ret": false
+        },
+        {
+          "sc17": false
+        },
+        {
+          "sc17_core": false
+        },
+        {
+          "tpsc17": false
+        },
+        {
+          "mz1": false
+        },
+        {
+          "tpmz1": false
+        },
+        {
+          "ug1": false
+        },
+        {
+          "tpug1": false
+        },
+        {
+          "ug2": false
+        },
+        {
+          "tpug2": false
+        },
+        {
+          "ug3": false
+        },
+        {
+          "tpug3": false
+        },
+        {
+          "ug4": false
+        },
+        {
+          "tpug4": false
+        },
+        {
+          "ug5": false
+        },
+        {
+          "tpug5": false
+        },
+        {
+          "ug6": false
+        },
+        {
+          "tpug6": false
+        },
+        {
+          "sc3_shell": false
+        },
+        {
+          "sc6_shell": false
+        },
+        {
+          "sc7_shell": false
+        },
+        {
+          "sc13_shell": false
+        },
+        {
+          "sc14_shell": false
+        },
+        {
+          "sc15_shell": false
+        },
+        {
+          "sc16_shell": false
+        },
+        {
+          "sc17_shell": false
+        },
+        {
+          "sc18_zoom": false
+        },
+        {
+          "tpsc18_zoom": false
+        }
+      ]
+    },
+    "controller.render.tg3d.native.m249.arms": {
+      "geometry": "Geometry.tg3d_native_m249_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.m249.weapon": {
+      "geometry": "Geometry.tg3d_native_m249_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_m249"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "m249tp": "0"
+        },
+        {
+          "sc1": "1 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 1 == 1"
+        },
+        {
+          "sc1_ret": "1 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "1 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 1 == 2"
+        },
+        {
+          "sc2_core": "1 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "1 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "1 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 1 == 3"
+        },
+        {
+          "sc3_core": "1 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "1 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 1 == 4"
+        },
+        {
+          "sc4_ret": "1 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "1 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 1 == 5"
+        },
+        {
+          "sc5_ret": "1 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "1 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 1 == 6"
+        },
+        {
+          "sc6_core": "1 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "1 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 1 == 7"
+        },
+        {
+          "sc7_core": "1 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "1 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 1 == 8"
+        },
+        {
+          "sc8_ret": "1 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "1 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 1 == 9"
+        },
+        {
+          "sc9_ret": "1 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "1 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 1 == 10"
+        },
+        {
+          "sc10_core": "1 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "1 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "1 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 1 == 11"
+        },
+        {
+          "sc11_core": "1 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "1 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "1 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 1 == 12"
+        },
+        {
+          "sc12_core": "1 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "1 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "1 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 1 == 13"
+        },
+        {
+          "sc13_core": "1 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "1 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 1 == 14"
+        },
+        {
+          "sc14_core": "1 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "1 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 1 == 15"
+        },
+        {
+          "sc15_core": "1 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "1 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 1 == 16"
+        },
+        {
+          "sc16_core": "1 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "1 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 1 == 17"
+        },
+        {
+          "sc17_core": "1 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "mz3": "0 == 3 && !0"
+        },
+        {
+          "tpmz3": "0 && 0 == 3"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "sc3_shell": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "1 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 1 == 18"
+        },
+        {
+          "sc18_zoom": "1 == 18 && !0"
+        },
+        {
+          "tpsc18_zoom": "0 && 1 == 18"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.m32mgl.arms": {
+      "geometry": "Geometry.tg3d_native_m32mgl_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.m32mgl.weapon": {
+      "geometry": "Geometry.tg3d_native_m32mgl_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_m32mgl"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "m32mgltp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "0 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 0 == 2"
+        },
+        {
+          "sc2_core": "0 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "0 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "0 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 0 == 3"
+        },
+        {
+          "sc3_core": "0 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "0 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 0 == 4"
+        },
+        {
+          "sc4_ret": "0 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "0 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 0 == 5"
+        },
+        {
+          "sc5_ret": "0 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "0 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 0 == 6"
+        },
+        {
+          "sc6_core": "0 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "0 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 0 == 7"
+        },
+        {
+          "sc7_core": "0 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "0 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 0 == 8"
+        },
+        {
+          "sc8_ret": "0 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "0 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 0 == 9"
+        },
+        {
+          "sc9_ret": "0 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "0 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 0 == 10"
+        },
+        {
+          "sc10_core": "0 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "0 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "0 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 0 == 11"
+        },
+        {
+          "sc11_core": "0 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "0 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "0 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 0 == 12"
+        },
+        {
+          "sc12_core": "0 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "0 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "0 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 0 == 13"
+        },
+        {
+          "sc13_core": "0 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "0 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 0 == 14"
+        },
+        {
+          "sc14_core": "0 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "0 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 0 == 15"
+        },
+        {
+          "sc15_core": "0 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "0 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 0 == 16"
+        },
+        {
+          "sc16_core": "0 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "0 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 0 == 17"
+        },
+        {
+          "sc17_core": "0 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "ug6": "0 == 6 && !0"
+        },
+        {
+          "tpug6": "0 && 0 == 6"
+        },
+        {
+          "sc3_shell": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "0 == 17 && !0 && v.tg3d_ads_requested"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.m870.arms": {
+      "geometry": "Geometry.tg3d_native_m870_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.m870.weapon": {
+      "geometry": "Geometry.tg3d_native_m870_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_m870"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "m870tp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "0 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 0 == 2"
+        },
+        {
+          "sc2_core": "0 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "0 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "0 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 0 == 3"
+        },
+        {
+          "sc3_core": "0 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "0 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 0 == 4"
+        },
+        {
+          "sc4_ret": "0 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "0 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 0 == 5"
+        },
+        {
+          "sc5_ret": "0 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "0 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 0 == 6"
+        },
+        {
+          "sc6_core": "0 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "0 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 0 == 7"
+        },
+        {
+          "sc7_core": "0 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "0 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 0 == 8"
+        },
+        {
+          "sc8_ret": "0 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "0 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 0 == 9"
+        },
+        {
+          "sc9_ret": "0 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "0 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 0 == 10"
+        },
+        {
+          "sc10_core": "0 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "0 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "0 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 0 == 11"
+        },
+        {
+          "sc11_core": "0 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "0 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "0 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 0 == 12"
+        },
+        {
+          "sc12_core": "0 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "0 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "0 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 0 == 13"
+        },
+        {
+          "sc13_core": "0 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "0 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 0 == 14"
+        },
+        {
+          "sc14_core": "0 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "0 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 0 == 15"
+        },
+        {
+          "sc15_core": "0 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "0 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 0 == 16"
+        },
+        {
+          "sc16_core": "0 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "0 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 0 == 17"
+        },
+        {
+          "sc17_core": "0 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "ug6": "0 == 6 && !0"
+        },
+        {
+          "tpug6": "0 && 0 == 6"
+        },
+        {
+          "sc3_shell": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "0 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 0 == 18"
+        },
+        {
+          "sc18_zoom": "0 == 18 && !0"
+        },
+        {
+          "tpsc18_zoom": "0 && 0 == 18"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.mk14ebr.arms": {
+      "geometry": "Geometry.tg3d_native_mk14ebr_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [{"*": true}, {"mk14ebrlarm": "v.tg3d_free_offhand"}]
+    },
+    "controller.render.tg3d.native.mk14ebr.weapon": {
+      "geometry": "Geometry.tg3d_native_mk14ebr_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_mk14ebr"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "mk14ebrtp": "0"
+        },
+        {
+          "sc1": "1 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 1 == 1"
+        },
+        {
+          "sc1_ret": "1 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "1 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 1 == 2"
+        },
+        {
+          "sc2_core": "1 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "1 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "1 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 1 == 3"
+        },
+        {
+          "sc3_core": "1 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "1 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 1 == 4"
+        },
+        {
+          "sc4_ret": "1 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "1 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 1 == 5"
+        },
+        {
+          "sc5_ret": "1 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "1 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 1 == 6"
+        },
+        {
+          "sc6_core": "1 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "1 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 1 == 7"
+        },
+        {
+          "sc7_core": "1 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "1 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 1 == 8"
+        },
+        {
+          "sc8_ret": "1 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "1 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 1 == 9"
+        },
+        {
+          "sc9_ret": "1 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "1 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 1 == 10"
+        },
+        {
+          "sc10_core": "1 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "1 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "1 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 1 == 11"
+        },
+        {
+          "sc11_core": "1 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "1 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "1 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 1 == 12"
+        },
+        {
+          "sc12_core": "1 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "1 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "1 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 1 == 13"
+        },
+        {
+          "sc13_core": "1 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "1 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 1 == 14"
+        },
+        {
+          "sc14_core": "1 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "1 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 1 == 15"
+        },
+        {
+          "sc15_core": "1 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "1 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 1 == 16"
+        },
+        {
+          "sc16_core": "1 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "1 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 1 == 17"
+        },
+        {
+          "sc17_core": "1 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "1 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 1 == 18"
+        },
+        {
+          "sc18_core": "1 == 18 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc18_ret": "1 == 18 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc19": "1 == 19 && !0"
+        },
+        {
+          "tpsc19": "0 && 1 == 19"
+        },
+        {
+          "sc19_core": "1 == 19 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc19_ret": "1 == 19 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc20": "1 == 20 && !0"
+        },
+        {
+          "tpsc20": "0 && 1 == 20"
+        },
+        {
+          "sc20_core": "1 == 20 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc20_ret": "1 == 20 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "rail": "((1 == 1 || 1 == 2 || 1 == 3 || 1 == 4 || 1 == 5 || 1 == 6 || 1 == 7 || 1 == 8 || 1 == 9 || 1 == 10 || 1 == 11 || 1 == 12 || 1 == 13 || 1 == 14 || 1 == 15 || 1 == 16 || 1 == 17 || 1 == 18 || 1 == 19 || 1 == 20))"
+        },
+        {
+          "sc3_shell": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18_shell": "1 == 18 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc19_shell": "1 == 19 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc20_shell": "1 == 20 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc21": "1 == 21 && !0"
+        },
+        {
+          "tpsc21": "0 && 1 == 21"
+        },
+        {
+          "sc22": "1 == 22 && !0"
+        },
+        {
+          "tpsc22": "0 && 1 == 22"
+        },
+        {
+          "sc23": "1 == 23 && !0"
+        },
+        {
+          "tpsc23": "0 && 1 == 23"
+        },
+        {
+          "sc21_gun": "1 == 21 && !0"
+        },
+        {
+          "tpsc21_gun": "0 && 1 == 21"
+        },
+        {
+          "sc22_sight": "1 == 22 && !0"
+        },
+        {
+          "sc22_bone10": "1 == 22 && !0"
+        },
+        {
+          "tpsc22_sight": "0 && 1 == 22"
+        },
+        {
+          "tpsc22_bone10": "0 && 1 == 22"
+        },
+        {
+          "sc23_zoom": "1 == 23 && !0"
+        },
+        {
+          "tpsc23_zoom": "0 && 1 == 23"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.mk48.arms": {
+      "geometry": "Geometry.tg3d_native_mk48_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.mk48.weapon": {
+      "geometry": "Geometry.tg3d_native_mk48_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_mk48"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "mk48tp": "0"
+        },
+        {
+          "sc1": "1 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 1 == 1"
+        },
+        {
+          "sc1_ret": "1 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "1 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 1 == 2"
+        },
+        {
+          "sc2_core": "1 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "1 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "1 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 1 == 3"
+        },
+        {
+          "sc3_core": "1 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "1 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 1 == 4"
+        },
+        {
+          "sc4_ret": "1 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "1 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 1 == 5"
+        },
+        {
+          "sc5_ret": "1 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "1 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 1 == 6"
+        },
+        {
+          "sc6_core": "1 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "1 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 1 == 7"
+        },
+        {
+          "sc7_core": "1 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "1 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 1 == 8"
+        },
+        {
+          "sc8_ret": "1 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "1 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 1 == 9"
+        },
+        {
+          "sc9_ret": "1 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "1 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 1 == 10"
+        },
+        {
+          "sc10_core": "1 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "1 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "1 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 1 == 11"
+        },
+        {
+          "sc11_core": "1 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "1 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "1 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 1 == 12"
+        },
+        {
+          "sc12_core": "1 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "1 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "1 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 1 == 13"
+        },
+        {
+          "sc13_core": "1 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "1 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 1 == 14"
+        },
+        {
+          "sc14_core": "1 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "1 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 1 == 15"
+        },
+        {
+          "sc15_core": "1 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "1 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 1 == 16"
+        },
+        {
+          "sc16_core": "1 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "1 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 1 == 17"
+        },
+        {
+          "sc17_core": "1 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "mz3": "0 == 3 && !0"
+        },
+        {
+          "tpmz3": "0 && 0 == 3"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "sc3_shell": "1 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "1 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "1 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "1 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "1 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "1 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "1 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "1 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "1 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 1 == 18"
+        },
+        {
+          "sc19": "1 == 19 && !0"
+        },
+        {
+          "tpsc19": "0 && 1 == 19"
+        },
+        {
+          "sc18_sight": "1 == 18 && !0"
+        },
+        {
+          "sc18_bone10": "1 == 18 && !0"
+        },
+        {
+          "tpsc18_sight": "0 && 1 == 18"
+        },
+        {
+          "tpsc18_bone10": "0 && 1 == 18"
+        },
+        {
+          "sc19_zoom": "1 == 19 && !0"
+        },
+        {
+          "tpsc19_zoom": "0 && 1 == 19"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.p90.arms": {
+      "geometry": "Geometry.tg3d_native_p90_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.p90.weapon": {
+      "geometry": "Geometry.tg3d_native_p90_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_p90"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "p90tp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "0 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 0 == 2"
+        },
+        {
+          "sc2_core": "0 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "0 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "0 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 0 == 3"
+        },
+        {
+          "sc3_core": "0 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "0 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 0 == 4"
+        },
+        {
+          "sc4_ret": "0 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "0 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 0 == 5"
+        },
+        {
+          "sc5_ret": "0 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "0 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 0 == 6"
+        },
+        {
+          "sc6_core": "0 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "0 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 0 == 7"
+        },
+        {
+          "sc7_core": "0 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "0 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 0 == 8"
+        },
+        {
+          "sc8_ret": "0 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "0 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 0 == 9"
+        },
+        {
+          "sc9_ret": "0 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "0 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 0 == 10"
+        },
+        {
+          "sc10_core": "0 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "0 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "0 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 0 == 11"
+        },
+        {
+          "sc11_core": "0 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "0 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "0 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 0 == 12"
+        },
+        {
+          "sc12_core": "0 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "0 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "0 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 0 == 13"
+        },
+        {
+          "sc13_core": "0 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "0 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 0 == 14"
+        },
+        {
+          "sc14_core": "0 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "0 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 0 == 15"
+        },
+        {
+          "sc15_core": "0 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "0 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 0 == 16"
+        },
+        {
+          "sc16_core": "0 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "0 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 0 == 17"
+        },
+        {
+          "sc17_core": "0 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "upperrail": "((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5 || 0 == 6 || 0 == 7 || 0 == 8 || 0 == 9 || 0 == 10 || 0 == 11 || 0 == 12 || 0 == 13 || 0 == 14 || 0 == 15 || 0 == 16 || 0 == 17))"
+        },
+        {
+          "underrail": "((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "reddotsight": "!((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5 || 0 == 6 || 0 == 7 || 0 == 8 || 0 == 9 || 0 == 10 || 0 == 11 || 0 == 12 || 0 == 13 || 0 == 14 || 0 == 15 || 0 == 16 || 0 == 17))"
+        },
+        {
+          "p90grip": "!((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "sc3_shell": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "0 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 0 == 18"
+        },
+        {
+          "sc18_zoom": "0 == 18 && !0"
+        },
+        {
+          "tpsc18_zoom": "0 && 0 == 18"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.wa2000.arms": {
+      "geometry": "Geometry.tg3d_native_wa2000_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [{"*": true}, {"wa2000larm": "v.tg3d_free_offhand"}]
+    },
+    "controller.render.tg3d.native.wa2000.weapon": {
+      "geometry": "Geometry.tg3d_native_wa2000_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_wa2000"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "wa2000tp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "0 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 0 == 2"
+        },
+        {
+          "sc2_core": "0 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "0 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "0 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 0 == 3"
+        },
+        {
+          "sc3_core": "0 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "0 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 0 == 4"
+        },
+        {
+          "sc4_ret": "0 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "0 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 0 == 5"
+        },
+        {
+          "sc5_ret": "0 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "0 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 0 == 6"
+        },
+        {
+          "sc6_core": "0 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "0 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 0 == 7"
+        },
+        {
+          "sc7_core": "0 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "0 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 0 == 8"
+        },
+        {
+          "sc8_ret": "0 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "0 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 0 == 9"
+        },
+        {
+          "sc9_ret": "0 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "0 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 0 == 10"
+        },
+        {
+          "sc10_core": "0 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "0 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "0 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 0 == 11"
+        },
+        {
+          "sc11_core": "0 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "0 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "0 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 0 == 12"
+        },
+        {
+          "sc12_core": "0 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "0 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "0 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 0 == 13"
+        },
+        {
+          "sc13_core": "0 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "0 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 0 == 14"
+        },
+        {
+          "sc14_core": "0 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "0 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 0 == 15"
+        },
+        {
+          "sc15_core": "0 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "0 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 0 == 16"
+        },
+        {
+          "sc16_core": "0 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "0 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 0 == 17"
+        },
+        {
+          "sc17_core": "0 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "0 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 0 == 18"
+        },
+        {
+          "sc18_core": "0 == 18 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc18_ret": "0 == 18 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc19": "0 == 19 && !0"
+        },
+        {
+          "tpsc19": "0 && 0 == 19"
+        },
+        {
+          "sc19_core": "0 == 19 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc19_ret": "0 == 19 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc20": "0 == 20 && !0"
+        },
+        {
+          "tpsc20": "0 && 0 == 20"
+        },
+        {
+          "sc20_core": "0 == 20 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc20_ret": "0 == 20 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "rail": "((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5 || 0 == 6 || 0 == 7 || 0 == 8 || 0 == 9 || 0 == 10 || 0 == 11 || 0 == 12 || 0 == 13 || 0 == 14 || 0 == 15 || 0 == 16 || 0 == 17 || 0 == 18 || 0 == 19 || 0 == 20))"
+        },
+        {
+          "intscope": "!((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5 || 0 == 6 || 0 == 7 || 0 == 8 || 0 == 9 || 0 == 10 || 0 == 11 || 0 == 12 || 0 == 13 || 0 == 14 || 0 == 15 || 0 == 16 || 0 == 17 || 0 == 18 || 0 == 19 || 0 == 20))"
+        },
+        {
+          "sc3_shell": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18_shell": "0 == 18 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc19_shell": "0 == 19 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc20_shell": "0 == 20 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc21": "0 == 21 && !0"
+        },
+        {
+          "tpsc21": "0 && 0 == 21"
+        },
+        {
+          "sc22": "0 == 22 && !0"
+        },
+        {
+          "tpsc22": "0 && 0 == 22"
+        },
+        {
+          "sc21_gun": "0 == 21 && !0"
+        },
+        {
+          "tpsc21_gun": "0 && 0 == 21"
+        },
+        {
+          "sc22_zoom": "0 == 22 && !0"
+        },
+        {
+          "tpsc22_zoom": "0 && 0 == 22"
+        },
+        {
+          "wa2000_ret": "v.tg3d_ads_requested"
+        },
+        {
+          "wa2000_core": "!v.tg3d_ads_requested"
+        },
+        {
+          "wa2000_shell": false
+        },
+        {
+          "tg3d_wa2000_optic_hardware": "!v.tg3d_ads_requested"
+        },
+        {
+          "bipod": "!v.tg3d_ads_requested"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.tmp.arms": {
+      "geometry": "Geometry.tg3d_native_tmp_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "tmplarm": "v.tg3d_free_offhand"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.tmp.weapon": {
+      "geometry": "Geometry.tg3d_native_tmp_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_tmp"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "tmptp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "0 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 0 == 2"
+        },
+        {
+          "sc2_core": "0 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "0 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "0 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 0 == 3"
+        },
+        {
+          "sc3_core": "0 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "0 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 0 == 4"
+        },
+        {
+          "sc4_ret": "0 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "0 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 0 == 5"
+        },
+        {
+          "sc5_ret": "0 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "0 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 0 == 6"
+        },
+        {
+          "sc6_core": "0 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "0 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 0 == 7"
+        },
+        {
+          "sc7_core": "0 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "0 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 0 == 8"
+        },
+        {
+          "sc8_ret": "0 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "0 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 0 == 9"
+        },
+        {
+          "sc9_ret": "0 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "0 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 0 == 10"
+        },
+        {
+          "sc10_core": "0 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "0 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "0 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 0 == 11"
+        },
+        {
+          "sc11_core": "0 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "0 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "0 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 0 == 12"
+        },
+        {
+          "sc12_core": "0 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "0 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "0 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 0 == 13"
+        },
+        {
+          "sc13_core": "0 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "0 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 0 == 14"
+        },
+        {
+          "sc14_core": "0 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "0 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 0 == 15"
+        },
+        {
+          "sc15_core": "0 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "0 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 0 == 16"
+        },
+        {
+          "sc16_core": "0 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "0 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 0 == 17"
+        },
+        {
+          "sc17_core": "0 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "underrail": "((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "tmpgrip": "!((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "sc3_shell": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "0 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 0 == 18"
+        },
+        {
+          "sc18_zoom": "0 == 18 && !0"
+        },
+        {
+          "tpsc18_zoom": "0 && 0 == 18"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.g36c.arms": {
+      "geometry": "Geometry.tg3d_native_g36c_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.g36c.weapon": {
+      "geometry": "Geometry.tg3d_native_g36c_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_g36c"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "g36ctp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "0 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 0 == 2"
+        },
+        {
+          "sc2_core": "0 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "0 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "0 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 0 == 3"
+        },
+        {
+          "sc3_core": "0 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "0 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 0 == 4"
+        },
+        {
+          "sc4_ret": "0 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "0 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 0 == 5"
+        },
+        {
+          "sc5_ret": "0 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "0 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 0 == 6"
+        },
+        {
+          "sc6_core": "0 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "0 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 0 == 7"
+        },
+        {
+          "sc7_core": "0 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "0 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 0 == 8"
+        },
+        {
+          "sc8_ret": "0 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "0 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 0 == 9"
+        },
+        {
+          "sc9_ret": "0 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "0 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 0 == 10"
+        },
+        {
+          "sc10_core": "0 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "0 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "0 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 0 == 11"
+        },
+        {
+          "sc11_core": "0 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "0 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "0 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 0 == 12"
+        },
+        {
+          "sc12_core": "0 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "0 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "0 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 0 == 13"
+        },
+        {
+          "sc13_core": "0 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "0 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 0 == 14"
+        },
+        {
+          "sc14_core": "0 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "0 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 0 == 15"
+        },
+        {
+          "sc15_core": "0 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "0 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 0 == 16"
+        },
+        {
+          "sc16_core": "0 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "0 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 0 == 17"
+        },
+        {
+          "sc17_core": "0 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "mz3": "0 == 3 && !0"
+        },
+        {
+          "tpmz3": "0 && 0 == 3"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "ug6": "0 == 6 && !0"
+        },
+        {
+          "tpug6": "0 && 0 == 6"
+        },
+        {
+          "sc3_shell": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "0 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 0 == 18"
+        },
+        {
+          "sc19": "0 == 19 && !0"
+        },
+        {
+          "tpsc19": "0 && 0 == 19"
+        },
+        {
+          "sc18_sight": "(0 == 18 && !0)"
+        },
+        {
+          "sc18_bone10": "(0 == 18 && !0)"
+        },
+        {
+          "tpsc18_sight": "(0 && 0 == 18)"
+        },
+        {
+          "tpsc18_bone10": "(0 && 0 == 18)"
+        },
+        {
+          "sc19_zoom": "(0 == 19 && !0)"
+        },
+        {
+          "tpsc19_zoom": "(0 && 0 == 19)"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.mp7.arms": {
+      "geometry": "Geometry.tg3d_native_mp7_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.mp7.weapon": {
+      "geometry": "Geometry.tg3d_native_mp7_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_ret": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_mp7"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "mp7tp": "0"
+        },
+        {
+          "sc1": "0 == 1 && !0"
+        },
+        {
+          "tpsc1": "0 && 0 == 1"
+        },
+        {
+          "sc1_ret": "0 == 1 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc2": "0 == 2 && !0"
+        },
+        {
+          "tpsc2": "0 && 0 == 2"
+        },
+        {
+          "sc2_core": "0 == 2 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc2_ret": "0 == 2 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc3": "0 == 3 && !0"
+        },
+        {
+          "tpsc3": "0 && 0 == 3"
+        },
+        {
+          "sc3_core": "0 == 3 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc3_ret": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc4": "0 == 4 && !0"
+        },
+        {
+          "tpsc4": "0 && 0 == 4"
+        },
+        {
+          "sc4_ret": "0 == 4 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc5": "0 == 5 && !0"
+        },
+        {
+          "tpsc5": "0 && 0 == 5"
+        },
+        {
+          "sc5_ret": "0 == 5 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6": "0 == 6 && !0"
+        },
+        {
+          "tpsc6": "0 && 0 == 6"
+        },
+        {
+          "sc6_core": "0 == 6 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc6_ret": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7": "0 == 7 && !0"
+        },
+        {
+          "tpsc7": "0 && 0 == 7"
+        },
+        {
+          "sc7_core": "0 == 7 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc7_ret": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc8": "0 == 8 && !0"
+        },
+        {
+          "tpsc8": "0 && 0 == 8"
+        },
+        {
+          "sc8_ret": "0 == 8 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc9": "0 == 9 && !0"
+        },
+        {
+          "tpsc9": "0 && 0 == 9"
+        },
+        {
+          "sc9_ret": "0 == 9 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc10": "0 == 10 && !0"
+        },
+        {
+          "tpsc10": "0 && 0 == 10"
+        },
+        {
+          "sc10_core": "0 == 10 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc10_ret": "0 == 10 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc11": "0 == 11 && !0"
+        },
+        {
+          "tpsc11": "0 && 0 == 11"
+        },
+        {
+          "sc11_core": "0 == 11 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc11_ret": "0 == 11 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc12": "0 == 12 && !0"
+        },
+        {
+          "tpsc12": "0 && 0 == 12"
+        },
+        {
+          "sc12_core": "0 == 12 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc12_ret": "0 == 12 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13": "0 == 13 && !0"
+        },
+        {
+          "tpsc13": "0 && 0 == 13"
+        },
+        {
+          "sc13_core": "0 == 13 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc13_ret": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14": "0 == 14 && !0"
+        },
+        {
+          "tpsc14": "0 && 0 == 14"
+        },
+        {
+          "sc14_core": "0 == 14 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc14_ret": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15": "0 == 15 && !0"
+        },
+        {
+          "tpsc15": "0 && 0 == 15"
+        },
+        {
+          "sc15_core": "0 == 15 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc15_ret": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16": "0 == 16 && !0"
+        },
+        {
+          "tpsc16": "0 && 0 == 16"
+        },
+        {
+          "sc16_core": "0 == 16 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc16_ret": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17": "0 == 17 && !0"
+        },
+        {
+          "tpsc17": "0 && 0 == 17"
+        },
+        {
+          "sc17_core": "0 == 17 && !0 && !v.tg3d_ads_requested"
+        },
+        {
+          "sc17_ret": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "mz1": "0 == 1 && !0"
+        },
+        {
+          "tpmz1": "0 && 0 == 1"
+        },
+        {
+          "mz2": "0 == 2 && !0"
+        },
+        {
+          "tpmz2": "0 && 0 == 2"
+        },
+        {
+          "ug1": "0 == 1 && !0"
+        },
+        {
+          "tpug1": "0 && 0 == 1"
+        },
+        {
+          "ug2": "0 == 2 && !0"
+        },
+        {
+          "tpug2": "0 && 0 == 2"
+        },
+        {
+          "ug3": "0 == 3 && !0"
+        },
+        {
+          "tpug3": "0 && 0 == 3"
+        },
+        {
+          "ug4": "0 == 4 && !0"
+        },
+        {
+          "tpug4": "0 && 0 == 4"
+        },
+        {
+          "ug5": "0 == 5 && !0"
+        },
+        {
+          "tpug5": "0 && 0 == 5"
+        },
+        {
+          "trirail": "((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "mp7grip": "!((0 == 1 || 0 == 2 || 0 == 3 || 0 == 4 || 0 == 5))"
+        },
+        {
+          "sc3_shell": "0 == 3 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc6_shell": "0 == 6 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc7_shell": "0 == 7 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc13_shell": "0 == 13 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc14_shell": "0 == 14 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc15_shell": "0 == 15 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc16_shell": "0 == 16 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc17_shell": "0 == 17 && !0 && v.tg3d_ads_requested"
+        },
+        {
+          "sc18": "0 == 18 && !0"
+        },
+        {
+          "tpsc18": "0 && 0 == 18"
+        },
+        {
+          "sc18_zoom": "(0 == 18 && !0)"
+        },
+        {
+          "tpsc18_zoom": "(0 && 0 == 18)"
+        },
+        {
+          "glowy": false
+        }
+      ]
+    },
+    "controller.render.tg3d.native.qbz95.weapon": {
+      "geometry": "Geometry.tg3d_native_qbz95_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_qbz95"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        }
+      ]
+    }
+  }
+}

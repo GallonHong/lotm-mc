@@ -1,0 +1,47 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "car_start",
+            "npc_name": "CAR",
+            "text": "Гойда, брат!",
+            "buttons": [
+               {
+                  "name": "Driver",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:car,r=5,c=1]"
+                  ]
+               },
+               {
+                  "name": "",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:mtlb_z_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Passenger",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:car_pass,r=5,c=1]"
+                  ]
+               },
+               {
+                  "name": "Окрас Обычный",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0",
+                     "/effect @e[type=addon:bre,r=5] health_boost 0 0 true"
+                  ]
+               },
+               {
+                  "name": "Окраска ВСУ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1",
+                     "/effect @e[type=addon:bre,r=5] health_boost 0 0 true"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

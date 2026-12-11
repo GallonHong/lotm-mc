@@ -6,6 +6,8 @@ export function nextSprayState(previous, tick, gunId) {
 }
 
 export function spreadProfile(rawRecoil, count, stance = {}) {
+ // Scoped sniper hitscan follows the crosshair even on successive shots.
+ if (stance.sniperADS) return { pitchDegrees: 0, yawDegrees: 0, pelletDegrees: 0 };
  const number = Number(rawRecoil);
  const recoil = Number.isFinite(number) && number >= 0 ? number : 0.20;
  const heat = 1 + Math.min(1.2, Math.max(0, count) * 0.12);

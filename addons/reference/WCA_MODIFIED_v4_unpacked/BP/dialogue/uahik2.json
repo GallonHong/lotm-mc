@@ -1,0 +1,50 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "uahik_start2",
+            "npc_name": "Uahik",
+            "text": "",
+            "buttons": [
+               {
+                  "name": "ammo7.62x51",
+                  "commands": [
+                     "/give @p addon:ammo7.62x51 30"
+                  ]
+               },
+               {
+                  "name": "ammo7.62x54",
+                  "commands": [
+                     "/give @p addon:ammo7.62x54 30"
+                  ]
+               },
+               {
+                  "name": "ammo9x39",
+                  "commands": [
+                     "/give @p addon:ammo9x39 30"
+                  ]
+               },
+               {
+                  "name": "medickit AI-2",
+                  "commands": [
+                     "/give @p addon:ai2"
+                  ]
+               },
+               {
+                  "name": "aptechka",
+                  "commands": [
+                     "/give @p addon:aptechka"
+                  ]
+               },
+               {
+                  "name": "Next→",
+                  "commands": [
+                     "/dialogue open @p @p uahik_start3"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

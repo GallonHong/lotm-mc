@@ -1,0 +1,29 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.akmstreload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 3.251,
+            "timeline": {
+                  "0.0": [ "/event entity @s gun:reload"],
+                  "3.25": [  "/event entity @s gun:full", "/clear @s addon:akm_mag 0 1", "/give @s addon:akm_mag_empty", "/scoreboard players set @s akmst 1" ]
+            }
+        },
+        "animation.akmstreload2": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.8751,
+            "timeline": {
+                  "0.0": [ "/replaceitem entity @s[hasitem={item=addon:akmst}] slot.weapon.mainhand 0 addon:akmst", "/replaceitem entity @s[hasitem={item=addon:akmst_gp25}] slot.weapon.mainhand 0 addon:akmst_gp25", "/replaceitem entity @s[hasitem={item=addon:akmst_pbs1}] slot.weapon.mainhand 0 addon:akmst_pbs1","/event entity @s gun:reload2"],
+                  "1.875": [ "/clear @s addon:akmst 0 1", "/clear @s addon:akmst_gp25 0 1", "/clear @s addon:akmst_pbs1 0 1","/function akmstreload", "/scoreboard players set @s akmst 0", "/event entity @s gun:full" ]
+            }
+        },
+        "animation.gp25_akms_reload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 1.54171,
+            "timeline": {
+                  "0.0": [ "@s akms_gp25_gl_reload"],
+                  "1.54169": [  "@s akms_gp25_gl2","/clear @s addon:vog25 0 1" ]
+            }
+        }
+    }
+}

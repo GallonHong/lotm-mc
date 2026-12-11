@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.gun.recoil": {
+      "initial_state": "setup",
+      "states": {
+        "setup": {
+          "blend_transition": 0.6,
+          "blend_via_shortest_path": true,
+          "animations": [
+              "viewmodel_recoil_sight"
+          ],
+          "transitions": [
+            {
+              "shoot.hip": "(v.attachable_fire1 > 0 || v.attachable_fire2 > 0) && q.is_using_item && !q.is_sneaking && q.all_animations_finished"
+            },
+            {
+              "shoot.sight": "(v.attachable_fire1 > 0 || v.attachable_fire2 > 0) && q.is_using_item && q.is_sneaking && q.all_animations_finished"
+            }
+          ]
+        },
+        "shoot.hip": {
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true,
+          "animations": [
+              "viewmodel_recoil",
+              "viewmodel_recoil_up"
+          ],
+          "transitions": [
+            {
+              "setup": "(v.attachable_fire1 <= 0 && v.attachable_fire2 <= 0) || q.is_sneaking"
+            }
+          ]
+        },
+        "shoot.sight": {
+          "blend_transition": 0.6,
+          "blend_via_shortest_path": true,
+          "animations": [
+              "viewmodel_recoil_sight"
+          ],
+          "transitions": [
+            {
+              "setup": "(v.attachable_fire1 <= 0 && v.attachable_fire2 <= 0) || !q.is_sneaking"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

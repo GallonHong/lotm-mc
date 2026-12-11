@@ -1,0 +1,53 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:btr80a",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/btr80a",
+        "obves": "textures/entity/vehicle/dviglo",
+        "death": "textures/entity/vehicle/btr80a_death",
+        "camo": "textures/entity/vehicle/btr80a",
+        "obves_camo": "textures/entity/vehicle/m1151_obves_camo",
+        "death_camo": "textures/entity/vehicle/btr80a_death"
+      },
+      "geometry": {
+        "default": "geometry.btr80a",
+        "obves": "geometry.dviglo",
+        "death": "geometry.btr80a_death"
+      },
+      "animations": {
+         "move": "animation.btr80a_move",
+         "rul": "animation.m1151_rul",
+         "engine": "animation.m1151_engine",
+         "engine_on": "animation.m1151_engine_on",
+        "btr80a": "controller.animation.btr80a",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "btr80a",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.m1151": "q.mark_variant != 2" },
+        { "controller.render.obves": "q.mark_variant != 2" },
+        { "controller.render.car_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.car_engine",
+				"engine_on": "addon.car_engine_on"
+      },
+      "spawn_egg": {
+         "texture": "spawn_btr82a",
+        "texture_index": 0
+      }
+    }
+  }
+}

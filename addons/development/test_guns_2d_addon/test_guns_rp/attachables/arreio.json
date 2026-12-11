@@ -162,8 +162,8 @@
      "v.cv3z = 0;"
     ],
     "pre_animation": [
-     "v.ui = (q.is_in_ui || c.owning_entity->q.is_in_ui || (c.owning_entity->v.is_paperdoll ?? 0)) ? 1 : 0;",
-     "v.uiw = v.ui && math.abs(c.owning_entity->v.octo_wx ?? 0) + math.abs(c.owning_entity->v.octo_wz ?? 0) > 0.001;",
+     "v.ui = (q.is_in_ui || c.owning_entity->q.is_in_ui || ((c.owning_entity->v.is_paperdoll))) ? 1 : 0;",
+     "v.uiw = v.ui && math.abs((c.owning_entity->v.octo_wx)) + math.abs((c.owning_entity->v.octo_wz)) > 0.001;",
      "v.oe = c.owning_entity->q.has_property('octo:on') ? 1 : 0;",
      "v.on = v.oe ? c.owning_entity->q.property('octo:on') : 0;",
      "v.dt = math.clamp(q.delta_time, 0, 0.1);",

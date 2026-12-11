@@ -1,0 +1,140 @@
+{
+  "format_version": "1.19.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:btr3_kapsula",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "scripts": {
+        "animate": [
+        ]
+      },
+      "animations": {
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 2000,
+        "max": 2500
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [{
+          "cause": "fall",
+          "deals_damage": false
+        },
+        {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "damager",
+                    "operator": "==",
+                    "value": "bullet"
+                  }
+                ]
+              },
+              "deals_damage": true
+            },
+            "cause": "projectile",
+            "damage_multiplier": 0.1
+          }]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "BTR-3",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "addon:idi_nahuy",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:rideable": {
+        "seat_count": 4,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0.2, 0.4, -2.9]
+           },
+           {
+             "position": [-0.2, 0.4, -2.1]
+            },
+            {
+             "position": [0.2, 0.4, -2.1]
+            },
+            {
+              "position": [-0.2, 0.4, -2.9]
+             }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","kapsula","btr3" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 6,
+        "height": 2.1
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:on_death": {
+        "event": "death",
+        "target": "self"
+      }
+    },
+    "events": {
+      "addon:idi_nahuy": {
+				"queue_command": {
+					"command": [
+         "dialogue open @p[r=5,tag=!riding] @p[r=5,tag=!riding] btr3_start"
+          ]
+        }
+      },
+      "death": {
+				"queue_command": {
+					"command": [
+            "event entity @e[type=addon:btr3,c=1] death",
+            "summon addon:30mm2",
+            "kill @e[family=btr3,r=5,type=!addon:btr3]"
+         
+          ]
+        },
+        "add": {
+          "component_groups": [
+          "death"
+          ]
+        }
+      }
+    }
+  }
+}
+ 

@@ -1,0 +1,321 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.m4a1": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo_gl = query.is_item_name_any('slot.inventory', 0, 'addon:m406') || query.is_item_name_any('slot.inventory', 1, 'addon:m406') || query.is_item_name_any('slot.inventory', 2, 'addon:m406') || query.is_item_name_any('slot.inventory', 3, 'addon:m406') || query.is_item_name_any('slot.inventory', 4, 'addon:m406') || query.is_item_name_any('slot.inventory', 5, 'addon:m406') || query.is_item_name_any('slot.inventory', 6, 'addon:m406') || query.is_item_name_any('slot.inventory', 7, 'addon:m406') || query.is_item_name_any('slot.inventory', 8, 'addon:m406') || query.is_item_name_any('slot.inventory', 9, 'addon:m406') || query.is_item_name_any('slot.inventory', 10, 'addon:m406') || query.is_item_name_any('slot.inventory', 11, 'addon:m406') || query.is_item_name_any('slot.inventory', 12, 'addon:m406') || query.is_item_name_any('slot.inventory', 13, 'addon:m406') || query.is_item_name_any('slot.inventory', 14, 'addon:m406') || query.is_item_name_any('slot.inventory', 15, 'addon:m406') || query.is_item_name_any('slot.inventory', 16, 'addon:m406') || query.is_item_name_any('slot.inventory', 17, 'addon:m406') || query.is_item_name_any('slot.inventory', 18, 'addon:m406') || query.is_item_name_any('slot.inventory', 19, 'addon:m406') || query.is_item_name_any('slot.inventory', 20, 'addon:m406') || query.is_item_name_any('slot.inventory', 21, 'addon:m406') || query.is_item_name_any('slot.inventory', 22, 'addon:m406') || query.is_item_name_any('slot.inventory', 23, 'addon:m406') || query.is_item_name_any('slot.inventory', 24, 'addon:m406') || query.is_item_name_any('slot.inventory', 25, 'addon:m406') || query.is_item_name_any('slot.inventory', 26, 'addon:m406') || query.is_item_name_any('slot.hotbar', 0, 'addon:m406') || query.is_item_name_any('slot.hotbar', 1, 'addon:m406') || query.is_item_name_any('slot.hotbar', 2, 'addon:m406') || query.is_item_name_any('slot.hotbar', 3, 'addon:m406') || query.is_item_name_any('slot.hotbar', 4, 'addon:m406') || query.is_item_name_any('slot.hotbar', 5, 'addon:m406') || query.is_item_name_any('slot.hotbar', 6, 'addon:m406') || query.is_item_name_any('slot.hotbar', 7, 'addon:m406') || query.is_item_name_any('slot.hotbar', 8, 'addon:m406');",
+                        "variable.ammo = query.is_item_name_any('slot.inventory', 0, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 1, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 2, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 3, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 4, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 5, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 6, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 7, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 8, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 9, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 10, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 11, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 12, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 13, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 14, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 15, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 16, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 17, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 18, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 19, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 20, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 21, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 22, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 23, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 24, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 25, 'addon:m16_mag') || query.is_item_name_any('slot.inventory', 26, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 0, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 1, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 2, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 3, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 4, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 5, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 6, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 7, 'addon:m16_mag') || query.is_item_name_any('slot.hotbar', 8, 'addon:m16_mag');",
+                        "variable.ammo2 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1');",
+                        "variable.ammo2_1 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_pbs') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_m203');",
+                        "variable.ammo2_2 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_m68') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_m68');",
+                        "variable.ammo2_3 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_m68_pbs') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_m68_pbs');",
+                        "variable.ammo2_4 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_eotech') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_eotech');",
+                        "variable.ammo2_5 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_eotech_pbs') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_eotech_pbs');",
+                        "variable.ammo2_6 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_m203') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_m203');",
+                        "variable.ammo2_7 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_m68_m203') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_m68_m203');",
+                        "variable.ammo2_8 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_eotech_m203') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_eotech_m203');",
+                        "variable.ammo2_9 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_acog') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_acog');",
+                        "variable.ammo2_10 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_acog_pbs') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_acog_pbs');",
+                        "variable.ammo2_11 = query.is_item_name_any('slot.hotbar', 0, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 1, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 2, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 3, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 4, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 5, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 6, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 7, 'addon:m4a1_acog_m203') || query.is_item_name_any('slot.hotbar', 8, 'addon:m4a1_acog_m203');"
+                    ],
+                    "transitions": [
+                        {
+                            "shoot": "(query.property('m4a1:m203') == 0 || query.property('m4a1:m203') == 4) && q.property('addon:gun') == 0 && query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && !query.equipped_item_any_tag('slot.weapon.mainhand','pbs') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "shoot_pbs": "(query.property('m4a1:m203') == 0 || query.property('m4a1:m203') == 4) && q.property('addon:gun') == 0 && query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','pbs') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "unfire": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && !q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "reload": "q.property('addon:gun') == 1 && query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && q.is_using_item && query.all_animations_finished && v.ammo"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_1"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_2"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_3"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_4"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_5"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_6"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_7"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_8"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_9"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_10"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m16_mag') && q.scoreboard('m4a1') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_11"
+                        },
+                        {
+                            "hold_gp1": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && query.property('m4a1:m203') == 1"
+                        },
+                        {
+                            "hold_gp": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && query.property('m4a1:m203') == 3"
+                        }
+                    ]
+                },
+                "shoot": {
+                    "animations": [
+                        "m4a1fire"
+                    ],
+                    "transitions": [
+                        {
+                            "unfire": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "shoot_pbs": {
+                    "animations": [
+                        "m4a1fire_pbs"
+                    ],
+                    "transitions": [
+                        {
+                            "unfire": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unfire": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+                        "@s unfire"
+                    ]
+                },
+                "reload2": {
+                    "animations": [
+                        "m4a1reload2"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "reload": {
+                    "animations": [
+                        "m4a1reload"
+                    ],
+                    "transitions": [
+                        {
+                            "unreload": "q.property('addon:gun') != 2 && !query.equipped_item_any_tag('slot.weapon.mainhand','m4a1')"
+                        },
+                        {
+                            "unreload": "!query.equipped_item_any_tag('slot.weapon.mainhand','m4a1')"
+                        },
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unreload": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "@s gun:empty"
+                    ]
+                },
+                "hold_empty": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar §cEmpty"
+                    ]
+                },
+                "hold_gp": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                },
+                "hold_gp1": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.m4a1_m203_pereclucheniye": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo_gl = query.is_item_name_any('slot.inventory', 0, 'addon:m406') || query.is_item_name_any('slot.inventory', 1, 'addon:m406') || query.is_item_name_any('slot.inventory', 2, 'addon:m406') || query.is_item_name_any('slot.inventory', 3, 'addon:m406') || query.is_item_name_any('slot.inventory', 4, 'addon:m406') || query.is_item_name_any('slot.inventory', 5, 'addon:m406') || query.is_item_name_any('slot.inventory', 6, 'addon:m406') || query.is_item_name_any('slot.inventory', 7, 'addon:m406') || query.is_item_name_any('slot.inventory', 8, 'addon:m406') || query.is_item_name_any('slot.inventory', 9, 'addon:m406') || query.is_item_name_any('slot.inventory', 10, 'addon:m406') || query.is_item_name_any('slot.inventory', 11, 'addon:m406') || query.is_item_name_any('slot.inventory', 12, 'addon:m406') || query.is_item_name_any('slot.inventory', 13, 'addon:m406') || query.is_item_name_any('slot.inventory', 14, 'addon:m406') || query.is_item_name_any('slot.inventory', 15, 'addon:m406') || query.is_item_name_any('slot.inventory', 16, 'addon:m406') || query.is_item_name_any('slot.inventory', 17, 'addon:m406') || query.is_item_name_any('slot.inventory', 18, 'addon:m406') || query.is_item_name_any('slot.inventory', 19, 'addon:m406') || query.is_item_name_any('slot.inventory', 20, 'addon:m406') || query.is_item_name_any('slot.inventory', 21, 'addon:m406') || query.is_item_name_any('slot.inventory', 22, 'addon:m406') || query.is_item_name_any('slot.inventory', 23, 'addon:m406') || query.is_item_name_any('slot.inventory', 24, 'addon:m406') || query.is_item_name_any('slot.inventory', 25, 'addon:m406') || query.is_item_name_any('slot.inventory', 26, 'addon:m406') || query.is_item_name_any('slot.hotbar', 0, 'addon:m406') || query.is_item_name_any('slot.hotbar', 1, 'addon:m406') || query.is_item_name_any('slot.hotbar', 2, 'addon:m406') || query.is_item_name_any('slot.hotbar', 3, 'addon:m406') || query.is_item_name_any('slot.hotbar', 4, 'addon:m406') || query.is_item_name_any('slot.hotbar', 5, 'addon:m406') || query.is_item_name_any('slot.hotbar', 6, 'addon:m406') || query.is_item_name_any('slot.hotbar', 7, 'addon:m406') || query.is_item_name_any('slot.hotbar', 8, 'addon:m406');"
+                    ],
+                    "transitions": [
+                        {
+                            "gl": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && !q.is_riding && variable.attack_time && query.property('m4a1:m203') == 0"
+                        },
+                        {
+                            "gl2": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && !q.is_riding && variable.attack_time && query.property('m4a1:m203') == 4"
+                        },
+                        {
+                            "ungl": "!query.equipped_item_any_tag('slot.weapon.mainhand','m203') && query.property('m4a1:m203') == 1"
+                        },
+                        {
+                            "ungl2": "!query.equipped_item_any_tag('slot.weapon.mainhand','m203') && query.property('m4a1:m203') == 3"
+                        },
+                        {
+                            "ungl": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && variable.attack_time && query.property('m4a1:m203') == 1"
+                        },
+                        {
+                            "ungl2": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && variable.attack_time && query.property('m4a1:m203') == 3"
+                        },
+                        {
+                            "ungl": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && q.is_riding && query.property('m4a1:m203') == 1"
+                        },
+                        {
+                            "ungl2": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && q.is_riding && query.property('m4a1:m203') == 3"
+                        }
+                    ]
+                },
+                "hold_gp": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar M203"
+                    ]
+                },
+                "hold_gp1": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar M203 §cEmpty"
+                    ]
+                },
+                "gl": {
+                    "animations": [
+                        "m4a1_m203_gl"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar M203 §cEmpty"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "gl2": {
+                    "animations": [
+                        "m4a1_m203_gl2"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar M203"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "ungl": {
+                    "animations": [
+                        "m4a1_m203_ungl"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar Rifle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "ungl2": {
+                    "animations": [
+                        "m4a1_m203_ungl2"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar Rifle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.m203_m4a1": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo_gl = query.is_item_name_any('slot.inventory', 0, 'addon:m406') || query.is_item_name_any('slot.inventory', 1, 'addon:m406') || query.is_item_name_any('slot.inventory', 2, 'addon:m406') || query.is_item_name_any('slot.inventory', 3, 'addon:m406') || query.is_item_name_any('slot.inventory', 4, 'addon:m406') || query.is_item_name_any('slot.inventory', 5, 'addon:m406') || query.is_item_name_any('slot.inventory', 6, 'addon:m406') || query.is_item_name_any('slot.inventory', 7, 'addon:m406') || query.is_item_name_any('slot.inventory', 8, 'addon:m406') || query.is_item_name_any('slot.inventory', 9, 'addon:m406') || query.is_item_name_any('slot.inventory', 10, 'addon:m406') || query.is_item_name_any('slot.inventory', 11, 'addon:m406') || query.is_item_name_any('slot.inventory', 12, 'addon:m406') || query.is_item_name_any('slot.inventory', 13, 'addon:m406') || query.is_item_name_any('slot.inventory', 14, 'addon:m406') || query.is_item_name_any('slot.inventory', 15, 'addon:m406') || query.is_item_name_any('slot.inventory', 16, 'addon:m406') || query.is_item_name_any('slot.inventory', 17, 'addon:m406') || query.is_item_name_any('slot.inventory', 18, 'addon:m406') || query.is_item_name_any('slot.inventory', 19, 'addon:m406') || query.is_item_name_any('slot.inventory', 20, 'addon:m406') || query.is_item_name_any('slot.inventory', 21, 'addon:m406') || query.is_item_name_any('slot.inventory', 22, 'addon:m406') || query.is_item_name_any('slot.inventory', 23, 'addon:m406') || query.is_item_name_any('slot.inventory', 24, 'addon:m406') || query.is_item_name_any('slot.inventory', 25, 'addon:m406') || query.is_item_name_any('slot.inventory', 26, 'addon:m406') || query.is_item_name_any('slot.hotbar', 0, 'addon:m406') || query.is_item_name_any('slot.hotbar', 1, 'addon:m406') || query.is_item_name_any('slot.hotbar', 2, 'addon:m406') || query.is_item_name_any('slot.hotbar', 3, 'addon:m406') || query.is_item_name_any('slot.hotbar', 4, 'addon:m406') || query.is_item_name_any('slot.hotbar', 5, 'addon:m406') || query.is_item_name_any('slot.hotbar', 6, 'addon:m406') || query.is_item_name_any('slot.hotbar', 7, 'addon:m406') || query.is_item_name_any('slot.hotbar', 8, 'addon:m406');"
+                    ],
+                    "transitions": [
+                        {
+                            "reload": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && query.is_using_item && query.property('m4a1:m203') == 1 && v.ammo_gl"
+                        },
+                        {
+                            "shoot": "query.equipped_item_any_tag('slot.weapon.mainhand','m4a1') && query.equipped_item_any_tag('slot.weapon.mainhand','m203') && query.is_using_item && query.property('m4a1:m203') == 3"
+                        }
+                    ]
+                },
+                "reload": {
+                    "animations": [
+                        "m203_m4a1_reload"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "shoot": {
+                    "animations": [
+                        "m203_m4a1"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

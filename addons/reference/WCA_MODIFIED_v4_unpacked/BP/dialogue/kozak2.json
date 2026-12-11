@@ -1,0 +1,32 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "kozak2_start",
+            "npc_name": "KOZAK2",
+            "text": "Громи противника!",
+            "buttons": [
+               {
+                  "name": "Driver",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:kozak2,r=5,c=1]"
+                  ]
+               },
+               {
+                  "name": "Machinegunner",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:kozak2_turret,r=5,c=1]"
+                  ]
+               },
+               {
+                  "name": "Passenger",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:kozak2_pass,r=5,c=1]"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

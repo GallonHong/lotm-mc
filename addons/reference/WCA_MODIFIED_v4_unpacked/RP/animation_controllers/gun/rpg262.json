@@ -1,0 +1,219 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.rpg18_fire": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"fire": "query.property('gun:fire') == 1"}
+					]
+				},
+				"fire": {
+					"animations": [
+						{"shoot": "v.rpg18"}
+					],
+					"transitions": [
+						{
+						  "fire": "query.property('gun:fire') == 1"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.rpg18_sneak": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.rpg18"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"rpg18_sneak": "v.rpg18"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"rpg18_reload_sneak": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"rpg18_reload2_sneak": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				}
+			}
+		},
+		"controller.animation.rpg18_third": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.rpg18"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"rpg18_third": "v.rpg18"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"rpg18_reload_third": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"rpg18_reload2_third": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"rpg18_aim_third": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"rpg18_sprint_third": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sprinting"},
+						{"hold": "q.is_using_item"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		},
+		"controller.animation.rpg18_2": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.rpg18"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"rpg18": "v.rpg18"}
+					],
+					"transitions": [
+						{"empty": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"empty": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"empty": {
+					"animations": [
+						{"rpg18_empty": "v.rpg18"},
+						{"rpg18_empty2": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				}
+			}
+		},
+		"controller.animation.rpg18": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.rpg18"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"rpg18": "v.rpg18"}
+					],
+					"transitions": [
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"rpg18_reload": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload')"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"rpg18_reload2": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "!q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"rpg18_aim": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"rpg18_sprint": "v.rpg18"}
+					],
+					"transitions": [
+						{"hold": "!q.is_sprinting"},
+						{"hold": "q.is_using_item"},
+						{"reload": "q.equipped_item_any_tag('slot.weapon.mainhand','reload')"},
+						{"reload2": "q.equipped_item_any_tag('slot.weapon.mainhand','reload2')"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		}
+	}
+}

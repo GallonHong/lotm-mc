@@ -1,0 +1,69 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "tacz:marlboro",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"fp": "textures/entity/guns/marlboro",
+				"tp": "textures/entity/lods/marlboro",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"fp": "geometry.marlboro",
+				"tp": "geometry.marlboro_lod"
+			},
+			"animations": {
+				"open": "animation.marlboro.open",
+				"ignite": "animation.marlboro.ignite",
+				"hold": "animation.marlboro.hold",
+				"exhale": "animation.marlboro.exhale",
+				"burn": "animation.marlboro.burn",
+				"idle": "animation.marlboro.idle",
+				"tp": "animation.marlboro.tp",
+				"sling": "animation.marlboro.sling",
+				"smoke": "controller.animation.marlboro",
+				"menu_preview": "animation.marlboro.menu_preview",
+				"menu": "controller.animation.gun.menu_preview"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"tp": "!c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"sling": "c.item_slot != 'main_hand'"
+					},
+					{
+						"smoke": "c.is_first_person && c.item_slot == 'main_hand'"
+					},
+					{
+						"menu": "c.is_first_person && c.item_slot == 'main_hand'"
+					}
+				],
+				"pre_animation": [
+					"v.menu_open = q.cooldown_time_remaining('attachable_menu');"
+				]
+			},
+			"sound_effects": {
+				"marlboro.burn": "marlboro.burn",
+				"marlboro.ignite": "marlboro.ignite",
+				"marlboro.ignite1": "marlboro.ignite1",
+				"marlboro.open": "marlboro.open",
+				"marlboro.puff": "marlboro.puff",
+				"marlboro.pull": "marlboro.pull"
+			},
+			"render_controllers": [
+				{
+					"controller.render.item.fp": "c.is_first_person && c.item_slot == 'main_hand'"
+				},
+				{
+					"controller.render.item.tp": "!c.is_first_person"
+				}
+			]
+		}
+	}
+}

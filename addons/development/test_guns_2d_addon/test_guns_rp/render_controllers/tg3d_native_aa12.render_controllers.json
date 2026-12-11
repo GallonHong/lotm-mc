@@ -1,0 +1,58 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.native.aa12.arms": {
+      "geometry": "Geometry.tg3d_native_aa12_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "aa12larm": "v.tg3d_free_offhand"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.aa12.weapon": {
+      "geometry": "Geometry.tg3d_native_aa12_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_aa12"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "sc*": false
+        },
+        {
+          "tp*": false
+        },
+        {
+          "ug*": false
+        },
+        {
+          "mz*": false
+        },
+        {
+          "rails": false
+        },
+        {
+          "aa12tp": false
+        }
+      ]
+    }
+  }
+}

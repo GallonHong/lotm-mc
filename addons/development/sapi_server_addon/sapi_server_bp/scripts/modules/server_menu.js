@@ -22,6 +22,7 @@ import { BattlePassManager } from "./battle_pass.js";
 
 /** 服务器 Add-on 菜单。LOTM 功能只通过跨包事件调用，不直接导入 LOTM 源码。 */
 export class ServerMenuManager {
+ static seasonDisplay = "等待时令同步";
  static menuRequests = new Map();
 
  static clearPendingMenu(playerId) {
@@ -92,12 +93,7 @@ export class ServerMenuManager {
   // Keep this title stable: the optional Apocalypse UI resource pack uses
   // it as a JSON UI skin gate. Without that pack this remains a normal,
   // fully functional ActionForm.
-  let seasonDisplay = "";
-  try {
-   seasonDisplay = String(world.getDynamicProperty("apoc:season_display") || "§a春季 · 第1天");
-  } catch {
-   seasonDisplay = "§a春季 · 第1天";
-  }
+  const seasonDisplay = this.seasonDisplay;
 
   const form = new ActionFormData()
    .title("§l§2幸存者联盟§r")
@@ -211,12 +207,7 @@ export class ServerMenuManager {
   if (!allowOrdinaryAction(player)) return;
   if (!Utils.isValid(player)) return;
   const actions = [];
-  let seasonDisplay = "";
-  try {
-   seasonDisplay = String(world.getDynamicProperty("apoc:season_display") || "§a春季 · 第1天");
-  } catch {
-   seasonDisplay = "§a春季 · 第1天";
-  }
+  const seasonDisplay = this.seasonDisplay;
 
   const form = new ActionFormData()
    .title("§l§6便捷终端与更多")
@@ -253,10 +244,11 @@ export class ServerMenuManager {
    .title("§l§c服务器管理员控制台")
    .body(`§e在线玩家: §e${world.getAllPlayers().length}\n§fLOTM 联动: ${Integration.isLotmAvailable() ? "§a已连接" : "§c未连接"}\n§f日常事件联动: ${dailyEventsReady ? "§a已连接" : "§c未连接（突发事件入口仍保留）"}`);
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add(`§l§6发布每日突发事件\n§r§f${dailyEventsReady ? "选择预设并手填事件坐标" : "需要启用 Daily Events BP"}`, "textures/ui/infobulb", () => {
+  add(`§l§6发布每日突发事件\n§r§f${dailyEventsReady ? "分类发布 · 每日排期" : "需要启用 Daily Events BP"}`, "textures/ui/infobulb", () => {
    if (!Integration.isDailyEventsAvailable()) return Utils.tell(player, "§cDaily Events 未连接。请启用最新 Survival Daily & World Events BP，并退出世界后重新进入。");
    Integration.send(player, "daily:news_admin");
   });
+  add("§l§6后室设置\n§r§f世界、视觉与音频", "textures/ui/settings_glyph_color_2x", () => Integration.send(player, "apoc_backrooms:admin_settings"));
   add("§l§b公共传送点管理", "textures/ui/World", () => TeleportManager.openAdminMenu(player, () => this.openAdminPanel(player, onBack)));
   add("§l§6主城与保护区管理", "textures/ui/village_hero_effect", () => RegionManager.openAdminMenu(player, () => this.openAdminPanel(player, onBack)));
   add("§l§e管理与审计日志", "textures/ui/achievements", () => AuditManager.openAdminUI(player, () => this.openAdminPanel(player, onBack)));

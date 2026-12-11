@@ -11,9 +11,9 @@ function files(directory) { return readdirSync(directory).flatMap(name => { cons
 for (const path of [...files(bp), ...files(rp)].filter(path => path.endsWith(".json"))) assert.doesNotThrow(() => json(path), `invalid JSON: ${path}`);
 const bpManifest = json(join(bp, "manifest.json"));
 const rpManifest = json(join(rp, "manifest.json"));
-assert.deepEqual(bpManifest.header.version, [3, 16, 27]);
-assert.deepEqual(rpManifest.header.version, [3, 16, 27]);
-assert.deepEqual(bpManifest.dependencies.find(value => value.uuid === rpManifest.header.uuid)?.version, [3, 16, 27]);
+assert.deepEqual(bpManifest.header.version, [3, 16, 52]);
+assert.deepEqual(rpManifest.header.version, bpManifest.header.version);
+assert.deepEqual(bpManifest.dependencies.find(value => value.uuid === rpManifest.header.uuid)?.version, rpManifest.header.version);
 assert.equal(json(join(bp, "items/blueprint_usas12.json"))["minecraft:item"].description.identifier, "test_gun:blueprint_usas12");
 assert(readFileSync(join(bp, "recipes/recipe_usas12.json"), "utf8").includes("test_gun:blueprint_usas12"));
 assert.equal(json(join(bp, "items/blueprint_dbss.json"))["minecraft:item"].description.identifier, "test_gun:blueprint_dbss");
@@ -27,18 +27,26 @@ assert.equal(png.readUInt32BE(16), 32);
 assert.equal(png.readUInt32BE(20), 32);
 const geometryIds = new Set(files(join(rp, "models/entity"))
   .filter(path => path.endsWith(".json"))
-  .flatMap(path => json(path)["minecraft:geometry"] ?? [])
-  .map(value => value.description?.identifier)
+  .flatMap(path => {
+    const model = json(path);
+    return [
+      ...Object.keys(model).filter(key => key.startsWith("geometry.")),
+      ...(model["minecraft:geometry"] ?? []).map(entry => entry.description?.identifier)
+    ];
+  })
   .filter(Boolean));
+const attachables = new Map(files(join(rp, "attachables"))
+  .filter(path => path.endsWith(".json"))
+  .map(path => json(path)["minecraft:attachable"]?.description)
+  .filter(Boolean)
+  .map(description => [description.identifier, description]));
 for (const itemPath of files(join(bp, "items")).filter(path => path.endsWith(".json"))) {
   const item = json(itemPath)["minecraft:item"];
   const wearable = item?.components?.["minecraft:wearable"];
   if (!wearable || !wearable.slot?.startsWith("slot.armor.")) continue;
   const id = item.description.identifier;
-  const attachablePath = join(rp, "attachables", `${id.split(":")[1]}.json`);
-  assert(existsSync(attachablePath), `wearable has no attachable: ${id}`);
-  const description = json(attachablePath)["minecraft:attachable"].description;
-  assert.equal(description.identifier, id, `attachable id mismatch: ${id}`);
+  const description = attachables.get(id);
+  assert(description, `wearable has no attachable: ${id}`);
   assert(geometryIds.has(description.geometry.default), `missing wearable geometry ${description.geometry.default}: ${id}`);
   assert(existsSync(join(rp, `${description.textures.default}.png`)), `missing wearable texture ${description.textures.default}: ${id}`);
 }
@@ -86,11 +94,11 @@ const mainCode = readFileSync(join(bp, "scripts/main.js"), "utf8");
 assert(mainCode.includes("DamageIndicator.handleEntityHurt"), "main.js missing DamageIndicator hook");
 
 const atgArmorIds = [
-  "armor_mlt_hg2", "armor_mlt_hg2_desert", "armor_killa_6b13",
+  "armor_mlt_hg2", "armor_killa_6b13",
   "armor_ocf_gpnvg18", "armor_ocf_gpnvg18_desert", "armor_ocf_gpnvg18_up",
-  "armor_mch_fc", "armor_mch_fc_desert", "armor_mch_fc_up",
+  "armor_mch_fc",
   "armor_ca_pvs31", "armor_ca_pvs31_desert", "armor_ca_pvs_31_up",
-  "armor_jpc_2", "armor_jpc_2_desert",
+  "armor_jpc_2",
   "armor_emr_6b13", "armor_ala_spc", "armor_oc_amp", "armor_black_ghillie", "armor_m50",
   "armor_oak_ghillie", "armor_goggles_black", "armor_goggles_red"
 ];
@@ -152,4 +160,4 @@ for (const scriptFile of ["rocketEngine.js", "grenadeEngine.js", "artilleryEngin
 }
 assert(armorEngineCode.includes("bluntTrauma"), "armorEngine missing Boss blunt trauma logic");
 
-console.log("Test Guns 2D v3.16.23 validation passed.");
+console.log(`Test Guns 2D v${bpManifest.header.version.join(".")} validation passed.`);

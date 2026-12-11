@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:amd63",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/amd63"
+      },
+      "geometry": {
+        "default":  "geometry.amd63"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.amd63 = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"amd63_controller": "c.is_first_person"},
+          {"amd63_fire_controller": "variable.amd63 && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "amd63_controller": "controller.animation.amd63",
+        "amd63_reload": "animation.amd63_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "sobr_scene",
+        "npc_name": "Собр Алмаз",
+        "text": "",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_kbs_strelok",
+              "give @p ru:f_gorka_multicam",
+              "give @p ru:b_kbs_strelok",
+              "give @p ru:h_somov_multicam",
+              "give @p addon:ak74m_zenit_eotech",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Разведчик",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_avs_multicam",
+              "give @p ru:f_multicam_emr",
+              "give @p ru:b_kbs_strelok",
+              "give @p ru:h_somov_multicam",
+              "give @p addon:asvalm",
+              "give @p addon:asval_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Гранатамётчик",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_plate_ratnik",
+              "give @p ru:f_atacs_au",
+              "give @p addon:rpg_sumka",
+              "give @p ru:h_somov_multicam",
+              "give @p addon:ak74m_zenit_eotech",
+              "give @p addon:rpoa 2",
+              "give @p addon:rpg7",
+              "give @p addon:pg7vl_item 4",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Пулемётчик",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_plate_ratnik",
+              "give @p ru:f_atacs_au",
+              "give @p ru:b_kbs_strelok",
+              "give @p ru:h_somov_multicam",
+              "give @p addon:pkp_zenit",
+              "give @p addon:pkm_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Снайпер",
+            "commands": [
+              "clear @p",
+              "give @p item:camouflage_forest",
+              "give @p ru:f_softshell_olive_multicam",
+              "give @p addon:backpack_atacs",
+              "give @p ru:h_somov_multicam",
+              "give @p addon:svds",
+              "give @p addon:svd_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "дальше",
+            "commands": [
+              "dialogue open @p @p sobr1_scene"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

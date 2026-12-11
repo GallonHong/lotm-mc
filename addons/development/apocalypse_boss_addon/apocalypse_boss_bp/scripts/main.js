@@ -1,3 +1,4 @@
+import { bossSkillTargets } from "./bossSkillTargets.js";
 import { isCombatExcluded } from "./downedTarget.js";
 import "./bossArmor.js";
 import "./raidBosses.js";
@@ -36,11 +37,7 @@ class BossSkillEngine {
     if (currentTick - info.lastSkillTick < 120) continue;
     
     // 获取附近目标
-    const targets = dim.getEntities({
-     location: boss.location,
-     maxDistance: 24,
-     families: ['player']
-    }).filter(player => !isCombatExcluded(player));
+    const targets = bossSkillTargets(dim, boss.location, 24).filter(player => !isCombatExcluded(player));
     
     if (targets.length === 0) continue;
     const target = targets[0]; // 锁定最近玩家
@@ -67,7 +64,7 @@ class BossSkillEngine {
     dim.playSound('mob.drowned.say', bLoc, { volume: 2.0, pitch: 0.6 });
     dim.spawnParticle('minecraft:water_splash_particle', { x: bLoc.x, y: bLoc.y + 1, z: bLoc.z });
 
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 16, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 16)) {
      if (isCombatExcluded(p)) continue;
      const pLoc = p.location;
      const pullX = (bLoc.x - pLoc.x) * 0.15;
@@ -81,7 +78,7 @@ class BossSkillEngine {
      dim.playSound('item.trident.thunder', bLoc, { volume: 2.5, pitch: 0.9 });
      dim.spawnParticle('minecraft:critical_hit_emitter', { x: bLoc.x, y: bLoc.y + 1.5, z: bLoc.z });
 
-     for (const p of dim.getEntities({ location: bLoc, maxDistance: 10, families: ['player'] })) {
+     for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isCombatExcluded(p)) continue;
       p.applyDamage(8, { cause: 'magic', damagingEntity: boss });
       p.applyKnockback((tLoc.x - bLoc.x) * 0.3, (tLoc.z - bLoc.z) * 0.3, 1.2, 0.4);
@@ -97,7 +94,7 @@ class BossSkillEngine {
     dim.playSound('random.anvil_land', bLoc, { volume: 2.0, pitch: 0.7 });
     dim.spawnParticle('minecraft:huge_explosion_emitter', bLoc);
 
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 12, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 12)) {
      if (isCombatExcluded(p)) continue;
      p.applyDamage(10, { cause: 'entityAttack', damagingEntity: boss });
      p.applyKnockback(0, 0, 0.2, 1.1);
@@ -136,7 +133,7 @@ class BossSkillEngine {
     dim.playSound('random.fizz', tLoc, { volume: 2.0, pitch: 0.8 });
 
     dim.spawnParticle('minecraft:dragon_breath_fire', tLoc);
-    for (const p of dim.getEntities({ location: tLoc, maxDistance: 5, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, tLoc, 5)) {
      if (isCombatExcluded(p)) continue;
      p.addEffect('poison', 100, { amplifier: 1, showParticles: true });
      p.addEffect('weakness', 100, { amplifier: 1, showParticles: true });
@@ -175,7 +172,7 @@ class BossSkillEngine {
     dim.playSound('random.anvil_land', bLoc, { volume: 2.5, pitch: 0.5 });
     dim.spawnParticle('minecraft:huge_explosion_emitter', bLoc);
 
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 10, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isCombatExcluded(p)) continue;
      p.applyDamage(14, { cause: 'contact', damagingEntity: boss });
      p.applyKnockback(0, 0, 0, 1.3);
@@ -191,7 +188,7 @@ class BossSkillEngine {
     dim.playSound('sirenhead.screech', bLoc, { volume: 3.5, pitch: 0.9 });
     dim.spawnParticle('minecraft:sonic_explosion', { x: bLoc.x, y: bLoc.y + 7.5, z: bLoc.z });
 
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 32, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 32)) {
      if (isCombatExcluded(p)) continue;
      p.addEffect('slowness', 80, { amplifier: 1, showParticles: true });
      p.applyDamage(8, { cause: 'sonicBoom', damagingEntity: boss });

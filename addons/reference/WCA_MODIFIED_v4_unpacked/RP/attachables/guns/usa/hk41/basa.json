@@ -1,0 +1,37 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:hk41",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/nato/hk41"
+      },
+      "geometry": {
+        "default":  "geometry.hk41"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.hk41 = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"hk41_controller": "c.is_first_person"},
+          {"hk41_fire_controller": "variable.hk41"}
+
+        ]
+      },
+      "animations": {
+        "hk41_controller": "controller.animation.hk41",
+        "hk41_fire_controller": "controller.animation.hk41_fire",
+        "hk41_shoot": "animation.hk41_shoot",
+        "hk41_reload": "animation.hk41_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

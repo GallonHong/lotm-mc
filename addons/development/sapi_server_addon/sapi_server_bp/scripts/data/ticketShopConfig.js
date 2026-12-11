@@ -18,9 +18,9 @@ export const TICKET_SHOP_TIERS = Object.freeze([
 	{
 		id: "weekly",
 		name: "§l§d★ 每周限量 · 传说蓝图与高阶核心",
-		banner: "§d◈ 每周一 00:00 (UTC+8) 重置 · 含 4,000 金币箱、特斯拉电弧 & MGL 蓝图 ◈",
+		banner: "§d◈ 每周一 00:00 (UTC+8) 重置 · 含 4,000 金币箱、特斯拉电弧 & M32 MGL 蓝图 ◈",
 		icon: "textures/items/nether_star",
-		description: "4,000 金币箱 / 特斯拉电弧 & MGL 传说蓝图 / 无人机图纸 / 钢琴",
+		description: "4,000 金币箱 / 特斯拉电弧 & M32 MGL 传说蓝图 / 无人机图纸 / 钢琴",
 	},
 	{
 		id: "unlimited",
@@ -159,7 +159,7 @@ export const TICKET_SHOP_ITEMS = Object.freeze({
 		{
 			key: "weekly_bp_mgl",
 			id: "test_gun:blueprint_mgl",
-			name: "§l§6★ MGL 40mm 自动榴弹炮蓝图 §c[传说]",
+			name: "§l§6★ M32 MGL 40mm 自动榴弹炮蓝图 §c[传说]",
 			icon: "textures/guns/mgl_actual",
 			ticketCost: 1200,
 			bundleAmount: 1,
@@ -314,7 +314,7 @@ export const TICKET_SHOP_ITEMS = Object.freeze({
 		{
 			key: "weekly_bp_scarh",
 			id: "test_gun:blueprint_scarh",
-			name: "§9SCAR-H Rare 蓝图",
+			name: "§9M7 哨戒突击步枪蓝图",
 			icon: "textures/guns/blueprint_scarh_stripper",
 			ticketCost: 105,
 			bundleAmount: 1,

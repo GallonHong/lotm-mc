@@ -15,7 +15,10 @@
   },
   "apoc_tactical_crosshair_factory": {
     "type": "panel",
-    "size": ["100%", "100%"],
+    "size": [
+      "100%",
+      "100%"
+    ],
     "factory": {
       "name": "hud_actionbar_text_factory",
       "control_ids": {
@@ -25,7 +28,10 @@
   },
   "apoc_tactical_crosshair": {
     "type": "panel",
-    "size": ["100%", "100%"],
+    "size": [
+      "100%",
+      "100%"
+    ],
     "anchor_from": "center",
     "anchor_to": "center",
     "property_bag": {
@@ -45,9 +51,166 @@
           "texture": "textures/ui/tactical_crosshair",
           "anchor_from": "center",
           "anchor_to": "center",
-          "offset": [0, 0],
-          "size": [32, 32],
-          "layer": 25
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            32,
+            32
+          ],
+          "layer": 25,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(((#ab_raw - '机载发射') = #ab_raw) and ((#ab_raw - '机载装填') = #ab_raw))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "firing": {
+          "type": "image",
+          "texture": "textures/ui/tactical_crosshair",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            46,
+            46
+          ],
+          "layer": 25,
+          "alpha": 1,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#ab_raw - '机载发射') = #ab_raw))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "loading": {
+          "type": "image",
+          "texture": "textures/ui/tactical_crosshair",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            23,
+            23
+          ],
+          "layer": 25,
+          "alpha": 0.75,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#ab_raw - '机载装填') = #ab_raw))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "hud_actionbar_text": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "offset": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "ordinary_message": {
+          "type": "image",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "center",
+          "offset": [
+            0,
+            -68
+          ],
+          "size": [
+            "100%c + 12px",
+            "100%c + 5px"
+          ],
+          "texture": "textures/ui/hud_tip_text_background",
+          "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+          "controls": [
+            {
+              "actionbar_message": {
+                "type": "label",
+                "text": "$actionbar_text",
+                "color": "$tool_tip_text",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out"
+              }
+            }
+          ],
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "((#ab_raw - '【弹药栏】') = #ab_raw)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "ammo_message": {
+          "type": "label",
+          "text": "#text",
+          "color": "$tool_tip_text",
+          "localize": false,
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [
+            -4,
+            -9
+          ],
+          "text_alignment": "right",
+          "shadow": true,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#ab_raw - '【弹药栏】') = #ab_raw))",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#ab_raw - '【弹药栏】')",
+              "target_property_name": "#text"
+            }
+          ]
         }
       }
     ]

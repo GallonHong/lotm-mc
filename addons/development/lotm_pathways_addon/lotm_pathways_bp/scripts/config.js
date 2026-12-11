@@ -2,7 +2,7 @@
 export const Config = {
   system: {
     serverName: "§l§5LOTM Pathways§r",
-    version: "1.4.0",
+    version: "1.4.10",
     adminTag: "admin",
     menuItem: "minecraft:compass",
     menuItemName: "§r§l§5非凡秘典导航",

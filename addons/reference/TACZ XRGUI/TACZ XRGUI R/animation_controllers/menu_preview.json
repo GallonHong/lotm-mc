@@ -1,0 +1,30 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.gun.menu_preview": {
+			"initial_state": "off",
+			"states": {
+				"off": {
+					"animations": [],
+					"transitions": [
+						{
+							"on": "v.menu_open > 0"
+						}
+					]
+				},
+				"on": {
+					"blend_transition": 0.35,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"menu_preview"
+					],
+					"transitions": [
+						{
+							"off": "v.menu_open <= 0"
+						}
+					]
+				}
+			}
+		}
+	}
+}

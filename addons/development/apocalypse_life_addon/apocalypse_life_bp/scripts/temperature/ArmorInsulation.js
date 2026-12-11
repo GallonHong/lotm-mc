@@ -13,9 +13,9 @@ const ARMOR_PROPERTIES = {
  "cloth_hunting_vest": { cold: 0.22, heat: 0.05 },
 
  // 2. Test Guns 密闭与吉利服伪装系列 (极高锁温保暖)
- "armor_black_ghillie": { cold: 0.30, heat: -0.15 },
+
  "armor_epic_ghillie_suit": { cold: 0.35, heat: -0.18 },
- "armor_oak_ghillie": { cold: 0.30, heat: -0.15 },
+
  "armor_hazmat_top": { cold: 0.32, heat: -0.20 }, // 防化服全密闭防风
 
  // 3. Test Guns 重型防弹装具系列 (防寒优良，夏日偏闷)
@@ -30,7 +30,6 @@ const ARMOR_PROPERTIES = {
  // 4. Test Guns 轻型透气散热系列 (夏季首选)
  "armor_vest_light": { cold: 0.08, heat: 0.22 },
  "armor_jpc_2": { cold: 0.10, heat: 0.18 },
- "armor_jpc_2_desert": { cold: 0.08, heat: 0.25 }, // 沙漠轻装，强力散热
  "armor_ala_spc": { cold: 0.12, heat: 0.15 },
 
  // 5. Test Guns 头盔与面罩系列
@@ -39,7 +38,7 @@ const ARMOR_PROPERTIES = {
  "armor_mch_fc": { cold: 0.14, heat: 0.0 },
  "armor_mlt_hg2": { cold: 0.14, heat: 0.0 },
  "armor_gasmask": { cold: 0.10, heat: -0.06 },
- "armor_m50": { cold: 0.10, heat: -0.06 },
+
 
  // 6. Test Guns 护腿与战术靴系列
  "armor_wasp_boots": { cold: 0.15, heat: 0.05 },

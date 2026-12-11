@@ -1,3 +1,5 @@
+import { LegendaryGunSkills } from './legendaryGunSkills.js';
+import { GunVisuals } from './gunVisuals.js';
 import { FlamethrowerEngine } from './flamethrowerEngine.js';
 import { EpicGunPassives } from './epicGunPassives.js';
 import { BaizhanEngine } from './baizhanEngine.js';
@@ -15,6 +17,8 @@ import { MeleeEngine } from './meleeEngine.js';
 
 /** Cancel delayed damage before restoring inventory or allowing another match. */
 export function stopPvpGunTasks(player, { downed = false } = {}) {
+ LegendaryGunSkills.clearEntity(player.id);
+ GunVisuals.cancelInspect(player);
  FlamethrowerEngine.clear(player.id);
  EpicGunPassives.clearEntity(player.id);
  BaizhanEngine.clear(player.id);

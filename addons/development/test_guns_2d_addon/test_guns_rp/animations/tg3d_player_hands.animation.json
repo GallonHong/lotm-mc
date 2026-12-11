@@ -8,13 +8,13 @@
         "rightArm": {
           "position": [
             "(6.187527009) * 1 + (-1.000000000) * (variable.tg3d_view_aim_x * variable.tg3d_hand_aim)",
-            "(-7.875080847) * 1 + (1.000000000) * (variable.tg3d_view_aim_y * variable.tg3d_hand_aim) + (-2.500000000) * variable.tg3d_hand_reload + (-1.000000000) * variable.tg3d_hand_run",
+            "(-7.875080847) * 1 + ((variable.tg3d_view_aim_y + 2.8) * variable.tg3d_hand_aim) + (-2.500000000) * variable.tg3d_hand_reload + (-1.000000000) * variable.tg3d_hand_run",
             "(9.837823013) * 1 + (-2.000000000) * variable.tg3d_hand_reload + (-1.500000000) * variable.tg3d_hand_kick + (-1.500000000) * variable.tg3d_hand_run"
           ],
           "rotation": [
             95,
             -45,
-            115
+            "115 - 5 * variable.tg3d_ak47_reach"
           ],
           "scale": 1
         },
@@ -39,14 +39,14 @@
       "bones": {
         "leftArm": {
           "position": [
-            "(3.812472991) * 1 + (-1.000000000) * (variable.tg3d_view_aim_x * variable.tg3d_hand_aim)",
-            "(-6.975080847) * 1 + (1.000000000) * (variable.tg3d_view_aim_y * variable.tg3d_hand_aim) + (-2.500000000) * variable.tg3d_hand_reload + (-1.000000000) * variable.tg3d_hand_run",
-            "(16.837823013) * 1 + (-2.000000000) * variable.tg3d_hand_reload + (-1.500000000) * variable.tg3d_hand_kick + (-1.500000000) * variable.tg3d_hand_run - (variable.is_holding_pistol ? 6 : 0)"
+            "(3.812472991) * 1 + 0.85 * (1 - variable.tg3d_hand_aim) + 1.2 * variable.tg3d_hand_reload + (-1.000000000) * (variable.tg3d_view_aim_x * variable.tg3d_hand_aim) - 1.55 * variable.tg3d_ak47_reach + 0.35 * variable.tg3d_ak47_mag + variable.tg3d_reload_hand_position_x",
+            "(-6.975080847) * 1 + 0.45 * (1 - variable.tg3d_hand_aim) - 1.4 * variable.tg3d_hand_reload + ((variable.tg3d_view_aim_y + 2.8) * variable.tg3d_hand_aim) + (-2.500000000) * variable.tg3d_hand_reload + (-1.000000000) * variable.tg3d_hand_run - 0.45 * variable.tg3d_ak47_reach - 2.65 * variable.tg3d_ak47_mag + variable.tg3d_reload_hand_position_y",
+            "(16.837823013) * 1 + (-2.000000000) * variable.tg3d_hand_reload + (-1.500000000) * variable.tg3d_hand_kick + (-1.500000000) * variable.tg3d_hand_run - (variable.is_holding_pistol ? 6 : 0) - 2.05 * variable.tg3d_ak47_reach + 0.65 * variable.tg3d_ak47_mag + variable.tg3d_reload_hand_position_z"
           ],
           "rotation": [
-            95,
-            45,
-            -115
+            "95 - 8 * variable.tg3d_ak47_reach + 13 * variable.tg3d_ak47_mag + variable.tg3d_reload_hand_rotation_x",
+            "45 - 12 * variable.tg3d_ak47_reach + variable.tg3d_reload_hand_rotation_y",
+            "-115 + 17 * variable.tg3d_ak47_reach + 7 * variable.tg3d_ak47_mag + variable.tg3d_reload_hand_rotation_z"
           ],
           "scale": 1
         }

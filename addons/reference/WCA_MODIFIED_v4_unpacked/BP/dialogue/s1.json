@@ -1,0 +1,47 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "sso1_scene",
+        "npc_name": "ССО Украины",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Специалист ПВО",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_korsar_m3s",
+              "give @p ua:mm14_flis",
+              "give @p ua:tactic_backpack",
+              "give @p addon:ugla 3",
+              "give @p ua:h_ops_mm14_lenta",
+              "give @p addon:m4a1",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Лидер",
+            "commands": [
+              "clear @p[tag=l]",
+              "give @p[tag=l] ua:v_peryn_mawka",
+              "give @p[tag=l] ua:mawka",
+              "give @p[tag=l] usa:tactic_backpack",
+              "give @p[tag=l] ua:h_ops_mawka",
+              "give @p[tag=l] addon:m4a1_eotech",
+              "give @p[tag=l] addon:m16_mag 9",
+              "give @p[tag=l] addon:m67 4",
+              "give @p[tag=l] addon:ifak 4",
+              "give @p[tag=l] ua:blue_5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

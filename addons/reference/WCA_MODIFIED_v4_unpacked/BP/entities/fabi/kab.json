@@ -1,0 +1,101 @@
+{
+    "format_version": "1.17.10",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "addon:kab",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "runtime_identifier": "minecraft:snowball"
+        },
+
+        "component_groups": {
+            "minecraft:exploding": {
+                "minecraft:explode": {
+                    "fuseLength": 0,
+                    "fuseLit": true,
+                    "power": 1.5,
+                    "fire_affected_by_griefing": true,
+                    "destroy_affected_by_griefing": true,
+                    "breaks_blocks": true
+                }
+            }
+        },
+
+        "components": {
+
+            "minecraft:tick_world": {
+                "distance_to_players": 250,
+                "radius": 2
+            },
+
+            "minecraft:collision_box": {
+                "width": 0.4,
+                "height": 0.4
+            },
+
+            "minecraft:scale": {
+                "value": 1.2
+            },
+
+            "minecraft:projectile": {
+                "power": 2.8,
+                "gravity": 0.045,
+                "uncertaintyBase": 0,
+                "angleoffset": 0,
+                "anchor": 1,
+
+                "offset": [0, -1.2, 0],
+
+                "onHit": {
+                    "impact_damage": {
+                        "damage": 0,
+                        "knockback": false
+                    },
+                    "definition_event": {
+                        "affectProjectile": true,
+                        "eventTrigger": {
+                            "event": "minecraft:explode",
+                            "target": "self"
+                        }
+                    }
+                }
+            },
+
+            "minecraft:physics": {}
+        },
+
+        "events": {
+            "minecraft:explode": {
+                "queue_command": {
+                    "command": [
+                        "particle addon:grab",
+                        "particle addon:vog_dim2",
+                        "particle tank:shockwave ~ ~ ~",
+                        "particle mw:big_explosionvspuh_min ~ ~ ~",
+                        "particle addon:iskr_min ~ ~ ~",
+                        "particle addon:flahbah1_min ~ ~ ~",
+                        "playsound addon.m777_bah @a[r=200]",
+                        "playsound addon.m777_bah_b @a[r=1000]",
+                        "fill ~-10 ~0 ~-10 ~10 ~10 ~10 air replace oak_leaves",
+                        "particle addon:babahtank2dum2_min ~ ~3 ~",
+                        "particle addon:babahtank2dum2_min ~ ~3 ~",
+                        "summon addon:smoke",
+                        "summon addon:kab1 ~ ~ ~",
+                        "particle addon:dumsm_min ~ ~2.5 ~",
+                        "particle addon:babahtank_min",
+                        "playsound addon.kontuziya @a[r=5.5]",
+                        "effect @a[r=4] slowness 3 1 true",
+                        "effect @a[r=4] blindness 3 1 true",
+                        "camerashake add @a[r=5.5] 0.5 0.5 rotational"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "minecraft:exploding"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,207 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "test_gun:kc17_creation",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha",
+        "mesh_translucent": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/tg3d_trio/kc17_creation",
+        "ammo_00": "textures/entity/tg3d_trio/counter/00",
+        "ammo_01": "textures/entity/tg3d_trio/counter/01",
+        "ammo_02": "textures/entity/tg3d_trio/counter/02",
+        "ammo_03": "textures/entity/tg3d_trio/counter/03",
+        "ammo_04": "textures/entity/tg3d_trio/counter/04",
+        "ammo_05": "textures/entity/tg3d_trio/counter/05",
+        "ammo_06": "textures/entity/tg3d_trio/counter/06",
+        "ammo_07": "textures/entity/tg3d_trio/counter/07",
+        "ammo_08": "textures/entity/tg3d_trio/counter/08",
+        "ammo_09": "textures/entity/tg3d_trio/counter/09",
+        "ammo_10": "textures/entity/tg3d_trio/counter/10",
+        "ammo_11": "textures/entity/tg3d_trio/counter/11",
+        "ammo_12": "textures/entity/tg3d_trio/counter/12",
+        "ammo_13": "textures/entity/tg3d_trio/counter/13",
+        "ammo_14": "textures/entity/tg3d_trio/counter/14",
+        "ammo_15": "textures/entity/tg3d_trio/counter/15",
+        "ammo_16": "textures/entity/tg3d_trio/counter/16",
+        "ammo_17": "textures/entity/tg3d_trio/counter/17",
+        "ammo_18": "textures/entity/tg3d_trio/counter/18",
+        "ammo_19": "textures/entity/tg3d_trio/counter/19",
+        "ammo_20": "textures/entity/tg3d_trio/counter/20",
+        "ammo_21": "textures/entity/tg3d_trio/counter/21",
+        "ammo_22": "textures/entity/tg3d_trio/counter/22",
+        "ammo_23": "textures/entity/tg3d_trio/counter/23",
+        "ammo_24": "textures/entity/tg3d_trio/counter/24",
+        "ammo_25": "textures/entity/tg3d_trio/counter/25",
+        "ammo_26": "textures/entity/tg3d_trio/counter/26",
+        "ammo_27": "textures/entity/tg3d_trio/counter/27",
+        "ammo_28": "textures/entity/tg3d_trio/counter/28",
+        "ammo_29": "textures/entity/tg3d_trio/counter/29",
+        "ammo_30": "textures/entity/tg3d_trio/counter/30",
+        "ammo_31": "textures/entity/tg3d_trio/counter/31",
+        "ammo_32": "textures/entity/tg3d_trio/counter/32",
+        "ammo_33": "textures/entity/tg3d_trio/counter/33",
+        "ammo_34": "textures/entity/tg3d_trio/counter/34",
+        "ammo_35": "textures/entity/tg3d_trio/counter/35",
+        "ammo_36": "textures/entity/tg3d_trio/counter/36",
+        "ammo_37": "textures/entity/tg3d_trio/counter/37",
+        "ammo_38": "textures/entity/tg3d_trio/counter/38",
+        "ammo_39": "textures/entity/tg3d_trio/counter/39",
+        "ammo_40": "textures/entity/tg3d_trio/counter/40",
+        "ammo_41": "textures/entity/tg3d_trio/counter/41",
+        "ammo_42": "textures/entity/tg3d_trio/counter/42",
+        "ammo_43": "textures/entity/tg3d_trio/counter/43",
+        "ammo_44": "textures/entity/tg3d_trio/counter/44",
+        "ammo_45": "textures/entity/tg3d_trio/counter/45",
+        "holo": "textures/entity/tg3d_trio/kc17_reticle",
+        "web_burst_0": "textures/particle/kc17_web_ray_0",
+        "web_burst_1": "textures/particle/kc17_web_ray_1",
+        "web_burst_2": "textures/particle/kc17_web_ray_2",
+        "web_burst_3": "textures/particle/kc17_web_ray_3",
+        "web_burst_4": "textures/particle/kc17_web_ray_4",
+        "web_burst_5": "textures/particle/kc17_web_ray_5",
+        "web_burst_6": "textures/particle/kc17_web_ray_6",
+        "web_burst_7": "textures/particle/kc17_web_ray_7"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.trio.kc17_creation",
+        "counter": "geometry.tg3d.trio.creation_counter",
+        "holo": "geometry.tg3d.trio.kc17_reticle",
+        "web_burst": "geometry.tg3d.kc17.web_burst"
+      },
+      "render_controllers": [
+        {
+          "controller.render.tg3d.trio.kc17_creation": "(!v.tg3d_camera_owns_item)"
+        },
+        {
+          "controller.render.tg3d.trio.creation_counter": "(!v.tg3d_camera_owns_item)"
+        },
+        {
+          "controller.render.tg3d.trio.kc17_holo": "(!v.tg3d_camera_owns_item) && (c.is_first_person && v.art_aim_phase > 0 && v.trio_kind != 2 && v.trio_kind != 5)"
+        },
+        {
+          "controller.render.tg3d.kc17.web_burst": "(!v.tg3d_camera_owns_item) && v.trio_kind == 1 && v.trio_elapsed < 0.151"
+        }
+      ],
+      "animations": {
+        "fp_hold": "animation.tg3d.trio.kc17_creation.fp_hold",
+        "tp_hold": "animation.tg3d.trio.kc17_creation.tp_hold",
+        "no_flash": "animation.tg3d.trio.kc17_creation.no_flash",
+        "equip": "animation.tg3d.trio.kc17_creation.equip",
+        "idle": "animation.tg3d.trio.kc17_creation.idle",
+        "hipfire": "animation.tg3d.trio.kc17_creation.hipfire",
+        "hipfire_alt": "animation.tg3d.trio.kc17_creation.hipfire_alt",
+        "reload": "animation.tg3d.trio.kc17_creation.reload",
+        "inspect": "animation.tg3d.trio.kc17_creation.inspect",
+        "mask_base": "animation.tg3d.trio.kc17_creation.mask_base",
+        "aim_shot": "animation.tg3d.trio.kc17_creation.aim_shot",
+        "aim_shot_alt": "animation.tg3d.trio.kc17_creation.aim_shot_alt",
+        "aim_track": "animation.tg3d.trio.kc17_creation.aim_track",
+        "workshop": "animation.tg3d.trio.kc17_creation.workshop",
+        "flash_even": "animation.tg3d.trio.kc17_creation.flash_even",
+        "flash_odd": "animation.tg3d.trio.kc17_creation.flash_odd",
+        "web_burst": "animation.tg3d.kc17.web_burst",
+        "sprint_first": "animation.tg3d.trio.kc17_creation.sprint"
+      },
+      "scripts": {
+        "initialize": [
+          "v.art_item_age = 0;",
+          "v.art_aim_phase = 0;",
+          "v.trio_last = -1;",
+          "v.trio_at = 0;",
+          "v.trio_workshop_phase = 0;",
+          "v.trio_run = 0;",
+          "v.creation_target = 0;",
+          "v.creation_start = 0;",
+          "v.creation_from = 0;"
+        ],
+        "pre_animation": [
+          "v.tg3d_camera_owns_item = c.is_first_person && (c.owning_entity -> v.tg3d_camera_supported);",
+          "v.art_fp = c.is_first_person;",
+          "v.art_item_age = v.art_item_age + q.delta_time;",
+          "v.art_crouch = ((c.owning_entity -> q.is_sneaking) || ((c.owning_entity -> q.has_property('test_gun:ads_active')) ? (c.owning_entity -> q.property('test_gun:ads_active')) : 0));",
+          "v.trio_packet = (c.owning_entity -> q.has_property('test_gun:visual_action')) ? (c.owning_entity -> q.property('test_gun:visual_action')) : 0;",
+          "v.trio_age = c.owning_entity -> q.life_time;",
+          "v.trio_at = v.trio_packet != (v.trio_last ?? -1) ? v.trio_age : (v.trio_at ?? 0);",
+          "v.trio_last = v.trio_packet;",
+          "v.trio_raw = math.mod(math.floor(v.trio_packet / 64), 8);",
+          "v.trio_duration = math.mod(math.floor(v.trio_packet / 512), 256) * (v.trio_raw == 5 ? 0.1 : 0.05);",
+          "v.trio_elapsed = math.max(0, v.trio_age - v.trio_at);",
+          "v.trio_kind = math.mod(v.trio_packet,64) == 37 && v.trio_elapsed < v.trio_duration ? v.trio_raw : 0;",
+          "v.trio_shot = math.floor(v.trio_packet / 131072);",
+          "v.trio_progress = math.clamp(v.trio_elapsed / math.max(0.05,v.trio_duration),0,1);",
+          "v.creation_requested = v.art_crouch && v.trio_kind != 2 && v.trio_kind != 5;",
+          "c.is_first_person && v.creation_target != v.creation_requested ? { v.creation_from = v.art_aim_phase; v.creation_target = v.creation_requested; v.creation_start = q.life_time; };",
+          "c.is_first_person ? { v.art_aim_phase = math.lerp(v.creation_from, v.creation_target, math.hermite_blend(math.clamp((q.life_time - v.creation_start) / (v.creation_target ? 0.18 : 0.14),0,1))); };",
+          "!c.is_first_person ? { v.art_aim_phase = 0; v.creation_target = 0; v.creation_from = 0; };",
+          "v.trio_chips = (c.owning_entity -> q.has_property('test_gun:creation_chips')) ? (c.owning_entity -> q.property('test_gun:creation_chips')) : 0;",
+          "v.trio_workshop = (c.owning_entity -> q.has_property('test_gun:creation_workshop')) ? (c.owning_entity -> q.property('test_gun:creation_workshop')) : 0;",
+          "v.trio_workshop_phase = v.trio_workshop ? math.min(1, (v.trio_workshop_phase ?? 0) + q.delta_time * 7) : 0;",
+          "v.trio_ammo = (c.owning_entity -> q.has_property('test_gun:kc17_ammo')) ? math.clamp(c.owning_entity -> q.property('test_gun:kc17_ammo'), 0, 45) : 45;",
+          "t.kc17_rise = math.clamp(v.trio_elapsed/0.035,0,1); t.kc17_fall = math.clamp((v.trio_elapsed-0.056)/0.095,0,1); v.web_burst = t.kc17_rise*t.kc17_rise*(3-2*t.kc17_rise)*(1-t.kc17_fall*t.kc17_fall*(3-2*t.kc17_fall));",
+          "v.trio_run = c.is_first_person && v.trio_kind == 0 && !v.art_crouch ? math.lerp(v.trio_run, (c.owning_entity -> q.is_sprinting), math.clamp(q.delta_time * 14,0,1)) : 0;"
+        ],
+        "animate": [
+          {
+            "fp_hold": "c.is_first_person"
+          },
+          {
+            "tp_hold": "!c.is_first_person"
+          },
+          {
+            "equip": "c.is_first_person && v.art_item_age < 0.38 && v.trio_kind == 0"
+          },
+          {
+            "idle": "(c.is_first_person && v.art_item_age >= 0.38 && v.trio_kind == 0) ? 1 - v.art_aim_phase : 0"
+          },
+          {
+            "aim_track": "c.is_first_person && v.trio_kind != 2 && v.trio_kind != 5 && v.art_item_age >= 0.38"
+          },
+          "no_flash",
+          {
+            "workshop": "v.trio_workshop"
+          },
+          {
+            "mask_base": "c.is_first_person && v.trio_kind != 5"
+          },
+          {
+            "hipfire": "(!c.is_first_person || !v.art_crouch) && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0"
+          },
+          {
+            "hipfire_alt": "(!c.is_first_person || !v.art_crouch) && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1"
+          },
+          {
+            "aim_shot": "c.is_first_person && v.art_crouch && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0"
+          },
+          {
+            "aim_shot_alt": "c.is_first_person && v.art_crouch && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1"
+          },
+          {
+            "reload": "c.is_first_person && v.trio_kind == 2"
+          },
+          {
+            "inspect": "c.is_first_person && v.trio_kind == 5 && (1)"
+          },
+          {
+            "flash_even": "(!v.tg3d_camera_owns_item) && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0"
+          },
+          {
+            "flash_odd": "(!v.tg3d_camera_owns_item) && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1"
+          },
+          {
+            "web_burst": "(!v.tg3d_camera_owns_item) && v.trio_kind == 1 && v.trio_elapsed < 0.151"
+          },
+          {
+            "sprint_first": "v.trio_run"
+          }
+        ]
+      },
+      "particle_effects": {
+        "muzzle_flash": "test_gun:creation_grid_muzzle"
+      }
+    }
+  }
+}

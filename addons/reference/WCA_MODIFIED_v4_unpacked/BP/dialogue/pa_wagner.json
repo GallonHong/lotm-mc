@@ -1,0 +1,46 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_wagner",
+        "npc_name": "§l§4 Wagner",
+        "text": "выбери свой класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p item:kbs_multicam_russia_wagner",
+              "give @p item:multicam_russia",
+              "give @p item:black_mask",
+              "give @p item:opsocore_multicam_russia",
+              "give @p addon:ak74m_zenit_1p87",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:red_3"
+            ]
+          },
+          {
+            "name": "разведчик ",
+            "commands": [
+              "clear @p",
+              "give @p item:kbs_multicam_russia_wagner",
+              "give @p item:multicam_russia",
+              "give @p item:black_mask",
+              "give @p addon:shapka",
+              "give @p addon:ak74m_zenit_1p87_hexagon",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:red_3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:dron_fpv_turret",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "dron:down": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "dron:up": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "dron_fpv:kord": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "up",
+          "down",
+          "uaz"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.dron_fpv_turret",
+        "up": "controller.animation.dron_up_turret",
+        "down": "controller.animation.dron_down_turret",
+        "dron_kord_reload": "animation.dron_kord_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "FPV_Drone",
+        "seats": [
+          {
+            "position": [0, -0.7, 0]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","dron_fpv" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 1,
+        "height": 1
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+       "minecraft:movement": {
+          "value": 0.32
+          },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      }
+    },
+	  "events": {
+      "dron_reload": {"set_property":  {"dron:kord": 1}},
+      "dron_reload_finish": {"set_property":  {"dron:kord": 0}}
+    }
+  }
+}

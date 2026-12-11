@@ -1,0 +1,51 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.marlboro": {
+			"initial_state": "open",
+			"states": {
+				"open": {
+					"animations": [
+						"open"
+					],
+					"transitions": [
+						{
+							"ignite": "q.all_animations_finished"
+						}
+					]
+				},
+				"ignite": {
+					"animations": [
+						"ignite"
+					],
+					"transitions": [
+						{
+							"hold": "q.all_animations_finished"
+						}
+					]
+				},
+				"hold": {
+					"animations": [
+						"hold",
+						"burn"
+					],
+					"transitions": [
+						{
+							"exhale": "q.is_using_item"
+						}
+					]
+				},
+				"exhale": {
+					"animations": [
+						"exhale"
+					],
+					"transitions": [
+						{
+							"hold": "!q.is_using_item && q.all_animations_finished"
+						}
+					]
+				}
+			}
+		}
+	}
+}

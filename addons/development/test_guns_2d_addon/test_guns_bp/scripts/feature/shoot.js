@@ -1,3 +1,4 @@
+import { startUseSkillWeapons } from '../data/guns.js';
 import { pvpCanAttack } from './utils/pvpRules.js';
 import { getMuzzleLocation } from './utils/muzzleUtils.js';
 import { GunVisuals } from './gunVisuals.js';
@@ -17,7 +18,7 @@ export class ShootManager {
  static playerCooldowns = new Map();
  static playerShooting = new Map();
  static playerLastUseTick = new Map(); // playerId -> system.currentTick
- static pistolLastTick = new Map(); // Event and interval must not advance cooldown twice in one tick.
+ static lastFireUpdateTick = new Map(); // Event and interval must not advance cooldown twice in one tick.
  static pistolHolds = new Map(); // Explicit itemStartUse sessions, never refreshed by shots.
  static arcChargeTicks = new Map(); // playerId -> number (0 ~ 20 ticks)
 
@@ -60,6 +61,7 @@ export class ShootManager {
   if (isDown) {
    this.playerLastUseTick.set(player.id, system.currentTick);
   } else {
+   this.stopBurstAudio(player);
    this.pistolHolds.delete(player.id);
    this.playerLastUseTick.delete(player.id);
    const charge = this.arcChargeTicks.get(player.id) || 0;
@@ -99,7 +101,8 @@ export class ShootManager {
  static clearPlayer(player) {
   if (!player) return;
   const pId = typeof player === 'string' ? player : player.id;
-  this.pistolLastTick.delete(pId);
+  this.stopBurstAudio(player);
+  this.lastFireUpdateTick.delete(pId);
   this.pistolHolds.delete(pId);
   this.playerShotCounts.delete(pId);
   this.playerShooting.delete(pId);
@@ -110,6 +113,32 @@ export class ShootManager {
  }
 
  static playerShotCounts = new Map();
+ static burstAudio = new Map();
+
+ static stopBurstAudio(player) {
+  const id = typeof player === 'string' ? player : player.id;
+  const burst = this.burstAudio.get(id);
+  if (!burst) return;
+  this.burstAudio.delete(id);
+  if (burst.count < 4 || typeof player === 'string') return;
+  try {
+   player.runCommand('stopsound @s ' + burst.gun.shootLoop);
+   player.playSound(burst.gun.shootEnd);
+  } catch {}
+ }
+
+ static playBurstAudio(player, gun) {
+  let burst = this.burstAudio.get(player.id);
+  if (!burst) {
+   burst = { gun, count: 0 };
+   this.burstAudio.set(player.id, burst);
+  }
+  burst.count++;
+  if (burst.count <= 3) player.playSound(gun.shootSound);
+  if (burst.count === 4) player.playSound(gun.shootLoop);
+  const others = '@a[r=128,name=!' + JSON.stringify(player.name) + ']';
+  player.runCommand('playsound ' + gun.shootSound + ' ' + others + ' ~ ~ ~ 8 1');
+ }
 
  static deductDurability(player, gun) {
   if (!player || !player.isValid || !gun) return;
@@ -153,12 +182,12 @@ export class ShootManager {
   if (gun?.isBaizhan) return; // Dedicated posture/ammo/guard state machine.
   if (!pvpCanAttack(player)) { this.clearPlayer(player); ReloadManager.cancelReload(player); return; }
   const currentCd = this.playerCooldowns.get(player.id) || 0;
-  if (gun?.type === 'pistol') {
-   if (this.pistolLastTick.get(player.id) === system.currentTick) return;
+  if (gun?.type === 'pistol' || gun?.shootLoop || startUseSkillWeapons.has(gun?.id)) {
+   if (this.lastFireUpdateTick.get(player.id) === system.currentTick) return;
    // An idle, ready interval consumes no firing/cooldown work. Leave this tick
    // available for itemStartUse, including a tap released before the next tick.
    if (currentCd > 0 || this.playerShooting.get(player.id)) {
-    this.pistolLastTick.set(player.id, system.currentTick);
+    this.lastFireUpdateTick.set(player.id, system.currentTick);
    }
   }
   if (currentCd > 0) {
@@ -171,6 +200,7 @@ export class ShootManager {
 
   if (ReloadManager.isReloading(player)) {
    if (this.pistolHolds.has(player.id)) this.setTriggerState(player, false);
+   if (gun?.shootLoop) this.stopBurstAudio(player);
    ReloadManager.tick(player, gun);
    return;
   }
@@ -316,18 +346,23 @@ export class ShootManager {
 
   if (gun.shootSound) {
    try {
-    player.dimension.playSound(gun.shootSound, player.location, {
+    if (gun.shootLoop) this.playBurstAudio(player, gun);
+    else player.dimension.playSound(gun.shootSound, player.location, {
      volume: 1.3,
      pitch: 0.95 + Math.random() * 0.1
     });
    } catch {}
   }
 
+  if (gun.shootLoop && newAmmo === 0) this.stopBurstAudio(player);
+
   // 持续长按连发时，每次击发成功均自动延续看门狗心跳（避免长按被误熔断）
   if (gun.type !== 'pistol') this.refreshTriggerHeartbeat(player);
 
   showAmmoHUD(player, gun, getCurrentAmmo(player, gun)); // Direct-kill refills may change the magazine.
-  this.playerCooldowns.set(player.id, gun.fireRate ?? 4);
+  // Normal prism fire uses repeating 3, 3, 2 tick intervals through the magazine.
+  const quickPrismShot = gun.id === 'test_gun:vector' && (gun.maxAmmo - newAmmo) % 3 === 0;
+  this.playerCooldowns.set(player.id, (gun.fireRate ?? 4) - (quickPrismShot ? 1 : 0));
 
   if ((gun.mode === FireMode.SEMI && !this.pistolHolds.has(player.id)) ||
       (gun.type === 'pistol' && getCurrentAmmo(player, gun) <= 0)) {

@@ -1,11 +1,40 @@
+import {RIOT_REFLECT} from './utils/shieldRules.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { pvpCanAttack, isPvpParticipant, isPvpDowned } from './utils/pvpRules.js';
 import { world, system, EntityDamageCause, EquipmentSlot } from '@minecraft/server';
 import { isProtectedTeammate } from './utils/teamRules.js';
+import { resolveBlockRaycastHit } from './utils/raycastUtils.js';
+
+import {placeFlashLight} from './utils/flashLight.js';
 
 export class ShieldEngine {
+ static triggerReflect(player) {
+  if (!player?.isValid || !pvpCanAttack(player)) return;
+  const remaining=player.getItemCooldown(RIOT_REFLECT.category);
+  if (remaining > 0) {
+   player.onScreenDisplay.setActionBar('反甲盾充能中 · '+Math.ceil(remaining/20)+' 秒');
+   return;
+  }
+  player.startItemCooldown(RIOT_REFLECT.category,RIOT_REFLECT.cooldown);
+  player.onScreenDisplay.setActionBar('§e动能反伤已开启 · 持续 5 秒');
+  const head = player.getHeadLocation();
+  const aim = player.getViewDirection();
+  const shieldPos = { x: head.x + aim.x, y: head.y + aim.y - 0.25, z: head.z + aim.z };
+  player.dimension.playSound('test_gun.liegui_charge_latch', shieldPos, { volume: 1, pitch: 0.85 });
+  player.dimension.spawnParticle('test_gun:arc_spark', shieldPos);
+ }
+
  static flashCooldowns = new Map(); // playerId -> remainingTicks
- static blindedMobs = new Map();  // entityId -> { entity, remainingTicks, shooterId }
+ static blindedMobs = new Map();
+
+ static stunTarget(target, ticks) {
+  const active = this.blindedMobs.get(target.id);
+  if (active && active.remainingTicks >= ticks) return;
+  target.addEffect('slowness', ticks, { amplifier: 255, showParticles: false });
+  try { target.runCommand('event entity @s minecraft:stop_aggro'); } catch {}
+  target.addTag('tg_flash_stunned');
+  this.blindedMobs.set(target.id, { entity: target, remainingTicks: ticks });
+ }
 
  /**
   * 处理闪盾右键触发强光闪光技能
@@ -37,6 +66,19 @@ export class ShieldEngine {
    y: headLoc.y + viewDir.y * 0.8,
    z: headLoc.z + viewDir.z * 0.8
   };
+
+  try {
+   const reach = 2.5;
+   const hit = dim.getBlockFromRay(headLoc, viewDir, {maxDistance: reach, includeLiquidBlocks: true, includePassableBlocks: true});
+   const pos = resolveBlockRaycastHit(hit, viewDir)?.visual ?? {
+    x: headLoc.x + viewDir.x * reach,
+    y: headLoc.y + viewDir.y * reach,
+    z: headLoc.z + viewDir.z * reach
+   };
+   placeFlashLight(dim,pos);
+  } catch (error) {
+   console.warn('[G52] Flash light placement:', error);
+  }
 
   // 1. 播放高压闪光与高频耳鸣音效
   try {
@@ -96,23 +138,9 @@ export class ShieldEngine {
       target.addEffect('blindness', 70, { amplifier: 0, showParticles: false });
       target.addEffect('darkness', 70, { amplifier: 0, showParticles: false });
 
-      // 2. 彻底定身封锁移动 (Amplifier 255 怪物完全无法走动/位移)
-      target.addEffect('slowness', 70, { amplifier: 255, showParticles: false });
+      this.stunTarget(target, 70);
       target.addEffect('weakness', 80, { amplifier: 255, showParticles: false });
-
-      // 3. 剥夺怪物仇恨与清除目标
-      try {
-       target.runCommand('event entity @s minecraft:stop_aggro');
-      } catch {}
-
-      // 4. 注册到持续 3.5 秒 (70 ticks) 的致盲眩晕瘫痪队列
-      try { target.addTag('tg_flash_stunned'); } catch {}
       try { if (target.typeId === 'xp_backrooms:smiler') target.triggerEvent('xp_backrooms:fade'); } catch {}
-      this.blindedMobs.set(target.id, {
-       entity: target,
-       remainingTicks: 70,
-       shooterId: player.id
-      });
      } catch {}
 
      // 物理击退与致盲火花

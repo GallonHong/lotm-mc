@@ -1,0 +1,83 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.jeep_grand.door": {
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"ridingddd": "q.has_player_rider"
+						}
+					]
+				},
+				"ridingddd": {
+					"transitions": [
+						{
+							"default": "!q.has_player_rider"
+						}
+					],
+					"on_exit": [
+						"/event entity @e[tag=door_open,c=1,r=1] door_open"
+					]
+				}
+			}
+		},
+		"controller.animation.caminado": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"caminando": "query.has_rider == 1"
+						},
+						{
+							"caminando2": "query.has_rider == 0"
+						}
+					]
+				},
+				"caminando": {
+					"transitions": [
+						{
+							"default": "query.is_on_ground == 1"
+						}
+					],
+					"on_exit": [
+						"/tag @s add has_rider"
+					]
+				},
+				"caminando2": {
+					"transitions": [
+						{
+							"default": "query.is_on_ground == 1"
+						}
+					],
+					"on_exit": [
+						"/tag @s remove has_rider"
+					]
+				}
+			}
+		},
+		"controller.animation.player": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"caminando": "query.is_riding == 0"
+						}
+					]
+				},
+				"caminando": {
+					"transitions": [
+						{
+							"default": "query.is_riding == 0"
+						}
+					],
+					"on_exit": [
+						"/tag @s remove is_riding_jeep_grand"
+					]
+				}
+			}
+		}
+	}
+}

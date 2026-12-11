@@ -82,7 +82,7 @@ export function traceCover(dimension, start, direction, maxDistance, maxBlocks =
   try { block = dimension.getBlock(cell); } catch { block = undefined; }
   if (!block) return { ...result, distance: travel, end: point(start,dir,travel) };
   const id = block.typeId;
-  const air = block.isAir === true || ['minecraft:air','minecraft:cave_air','minecraft:void_air'].includes(id);
+  const air = block.isAir === true || ['minecraft:air','minecraft:cave_air','minecraft:void_air','test_gun:shield_flash_light'].includes(id);
   const liquid = block.isLiquid === true || ['minecraft:water','minecraft:flowing_water','minecraft:lava','minecraft:flowing_lava'].includes(id);
   // Stable @minecraft/server 1.x does not expose Block.isSolid. Flame rays use
   // explicit vanilla plant IDs instead; never infer passability from a tag,

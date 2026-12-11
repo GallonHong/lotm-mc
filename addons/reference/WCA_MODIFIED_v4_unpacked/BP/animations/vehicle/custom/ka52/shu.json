@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.ka52_vihr_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.0,
+            "timeline": {
+                  "0.0": ["/function svet", "/camerashake add @s 0.11 0.1 rotational", "/summon addon:vihr_bullet ~ ~-1 ~", "/playanimation @e[r=10] animation.ka52_fire_vihr", "/playsound addon.bm @a ^^^0.10 200 1", "/function ka52_vihr"]
+            }
+        }
+    }
+}

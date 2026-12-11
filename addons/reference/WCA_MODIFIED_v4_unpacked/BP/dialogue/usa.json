@@ -1,0 +1,112 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "usa_scene",
+        "npc_name": "США",
+        "text": "",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p usa:v_iotv_ucp",
+              "give @p ua:f_ocp_ucp",
+              "give @p usa:molle_3_ucp",
+              "give @p usa:ach_ucp",
+              "give @p addon:m4a1_eotech",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Разведчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_m_tac",
+              "give @p usa:f_ocp",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:h_ops_lenta",
+              "give @p addon:m4a1_eotech_pbs",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Гранатамётчик",
+            "commands": [
+              "clear @p",
+              "give @p usa:v_iotv",
+              "give @p usa:f_ocp",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:opscore_sso",
+              "give @p addon:m4a1_eotech",
+              "give @p addon:m72 3",
+              "give @p addon:jev",
+              "give @p addon: 4",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Пулемётчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_m_tac_1",
+              "give @p usa:f_ocp",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:h_ops_lenta",
+              "give @p addon:m249",
+              "give @p addon:m249_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Марксмен",
+            "commands": [
+              "clear @p",
+              "give @p usa:v_iotv",
+              "give @p ua:f_softshell_koiot_ocp",
+              "give @p usa:molle_3_ocp",
+              "give @p usa:panama_ocp",
+              "give @p addon:m110",
+              "give @p addon:m110_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Специалист ПВО",
+            "commands": [
+              "clear @p",
+              "give @p usa:v_iotv_ucp",
+              "give @p ua:f_ocp_ucp",
+              "give @p usa:molle_3_ucp",
+              "give @p usa:ach_ucp",
+              "give @p addon:m4a1_m68",
+              "give @p addon: 3",
+              "give @p addon:jev 2",
+              "give @p addon: 4",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

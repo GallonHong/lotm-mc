@@ -1,0 +1,50 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "uahik_start_teh2",
+            "npc_name": "Uahik",
+            "text": "",
+            "buttons": [
+               {
+                  "name": "12.7_mag",
+                  "commands": [
+                     "/give @p addon:m1151_m2hb_mag"
+                  ]
+               },
+               {
+                  "name": "25mm_mag",
+                  "commands": [
+                     "/give @p addon:bre_kord_mag"
+                  ]
+               },
+               {
+                  "name": "m76_mag",
+                  "commands": [
+                     "/give @p addon:bre_m76_mag"
+                  ]
+               },
+               {
+                  "name": "m240c_mag",
+                  "commands": [
+                     "/give @p addon:bre_m240_mag"
+                  ]
+               },
+               {
+                  "name": "TOW_mag",
+                  "commands": [
+                     "/give @p addon:bre_tow_mag"
+                  ]
+               },
+               {
+                  "name": "Next→",
+                  "commands": [
+                     "/dialogue open @p @p uahik_start_teh2"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

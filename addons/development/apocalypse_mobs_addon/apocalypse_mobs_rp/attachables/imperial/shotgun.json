@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/vep/m870",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.vep_m870"
+      },
+      "render_controllers": [
+        "controller.render.tg3d.original"
+      ],
+      "identifier": "apoc:patrol_shotgun",
+      "animations": {
+        "hold": "animation.tg3d.hold_third"
+      },
+      "scripts": {
+        "animate": [
+          "hold"
+        ]
+      }
+    }
+  }
+}

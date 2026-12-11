@@ -1,0 +1,101 @@
+{
+    "format_version": "1.16.0",
+    "minecraft:entity": {
+      "description": {
+        "identifier": "addon:smoke",
+        "is_spawnable": false,
+        "is_summonable": true,
+        "is_experimental": false
+      },
+      "component_groups": {
+        "oskolki": {
+          "minecraft:spawn_entity": {
+            "entities": [
+                {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:oskolok_min",
+              "num_to_spawn": 0
+            },
+            {
+          "min_wait_time": 0,
+          "max_wait_time": 0,
+          "single_use": true,
+          "spawn_entity": "addon:oskolok_min2",
+          "num_to_spawn": 0
+        }
+        ]
+          }
+        }
+      },
+      "components": {
+        "minecraft:timer": {
+                            "time": 0,
+                            "looping": false,
+                            "time_down_event": {
+                                    "event": "babah"
+                            }
+                    },
+        "minecraft:damage_sensor": {
+          "triggers": {
+            "cause": "all",
+            "deals_damage": false
+          }
+        },
+        "minecraft:physics": {
+        },
+        "minecraft:pushable": {
+          "is_pushable": true,
+          "is_pushable_by_piston": true
+        },
+        "minecraft:scale": {
+          "value": 1
+        },
+        "minecraft:collision_box": {
+          "width": 0.1,
+          "height": 0.1
+        },
+        "minecraft:type_family": {
+          "family": [
+            "bullet",
+            "grena"
+          ]
+        },
+        "minecraft:health": {
+          "value": 1,
+          "max": 1
+        }
+      },
+      "events": {
+        "babah": {
+          "add": {
+            "component_groups": [
+              "oskolki"
+            ]
+          },
+          "queue_command": {
+              "command": [
+                  "playsound addon.min_bah @a[r=100]",
+                  "playsound addon.min_d_z @a",
+                  "particle addon:grab",
+                  "summon addon:vzruv4",
+                  "particle addon:vog_dim2",
+                  "particle tank:shockwave ~ ~ ~",
+                  "particle mw:big_explosionvspuh_min ~ ~ ~",
+                  "particle addon:iskr_min ~ ~ ~",
+                  "particle addon:flahbah1_min ~ ~ ~",
+                  "particle addon:babahtank2dum2_min ~ ~3 ~",
+                  "particle addon:dumsm_min ~ ~2.5 ~",
+                  "particle addon:babahtank_min",
+                  "playsound addon.kontuziya @a[r=5.5]",
+                  "effect @a[r=4] slowness 3 1 true",
+                  "effect @a[r=4] blindness 3 1 true",
+                  "camerashake add @a[r=5.5] 0.5 0.5 rotational",
+                  "kill @s"
+              ]
+          }
+        }
+      }
+    }
+  }

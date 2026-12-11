@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:buh",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/buhanka",
+        "sand": "textures/entity/vehicle/buhanka",
+        "death": "textures/entity/vehicle/buhanka_d",
+        "death_sand": "textures/entity/vehicle/buhanka_d"
+      },
+      "geometry": {
+        "default": "geometry.buh",
+        "death": "geometry.buh_d"
+      },
+      "animations": {
+         "move": "animation.buh_move",
+         "rul": "animation.m1025_rul",
+         "engine": "animation.m1025_engine",
+         "engine_on": "animation.m1025_engine_on",
+        "m1025": "controller.animation.m1025",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "m1025",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.m1025": "q.mark_variant != 2" },
+        { "controller.render.m1025_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.car_engine",
+				"engine_on": "addon.car_engine_on"
+      },
+      "spawn_egg": {
+         "texture": "spawn_buhanka",
+        "texture_index": 0
+      }
+    }
+  }
+}

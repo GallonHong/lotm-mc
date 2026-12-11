@@ -31,6 +31,7 @@ function waveTicksFor(template, zoneType) {
 
 export class WorldEventManager {
  static active = new Map();
+ static bosses = new Map();
 
  static initializeCleanup() {
   for (const dimensionId of ["overworld", "nether", "the_end"]) {
@@ -86,6 +87,10 @@ export class WorldEventManager {
    arrivalDeadlineTick: system.currentTick + Number(CONFIG.newsArrivalGraceTicks || 2400)
   };
   this.active.set(node.id, instance);
+  if (options.deadline) {
+   instance.deadline = options.deadline;
+   instance.timeout = system.runTimeout(() => this.finish(instance,false,"十分钟行动窗口已结束"), Math.max(1,Math.ceil((instance.deadline-Date.now())/50)));
+  }
   if (instance.state === "announced") {
    DailyNewsManager.publishEventStart(instance, template);
    instance.newsPublished = true;
@@ -105,6 +110,7 @@ export class WorldEventManager {
   if (template.mode === "defense") this.spawnSpecial(instance, template.objectiveEntityId || "daily:convoy_marker", template.objectiveName || "§6坠毁运输车");
   if (template.mode === "boss") {
    const boss = this.spawnSpecial(instance, template.bossEntityId, template.bossName || `§4${template.name}`, true);
+   if (boss) this.bosses.set(boss.id,instance);
    if (!boss) {
     if (instance.newsPublished) this.finish(instance, false, "目标实体生成失败");
     else this.active.delete(instance.nodeId);
@@ -134,7 +140,13 @@ export class WorldEventManager {
    entity.addTag("daily_event_entity");
    entity.addTag("daily_event_special");
    if (instance.zoneType === "safe") entity.addTag("daily_allow_safe_zone");
-   if (isBoss) {
+   const profile = EVENT_TEMPLATES[instance.templateId];
+   if (isBoss && instance.deadline && profile.newsArmor) {
+    entity.triggerEvent("daily:news_boss");
+    for (const tag of entity.getTags()) if (tag.startsWith("apoc:armor:") || tag.startsWith("apoc:armor_source:")) entity.removeTag(tag);
+    entity.addTag("apoc:armor:" + profile.newsArmor);
+    entity.addTag("apoc:armor_source:news");
+   } else if (isBoss) {
     // World-event bosses use the existing event zone, never a dungeon's cap.
     const maximum = instance.zoneType === "outlaw" ? 20 : 10;
     assignMobArmor(entity, instance.zoneType === "outlaw" ? "event_outlaw" : "event_law", maximum);
@@ -180,15 +192,18 @@ export class WorldEventManager {
   if (!template) return this.finish(instance, false, "模板不存在");
   let dimension;
   try { dimension = world.getDimension(instance.dimension); } catch { return this.finish(instance, false, "维度不可用"); }
+  if (instance.deadline && instance.state === "active" && template.mode === "boss") return;
   const nearby = dimension.getPlayers({ location: instance.center, maxDistance: CONFIG.eventJoinRadius }).filter(player => !isPvpExcluded(player) && !isWeeklyExcluded(player));
   if (instance.state === "announced") {
    if (nearby.length) this.activate(instance, template);
-   else if (system.currentTick >= Number(instance.arrivalDeadlineTick || 0)) this.finish(instance, false, "限时内无人抵达");
+   else if (!instance.deadline && system.currentTick >= Number(instance.arrivalDeadlineTick || 0)) this.finish(instance, false, "限时内无人抵达");
    return;
   }
-  if (system.currentTick - instance.startTick > CONFIG.eventTimeoutTicks) return this.finish(instance, false, "事件超时");
+  if (!instance.deadline && system.currentTick - instance.startTick > CONFIG.eventTimeoutTicks) return this.finish(instance, false, "事件超时");
   if (nearby.length) instance.lastPlayerTick = system.currentTick;
-  else if (system.currentTick - instance.lastPlayerTick > 600) return this.finish(instance, false, "参与者已离开区域");
+  else if (!instance.deadline && system.currentTick - instance.lastPlayerTick > 600) return this.finish(instance, false, "参与者已离开区域");
+
+  if (template.mode === "boss" || (instance.deadline && !nearby.length)) return;
 
   if (template.mode === "defense") {
    const waves = wavesFor(template, instance.zoneType);
@@ -221,10 +236,7 @@ export class WorldEventManager {
    }
   }
 
-  if (template.mode === "boss") {
-   if (!valid(this.getSpecial(instance))) return this.finish(instance, true);
-   return;
-  }
+
 
   if (system.currentTick < instance.waitUntil) return;
   const living = this.getEntities(instance);
@@ -271,7 +283,20 @@ export class WorldEventManager {
   return disqualified;
  }
 
+ static onBossDeath(entity) {
+  const instance = this.bosses.get(entity.id);
+  if (instance) this.finish(instance,true);
+ }
+
  static finish(instance, success, reason = "") {
+  if (this.active.get(instance.nodeId) !== instance) return;
+  this.active.delete(instance.nodeId);
+  this.bosses.delete(instance.specialEntityId);
+  if (instance.timeout !== undefined) system.clearRun(instance.timeout);
+  if (success && instance.deadline && Date.now() >= instance.deadline) {
+   success = false;
+   reason = "十分钟行动窗口已结束";
+  }
   const template = EVENT_TEMPLATES[instance.templateId];
   const dimension = world.getDimension(instance.dimension);
   instance.state = success ? "success" : "failed";
@@ -286,7 +311,7 @@ export class WorldEventManager {
      player.sendMessage(`§c动态事件已完成，但你在「${template.name}」中阵亡，未获得奖励与日常进度。`);
      continue;
     }
-    const rewardId = instance.zoneType === "outlaw" && template.outlawRewardId ? template.outlawRewardId : template.rewardId;
+    const rewardId = instance.deadline && template.newsRewardId ? template.newsRewardId : instance.zoneType === "outlaw" && template.outlawRewardId ? template.outlawRewardId : template.rewardId;
     RewardManager.grant(player, rewardId, `event:${instance.instanceId}:${player.id}`, `world_event:${instance.templateId}:${instance.zoneType}`);
     DailyQuestManager.onWorldEventSuccess(player, instance.templateId);
     HopePostManager.record(player, "events", 1);
@@ -298,8 +323,7 @@ export class WorldEventManager {
    if (!success) player.sendMessage(`§c动态事件失败：${template?.name || instance.templateId}${reason ? `（${reason}）` : ""}`);
   }
   DailyNewsManager.publishEventResult(instance, template, success, reason);
-  EventNodeRegistry.setCooldown(instance.nodeId);
-  this.active.delete(instance.nodeId);
+  if (!instance.deadline) EventNodeRegistry.setCooldown(instance.nodeId);
  }
 
  static scanNodes() {

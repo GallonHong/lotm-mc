@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "test_gun:armor_6d45",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/armor/6d45"
+      },
+      "geometry": {
+        "default": "geometry.test_gun.armor_6d45"
+      },
+      "scripts": {
+        "animate": [
+          "offset"
+        ]
+      },
+      "animations": {
+        "offset": "animation.armor.chestplate.offset"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

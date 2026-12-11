@@ -1,0 +1,42 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "ural_start",
+        "npc_name": "Урал-4320",
+        "text": "Выберите действие",
+        "buttons": [
+          {
+            "name": "Водитель",
+            "commands": [
+              "/ride @s start_riding @e[type=addon:ural,r=5,c=1]"
+            ]
+          },
+          {
+            "name": "Пассажир",
+            "commands": [
+              "/ride @s start_riding @e[type=addon:ural_pass,r=5,c=1]"
+            ]
+          },
+          {
+            "name": "Основной окрас",
+            "commands": [
+              "/event entity @e[type=addon:ural,r=5,c=1] perekras0"
+            ]
+          },
+          {
+            "name": "Второй окрас",
+            "commands": [
+              "/event entity @e[type=addon:ural,r=5,c=1] perekras1"
+            ]
+          },
+          {
+            "name": "Закрыть",
+            "commands": []
+          }
+        ]
+      }
+    ]
+  }
+}

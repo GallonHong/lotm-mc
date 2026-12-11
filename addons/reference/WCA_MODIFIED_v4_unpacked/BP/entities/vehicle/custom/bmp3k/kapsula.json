@@ -1,0 +1,146 @@
+{
+  "format_version": "1.19.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:bmp3k_kapsula",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "scripts": {
+        "animate": [
+        ]
+      },
+      "animations": {
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 3000,
+        "max": 3500
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [{
+          "cause": "fall",
+          "deals_damage": false
+        },
+        {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "damager",
+                    "operator": "==",
+                    "value": "bullet"
+                  }
+                ]
+              },
+              "deals_damage": true
+            },
+            "cause": "projectile",
+            "damage_multiplier": 0.1
+          }]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "BMP-3",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "addon:idi_nahuy",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:rideable": {
+        "seat_count": 6,
+        "interact_text": "drive",
+        "seats": [
+          {
+            "position": [-1, 0.8, 2.2]
+           },
+           {
+             "position": [-1, 0.8, -1]
+            },
+            {
+             "position": [1, 0.8, -1]
+            },
+            {
+             "position": [1, 0.8, -1.7]
+            },
+            {
+             "position": [0, 0.8, -1.7]
+            },
+            {
+              "position": [-1, 0.8, -1.7]
+             }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","kapsula","bmp3k" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 4.3,
+        "height": 2.65
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:on_death": {
+        "event": "death",
+        "target": "self"
+      }
+    },
+    "events": {
+      "addon:idi_nahuy": {
+				"queue_command": {
+					"command": [
+         "dialogue open @p[r=4,tag=!riding] @p[r=4,tag=!riding] bmp3k_start"
+          ]
+        }
+      },
+      "death": {
+				"queue_command": {
+					"command": [
+            "event entity @e[type=addon:bmp3k,c=1] death",
+            "summon addon:30mm2",
+            "kill @e[family=bmp3k,r=5,type=!addon:bmp3k]"
+         
+          ]
+        },
+        "add": {
+          "component_groups": [
+          "death"
+          ]
+        }
+      }
+    }
+  }
+}
+ 

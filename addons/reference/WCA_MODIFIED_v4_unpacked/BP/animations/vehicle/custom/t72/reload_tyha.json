@@ -1,0 +1,13 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.t72_tyha_a_reload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 6.01,
+            "timeline": {
+                "0.0": "/playsound addon.reload_melki @a ^^^0.10 10 1",
+                  "6": [  "/event entity @s t72_tyha_a_reload_finish", "/scoreboard players set @s t72_tyha_a 0", "/clear @p addon:bmp2_tyha_mag 0 1" ]
+            }
+        }
+    }
+}

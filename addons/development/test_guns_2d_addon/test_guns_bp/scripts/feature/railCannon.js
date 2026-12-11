@@ -59,7 +59,7 @@ export class RailCannon {
    if(!this.sameSession(state)){this.cancel(p);return null;}return state;
   }catch{return null;}
  }
- static cancel(player){const id=typeof player==='string'?player:player.id,state=this.sessions.get(id);this.removeSession(state?.player||(typeof player==='object'?player:undefined));this.sessions.delete(id);this.charges.delete(id);this.waves=this.waves.filter(w=>w.shooter.id!==id);for(const[k,r]of this.pending)if(r.shooterId===id)this.pending.delete(k);if(typeof player!=='string')GunVisuals.reset(player);}
+ static cancel(player){const id=typeof player==='string'?player:player.id,state=this.sessions.get(id);const wasCharging=this.charges.has(id);this.removeSession(state?.player||(typeof player==='object'?player:undefined));this.sessions.delete(id);this.charges.delete(id);this.waves=this.waves.filter(w=>w.shooter.id!==id);for(const[k,r]of this.pending)if(r.shooterId===id)this.pending.delete(k);if(wasCharging&&typeof player!=='string')GunVisuals.reset(player);}
  static launch(w,chargeTicks){
   const state=this.sessions.get(w.shooter.id);if(!state||!this.sameSession(state)||this.pending.size>=256)return false;
   if(w.authority!==state.authority||combatAuthority()!==w.authority)return false;
@@ -120,15 +120,32 @@ export class RailCannon {
   this.cooling.set(player.id,system.currentTick+RAIL.ventTicks);
   GunVisuals.vent(player,gun);RailFeedback.vent(player,getMuzzle(player,gun).location);
  }
- static wear(p){try{const eq=p.getComponent('minecraft:equippable'),item=eq?.getEquipment(EquipmentSlot.Mainhand),d=item?.getComponent('minecraft:durability');if(item?.typeId!==RAIL.id||!d)return;d.damage++;eq.setEquipment(EquipmentSlot.Mainhand,d.damage>=d.maxDurability?undefined:item);}catch{}}
+ static wear(player, amount = 1, keepEquipped = false) {
+  try {
+   const equipment = player.getComponent('minecraft:equippable');
+   const item = equipment?.getEquipment(EquipmentSlot.Mainhand);
+   const durability = item?.getComponent('minecraft:durability');
+   if (item?.typeId !== RAIL.id || !durability) return false;
+   const next = durability.damage + amount;
+   // The wave is tied to this equipped item throughout its flight.
+   if (keepEquipped && next >= durability.maxDurability) {
+    tell(player,`裂空音波消耗 ${amount} 点耐久，释放后需保留至少 1 点。`);
+    return false;
+   }
+   if (next < durability.maxDurability) durability.damage = next;
+   return equipment.setEquipment(EquipmentSlot.Mainhand,next >= durability.maxDurability ? undefined : item) !== false;
+  } catch { return false; }
+ }
  static skill(p,g){
   const authority=combatAuthority();if(authority==='blocked'||!pvpCanAttack(p)||ReloadManager.isReloading(p))return;
   let until;try{until=p.getDynamicProperty(CD_KEY);}catch{return;}
   const remain=cooldownRemaining(until);if(remain){if((this.ended.get(p.id)??-99)<system.currentTick-2)tell(p,`裂空音波冷却 ${remain} 秒。`);this.ended.set(p.id,system.currentTick);return;}
-  // Persist before any emission; switching guns, death and reconnect cannot clear cooldown.
+  const m=getMuzzle(p,g);
+  if(m.reason==='unavailable'||m.blocked)return;
   try{p.setDynamicProperty(CD_KEY,Date.now()+RAIL.skillCooldownMs);}catch{return;}
+  if(!this.wear(p,2,true)){p.setDynamicProperty(CD_KEY,until);return;}
   this.ended.set(p.id,system.currentTick);this.charges.delete(p.id);
-  const m=getMuzzle(p,g);GunVisuals.fire(p,g);RailFeedback.skillWave(p.dimension,m.location);
+  GunVisuals.fire(p,g);RailFeedback.skillWave(p.dimension,m.location);
   try{p.dimension.playSound('mob.warden.sonic_boom',m.location,{volume:1.3,pitch:0.9});}catch{}
   const wave={...snapshot(p),authority,shooter:p,gun:g,position:m.location,dir:spreadDirection(p.getViewDirection(),0),travel:0,skill:true,hit:new Set()};
   if(m.reason!=='unavailable'&&!m.blocked&&this.launch(wave,0))this.waves.push(wave);
@@ -165,10 +182,10 @@ export class RailCannon {
  }
  static tick(){
   tickRailStuns();
-  const present=new Set(world.getAllPlayers().map(p=>p.id));
-  for(const[id,state]of this.sessions)if(!present.has(id)||!this.sameSession(state))this.cancel(state.player);
-  for(const p of world.getAllPlayers())if(getHeldGun(p)?.gun.id===RAIL.id)this.ensureSession(p);
-  for(const [id,c]of this.charges){const p=world.getAllPlayers().find(x=>x.id===id);
+  for(const [id,state] of this.sessions) if(!this.sameSession(state)) this.cancel(state.player?.isValid ? state.player : id);
+  if (!this.waves.length && !this.sessions.size && !this.charges.size && !this.pending.size &&
+      !this.cooling.size && !this.ended.size && !this.lastServiceWarning.size) return;
+  for(const [id,c]of this.charges){const p=this.sessions.get(id)?.player;
    if(c.authority!==combatAuthority()||!p||!same(p,c)||p.selectedSlotIndex!==c.slot||getHeldGun(p)?.gun.id!==RAIL.id||ReloadManager.isReloading(p)||p.isSneaking){this.charges.delete(id);if(p)GunVisuals.reset(p);continue;}
    const ticks=system.currentTick-c.start;
    if(ticks<RAIL.maxHold)RailFeedback.charge(p,c.gun,ticks);
@@ -180,18 +197,25 @@ export class RailCannon {
    const p=w.shooter;if(w.authority!==combatAuthority()||!this.sameSession(w.session)||!same(p,w))continue;
    if(!w.skill){if(this.advanceProjectile(w))next.push(w);continue;}
    const range=RAIL.skillRange,speed=2;
-   const end=add(w.position,w.dir,Math.min(speed,range-w.travel)),segment=w.skill?{location:end,blocked:false}:clipSegment(p.dimension,w.position,end);
-   // Unavailable chunks/API failures are not physical explosions. Retire the
-   // shell without damage or impact feedback rather than inventing a surface.
-   if(segment.reason==='unavailable')continue;
-   const actual=segment.location;let candidates=[];
-   try{candidates=p.dimension.getEntities({location:add(w.position,w.dir,speed/2),maxDistance:speed/2+RAIL.skillRadius+2}).filter(t=>eligible(p,t)&&!w.hit.has(t.id)&&(w.skill||!clipSegment(p.dimension,w.position,body(t)).blocked)).map(t=>({target:t,hit:pointOnSegment(body(t),w.position,actual,w.skill?RAIL.skillRadius:0.7)})).filter(x=>x.hit).sort((a,b)=>a.hit.t-b.hit.t);}catch{}
-   if(w.skill){for(const c of candidates){if(w.hit.size>=RAIL.maxTargets)break;w.hit.add(c.target.id);if(w.authority==='local')localRailDamage(w,c.target,RAIL.skillDamage,w.position,{stun:true});}}
-   else if(candidates.length){const c=candidates[0],loc=add(w.position,{x:actual.x-w.position.x,y:actual.y-w.position.y,z:actual.z-w.position.z},c.hit.t);RailFeedback.trail(p.dimension,w.position,loc);this.impact(w,loc,c.target);continue;}
-   if(w.skill)RailFeedback.skillWave(p.dimension,actual);
-   else RailFeedback.trail(p.dimension,w.position,actual);
-   if(segment.blocked){this.impact(w,actual);continue;}
-   w.travel+=dist(w.position,actual);w.position=actual;if(w.travel<range)next.push(w);
+   const step=Math.min(speed,range-w.travel);
+   const end=add(w.position,w.dir,step);
+   let candidates=[];
+   try{
+    candidates=p.dimension.getEntities({location:add(w.position,w.dir,speed/2),maxDistance:speed/2+RAIL.skillRadius+2})
+     .filter(t=>eligible(p,t)&&!w.hit.has(t.id))
+     .map(target=>({target,hit:pointOnSegment(body(target),w.position,end,RAIL.skillRadius)}))
+     .filter(c=>c.hit).sort((a,b)=>a.hit.t-b.hit.t);
+   }catch{}
+   for(const {target} of candidates){
+    if(w.hit.size>=RAIL.maxTargets)break;
+    w.hit.add(target.id);
+    if(w.authority==='local')localRailDamage(w,target,RAIL.skillDamage,w.position,{stun:true});
+   }
+   RailFeedback.skillWave(p.dimension,end);
+   // Use the requested distance so coordinate rounding cannot emit an extra ring at the endpoint.
+   w.travel+=step;
+   w.position=end;
+   if(w.travel<range)next.push(w);
   }this.waves=next;
   for(const[k,r]of this.pending)if(system.currentTick-r.created>100){
    this.pending.delete(k);

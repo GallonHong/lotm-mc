@@ -1,0 +1,131 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:btr4e_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "btr4e:kord": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:tyha": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:ptrk": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:of": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:ags": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "btr4e:pkt": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "tyha",
+          "ptrk",
+          "of",
+          "ags",
+          "pkt"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.btr4e_turret",
+        "tyha": "controller.animation.btr4e_tyha_turret",
+        "btr4e_tyha_reload": "animation.btr4e_tyha_reload",
+        "ptrk": "controller.animation.btr4e_ptrk_turret",
+        "btr4e_ptrk_reload": "animation.btr4e_ptrk_reload",
+        "of": "controller.animation.btr4e_of_turret",
+        "btr4e_of_reload": "animation.btr4e_of_reload",
+        "ags": "controller.animation.btr4e_ags_turret",
+        "btr4e_ags_reload": "animation.btr4e_ags_reload",
+        "pkt": "controller.animation.btr4e_pkt_turret",
+        "btr4e_kord_reload": "animation.btr4e_kord_reload",
+        "btr4e_pkt_reload": "animation.btr4e_pkt_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, 0.3, 0.1]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","btr4e" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "btr4e_reload": {"set_property":  {"btr4e:kord": 1}},
+      "btr4e_pkt_reload": {"set_property":  {"btr4e:pkt": 1}},
+      "btr4e_pkt_reload_finish": {"set_property":  {"btr4e:pkt": 0}},
+      "btr4e_ptrk_reload": {"set_property":  {"btr4e:ptrk": 1}},
+      "btr4e_ptrk_reload_finish": {"set_property":  {"btr4e:ptrk": 0}},
+      "btr4e_of_reload": {"set_property":  {"btr4e:of": 1}},
+      "btr4e_of_reload_finish": {"set_property":  {"btr4e:of": 0}},
+      "btr4e_ags_reload": {"set_property":  {"btr4e:ags": 1}},
+      "btr4e_ags_reload_finish": {"set_property":  {"btr4e:ags": 0}},
+      "btr4e_tyha_reload": {"set_property":  {"btr4e:tyha": 1}},
+      "btr4e_tyha_reload_finish": {"set_property":  {"btr4e:tyha": 0}},
+      "btr4e_reload_finish": {"set_property":  {"btr4e:kord": 0}}
+    }
+  }
+}

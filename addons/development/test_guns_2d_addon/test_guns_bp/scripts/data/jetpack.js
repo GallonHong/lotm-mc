@@ -17,7 +17,7 @@ export const JETPACK_TUNING = Object.freeze({
  * armorPoints 必须与 items/jetpack.json 的 wearable.protection 同步。
  */
 export const JETPACK_COMBAT = Object.freeze({
- armorPoints: 8,
+ armorPoints: 10,
  critChanceBonus: 0.10,
  damageBonus: 0.12
 });

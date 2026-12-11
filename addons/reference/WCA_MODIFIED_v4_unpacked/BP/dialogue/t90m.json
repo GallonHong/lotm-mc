@@ -1,0 +1,48 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "t90m_start",
+            "npc_name": "T90M",
+            "text": "Гойда, брат!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t90m,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t90m_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Десант",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t90m_kapsula,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]",
+                     "/effect @s[type=player,r=2] invisibility 0 0 true"
+                  ]
+               },
+               {
+                  "name": "Окраска обычная",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0"
+                  ]
+               },
+               {
+                  "name": "Окраска Z",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

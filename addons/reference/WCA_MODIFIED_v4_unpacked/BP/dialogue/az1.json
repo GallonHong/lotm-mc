@@ -1,0 +1,47 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_azov_azov1",
+        "npc_name": "Азов",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Специалист ПВО",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_avs_multicam_1",
+              "give @p item:black_multicam_azov",
+              "give @p ua:tactic_backpack_multicam_azov",
+              "give @p ua:h_ops_multicam1_lenta",
+              "give @p addon:ak74m",
+              "give @p addon:ugla 3",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Лидер",
+            "commands": [
+              "clear @p[tag=l]",
+              "give @p[tag=l] ua:v_m_tac_1",
+              "give @p[tag=l] ua:f_softshell_olive_multicam_azov",
+              "give @p[tag=l] usa:b_molle_1",
+              "give @p[tag=l] ua:h_ops_multicam2_lenta",
+              "give @p[tag=l] addon:m4a1_eotech",
+              "give @p[tag=l] addon:m16_mag 9",
+              "give @p[tag=l] addon:m67 4",
+              "give @p[tag=l] addon:ifak 4",
+              "give @p[tag=l] ua:green_5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

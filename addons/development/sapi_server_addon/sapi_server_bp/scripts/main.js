@@ -1,6 +1,6 @@
 import { PvPManager } from './modules/pvp.js';
 import { allowOrdinaryAction, isExtractionLocked } from './modules/match_access.js';
-import { world, system, EquipmentSlot } from "@minecraft/server";
+import { world, system, EquipmentSlot, ScriptEventSource } from "@minecraft/server";
 import { Config } from "./config.js";
 import { Utils } from "./utils.js";
 import { EconomyManager } from "./modules/economy.js";
@@ -31,6 +31,22 @@ const compassMenuRequests = new Map();
 // 自定义物品组件必须在 startup/worldInitialize 阶段订阅，不能延迟到 system.run。
 SafeManager.registerEvents();
 PlayerVendingManager.registerEvents();
+// Validate the footprint against the same region and plot rules as furniture.
+(system.beforeEvents?.startup ?? world.beforeEvents?.worldInitialize)?.subscribe(({itemComponentRegistry}) => {
+ itemComponentRegistry.registerCustomComponent("sapi:place_field_gun", {
+  onUseOn({source,block,blockFace,itemStack}) {
+   if (blockFace !== "Up" || !["test_gun:zu23","test_gun:m777"].includes(itemStack?.typeId)) return;
+   const {x,y,z} = block.location;
+   for (const dx of [-1,1]) for (const dz of [-1,1]) {
+    if (!SafeManager.placementAllowed(source,block.dimension,{x:x+dx,y:y+1,z:z+dz})) {
+     source.sendMessage("§c此处没有架设权限。");
+     return;
+    }
+   }
+   source.runCommand(`scriptevent tg:place_field_gun ${itemStack.typeId} ${x} ${y} ${z}`);
+  }
+ });
+});
 // 注册专属快捷菜单罗盘自定义组件 (支持在空中右键瞬间无缝唤起)
 if (world.beforeEvents?.worldInitialize?.subscribe) {
 	world.beforeEvents.worldInitialize.subscribe(({ itemComponentRegistry }) => {
@@ -296,7 +312,11 @@ else if (afterChat?.subscribe) afterChat.subscribe(handleChat);
 
 const scriptEvents = system.afterEvents.scriptEventReceive;
 if (scriptEvents?.subscribe) {
- scriptEvents.subscribe(({ id, message, sourceEntity }) => {
+ scriptEvents.subscribe(({ id, message, sourceEntity, sourceType }) => {
+  if (id === "sapi:season_display") {
+   if (sourceType === ScriptEventSource.Server) ServerMenuManager.seasonDisplay = message;
+   return;
+  }
   if (id === "sapi:daily_pong") {
    Integration.receiveDailyPong(message);
    return;
@@ -324,6 +344,11 @@ if (scriptEvents?.subscribe) {
   else if (["system:land", "gui:land", "land:open"].includes(id)) LandManager.openPlotMainUI(player);
   else if (["system:lottery", "gui:lottery", "lottery:open", "sapi:lottery"].includes(id)) {
     if (message === "admin") LotteryManager.openAdminPoolManager(player);
+    else if (message?.startsWith("pool ")) {
+     const pool = LotteryManager.getPools().find(p => encodeURIComponent(p.id) === message.slice(5));
+     if (pool) LotteryManager.openPoolActionUI(player, pool, () => LotteryManager.openLotteryMainUI(player));
+     else { player.sendMessage("§7本期奖池已关闭。"); LotteryManager.openLotteryMainUI(player); }
+    }
     else LotteryManager.openLotteryMainUI(player);
    }
   else if (["system:market", "gui:market", "market:open"].includes(id)) MarketManager.openMainUI(player);

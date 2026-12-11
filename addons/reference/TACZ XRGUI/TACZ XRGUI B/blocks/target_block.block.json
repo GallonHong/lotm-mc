@@ -1,0 +1,465 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "tacz:target_block",
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      },
+      "states": {
+        "tacz:animation": [1, 2, 3],
+        "tacz:y_lvl": [1, 2]
+      }
+    },
+    "components": {
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 37.5,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:wooden_tier')"
+            },
+            "destroy_speed": 5.75
+          },
+          {
+            "item": {
+              "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:stone_tier')"
+            },
+            "destroy_speed": 3
+          },
+          {
+            "item": {
+              "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:iron_tier')"
+            },
+            "destroy_speed": 2
+          },
+          {
+            "item": {
+              "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:golden_tier')"
+            },
+            "destroy_speed": 1
+          },
+          {
+            "item": {
+              "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:diamond_tier')"
+            },
+            "destroy_speed": 1.5
+          },
+          {
+            "item": {
+              "tags": "q.all_tags('minecraft:is_pickaxe', 'minecraft:netherite_tier')"
+            },
+            "destroy_speed": 1.25
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 30
+      },
+      "minecraft:geometry": "geometry.target_block_lower",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "target_block",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#ffffff",
+      "minecraft:loot": "loot_tables/blocks/target_block.json"
+    },
+    "permutations": [
+      // Lower block (y_lvl = 1) with rotations for each cardinal direction
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 1 && q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower",
+          "minecraft:transformation": {
+            "rotation": [0, 180, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          },
+          "minecraft:selection_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 1 && q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower",
+          "minecraft:transformation": {
+            "rotation": [0, 0, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          },
+          "minecraft:selection_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 1 && q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower",
+          "minecraft:transformation": {
+            "rotation": [0, 90, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          },
+          "minecraft:selection_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 1 && q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower",
+          "minecraft:transformation": {
+            "rotation": [0, 270, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          },
+          "minecraft:selection_box": {
+            "origin": [-1, 0, -1],
+            "size": [2, 16, 2]
+          }
+        }
+      },
+
+      // -- animation 2
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 2 && q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower2",
+          "minecraft:transformation": {
+            "rotation": [0, 180, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 2 && q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower2",
+          "minecraft:transformation": {
+            "rotation": [0, 0, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 2 && q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower2",
+          "minecraft:transformation": {
+            "rotation": [0, 90, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 2 && q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower2",
+          "minecraft:transformation": {
+            "rotation": [0, 270, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+
+      // -- animation 16
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 3 && q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower3",
+          "minecraft:transformation": {
+            "rotation": [0, 180, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          },
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 3 && q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower3",
+          "minecraft:transformation": {
+            "rotation": [0, 0, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          },
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 3 && q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower3",
+          "minecraft:transformation": {
+            "rotation": [0, 90, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          },
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 1 && q.block_state('tacz:animation') == 3 && q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_lower3",
+          "minecraft:transformation": {
+            "rotation": [0, 270, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          },
+          "minecraft:selection_box": {
+            "origin": [-7, 0, -7],
+            "size": [14, 2, 14]
+          }
+        }
+      },
+
+      // Upper block (y_lvl = 2) with all animations for each cardinal direction
+      // NORTH
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('tacz:animation') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 180, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          },
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('tacz:animation') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper2",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 180, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('tacz:animation') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper3",
+          "minecraft:transformation": {
+            "translation": [0, -1, -1],
+            "rotation": [0, 180, 0]
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+
+      // SOUTH
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('tacz:animation') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 0, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          },
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('tacz:animation') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper2",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 0, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('tacz:animation') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper3",
+          "minecraft:transformation": {
+            "translation": [0, -1, 1],
+            "rotation": [0, 0, 0]
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+
+      // EAST
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('tacz:animation') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 90, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          },
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('tacz:animation') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper2",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 90, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('tacz:animation') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper3",
+          "minecraft:transformation": {
+            "translation": [1, -1, 0],
+            "rotation": [0, 90, 0]
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+
+      // WEST
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('tacz:animation') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 270, 0]
+          },
+          "minecraft:collision_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          },
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('tacz:animation') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper2",
+          "minecraft:transformation": {
+            "translation": [0, 0, 0],
+            "rotation": [0, 270, 0]
+          },
+          "minecraft:collision_box": true,
+          "minecraft:selection_box": {
+            "origin": [-5, 0, -1.5],
+            "size": [10, 16, 2.5]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('tacz:y_lvl') == 2 && q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('tacz:animation') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.target_block_upper3",
+          "minecraft:transformation": {
+            "translation": [-1, -1, 0],
+            "rotation": [0, 270, 0]
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      }
+    ]
+  }
+}

@@ -4,7 +4,14 @@ import { GunVisuals } from './gunVisuals.js';
 import { EquipmentSlot } from '@minecraft/server';
 import { countAmmoInInventory, consumeAmmoFromInventory, isCreativePlayer } from './utils/inventoryUtils.js';
 import { getCurrentAmmo, setCurrentAmmo } from './utils/gunUtils.js';
-import { showReloadingHUD, showAmmoHUD, updateActionBar } from './ui.js';
+import { showReloadingHUD, showAmmoHUD, showAmmoActionBar } from './ui.js';
+
+const stagedReloadGuns = new Set(['test_gun:ak47_commander', 'test_gun:dualblade_saint', 'test_gun:kc17_creation']);
+const reloadCues = [
+ [0.15, 'magoutempty_v2_01'],
+ [0.64, 'maginempty_v2_01'],
+ [0.82, 'slap_v2_01']
+];
 
 export class ReloadManager {
  static reloadingPlayers = new Map();
@@ -25,16 +32,13 @@ export class ReloadManager {
   if (!pvpCanOperate(player) || this.isReloading(player)) return false;
 
   const currentAmmo = getCurrentAmmo(player, gun);
-  const availableAmmo = countAmmoInInventory(player, gun.ammoTypeId);
-  const isCreative = isCreativePlayer(player) || hasInfinitePvpReserve(player);
-
   if (currentAmmo >= gun.maxAmmo) {
-   updateActionBar(player, `§a[弹夹已满 ${currentAmmo}/${gun.maxAmmo}]§r§6[${gun.name}]§r§8(备弹: ${isCreative ? '§b∞§r' : availableAmmo})§r`);
+   showAmmoActionBar(player, `§a[弹夹已满 ${currentAmmo}/${gun.maxAmmo}]§r§6[${gun.name}]§r`);
    return false;
   }
 
-  if (availableAmmo <= 0) {
-   updateActionBar(player, `§e[枪膛余弹 ${currentAmmo}/${gun.maxAmmo}]§r§c背包无备用弹药!§r(仍可击发 ${currentAmmo} 发)`);
+  if (countAmmoInInventory(player, gun.ammoTypeId) <= 0) {
+   showAmmoActionBar(player, `§e[枪膛余弹 ${currentAmmo}/${gun.maxAmmo}]§r§c背包无备用弹药!§r(仍可击发 ${currentAmmo} 发)`);
    try {
     player.dimension.playSound('random.click', player.location, { volume: 0.6, pitch: 1.0 });
    } catch {}
@@ -59,7 +63,7 @@ export class ReloadManager {
 
   GunVisuals.reload(player, gun, totalTicks);
 
-  try {
+  if (!stagedReloadGuns.has(gun.id)) try {
    player.dimension.playSound('random.door_open', player.location, { volume: 0.8, pitch: 1.0 });
   } catch {}
 
@@ -77,6 +81,13 @@ export class ReloadManager {
 
   reloadInfo.currentTick++;
   const progress = reloadInfo.currentTick / reloadInfo.totalTicks;
+  if (stagedReloadGuns.has(currentGun.id)) {
+   for (const [phase, cue] of reloadCues) {
+    if (reloadInfo.currentTick === Math.ceil(phase * reloadInfo.totalTicks)) {
+     try { player.dimension.playSound('test_gun.prism_m7_wpn_mcx_reload_' + cue, player.location, { volume: 0.75 }); } catch {}
+    }
+   }
+  }
   showReloadingHUD(player, currentGun, progress);
 
   if (reloadInfo.currentTick >= reloadInfo.totalTicks) {
@@ -113,6 +124,6 @@ export class ReloadManager {
   }
 
   showAmmoHUD(player, gun, newAmmo);
-  updateActionBar(player, `§a[换弹完成]§r§6[${gun.name}]§r(§e${newAmmo}/${gun.maxAmmo}§r)`);
+  showAmmoActionBar(player, `§a[换弹完成]§r§6[${gun.name}]§r(§e${newAmmo}/${gun.maxAmmo}§r)`);
  }
 }

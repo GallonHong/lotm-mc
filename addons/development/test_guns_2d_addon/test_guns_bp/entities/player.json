@@ -7,6 +7,40 @@
       "is_spawnable": false,
       "spawn_category": "creature",
       "properties": {
+        "test_gun:kc17_ammo": {
+          "type": "int",
+          "range": [0, 45],
+          "default": 45,
+          "client_sync": true
+        },
+        "test_gun:creation_workshop": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "test_gun:creation_chips": {
+          "type": "int",
+          "range": [0, 4],
+          "default": 0,
+          "client_sync": true
+        },
+        "test_gun:ads_phase": {
+          "type": "int",
+          "range": [0, 12],
+          "default": 0,
+          "client_sync": true
+        },
+        "test_gun:ads_active": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "test_gun:visual_action": {
+          "type": "int",
+          "range": [0, 16777215],
+          "default": 0,
+          "client_sync": true
+        },
         "octo:on": {
           "type": "int",
           "range": [

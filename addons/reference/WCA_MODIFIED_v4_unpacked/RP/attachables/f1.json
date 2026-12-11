@@ -1,0 +1,31 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:f1",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/f1"
+      },
+      "geometry": {
+        "default":  "geometry.player.f1"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.f1 = c.item_slot == 'main_hand';"
+        ],
+        "animate": [{"f1_controller": "v.main_hand && c.is_first_person"}]
+      },
+      "animations": {
+        "f1_controller": "controller.animation.f1",
+        "akms_controller_third": "controller.animation.akms_THIRD",
+        "f1_use": "animation.f1_use2"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

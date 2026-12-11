@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.particle_bah": {
+            "initial_state": "default",
+            "states": {
+            "default": {
+            "transitions": [
+                       {
+            "particle": " q.is_on_ground"
+                        }
+                    ]
+                },
+            "particle": {
+                  "transitions": [
+                    {
+                      "kill": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/summon addon:gl_entity"
+                  ]
+                },
+                "kill": {
+                      "transitions": [
+                        {
+                          "default": "2.0"
+                        }
+                      ],
+                      "on_entry": [
+                        "/kill @s"
+                      ]
+                    }
+            }
+        }
+    }
+}

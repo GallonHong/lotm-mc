@@ -1,0 +1,57 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "apoc:imperial_patrol",
+      "enable_attachables": true,
+      "textures": {
+        "faction_soldier": "textures/entity/imperial/faction_soldier",
+        "guard": "textures/entity/imperial/guard",
+        "abby": "textures/entity/imperial/abby",
+        "crossly": "textures/entity/imperial/crossly",
+        "ellie": "textures/entity/imperial/ellie",
+        "joel": "textures/entity/imperial/joel",
+        "love": "textures/entity/imperial/love",
+        "pug": "textures/entity/imperial/pug",
+        "urban": "textures/entity/imperial/urban",
+        "razor": "textures/entity/imperial/razor",
+        "vagner": "textures/entity/imperial/vagner",
+        "vydra": "textures/entity/imperial/vydra",
+        "wade": "textures/entity/imperial/wade"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "abby": "geometry.bot_abby",
+        "female": "geometry.bot_female",
+        "male": "geometry.bot_male",
+        "razor": "geometry.bot_razor",
+        "vagner": "geometry.bot_vagner",
+        "wade": "geometry.bot_wade"
+      },
+      "animations": {
+        "move": "animation.apoc.imperial_move",
+        "hold": "animation.apoc.imperial_hold",
+        "look": "animation.humanoid.look_at_target.default"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.tcos0 = math.cos(q.modified_distance_moved * 38.17) * q.modified_move_speed * 57.3;"
+        ],
+        "animate": [
+          "move",
+          "look",
+          "hold"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.apoc.imperial"
+      ],
+      "spawn_egg": {
+        "base_color": "#505843",
+        "overlay_color": "#c69d55"
+      }
+    }
+  }
+}

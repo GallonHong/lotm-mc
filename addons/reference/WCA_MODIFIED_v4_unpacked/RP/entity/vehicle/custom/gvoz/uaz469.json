@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:gvoz",
+      "materials": {
+        "flash": "flash",
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/gvoz_tv",
+        "ykr": "textures/entity/vehicle/gvoz_ua",
+        "death": "textures/entity/vehicle/gvoz_dtv",
+        "death_ykr": "textures/entity/vehicle/gvoz_dua",
+        "gusla": "textures/entity/vehicle/gus2_bre",
+        "gusla_2": "textures/entity/vehicle/gus_bre"
+      },
+      "geometry": {
+        "default": "geometry.gvoz",
+        "death": "geometry.gvoz_d",
+        "gusla": "geometry.gus_gvoz"
+      },
+      "animations": {
+         "move": "animation.bmp2_move",
+         "move2": "animation.dumgus",
+         "rul": "animation.uaz469_rul",
+         "engine": "animation.uaz469_engine",
+         "engine_on": "animation.uaz469_engine_on",
+        "uaz469": "controller.animation.uaz469",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "uaz469",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.perekras": "q.mark_variant != 2" },
+        { "controller.render.perekras_death": "q.mark_variant == 2" },
+        { "controller.render.bmp2d_gusla": "!query.is_moving && q.is_alive" },
+        { "controller.render.bmp2d_gusla_move": "query.is_moving && q.is_alive" }
+      ],
+			"sound_effects": {
+				"engine": "addon.bmp2_eng",
+				"engine_on": "addon.bmp2_on"
+      },
+      "particle_effects": {
+        "gazi_100mm2": "addon:gazi_100mm2",
+        "dviglo_dim": "addon:dviglo_dim",
+        "crash": "ww2:crash",
+        "crash2": "ww2:crash2",
+        "crash3": "ww2:crash3",
+        "tank": "tank:on_fire",
+        "iskri": "addon:iskri_dviglo"
+      },
+      "spawn_egg": {
+        "texture": "pion",
+        "texture_index": 0
+      }
+    }
+  }
+}

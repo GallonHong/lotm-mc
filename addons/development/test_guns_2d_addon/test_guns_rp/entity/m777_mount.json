@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "test_gun:m777_mount",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/field_guns/m777"
+      },
+      "geometry": {
+        "default": "geometry.m777"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "aim": "animation.test_gun.m777_aim"
+      },
+      "scripts": {
+        "animate": [
+          "aim"
+        ]
+      }
+    }
+  }
+}

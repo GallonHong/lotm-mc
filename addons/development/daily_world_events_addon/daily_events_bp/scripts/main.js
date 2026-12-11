@@ -3,6 +3,7 @@ import { world, system, ItemStack, BlockPermutation } from "@minecraft/server";
 import { CONFIG, MOB_TARGETS } from "./config.js";
 import { DailyQuestManager } from "./daily/DailyQuestManager.js";
 import { RewardManager } from "./rewards/RewardManager.js";
+import { NewsSchedule } from "./events/NewsSchedule.js";
 import { WorldEventManager } from "./events/WorldEventManager.js";
 import { EventNodeRegistry } from "./events/EventNodeRegistry.js";
 import { EVENT_TEMPLATES } from "./events/templates/eventTemplates.js";
@@ -195,6 +196,7 @@ function handleEntityDeath(event) {
   WorldEventManager.recordCombat(dead, player, 0, true);
   DungeonManager.recordCombat(dead, player, 0, true);
  }
+ WorldEventManager.onBossDeath(dead);
 }
 
 function handleCrateCommand(player, rawAction = "give") {
@@ -275,6 +277,7 @@ try { world.setDynamicProperty(CONFIG.heartbeatKey, Date.now()); } catch {}
 IntegrationBridge.cleanupStaleDailySpawnRequests();
 LegacyCrateBackfillManager.initialize();
 WorldEventManager.initializeCleanup();
+system.run(() => { NewsSchedule.initialize(); DailyNewsManager.closeInterruptedNews(); });
 DungeonManager.initializeCleanup();
 WeeklyRaidManager.initialize();
 initializeWeeklySpawnGuard(id => WeeklyRaidManager.rooms.get(id));

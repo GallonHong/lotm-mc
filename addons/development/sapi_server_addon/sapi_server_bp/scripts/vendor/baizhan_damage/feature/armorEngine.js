@@ -5,6 +5,7 @@ import { applyKnockback2D, isEntityValid } from './utils/mathUtils.js';
 import { world, system, EquipmentSlot, EntityDamageCause } from '@minecraft/server';
 
 export const ARMOR_KNOCKBACK_VALUES = {
+ armor_6d45: 0.20,
 	// === 原版护甲 (Vanilla Armors) ===
 	netherite_chestplate: 0.30,
 	netherite_leggings: 0.20,
@@ -20,7 +21,6 @@ export const ARMOR_KNOCKBACK_VALUES = {
 	// === 金色绝品 / 传说高品质重装 (Tier 1 - Legendary / Gold Heavy Armors) ===
 	// 高品质重甲无击退效果：单件即享受 100% 击退免疫 (0击退效果)
 	armor_mlt_hg2: 1.0,           // 军用科技 HG2 全身重甲 (100% 免疫击退)
-	armor_mlt_hg2_desert: 1.0,    // 军用科技 HG2 荒漠全身重甲 (100% 免疫击退)
 	armor_killa_6b13: 1.0,        // 6B13 Killa 重装突击防弹衣 (100% 免疫击退)
 	armor_mob_chest: 1.0,         // 堡垒重型防暴胸甲 (100% 免疫击退)
 	armor_titan_chest: 1.0,       // 泰坦动力外骨骼重甲 (100% 免疫击退)
@@ -29,13 +29,11 @@ export const ARMOR_KNOCKBACK_VALUES = {
 
 	// 金色绝品重装头盔与下装配件 (叠加易达 100% 免疫)
 	armor_mch_fc: 0.35,           // MICH 2000 重装防弹头盔 (+35%)
-	armor_mch_fc_desert: 0.35,    // MICH 2000 荒漠重装防弹头盔 (+35%)
-	armor_mch_fc_up: 0.35,        // MICH 2000 掀起版 (+35%)
 	armor_mob_mask: 0.35,         // 堡垒重装防暴面罩 (+35%)
 	armor_mob_pants: 0.40,        // 堡垒重装防暴战术裤 (+40%)
 	armor_ocf_gpnvg18: 0.30,      // GPNVG-18 四目夜视盔 (+30%)
-	armor_ocf_gpnvg18_desert: 0.30,
-	armor_ocf_gpnvg18_up: 0.30,
+
+
 
 	// === 紫色史诗品质 (Tier 2 - Epic / Purple) ===
 	armor_emr_6b13: 0.70,         // 6B13 EMR 迷彩军规防弹衣 (70%)
@@ -44,8 +42,8 @@ export const ARMOR_KNOCKBACK_VALUES = {
 	armor_vest_heavy: 0.65,       // 战术突击重装防弹衣 (65%)
 	armor_immortal_vest: 0.60,    // 特警特训防弹背心 (60%)
 	armor_ca_pvs31: 0.25,         // PVS-31 双目夜视头盔 (+25%)
-	armor_ca_pvs31_desert: 0.25,
-	armor_ca_pvs_31_up: 0.25,
+
+
 	armor_tactical_helmet: 0.25,  // 战术防暴头盔 (+25%)
 	armor_helmet_tactical: 0.25,  // 战术防弹头盔 (+25%)
 	armor_tech: 0.25,             // 科技战术头盔 (+25%)
@@ -55,16 +53,15 @@ export const ARMOR_KNOCKBACK_VALUES = {
 	// === 蓝色精良品质 (Tier 3 - Rare / Blue) ===
 	armor_police_vest: 0.45,      // 警用特勤防弹背心 (45%)
 	armor_jpc_2: 0.35,            // JPC 2.0 轻量特战背心 (35%)
-	armor_jpc_2_desert: 0.35,     // JPC 2.0 荒漠特战背心 (35%)
 	armor_wasp_rig: 0.35,         // 黄蜂轻量特战战术背心 (35%)
-	armor_black_ghillie: 0.25,    // 暗夜黑色吉利服 (25%)
+
 	armor_epic_ghillie_suit: 0.25,// 史诗潜行吉利服 (25%)
 	armor_gorka_bottom: 0.20,     // 廓尔喀战斗裤 (+20%)
 	armor_wasp_pants: 0.20,       // 黄蜂轻量作战裤 (+20%)
 	armor_wasp_boots: 0.15,       // 工兵减震军靴 (+15%)
 	armor_wasp_mask: 0.15,        // 黄蜂轻量面罩 (+15%)
 	armor_night_vision: 0.15,     // 战术夜视仪 (+15%)
-	armor_m50: 0.15,              // M50 军用防毒面具 (+15%)
+
 	armor_oc_amp: 0.10,           // 降噪耳机战术帽 (+10%)
 
 	// === 绿色优秀 / 普通民用 (Tier 4 - Uncommon / Common / Light) ===
@@ -72,7 +69,7 @@ export const ARMOR_KNOCKBACK_VALUES = {
 	armor_bdu_woodland_top: 0.10, // 林地作战常服 (10%)
 	armor_hazmat_top: 0.10,       // 生化防化服上衣 (10%)
 	armor_bdu_woodland_bottom: 0.10, // 林地作战长裤 (10%)
-	armor_oak_ghillie: 0.10,      // 橡木迷彩吉利服 (10%)
+
 	armor_goggles_black: 0.10,    // 战术防弹黑风镜 (+10%)
 	armor_goggles_red: 0.10,      // 战术防弹红风镜 (+10%)
 	armor_night_goggles: 0.10,    // 便携夜视风镜 (+10%)
@@ -82,12 +79,12 @@ export const ARMOR_KNOCKBACK_VALUES = {
 };
 
 export const BLAST_REDUCTION_VALUES = {
+ armor_6d45: 0.10,
 	// === 胸甲 / 防弹背心 (Chestplates & Vests) ===
 	armor_mob_chest: 0.50,         // 堡垒重型防暴护甲 (50% 爆炸全伤减免 - 排爆特化顶级重甲)
 	armor_immortal_vest: 0.50,     // 特警特训防弹背心 (50% 爆炸全伤减免 - 专业防爆EOD破片拦截层)
 	arreio: 0.45,                  // 深渊·四臂机械外骨骼 (45% 爆炸全伤减免)
 	armor_mlt_hg2: 0.40,           // 军用科技 HG2 全身重甲 (40% 爆炸全伤减免 - 纳米陶瓷复合装甲)
-	armor_mlt_hg2_desert: 0.40,    // 军用科技 HG2 荒漠全身重甲 (40% 爆炸全伤减免)
 	armor_titan_chest: 0.40,       // 泰坦动力外骨骼装甲 (40% 爆炸全伤减免 - 钛合金工业重装)
 	armor_epic_titan_vest: 0.40,   // 史诗泰坦动力外骨骼装甲 (40% 爆炸全伤减免)
 	armor_killa_6b13: 0.30,        // 6B13 Killa 重装防弹衣 (30% 爆炸全伤减免)
@@ -97,14 +94,11 @@ export const BLAST_REDUCTION_VALUES = {
 	armor_police_vest: 0.15,       // 警用特勤防弹背心 (15% 爆炸全伤减免)
 	armor_hazmat_top: 0.15,        // 生化防化服上衣 (15% 爆炸全伤减免)
 	armor_jpc_2: 0.10,             // JPC 2.0 轻量特战背心 (10% 爆炸全伤减免)
-	armor_jpc_2_desert: 0.10,
 	armor_ala_spc: 0.10,           // 骷髅SPC背心 (10% 爆炸全伤减免)
 
 	// === 头盔与面罩 (Helmets & Masks) ===
 	armor_mob_mask: 0.20,          // 堡垒重装防暴面罩 (+20% 爆炸减免)
 	armor_mch_fc: 0.15,            // MICH 2000 重装防弹头盔 (+15% 爆炸减免)
-	armor_mch_fc_desert: 0.15,
-	armor_mch_fc_up: 0.15,
 	armor_tactical_helmet: 0.15,   // 战术防暴头盔 (+15% 爆炸减免)
 	armor_helmet_tactical: 0.15,   // 战术防弹头盔 (+15% 爆炸减免)
 	armor_immortal_mask: 0.10,     // 特警特训面罩 (+10% 爆炸减免)
@@ -230,15 +224,13 @@ export class ArmorEngine {
    const head = equ.getEquipment(EquipmentSlot.Head);
    const chest = equ.getEquipment(EquipmentSlot.Chest);
    const legs = equ.getEquipment(EquipmentSlot.Legs);
-   const feet = equ.getEquipment(EquipmentSlot.Feet);
 
    // 1. 【夜视系统 (GPNVG-18 / PVS-31 / 战术夜视仪)】
    const headId = head?.typeId || '';
    const hasNightVisionHelmet = (
-    headId.includes('armor_night_vision') ||
-    (headId.includes('armor_ocf_gpnvg18') && !headId.includes('_up')) ||
-    (headId.includes('armor_ca_pvs31') && !headId.includes('_up')) ||
-    (headId.includes('armor_ca_pvs_31') && !headId.includes('_up'))
+    headId === 'test_gun:armor_night_goggles' || headId.includes('armor_night_vision') ||
+    headId === 'test_gun:armor_ocf_gpnvg18' ||
+    headId === 'test_gun:armor_ca_pvs31'
    );
 
    if (hasNightVisionHelmet) {
@@ -249,16 +241,15 @@ export class ArmorEngine {
     state.nightVision = false;
    }
 
-   // 2. 【M50 军用三防防毒面具 & 黄蜂面罩】恶劣环境净化（解毒、抗凋零、水下呼吸）
-   const feetId = feet?.typeId || '';
-   const hasM50 = feetId.includes('armor_m50') || headId.includes('armor_gasmask');
+   // 2. 【M40 军用防毒面具 & 黄蜂面罩】恶劣环境净化（解毒、抗凋零、水下呼吸）
+   const hasGasMask = headId.includes('armor_gasmask');
    const isWaspMask = headId.includes('armor_wasp_mask');
 
-   if (hasM50 || isWaspMask) {
+   if (hasGasMask || isWaspMask) {
     try {
      player.removeEffect('poison');
      player.removeEffect('fatal_poison');
-     if (hasM50) {
+     if (hasGasMask) {
       player.removeEffect('wither');
       player.addEffect('water_breathing', 100, { amplifier: 0, showParticles: false });
      }

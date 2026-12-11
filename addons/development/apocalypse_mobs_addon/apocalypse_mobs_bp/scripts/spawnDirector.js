@@ -3,6 +3,7 @@ import { isWeeklyArea, isWeeklyExcluded } from "./weeklyIsolation.js";
 import { world, system, ItemStack, EquipmentSlot } from "@minecraft/server";
 import { CONFIG, MOB_PROFILES, ZONE_POOLS, ZONE_DIFFICULTY, ARMOR_POOLS } from "./config.js";
 import { ZoneRegistry } from "./zones.js";
+import { PATROL, assemblePatrol } from "./imperialPatrol.js";
 import { assignSpawnArmor } from "./spawnArmor.js";
 
 const GLOBALLY_BLOCKED_MOBS = new Set([
@@ -98,6 +99,24 @@ function isHollowRoof(dimension, x, floorY, z) {
  } catch {
   return true;
  }
+}
+
+function mobStandingSpot(dimension,x,floorY,z,floor,requireThickFloor=true) {
+ const layer = "minecraft:snow_layer";
+ if (floor?.typeId === layer) {
+  floorY--;
+  floor = dimension.getBlock({x,y:floorY,z});
+ }
+ if (isRoofOrBlockedFloor(floor) || floor.typeId === "minecraft:powder_snow" ||
+     (requireThickFloor && isHollowRoof(dimension,x,floorY,z))) return null;
+ let y = floorY + 1;
+ let feet = dimension.getBlock({x,y,z});
+ if (feet?.typeId === layer) {
+  y++;
+  feet = dimension.getBlock({x,y,z});
+ }
+ if (!isAir(feet) || !isAir(dimension.getBlock({x,y:y+1,z}))) return null;
+ return {x:x+0.5,y,z:z+0.5};
 }
 
 function chooseWeighted(pool) {
@@ -254,6 +273,10 @@ export class SpawnDirector {
       return;
      }
     }
+    if (entity.typeId === PATROL) {
+     assemblePatrol(entity,mobStandingSpot);
+     return;
+    }
     this.configureEntity(entity, null, spawnOrigin);
    } catch {}
    });
@@ -305,10 +328,9 @@ export class SpawnDirector {
     if (top) {
      const topY = Math.floor(top.location.y);
      // 1. 优先地表实心地面（非屋顶/树叶/半砖，且脚下两格非中空）
-     if (Math.abs(topY - baseY) <= 28 && !isRoofOrBlockedFloor(top) && !isHollowRoof(dimension, x, topY, z)) {
-      const feet = dimension.getBlock({ x, y: topY + 1, z });
-      const head = dimension.getBlock({ x, y: topY + 2, z });
-      if (isAir(feet) && isAir(head)) return { x: x + 0.5, y: topY + 1, z: z + 0.5 };
+     if (Math.abs(topY - baseY) <= 28) {
+      const spot = mobStandingSpot(dimension,x,topY,z,top);
+      if (spot) return spot;
      }
      // 2. 仅当玩家位于地下洞穴时，才在玩家同层附近找实心洞穴地面
      if (baseY < topY - 4) {
@@ -316,10 +338,8 @@ export class SpawnDirector {
        const y = baseY + offset;
        if (y >= topY - 2) continue;
        const floor = dimension.getBlock({ x, y: y - 1, z });
-       if (isRoofOrBlockedFloor(floor) || isHollowRoof(dimension, x, y - 1, z)) continue;
-       const feet = dimension.getBlock({ x, y, z });
-       const head = dimension.getBlock({ x, y: y + 1, z });
-       if (isAir(feet) && isAir(head)) return { x: x + 0.5, y, z: z + 0.5 };
+       const spot = mobStandingSpot(dimension,x,y-1,z,floor);
+       if (spot) return spot;
       }
      }
     }
@@ -349,7 +369,7 @@ export class SpawnDirector {
  }
 
  static spawnNearPlayer(player, mobKey = null, tags = [], minDistance, maxDistance) {
-  if (isPvpExcluded(player) || isWeeklyExcluded(player)) return null;
+  if (player.hasTag("daily_in_dungeon") || isPvpExcluded(player) || isWeeklyExcluded(player)) return null;
   const zone = ZoneRegistry.resolve(player.dimension.id, player.location);
   if (zone.type === "safe") return null;
   const pool = ZONE_POOLS[zone.type] || ZONE_POOLS.law;
@@ -361,7 +381,7 @@ export class SpawnDirector {
 
  static tick() {
   for (const player of world.getAllPlayers()) {
-   if (isPvpExcluded(player) || isWeeklyExcluded(player)) continue;
+   if (player.hasTag("daily_in_dungeon") || isPvpExcluded(player) || isWeeklyExcluded(player)) continue;
    if (player.dimension.id !== CONFIG.overworld) continue;
    let gameMode = "survival";
    try { gameMode = String(player.getGameMode()).toLowerCase(); } catch {}
@@ -375,7 +395,22 @@ export class SpawnDirector {
    const totalMonsters = player.dimension.getEntities({ location: player.location, maxDistance: 48, families: ["monster"] });
    if (totalMonsters.length >= 24) continue;
    const count = nearby.length < Math.floor(cap / 2) ? 2 : 1;
-   for (let i = 0; i < count; i++) this.spawnNearPlayer(player);
+   let free = Math.min(cap-nearby.length,24-totalMonsters.length);
+   for (let i = 0; i < count && free > 0; i++) {
+    const key = chooseWeighted(setting.pool);
+    if (key === "raider" && zone.type === "outlaw") {
+     if (free < 2 || nearby.some(e => e.typeId === PATROL)) continue;
+     const pos = this.findGround(player.dimension,player.location);
+     if (!pos || ZoneRegistry.resolve(player.dimension.id,pos).type !== "outlaw" ||
+         isWeeklyArea(player.dimension.id,pos) || isPvpArea(player.dimension.id,pos)) continue;
+     const captain = player.dimension.spawnEntity(PATROL,pos);
+     captain.addTag("apoc_director");
+
+     assemblePatrol(captain,mobStandingSpot,free);
+     break;
+    }
+    if (this.spawnNearPlayer(player,key)) free--;
+   }
   }
  }
 

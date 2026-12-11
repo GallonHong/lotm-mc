@@ -1,0 +1,799 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ab_ve:btr4e",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ab_ve:max_speed": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            3
+          ],
+          "type": "int"
+        },
+        "ab_ve:special": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            3
+          ],
+          "type": "int"
+        },
+        "ab_ve:acceleration": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            3
+          ],
+          "type": "int"
+        },
+        "ab_ve:crack_state": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            3
+          ],
+          "type": "int"
+        },
+        "ab_ve:light": {
+          "client_sync": true,
+          "default": false,
+          "type": "bool"
+        },
+        "ab_ve:color": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            15
+          ],
+          "type": "int"
+        },
+        "ab_ve:turret_yaw": {
+          "type": "int",
+          "range": [
+            -180,
+            180
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ab_ve:turret_pitch": {
+          "type": "int",
+          "range": [
+            -70,
+            70
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ab_ve:bullet_factor": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.1
+        }
+      },
+      "animations": {
+        "idle_sound_animation": "animation.ab_ve.start_idle.truck",
+        "stop_engine_sound_animation": "animation.ab_ve.stop_engine.truck",
+        "engine_sound_animation": "animation.ab_ve.start_engine.truck",
+        "stop_idle_sound_animation": "animation.ab_ve.stop_idle.truck",
+        "sound_controller": "controller.animation.ab_ve.sound_controller.vehicle"
+      },
+      "scripts": {
+        "animate": [
+          "sound_controller"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:type_family": {
+        "family": [
+          "ab_ve.vehicle",
+          "ab_ve.car",
+          "ab_ve.armored",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 980,
+        "max": 980
+      },
+      "minecraft:collision_box": {
+        "width": 3,
+        "height": 2.2
+      },
+      "minecraft:inventory": {
+        "inventory_size": 9,
+        "container_type": "inventory",
+        "private": true
+      },
+      "minecraft:variable_max_auto_step": {
+        "base_value": 1,
+        "controlled_value": 1
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "projectile",
+            "damage_multiplier": 0.1
+          }
+        ]
+      },
+      "minecraft:rideable": {
+        "seat_count": 6,
+        "family_types": [
+          "player"
+        ],
+        "rider_can_interact": true,
+        "interact_text": "閫夋嫨搴т綅",
+        "seats": [
+          {
+            "position": [
+              0.6,
+              3.25,
+              2.65
+            ]
+          },
+          {
+            "position": [
+              0.8,
+              4.05,
+              -0.35
+            ]
+          },
+          {
+            "position": [
+              0.65,
+              0.95,
+              -0.75
+            ]
+          },
+          {
+            "position": [
+              -0.65,
+              0.95,
+              -0.75
+            ]
+          },
+          {
+            "position": [
+              0.65,
+              0.95,
+              -1.75
+            ]
+          },
+          {
+            "position": [
+              -0.65,
+              0.95,
+              -1.75
+            ]
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:can_power_jump": {},
+      "minecraft:horse.jump_strength": {
+        "value": {
+          "range_max": 0,
+          "range_min": 0
+        }
+      },
+      "minecraft:navigation.walk": {
+        "can_float": false,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:jump.static": {}
+    },
+    "component_groups": {
+      "ab_ve:layout_crew": {
+        "minecraft:rideable": {
+          "seat_count": 6,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                0.6,
+                3.25,
+                2.65
+              ]
+            },
+            {
+              "position": [
+                0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        },
+        "minecraft:input_ground_controlled": {}
+      },
+      "ab_ve:layout_driver": {
+        "minecraft:rideable": {
+          "seat_count": 5,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                0.6,
+                3.25,
+                2.65
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        },
+        "minecraft:input_ground_controlled": {}
+      },
+      "ab_ve:layout_gunner": {
+        "minecraft:rideable": {
+          "seat_count": 5,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        }
+      },
+      "ab_ve:layout_passengers": {
+        "minecraft:rideable": {
+          "seat_count": 4,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        }
+      },
+      "ab_ve:layout_crew_cannon": {
+        "minecraft:rideable": {
+          "seat_count": 6,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                0.6,
+                3.25,
+                2.65
+              ]
+            },
+            {
+              "position": [
+                0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                -0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        },
+        "minecraft:input_ground_controlled": {}
+      },
+      "ab_ve:layout_driver_cannon": {
+        "minecraft:rideable": {
+          "seat_count": 5,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                0.6,
+                3.25,
+                2.65
+              ]
+            },
+            {
+              "position": [
+                -0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        },
+        "minecraft:input_ground_controlled": {}
+      },
+      "ab_ve:layout_gunner_cannon": {
+        "minecraft:rideable": {
+          "seat_count": 5,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                -0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        }
+      },
+      "ab_ve:layout_passengers_cannon": {
+        "minecraft:rideable": {
+          "seat_count": 4,
+          "family_types": [
+            "player"
+          ],
+          "rider_can_interact": true,
+          "interact_text": "閫夋嫨搴т綅",
+          "seats": [
+            {
+              "position": [
+                -0.8,
+                4.05,
+                -0.35
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                -0.65,
+                0.95,
+                -0.75
+              ]
+            },
+            {
+              "position": [
+                0.65,
+                0.95,
+                -1.75
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "events": {
+      "ab_ve:layout_crew": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_crew"
+              ]
+            }
+          }
+        ]
+      },
+      "ab_ve:layout_driver": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_driver"
+              ]
+            }
+          }
+        ]
+      },
+      "ab_ve:layout_gunner": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_gunner"
+              ]
+            }
+          }
+        ]
+      },
+      "ab_ve:layout_passengers": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_passengers"
+              ]
+            }
+          }
+        ]
+      },
+      "ab_ve:layout_crew_cannon": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_crew_cannon"
+              ]
+            }
+          }
+        ]
+      },
+      "ab_ve:layout_driver_cannon": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_driver_cannon"
+              ]
+            }
+          }
+        ]
+      },
+      "ab_ve:layout_gunner_cannon": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_gunner_cannon"
+              ]
+            }
+          }
+        ]
+      },
+      "ab_ve:layout_passengers_cannon": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ab_ve:layout_crew",
+                "ab_ve:layout_driver",
+                "ab_ve:layout_gunner",
+                "ab_ve:layout_passengers",
+                "ab_ve:layout_crew_cannon",
+                "ab_ve:layout_driver_cannon",
+                "ab_ve:layout_gunner_cannon",
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ab_ve:layout_passengers_cannon"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

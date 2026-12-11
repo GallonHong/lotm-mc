@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.pa_bron_axmat": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "walking": "(1.0)"
+            }
+          ],
+          "on_entry": [
+            "/function pa_bron_axmat"
+          ]
+        },
+        "walking": {
+          "transitions": [
+            {
+              "default": "query.get_equipped_item_name=='bron_axmat' && query.is_using_item"
+            }
+          ],
+          "on_entry": [
+            "/function pa_bron_axmat"
+          ]
+        }
+      }
+    }
+  }
+}

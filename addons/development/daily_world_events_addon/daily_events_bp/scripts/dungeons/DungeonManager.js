@@ -401,6 +401,7 @@ export class DungeonManager {
    requested = this.spawnStageGroups(instance, stage, false);
    instance.stageHadEnemies = requested > 0;
   } else if (stage.type === "defend") {
+   if (stage.barricade) this.placeBarricade(instance, stage.barricade);
    for (let index = 0; index < (stage.waves || []).length; index++) {
     const wave = stage.waves[index];
     if (Number(wave.atTicks || 0) > 0) continue;
@@ -520,7 +521,8 @@ export class DungeonManager {
  }
 
  static spawnStageGroups(instance, stage, force) {
-  const armorMaximum = dungeonTemplate(instance.templateId)?.armorMax ?? 0;
+  const template = dungeonTemplate(instance.templateId);
+  const armorMaximum = template?.armorMax ?? 0;
   const dimension = world.getDimension(instance.slot.dimension);
   let requested = 0;
   for (const group of stage.groups || []) {
@@ -535,7 +537,7 @@ export class DungeonManager {
     boss ? group.bossKey : group.mobKey,
     expected,
     [instance.tag, DUNGEON_ENTITY_TAG, DUNGEON_ENEMY_TAG],
-    armorMaximum
+    armorMaximum, template?.requireApocalypseMobs === true
    );
    requested += spawned;
    if (boss && spawned < expected) {
@@ -675,7 +677,9 @@ export class DungeonManager {
    this.tickDefense(instance, stage);
    const elapsed = system.currentTick - instance.stageData.startedTick;
    const allWavesSpawned = (instance.stageData.spawnedWaves?.length || 0) >= (stage.waves || []).length;
-   const remaining = this.enemies(instance).length;
+   const enemies = this.enemies(instance);
+   if (instance.stageData.barricade) this.strikeBarricade(instance, enemies);
+   const remaining = enemies.length;
    if (remaining === 0 && ((allWavesSpawned && instance.stageHadEnemies) || elapsed >= stageTicks(stage))) {
     this.beginStage(instance, instance.stageIndex + 1);
    }
@@ -716,6 +720,51 @@ export class DungeonManager {
     }
    } catch {}
   }
+ }
+
+ static placeBarricade(instance, offset) {
+  const dim = world.getDimension(instance.slot.dimension);
+  const center = absolutePoint(instance.slot.origin, offset);
+  const panels = [];
+  for (const dx of [-1, 0, 1]) {
+   const pos = { ...center, x: center.x + dx };
+   const block = dim.getBlock(pos);
+   if (!block?.isAir) continue;
+   block.setType("minecraft:oak_fence");
+   panels.push(pos);
+  }
+  if (panels.length) instance.stageData.barricade = { center, panels, hits: 0, nextHit: 0 };
+ }
+
+ static strikeBarricade(instance, enemies) {
+  const barrier = instance.stageData.barricade;
+  if (!barrier || system.currentTick < barrier.nextHit) return;
+  const center = { x: barrier.center.x + 0.5, y: barrier.center.y, z: barrier.center.z + 0.5 };
+  const heavy = enemies.find(e => e.typeId === "apoc:infected_heavy" && distanceSquared(e.location, center) <= 6.25);
+  if (!heavy) { barrier.hits = 0; return; }
+  const panels = barrier.panels.map(p => heavy.dimension.getBlock(p)).filter(b => b?.typeId === "minecraft:oak_fence");
+  if (!panels.length) { delete instance.stageData.barricade; return; }
+  if (heavy.getEffect("blindness") || heavy.getEffect("darkness") || (heavy.getEffect("slowness")?.amplifier ?? 0) >= 10) {
+   barrier.hits = 0;
+   return;
+  }
+  barrier.hits++;
+  barrier.nextHit = system.currentTick + 20;
+  try {
+   const here = heavy.location;
+   heavy.setRotation({ x: 0, y: -Math.atan2(center.x-here.x, center.z-here.z) * 180 / Math.PI });
+  } catch {}
+  try {
+   heavy.playAnimation("animation.apoc.infected_skill.smash", { controller: "apoc_infected_skill", stopExpression: "query.all_animations_finished" });
+  } catch {}
+  if (barrier.hits === 1) this.sendStageMessages(instance, ["§6重型感染者正在砸北侧路障！"]);
+  if (barrier.hits < 3) {
+   heavy.addEffect("slowness", 22, { amplifier: 5, showParticles: false });
+   return;
+  }
+  for (const block of panels) block.setType("minecraft:air");
+  delete instance.stageData.barricade;
+  this.sendStageMessages(instance, ["§c北侧路障被砸开了！"]);
  }
 
  static tickDefense(instance, stage) {
@@ -805,7 +854,10 @@ export class DungeonManager {
    const count = this.spawnStageGroups(instance, wave, false);
    instance.stageData.spawnedWaves.push(key);
    instance.stageHadEnemies ||= count > 0;
-   this.sendStageMessages(instance, [`§4[尸潮] §c噪声引来了 ${count} 名感染者，保持移动，不必停下清场！`]);
+   const imperial = wave.groups?.every(group => group.mobKey === "imperial_soldier");
+   this.sendStageMessages(instance, [imperial
+    ? `§4[伏击] §c${count} 名帝国士兵正在拦截车队，保持移动！`
+    : `§4[尸潮] §c噪声引来了 ${count} 名感染者，保持移动，不必停下清场！`]);
   }
  }
 
@@ -1044,7 +1096,7 @@ export class DungeonManager {
     if (template.oneTimeReward && granted) {
      try { player.setDynamicProperty(template.completionKey, true); } catch {}
     } else if (template.oneTimeReward && completed) {
-     player.sendMessage("§e新手教程可以重玩，但 2000 元与新手补给（沙鹰/弹药/无人机/摩托车/AK47 半成品/MP5K 蓝图）每名玩家只能领取一次。此次不重复发奖。");
+     player.sendMessage("§e新手教程可以重玩，但 2000 元与新手补给（沙鹰/弹药/无人机/摩托车/AK47 半成品/MP5 蓝图）每名玩家只能领取一次。此次不重复发奖。");
     }
     DailyQuestManager.onDungeonSuccess(player, template.id);
     HopePostManager.record(player, "dungeons", 1);

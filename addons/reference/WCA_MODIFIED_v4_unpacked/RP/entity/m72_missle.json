@@ -1,0 +1,36 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "addon:m72_missle",
+			"materials": {
+				"flash": "flash",
+				"default": "spider"
+			},
+			"textures": {
+				"default": "textures/entity/m72_missle"
+			},
+			"geometry": {
+				"default": "geometry.m72_missle"
+			},
+			"animations": {
+				"look_at_target": "animation.snaryadi",
+				"zapal": "animation.zapal2"
+			},
+			"scripts": {
+        "animate": [
+            "look_at_target",
+            "zapal2"
+            ]
+			},
+			"render_controllers": [
+				"controller.render.iron_golem"
+			],
+			"particle_effects": {
+				"dim": "addon:ptyr_dim",
+				"flash": "addon:ptyr_flash"
+			},
+			"enable_attachables": false
+		}
+	}
+}

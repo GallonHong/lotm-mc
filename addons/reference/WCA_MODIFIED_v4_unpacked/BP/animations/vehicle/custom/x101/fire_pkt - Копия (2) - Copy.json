@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.shtorm_kord_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.01,
+            "timeline": {
+                  "0.0": ["@s shtorm_bullet", "/clear @s addon:sha", "/tag @e[type=addon:sha,r=4,c=1] add empty_dron", "/effect @e[type=addon:sha,r=3,c=1] invisibility 99999 1 true"]
+            }
+        }
+    }
+}

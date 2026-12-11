@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:mar_turret",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/marder",
+        "camo": "textures/entity/vehicle/0",
+        "m2hb": "textures/entity/vehicle/0"
+      },
+      "animations": {
+        "uaz469": "controller.animation.m1151_m2hb_turret",
+        "reload": "animation.m1151_m2hb_reload"
+      },
+      "scripts": {
+        "animate": [
+        "uaz469"
+        ]
+      },
+      "geometry": {
+        "default": "geometry.marder_b",
+        "m2hb": "geometry.pustota"
+      },
+      "render_controllers": [
+        "controller.render.car",
+        "controller.render.m2hb"
+      ],
+      "particle_effects": {
+        "gazi_30mm": "addon:gazi_30mm",
+        "rpg7flash2": "addon:rpg7flash2"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.dron_down_fire": {
+            "loop": "hold_on_last_frame",
+            "animation_length": 0.01,
+            "timeline": {
+                "0.0": [
+                    "/tp @e[type=addon:dron_turret,r=3,c=1] ~ ~-1 ~",
+                    "/tp @e[type=addon:ka_turret,r=5,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:mi8_turret,r=5,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:ka52_turret,r=5,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:dron_fpv_turret,r=3,c=1] ~ ~-1 ~",
+                    "/tp @e[type=addon:su25,r=10,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:su25_ukr,r=10,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:a10,r=10,c=1] ~ ~-3 ~",
+                    "/tp @e[type=addon:f16,r=10,c=1] ~ ~-4 ~",
+                    "/tp @e[type=addon:su34,r=10,c=1] ~ ~-5 ~",
+                    "/tp @e[type=addon:x101,r=10,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:pmc_mi24_tg,r=10,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:pmc_mi24_alsa,r=10,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:pmc_mi8amt_alsa,r=10,c=1] ~ ~-2 ~",
+                    "/tp @e[type=addon:ah_turret,r=10,c=1] ~ ~-3 ~",
+                    "/tp @e[type=addon:uh60_turret,r=10,c=1] ~ ~-3 ~",
+                    "/tp @e[type=addon:mi8amt_turret,r=10,c=1] ~ ~-3 ~"
+                ]
+            }
+        }
+    }
+}

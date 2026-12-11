@@ -1,3 +1,9 @@
+const blockFaceNormals = {
+ up: { x: 0, y: 1, z: 0 }, down: { x: 0, y: -1, z: 0 },
+ east: { x: 1, y: 0, z: 0 }, west: { x: -1, y: 0, z: 0 },
+ south: { x: 0, y: 0, z: 1 }, north: { x: 0, y: 0, z: -1 }
+};
+
 /** 将 BlockRaycastHit 的方块局部命中坐标转换为世界坐标。 */
 export function resolveBlockRaycastHit(blockHit, direction, visualOffset = 0.03) {
  const blockLocation = blockHit?.block?.location;
@@ -32,6 +38,8 @@ export function resolveBlockRaycastHit(blockHit, direction, visualOffset = 0.03)
  const offset = Math.max(0, Number(visualOffset) || 0);
  return {
   surface,
+  faceNormal: blockFaceNormals[String(blockHit.face).toLowerCase()] ??
+   { x: -normal.x, y: -normal.y, z: -normal.z },
   // 将轨迹终点和命中火花推出实体方块表面，避免深度遮挡。
   visual: {
    x: surface.x - normal.x * offset,

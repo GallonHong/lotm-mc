@@ -1,0 +1,42 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "kamaz_start",
+        "npc_name": "KAMAZ-5350",
+        "text": "Выберите действие",
+        "buttons": [
+          {
+            "name": "Водитель",
+            "commands": [
+              "/ride @s start_riding @e[type=addon:kamaz,r=5,c=1]"
+            ]
+          },
+          {
+            "name": "Пассажир",
+            "commands": [
+              "/ride @s start_riding @e[type=addon:kamaz_pass,r=5,c=1]"
+            ]
+          },
+          {
+            "name": "Обычный окрас",
+            "commands": [
+              "/event entity @e[type=addon:kamaz,r=5,c=1] perekras0"
+            ]
+          },
+          {
+            "name": "Украинский окрас",
+            "commands": [
+              "/event entity @e[type=addon:kamaz,r=5,c=1] perekras1"
+            ]
+          },
+          {
+            "name": "Закрыть",
+            "commands": []
+          }
+        ]
+      }
+    ]
+  }
+}

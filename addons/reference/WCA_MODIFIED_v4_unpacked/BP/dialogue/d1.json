@@ -1,0 +1,48 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "s1_scene",
+        "npc_name": "ДРГ Ёжики",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Специалист ПВО",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_mordor_tac_urukhai",
+              "give @p ru:f_multicam_emr",
+              "give @p ru:b_gamma",
+              "give @p ru:h_6b47_lenta",
+              "give @p addon:ak74m",
+              "give @p addon:ugla 3",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_5"
+            ]
+          },
+          {
+            "name": "Лидер",
+            "commands": [
+              "clear @p[tag=l]",
+              "give @p[tag=l] ru:v_plate_ratnik",
+              "give @p[tag=l] ru:f_gorka_multicam",
+              "give @p[tag=l] ru:b_kbs_strelok",
+              "give @p[tag=l] ru:h_ops_setka_emr",
+              "give @p[tag=l] addon:asvalm",
+              "give @p[tag=l] addon:asval_mag 9",
+              "give @p[tag=l] addon:ammo9x39 128",
+              "give @p[tag=l] addon:rgd5 4",
+              "give @p[tag=l] addon:ai2 4",
+              "give @p[tag=l] ru:white_5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

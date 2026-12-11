@@ -1,0 +1,57 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ab_ve.tigr_m_motion": {
+      "loop": true,
+      "bones": {
+        "turret": {
+          "position": [
+            0,
+            41,
+            0
+          ],
+          "rotation": [
+            0,
+            "q.property('ab_ve:turret_yaw')",
+            0
+          ]
+        },
+        "stanok3": {
+          "rotation": [
+            "q.property('ab_ve:turret_pitch')",
+            0,
+            0
+          ]
+        },
+        "koleso1": {
+          "rotation": [
+            "q.modified_distance_moved * 80",
+            0,
+            0
+          ]
+        },
+        "koleso2": {
+          "rotation": [
+            "q.modified_distance_moved * 80",
+            0,
+            0
+          ]
+        },
+        "koleso3": {
+          "rotation": [
+            "q.modified_distance_moved * 80",
+            0,
+            0
+          ]
+        },
+        "koleso4": {
+          "rotation": [
+            "q.modified_distance_moved * 80",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

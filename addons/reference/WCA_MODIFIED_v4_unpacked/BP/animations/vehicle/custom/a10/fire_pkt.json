@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.a10_gau_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.075,
+            "timeline": {
+                  "0.0": ["/function svet", "/camerashake add @s 0.11 0.1 rotational", "@s 30mm_bullet", "/playanimation @e[r=10] animation.ka.fire.ukb", "/playsound addon.mi24_fire @a ^^^0.10 200 1", "/function a10_gau"]
+            }
+        }
+    }
+}

@@ -53,7 +53,7 @@ export class ArmorHealth {
   if (!state) {
    const owner = getProperty(player, OWNER_KEY);
    state = {
-    amplifier: Number.isInteger(owner) && owner >= 0 && owner <= 19 ? owner : -1,
+    amplifier: Number.isInteger(owner) && owner >= 0 && owner <= 255 ? owner : -1,
     expectedExpiry: undefined,
     hidden: getProperty(player, HUD_KEY) === true,
     externalBoost: false,
@@ -173,7 +173,6 @@ export class ArmorHealth {
    }
    state.externalBoost = false;
    if (owned && state.expectedExpiry === undefined) state.expectedExpiry = system.currentTick + effect.duration;
-   const baseMax = Math.max(1, before.max - (owned ? (effect.amplifier + 1) * 4 : 0));
    const equippable = player.getComponent('minecraft:equippable');
    if (!equippable) {
     if (state.respawn) { state.respawn.signature = undefined; state.respawn.stableSince = system.currentTick; }
@@ -181,7 +180,7 @@ export class ArmorHealth {
    }
    const geneBuff = readGeneCombatAttributes(player);
    const geneBonus = geneBuff.maxHp;
-   const target = armorBoostAmplifier(getArmorHealthBonus(equippable, EquipmentSlot) + geneBonus, baseMax);
+   const target = armorBoostAmplifier(getArmorHealthBonus(equippable, EquipmentSlot) + geneBonus);
    if (target < 0) {
     if (owned) { player.removeEffect(EFFECT); preserveHealth(player, before.current); }
     state.amplifier = -1;

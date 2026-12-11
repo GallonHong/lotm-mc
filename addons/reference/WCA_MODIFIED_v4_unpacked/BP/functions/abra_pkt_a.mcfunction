@@ -1,0 +1,4 @@
+scoreboard objectives add abra_pkt_a dummy
+scoreboard players add @e[type=addon:abra_turret,c=1,r=2] abra_pkt_a 1
+
+execute at @e[type=addon:abra_turret,c=1,r=2,scores={abra_pkt_a=2000..10000}] run replaceitem entity @p[hasitem={item=addon:abra_pkt_a_fire}] slot.weapon.mainhand 0 air

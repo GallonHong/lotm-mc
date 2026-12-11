@@ -1,0 +1,40 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:aks74u_pbs4",
+      "materials": {
+        "default": "entity_alphatest",
+        "kalik": "spider"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/pbs4",
+        "pbs": "textures/guns/pbs4",
+        "kalik": "textures/guns/pbs4"
+      },
+      "geometry": {
+        "default":  "geometry.aks74u_pbs",
+        "pbs":  "geometry.aks74u_pbs",
+        "kalik":  "geometry.aks74u_pbs"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.ak74m_zenit = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"ak74m_zenit_controller": "c.is_first_person"},
+          {"ak74m_zenit_fire_controller": "variable.ak74m_zenit && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "ak74m_zenit_controller": "controller.animation.ak74m_zenit",
+        "ak74m_zenit_reload": "animation.ak74m_zenit_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow","controller.render.pbs","controller.render.kalik" ]
+    }
+  }
+}

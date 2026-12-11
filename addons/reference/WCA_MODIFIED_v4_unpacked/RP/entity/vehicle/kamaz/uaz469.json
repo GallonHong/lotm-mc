@@ -1,0 +1,64 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:kamaz",
+      "materials": {
+        "flash": "flash",
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/kamaz5350_1",
+        "ykr": "textures/entity/vehicle/kamaz5350_2",
+        "death": "textures/entity/vehicle/kamaz5350_d",
+        "death_ykr": "textures/entity/vehicle/kamaz5350_d",
+        "gusla": "textures/entity/vehicle/gus2",
+        "gusla_2": "textures/entity/vehicle/gus"
+      },
+      "geometry": {
+        "default": "geometry.kamaz5350",
+        "death": "geometry.kamaz5350_d",
+        "gusla": "geometry.dviglo"
+      },
+      "animations": {
+         "move": "animation.kamaz5350_move",
+        "rul": "animation.kamaz5350_rul",
+        "engine": "animation.kamaz5350_engine",
+        "engine_on": "animation.kamaz5350_engine_on",
+        "engine_controller": "controller.animation.uaz469",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "m1025",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.perekras": "q.mark_variant != 2" },
+        { "controller.render.perekras_death": "q.mark_variant == 2" },
+        { "controller.render.bmp2d_gusla": "!query.is_moving && q.is_alive" },
+        { "controller.render.bmp2d_gusla_move": "query.is_moving && q.is_alive" }
+      ],
+			"sound_effects": {
+				"engine": "addon.car_engine",
+				"engine_on": "addon.car_engine_on"
+      },
+      "particle_effects": {
+        "gazi_100mm2": "addon:gazi_100mm2",
+        "dviglo_dim": "addon:dviglo_dim",
+        "crash": "ww2:crash",
+        "crash2": "ww2:crash2",
+        "crash3": "ww2:crash3",
+        "tank": "tank:on_fire",
+        "iskri": "addon:iskri_dviglo"
+      },
+      "spawn_egg": {
+        "texture": "spawn_ural",
+        "texture_index": 0
+      }
+    }
+  }
+}

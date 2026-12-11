@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.bmp2_dviglo": {
+      "states": {
+        "default": {
+					"transitions": [
+						{"on": "q.has_player_rider"}
+					]
+        },
+        "on": {
+					"animations": [ "engine_on" ],
+					"transitions": [
+						{"engine": "q.any_animation_finished"},
+						{"default": "!q.has_player_rider"}
+					]
+        },
+        "bmp2_engine": {
+					"animations": [ "bmp2_engine" ],
+					"transitions": [
+						{"engine2": "q.any_animation_finished"},
+						{"default": "!q.has_player_rider"}
+					]
+        },
+        "bmp2_engine2": {
+					"animations": [ "bmp2_engine" ],
+					"transitions": [
+						{"engine": "q.any_animation_finished"},
+						{"default": "!q.has_player_rider"}
+					]
+        }
+      }
+    }
+  }
+}

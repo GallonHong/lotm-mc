@@ -177,6 +177,11 @@ for (const [tier, median] of [["common", 60], ["advanced", 120]]) {
 assert.equal(entityPools.common.maxItems, 2);
 assert.equal(entityPools.advanced.maxItems, 3);
 assert.equal(entityPools.advanced.bonusEpicBlueprintChance, 0.01, "advanced entity crate must have an exact 1% Epic blueprint roll");
+assert.deepEqual(entityPools.advanced.epicBlueprints.map(entry => entry.id).sort(), [
+  "test_gun:blueprint_katana", "test_gun:blueprint_kukri_machete",
+  "test_gun:blueprint_riot_shield", "test_gun:blueprint_scarh_stripper"
+]);
+assert.equal(entityPools.common.epicBlueprints, undefined);
 assert.equal(configModule.CONFIG.entityCrateInteractionDistance, 1, "entity crates must reject interaction beyond one block");
 assert(entityPools.common.entries.some(entry => entry.id.startsWith("minecraft:")), "common entity crate vanilla junk missing");
 assert(entityPools.common.entries.some(entry => entry.id.startsWith("test_gun:ammo_")), "common entity crate ammo missing");

@@ -1,0 +1,95 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_y",
+        "npc_name": "§l§6 95 ДШВ",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "снайпер",
+            "commands": [
+              "clear @p[tag=y]",
+              "give @p[tag=azov] addon:sniper_camouflage",
+              "give @p[tag=y] addon:mm14",
+              "give @p[tag=y] item:tactical_backpack_mm14",
+              "give @p[tag=y] item:opsocore_mm14_setka",
+              "give @p[tag=y] addon:svd",
+              "give @p[tag=y] addon:svd_mag 7",
+              "give @p[tag=y] addon:m67 3",
+              "give @p[tag=y] addon:ifak 3",
+              "give @p[tag=y] ua:blue_3",
+              "give @p[tag=y]
+addon:m22"
+            ]
+          },
+          {
+            "name": "тяжёлый штурмовик",
+            "commands": [
+              "clear @p[tag=y]",
+              "give @p[tag=y] item:korsar3m",
+              "give @p[tag=y] item:ecws",
+              "give @p[tag=y] item:tactical_backpack_mm14",
+              "give @p[tag=y] item:opscore_mm14",
+              "give @p[tag=y] addon:ak74",
+              "give @p[tag=y] addon:ak74_mag 7",
+              "give @p[tag=y] addon:m67 3",
+              "give @p[tag=y] addon:ifak 3",
+              "give @p[tag=y] ua:blue_3"
+            ]
+          },
+          {
+            "name": "трубочист ",
+            "commands": [
+              "clear @p[tag=azov]",
+              "give @p[tag=azov] item:assault_plate_mm14",
+              "give @p[tag=azov] item:black_mm14",
+              "give @p[tag=azov] item:tactical_backpack_mm14",
+              "give @p[tag=azov] item:opsocore_mm14",
+              "give @p[tag=azov] addon:hk416",
+              "give @p[tag=azov] addon:m16_mag 5",
+              "give @p[tag=azov] addon:m72 3",
+              "give @p[tag=azov] addon:m67 3",
+              "give @p[tag=azov] addon:ifak 3",
+              "give @p[tag=azov] ua:blue_3"
+            ]
+          },
+          {
+            "name": "лёгкий штурмовик ",
+            "commands": [
+              "clear @p[tag=azov]",
+              "give @p[tag=azov] item:korsar3mc",
+              "give @p[tag=azov] item:black_mm14",
+              "give @p[tag=azov] item:tactical_backpack_mm14",
+              "give @p[tag=azov] item:opsocore_mm14",
+              "give @p[tag=azov] addon:aks74u",
+              "give @p[tag=azov] addon:ak74_mag 7",
+              "give @p[tag=azov] addon:m67 3",
+              "give @p[tag=azov] addon:ifak 3",
+              "give @p[tag=azov] ua:blue_3"
+            ]
+          },
+          {
+            "name": "разведчик ",
+            "commands": [
+              "clear @p[tag=azov]",
+              "give @p[tag=azov] item:plitnik_bk",
+              "give @p[tag=azov] item:ecwcs_clottegs_mm14",
+              "give @p[tag=azov] item:tactical_backpack_mm14",
+              "give @p[tag=azov] item:opsocore_mm14_setka",
+              "give @p[tag=azov] addon:hk416_pbs",
+              "give @p[tag=azov] addon:m16_mag 7",
+              "give @p[tag=azov] addon:m67 3",
+              "give @p[tag=azov] addon:ifak 3",
+              "give @p[tag=azov] ua:blue_3",
+              "give @p[tag=azov] addon:m22"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

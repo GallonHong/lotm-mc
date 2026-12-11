@@ -13,7 +13,6 @@ const ISSUES_KEY = "daily:hope_post_issues:v1";
 const FIRST_OPEN_KEY = "daily:hope_post_first_open:v1";
 const QUIZ_KEY = "daily:hope_post_quiz:v1";
 const QUIZ_REWARD = 1000;
-const AD_OVERRIDE_KEY = "daily:hope_post_ad_override:v1";
 
 const SURVIVAL_TIPS = [
  "联盟气象站未发现可靠的晴天证据。外出前请检查弹药、饮水与撤离路线，活着回来永远比多带一件战利品重要。",
@@ -126,16 +125,12 @@ export class HopePostManager {
  }
 
  static getLotteryAdData(snapshot = null) {
-  const custom = read(AD_OVERRIDE_KEY, null);
-  if (custom && typeof custom.title === "string" && typeof custom.body === "string") {
-   return { title: custom.title, subtitle: String(custom.subtitle || "商会公告"), body: custom.body };
-  }
   if (!snapshot) return {
    title: "§l§6商会军备广告", subtitle: "奖池信息暂不可用 · 点击重试",
    body: "§7暂未连接军备抽奖服务，不能确认当前 UP 或开放奖池。请确认 SAPI 已启用且已更新。", unavailable: true
   };
   return {
-   title: "§l§6商会特供 · 典藏军备卡池",
+   title: snapshot.title, page:snapshot.page, count:snapshot.count, poolId:snapshot.poolId,
    subtitle: snapshot.subtitle,
    body: snapshot.body
   };
@@ -148,14 +143,29 @@ export class HopePostManager {
   });
  }
 
- static openLotteryAd(player, onBack, admin = false) {
+ static openLotteryAd(player, onBack, admin = false, page) {
   HopeLotteryBridge.request(player, snapshot => {
    if (valid(player)) this.renderLotteryAd(player, onBack, admin, snapshot);
-  });
+  }, page);
  }
 
  static renderLotteryAd(player, onBack, admin, snapshot) {
   const ad = this.getLotteryAdData(snapshot);
+  if (ad.count === 0) {
+   const form = new ActionFormData().title("商会资讯").body(ad.title).button("返回希望报");
+   show(player, form, () => this.open(player, onBack, admin));
+   return;
+  }
+  if (ad.count > 1) {
+   const form = new ActionFormData().title(ad.title).body(ad.body)
+    .button(`下一条军需（${ad.page+1}/${ad.count}）`).button("前往军备抽奖").button("返回希望报");
+   show(player, form, result => {
+    if (result.selection === 0) this.openLotteryAd(player,onBack,admin,(ad.page+1)%ad.count);
+    else if (result.selection === 1) { try {player.runCommand(`scriptevent sapi:lottery pool ${encodeURIComponent(ad.poolId)}`);} catch {} }
+    else this.open(player,onBack,admin);
+   });
+   return;
+  }
   const form = new MessageFormData()
    .title(ad.title)
    .body(ad.body)
@@ -164,7 +174,7 @@ export class HopePostManager {
   show(player, form, result => {
    if (result.selection === 0) {
     if (!snapshot) return this.openLotteryAd(player, onBack, admin);
-    try { player.runCommand("scriptevent sapi:lottery"); }
+    try { player.runCommand(`scriptevent sapi:lottery pool ${encodeURIComponent(ad.poolId)}`); }
     catch { player.sendMessage("§c[SAPI] 军备抽奖终端连接中，请稍后重试。"); }
    } else {
     this.open(player, onBack, admin);
@@ -205,8 +215,8 @@ export class HopePostManager {
 
   // 2. [右上] 广告（抽奖对应卡池宣传）
   const adData = this.getLotteryAdData(snapshot);
-  form.button(`§l§0${clean(adData.title.replace(/§./g, ""), 12)}\n§r§8${clean(adData.subtitle, 22)}`, "textures/ui/apocalypse/lottery");
-  actions.push(() => this.openLotteryAd(player, onBack, admin));
+  form.button(`§l§0${clean(adData.title, 38)}\n§r§8${adData.subtitle}`, "textures/ui/apocalypse/lottery");
+  actions.push(() => snapshot ? this.renderLotteryAd(player, onBack, admin, snapshot) : this.openLotteryAd(player, onBack, admin));
 
   // 3. [左下] 今日新闻（市民快讯 / 社区动态）
   const playerArticle = issue.articles.find(a => a.type === "player");
@@ -228,7 +238,7 @@ export class HopePostManager {
   actions.push(() => this.openSubmission(player, onBack, admin));
 
   if (admin && this.isAdmin(player)) {
-   form.button("§l§c【联盟管理】公告与广告定制\n§r§8管理发稿、定制广告、切换奖池", "textures/ui/gear");
+   form.button("§l§c【联盟管理】公告与奖池\n§r§8管理发稿、切换奖池", "textures/ui/gear");
    actions.push(() => this.openAdminHub(player, onBack));
   }
   form.button("§l§8返回上一页", "textures/ui/cancel");
@@ -287,38 +297,17 @@ export class HopePostManager {
  static openAdminHub(player, onBack) {
   if (!this.isAdmin(player)) return player.sendMessage("§c需要管理员权限。");
   const form = new ActionFormData().title("§l§6希望报 · 联盟管理")
-   .button("发布次日联盟公告").button("编辑商会广告").button("恢复自动奖池广告")
+   .button("发布次日联盟公告")
    .button("管理 SAPI 奖池").button("返回希望报");
   show(player, form, result => {
    if (!this.isAdmin(player)) return;
    if (result.selection === 0) return this.openAdminSubmission(player, onBack);
-   if (result.selection === 1) return this.openAdEditor(player, onBack);
-   if (result.selection === 2) {
-    player.sendMessage(write(AD_OVERRIDE_KEY, null) ? "§a已恢复自动奖池广告。" : "§c保存失败，请重试。");
-    return this.openAdminHub(player, onBack);
-   }
-   if (result.selection === 3) return HopeLotteryBridge.request(player, snapshot => {
+   if (result.selection === 1) return HopeLotteryBridge.request(player, snapshot => {
     if (!this.isAdmin(player)) return;
     if (!snapshot) { player.sendMessage("§c未连接 SAPI，请更新并启用配套行为包。"); return this.openAdminHub(player, onBack); }
     try { player.runCommand("scriptevent sapi:lottery admin"); } catch { player.sendMessage("§c无法打开奖池管理。"); }
    });
    this.open(player, onBack, true);
-  });
- }
-
- static openAdEditor(player, onBack) {
-  if (!this.isAdmin(player)) return;
-  const previous = read(AD_OVERRIDE_KEY, {}) || {};
-  const form = new ModalFormData().title("§l希望报 · 编辑商会广告")
-   .textField("标题（2～24字）", "商会公告", previous.title || "")
-   .textField("副标题（最多40字）", "点击阅读", previous.subtitle || "")
-   .textField("正文（10～500字）", "宣传内容", previous.body || "");
-  show(player, form, result => {
-   if (!this.isAdmin(player)) return;
-   const [title, subtitle, body] = [clean(result.formValues?.[0], 24), clean(result.formValues?.[1], 40), clean(result.formValues?.[2], 500)];
-   if (title.length < 2 || body.length < 10) player.sendMessage("§c标题或正文太短，未保存。");
-   else player.sendMessage(write(AD_OVERRIDE_KEY, { title, subtitle, body }) ? "§a广告已保存。" : "§c保存失败，请重试。");
-   this.openAdminHub(player, onBack);
   });
  }
 

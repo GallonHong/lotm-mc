@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:zhgut_use",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/zhgut"
+      },
+      "geometry": {
+        "default":  "geometry.zhgut"
+      },
+      "scripts": {
+        "animate": [
+          {"zhgut_controller": "c.is_first_person"},
+          {"zhgut_controller_third": "!c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "zhgut_controller": "controller.animation.zhgut",
+        "zhgut_controller_third": "controller.animation.zhgut_third",
+        "zhgut": "animation.zhgut",
+        "zhgut_third": "animation.zhgut_use_third"
+        
+      },
+      "render_controllers": [ 
+        "controller.render.default"
+    ]
+    }
+  }
+}

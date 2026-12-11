@@ -1,0 +1,38 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:jev_empty",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/jev"
+      },
+      "geometry": {
+        "default":  "geometry.jev"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.jev = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"jev_controller": "c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "jev": "animation.jev_empty",
+        "jev_sprint": "animation.jev_empty",
+        "jev_sprint_third": "animation.jev_empty",
+        "jev_third": "animation.jev_empty",
+        "jev_aim_third": "animation.jev_empty",
+        "jev_controller": "controller.animation.jev",
+        "jev_reload": "animation.jev_reload_item",
+        "jev_aim": "animation.jev_aim_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

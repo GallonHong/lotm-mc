@@ -1,0 +1,50 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "uahik_start_teh",
+            "npc_name": "Uahik",
+            "text": "",
+            "buttons": [
+               {
+                  "name": "Put in↑",
+                  "commands": [
+                     "/ride @e[type=addon:uahik,r=10,c=1] start_riding @e[family=kapsula,r=10,c=1]"
+                  ]
+               },
+               {
+                  "name": "PKT_mag",
+                  "commands": [
+                     "/give @p addon:bmp2_pkt_mag"
+                  ]
+               },
+               {
+                  "name": "TYHA_mag",
+                  "commands": [
+                     "/give @p addon:bmp2_tyha_mag"
+                  ]
+               },
+               {
+                  "name": "30mm_mag",
+                  "commands": [
+                     "/give @p addon:bmp2_kord_mag"
+                  ]
+               },
+               {
+                  "name": "Put out↓",
+                  "commands": [
+                     "/ride @e[type=addon:uahik,c=1] stop_riding"
+                  ]
+               },
+               {
+                  "name": "Next→",
+                  "commands": [
+                     "/dialogue open @p @p uahik_start_teh2"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

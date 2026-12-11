@@ -1,0 +1,87 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.native.akm_constellation.arms": {
+      "geometry": "Geometry.tg3d_native_akm_constellation_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.native.akm_constellation.weapon": {
+      "geometry": "Geometry.tg3d_native_akm_constellation_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_glass_mesh0": "Material.scope"
+        },
+        {
+          "flash_mesh0": "Material.tg3d_constellation_emissive"
+        },
+        {
+          "constellation_lamps": "Material.tg3d_constellation_emissive"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_akm_constellation"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "galleryOptic_mesh0": false
+        },
+        {
+          "galleryOptic_glass_mesh0": false
+        },
+        {
+          "inspectionOptic_glass_mesh0": "!v.tg3d_ads_requested && variable.tg3d_native_aim < 0.15"
+        },
+        {
+          "flash_mesh0": "variable.tg3d_gun == 20 && variable.tg3d_kind == 1 && variable.tg3d_progress < 0.2"
+        }
+      ]
+    },
+    "controller.render.tg3d.akm_constellation.lod": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_glass_mesh0": "Material.scope"
+        },
+        {
+          "flash_mesh0": "Material.tg3d_constellation_emissive"
+        },
+        {
+          "constellation_lamps": "Material.tg3d_constellation_emissive"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "galleryOptic_mesh0": false
+        },
+        {
+          "galleryOptic_glass_mesh0": false
+        },
+        {
+          "flash_mesh0": false
+        }
+      ]
+    }
+  }
+}

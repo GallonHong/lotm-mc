@@ -1,4 +1,5 @@
-import { world, system, EquipmentSlot, ScriptEventSource } from '@minecraft/server';
+import {placeFlashLight} from './utils/flashLight.js';
+import { world, system, EquipmentSlot, MolangVariableMap, ScriptEventSource } from '@minecraft/server';
 import { FLAMETHROWER as F, flameContext, traceFlameCover } from '../data/flamethrower.js';
 import { getHeldGun, getCurrentAmmo, setCurrentAmmo } from './utils/gunUtils.js';
 import { pvpCanAttack, hasInfinitePvpReserve, pvpWeaponAllowed } from './utils/pvpRules.js';
@@ -98,7 +99,7 @@ export class FlamethrowerEngine {
   if(s.ready)this.fire(s);return true;
  }
  static settleWear(s){if([...this.pending.values()].some(r=>r.state===s&&r.kind==='pulse'))return;FlamethrowerWear.settle(s.player,s.token,s.wearScope);}
- static stop(player){const s=this.players.get(player.id);if(s){s.trigger=false;this.settleWear(s);GunVisuals.reset(player);}}
+ static stop(player){const s=this.players.get(player.id);if(s){const firing=s.trigger;s.trigger=false;this.settleWear(s);if(firing&&!s.reloadUntil)GunVisuals.reset(player);}}
  static startReload(player,gun){
   const s=this.ensure(player,gun);if(!s||s.reloadUntil)return false;
   this.stop(player);
@@ -157,13 +158,19 @@ export class FlamethrowerEngine {
  }
  static visual(s,origin,forward){
   const dim=s.player.dimension,now=system.currentTick;
-  // Five clipped rays: bounded cosmetics only, never selecting damage targets.
-  let right=unit({x:forward.z,y:0,z:-forward.x})||{x:1,y:0,z:0};
-  const up=unit({x:forward.y*right.z-forward.z*right.y,y:forward.z*right.x-forward.x*right.z,z:forward.x*right.y-forward.y*right.x});
-  for(const [x,y]of [[0,0],[-0.30,0.12],[0.30,-0.12],[-0.15,-0.26],[0.15,0.26]]){
-   const dir=unit({x:forward.x+right.x*x+up.x*y,y:forward.y+right.y*x+up.y*y,z:forward.z+right.z*x+up.z*y});
-   const trace=traceFlameCover(dim,origin,dir,F.range);
-   for(const d of [0.7,2.3,4.0,5.8,7.6,9.4])if(d<trace.distance)try{dim.spawnParticle('test_gun:flamethrower_flame',point(origin,dir,d));}catch{}
+  const trace = traceFlameCover(dim, origin, forward, F.range);
+  if (now >= (s.nextLight ?? 0) && trace.distance > 0.25) {
+   s.nextLight = now + 10;
+   try { placeFlashLight(dim, point(origin, forward, Math.min(4, trace.distance - 0.1))); } catch {}
+  }
+  // Widen and space the overlapping flame puffs along the same sight line.
+  for (const distance of [0.85, 1.4, 2.15, 3.1, 4.3, 5.75, 7.45, 9.25]) {
+   const clearance = trace.distance - distance;
+   if (clearance < 0.12) break;
+   const radius = Math.min(0.23 + distance * 0.12, clearance * 0.65);
+   const vars = new MolangVariableMap();
+   vars.setFloat('variable.plume_radius', radius);
+   try { dim.spawnParticle('test_gun:flamethrower_plume', point(origin, forward, distance), vars); } catch {}
   }
   if(now-s.lastSound>=4){s.lastSound=now;try{dim.playSound('test_gun.flamethrower_spray',origin,{volume:0.45,pitch:0.96+(now%3)*0.025});}catch{}}
  }

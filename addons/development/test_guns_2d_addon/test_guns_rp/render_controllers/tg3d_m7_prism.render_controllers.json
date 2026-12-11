@@ -1,0 +1,58 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.native.m7_prism.arms": {
+      "geometry": "Geometry.tg3d_native_m7_prism_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "tgpr_lefthand_pos_skin": "v.tg3d_free_offhand"
+        }
+      ]
+    },
+    "controller.render.tg3d.native.m7_prism.weapon": {
+      "geometry": "Geometry.tg3d_native_m7_prism_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "tgpr_sc_division*": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_m7_prism"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "tgpr_sc_division": "variable.tg3d_prism_ads > 0.5 && !(variable.tg3d_gun == 21 && (variable.tg3d_kind == 2 || variable.tg3d_kind == 5))"
+        },
+        {
+          "tgpr_sc_division_illuminated": "variable.tg3d_prism_ads > 0.5 && !(variable.tg3d_gun == 21 && (variable.tg3d_kind == 2 || variable.tg3d_kind == 5))"
+        },
+        {
+          "tgpr_sc_hip_ocular": "!(variable.tg3d_prism_ads > 0.5 && !(variable.tg3d_gun == 21 && (variable.tg3d_kind == 2 || variable.tg3d_kind == 5)))"
+        },
+        {
+          "tgpr_righthand_pos": false
+        },
+        {
+          "tgpr_lefthand_pos": false
+        }
+      ]
+    }
+  }
+}

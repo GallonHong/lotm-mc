@@ -1,0 +1,4276 @@
+{
+  "format_version": "1.19.10",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:player",
+      "is_spawnable": false,
+      "is_summonable": false,
+      "is_experimental": false,
+      "properties": {
+        "addon:gun": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "gun:fire": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ak74m_zenit:gp25": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ak74m:gp25": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "akms:gp25": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ak74:gp25": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "aks74:gp25": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m4a1:m203": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m16a1:m203": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m16a2:m203": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m16a4:m203": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ak12:gp25": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "pkm:ammo": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "pkm:trasser": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "pkp:ammo": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "pkp:trasser": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "pkp_zenit:ammo": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "pkp_zenit:trasser": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m240b:ammo": {
+          "type": "int",
+          "range": [
+            0,
+            51
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m249:ammo": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m249pip:ammo": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "vehicle:bmp3": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "2a72:fire": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "2a70:fire": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "m16:m203": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnmag:ammo": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnmag:trasser": {
+          "type": "int",
+          "range": [
+            0,
+            101
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "gun_system",
+          "armor_system",
+          "crawl2",
+          "crawl",
+          "riding",
+          "tigr_m",
+          "tigr_m_2",
+          "bm",
+          "bm_2",
+          "dron_2",
+          "dron",
+          "s8ko",
+          "ka52",
+          "ka52_2",
+          "2a42",
+          "2a42_2",
+          "vihr",
+          "vihr_2",
+          "ltc2",
+          "ltc2_2",
+          "ka_2",
+          "ka",
+          "pkt_1",
+          "pkt_1_2",
+          "dron_fpv_2",
+          "dron_fpv",
+          "up_2",
+          "up",
+          "ukb",
+          "ukb_2",
+          "shu",
+          "shu_2",
+          "ltc",
+          "ltc_2",
+          "down",
+          "down_2",
+          "dhk",
+          "dhk_2",
+          "ride_bmp",
+          "agss_2",
+          "agss",
+          "ptrk_2",
+          "ptrk",
+          "bre",
+          "bre_2",
+          "zy",
+          "zy_2",
+          "t90m",
+          "t90m_2",
+          "bmp3k_2",
+          "bmp3k",
+          "bmp1",
+          "bmp1_2",
+          "of_k",
+          "of_k_2",
+          "pkt_k",
+          "pkt_k_2",
+          "tyha_k",
+          "tyha_k_2",
+          "100mm",
+          "100mm_2",
+          "of",
+          "of_2",
+          "btr4e_2",
+          "btr4e",
+          "ags_b",
+          "ags_b_2",
+          "ptrk_b",
+          "ptrk_b_2",
+          "pkt_b",
+          "pkt_b_2",
+          "tyha_b",
+          "tyha_b_2",
+          "leo",
+          "leo_2",
+          "abr",
+          "abr_2",
+          "abr_lom_2",
+          "abr_lom",
+          "abr_hra",
+          "abr_hra_2",
+          "abr_fyg_2",
+          "abr_fyg",
+          "abr_dum_2",
+          "abr_dum",
+          "leo_mg",
+          "leo_mg_2",
+          "leo_lom_2",
+          "leo_lom",
+          "leo_hra",
+          "leo_hra_2",
+          "leo_fyg_2",
+          "leo_fyg",
+          "leo_dum_2",
+          "leo_dum",
+          "min",
+          "min_2",
+          "m777",
+          "m777_2",
+          "d30",
+          "d30_2",
+          "bmp2",
+          "bmp2_2",
+          "t90a_2",
+          "t90a",
+          "fyg",
+          "fyg_2",
+          "kum",
+          "kum_2",
+          "lom_2",
+          "lom",
+          "pkt_a",
+          "pkt_a_2",
+          "ptrk_1",
+          "ptrk_1_2",
+          "tyha_a",
+          "tyha_a_2",
+          "pkt_2",
+          "pkt",
+          "ags",
+          "ags_2",
+          "bmp2m",
+          "bmp2m_2",
+          "pktm_2",
+          "pktm",
+          "tyham_2",
+          "tyham",
+          "m240_2",
+          "m240",
+          "tow_2",
+          "tow",
+          "kor_2",
+          "kor",
+          "m76_2",
+          "m76",
+          "tyha_2",
+          "tyha",
+          "m1151",
+          "m1151_2",
+          "bmp3",
+          "bmp3_2",
+          "bmp3_2a72",
+          "bmp3_2a70",
+          "aptechka_controller",
+          "ai2",
+          "ifak",
+          "b8",
+          "rgd5",
+          "m67",
+          "f1",
+          "zhgut",
+          "svd",
+          "svds",
+          "m110",
+          "pkm",
+          "pkp",
+          "pkp_zenit",
+          "m249",
+          "m240b",
+          "m249pip",
+          {
+            "asval": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "rpk": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "rpk74": "!query.is_riding"
+          },
+          {
+            "rpk74": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "vityaz": "!query.is_riding"
+          },
+          {
+            "vityaz": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "tt": "!query.is_riding"
+          },
+          {
+            "tt": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "sr3": "!query.is_riding"
+          },
+          {
+            "sr3": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak74m_zenit": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "controller_gp25_ak74m_zenit": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak74m_zenit_gp25_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak74m": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "wz96": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "controller_gp25_ak74m": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak74m_gp25_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "akms": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "akmst": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "controller_gp25_akms": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "akms_gp25_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak74": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "controller_gp25_ak74": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak74_gp25_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "aks74": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "controller_gp25_aks74": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "aks74_gp25_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "aks74u": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak12": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "controller_gp25_ak12": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "ak12_gp25_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m4a1": "!query.is_riding && query.property('m4a1:m203') == 0 || query.property('m4a1:m203') == 4"
+          },
+          {
+            "m4a1_m203_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "controller_m203_m4a1": "!query.is_riding"
+          },
+          {
+            "m4a1": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1 && query.property('m4a1:m203') == 0 || query.property('m4a1:m203') == 4"
+          },
+          {
+            "controller_m203_m4a1": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m4a1_m203_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m16a4": "!query.is_riding && query.property('m16a4:m203') == 0 || query.property('m16a4:m203') == 4"
+          },
+          {
+            "m16a4_m203_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "controller_m203_m16a4": "!query.is_riding"
+          },
+          {
+            "m16a4": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1 && query.property('m16a4:m203') == 0 || query.property('m16a4:m203') == 4"
+          },
+          {
+            "controller_m203_m16a4": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m16a4_m203_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m16a1": "!query.is_riding && query.property('m16a1:m203') == 0 || query.property('m16a1:m203') == 4"
+          },
+          {
+            "m16a1_m203_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "controller_m203_m16a1": "!query.is_riding"
+          },
+          {
+            "m16a1": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1 && query.property('m16a1:m203') == 0 || query.property('m16a1:m203') == 4"
+          },
+          {
+            "controller_m203_m16a1": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m16a1_m203_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m16a2": "!query.is_riding && query.property('m16a2:m203') == 0 || query.property('m16a2:m203') == 4"
+          },
+          {
+            "m16a2_m203_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "controller_m203_m16a2": "!query.is_riding"
+          },
+          {
+            "m16a2": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1 && query.property('m16a2:m203') == 0 || query.property('m16a2:m203') == 4"
+          },
+          {
+            "controller_m203_m16a2": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "m16a2_m203_pereclucheniye": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          {
+            "asval": "!query.is_riding"
+          },
+          {
+            "rpk": "!query.is_riding"
+          },
+          {
+            "ak74m_zenit": "!query.is_riding"
+          },
+          {
+            "controller_gp25_ak74m_zenit": "!query.is_riding"
+          },
+          {
+            "ak74m_zenit_gp25_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "ak74m": "!query.is_riding"
+          },
+          {
+            "controller_gp25_ak74m": "!query.is_riding"
+          },
+          {
+            "ak74m_gp25_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "ak74": "!query.is_riding"
+          },
+          {
+            "controller_gp25_ak74": "!query.is_riding"
+          },
+          {
+            "ak74_gp25_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "aks74": "!query.is_riding"
+          },
+          {
+            "controller_gp25_aks74": "!query.is_riding"
+          },
+          {
+            "aks74_gp25_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "akms": "!query.is_riding"
+          },
+          {
+            "aks74u": "!query.is_riding"
+          },
+          {
+            "controller_gp25_akms": "!query.is_riding"
+          },
+          {
+            "akms_gp25_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "ak12": "!query.is_riding"
+          },
+          {
+            "controller_gp25_ak12": "!query.is_riding"
+          },
+          {
+            "ak12_gp25_pereclucheniye": "!query.is_riding"
+          },
+          {
+            "asvalm": "!query.is_riding"
+          },
+          {
+            "asvalm": "!query.ground_speed > 0.0 && query.is_riding && query.mark_variant == 1"
+          },
+          "m21",
+          {
+            "rpoa": "!query.is_riding"
+          },
+          {
+            "rhg": "!query.is_riding"
+          },
+          {
+            "rpg7": "!query.is_riding"
+          },
+          {
+            "rpg26": "!query.is_riding"
+          },
+          {
+            "jev": "!query.is_riding"
+          },
+          {
+            "ugla": "!query.is_riding"
+          },
+          {
+            "rpg18": "!query.is_riding"
+          },
+          {
+            "m72": "!query.is_riding"
+          },
+          "aim",
+          "kozak2",
+          "kozak2_2",
+          "cougar",
+          "cougar_2",
+          "btr80",
+          "btr80_2",
+          "btr80a",
+          "btr80a_2",
+          "a10",
+          "a10_2",
+          "gau",
+          "gau_2",
+          "aaim",
+          "aaim_2",
+          "mk19_2",
+          "mk19",
+          "tigr_m_arbalet",
+          "tigr_m_arbalet_2",
+          "bmd2",
+          "bmd2_2",
+          "ptrk_5",
+          "ptrk_5_2",
+          "pkt_5",
+          "pkt_5_2",
+          "tyha_5",
+          "tyha_5_2",
+          "pion",
+          "pion_2",
+          "abra",
+          "abra_2",
+          "abra1",
+          "abra1_2",
+          "abraykr",
+          "abraykr_2",
+          "abrasep",
+          "abrasep_2",
+          "fyg3",
+          "fyg3_2",
+          "kum3",
+          "kum3_2",
+          "lom3",
+          "lom3_2",
+          "pkt3_a",
+          "pkt3_a_2",
+          "tyha3_a",
+          "tyha3_a_2",
+          "t72",
+          "t72_2",
+          "t72a",
+          "t72a_2",
+          "t72amt",
+          "t72amt_2",
+          "t72b32",
+          "t72b32_2",
+          "fyg2",
+          "fyg2_2",
+          "kum2",
+          "kum2_2",
+          "lom2",
+          "lom2_2",
+          "pkt2_a",
+          "pkt2_a_2",
+          "tyha2_a",
+          "tyha2_a_2",
+          "t64bv",
+          "t64bm",
+          "t64bv_2",
+          "t64bm_2",
+          "t64b1m",
+          "t64b1m_2",
+          "t64bv2017",
+          "t64bv2017_2",
+          "t64bv85",
+          "t64bv85_2",
+          "fyg1",
+          "fyg1_2",
+          "kum1",
+          "kum1_2",
+          "lom1",
+          "lom1_2",
+          "pkt1_a",
+          "pkt1_a_2",
+          "tyha1_a",
+          "tyha1_a_2",
+          "mi8",
+          "mi8_2",
+          "cv90",
+          "cv90_2",
+          "ter",
+          "ter_2",
+          "atak",
+          "atak_2",
+          "ter_of",
+          "ter_of_2",
+          {
+            "smaw": "!query.is_riding"
+          },
+          "m1151_p",
+          "m1151_p_2",
+          "mtlb_z",
+          "mtlb_z_2",
+          "btr3",
+          "btr3_2",
+          "mar",
+          "mar_2",
+          "bmd4",
+          "bmd4_2",
+          "t80b",
+          "t80b_2",
+          "t72b3",
+          "t72b3_2",
+          "uh60",
+          "uh60_2",
+          {
+            "wz96": "!query.is_riding"
+          },
+          {
+            "akmst": "!query.is_riding"
+          },
+          "su25_2",
+          "aircraft",
+          "left_2",
+          "right_2",
+          "mosin",
+          {
+            "m21": "!query.is_riding"
+          },
+          {
+            "pm": "!query.is_riding"
+          },
+          {
+            "as": "!query.is_riding"
+          },
+          {
+            "mp5": "!query.is_riding"
+          },
+          {
+            "b92": "!query.is_riding"
+          },
+          {
+            "pm_hold": "!query.is_riding"
+          },
+          {
+            "as_hold": "!query.is_riding"
+          },
+          {
+            "mp5_hold": "!query.is_riding"
+          },
+          {
+            "b92_hold": "!query.is_riding"
+          },
+          {
+            "aim": "!query.is_riding"
+          },
+          "t80bv",
+          "t80bv_2",
+          "t80u",
+          "t80u_2",
+          "t80uk",
+          "t80uk_2",
+          "t80bvukr",
+          "t80bvukr_2",
+          "t80bukr",
+          "t80bukr_2",
+          "t80ukr",
+          "t80ukr_2",
+          "t84",
+          "t84_2",
+          "t72av",
+          "t72av_2",
+          "2s1",
+          "2s1_2",
+          "2s3m",
+          "2s3m_2",
+          "mi28",
+          "mi28_2",
+          "miukb_2",
+          "mishu_2",
+          "ah1z",
+          "ah1z_2",
+          "ahukb_2",
+          "ahvihr_2",
+          "ah6",
+          "ah6_2",
+          "r60m_2",
+          "x38mt_2",
+          "ms_2",
+          "ms",
+          "kas_2",
+          "kas",
+          "ham_2",
+          "ham",
+          "faim",
+          "faim_2",
+          "f16",
+          "f16_2",
+          "fukb",
+          "fukb_2",
+          "ffab",
+          "ffab_2",
+          "sukb",
+          "sukb_2",
+          "suukb",
+          "suukb_2",
+          "su34fab",
+          "su34fab_2",
+          "su34",
+          "su34_2",
+          "su34aim",
+          "su34aim_2",
+          "su24",
+          "su24_2",
+          "su24ukb",
+          "su24ukb_2",
+          "mig29",
+          "mig29_2",
+          "mig29ukb",
+          "mig29ukb_2",
+          "x101_2",
+          "x101",
+          "dron_skid_2",
+          "dron_skid",
+          "shtorm_2",
+          "shtorm",
+          "vss",
+          "fnmag",
+          "dot",
+          "dot_2",
+          "pkt_d",
+          "pkt_d_2",
+          "ah",
+          "ah_2",
+          "20mm",
+          "20mm_2",
+          "agm",
+          "agm_2",
+          "aimh",
+          "aimh_2",
+          "su",
+          "su_2",
+          "fabm3000",
+          "fabm3000_2",
+          "gh",
+          "gh_2",
+          "r60",
+          "r60_2",
+          "fabm",
+          "fabm_2",
+          "ltcs",
+          "ltcs_2",
+          "aim_2",
+          "mk82",
+          "mk82_2",
+          "ltc10",
+          "ltc10_2",
+          "stre",
+          "stre_2",
+          "tm72_controller",
+          "claymore_controller",
+          "pmn2_controller",
+          "tm57_controller",
+          "lep_controller",
+          "spawn_bmp1_controller",
+          "spawn_dhk_controller",
+          "spawn_ags_controller",
+          "spawn_ptrk_controller",
+          "spawn_mk19_controller",
+          "spawn_spg_controller",
+          "spawn_kornet_controller",
+          "spawn_tow_controller",
+          "m16a4_acog"
+        ]
+      },
+      "animations": {
+        "gun_system": "controller.animation.gun_system",
+        "armor_system": "controller.animation.armor_system",
+        "crawl": "controller.animation.crawl",
+        "crawl2": "controller.animation.crawl2",
+        "riding": "controller.animation.riding",
+        "tigr_m": "controller.animation.tigr_m_player",
+        "tigr_m_2": "controller.animation.tigr_m_player_2",
+        "tigr_m_kord_fire": "animation.tigr_m_kord_fire",
+        "t64b1m": "controller.animation.t64b1m_player",
+        "t64b1m_2": "controller.animation.t64b1m_player_2",
+        "t64b1m_kord_fire": "animation.t64b1m_kord_fire",
+        "bm": "controller.animation.bm_player",
+        "bm_2": "controller.animation.bm_player_2",
+        "bm_kord_fire": "animation.bm_kord_fire",
+        "bmp1": "controller.animation.bmp1_player",
+        "bmp1_2": "controller.animation.bmp1_player_2",
+        "bmp1_kord_fire": "animation.bmp1_kord_fire",
+        "pkt_1_2": "controller.animation.bmp1_pkt_1_player_2",
+        "bmp1_pkt_1_fire": "animation.bmp1_pkt_1_fire",
+        "ptrk_1_2": "controller.animation.bmp1_ptrk_1_player_2",
+        "bmp1_ptrk_1_fire": "animation.bmp1_ptrk_1_fire",
+        "dron": "controller.animation.dron_player",
+        "dron_2": "controller.animation.dron_player_2",
+        "dron_kord_fire": "animation.dron_kord_fire",
+        "dron_fpv": "controller.animation.dron_fpv_player",
+        "dron_fpv_2": "controller.animation.dron_fpv_player_2",
+        "dron_fpv_kord_fire": "animation.dron_fpv_kord_fire",
+        "s8ko": "controller.animation.s8ko_player",
+        "ka52": "controller.animation.ka52_player",
+        "ka52_2": "controller.animation.ka52_player_2",
+        "ka52_kord_fire": "animation.ka52_kord_fire",
+        "2a42": "controller.animation.2a42_player",
+        "2a42_2": "controller.animation.ka52_2a42_player_2",
+        "ka52_2a42_fire": "animation.ka52_2a42_fire",
+        "ltc2": "controller.animation.ltc2_player",
+        "ltc2_2": "controller.animation.ka52_ltc2_player_2",
+        "ka52_ltc2_fire": "animation.ka52_ltc2_fire",
+        "vihr": "controller.animation.vihr_player",
+        "vihr_2": "controller.animation.ka52_vihr_player_2",
+        "ka52_vihr_fire": "animation.ka52_vihr_fire",
+        "ka": "controller.animation.ka_player",
+        "ka_2": "controller.animation.ka_player_2",
+        "ka_kord_fire": "animation.ka_kord_fire",
+        "ukb_2": "controller.animation.ka_ukb_player_2",
+        "ka_ukb_fire": "animation.ka_ukb_fire",
+        "shu_2": "controller.animation.ka_shu_player_2",
+        "ka_shu_fire": "animation.ka_shu_fire",
+        "ltc_2": "controller.animation.ka_ltc_player_2",
+        "ka_ltc_fire": "animation.ka_ltc_fire",
+        "dron_up_fire": "animation.dron_up_fire",
+        "up_2": "controller.animation.dron_up_player_2",
+        "dron_down_fire": "animation.dron_down_fire",
+        "down_2": "controller.animation.dron_down_player_2",
+        "dhk": "controller.animation.dhk_player",
+        "dhk_2": "controller.animation.dhk_player_2",
+        "dhk_kord_fire": "animation.dhk_kord_fire",
+        "zy": "controller.animation.zy_player",
+        "zy_2": "controller.animation.zy_player_2",
+        "zy_kord_fire": "animation.zy_kord_fire",
+        "agss": "controller.animation.agss_player",
+        "agss_2": "controller.animation.agss_player_2",
+        "agss_kord_fire": "animation.agss_kord_fire",
+        "ptrk": "controller.animation.ptrk_player",
+        "ptrk_2": "controller.animation.ptrk_player_2",
+        "ptrk_kord_fire": "animation.ptrk_kord_fire",
+        "min": "controller.animation.min_player",
+        "min_2": "controller.animation.min_player_2",
+        "min_kord_fire": "animation.min_kord_fire",
+        "m777": "controller.animation.m777_player",
+        "m777_2": "controller.animation.m777_player_2",
+        "m777_kord_fire": "animation.m777_kord_fire",
+        "d30": "controller.animation.d30_player",
+        "d30_2": "controller.animation.d30_player_2",
+        "d30_kord_fire": "animation.d30_kord_fire",
+        "bmp2": "controller.animation.bmp2_player",
+        "bmp2_2": "controller.animation.bmp2_player_2",
+        "bmp2_kord_fire": "animation.bmp2_kord_fire",
+        "bmp2m": "controller.animation.bmp2m_player",
+        "bmp2m_2": "controller.animation.bmp2m_player_2",
+        "bmp2m_kord_fire": "animation.bmp2m_kord_fire",
+        "pktm": "controller.animation.pktm_player",
+        "pktm_2": "controller.animation.bmp2m_pkt_player_2",
+        "bmp2m_pkt_fire": "animation.bmp2m_pkt_fire",
+        "ags": "controller.animation.ags_player",
+        "ags_2": "controller.animation.bmp2m_ags_player_2",
+        "bmp2m_ags_fire": "animation.bmp2m_ags_fire",
+        "tyham": "controller.animation.tyham_player",
+        "tyham_2": "controller.animation.bmp2m_tyha_player_2",
+        "bmp2m_tyha_fire": "animation.bmp2m_tyha_fire",
+        "pkt": "controller.animation.pkt_player",
+        "pkt_2": "controller.animation.bmp2_pkt_player_2",
+        "bmp2_pkt_fire": "animation.bmp2_pkt_fire",
+        "tyha": "controller.animation.tyha_player",
+        "tyha_2": "controller.animation.bmp2_tyha_player_2",
+        "bmp2_tyha_fire": "animation.bmp2_tyha_fire",
+        "bre": "controller.animation.bre_player",
+        "bre_2": "controller.animation.bre_player_2",
+        "bre_kord_fire": "animation.bre_kord_fire",
+        "bmp3k": "controller.animation.bmp3k_player",
+        "bmp3k_2": "controller.animation.bmp3k_player_2",
+        "bmp3k_kord_fire": "animation.bmp3k_kord_fire",
+        "of_k_2": "controller.animation.bmp3k_of_k_player_2",
+        "bmp3k_of_k_fire": "animation.bmp3k_of_k_fire",
+        "100mm_2": "controller.animation.bmp3k_100mm_player_2",
+        "bmp3k_100mm_fire": "animation.bmp3k_100mm_fire",
+        "pkt_k_2": "controller.animation.bmp3k_pkt_k_player_2",
+        "bmp3k_pkt_k_fire": "animation.bmp3k_pkt_k_fire",
+        "tyha_k_2": "controller.animation.bmp3k_tyha_k_player_2",
+        "bmp3k_tyha_k_fire": "animation.bmp3k_tyha_k_fire",
+        "btr4e": "controller.animation.btr4e_player",
+        "btr4e_2": "controller.animation.btr4e_player_2",
+        "btr4e_kord_fire": "animation.btr4e_kord_fire",
+        "ptrk_b_2": "controller.animation.btr4e_ptrk_player_2",
+        "btr4e_ptrk_fire": "animation.btr4e_ptrk_fire",
+        "of_2": "controller.animation.btr4e_of_player_2",
+        "btr4e_of_fire": "animation.btr4e_of_fire",
+        "ags_b_2": "controller.animation.btr4e_ags_player_2",
+        "btr4e_ags_fire": "animation.btr4e_ags_fire",
+        "pkt_b_2": "controller.animation.btr4e_pkt_player_2",
+        "btr4e_pkt_fire": "animation.btr4e_pkt_fire",
+        "tyha_b_2": "controller.animation.btr4e_tyha_player_2",
+        "btr4e_tyha_fire": "animation.btr4e_tyha_fire",
+        "t90a": "controller.animation.t90a_player",
+        "t90a_2": "controller.animation.t90a_player_2",
+        "t90a_kord_a_fire": "animation.t90a_kord_a_fire",
+        "t90m": "controller.animation.t90m_player",
+        "t90m_2": "controller.animation.t90m_player_2",
+        "t90m_kord_m_fire": "animation.t90m_kord_m_fire",
+        "leo": "controller.animation.leo_player",
+        "leo_lom_2": "controller.animation.leo_lom_player_2",
+        "leo_lom_fire": "animation.leo_lom_fire",
+        "leo_fyg_2": "controller.animation.leo_fyg_player_2",
+        "leo_fyg_fire": "animation.leo_fyg_fire",
+        "leo_hra_2": "controller.animation.leo_hra_player_2",
+        "leo_hra_fire": "animation.leo_hra_fire",
+        "leo_mg_2": "controller.animation.leo_mg_player_2",
+        "leo_mg_fire": "animation.leo_mg_fire",
+        "leo_dum_2": "controller.animation.leo_dum_player_2",
+        "leo_dum_fire": "animation.abr_dum_fire",
+        "abr": "controller.animation.abr_player",
+        "abr_lom_2": "controller.animation.abr_lom_player_2",
+        "abr_lom_fire": "animation.abr_lom_fire",
+        "abr_fyg_2": "controller.animation.abr_fyg_player_2",
+        "abr_fyg_fire": "animation.abr_fyg_fire",
+        "abr_hra_2": "controller.animation.abr_hra_player_2",
+        "abr_hra_fire": "animation.abr_hra_fire",
+        "abr_mg_2": "controller.animation.leo_mg_player_2",
+        "abr_mg_fire": "animation.abr_mg_fire",
+        "abr_dum_2": "controller.animation.abr_dum_player_2",
+        "fyg_2": "controller.animation.fyg_player_2",
+        "t90a_fyg_fire": "animation.t90a_fyg_fire",
+        "lom_2": "controller.animation.lom_player_2",
+        "t90a_lom_fire": "animation.t90a_lom_fire",
+        "kum_2": "controller.animation.kum_player_2",
+        "t90a_kum_fire": "animation.t90a_kum_fire",
+        "pkt_a_2": "controller.animation.pkt_a_player_2",
+        "t90a_pkt_a_fire": "animation.t90a_pkt_a_fire",
+        "tyha_a_2": "controller.animation.tyha_a_player_2",
+        "t90a_tyha_a_fire": "animation.t90a_tyha_a_fire",
+        "m240": "controller.animation.m240_player",
+        "m240_2": "controller.animation.bre_m240_player_2",
+        "bre_m240_fire": "animation.bre_m240_fire",
+        "m76": "controller.animation.m76_player",
+        "m76_2": "controller.animation.bre_m76_player_2",
+        "bre_m76_fire": "animation.bre_m76_fire",
+        "tow": "controller.animation.tow_player",
+        "tow_2": "controller.animation.bre_tow_player_2",
+        "bre_tow_fire": "animation.bre_tow_fire",
+        "kor": "controller.animation.kor_player",
+        "kor_2": "controller.animation.bmp2m_kor_player_2",
+        "bmp2m_kor_fire": "animation.bmp2m_kor_fire",
+        "m1151": "controller.animation.m1151_player",
+        "m1151_2": "controller.animation.m1151_player_2",
+        "m1151_m2hb_fire": "animation.m1151_m2hb_fire",
+        "aptechka_controller": "controller.animation.aptechka",
+        "aptechka": "animation.aptechka",
+        "ai2": "controller.animation.ai2",
+        "ai2use": "animation.ai2use",
+        "ifak": "controller.animation.ifak",
+        "ifakuse": "animation.ifakuse",
+        "aim": "controller.animation.aim",
+        "b8": "controller.animation.b8",
+        "rgd5": "controller.animation.rgd5",
+        "rgd5_use": "animation.rgd5_use",
+        "rgd5_unuse": "animation.rgd5_unuse",
+        "m67": "controller.animation.m67",
+        "m67_use": "animation.m67_use",
+        "m67_unuse": "animation.m67_unuse",
+        "bmp3": "controller.animation.bmp3",
+        "bmp3_2": "controller.animation.bmp3_2",
+        "bmp3_2a72": "controller.animation.bmp3_2a72",
+        "bmp3_2a70": "controller.animation.bmp3_2a70",
+        "2a72_fire": "animation.2a72_fire",
+        "2a70_fire": "animation.2a70_fire",
+        "rpg7": "controller.animation.rpg7",
+        "rpg7reload": "animation.rpg7reload",
+        "rpg7reload2": "animation.rpg7reload2",
+        "rpg7fire": "animation.rpg7fire",
+        "rpoa": "controller.animation.rpoa",
+        "rpoafire": "animation.rpoafire",
+        "rhg": "controller.animation.rhg",
+        "rhgfire": "animation.rhgfire",
+        "asval": "controller.animation.asval",
+        "asvalreload": "animation.asvalreload",
+        "asvalreload2": "animation.asvalreload2",
+        "asvalfire": "animation.asvalfire",
+        "asvalm": "controller.animation.asvalm",
+        "asvalmreload": "animation.asvalmreload",
+        "asvalmreload2": "animation.asvalmreload2",
+        "asvalmfire": "animation.asvalmfire",
+        "rpk": "controller.animation.rpk",
+        "rpkreload": "animation.rpkreload",
+        "rpkreload2": "animation.rpkreload2",
+        "rpkfire": "animation.rpkfire",
+        "rpk74": "controller.animation.rpk74",
+        "rpk74reload": "animation.rpk74reload",
+        "rpk74reload2": "animation.rpk74reload2",
+        "rpk74fire": "animation.rpk74fire",
+        "vityaz": "controller.animation.vityaz",
+        "vityazreload": "animation.vityazreload",
+        "vityazreload2": "animation.vityazreload2",
+        "vityazfire": "animation.vityazfire",
+        "tt": "controller.animation.tt",
+        "ttreload": "animation.ttreload",
+        "ttreload2": "animation.ttreload2",
+        "ttfire": "animation.ttfire",
+        "sr3": "controller.animation.sr3",
+        "sr3reload": "animation.sr3reload",
+        "sr3reload2": "animation.sr3reload2",
+        "sr3fire": "animation.sr3fire",
+        "ak74": "controller.animation.ak74",
+        "ak74reload": "animation.ak74reload",
+        "ak74reload2": "animation.ak74reload2",
+        "ak74fire": "animation.ak74fire",
+        "ak74fire_pbs": "animation.ak74fire_pbs",
+        "ak74_gp25_pereclucheniye": "controller.animation.ak74_gp25_pereclucheniye",
+        "controller_gp25_ak74": "controller.animation.gp25_ak74",
+        "gp25_ak74": "animation.gp25_ak74",
+        "gp25_ak74_reload": "animation.gp25_ak74_reload",
+        "ak74_gp25_gl": "animation.ak74_gp25_gl",
+        "ak74_gp25_ungl": "animation.ak74_gp25_ungl",
+        "ak74_gp25_gl2": "animation.ak74_gp25_gl2",
+        "ak74_gp25_ungl2": "animation.ak74_gp25_ungl2",
+        "aks74": "controller.animation.aks74",
+        "aks74reload": "animation.aks74reload",
+        "aks74reload2": "animation.aks74reload2",
+        "aks74fire": "animation.aks74fire",
+        "aks74fire_pbs": "animation.aks74fire_pbs",
+        "aks74_gp25_pereclucheniye": "controller.animation.aks74_gp25_pereclucheniye",
+        "controller_gp25_aks74": "controller.animation.gp25_aks74",
+        "gp25_aks74": "animation.gp25_aks74",
+        "gp25_aks74_reload": "animation.gp25_aks74_reload",
+        "aks74_gp25_gl": "animation.aks74_gp25_gl",
+        "aks74_gp25_ungl": "animation.aks74_gp25_ungl",
+        "aks74_gp25_gl2": "animation.aks74_gp25_gl2",
+        "aks74_gp25_ungl2": "animation.aks74_gp25_ungl2",
+        "aks74u": "controller.animation.aks74u",
+        "aks74ureload": "animation.aks74ureload",
+        "aks74ureload2": "animation.aks74ureload2",
+        "aks74ufire": "animation.aks74ufire",
+        "aks74ufire_pbs": "animation.aks74ufire_pbs",
+        "ak74m_zenit": "controller.animation.ak74m_zenit",
+        "ak74m_zenitreload": "animation.ak74m_zenitreload",
+        "ak74m_zenitreload2": "animation.ak74m_zenitreload2",
+        "ak74m_zenitfire": "animation.ak74m_zenitfire",
+        "ak74m_zenitfire_pbs": "animation.ak74m_zenitfire_pbs",
+        "ak74m_zenit_gp25_pereclucheniye": "controller.animation.ak74m_zenit_gp25_pereclucheniye",
+        "controller_gp25_ak74m_zenit": "controller.animation.gp25_ak74m_zenit",
+        "gp25_ak74m_zenit": "animation.gp25_ak74m_zenit",
+        "gp25_ak74m_zenit_reload": "animation.gp25_ak74m_zenit_reload",
+        "ak74m_zenit_gp25_gl": "animation.ak74m_zenit_gp25_gl",
+        "ak74m_zenit_gp25_ungl": "animation.ak74m_zenit_gp25_ungl",
+        "ak74m_zenit_gp25_gl2": "animation.ak74m_zenit_gp25_gl2",
+        "ak74m_zenit_gp25_ungl2": "animation.ak74m_zenit_gp25_ungl2",
+        "ak74m": "controller.animation.ak74m",
+        "ak74mreload": "animation.ak74mreload",
+        "ak74mreload2": "animation.ak74mreload2",
+        "ak74mfire": "animation.ak74mfire",
+        "ak74mfire_pbs": "animation.ak74mfire_pbs",
+        "ak74m_gp25_pereclucheniye": "controller.animation.ak74m_gp25_pereclucheniye",
+        "controller_gp25_ak74m": "controller.animation.gp25_ak74m",
+        "gp25_ak74m": "animation.gp25_ak74m",
+        "gp25_ak74m_reload": "animation.gp25_ak74m_reload",
+        "ak74m_gp25_gl": "animation.ak74m_gp25_gl",
+        "ak74m_gp25_ungl": "animation.ak74m_gp25_ungl",
+        "ak74m_gp25_gl2": "animation.ak74m_gp25_gl2",
+        "ak74m_gp25_ungl2": "animation.ak74m_gp25_ungl2",
+        "wz96": "controller.animation.wz96",
+        "wz96reload": "animation.wz96reload",
+        "wz96reload2": "animation.wz96reload2",
+        "wz96fire": "animation.wz96fire",
+        "wzfire_pbs": "animation.wzfire_pbs",
+        "wz_gp25_pereclucheniye": "controller.animation.wz_gp25_pereclucheniye",
+        "controller_gp25_wz": "controller.animation.gp25_wz",
+        "gp25_wz": "animation.gp25_wz",
+        "gp25_wz_reload": "animation.gp25_wz_reload",
+        "wz_gp25_gl": "animation.wz_gp25_gl",
+        "wz_gp25_ungl": "animation.wz_gp25_ungl",
+        "wz_gp25_gl2": "animation.wz_gp25_gl2",
+        "wz_gp25_ungl2": "animation.wz_gp25_ungl2",
+        "akms": "controller.animation.akms",
+        "akmsreload": "animation.akmsreload",
+        "akmsreload2": "animation.akmsreload2",
+        "akmsfire": "animation.akmsfire",
+        "akmsfire_pbs": "animation.akmsfire_pbs",
+        "akms_gp25_pereclucheniye": "controller.animation.akms_gp25_pereclucheniye",
+        "controller_gp25_akms": "controller.animation.gp25_akms",
+        "gp25_akms": "animation.gp25_akms",
+        "gp25_akms_reload": "animation.gp25_akms_reload",
+        "akms_gp25_gl": "animation.akms_gp25_gl",
+        "akms_gp25_ungl": "animation.akms_gp25_ungl",
+        "akms_gp25_gl2": "animation.akms_gp25_gl2",
+        "akms_gp25_ungl2": "animation.akms_gp25_ungl2",
+        "akmstfire": "animation.akmstfire",
+        "akmstreload2": "animation.akmstreload2",
+        "akmstreload": "animation.akmstreload",
+        "akmst": "controller.animation.akmst",
+        "ak12": "controller.animation.ak12",
+        "ak12reload": "animation.ak12reload",
+        "ak12reload2": "animation.ak12reload2",
+        "ak12fire": "animation.ak12fire",
+        "ak12fire_pbs": "animation.ak12fire_pbs",
+        "ak12_gp25_pereclucheniye": "controller.animation.ak12_gp25_pereclucheniye",
+        "controller_gp25_ak12": "controller.animation.gp25_ak12",
+        "gp25_ak12": "animation.gp25_ak12",
+        "gp25_ak12_reload": "animation.gp25_ak12_reload",
+        "ak12_gp25_gl": "animation.ak12_gp25_gl",
+        "ak12_gp25_ungl": "animation.ak12_gp25_ungl",
+        "ak12_gp25_gl2": "animation.ak12_gp25_gl2",
+        "ak12_gp25_ungl2": "animation.ak12_gp25_ungl2",
+        "pkm": "controller.animation.pkm",
+        "pkmreload": "animation.pkmreload",
+        "pkmreload2": "animation.pkmreload2",
+        "pkmfire": "animation.pkmfire",
+        "pkmfire2": "animation.pkmfire2",
+        "pkmfire_crawl": "animation.pkmfire_crawl",
+        "pkmfire_crawl2": "animation.pkmfire_crawl2",
+        "pkp": "controller.animation.pkp",
+        "pkpreload": "animation.pkpreload",
+        "pkpreload2": "animation.pkpreload2",
+        "pkpfire": "animation.pkpfire",
+        "pkpfire2": "animation.pkpfire2",
+        "pkpfire_crawl": "animation.pkpfire_crawl",
+        "pkpfire_crawl2": "animation.pkpfire_crawl2",
+        "pkp_zenit": "controller.animation.pkp_zenit",
+        "pkp_zenitreload": "animation.pkp_zenitreload",
+        "pkp_zenitreload2": "animation.pkp_zenitreload2",
+        "pkp_zenitfire": "animation.pkp_zenitfire",
+        "pkp_zenitfire2": "animation.pkp_zenitfire2",
+        "pkp_zenitfire_crawl": "animation.pkp_zenitfire_crawl",
+        "pkp_zenitfire_crawl2": "animation.pkp_zenitfire_crawl2",
+        "svd": "controller.animation.svd",
+        "svdreload": "animation.svdreload",
+        "svdreload2": "animation.svdreload2",
+        "svdfire": "animation.svdfire",
+        "svds": "controller.animation.svds",
+        "svdsreload": "animation.svdsreload",
+        "svdsreload2": "animation.svdsreload2",
+        "svdsfire": "animation.svdsfire",
+        "m21": "controller.animation.m21",
+        "m21reload": "animation.m21reload",
+        "m21reload2": "animation.m21reload2",
+        "m21fire": "animation.m21fire",
+        "m110": "controller.animation.m110",
+        "m110reload": "animation.m110reload",
+        "m110reload2": "animation.m110reload2",
+        "m110fire": "animation.m110fire",
+        "m72": "controller.animation.m72",
+        "m72fire": "animation.m72fire",
+        "rpg26": "controller.animation.rpg26",
+        "rpg26fire": "animation.rpg26fire",
+        "jev": "controller.animation.jev",
+        "jevfire": "animation.jevfire",
+        "ugla": "controller.animation.ugla",
+        "uglafire": "animation.uglafire",
+        "rpg18": "controller.animation.rpg18",
+        "rpg18fire": "animation.rpg18fire",
+        "m240b": "controller.animation.m240b",
+        "m240breload": "animation.m240breload",
+        "m240breload2": "animation.m240breload2",
+        "m240bfire": "animation.m240bfire",
+        "m240bfire2": "animation.m240bfire2",
+        "m240bfire_crawl": "animation.m240bfire_crawl",
+        "m240bfire_crawl2": "animation.m240bfire_crawl2",
+        "m249": "controller.animation.m249",
+        "m249reload": "animation.m249reload",
+        "m249reload2": "animation.m249reload2",
+        "m249fire": "animation.m249fire",
+        "m249fire2": "animation.m249fire2",
+        "m249fire_crawl": "animation.m249fire_crawl",
+        "m249fire_crawl2": "animation.m249fire_crawl2",
+        "m249pip": "controller.animation.m249pip",
+        "m249pipreload": "animation.m249pipreload",
+        "m249pipreload2": "animation.m249pipreload2",
+        "m249pipfire": "animation.m249pipfire",
+        "m249pipfire2": "animation.m249pipfire2",
+        "m249pipfire_crawl": "animation.m249pipfire_crawl",
+        "m249pipfire_crawl2": "animation.m249pipfire_crawl2",
+        "m4a1": "controller.animation.m4a1",
+        "m4a1reload": "animation.m4a1reload",
+        "m4a1reload2": "animation.m4a1reload2",
+        "m4a1fire": "animation.m4a1fire",
+        "m4a1fire_pbs": "animation.m4a1fire_pbs",
+        "m4a1_m203_pereclucheniye": "controller.animation.m4a1_m203_pereclucheniye",
+        "controller_m203_m4a1": "controller.animation.m203_m4a1",
+        "m203_m4a1": "animation.m203_m4a1",
+        "m203_m4a1_reload": "animation.m203_m4a1_reload",
+        "m4a1_m203_gl": "animation.m4a1_m203_gl",
+        "m4a1_m203_ungl": "animation.m4a1_m203_ungl",
+        "m4a1_m203_gl2": "animation.m4a1_m203_gl2",
+        "m4a1_m203_ungl2": "animation.m4a1_m203_ungl2",
+        "m16a4": "controller.animation.m16a4",
+        "m16a4reload": "animation.m16a4reload",
+        "m16a4reload2": "animation.m16a4reload2",
+        "m16a4fire": "animation.m16a4fire",
+        "m16a4fire2": "animation.m16a4fire2",
+        "m16a4fire3": "animation.m16a4fire3",
+        "m16a4fire_pbs": "animation.m16a4fire_pbs",
+        "m16a4_m203_pereclucheniye": "controller.animation.m16a4_m203_pereclucheniye",
+        "controller_m203_m16a4": "controller.animation.m203_m16a4",
+        "m203_m16a4": "animation.m203_m16a4",
+        "m203_m16a4_reload": "animation.m203_m16a4_reload",
+        "m16a4_m203_gl": "animation.m16a4_m203_gl",
+        "m16a4_m203_ungl": "animation.m16a4_m203_ungl",
+        "m16a4_m203_gl2": "animation.m16a4_m203_gl2",
+        "m16a4_m203_ungl2": "animation.m16a4_m203_ungl2",
+        "m16a1": "controller.animation.m16a1",
+        "m16a1reload": "animation.m16a1reload",
+        "m16a1reload2": "animation.m16a1reload2",
+        "m16a1fire": "animation.m16a1fire",
+        "m16a1fire_pbs": "animation.m16a1fire_pbs",
+        "m16a1_m203_pereclucheniye": "controller.animation.m16a1_m203_pereclucheniye",
+        "controller_m203_m16a1": "controller.animation.m203_m16a1",
+        "m203_m16a1": "animation.m203_m16a1",
+        "m203_m16a1_reload": "animation.m203_m16a1_reload",
+        "m16a1_m203_gl": "animation.m16a1_m203_gl",
+        "m16a1_m203_ungl": "animation.m16a1_m203_ungl",
+        "m16a1_m203_gl2": "animation.m16a1_m203_gl2",
+        "m16a1_m203_ungl2": "animation.m16a1_m203_ungl2",
+        "m16a2": "controller.animation.m16a2",
+        "m16a2reload": "animation.m16a2reload",
+        "m16a2reload2": "animation.m16a2reload2",
+        "m16a2fire": "animation.m16a2fire",
+        "m16a2fire2": "animation.m16a2fire2",
+        "m16a2fire3": "animation.m16a2fire3",
+        "m16a2fire_pbs": "animation.m16a2fire_pbs",
+        "m16a2_m203_pereclucheniye": "controller.animation.m16a2_m203_pereclucheniye",
+        "controller_m203_m16a2": "controller.animation.m203_m16a2",
+        "m203_m16a2": "animation.m203_m16a2",
+        "m203_m16a2_reload": "animation.m203_m16a2_reload",
+        "m16a2_m203_gl": "animation.m16a2_m203_gl",
+        "m16a2_m203_ungl": "animation.m16a2_m203_ungl",
+        "m16a2_m203_gl2": "animation.m16a2_m203_gl2",
+        "m16a2_m203_ungl2": "animation.m16a2_m203_ungl2",
+        "kozak2": "controller.animation.kozak2_player",
+        "kozak2_2": "controller.animation.kozak2_player_2",
+        "kozak2_m2hb_fire": "animation.kozak2_m2hb_fire",
+        "cougar": "controller.animation.cougar_player",
+        "cougar_2": "controller.animation.cougar_player_2",
+        "cougar_m2hb_fire": "animation.cougar_m2hb_fire",
+        "btr80": "controller.animation.btr80_player",
+        "btr80_2": "controller.animation.btr80_player_2",
+        "btr80_m2hb_fire": "animation.btr80_m2hb_fire",
+        "btr80a": "controller.animation.btr80a_player",
+        "btr80a_2": "controller.animation.btr80a_player_2",
+        "btr80a_m2hb_fire": "animation.btr80a_m2hb_fire",
+        "tigr_m_arbalet": "controller.animation.tigr_m_arbalet_player",
+        "tigr_m_arbalet_2": "controller.animation.tigr_m_arbalet_player_2",
+        "tigr_m_arbalet_kord_fire": "animation.tigr_m_arbalet_kord_fire",
+        "bmd2": "controller.animation.bmd2_player",
+        "bmd2_2": "controller.animation.bmd2_player_2",
+        "bmd2_kord_fire": "animation.bmd2_kord_fire",
+        "ptrk_5_2": "controller.animation.bmd2_ptrk_player_2",
+        "bmd2_ptrk_fire": "animation.bmd2_ptrk_fire",
+        "pkt_5_2": "controller.animation.bmd2_pkt_player_2",
+        "bmd2_pkt_fire": "animation.bmd2_pkt_fire",
+        "tyha_5_2": "controller.animation.bmd2_tyha_player_2",
+        "bmd2_tyha_fire": "animation.bmd2_tyha_fire",
+        "a10": "controller.animation.a10_player",
+        "a10_2": "controller.animation.a10_player_2",
+        "a10_mk82_fire": "animation.a10_mk82_fire",
+        "aaim": "controller.animation.a10_aim_player",
+        "aaim_2": "controller.animation.a10_aim_player_2",
+        "a10_aim_fire": "animation.a10_aim_fire",
+        "gau": "controller.animation.a10_gau_player",
+        "gau_2": "controller.animation.a10_gau_player_2",
+        "a10_gau_fire": "animation.a10_gau_fire",
+        "mk19": "controller.animation.mk19_player",
+        "mk19_2": "controller.animation.mk19_player_2",
+        "mk19_kord_fire": "animation.mk19_kord_fire",
+        "pion": "controller.animation.pion_player",
+        "pion_2": "controller.animation.pion_player_2",
+        "pion_kord_fire": "animation.pion_kord_fire",
+        "abra": "controller.animation.abra_player",
+        "abra_2": "controller.animation.abra_player_2",
+        "abra_kord_a_fire": "animation.abra_kord_a_fire",
+        "fyg3_2": "controller.animation.fyg3_player_2",
+        "abra_fyg_fire": "animation.abra_fyg_fire",
+        "lom3_2": "controller.animation.lom3_player_2",
+        "abra_lom_fire": "animation.abra_lom_fire",
+        "kum3_2": "controller.animation.kum3_player_2",
+        "abra_kum_fire": "animation.abra_kum_fire",
+        "pkt3_a_2": "controller.animation.pkt3_a_player_2",
+        "abra_pkt_a_fire": "animation.abra_pkt_a_fire",
+        "tyha3_a_2": "controller.animation.tyha3_a_player_2",
+        "abra_tyha_a_fire": "animation.abra_tyha_a_fire",
+        "abra1": "controller.animation.abra1_player",
+        "abra1_2": "controller.animation.abra1_player_2",
+        "abra1_kord_a_fire": "animation.abra1_kord_a_fire",
+        "abraykr": "controller.animation.abraykr_player",
+        "abraykr_2": "controller.animation.abraykr_player_2",
+        "abraykr_kord_a_fire": "animation.abraykr_kord_a_fire",
+        "abrasep": "controller.animation.abrasep_player",
+        "abrasep_2": "controller.animation.abrasep_player_2",
+        "abrasep_kord_a_fire": "animation.abrasep_kord_a_fire",
+        "t72": "controller.animation.t72_player",
+        "t72_2": "controller.animation.t72_player_2",
+        "t72_kord_a_fire": "animation.t72_kord_a_fire",
+        "fyg2_2": "controller.animation.fyg2_player_2",
+        "t72_fyg_fire": "animation.t72_fyg_fire",
+        "lom2_2": "controller.animation.lom2_player_2",
+        "t72_lom_fire": "animation.t72_lom_fire",
+        "kum2_2": "controller.animation.kum2_player_2",
+        "t72_kum_fire": "animation.t72_kum_fire",
+        "pkt2_a_2": "controller.animation.pkt2_a_player_2",
+        "t72_pkt_a_fire": "animation.t72_pkt_a_fire",
+        "tyha2_a_2": "controller.animation.tyha2_a_player_2",
+        "t72_tyha_a_fire": "animation.t72_tyha_a_fire",
+        "t64bv": "controller.animation.t64bv_player",
+        "t64bv_2": "controller.animation.t64bv_player_2",
+        "t64bv_kord_a_fire": "animation.t64bv_kord_a_fire",
+        "fyg1_2": "controller.animation.fyg1_player_2",
+        "t64bv_fyg_fire": "animation.t64bv_fyg_fire",
+        "lom1_2": "controller.animation.lom1_player_2",
+        "t64bv_lom_fire": "animation.t64bv_lom_fire",
+        "kum1_2": "controller.animation.kum1_player_2",
+        "t64bv_kum_fire": "animation.t64bv_kum_fire",
+        "pkt1_a_2": "controller.animation.pkt1_a_player_2",
+        "t64bv_pkt_a_fire": "animation.t64bv_pkt_a_fire",
+        "tyha1_a_2": "controller.animation.tyha1_a_player_2",
+        "t64bv_tyha_a_fire": "animation.t64bv_tyha_a_fire",
+        "t64bv2017": "controller.animation.t64bv2017_player",
+        "t64bv2017_2": "controller.animation.t64bv2017_player_2",
+        "t64bv2017_kord_a_fire": "animation.t64bv2017_kord_a_fire",
+        "t64bv85": "controller.animation.t64bv85_player",
+        "t64bv85_2": "controller.animation.t64bv85_player_2",
+        "t64bv85_kord_a_fire": "animation.t64bv85_kord_a_fire",
+        "cv90": "controller.animation.cv90_player",
+        "cv90_2": "controller.animation.cv90_player_2",
+        "cv90_kord_fire": "animation.cv90_kord_fire",
+        "ter": "controller.animation.ter_player",
+        "ter_2": "controller.animation.ter_player_2",
+        "ter_kord_fire": "animation.ter_kord_fire",
+        "atak": "controller.animation.ter_atak_player",
+        "atak_2": "controller.animation.ter_atak_player_2",
+        "ter_atak_fire": "animation.ter_atak_fire",
+        "ter_of_2": "controller.animation.ter_of_player_2",
+        "ter_of_fire": "animation.ter_of_fire",
+        "mi8": "controller.animation.mi8_player",
+        "mi8_2": "controller.animation.mi8_player_2",
+        "mi8_kord_fire": "animation.mi8_kord_fire",
+        "smaw": "controller.animation.smaw",
+        "smawreload": "animation.smawreload",
+        "smawreload2": "animation.smawreload2",
+        "smawfire": "animation.smawfire",
+        "m1151_p": "controller.animation.m1151_p_player",
+        "m1151_p_2": "controller.animation.m1151_p_player_2",
+        "m1151_ptrk_fire": "animation.m1151_ptrk_fire",
+        "mtlb_z": "controller.animation.mtlb_z_player",
+        "mtlb_z_2": "controller.animation.mtlb_z_2_player",
+        "mtlb_kord_fire": "animation.mtlb_kord_fire",
+        "btr3": "controller.animation.btr3_player",
+        "btr3_2": "controller.animation.btr3_player_2",
+        "btr3_kord_fire": "animation.btr3_kord_fire",
+        "mar": "controller.animation.mar_player",
+        "mar_2": "controller.animation.mar_player_2",
+        "mar_kord_fire": "animation.mar_kord_fire",
+        "bmd4": "controller.animation.bmd4_player",
+        "bmd4_2": "controller.animation.bmd4_player_2",
+        "bmd4_kord_fire": "animation.bmd4_kord_fire",
+        "uh60": "controller.animation.uh60_player",
+        "uh60_2": "controller.animation.uh60_player_2",
+        "t80b": "controller.animation.t80b_player",
+        "t80b_2": "controller.animation.t80b_player_2",
+        "t80b_kord_fire": "animation.t80b_kord_fire",
+        "t72b3": "controller.animation.t72b3_player",
+        "t72b3_2": "controller.animation.t72b3_player_2",
+        "t72b3_kord_fire": "animation.t72b3_kord_fire",
+        "t64bm": "controller.animation.t64bm_player",
+        "t64bm_2": "controller.animation.t64bm_player_2",
+        "t64bm_kord_fire": "animation.t64bm_kord_fire",
+        "aircraft": "controller.animation.aircraft_player",
+        "su25_2": "controller.animation.su25_player_2",
+        "su25_kord_fire": "animation.su25_kord_fire",
+        "su25_fab_fire": "animation.su25_fab_fire",
+        "su25_r60_fire": "animation.su25_r60_fire",
+        "dron_left_fire": "animation.dron_left_fire",
+        "left_2": "controller.animation.dron_left_player_2",
+        "dron_right_fire": "animation.dron_right_fire",
+        "right_2": "controller.animation.dron_right_player_2",
+        "asreload": "animation.asreload",
+        "asfire": "animation.asfire",
+        "pmreload": "animation.pmreload",
+        "pmfire": "animation.pmfire",
+        "mp5reload": "animation.mp5reload",
+        "mp5fire": "animation.mp5fire",
+        "92reload": "animation.92reload",
+        "b92fire": "animation.b92fire",
+        "mosin": "controller.animation.mosin",
+        "mosinfire": "animation.mosinfire",
+        "mosinreload": "animation.mosinreload",
+        "mosinreload2": "animation.mosinreload2",
+        "mosinzatvor": "animation.mosinzatvor",
+        "92_reload": "controller.animation.reload_92",
+        "as": "controller.animation.as",
+        "as_hold": "controller.animation.as_hold",
+        "as_reload": "controller.animation.reload_as",
+        "b92": "controller.animation.b92",
+        "b92_hold": "controller.animation.b92_hold",
+        "mp5": "controller.animation.mp5",
+        "mp5_hold": "controller.animation.mp5_hold",
+        "mp5_reload": "controller.animation.reload_mp5",
+        "pm": "controller.animation.pm",
+        "pm_hold": "controller.animation.pm_hold",
+        "pm_reload": "controller.animation.reload_pm",
+        "t80bv": "controller.animation.t80bv_player",
+        "t80bv_2": "controller.animation.t80bv_player_2",
+        "t80bv_kord_fire": "animation.t80bv_kord_fire",
+        "t80u": "controller.animation.t80u_player",
+        "t80u_2": "controller.animation.t80u_player_2",
+        "t80u_kord_fire": "animation.t80u_kord_fire",
+        "t80uk": "controller.animation.t80uk_player",
+        "t80uk_2": "controller.animation.t80uk_player_2",
+        "t80uk_kord_fire": "animation.t80uk_kord_fire",
+        "t80bvukr": "controller.animation.t80bvukr_player",
+        "t80bvukr_2": "controller.animation.t80bvukr_player_2",
+        "t80bvukr_kord_fire": "animation.t80bvukr_kord_fire",
+        "t80bukr": "controller.animation.t80bukr_player",
+        "t80bukr_2": "controller.animation.t80bukr_player_2",
+        "t80bukr_kord_fire": "animation.t80bukr_kord_fire",
+        "t84": "controller.animation.t84_player",
+        "t84_2": "controller.animation.t84_player_2",
+        "t84_kord_fire": "animation.t84_kord_fire",
+        "t72av": "controller.animation.t72av_player",
+        "t72av_2": "controller.animation.t72av_player_2",
+        "t72av_kord_fire": "animation.t72av_kord_fire",
+        "t72a": "controller.animation.t72a_player",
+        "t72a_2": "controller.animation.t72a_player_2",
+        "t72a_kord_fire": "animation.t72a_kord_fire",
+        "t72amt": "controller.animation.t72amt_player",
+        "t72amt_2": "controller.animation.t72amt_player_2",
+        "t72amt_kord_fire": "animation.t72amt_kord_fire",
+        "t72b32": "controller.animation.t72b32_player",
+        "t72b32_2": "controller.animation.t72b32_player_2",
+        "t72b32_kord_fire": "animation.t72b32_kord_fire",
+        "t80ukr": "controller.animation.t80ukr_player",
+        "t80ukr_2": "controller.animation.t80ukr_player_2",
+        "t80ukr_kord_fire": "animation.t80ukr_kord_fire",
+        "ms": "controller.animation.ms_player",
+        "ms_2": "controller.animation.ms_player_2",
+        "ms_kord_fire": "animation.ms_kord_fire",
+        "kas": "controller.animation.ms_kaset_player",
+        "kas_2": "controller.animation.ms_kaset_player_2",
+        "ms_kaset_fire": "animation.ms_kaset_fire",
+        "ham": "controller.animation.ham_player",
+        "ham_2": "controller.animation.ham_player_2",
+        "ham_kord_fire": "animation.ham_kord_fire",
+        "ukb": "controller.animation.ka_ukb_player",
+        "faim": "controller.animation.f16_aim_player",
+        "faim_2": "controller.animation.f16_aim_player_2",
+        "f16": "controller.animation.f16_player",
+        "f16_2": "controller.animation.f16_player_2",
+        "f16_kord_fire": "animation.f16_kord_fire",
+        "fukb": "controller.animation.f16_ukb_player",
+        "fukb_2": "controller.animation.f16_ukb_player_2",
+        "f16_ukb_fire": "animation.f16_ukb_fire",
+        "ffab": "controller.animation.f16_fab_player",
+        "ffab_2": "controller.animation.f16_fab_player_2",
+        "f16_fab_fire": "animation.f16_fab_fire",
+        "sukb": "controller.animation.su25_ukb_player",
+        "sukb_2": "controller.animation.su25_ukb_player_2",
+        "su25_ukb_fire": "animation.su25_ukb_fire",
+        "suukb": "controller.animation.su34_ukb_player",
+        "suukb_2": "controller.animation.su34_ukb_player_2",
+        "su34_ukb_fire": "animation.su34_ukb_fire",
+        "su34fab": "controller.animation.su34_fab_player",
+        "su34fab_2": "controller.animation.su34_fab_player_2",
+        "su34_fab_fire": "animation.su34_fab_fire",
+        "su34": "controller.animation.su34_player",
+        "su34_2": "controller.animation.su34_player_2",
+        "su34_kord_fire": "animation.su34_kord_fire",
+        "su34aim": "controller.animation.su34_aim_player",
+        "su34aim_2": "controller.animation.su34_aim_player_2",
+        "su34_aim_fire": "animation.su34_aim_fire",
+        "su24": "controller.animation.su24_player",
+        "su24_2": "controller.animation.su24_player_2",
+        "su24ukb": "controller.animation.su24_ukb_player",
+        "su24ukb_2": "controller.animation.su24_ukb_player_2",
+        "su24_ukb_fire": "animation.su24_ukb_fire",
+        "mig29": "controller.animation.mig29_player",
+        "mig29_2": "controller.animation.mig29_player_2",
+        "mig29_kord_fire": "animation.mig29_kord_fire",
+        "mig29ukb": "controller.animation.mig29_ukb_player",
+        "mig29ukb_2": "controller.animation.mig29_ukb_player_2",
+        "mig29_ukb_fire": "animation.mig29_ukb_fire",
+        "2s1": "controller.animation.2s1_player",
+        "2s1_2": "controller.animation.2s1_player_2",
+        "2s1_kord_fire": "animation.2s1_kord_fire",
+        "2s3m": "controller.animation.2s3m_player",
+        "2s3m_2": "controller.animation.2s3m_player_2",
+        "2s3m_kord_fire": "animation.2s3m_kord_fire",
+        "mi28": "controller.animation.mi28_player",
+        "mi28_2": "controller.animation.mi28_player_2",
+        "mi28_kord_fire": "animation.mi28_kord_fire",
+        "miukb_2": "controller.animation.mi28_ukb_player_2",
+        "mi28_ukb_fire": "animation.mi28_ukb_fire",
+        "mishu_2": "controller.animation.ka_shu_player_2",
+        "mi28_shu_fire": "animation.mi28_shu_fire",
+        "ah1z": "controller.animation.ah1z_player",
+        "ah1z_2": "controller.animation.ah1z_player_2",
+        "ah1z_kord_fire": "animation.ah1z_kord_fire",
+        "ahukb_2": "controller.animation.ah1z_ukb_player_2",
+        "ah1z_ukb_fire": "animation.ah1z_ukb_fire",
+        "ahvihr_2": "controller.animation.ah1z_vihr_player_2",
+        "ah1z_vihr_fire": "animation.ah1z_vihr_fire",
+        "ah6": "controller.animation.ah6_player",
+        "ah6_2": "controller.animation.ah6_player_2",
+        "ah6_kord_fire": "animation.ah6_kord_fire",
+        "r60m_2": "controller.animation.su_r60m_player_2",
+        "r60m_fire": "animation.su_r60m_fire",
+        "x38mt_2": "controller.animation.x38mt_player_2",
+        "x38mt_fire": "animation.su_x38mt_fire",
+        "x101": "controller.animation.x101_player",
+        "x101_2": "controller.animation.x101_player_2",
+        "x101_kord_fire": "animation.x101_kord_fire",
+        "dron_skid": "controller.animation.dron_skid_player",
+        "dron_skid_2": "controller.animation.dron_skid_player_2",
+        "dron_skid_kord_fire": "animation.dron_skid_kord_fire",
+        "shtorm": "controller.animation.shtorm_player",
+        "shtorm_2": "controller.animation.shtorm_player_2",
+        "shtorm_kord_fire": "animation.shtorm_kord_fire",
+        "testi": "controller.animation.testi",
+        "vss": "controller.animation.vss",
+        "vssreload": "animation.vssreload",
+        "vssreload2": "animation.vssreload2",
+        "vssfire": "animation.vssfire",
+        "ak74_gp25": "controller.animation.ak74_gp25",
+        "ak74_gp25reload": "animation.ak74_gp25reload",
+        "ak74_gp25reload2": "animation.ak74_gp25reload2",
+        "ak74_gp25fire": "animation.ak74_gp25fire",
+        "fnmag": "controller.animation.fnmag",
+        "fnmagreload": "animation.fnmagreload",
+        "fnmagreload2": "animation.fnmagreload2",
+        "fnmagfire": "animation.fnmagfire",
+        "fnmagfire_crawl": "animation.fnmagfire_crawl",
+        "ammo_m16": "controller.animation.ammo_m16",
+        "m16": "controller.animation.m16",
+        "m16reload": "animation.m16reload",
+        "m16reload2": "animation.m16reload2",
+        "m16fire": "animation.m16fire",
+        "m72reload": "animation.m72reload",
+        "m72reload2": "animation.m72reload2",
+        "m16_m203": "controller.animation.m16_m203",
+        "m16_m203_pereclucheniye": "controller.animation.m16_m203_pereclucheniye",
+        "controller_m203_m16": "controller.animation.m203_m16",
+        "m203_m16": "animation.m203_m16",
+        "m203_m16_reload": "animation.m203_m16_reload",
+        "m16_m203_gl": "animation.m16_m203_gl",
+        "m16_m203_ungl": "animation.m16_m203_ungl",
+        "m16_m203_gl2": "animation.m16_m203_gl2",
+        "m16_m203_ungl2": "animation.m16_m203_ungl2",
+        "m16_m203reload": "animation.m16_m203reload",
+        "m16_m203reload2": "animation.m16_m203reload2",
+        "m16_m203fire": "animation.m16_m203fire",
+        "dot": "controller.animation.dot_player",
+        "dot_2": "controller.animation.dot_player_2",
+        "dot_kord_fire": "animation.dot_kord_fire",
+        "abr_2": "controller.animation.abr_player_2",
+        "abr_kord_fire": "animation.abr_kord_fire",
+        "pkt_d_2": "controller.animation.dot_pkt_d_player_2",
+        "dot_pkt_d_fire": "animation.dot_pkt_d_fire",
+        "stre": "controller.animation.stre_player",
+        "stre_2": "controller.animation.stre_player_2",
+        "stre_kord_fire": "animation.stre_kord_fire",
+        "su": "controller.animation.su_player",
+        "su_2": "controller.animation.su_player_2",
+        "su_kord_fire": "animation.su_kord_fire",
+        "gh_2": "controller.animation.su_gh_player_2",
+        "su_gh_fire": "animation.su_gh_fire",
+        "ltcs_2": "controller.animation.su_ltcs_player_2",
+        "su_ltcs_fire": "animation.su_ltcs_fire",
+        "20mm": "controller.animation.20mm_player",
+        "ah": "controller.animation.ah_player",
+        "ah_2": "controller.animation.ah_player_2",
+        "ah_kord_fire": "animation.ah_kord_fire",
+        "aimh": "controller.animation.aimh_player",
+        "aimh_2": "controller.animation.ah_aimh_player_2",
+        "ah_aimh_fire": "animation.ah_aimh_fire",
+        "agm": "controller.animation.agm_player",
+        "agm_2": "controller.animation.ah_agm_player_2",
+        "ah_agm_fire": "animation.ah_agm_fire",
+        "r60_2": "controller.animation.su_r60_player_2",
+        "su_r60_fire": "animation.su_r60_fire",
+        "fabm_2": "controller.animation.su_fabm_player_2",
+        "su_fabm_fire": "animation.su_fabm_fire",
+        "fabm3000_2": "controller.animation.su34_fabm3000_player_2",
+        "su34_fabm3000_fire": "animation.su34_fabm3000_fire",
+        "a10_kord_fire": "animation.a10_kord_fire",
+        "ltc10_2": "controller.animation.a10_ltc10_player_2",
+        "a10_ltc10_fire": "animation.a10_ltc10_fire",
+        "aim_2": "controller.animation.a10_aim_player_2",
+        "mk82_2": "controller.animation.a10_mk82_player_2",
+        "tm72_controller": "controller.animation.tm72",
+        "pmn2": "animation.pmn2",
+        "spawn_spg": "animation.spawn_spg",
+        "spawn_mk19": "animation.spawn_mk19",
+        "spawn_tow": "animation.spawn_tow",
+        "claymore": "animation.claymore",
+        "tm57": "animation.tm57",
+        "tm57_controller": "controller.animation.tm57",
+        "pmn2_controller": "controller.animation.pmn2",
+        "claymore_controller": "controller.animation.claymore",
+        "lep_controller": "controller.animation.lep",
+        "spawn_bmp1_controller": "controller.animation.spawn_bmp1",
+        "spawn_dhk_controller": "controller.animation.spawn_dhk",
+        "spawn_ags_controller": "controller.animation.spawn_ags",
+        "spawn_ptrk_controller": "controller.animation.spawn_ptrk",
+        "spawn_mk19_controller": "controller.animation.spawn_mk19",
+        "spawn_spg_controller": "controller.animation.spawn_spg",
+        "spawn_kornet_controller": "controller.animation.spawn_kornet",
+        "spawn_tow_controller": "controller.animation.spawn_tow",
+        "tm72": "animation.tm72",
+        "spawn_bmp1": "animation.spawn_bmp1",
+        "spawn_dhk": "animation.spawn_dhk",
+        "spawn_ags": "animation.spawn_ags",
+        "spawn_ptrk": "animation.spawn_ptrk",
+        "lep": "animation.lep",
+        "f1": "controller.animation.f1",
+        "f1use": "animation.f1use",
+        "zhgut": "controller.animation.zhgut",
+        "zhgutuse": "animation.zhgutuse"
+      }
+    },
+    "component_groups": {
+      "minecraft:standard_player": {
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "minecraft:npc": {},
+        "minecraft:health": {
+          "value": 40,
+          "max": 40
+        },
+        "minecraft:movement": {
+          "value": 0.1
+        },
+        "minecraft:attack": {
+          "damage": 1
+        }
+      },
+      "rgd5": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:granata",
+              "spawn_event": "rgd5",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "m67": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:granata",
+              "spawn_event": "m67",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "vog25_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:vog25",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "m406_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:m406",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "f1_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:f1_entity",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "m72_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:m72_missle",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "ptyr_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:ptyr_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "fpv_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:fpv_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "of_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:of",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "30mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:30mm",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "25mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:25mm",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "30mm2_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:30mm2",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "30mmof_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:30mmof",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "ags_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:ags2",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "30mm3_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:30mm3",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "vogb_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:vogb",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "smoke_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:smoke",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "85mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:85mm",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "ags_b_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:ags_b",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "fyg_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:fyg",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplodop",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "100mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:100mm",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplodop",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "s8ko_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:s8ko",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:s8ko2",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "s8ko2_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:s8ko2",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplodop",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "152mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:152mm",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplodop",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "23mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:23mm",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplodop",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "ltc_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:ltc",
+              "num_to_spawn": 3
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:ltc2",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "ltc2_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:ltc2",
+              "num_to_spawn": 3
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplodop",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "lom_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:lom",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "kum_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:kum",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "mina_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:mina",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg777_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "122mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:122mm",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "rhgs_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rhgs",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "rpoa_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpoa_vistrel",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "12.7x108_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:12.7x108_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "12.7x99_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:12.7x99_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "pg7vl_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:pg7vl",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "9x39_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:9x39_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "5.45x39_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:5.45x39_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "7.62x54_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:7.62x54_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "7.62x54_bullet_mg_crawl": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:7.62x54_bullet_mg_crawl",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "7.62x54_bullet_mg": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:7.62x54_bullet_mg",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "7.62x54_bullet_mg_crawl_trasser": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:7.62x54_bullet_mg_crawl_trasser",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "7.62x54_bullet_mg_trasser": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:7.62x54_bullet_mg_trasser",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "5.45x39_krovotek_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:5.45x39_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "minecraft:add_bad_omen": {
+        "minecraft:spell_effects": {
+          "add_effects": [
+            {
+              "effect": "bad_omen",
+              "duration": 6000,
+              "display_on_screen_animation": true
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": [
+            0.0,
+            0.0
+          ],
+          "looping": false,
+          "time_down_event": {
+            "event": "minecraft:clear_add_bad_omen",
+            "target": "self"
+          }
+        }
+      },
+      "minecraft:clear_bad_omen_spell_effect": {
+        "minecraft:spell_effects": {}
+      },
+      "minecraft:raid_trigger": {
+        "minecraft:raid_trigger": {
+          "triggered_event": {
+            "event": "minecraft:remove_raid_trigger",
+            "target": "self"
+          }
+        },
+        "minecraft:spell_effects": {
+          "remove_effects": "bad_omen"
+        }
+      },
+      "on": {
+        "minecraft:mark_variant": {
+          "value": 1
+        }
+      },
+      "off": {
+        "minecraft:mark_variant": {
+          "value": 0
+        }
+      },
+      "move": {
+        "minecraft:mark_variant": {
+          "value": 2
+        }
+      },
+      "122kasetmm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:122kasetmm",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:rpg7_soplo",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "203mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:203mm",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "152kasetmm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:152kasetmm",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "227mm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:227mm",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "narnato_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:narnato",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:narnato2",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "narnato2_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:narnato2",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "s130_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:s130",
+              "num_to_spawn": 1
+            },
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:s1302",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "s1302_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:s1302",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "x101_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:x101_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "shtorm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:shtorm_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "fabm_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:fabm_bullet",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      },
+      "203mm_fos_bullet": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "min_wait_time": 0,
+              "max_wait_time": 0,
+              "single_use": true,
+              "spawn_entity": "addon:203mm_fos",
+              "num_to_spawn": 1
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:npc": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": false
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "any_of": [
+                  {
+                    "all_of": [
+                      {
+                        "test": "has_tag",
+                        "value": "red"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "red"
+                      }
+                    ]
+                  },
+                  {
+                    "all_of": [
+                      {
+                        "test": "has_tag",
+                        "value": "blue"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "blue"
+                      }
+                    ]
+                  },
+                  {
+                    "all_of": [
+                      {
+                        "test": "has_tag",
+                        "value": "green"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "green"
+                      }
+                    ]
+                  },
+                  {
+                    "all_of": [
+                      {
+                        "test": "has_tag",
+                        "value": "yellow"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "yellow"
+                      }
+                    ]
+                  }
+                ],
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "damager",
+                    "operator": "==",
+                    "value": "bullet"
+                  }
+                ]
+              },
+              "deals_damage": true
+            },
+            "deals_damage": false,
+            "cause": "projectile",
+            "damage_multiplier": 0.1
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "damager",
+                    "operator": "==",
+                    "value": "bullet"
+                  }
+                ]
+              }
+            },
+            "cause": "projectile",
+            "damage_multiplier": 0.1
+          }
+        ]
+      },
+      "minecraft:is_stackable": {},
+      "minecraft:health": {
+        "value": 35,
+        "max": 35
+      },
+      "minecraft:experience_reward": {
+        "on_death": "Math.Min(query.player_level * 7, 100)"
+      },
+      "minecraft:type_family": {
+        "family": [
+          "player"
+        ]
+      },
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.8
+      },
+      "minecraft:can_climb": {},
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "bullet"
+            },
+            "cause": "magic",
+            "damage_per_tick": 2000
+          }
+        ]
+      },
+      "minecraft:attack": {
+        "damage": 1
+      },
+      "minecraft:player.saturation": {
+        "value": 20
+      },
+      "minecraft:player.exhaustion": {
+        "value": 0,
+        "max": 4
+      },
+      "minecraft:player.level": {
+        "value": 0,
+        "max": 24791
+      },
+      "minecraft:player.experience": {
+        "value": 0,
+        "max": 1
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": -1,
+        "inhale_time": 3.75,
+        "generates_bubbles": false
+      },
+      "minecraft:nameable": {
+        "always_show": false,
+        "allow_name_tag_renaming": false
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:insomnia": {
+        "days_until_insomnia": 3
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "family_types": [
+          "scope"
+        ],
+        "pull_in_entities": true,
+        "seats": [
+          {
+            "position": [
+              0.45,
+              0,
+              0.6
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 0,
+            "lock_rider_rotation": 0
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 150.0,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "event": "minecraft:become_standard_player",
+            "target": "self"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "has_mob_effect",
+                  "subject": "self",
+                  "value": "bad_omen"
+                },
+                {
+                  "test": "is_in_village",
+                  "subject": "self",
+                  "value": true
+                }
+              ]
+            },
+            "event": "minecraft:trigger_raid"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_sneaking",
+                  "subject": "self"
+                }
+              ]
+            },
+            "event": "sneak"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_sneaking",
+                  "subject": "self",
+                  "operator": "!="
+                }
+              ]
+            },
+            "event": "stand"
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:become_standard_player": {
+        "add": {
+          "component_groups": [
+            "minecraft:standard_player"
+          ]
+        }
+      },
+      "gun:full": {
+        "set_property": {
+          "addon:gun": 0
+        }
+      },
+      "gun:empty": {
+        "set_property": {
+          "addon:gun": 1
+        }
+      },
+      "gun:reload": {
+        "set_property": {
+          "addon:gun": 2
+        }
+      },
+      "gun:reload2": {
+        "set_property": {
+          "addon:gun": 3
+        }
+      },
+      "bmp3": {
+        "set_property": {
+          "vehicle:bmp3": 1
+        }
+      },
+      "unbmp3": {
+        "set_property": {
+          "vehicle:bmp3": 0
+        }
+      },
+      "2a72_fire": {
+        "set_property": {
+          "2a72:fire": 1
+        }
+      },
+      "2a72_unfire": {
+        "set_property": {
+          "2a72:fire": 0
+        }
+      },
+      "2a70_fire": {
+        "set_property": {
+          "2a70:fire": 1
+        }
+      },
+      "2a70_unfire": {
+        "set_property": {
+          "2a70:fire": 0
+        }
+      },
+      "akms_gp25_ungl": {
+        "set_property": {
+          "akms:gp25": 0
+        }
+      },
+      "akms_gp25_gl": {
+        "set_property": {
+          "akms:gp25": 1
+        }
+      },
+      "akms_gp25_ungl2": {
+        "set_property": {
+          "akms:gp25": 4
+        }
+      },
+      "akms_gp25_gl2": {
+        "set_property": {
+          "akms:gp25": 3
+        }
+      },
+      "akms_gp25_gl_reload": {
+        "set_property": {
+          "akms:gp25": 2
+        }
+      },
+      "ak74_gp25_ungl": {
+        "set_property": {
+          "ak74:gp25": 0
+        }
+      },
+      "ak74_gp25_gl": {
+        "set_property": {
+          "ak74:gp25": 1
+        }
+      },
+      "ak74_gp25_ungl2": {
+        "set_property": {
+          "ak74:gp25": 4
+        }
+      },
+      "ak74_gp25_gl2": {
+        "set_property": {
+          "ak74:gp25": 3
+        }
+      },
+      "ak74_gp25_gl_reload": {
+        "set_property": {
+          "ak74:gp25": 2
+        }
+      },
+      "aks74_gp25_ungl": {
+        "set_property": {
+          "aks74:gp25": 0
+        }
+      },
+      "aks74_gp25_gl": {
+        "set_property": {
+          "aks74:gp25": 1
+        }
+      },
+      "aks74_gp25_ungl2": {
+        "set_property": {
+          "aks74:gp25": 4
+        }
+      },
+      "aks74_gp25_gl2": {
+        "set_property": {
+          "aks74:gp25": 3
+        }
+      },
+      "aks74_gp25_gl_reload": {
+        "set_property": {
+          "aks74:gp25": 2
+        }
+      },
+      "ak74m_zenit_gp25_ungl": {
+        "set_property": {
+          "ak74m_zenit:gp25": 0
+        }
+      },
+      "ak74m_zenit_gp25_gl": {
+        "set_property": {
+          "ak74m_zenit:gp25": 1
+        }
+      },
+      "ak74m_zenit_gp25_ungl2": {
+        "set_property": {
+          "ak74m_zenit:gp25": 4
+        }
+      },
+      "ak74m_zenit_gp25_gl2": {
+        "set_property": {
+          "ak74m_zenit:gp25": 3
+        }
+      },
+      "ak74m_zenit_gp25_gl_reload": {
+        "set_property": {
+          "ak74m_zenit:gp25": 2
+        }
+      },
+      "ak74m_gp25_ungl": {
+        "set_property": {
+          "ak74m:gp25": 0
+        }
+      },
+      "ak74m_gp25_gl": {
+        "set_property": {
+          "ak74m:gp25": 1
+        }
+      },
+      "ak74m_gp25_ungl2": {
+        "set_property": {
+          "ak74m:gp25": 4
+        }
+      },
+      "ak74m_gp25_gl2": {
+        "set_property": {
+          "ak74m:gp25": 3
+        }
+      },
+      "ak74m_gp25_gl_reload": {
+        "set_property": {
+          "ak74m:gp25": 2
+        }
+      },
+      "ak12_gp25_ungl": {
+        "set_property": {
+          "ak12:gp25": 0
+        }
+      },
+      "ak12_gp25_gl": {
+        "set_property": {
+          "ak12:gp25": 1
+        }
+      },
+      "ak12_gp25_ungl2": {
+        "set_property": {
+          "ak12:gp25": 4
+        }
+      },
+      "ak12_gp25_gl2": {
+        "set_property": {
+          "ak12:gp25": 3
+        }
+      },
+      "ak12_gp25_gl_reload": {
+        "set_property": {
+          "ak12:gp25": 2
+        }
+      },
+      "m4a1_m203_ungl": {
+        "set_property": {
+          "m4a1:m203": 0
+        }
+      },
+      "m4a1_m203_gl": {
+        "set_property": {
+          "m4a1:m203": 1
+        }
+      },
+      "m4a1_m203_ungl2": {
+        "set_property": {
+          "m4a1:m203": 4
+        }
+      },
+      "m4a1_m203_gl2": {
+        "set_property": {
+          "m4a1:m203": 3
+        }
+      },
+      "m4a1_m203_gl_reload": {
+        "set_property": {
+          "m4a1:m203": 2
+        }
+      },
+      "m16a4_m203_ungl": {
+        "set_property": {
+          "m16a4:m203": 0
+        }
+      },
+      "m16a4_m203_gl": {
+        "set_property": {
+          "m16a4:m203": 1
+        }
+      },
+      "m16a4_m203_ungl2": {
+        "set_property": {
+          "m16a4:m203": 4
+        }
+      },
+      "m16a4_m203_gl2": {
+        "set_property": {
+          "m16a4:m203": 3
+        }
+      },
+      "m16a4_m203_gl_reload": {
+        "set_property": {
+          "m16a4:m203": 2
+        }
+      },
+      "m16a1_m203_ungl": {
+        "set_property": {
+          "m16a1:m203": 0
+        }
+      },
+      "m16a1_m203_gl": {
+        "set_property": {
+          "m16a1:m203": 1
+        }
+      },
+      "m16a1_m203_ungl2": {
+        "set_property": {
+          "m16a1:m203": 4
+        }
+      },
+      "m16a1_m203_gl2": {
+        "set_property": {
+          "m16a1:m203": 3
+        }
+      },
+      "m16a1_m203_gl_reload": {
+        "set_property": {
+          "m16a1:m203": 2
+        }
+      },
+      "m16a2_m203_ungl": {
+        "set_property": {
+          "m16a2:m203": 0
+        }
+      },
+      "m16a2_m203_gl": {
+        "set_property": {
+          "m16a2:m203": 1
+        }
+      },
+      "m16a2_m203_ungl2": {
+        "set_property": {
+          "m16a2:m203": 4
+        }
+      },
+      "m16a2_m203_gl2": {
+        "set_property": {
+          "m16a2:m203": 3
+        }
+      },
+      "m16a2_m203_gl_reload": {
+        "set_property": {
+          "m16a2:m203": 2
+        }
+      },
+      "m16_m203_ungl": {
+        "set_property": {
+          "m16:m203": 0
+        }
+      },
+      "m16_m203_gl": {
+        "set_property": {
+          "m16:m203": 1
+        }
+      },
+      "m16_m203_ungl2": {
+        "set_property": {
+          "m16:m203": 4
+        }
+      },
+      "m16_m203_gl2": {
+        "set_property": {
+          "m16:m203": 3
+        }
+      },
+      "m16_m203_gl_reload": {
+        "set_property": {
+          "m16:m203": 2
+        }
+      },
+      "unfire": {
+        "set_property": {
+          "gun:fire": 0
+        }
+      },
+      "rgd5": {
+        "add": {
+          "component_groups": [
+            "rgd5"
+          ]
+        }
+      },
+      "m67": {
+        "add": {
+          "component_groups": [
+            "m67"
+          ]
+        }
+      },
+      "vog25_bullet": {
+        "add": {
+          "component_groups": [
+            "vog25_bullet"
+          ]
+        }
+      },
+      "m406_bullet": {
+        "add": {
+          "component_groups": [
+            "m406_bullet"
+          ]
+        }
+      },
+      "12.7x108_bullet": {
+        "add": {
+          "component_groups": [
+            "12.7x108_bullet"
+          ]
+        }
+      },
+      "pg7vl_bullet": {
+        "add": {
+          "component_groups": [
+            "pg7vl_bullet"
+          ]
+        }
+      },
+      "rpoa_bullet": {
+        "add": {
+          "component_groups": [
+            "rpoa_bullet"
+          ]
+        }
+      },
+      "ptyr_bullet": {
+        "add": {
+          "component_groups": [
+            "ptyr_bullet"
+          ]
+        }
+      },
+      "of_bullet": {
+        "add": {
+          "component_groups": [
+            "of_bullet"
+          ]
+        }
+      },
+      "mina_bullet": {
+        "add": {
+          "component_groups": [
+            "mina_bullet"
+          ]
+        }
+      },
+      "rhgs_bullet": {
+        "add": {
+          "component_groups": [
+            "rhgs_bullet"
+          ]
+        }
+      },
+      "ags_b_bullet": {
+        "add": {
+          "component_groups": [
+            "ags_b_bullet"
+          ]
+        }
+      },
+      "30mm_bullet": {
+        "add": {
+          "component_groups": [
+            "30mm_bullet"
+          ]
+        }
+      },
+      "25mm_bullet": {
+        "add": {
+          "component_groups": [
+            "25mm_bullet"
+          ]
+        }
+      },
+      "122mm_bullet": {
+        "add": {
+          "component_groups": [
+            "122mm_bullet"
+          ]
+        }
+      },
+      "23mm_bullet": {
+        "add": {
+          "component_groups": [
+            "23mm_bullet"
+          ]
+        }
+      },
+      "vogb_bullet": {
+        "add": {
+          "component_groups": [
+            "vogb_bullet"
+          ]
+        }
+      },
+      "smoke_bullet": {
+        "add": {
+          "component_groups": [
+            "smoke_bullet"
+          ]
+        }
+      },
+      "85mm_bullet": {
+        "add": {
+          "component_groups": [
+            "85mm_bullet"
+          ]
+        }
+      },
+      "fyg_bullet": {
+        "add": {
+          "component_groups": [
+            "fyg_bullet"
+          ]
+        }
+      },
+      "100mm_bullet": {
+        "add": {
+          "component_groups": [
+            "100mm_bullet"
+          ]
+        }
+      },
+      "s8ko_bullet": {
+        "add": {
+          "component_groups": [
+            "s8ko_bullet"
+          ]
+        }
+      },
+      "s8ko2_bullet": {
+        "add": {
+          "component_groups": [
+            "s8ko2_bullet"
+          ]
+        }
+      },
+      "ltc_bullet": {
+        "add": {
+          "component_groups": [
+            "ltc_bullet"
+          ]
+        }
+      },
+      "ltc2_bullet": {
+        "add": {
+          "component_groups": [
+            "ltc2_bullet"
+          ]
+        }
+      },
+      "152mm_bullet": {
+        "add": {
+          "component_groups": [
+            "152mm_bullet"
+          ]
+        }
+      },
+      "lom_bullet": {
+        "add": {
+          "component_groups": [
+            "lom_bullet"
+          ]
+        }
+      },
+      "kum_bullet": {
+        "add": {
+          "component_groups": [
+            "kum_bullet"
+          ]
+        }
+      },
+      "12.7x99_bullet": {
+        "add": {
+          "component_groups": [
+            "12.7x99_bullet"
+          ]
+        }
+      },
+      "30mm2_bullet": {
+        "add": {
+          "component_groups": [
+            "30mm2_bullet"
+          ]
+        }
+      },
+      "30mmof_bullet": {
+        "add": {
+          "component_groups": [
+            "30mmof_bullet"
+          ]
+        }
+      },
+      "ags_bullet": {
+        "add": {
+          "component_groups": [
+            "ags_bullet"
+          ]
+        }
+      },
+      "fpv_bullet": {
+        "add": {
+          "component_groups": [
+            "fpv_bullet"
+          ]
+        }
+      },
+      "30mm3_bullet": {
+        "add": {
+          "component_groups": [
+            "30mm3_bullet"
+          ]
+        }
+      },
+      "m72_bullet": {
+        "add": {
+          "component_groups": [
+            "m72_bullet"
+          ]
+        }
+      },
+      "9x39_bullet": {
+        "sequence": [
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "9x39_bullet"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "5.45x39_bullet": {
+        "sequence": [
+          {
+            "randomize": [
+              {
+                "weight": 50,
+                "set_property": {
+                  "gun:fire": 1
+                },
+                "add": {
+                  "component_groups": [
+                    "5.45x39_bullet"
+                  ]
+                }
+              },
+              {
+                "weight": 50,
+                "set_property": {
+                  "gun:fire": 2
+                },
+                "add": {
+                  "component_groups": [
+                    "5.45x39_bullet"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet": {
+        "sequence": [
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "m249_reload": {
+        "sequence": [
+          {
+            "set_property": {
+              "m249:ammo": "v.m249_ammo"
+            }
+          }
+        ]
+      },
+      "m249pip_reload": {
+        "sequence": [
+          {
+            "set_property": {
+              "m249pip:ammo": "v.m249pip_ammo"
+            }
+          }
+        ]
+      },
+      "pkm_reload": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkm:ammo": "v.pkm_ammo"
+            }
+          }
+        ]
+      },
+      "7.62x54_bullet_pkm": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkm:ammo": "v.pkm_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_pkm_trasser": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkm:ammo": "v.pkm_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg_trasser"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "pkp_reload": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp:ammo": "v.pkp_ammo"
+            }
+          }
+        ]
+      },
+      "7.62x54_bullet_pkp": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp:ammo": "v.pkp_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_pkp_trasser": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp:ammo": "v.pkp_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg_trasser"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "pkp_zenit_reload": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp_zenit:ammo": "v.pkp_zenit_ammo"
+            }
+          }
+        ]
+      },
+      "7.62x54_bullet_pkp_zenit": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp_zenit:ammo": "v.pkp_zenit_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_pkp_zenit_trasser": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp_zenit:ammo": "v.pkp_zenit_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg_trasser"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "5.45x39_bullet_m249": {
+        "sequence": [
+          {
+            "set_property": {
+              "m249:ammo": "v.m249_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "5.45x39_bullet"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_m240b": {
+        "sequence": [
+          {
+            "set_property": {
+              "m240b:ammo": "v.m240b_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "5.45x39_bullet_m249pip": {
+        "sequence": [
+          {
+            "set_property": {
+              "m249pip:ammo": "v.m249pip_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "5.45x39_bullet"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_pkm_crawl": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkm:ammo": "v.pkm_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg_crawl"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_pkm_crawl_trasser": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkm:ammo": "v.pkm_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg_crawl_trasser"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_pkp_crawl_trasser": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp:ammo": "v.pkp_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg_crawl_trasser"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_pkp_zenit_crawl_trasser": {
+        "sequence": [
+          {
+            "set_property": {
+              "pkp_zenit:ammo": "v.pkp_zenit_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg_crawl_trasser"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:gain_bad_omen": {
+        "add": {
+          "component_groups": [
+            "minecraft:add_bad_omen"
+          ]
+        }
+      },
+      "minecraft:clear_add_bad_omen": {
+        "remove": {
+          "component_groups": [
+            "minecraft:add_bad_omen"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:clear_bad_omen_spell_effect"
+          ]
+        }
+      },
+      "minecraft:trigger_raid": {
+        "add": {
+          "component_groups": [
+            "minecraft:raid_trigger"
+          ]
+        }
+      },
+      "minecraft:remove_raid_trigger": {
+        "remove": {
+          "component_groups": [
+            "minecraft:raid_trigger"
+          ]
+        }
+      },
+      "on": {
+        "add": {
+          "component_groups": [
+            "on"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "move"
+          ]
+        }
+      },
+      "move": {
+        "add": {
+          "component_groups": [
+            "move"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "on",
+            "off"
+          ]
+        }
+      },
+      "off": {
+        "add": {
+          "component_groups": [
+            "off"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "on",
+            "move"
+          ]
+        }
+      },
+      "122kasetmm_bullet": {
+        "add": {
+          "component_groups": [
+            "122kasetmm_bullet"
+          ]
+        }
+      },
+      "203mm_bullet": {
+        "add": {
+          "component_groups": [
+            "203mm_bullet"
+          ]
+        }
+      },
+      "152kasetmm_bullet": {
+        "add": {
+          "component_groups": [
+            "152kasetmm_bullet"
+          ]
+        }
+      },
+      "227mm_bullet": {
+        "add": {
+          "component_groups": [
+            "227mm_bullet"
+          ]
+        }
+      },
+      "narnato_bullet": {
+        "add": {
+          "component_groups": [
+            "narnato_bullet"
+          ]
+        }
+      },
+      "narnato2_bullet": {
+        "add": {
+          "component_groups": [
+            "narnato2_bullet"
+          ]
+        }
+      },
+      "s130_bullet": {
+        "add": {
+          "component_groups": [
+            "s130_bullet"
+          ]
+        }
+      },
+      "s1302_bullet": {
+        "add": {
+          "component_groups": [
+            "s1302_bullet"
+          ]
+        }
+      },
+      "x101_bullet": {
+        "add": {
+          "component_groups": [
+            "x101_bullet"
+          ]
+        }
+      },
+      "shtorm_bullet": {
+        "add": {
+          "component_groups": [
+            "shtorm_bullet"
+          ]
+        }
+      },
+      "fnmag_reload": {
+        "sequence": [
+          {
+            "set_property": {
+              "fnmag:ammo": "v.fnmag_ammo"
+            }
+          }
+        ]
+      },
+      "7.62x54_bullet_fnmag": {
+        "sequence": [
+          {
+            "set_property": {
+              "fnmag:ammo": "v.fnmag_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet_mg"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "7.62x54_bullet_fnmag_crawl": {
+        "sequence": [
+          {
+            "set_property": {
+              "fnmag:ammo": "v.fnmag_ammo"
+            }
+          },
+          {
+            "set_property": {
+              "gun:fire": 1
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 100,
+                "add": {
+                  "component_groups": [
+                    "7.62x54_bullet"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fabm_bullet": {
+        "add": {
+          "component_groups": [
+            "fabm_bullet"
+          ]
+        }
+      },
+      "203mm_fos_bullet": {
+        "add": {
+          "component_groups": [
+            "203mm_fos_bullet"
+          ]
+        }
+      },
+      "f1_bullet": {
+        "add": {
+          "component_groups": [
+            "f1_bullet"
+          ]
+        }
+      }
+    },
+    "f1_bullet": {
+      "add": {
+        "component_groups": [
+          "f1_bullet"
+        ]
+      }
+    }
+  }
+}

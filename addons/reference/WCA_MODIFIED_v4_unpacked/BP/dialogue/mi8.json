@@ -1,0 +1,32 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "mi8_start",
+            "npc_name": "MI-8",
+            "text": "",
+            "buttons": [
+               {
+                  "name": "Садитесь",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:mi8_turret,r=5,c=1]"
+                  ]
+               },
+               {
+                  "name": "Окраска ВВС ВСУ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1"
+                  ]
+               },
+               {
+                  "name": "Окраска ВВС РФ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

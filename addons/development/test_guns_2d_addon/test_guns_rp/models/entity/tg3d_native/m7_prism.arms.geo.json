@@ -1,0 +1,189 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.tg3d.native.m7_prism.arms",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 16,
+        "visible_bounds_height": 12,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "tgpr_bone",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tgpr_pv",
+          "parent": "tgpr_bone",
+          "pivot": [
+            0.0202,
+            10.4906,
+            -0.4648
+          ]
+        },
+        {
+          "name": "tgpr_roott",
+          "parent": "tgpr_pv",
+          "pivot": [
+            0,
+            8.375,
+            5.8125
+          ]
+        },
+        {
+          "name": "tgpr_gun_and_righthand",
+          "parent": "tgpr_roott",
+          "pivot": [
+            0,
+            -2.4375,
+            -9.125
+          ]
+        },
+        {
+          "name": "tgpr_righthand",
+          "parent": "tgpr_gun_and_righthand",
+          "pivot": [
+            6,
+            19,
+            0
+          ]
+        },
+        {
+          "name": "tgpr_righthand_pos",
+          "parent": "tgpr_righthand",
+          "pivot": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "name": "tgpr_mag_and_lefthand",
+          "parent": "tgpr_roott",
+          "pivot": [
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "name": "tgpr_lefthand",
+          "parent": "tgpr_mag_and_lefthand",
+          "pivot": [
+            -6,
+            19,
+            0
+          ]
+        },
+        {
+          "name": "tgpr_lefthand_pos",
+          "parent": "tgpr_lefthand",
+          "pivot": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "name": "tgpr_righthand_pos_skin",
+          "parent": "tgpr_righthand_pos",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                8,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": [
+                40,
+                16
+              ]
+            },
+            {
+              "origin": [
+                4,
+                8,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": [
+                40,
+                32
+              ],
+              "inflate": 0.13
+            }
+          ]
+        },
+        {
+          "name": "tgpr_lefthand_pos_skin",
+          "parent": "tgpr_lefthand_pos",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                8,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": [
+                32,
+                48
+              ]
+            },
+            {
+              "origin": [
+                -8,
+                8,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": [
+                48,
+                48
+              ],
+              "inflate": 0.13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

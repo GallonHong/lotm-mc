@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "test_gun:zu23_mount",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/field_guns/zu23"
+      },
+      "geometry": {
+        "default": "geometry.zy"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "aim": "animation.test_gun.zu23_aim"
+      },
+      "scripts": {
+        "animate": [
+          "aim"
+        ]
+      }
+    }
+  }
+}

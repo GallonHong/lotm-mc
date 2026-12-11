@@ -1,0 +1,138 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "test_gun:dualblade_saint",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha",
+        "saint_vent_fire": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/tg3d_trio/dualblade_saint",
+        "saint_vent_fire": "textures/entity/tg3d_trio/saint_vent_fire"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.trio.dualblade_saint",
+        "saint_vent_fire": "geometry.tg3d.trio.dualblade_saint.vent_fire"
+      },
+      "render_controllers": [
+        {
+          "controller.render.tg3d.trio.dualblade_saint": "!v.trio_camera_owns"
+        },
+        {
+          "controller.render.tg3d.saint.vent_fire": "!v.trio_camera_owns && v.trio_kind == 1 && v.saint_fire_age < 0.16"
+        }
+      ],
+      "animations": {
+        "fp_hold": "animation.tg3d.trio.dualblade_saint.fp_hold",
+        "tp_hold": "animation.tg3d.trio.dualblade_saint.tp_hold",
+        "no_flash": "animation.tg3d.trio.dualblade_saint.no_flash",
+        "equip": "animation.tg3d.trio.dualblade_saint.equip",
+        "idle": "animation.tg3d.trio.dualblade_saint.idle",
+        "hipfire": "animation.tg3d.trio.dualblade_saint.hipfire",
+        "hipfire_alt": "animation.tg3d.trio.dualblade_saint.hipfire_alt",
+        "reload": "animation.tg3d.trio.dualblade_saint.reload",
+        "inspect": "animation.tg3d.trio.dualblade_saint.inspect",
+        "inspect_original": "animation.tg3d.trio.dualblade_saint.inspect_original",
+        "inspect_crimson": "animation.tg3d.trio.dualblade_saint.inspect_crimson",
+        "ambient": "animation.tg3d.trio.dualblade_saint.ambient",
+        "aim_shot": "animation.tg3d.trio.dualblade_saint.aim_shot",
+        "aim_shot_alt": "animation.tg3d.trio.dualblade_saint.aim_shot_alt",
+        "aim_track": "animation.tg3d.trio.dualblade_saint.aim_track",
+        "flash_even": "animation.tg3d.trio.dualblade_saint.flash_even",
+        "flash_odd": "animation.tg3d.trio.dualblade_saint.flash_odd",
+        "sprint_first": "animation.tg3d.trio.dualblade_saint.sprint"
+      },
+      "scripts": {
+        "initialize": [
+          "v.art_item_age = 0;",
+          "v.art_aim_phase = 0;",
+          "v.trio_last = -1;",
+          "v.trio_at = 0;",
+          "v.trio_run = 0;"
+        ],
+        "pre_animation": [
+          "v.trio_camera_owns = c.is_first_person && (c.owning_entity -> v.tg3d_camera_supported);",
+          "v.art_fp = c.is_first_person;",
+          "v.art_item_age = v.art_item_age + q.delta_time;",
+          "v.art_crouch = ((c.owning_entity -> q.is_sneaking) || ((c.owning_entity -> q.has_property('test_gun:ads_active')) ? (c.owning_entity -> q.property('test_gun:ads_active')) : 0));",
+          "v.trio_packet = (c.owning_entity -> q.has_property('test_gun:visual_action')) ? (c.owning_entity -> q.property('test_gun:visual_action')) : 0;",
+          "v.trio_age = c.owning_entity -> q.life_time;",
+          "v.trio_at = v.trio_packet != (v.trio_last ?? -1) ? v.trio_age : (v.trio_at ?? 0);",
+          "v.trio_last = v.trio_packet;",
+          "v.trio_raw = math.mod(math.floor(v.trio_packet / 64), 8);",
+          "v.trio_duration = math.mod(math.floor(v.trio_packet / 512), 256) * (v.trio_raw == 5 ? 0.1 : 0.05);",
+          "v.trio_elapsed = math.max(0, v.trio_age - v.trio_at);",
+          "v.trio_kind = math.mod(v.trio_packet,64) == 38 && v.trio_elapsed < v.trio_duration ? v.trio_raw : 0;",
+          "v.trio_shot = math.floor(v.trio_packet / 131072);",
+          "v.trio_progress = math.clamp(v.trio_elapsed / math.max(0.05,v.trio_duration),0,1);",
+          "v.tg3d_ads_now = (c.owning_entity -> q.life_time);",
+          "v.tg3d_ads_step = math.clamp(v.tg3d_ads_now - (v.tg3d_ads_last_time ?? v.tg3d_ads_now), 0, 0.2) * 1.666667;",
+          "v.tg3d_ads_last_time = v.tg3d_ads_now;",
+          "v.tg3d_ads_linear = math.clamp((v.tg3d_ads_linear ?? 0) + ((v.trio_kind != 2 && v.trio_kind != 5 && v.art_crouch) ? v.tg3d_ads_step : -v.tg3d_ads_step), 0, 1);",
+          "v.art_aim_phase = v.tg3d_ads_linear * v.tg3d_ads_linear * (3 - 2 * v.tg3d_ads_linear);",
+          "v.trio_run = c.is_first_person && v.trio_kind == 0 && !v.art_crouch ? math.lerp(v.trio_run, (c.owning_entity -> q.is_sprinting), math.clamp(q.delta_time * 14,0,1)) : 0;",
+          "v.saint_fire_age = v.trio_elapsed;"
+        ],
+        "animate": [
+          {
+            "fp_hold": "c.is_first_person"
+          },
+          {
+            "tp_hold": "!c.is_first_person"
+          },
+          {
+            "equip": "c.is_first_person && v.art_item_age < 0.38 && v.trio_kind == 0"
+          },
+          {
+            "idle": "(c.is_first_person && v.art_item_age >= 0.38 && v.trio_kind == 0) ? 1 - v.art_aim_phase : 0"
+          },
+          {
+            "aim_track": "c.is_first_person && v.trio_kind != 2 && v.trio_kind != 5 && v.art_item_age >= 0.38"
+          },
+          "no_flash",
+          "ambient",
+          {
+            "hipfire": "(!c.is_first_person || !v.art_crouch) && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0"
+          },
+          {
+            "hipfire_alt": "(!c.is_first_person || !v.art_crouch) && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1"
+          },
+          {
+            "aim_shot": "c.is_first_person && v.art_crouch && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0"
+          },
+          {
+            "aim_shot_alt": "c.is_first_person && v.art_crouch && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1"
+          },
+          {
+            "reload": "c.is_first_person && v.trio_kind == 2"
+          },
+          {
+            "inspect": "c.is_first_person && v.trio_kind == 5 && (v.trio_duration < 9.9)"
+          },
+          {
+            "inspect_original": "c.is_first_person && v.trio_kind == 5 && (v.trio_duration >= 9.9 && v.trio_duration < 11)"
+          },
+          {
+            "inspect_crimson": "c.is_first_person && v.trio_kind == 5 && (v.trio_duration >= 11)"
+          },
+          {
+            "flash_even": "!v.trio_camera_owns && (v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0)"
+          },
+          {
+            "flash_odd": "!v.trio_camera_owns && (v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1)"
+          },
+          {
+            "sprint_first": "v.trio_run"
+          }
+        ]
+      },
+      "particle_effects": {
+        "muzzle_flash": "test_gun:saint_twin_muzzle",
+        "gill_flare": "test_gun:saint_gill",
+        "burst_embers": "test_gun:saint_web_ember"
+      }
+    }
+  }
+}

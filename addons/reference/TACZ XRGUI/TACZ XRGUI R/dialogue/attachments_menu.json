@@ -1,0 +1,750 @@
+{
+	"format_version": "1.17",
+	"minecraft:npc_dialogue": {
+		"scenes": [
+			{
+				"scene_tag": "tacz:attachments_ui:category",
+				"npc_name": "§a§c§u§i§rMain Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui category:home"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": "\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:0",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:1",
+							"dialogue open @s @initiator tacz:attachments_ui:att.1.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:2",
+							"dialogue open @s @initiator tacz:attachments_ui:att.2.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:3",
+							"dialogue open @s @initiator tacz:attachments_ui:att.3.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:4",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:5",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.0"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:attachments",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui attachments:default"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":0\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:attachments"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:attachments"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:category.ak47",
+				"npc_name": "§a§c§u§i§rMain Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui category:home"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": "\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:0",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"dialogue open @s @initiator tacz:attachments_ui:category.ak47"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:2",
+							"dialogue open @s @initiator tacz:attachments_ui:att.2.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:3",
+							"dialogue open @s @initiator tacz:attachments_ui:att.3.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:4",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.0"
+						]
+					},
+					{
+						"name": "0",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui category:5",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.0"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.0.0",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui attachments:default"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":0\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/wind_charge\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tWind Charge\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.2"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.1"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.0.1",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":0\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/extended_mag\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tExtended Magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.0"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.2"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.0.2",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":0\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_none\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNone ( detach )\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.1"
+						]
+					},
+					{
+						"name": "Detach",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.0.0"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.1.0",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui attachments:default"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":1\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_none\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNone ( detach )\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.1.0"
+						]
+					},
+					{
+						"name": "Detach",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.1.0"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.2.0",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui attachments:default"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":2\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_none\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNone ( detach )\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.2.0"
+						]
+					},
+					{
+						"name": "Detach",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.2.0"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.3.0",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui attachments:default"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":3\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/end_rod\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tEnd Rod\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.3.1"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.3.1"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.3.1",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":3\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_none\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNone ( detach )\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.3.0"
+						]
+					},
+					{
+						"name": "Detach",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.3.0"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.4.0",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui attachments:default"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":4\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/command_block\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tCommand Block\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.2"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.1"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.4.1",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":4\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/muzzle_silencer_knight_qd\t\t\t\t\t\t\t\t\t\tKnight QD Silencer\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.0"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.2"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.4.2",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":4\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_none\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNone ( detach )\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.1"
+						]
+					},
+					{
+						"name": "Detach",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.4.0"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.0",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui attachments:default"
+				],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/iron_ingot\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tIron Ingot\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.8"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.1"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.1",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/spyglass\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tSpyglass\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.0"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.2"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.2",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/scope_acog_ta31\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tACOG TA31\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.1"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.3"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.3",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/scope_elcan_4x\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tELCAN 4x\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.2"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.4"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.4",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/scope_holo\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tHolographic Sight\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.3"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.5"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.5",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/scope_mkhd\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tMK5 HD Scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.4"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.6"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.6",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/scope_t2\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tT2 Sight\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.5"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.7"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.7",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/items/scope_pu\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tPU 3.5x Scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.6"
+						]
+					},
+					{
+						"name": "Equip",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.8"
+						]
+					}
+				]
+			},
+			{
+				"scene_tag": "tacz:attachments_ui:att.5.8",
+				"npc_name": "§a§n§u§i§rNavigation Menu",
+				"on_open_commands": [],
+				"on_close_commands": [
+					"execute as @initiator run scriptevent tacz:attachments_ui exit"
+				],
+				"text": ":5\t\t\t\t\t\t\t\ttextures/hud/slot_magazine\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_laser\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_grip\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_stock\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_muzzle\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_scope\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\ttextures/hud/slot_none\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNone ( detach )\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"buttons": [
+					{
+						"name": "<",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:back",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.7"
+						]
+					},
+					{
+						"name": "Detach",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:confirm"
+						]
+					},
+					{
+						"name": ">",
+						"commands": [
+							"execute as @initiator run scriptevent tacz:attachments_ui attachments:next",
+							"dialogue open @s @initiator tacz:attachments_ui:att.5.0"
+						]
+					}
+				]
+			}
+		]
+	}
+}

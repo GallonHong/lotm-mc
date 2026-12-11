@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.dron_fpv_kord_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.01,
+            "timeline": {
+                  "0.0": ["@s fpv_bullet", "/clear @s addon:dron_fpv_kord_fire", "/tag @e[type=addon:dron_fpv_turret,r=4,c=1] add empty_dron", "/effect @e[type=addon:dron_fpv_turret,r=3,c=1] invisibility 99999 1 true"]
+            }
+        }
+    }
+}

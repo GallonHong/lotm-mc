@@ -1,0 +1,45 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:asvalm_nocamo_obves",
+      "materials": {
+        "default": "entity_alphatest",
+        "kalik": "spider",
+        "steklo": "slime_outer"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/pysto",
+ "pbs": "textures/guns/asvalm_nocamo",
+ "gl": "textures/guns/asvalm_nocamo_obves",
+        "kalik": "textures/guns/m68",
+        "steklo": "textures/guns/m68_steklo"
+      },
+      "geometry": {
+        "default":  "geometry.pysto",
+        "pbs":  "geometry.asvalm_nocamo",
+        "gl":  "geometry.asvalm_nocamo_obves",
+        "kalik":  "geometry.asvalm_kalik",
+        "steklo":  "geometry.asvalm_steklo"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.asvalm = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"asvalm_controller": "c.is_first_person"},
+          {"asvalm_fire_controller": "variable.asvalm && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "asvalm_controller": "controller.animation.asvalm",
+        "asvalm_reload": "animation.asvalm_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow","controller.render.kalik","controller.render.kalik_steklo" ]
+    }
+  }
+}

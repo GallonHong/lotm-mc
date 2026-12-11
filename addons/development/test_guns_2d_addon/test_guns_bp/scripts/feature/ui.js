@@ -1,5 +1,4 @@
-import { hasInfinitePvpReserve } from './utils/pvpRules.js';
-import { countAmmoForHUD, isCreativePlayer } from './utils/inventoryUtils.js';
+import { LegendaryGunSkills } from './legendaryGunSkills.js';
 import { EquipmentSlot } from '@minecraft/server';
 import { DamageHandler } from './damageHandler.js';
 import { BaizhanWear } from './baizhanWear.js';
@@ -7,6 +6,11 @@ import { FlamethrowerWear, FLAME_ITEM_KEY } from './flamethrowerWear.js';
 
 export function updateActionBar(player, text) {
  try { player.onScreenDisplay.setActionBar(text); } catch {}
+}
+
+// The HUD removes this plain-text prefix when rendering the ammo label.
+export function showAmmoActionBar(player, text) {
+ updateActionBar(player, '【弹药栏】' + text);
 }
 
 export function getWeaponDurability(player, gun) {
@@ -48,10 +52,7 @@ function formatDurabilityString(player, gun) {
 }
 
 export function showAmmoHUD(player, gun, currentAmmo, status = '') {
- const isCreative = isCreativePlayer(player) || hasInfinitePvpReserve(player);
- const reserveCount = isCreative ? 9999 : countAmmoForHUD(player, gun.ammoTypeId);
- const reserveSuffix = gun.ammoTypeId === 'test_gun:ammo_belt_100' ? '箱' : '';
- const reserveStr = isCreative ? '§b∞§r' : ('§f' + reserveCount + reserveSuffix + '§r');
+ if (!status && LegendaryGunSkills.supports(gun)) status = LegendaryGunSkills.status(player, gun);
  const ammoRatio = currentAmmo / gun.maxAmmo;
  
  let ammoColor = '§a';
@@ -68,8 +69,12 @@ export function showAmmoHUD(player, gun, currentAmmo, status = '') {
  const durStr = formatDurabilityString(player, gun);
  const isScoped = player?.isSneaking && (gun.id === 'test_gun:wa2000' || gun.id === 'test_gun:javelin' || gun.id === 'test_gun:m82');
  const scopeTag = isScoped ? ' §7[开镜]' : '';
- const text = `§6[${gun.name}]§r§e弹药:§r${ammoColor}${currentAmmo}§r/§f${gun.maxAmmo}§r§f(备弹: ${reserveStr})§r${passiveStr}${durStr}${scopeTag}${status ? ` §f|§r${status}` : ''}`;
- updateActionBar(player, text);
+ const ammo = `§e弹药:§r${ammoColor}${currentAmmo}§r/§f${gun.maxAmmo}§r`;
+ if (status) {
+  updateActionBar(player, `§6[${gun.name}]§r${ammo}${passiveStr}${durStr}${scopeTag} §f|§r${status}`);
+  return;
+ }
+ showAmmoActionBar(player, `§6${gun.name}§r${scopeTag}\n${ammo}\n${durStr.trim().replace(/^§f\|§r/, '')}${passiveStr}`.trimEnd());
 }
 
 export function showReloadingHUD(player, gun, progressRatio) {
@@ -78,14 +83,10 @@ export function showReloadingHUD(player, gun, progressRatio) {
  const empty = totalBars - filled;
  const barStr = '§e' + '■'.repeat(filled) + '§f' + '□'.repeat(empty) + '§r';
  const durStr = formatDurabilityString(player, gun);
- updateActionBar(player, `§c[换弹中]§r${barStr} §f${gun.name}§r${durStr}`);
+ showAmmoActionBar(player, `§f${gun.name}§r\n§c[换弹中]§r${barStr}${durStr}`);
 }
 
 export function showOutOfAmmoHUD(player, gun) {
- const isCreative = isCreativePlayer(player) || hasInfinitePvpReserve(player);
- const reserveCount = isCreative ? 9999 : countAmmoForHUD(player, gun.ammoTypeId);
- const reserveSuffix = gun.ammoTypeId === 'test_gun:ammo_belt_100' ? '箱' : '';
- const reserveStr = isCreative ? '§b∞§r' : (reserveCount + reserveSuffix);
  const durStr = formatDurabilityString(player, gun);
- updateActionBar(player, `§c[弹夹打空 0/${gun.maxAmmo}]§r潜行+右键换弹 §f(备弹: ${reserveStr})§r${durStr}`);
+ showAmmoActionBar(player, `§c[弹夹打空 0/${gun.maxAmmo}]§r\n§7左键换弹§r${durStr}`);
 }

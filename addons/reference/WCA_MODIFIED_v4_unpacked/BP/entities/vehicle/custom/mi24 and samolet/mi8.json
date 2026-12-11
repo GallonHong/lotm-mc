@@ -1,0 +1,332 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:mi8_turret",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "mi8:kord": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "dron:up": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "dron:down": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "mi8:ltc": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "mi8:shu": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "addon:perekras": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "up",
+          "down",
+          "ltc",
+          "shu"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.mi8_turret",
+        "up": "controller.animation.dron_up_turret",
+        "ka_tyha_reload": "animation.ka_tyha_reload",
+        "down": "controller.animation.dron_down_turret",
+        "ukb": "controller.animation._ukb_turret",
+        "ltc": "controller.animation.ka_ltc_turret",
+        "ka_ltc_reload": "animation.ka_ltc_reload",
+        "ka_kord_reload": "animation.ka_kord_reload",
+        "ka_ukb_reload": "animation.ka_ukb_reload",
+        "ka_shu_reload": "animation.ka_shu_reload"
+      }
+    },
+    "component_groups": {},
+    "components": {
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": true
+        }
+      },
+      "minecraft:health": {
+        "value": 200,
+        "max": 200
+      },
+      "minecraft:rideable": {
+        "seat_count": 15,
+        "pull_in_entities": true,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [
+              0.7,
+              1.4,
+              3.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              -0.7,
+              1.4,
+              3.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              0.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -1.5
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -1.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -2.2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -2.5
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -2.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -3
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -3.2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              0.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -1.5
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -1.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          },
+          {
+            "position": [
+              1.1,
+              1.5,
+              -2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 15
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "vehicle",
+          "mi8",
+          "air"
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 2.8,
+        "height": 2.6
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      }
+    },
+    "events": {
+      "mi8_reload": {
+        "set_property": {
+          "mi8:kord": 1
+        }
+      },
+      "mi8_shu_reload": {
+        "set_property": {
+          "mi8:shu": 1
+        }
+      },
+      "mi8_shu_reload_finish": {
+        "set_property": {
+          "mi8:shu": 0
+        }
+      },
+      "mi8_ukb_reload": {
+        "set_property": {
+          "mi8:ukb": 1
+        }
+      },
+      "mi8_ukb_reload_finish": {
+        "set_property": {
+          "mi8:ukb": 0
+        }
+      },
+      "mi8_ltc_reload": {
+        "set_property": {
+          "mi8:ltc": 1
+        }
+      },
+      "mi8_ltc_reload_finish": {
+        "set_property": {
+          "mi8:ltc": 0
+        }
+      },
+      "mi8_tyha_reload": {
+        "set_property": {
+          "mi8:tyham": 1
+        }
+      },
+      "mi8_tyha_reload_finish": {
+        "set_property": {
+          "mi8:tyham": 0
+        }
+      },
+      "mi8_reload_finish": {
+        "set_property": {
+          "mi8:kord": 0
+        }
+      },
+      "perekras0": {
+        "set_property": {
+          "addon:perekras": 0
+        }
+      },
+      "perekras1": {
+        "set_property": {
+          "addon:perekras": 1
+        }
+      }
+    }
+  }
+}

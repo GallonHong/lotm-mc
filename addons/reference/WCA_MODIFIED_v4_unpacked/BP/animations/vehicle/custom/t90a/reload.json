@@ -1,0 +1,13 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.t90a_kord_a_reload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 5.01,
+            "timeline": {
+                "0.0": "/playsound addon.reload_bmp @a ^^^0.10 10 1",
+                  "5": [  "/event entity @s t90a_reload_finish", "/scoreboard players set @s t90a_kord_a 0", "/clear @p addon:m1151_m2hb_mag 0 1" ]
+            }
+        }
+    }
+}

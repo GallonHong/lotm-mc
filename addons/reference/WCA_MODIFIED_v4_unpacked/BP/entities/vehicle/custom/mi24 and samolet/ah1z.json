@@ -1,0 +1,180 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:ah_turret",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "ah1z:kord": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "dron:down": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "dron:up": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "addon:perekras": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "down",
+          "up"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.ka2",
+        "down": "controller.animation.dron_down_turret",
+        "up": "controller.animation.dron_up_turret"
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 260,
+        "max": 260
+      },
+      "minecraft:rideable": {
+        "seat_count": 2,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [
+              0,
+              0.8,
+              2.9
+            ]
+          },
+          {
+            "position": [
+              0,
+              0.9,
+              2
+            ]
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "vehicle",
+          "ah1z",
+          "air"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 3.5,
+        "height": 3.0
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:navigation.fly": {
+        "can_path_over_water": true,
+        "can_open_doors": false,
+        "avoid_water": false
+      },
+      "minecraft:movement.fly": {
+        "speed": 0.35
+      },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:can_fly": {},
+      "minecraft:movement": {
+        "value": 1.0
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": true
+        }
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      }
+    },
+    "events": {
+      "dron_fpv_reload": {
+        "set_property": {
+          "ah1z:kord": 1
+        }
+      },
+      "dron_fpv_down_reload": {
+        "set_property": {
+          "dron:down": 1
+        }
+      },
+      "dron_fpv_reload_finish": {
+        "set_property": {
+          "dron:up": 0
+        }
+      },
+      "perekras0": {
+        "set_property": {
+          "addon:perekras": 0
+        }
+      },
+      "perekras1": {
+        "set_property": {
+          "addon:perekras": 1
+        }
+      },
+      "fly_up": {
+        "add_mob_effect": {
+          "effect": "levitation",
+          "duration": 2,
+          "amplifier": 1,
+          "show_particles": false
+        }
+      },
+      "fly_down": {
+        "add_mob_effect": {
+          "effect": "slow_falling",
+          "duration": 2,
+          "amplifier": 1,
+          "show_particles": false
+        }
+      }
+    },
+    "component_groups": {}
+  }
+}

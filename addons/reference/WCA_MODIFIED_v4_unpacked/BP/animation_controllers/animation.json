@@ -1,0 +1,338 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.riding": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "start": "query.is_riding"
+                        },
+                        {
+                            "stop": "!query.is_riding"
+                        }
+                    ]
+                },
+                "start": {
+                    "transitions": [
+                        {
+                            "stop": "!query.is_riding"
+                        }
+                    ],
+                    "on_entry": [
+                        "/tag @s add riding"
+                    ]
+                },
+                "stop": {
+                    "transitions": [
+                        {
+                            "start": "query.is_riding"
+                        }
+                    ],
+                    "on_entry": [
+                        "/clear @s addon:tigr_m_kord_mag",
+                        "/clear @s addon:tigr_m_kord_fire",
+                        "/clear @s addon:dhk_kord_fire",
+                        "/clear @s addon:ptrk_kord_fire",
+                        "/clear @s addon:m1151_m2hb_mag52",
+                        "/clear @s addon:m1151_m2hb_fire",
+                        "/clear @s addon:m1151_ptrk_mag",
+                        "/clear @s addon:m1151_ptrk_fire",
+                        "/clear @s addon:mtlb_zy_mag",
+                        "/clear @s addon:mtlb_zy_fire",
+                        "/clear @s addon:m1151_ptrk_mag",
+                        "/clear @s addon:m1151_ptrk_fire",
+                        "/clear @s addon:mar_kord_mag",
+                        "/clear @s addon:mar_kord_fire",
+                        "/clear @s addon:kozak2_m2hb_mag",
+                        "/clear @s addon:kozak2_m2hb_fire",
+                        "/clear @s addon:cougar_m2hb_mag",
+                        "/clear @s addon:cougar_m2hb_fire",
+                        "/clear @s addon:btr80_m2hb_mag",
+                        "/clear @s addon:btr80_m2hb_fire",
+                        "/clear @s addon:btr80a_m2hb_mag",
+                        "/clear @s addon:btr80a_m2hb_fire",
+                        "/clear @s addon:fabra1",
+                        "/clear @s addon:fabrasep",
+                        "/clear @s addon:fabraykr",
+                        "/clear @s addon:fbtr80",
+                        "/clear @s addon:fbtr80a",
+                        "/execute as @p[c=1,r=5] at @s positioned ~ ~ ~ run camera @s clear",
+                        "/clear @s addon:bmp2_kord_mag2",
+                        "/clear @s addon:bmp2_kord_fire",
+                        "/clear @s addon:agss_kord_fire",
+                        "/clear @s addon:mk19_kord_fire",
+                        "/clear @s addon:a10_mk82_fire",
+                        "/clear @s addon:a10_gau_fire",
+                        "/clear @s addon:a10_aim_fire",
+                        "/clear @s addon:ah1z_kord_fire",
+                        "/clear @s addon:ah1z_gau_fire",
+                        "/clear @s addon:ah1z_vihr_fire",
+                        "/clear @s addon:bmp2m_kord_fire",
+                        "/clear @s addon:ftigr",
+                        "/clear @s addon:dron_up_fire",
+                        "/clear @s addon:dron_fpv_kord_fire",
+                        "/tp @p[tag=droner,r=5,c=1] @e[type=addon:player_droner,tag=droner_f,c=1]",
+                        "/tp @e[tag=dron,c=1] @e[type=player,tag=droner,c=1]",
+                        "/kill @e[type=addon:player_droner,tag=droner_f,c=1]",
+                        "/clear @s addon:dron_down_fire",
+                        "/clear @s addon:bm_kord_fire",
+                        "/clear @s addon:nsv_kord_fire",
+                        "/clear @s addon:spg_kord_fire",
+                        "/clear @s addon:ka_kord_fire",
+                        "/clear @s addon:ka52_kord_fire",
+                        "/clear @s addon:ka52_ltc2_fire",
+                        "/clear @s addon:ka52_vihr_fire",
+                        "/clear @s addon:ka52_2a42_fire",
+                        "/clear @s addon:bmp1_kord_fire",
+                        "/clear @s addon:bmp1_pkt_1_fire",
+                        "/clear @s addon:bmp1_ptrk_1_fire",
+                        "/clear @s addon:bmd2_kord_fire",
+                        "/clear @s addon:bmd4_kord_fire",
+                        "/clear @s addon:bmd2_pkt_fire",
+                        "/clear @s addon:bmd2_ptrk_fire",
+                        "/clear @s addon:ka_ukb_fire",
+                        "/clear @s addon:ka_shu_fire",
+                        "/clear @s addon:ka_ltc_fire",
+                        "/clear @s addon:ka_kord_fir",
+                        "/clear @s addon:bmp2m_kor_fire",
+                        "/clear @s addon:t80b_kord_fire",
+                        "/clear @s addon:t72b3_kord_fire",
+                        "/clear @s addon:t90a_kord_a_fire",
+                        "/clear @s addon:t90a_fyg_fire",
+                        "/clear @s addon:t90a_lom_fire",
+                        "/clear @s addon:t64bv_kord_a_fire",
+                        "/clear @s addon:t64bv_fyg_fire",
+                        "/clear @s addon:t64bv_lom_fire",
+                        "/clear @s addon:t64bv_kum_fire",
+                        "/clear @s addon:t64bv_tyha_a_fire",
+                        "/clear @s addon:t64bv_pkt_a_fire",
+                        "/clear @s addon:ft64bm",
+                        "/clear @s addon:ft64b1m",
+                        "/clear @s addon:t64bm_kord_a_fire",
+                        "/clear @s addon:t64b1m_kord_a_fire",
+                        "/clear @s addon:ft72av",
+                        "/clear @s addon:fgvoz",
+                        "/clear @s addon:gvoz_kord_fire",
+                        "/clear @s addon:ft72a",
+                        "/clear @s addon:ft72amt",
+                        "/clear @s addon:ft80b",
+                        "/clear @s addon:ft80bv",
+                        "/clear @s addon:ft80u",
+                        "/clear @s addon:ft80uk",
+                        "/clear @s addon:ft80bukr",
+                        "/clear @s addon:ft80bvukr",
+                        "/clear @s addon:ft80ukr",
+                        "/clear @s addon:ft84",
+                        "/clear @s addon:t72_kord_a_fire",
+                        "/clear @s addon:t72_fyg_fire",
+                        "/clear @s addon:t72_lom_fire",
+                        "/clear @s addon:t72_kum_fire",
+                        "/clear @s addon:t72_tyha_a_fire",
+                        "/clear @s addon:t72_pkt_a_fire",
+                        "/clear @s addon:abra_kord_a_fire",
+                        "/clear @s addon:abra_fyg_fire",
+                        "/clear @s addon:abra_lom_fire",
+                        "/clear @s addon:abra_kum_fire",
+                        "/clear @s addon:abra_tyha_a_fire",
+                        "/clear @s addon:abra_pkt_a_fire",
+                        "/clear @s addon:leo_lom_fire",
+                        "/clear @s addon:leo_fyg_fire",
+                        "/clear @s addon:leo_hra_fire",
+                        "/clear @s addon:leo_dum_fire",
+                        "/clear @s addon:zy_kord_fire",
+                        "/clear @s addon:leo_mg_fire",
+                        "/clear @s addon:bmp3k_kord_fire",
+                        "/clear @s addon:bmp3k_of_k_fire",
+                        "/clear @s addon:bmp3k_pkt_k_fire",
+                        "/clear @s addon:bmp3k_tyha_k_fire",
+                        "/clear @s addon:bmp3k_100mm_fire",
+                        "/clear @s addon:btr3_kord_fire",
+                        "/clear @s addon:btr4e_kord_fire",
+                        "/clear @s addon:btr4e_ptrk_fire",
+                        "/clear @s addon:btr4e_tyha_fire",
+                        "/clear @s addon:btr4e_ags_fire",
+                        "/clear @s addon:btr4e_of_fire",
+                        "/clear @s addon:btr4e_pkt_fire",
+                        "/clear @s addon:t90m_kord_m_fire",
+                        "/clear @s addon:t90a_kum_fire",
+                        "/clear @s addon:t90a_pkt_a_fire",
+                        "/clear @s addon:t90a_tyha_a_fire",
+                        "/clear @s addon:bmp2m_ags_fire",
+                        "/clear @s addon:min_kord_fire",
+                        "/clear @s addon:d30_kord_fire",
+                        "/clear @s addon:m777_kord_fire",
+                        "/clear @s addon:pion_kord_fire",
+                        "/clear @s addon:bre_kord_fire",
+                        "/clear @s addon:bre_tow_fire",
+                        "/clear @s addon:bre_m240_fire",
+                        "/clear @s addon:bre_m76_fire",
+                        "/clear @s addon:fter",
+                        "/clear @s addon:ter_kord_fire",
+                        "/clear @s addon:ter_atak_fire",
+                        "/clear @s addon:ter_of_fire",
+                        "/clear @s addon:fcv90",
+                        "/clear @s addon:cv90_kord_fire",
+                        "/clear @s addon:bmp2_pkt_fire",
+                        "/clear @s addon:bmp2m_pkt_fire",
+                        "/clear @s addon:bmp2m_tyha_fire",
+                        "/clear @s addon:bmp2_tyha_fire",
+                        "/clear @s addon:fbmp2",
+                        "/clear @s addon:fbm",
+                        "/clear @s addon:ftipa",
+                        "/clear @s addon:fbmp1",
+                        "/clear @s addon:fmar",
+                        "/clear @s addon:fter",
+                        "/clear @s addon:fbtr3",
+                        "/clear @s addon:fbmd2",
+                        "/clear @s addon:ft90m",
+                        "/clear @s addon:fbmp3k",
+                        "/clear @s addon:fbmd4",
+                        "/clear @s addon:fbtr4e",
+                        "/clear @s addon:fleo",
+                        "/clear @s addon:fbmp2m",
+                        "/clear @s addon:fbtr3",
+                        "/clear @s addon:fmtlbz",
+                        "/clear @s addon:ft90a",
+                        "/clear @s addon:fabra",
+                        "/clear @s addon:ft72",
+                        "/clear @s addon:ft64bv",
+                        "/clear @s addon:fbre",
+                        "/clear @s addon:fmi8",
+                        "/clear @s addon:fka",
+                        "/clear @s addon:fuh60",
+                        "/clear @s addon:fcv90",
+                        "/clear @s addon:fbm",
+                        "/clear @s addon:fham",
+                        "/clear @s addon:ham_kord_fire",
+                        "/clear @s addon:ms_kord_fire",
+                        "/clear @s addon:kas_kord_fire",
+                        "/clear @s addon:ft90a",
+                        "/clear @s addon:ft72b3",
+                        "/clear @s addon:fka52",
+                        "/tag @s remove tanker",
+                        "/execute as @s[type=player] at @s positioned ~ ~ ~ run title @s title hud.ka52s clear",
+                        "/effect @s[type=player,r=2] resistance 0 0 true",
+                        "/effect @s[type=player,r=2] regeneration 0 0 true",
+                        "/effect @s[type=player,r=2] invisibility 0 0 true",
+                        "/effect @s[type=player,r=2] health_boost 0 0 true",
+                        "/execute as @s[type=player] at @s positioned ~ ~ ~ run title @s title hud.bmp2s clear",
+                        "/execute as @s[type=player] at @s positioned ~ ~ ~ run title @s title hud.bmp2t clear",
+                        "/tag @s remove riding",
+                        "/clear @s addon:dot_kord_fire",
+                        "/clear @s addon:dot_pkt_d_fire",
+                        "/tag @e[type=addon:x101,tag=polet] remove polet",
+                        "/clear @s addon:ah_kord_fire",
+                        "/clear @s addon:ah_aimh_fire",
+                        "/clear @s addon:ah_agm_fire",
+                        "/clear @s addon:su_kord_fire",
+                        "/clear @s addon:su_gh_fire",
+                        "/clear @s addon:su_ltcs_fire",
+                        "/clear @s addon:su_fabm_fire",
+                        "/clear @s addon:su_r60_fire",
+                        "/clear @s addon:a10_kord_fire",
+                        "/clear @s addon:a10_ltc10_fire",
+                        "/clear @s addon:stre_kord_fire",
+                        "/clear @s addon:su34_kord_fire",
+                        "/clear @s addon:su34_fabm3000_fire",
+                        "/clear @s addon:su34_kab_fire",
+                        "/clear @s addon:su34_r60m_fire",
+                        "/clear @s addon:su34_x38mt_fire",
+                        "/clear @s addon:f16_kord_fire",
+                        "/clear @s addon:f16_ukb_fire",
+                        "/clear @s addon:f16_aim_fire",
+                        "/clear @s addon:f16_napalm_fire",
+                        "/clear @s addon:f16_agm_fire",
+                        "/clear @s addon:fah",
+                        "/clear @s addon:fsu34",
+                        "/clear @s addon:su24_ukb_fire",
+                        "/clear @s addon:su24_fabm_fire",
+                        "/clear @s addon:ff16",
+                        "/clear @s addon:fabr",
+                        "/clear @s addon:fstre",
+                        "/clear @s addon:fsu",
+                        "/clear @s addon:fa10",
+                        "/tag @s remove pil",
+                        "/inputpermission set @s move_left enabled",
+                        "/inputpermission set @s move_right enabled"
+                    ]
+                }
+            }
+        },
+        "controller.animation.crawl": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "crawl": "query.is_sneaking && query.head_x_rotation(0) >= 80 && query.is_riding == 0.0 && !query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+                        }
+                    ],
+                    "on_entry": [
+                        "/tag @e[type=coptaine:crawler,c=1,r=1] add kill",
+                        "@s off"
+                    ]
+                },
+                "crawl": {
+                    "on_entry": [
+                        "/summon coptaine:crawler"
+                    ],
+                    "transitions": [
+                        {
+                            "start-crawl": "query.is_riding"
+                        },
+                        {
+                            "default": "query.head_x_rotation(0) < 80"
+                        }
+                    ]
+                },
+                "start-crawl": {
+                    "on_entry": [
+                        "/execute if entity @e[type=coptaine:crawler,r=1] run event entity @s on"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!query.is_riding"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.crawl2": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "crawl": "query.equipped_item_any_tag('slot.weapon.mainhand','reload') || query.equipped_item_any_tag('slot.weapon.mainhand','pkm') || query.equipped_item_any_tag('slot.weapon.mainhand','pkp') || query.equipped_item_any_tag('slot.weapon.mainhand','pkp_zenit') || query.equipped_item_any_tag('slot.weapon.mainhand','svd') || query.equipped_item_any_tag('slot.weapon.mainhand','svds') || query.equipped_item_any_tag('slot.weapon.mainhand','fnmag') || query.equipped_item_any_tag('slot.weapon.mainhand','m21') || query.equipped_item_any_tag('slot.weapon.mainhand','m110')"
+                        },
+                        {
+                            "crawl2": "q.is_using_item && query.is_item_name_any('slot.weapon.mainhand',0,'addon:b8') || query.is_item_name_any('slot.weapon.mainhand',0,'addon:m22')"
+                        }
+                    ]
+                },
+                "crawl": {
+                    "on_entry": [
+                        "/effect @e[type=coptaine:crawler,r=1] slowness 1 225 true"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!query.equipped_item_any_tag('slot.weapon.mainhand','reload') || !query.equipped_item_any_tag('slot.weapon.mainhand','pkm') || !query.equipped_item_any_tag('slot.weapon.mainhand','pkp') || !query.equipped_item_any_tag('slot.weapon.mainhand','pkp_zenit') || !query.equipped_item_any_tag('slot.weapon.mainhand','svd') || !query.equipped_item_any_tag('slot.weapon.mainhand','svds') || !query.equipped_item_any_tag('slot.weapon.mainhand','fnmag') || !query.equipped_item_any_tag('slot.weapon.mainhand','m21') || !query.equipped_item_any_tag('slot.weapon.mainhand','m110')"
+                        }
+                    ]
+                },
+                "crawl2": {
+                    "on_entry": [
+                        "/effect @e[type=coptaine:crawler,r=1] slowness 1 225 true"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.is_using_item"
+                        },
+                        {
+                            "default": "!query.is_item_name_any('slot.weapon.mainhand',0,'addon:b8') && !query.is_item_name_any('slot.weapon.mainhand',0,'addon:m22')"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

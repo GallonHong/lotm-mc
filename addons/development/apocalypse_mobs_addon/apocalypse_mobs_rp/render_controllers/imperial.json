@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.apoc.imperial": {
+      "arrays": {
+        "geometries": {
+          "Array.body": [
+            "Geometry.male",
+            "Geometry.male",
+            "Geometry.abby",
+            "Geometry.male",
+            "Geometry.female",
+            "Geometry.male",
+            "Geometry.female",
+            "Geometry.male",
+            "Geometry.female",
+            "Geometry.razor",
+            "Geometry.vagner",
+            "Geometry.male",
+            "Geometry.wade"
+          ]
+        },
+        "textures": {
+          "Array.skin": [
+            "Texture.faction_soldier",
+            "Texture.guard",
+            "Texture.abby",
+            "Texture.crossly",
+            "Texture.ellie",
+            "Texture.joel",
+            "Texture.love",
+            "Texture.pug",
+            "Texture.urban",
+            "Texture.razor",
+            "Texture.vagner",
+            "Texture.vydra",
+            "Texture.wade"
+          ]
+        }
+      },
+      "geometry": "Array.body[q.property('apoc:skin')]",
+      "textures": [
+        "Array.skin[q.property('apoc:skin')]"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ]
+    }
+  }
+}

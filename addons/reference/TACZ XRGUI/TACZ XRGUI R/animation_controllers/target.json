@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.target": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "down": "q.mark_variant == 1"
+            },
+            {
+              "up": "q.mark_variant == 2"
+            }
+          ]
+        },
+        "down": {
+          "animations": [
+              "down"
+          ],
+          "transitions": [
+            {
+              "up": "q.mark_variant == 2"
+            }
+          ]
+        },
+        "up": {
+          "animations": [
+              "up"
+          ],
+          "transitions": [
+            {
+              "idle": "q.mark_variant != 2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

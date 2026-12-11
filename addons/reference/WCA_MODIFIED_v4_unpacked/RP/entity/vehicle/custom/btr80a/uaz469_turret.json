@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:btr80a_turret",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/btr80a_turret",
+        "camo": "textures/entity/vehicle/btr80a_turret",
+        "m2hb": "textures/entity/vehicle/btr80a_m2"
+      },
+      "animations": {
+        "uaz469": "controller.animation.btr80a_m2hb_turret",
+        "reload": "animation.btr80a_m2hb_reload"
+      },
+      "scripts": {
+        "animate": [
+        "uaz469"
+        ]
+      },
+      "geometry": {
+        "default": "geometry.btr80a_turret",
+        "m2hb": "geometry.btr80a_m2"
+      },
+      "render_controllers": [
+        "controller.render.m1151",
+        "controller.render.m2hb"
+      ],
+			"sound_effects": {
+				"m2hbvihod": "addon.kordvihod",
+				"m2hbvhod": "addon.kordvhod",
+				"m2hbzatvor": "addon.kordzatvor",
+				"m2hblenta": "addon.kordlenta",
+				"m2hbopen": "addon.kordopen",
+				"m2hbclose": "addon.kordclose"
+      }
+    }
+  }
+}

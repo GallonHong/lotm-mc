@@ -1,0 +1,97 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.m249": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo = query.is_item_name_any('slot.inventory', 0, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 1, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 2, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 3, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 4, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 5, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 6, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 7, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 8, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 9, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 10, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 11, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 12, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 13, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 14, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 15, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 16, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 17, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 18, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 19, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 20, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 21, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 22, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 23, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 24, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 25, 'addon:m249_mag') || query.is_item_name_any('slot.inventory', 26, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 0, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 1, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 2, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 3, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 4, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 5, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 6, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 7, 'addon:m249_mag') || query.is_item_name_any('slot.hotbar', 8, 'addon:m249_mag');",
+                        "variable.ammo2 = query.is_item_name_any('slot.hotbar', 0, 'addon:m249') || query.is_item_name_any('slot.hotbar', 1, 'addon:m249') || query.is_item_name_any('slot.hotbar', 2, 'addon:m249') || query.is_item_name_any('slot.hotbar', 3, 'addon:m249') || query.is_item_name_any('slot.hotbar', 4, 'addon:m249') || query.is_item_name_any('slot.hotbar', 5, 'addon:m249') || query.is_item_name_any('slot.hotbar', 6, 'addon:m249') || query.is_item_name_any('slot.hotbar', 7, 'addon:m249') || query.is_item_name_any('slot.hotbar', 8, 'addon:m249');"
+                    ],
+                    "transitions": [
+                        {
+                            "shoot": "q.property('addon:gun') == 0 && query.equipped_item_any_tag('slot.weapon.mainhand','m249') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "unfire": "query.equipped_item_any_tag('slot.weapon.mainhand','m249') && !q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "reload": "q.property('addon:gun') == 1 && query.equipped_item_any_tag('slot.weapon.mainhand','m249') && q.is_using_item && query.all_animations_finished && v.ammo"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:m249_mag') && q.scoreboard('m249') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2"
+                        }
+                    ]
+                },
+                "shoot": {
+                    "animations": [
+                        "m249fire"
+                    ],
+                    "transitions": [
+                        {
+                            "unfire": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unfire": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+                        "@s unfire"
+                    ]
+                },
+                "reload2": {
+                    "animations": [
+                        "m249reload2"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "reload": {
+                    "animations": [
+                        "m249reload"
+                    ],
+                    "transitions": [
+                        {
+                            "unreload": "q.property('addon:gun') != 2 && !query.equipped_item_any_tag('slot.weapon.mainhand','m249')"
+                        },
+                        {
+                            "unreload": "!query.equipped_item_any_tag('slot.weapon.mainhand','m249')"
+                        },
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unreload": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "@s gun:empty"
+                    ]
+                },
+                "hold_empty": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar §cEmpty"
+                    ]
+                }
+            }
+        }
+    }
+}

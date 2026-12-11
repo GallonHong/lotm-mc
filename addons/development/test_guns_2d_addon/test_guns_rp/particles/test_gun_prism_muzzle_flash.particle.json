@@ -1,0 +1,58 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:prism_muzzle_flash",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/tg3d_prism_muzzle"
+      }
+    },
+    "components": {
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": true
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.045
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(-40, 40)"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.105 - 1.0 * variable.particle_age",
+          "0.105 - 1.0 * variable.particle_age"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 24,
+          "texture_height": 24,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            24,
+            24
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          "math.clamp(1 - variable.particle_age / variable.particle_lifetime, 0, 1)"
+        ]
+      }
+    }
+  }
+}

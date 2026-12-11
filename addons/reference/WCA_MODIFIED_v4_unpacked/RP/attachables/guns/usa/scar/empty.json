@@ -1,0 +1,32 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:scar_empty",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/nato/scar"
+      },
+      "geometry": {
+        "default":  "geometry.scar"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.scar = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"scar_controller": "c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "scar_controller": "controller.animation.scar",
+        "scar_reload": "animation.scar_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_vdv1",
+        "npc_name": "ДШРГ МОСКАЛЬ (ВДВ)",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Специалист ПВО",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_6sh117_vkpo_1",
+              "give @p ru:f_vkpo_emr_dhrg",
+              "give @p ru:b_gamma",
+              "give @p ru:h_6b47_vkpo_geor_black",
+              "give @p addon:ak12",
+              "give @p addon:ugla 3",
+              "give @p addon:ak74_mag 7",
+              "give @p[tag=vdv] addon: 10",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_2"
+            ]
+          },
+          {
+            "name": "Водитель",
+            "commands": [
+              "clear @p",
+              "give @p ru:v_6sh117_vkpo_1",
+              "give @p ru:f_vkpo_emr_dhrg",
+              "give @p ru:b_ranec_vkpo",
+              "give @p ru:h_6b47_vkpo_geor_black",
+              "give @p addon:ak12",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

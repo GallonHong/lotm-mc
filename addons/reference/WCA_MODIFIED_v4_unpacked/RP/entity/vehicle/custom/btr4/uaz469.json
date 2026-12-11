@@ -1,0 +1,60 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:btr4e",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/btr4",
+        "dz0": "textures/entity/vehicle/dz0_bmp2m",
+        "dz": "textures/entity/vehicle/dz_btr4",
+        "death": "textures/entity/vehicle/btr4dead"
+      },
+      "geometry": {
+        "default": "geometry.btr4v228",
+        "dz": "geometry.dz_btr4",
+        "death": "geometry.btr4dead"
+      },
+      "animations": {
+         "move": "animation.bmp2_move",
+         "rul": "animation.btr_rul",
+         "engine": "animation.uaz469_engine",
+         "engine_on": "animation.uaz469_engine_on",
+        "uaz469": "controller.animation.uaz469",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "uaz469",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.car": "q.mark_variant != 2" },
+        { "controller.render.dz": "q.mark_variant != 2" },
+        { "controller.render.car_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.bmp2_eng",
+				"engine_on": "addon.bmp2_on"
+      },
+      "particle_effects": {
+        "gazi_100mm2": "addon:gazi_100mm2",
+        "dviglo_dim": "addon:dviglo_dim",
+        "crash": "ww2:crash",
+        "crash2": "ww2:crash2",
+        "crash3": "ww2:crash3",
+        "tank": "tank:on_fire",
+        "iskri": "addon:iskri_dviglo"
+      },
+      "spawn_egg": {
+         "texture": "btr4",
+        "texture_index": 0
+      }
+    }
+  }
+}

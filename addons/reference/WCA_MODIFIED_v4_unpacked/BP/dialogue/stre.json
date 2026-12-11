@@ -1,0 +1,29 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "stre_start",
+            "npc_name": "STRELA-10",
+            "text": "Гойда, брат!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:stre,r=5,c=1]",
+                     "/tag @s add mehvod",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:stre_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=5]"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

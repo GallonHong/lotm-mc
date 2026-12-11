@@ -3,38 +3,63 @@
   "animations": {
     "animation.player.gun_hold_tpp": {
       "loop": true,
+      "override_previous_animation": true,
       "bones": {
         "rightArm": {
+          "relative_to": {
+            "rotation": "entity"
+          },
           "rotation": [
-            "-85.0 - query.target_x_rotation - 3 * variable.tg3d_hand_aim",
-            "-query.target_y_rotation * 0.1",
-            0.0
-          ]
-        },
-        "leftArm": {
-          "rotation": [
-            "(variable.tg3d_free_offhand ? (-80.0 - query.target_x_rotation) : 0) - (variable.tg3d_free_offhand ? 3 * variable.tg3d_hand_aim : 0)",
-            "variable.tg3d_free_offhand ? (35.0) : 0",
-            "variable.tg3d_free_offhand ? (10.0) : 0"
+            "q.target_x_rotation - 85",
+            "q.target_y_rotation",
+            0
+          ],
+          "position": [
+            "0.75 * v.tg3d_tp_aim",
+            "1.25 * v.tg3d_tp_aim",
+            "-0.5 * v.tg3d_tp_aim"
           ]
         }
       }
     },
     "animation.player.pistol_hold_tpp": {
       "loop": true,
+      "override_previous_animation": true,
       "bones": {
         "rightArm": {
+          "relative_to": {
+            "rotation": "entity"
+          },
           "rotation": [
-            "-85.0 - query.target_x_rotation - 3 * variable.tg3d_hand_aim",
-            0.0,
-            0.0
+            "q.target_x_rotation - 85",
+            "q.target_y_rotation",
+            0
+          ],
+          "position": [
+            "0.75 * v.tg3d_tp_aim",
+            "1.25 * v.tg3d_tp_aim",
+            "-0.5 * v.tg3d_tp_aim"
           ]
-        },
+        }
+      }
+    },
+    "animation.player.gun_support_tpp": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
         "leftArm": {
+          "relative_to": {
+            "rotation": "entity"
+          },
           "rotation": [
-            "(variable.tg3d_free_offhand ? (-82.0 - query.target_x_rotation) : 0) - (variable.tg3d_free_offhand ? 3 * variable.tg3d_hand_aim : 0)",
-            "variable.tg3d_free_offhand ? (24.0) : 0",
-            "variable.tg3d_free_offhand ? (5.0) : 0"
+            "q.target_x_rotation - (v.is_holding_pistol || v.is_holding_liegui ? 82 : 80) + 10 * v.tg3d_tp_reload",
+            "q.target_y_rotation + (v.is_holding_pistol ? 24 : (v.is_holding_liegui ? 31 : 35))",
+            "v.is_holding_pistol ? 5 : 8"
+          ],
+          "position": [
+            "-0.75 * v.tg3d_tp_aim",
+            "1.25 * v.tg3d_tp_aim",
+            "-0.5 * v.tg3d_tp_aim"
           ]
         }
       }

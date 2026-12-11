@@ -1,0 +1,56 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_vubor111_vubor_2",
+        "npc_name": "Russia ",
+        "text": "выбери фракцию:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "§l§4 Mobik",
+            "commands": [
+              "dialogue open @p[r=4] @p[r=4] pa_mobikrussia_mobikrf",
+              "tag @p[r=4] add rf",
+              "tag @p[r=4] remove ykr"
+            ]
+          },
+          {
+            "name": "§l§4 Батальон Спарта",
+            "commands": [
+              "dialogue open @p[r=4,tag=c] @p[r=4,tag=c] sparta_scene",
+              "tag @p[r=4] add rf",
+              "tag @p[r=4] remove ykr"
+            ]
+          },
+          {
+            "name": "§l§4 СОБР алмаз",
+            "commands": [
+              "dialogue open @p[r=4,tag=a] @p[r=4,tag=a] sobr_scene",
+              "tag @p[r=4] add rf",
+              "tag @p[r=4] remove ykr"
+            ]
+          },
+          {
+            "name": "§l§4 ДРГ",
+            "commands": [
+              "dialogue open @p[r=4,tag=d] @p[r=4,tag=d] s_scene",
+              "tag @p[r=4] add rf",
+              "tag @p[r=4] remove ykr"
+            ]
+          },
+          {
+            "name": "§l§4 ДШРГ МОСКАЛЬ(ВДВ)",
+            "commands": [
+              "dialogue open @p[r=4,tag=vdv] @p[r=4,tag=vdv] pa_vdv_vdv_1",
+              "tag @p[r=4] add rf",
+              "tag @p[r=4] remove ykr"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

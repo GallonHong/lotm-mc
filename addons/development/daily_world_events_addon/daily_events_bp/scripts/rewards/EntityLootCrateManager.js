@@ -5,7 +5,6 @@ import { DailyQuestManager } from "../daily/DailyQuestManager.js";
 import { HopePostManager } from "../events/HopePostManager.js";
 import { IntegrationBridge } from "../integration/IntegrationBridge.js";
 import { RewardManager } from "./RewardManager.js";
-import { DUNGEON_EPIC_BLUEPRINTS } from "./rewards.js";
 import { ENTITY_LOOT_CRATE_POOLS } from "./lootCratePools.js";
 
 const ENTITY_TIER_BY_ID = Object.freeze({
@@ -109,7 +108,8 @@ export class EntityLootCrateManager {
   const countRule = chooseWeighted(pool.rollCounts);
   const itemLimit = Math.max(1, Math.floor(Number(pool.maxItems) || 1));
   const rolledCount = Math.min(itemLimit, Math.max(1, Math.floor(Number(countRule?.count) || 1)));
-  const epic = Number(pool.bonusEpicBlueprintChance || 0) > 0 && Math.random() < Number(pool.bonusEpicBlueprintChance);
+  const epicBlueprints = pool.epicBlueprints;
+  const epic = epicBlueprints?.length > 0 && Math.random() < pool.bonusEpicBlueprintChance;
   const regularSlots = Math.max(0, rolledCount - (epic ? 1 : 0));
   const items = [];
   for (let index = 0; index < regularSlots; index++) {
@@ -120,8 +120,8 @@ export class EntityLootCrateManager {
    if (existing) existing.amount = Math.min(64, existing.amount + amount);
    else items.push({ id: entry.id, amount, ...(entry.name ? { name: entry.name } : {}) });
   }
-  if (epic && DUNGEON_EPIC_BLUEPRINTS.length) {
-   items.push({ ...DUNGEON_EPIC_BLUEPRINTS[Math.floor(Math.random() * DUNGEON_EPIC_BLUEPRINTS.length)] });
+  if (epic) {
+   items.push({ ...epicBlueprints[Math.floor(Math.random() * epicBlueprints.length)] });
   }
   return { id: `entity_loot_crate_${tier}`, coins: rollCoins(pool.coins), items: items.slice(0, itemLimit), epic };
  }

@@ -1,0 +1,13 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.kur_kord_reload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 6.01,
+            "timeline": {
+                "0.0": "/playsound addon.reload_bmp @a ^^^0.10 10 1",
+                  "6": [  "/event entity @s kur_reload_finish", "/scoreboard players set @s kur_kord 0", "/clear @p addon:kur_kord_mag 0 1" ]
+            }
+        }
+    }
+}

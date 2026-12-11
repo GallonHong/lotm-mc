@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:a10",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/a10",
+		 "gdr": "textures/entity/su25_gdr"
+      },
+      "geometry": {
+        "default": "geometry.a10"
+      },
+      "animations": {
+         "move": "animation.su25.move",
+        "look_at_target": "animation.common.look_at_target_su"
+      },
+      "scripts": {
+		  "animate": [
+       "su25_controller",
+          {"move": "q.has_rider"},
+          "look_at_target",
+          "su25_on_ground_controller",
+          "su25_retract_gear_controller"
+		  ]
+      },
+      "render_controllers": [
+        "controller.render.car"
+      ],
+      "spawn_egg": {
+         "texture": "spawn_su25",
+        "texture_index": 0
+      },
+      "particle_effects": {
+        "rpg7gazi": "addon:rpg7gazi",
+        "flash": "addon:ptyr_flash",
+        "iskr2": "addon:iskr2",
+        "big_explosionvspuh2": "addon:big_explosionvspuh2",
+        "gaz30": "addon:gaz30",
+        "tank": "tank:on_fire",
+        "iskri": "addon:iskri_dviglo"
+      },
+	  "sound_effects": {
+      "samolet": "addon.samolet"
+      },
+      "spawn_egg": {
+         "texture": "a10",
+        "texture_index": 0
+	  }
+    }
+  }
+}

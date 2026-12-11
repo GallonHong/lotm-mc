@@ -1,0 +1,120 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:bmp2m_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "bmp2m:kord": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bmp2m:tyham": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bmp2m:ags": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bmp2m:kor": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bmp2m:pktm": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "tyham",
+          "ags",
+          "kor",
+          "pktm"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.bmp2m_turret",
+        "tyham": "controller.animation.bmp2m_tyha_turret",
+        "bmp2m_tyha_reload": "animation.bmp2m_tyha_reload",
+        "pktm": "controller.animation.bmp2m_pkt_turret",
+        "ags": "controller.animation.bmp2m_ags_turret",
+        "kor": "controller.animation.bmp2m_kor_turret",
+        "bmp2m_kor_reload": "animation.bmp2m_kor_reload",
+        "bmp2m_kord_reload": "animation.bmp2m_kord_reload",
+        "bmp2m_ags_reload": "animation.bmp2m_ags_reload",
+        "bmp2m_pkt_reload": "animation.bmp2m_pkt_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, -0.4, -0.2]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","bmp2m" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "bmp2m_reload": {"set_property":  {"bmp2m:kord": 1}},
+      "bmp2m_pkt_reload": {"set_property":  {"bmp2m:pktm": 1}},
+      "bmp2m_pkt_reload_finish": {"set_property":  {"bmp2m:pktm": 0}},
+      "bmp2m_ags_reload": {"set_property":  {"bmp2m:ags": 1}},
+      "bmp2m_ags_reload_finish": {"set_property":  {"bmp2m:ags": 0}},
+      "bmp2m_kor_reload": {"set_property":  {"bmp2m:kor": 1}},
+      "bmp2m_kor_reload_finish": {"set_property":  {"bmp2m:kor": 0}},
+      "bmp2m_tyha_reload": {"set_property":  {"bmp2m:tyham": 1}},
+      "bmp2m_tyha_reload_finish": {"set_property":  {"bmp2m:tyham": 0}},
+      "bmp2m_reload_finish": {"set_property":  {"bmp2m:kord": 0}}
+    }
+  }
+}

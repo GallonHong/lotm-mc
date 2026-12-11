@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.min_kord_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 2.5,
+            "timeline": {
+                  "0.0": ["/function svet", "/camerashake add @s 0.1 0.1 rotational", "@s mina_bullet", "/particle addon:30mmflash ^-0.7 ^1.6 ^0.7", "/particle addon:30mmflash2 ^-0.7 ^1.6 ^0.7", "/particle mw:big_explosionvspuh2 ^-0.7 ^1.6 ^0.7", "/particle addon:gaz30_d ^-0.7 ^1.6 ^0.7", "/particle addon:gaz30m ~-0.7 ~ ~", "/particle addon:iskr2 ^-0.7 ^1.6 ^0.7", "/playsound addon.min_fire @a ^^^0.10 200 1", "/function min_kord"]
+            }
+        }
+    }
+}

@@ -1,0 +1,38 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:rpg26_empty",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/rpg26"
+      },
+      "geometry": {
+        "default":  "geometry.rpg26"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.rpg26 = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"rpg26_controller": "c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "rpg26": "animation.rpg26_empty",
+        "rpg26_sprint": "animation.rpg26_empty",
+        "rpg26_sprint_third": "animation.rpg26_empty",
+        "rpg26_third": "animation.rpg26_empty",
+        "rpg26_aim_third": "animation.rpg26_empty",
+        "rpg26_controller": "controller.animation.rpg26",
+        "rpg26_reload": "animation.rpg26_reload_item",
+        "rpg26_aim": "animation.rpg26_aim_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

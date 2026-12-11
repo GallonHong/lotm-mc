@@ -1,0 +1,33 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "spinning_module:entity": {
+      "+defines": [
+        "USE_UV_ANIM",
+        "ALPHA_TEST"
+      ],
+      "+states": [ "DisableAlphaWrite" ],
+      "+samplerStates": [
+        {
+          "samplerIndex": 0,
+          "textureWrap": "Clamp"
+        },
+        {
+          "samplerIndex": 1,
+          "textureWrap": "Clamp"
+        },
+        {
+          "samplerIndex": 2,
+          "textureWrap": "Clamp"
+        }
+      ]
+    },
+        "flash:entity":{
+            "+defines":[
+                "USE_UV_ANIM",
+        "ALPHA_TEST",
+        "USE_EMISSIVE"
+            ]
+        }
+  }
+}

@@ -1,0 +1,41 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.particle_b": {
+            "initial_state": "default",
+            "states": {
+            "default": {
+            "transitions": [
+                       {
+            "particle": " q.is_on_ground"
+                        }
+                    ]
+                },
+            "particle": {
+                  "transitions": [
+                    {
+                      "kill": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/particle minecraft:basic_smoke_particle",
+                    "/particle addon:hit_dim",
+                    "/particle addon:gram",
+                    "/particle addon:gazb ~ ~ ~",
+                    "/playsound addon.hit @a[r=10] ^^^0.10 100 1"
+                  ]
+                },
+                "kill": {
+                      "transitions": [
+                        {
+                          "default": "2.0"
+                        }
+                      ],
+                      "on_entry": [
+                        "/kill @s"
+                      ]
+                    }
+            }
+        }
+    }
+}

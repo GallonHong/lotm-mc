@@ -365,6 +365,9 @@ export class LotmManager {
       extraHUD = ` §8| 姿态: ${stanceMap[stance] || "§f均衡"}`;
     }
 
+    // 技能条显隐标记：缓存为动态属性，供 Utils.actionbar 附加到每次行动栏写入
+    Utils.setProp(player, "lotm:hud_marker", this.hudMarker(player));
+
     Utils.actionbar(
       player,
       `§d灵性: §f${sp}§7/§e${maxSP} §8| §b${profile.name} · §6${seqName} §8| §a消化: ${digestion}%${extraHUD}`
@@ -380,21 +383,77 @@ export class LotmManager {
     return AbilityRouter.routeItemUse(player, item, this);
   }
 
-  static handleEmptyHandUse(player) {
+  static handleEmptyHandUse(player, sneakOverride = null) {
     const sequence = this.getSequence(player);
     const pathway = this.getPathway(player);
+    // sneakOverride: null = 按玩家实际潜行状态；true/false = 由技能条按钮指定
+    const sneaking = sneakOverride === null ? player.isSneaking : sneakOverride;
     if (sequence === 8 || sequence === 9) {
-      return PathwayLowSequence.use(player, pathway, sequence, player.isSneaking, this);
+      return PathwayLowSequence.use(player, pathway, sequence, sneaking, this);
     }
     if (sequence !== 7) return false;
     switch (pathway) {
-      case "seer": player.isSneaking ? PathwaySeer.performFlameJump(player, this) : PathwaySeer.fireAirBullet(player, this); return true;
-      case "hunter": player.isSneaking ? PathwayHunter.triggerFlameArmor(player, this) : PathwayHunter.fireFlameSpear(player, this); return true;
-      case "sun": player.isSneaking ? PathwaySun.triggerSunHalo(player, this) : PathwaySun.castHolyLight(player, this); return true;
-      case "moon": player.isSneaking ? PathwayMoon.triggerDarkWings(player, this) : PathwayMoon.corrosiveClaws(player, this); return true;
-      case "assassin": player.isSneaking ? PathwayAssassin.performMirrorSubstitute(player, this) : PathwayAssassin.castBlackFlame(player, this); return true;
+      case "seer": sneaking ? PathwaySeer.performFlameJump(player, this) : PathwaySeer.fireAirBullet(player, this); return true;
+      case "hunter": sneaking ? PathwayHunter.triggerFlameArmor(player, this) : PathwayHunter.fireFlameSpear(player, this); return true;
+      case "sun": sneaking ? PathwaySun.triggerSunHalo(player, this) : PathwaySun.castHolyLight(player, this); return true;
+      case "moon": sneaking ? PathwayMoon.triggerDarkWings(player, this) : PathwayMoon.corrosiveClaws(player, this); return true;
+      case "assassin": sneaking ? PathwayAssassin.performMirrorSubstitute(player, this) : PathwayAssassin.castBlackFlame(player, this); return true;
       default: return false;
     }
+  }
+
+  // ==========================================
+  // 移动端技能条（HUD 按钮施法）
+  // ==========================================
+
+  /**
+   * 技能条显隐标记：追加在行动栏文本尾部的隐形格式码（尾部代码不着色任何文字）。
+   *   §r§a§a   = 主技能可用
+   *   §r§a§a§9 = 主、副技能均可用
+   *   ""       = 无技能（普通人 / 战士·航海家序列7 只有工具菜单），不显示按钮
+   * 规则：菜单不算技能——按钮数量严格等于当前可施放技能数：
+   *   序列9：主技能全部途径；副技能仅猎手/战士/太阳/航海家（其余晋升8解锁）
+   *   序列8：主 + 副
+   *   序列7：占卜/猎手/太阳/月亮/刺客 主 + 副；战士/航海家 无
+   */
+  static hudMarker(player) {
+    const pathway = this.getPathway(player);
+    const sequence = this.getSequence(player);
+    if (pathway === "none" || sequence < 7 || sequence > 9) return "";
+    const batchA = ["hunter", "warrior", "sun", "tyrant"];
+    if (sequence === 7) {
+      if (batchA.includes(pathway)) return "";
+      return "§r§a§a§9";
+    }
+    if (sequence === 9) return batchA.includes(pathway) ? "§r§a§a§9" : "§r§a§a";
+    return "§r§a§a§9";
+  }
+
+  /**
+   * 技能条施法：slot 1 = 主技能（等价空手普通右键），slot 2 = 副技能（潜行右键）。
+   * 复用 handleEmptyHandUse 的完整路由，冷却、灵性、目标检查全部生效。
+   */
+  static castHudSkill(player, slot) {
+    if (!Utils.isValid(player)) return;
+    const sneaking = slot === 2;
+    const pathway = this.getPathway(player);
+    const sequence = this.getSequence(player);
+    if (pathway === "none" || sequence < 7 || sequence > 9) {
+      Utils.actionbar(player, "§7服用魔药觉醒非凡能力后，才能通过按钮施法。");
+      return;
+    }
+    if (sequence === 7 && pathway === "warrior") {
+      this.openWarriorStanceMenu(player);
+      return;
+    }
+    if (sequence === 7 && pathway === "tyrant") {
+      Utils.actionbar(player, PathwayTyrant.isWet(player)
+        ? "§b[水域共鸣] 当前处于水中，航海家回灵提高25%，水之长矛消耗降低。"
+        : "§7[水域共鸣] 当前处于干燥环境，进入水中可提高回灵并降低水之长矛消耗。");
+      return;
+    }
+    const ok = this.handleEmptyHandUse(player, sneaking);
+    if (!ok) Utils.actionbar(player, "§7当前能力不可用（冷却中或灵性不足）。");
   }
 
   // ==========================================
@@ -447,7 +506,8 @@ export class LotmManager {
     }
 
     Utils.showForm(player, form, (res) => {
-      switch (res.selection) {
+      const selection = res?.selection;
+      switch (selection) {
         case 0:
           this.openAbilityGuideMenu(player);
           break;

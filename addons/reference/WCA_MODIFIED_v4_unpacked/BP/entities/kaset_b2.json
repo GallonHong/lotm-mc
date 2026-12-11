@@ -1,0 +1,108 @@
+{
+    "format_version": "1.17.10",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "addon:kaset_b",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "runtime_identifier": "minecraft:snowball"
+        },
+        "component_groups": {
+        "minecraft:exploding": {
+            "minecraft:explode": {
+                "fuseLength": 0,
+                "fuseLit": true,
+                "power": 1,
+                "fire_affected_by_griefing": true,
+                "destroy_affected_by_griefing": true,
+                "breaks_blocks": true
+            }
+        }
+        },
+        "components": {
+			"minecraft:tick_world": {
+				"distance_to_players": 2500,
+				"never_despawn": false,
+				"radius": 1
+			},
+            "minecraft:timer": {
+                "time": [
+                    25,
+                    25
+                ],
+                "looping": false,
+                "time_down_event": {
+                    "event": "minecraft:explode",
+                    "target": "self"
+                }
+            },
+            "minecraft:collision_box": {
+                "width": 0.25,
+                "height": 0.25
+            },
+            "minecraft:scale": {
+                "value": 0.8
+            },
+            "minecraft:projectile": {
+                "onHit": {
+                    "impact_damage": {
+                        "damage": 1000,
+                        "knockback": true,
+                        "semi_random_diff_damage": false
+                    },
+                    "stick_in_ground": {
+                        "shake_time": 2
+                    },
+                    "definition_event": {
+                        "affectProjectile": true,
+                        "eventTrigger": {
+                            "event": "minecraft:explode",
+                            "target": "self"
+                        }
+                    }
+                },
+                "power": 3,
+                "gravity": 3,
+                "inertia": 2,
+                "uncertaintyBase": 90,
+                "angleoffset": 0
+            },
+            "minecraft:physics": {}
+        },
+        "events": {
+            "minecraft:explode": {
+                "queue_command": {
+                    "command": [
+                  "damage @e[r=5] 1000 entity_explosion entity @s",
+                  "damage @e[r=7,tag=!riding] 100 entity_explosion entity @s",
+                  "damage @e[r=10,tag=!riding] 15 entity_explosion entity @s",
+                  "particle addon:babah_vog ~0.5 ~0.5 ~",
+                  "particle addon:babah_vog ~-0.5 ~0.5 ~",
+                  "particle addon:babah_vog ~ ~0.5 ~0.5",
+                  "particle addon:babah_vog ~ ~0.5 ~-0.5",
+                  "particle addon:vog_dim",
+                  "particle addon:vog_dim2",
+                  "summon addon:vzruv_m2",
+                  "particle mw:big_explosionvspuh ~ ~ ~",
+                  "particle addon:iskr ~ ~ ~",
+                  "particle addon:flahbah12 ~ ~ ~",
+                  "particle addon:dumsm2 ~ ~2.5 ~",
+                  "playsound addon.bah @a",
+                  "playsound addon.30mm_prilet @a[r=50]",
+                  "playsound addon.kontuziya @a[r=5.5]",
+                  "effect @a[r=4] slowness 3 1 true",
+                  "effect @a[r=4] blindness 3 1 true",
+                  "camerashake add @a[r=5.5] 0.5 0.5 rotational",
+                  "kill @s"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "minecraft:exploding"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,3 +1,6 @@
+import { isWeeklyArea } from "./weeklyIsolation.js";
+import { infectedPose } from "./infectedPose.js";
+import { bossSkillTargets } from "./bossSkillTargets.js";
 import { isCombatExcluded } from "./downedTarget.js";
 import { isPvpPlayer, isPvpArea } from "./pvpIsolation.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
@@ -51,6 +54,7 @@ function tickShrieker(entity, now) {
  if (!target) return setState(entity, { phase: "idle", nextTick: now + 20 });
  face(entity, target.location);
  if (state.phase !== "scream") {
+  try { entity.playAnimation("animation.apoc.infected_skill.shriek", { controller: "apoc_infected_skill", stopExpression: "query.all_animations_finished" }); } catch {}
   warn(entity, "mob.warden.roar");
   try { target.sendMessage("§c尖啸者正在长声蓄力呼叫尸群——尽快集火打断！"); } catch {}
   return setState(entity, { phase: "scream", nextTick: now + 70 });
@@ -92,10 +96,12 @@ function tickCharger(entity, now) {
  if (!target) return setState(entity, { phase: "idle", nextTick: now + 12 });
  if (state.phase !== "windup") {
   face(entity, target.location); warn(entity, "mob.ravager.roar");
+  infectedPose(entity, "charge_ready");
   try { target.sendMessage("§6冲锋者俯身蓄力——离开它的直线！"); } catch {}
   return setState(entity, { phase: "windup", targetId: target.id, nextTick: now + 24 });
  }
  const direction = vector(entity.location, target.location);
+ infectedPose(entity, "charge");
  setState(entity, { phase: "charge", direction, endTick: now + 22, hitId: "" });
 }
 
@@ -106,10 +112,12 @@ function tickHunter(entity, now) {
  if (!target) return setState(entity, { phase: "idle", nextTick: now + 12 });
  if (state.phase !== "windup") {
   face(entity, target.location); warn(entity, "mob.cat.hiss");
+  infectedPose(entity, "pounce_ready");
   try { target.sendMessage("§e猎手正在蓄力扑击！"); } catch {}
   return setState(entity, { phase: "windup", targetId: target.id, nextTick: now + 18 });
  }
  const direction = vector(entity.location, target.location);
+ infectedPose(entity, "pounce");
  try { entity.applyImpulse({ x: direction.x * 0.95, y: 0.48, z: direction.z * 0.95 }); } catch {}
  system.runTimeout(() => {
   if (!valid(entity)) return;
@@ -119,58 +127,88 @@ function tickHunter(entity, now) {
  setState(entity, { phase: "cooldown", nextTick: now + 90 });
 }
 
+function skillTarget(entity, radius) {
+ const player = findTarget(entity, radius);
+ if (player) return player;
+ return entity.dimension.getEntities({location: entity.location, maxDistance: radius, type: "apoc:imperial_patrol"})
+  .find(target => !isCombatExcluded(target));
+}
+
 function tickTyrant(entity, now) {
  const state = stateOf(entity);
  if (now < state.nextTick) return;
- const target = findTarget(entity, 14);
+ const target = skillTarget(entity, 14);
  if (!target) return setState(entity, { phase: "idle", nextTick: now + 16 });
  if (state.phase !== "slam") {
+  infectedPose(entity, "slam_ready");
   warn(entity, "mob.ravager.roar");
   return setState(entity, { phase: "slam", nextTick: now + 30 });
  }
+ infectedPose(entity, "slam");
  try { entity.dimension.spawnParticle("minecraft:large_explosion", entity.location); } catch {}
- for (const player of entity.dimension.getPlayers({ location: entity.location, maxDistance: 6 })) damage(entity, player, 12);
+ for (const player of bossSkillTargets(entity.dimension, entity.location, 6)) damage(entity, player, 12);
  setState(entity, { phase: "cooldown", nextTick: now + 120 });
 }
 
 function tickBroodmother(entity, now) {
  const state = stateOf(entity);
  if (now < state.nextTick) return;
- const target = findTarget(entity, 32);
+ const target = skillTarget(entity, 32);
  if (!target) return setState(entity, { phase: "idle", nextTick: now + 20 });
  if (state.phase !== "summon") {
+  infectedPose(entity, "summon_ready");
   warn(entity, "mob.enderdragon.growl");
   try { target.sendMessage("§4召唤母体正在孕育尸潮——立即集火！"); } catch {}
   return setState(entity, { phase: "summon", nextTick: now + 50 });
  }
+ infectedPose(entity, "summon");
  summon(entity, 6, "apoc_broodmother_spawn");
  setState(entity, { phase: "cooldown", nextTick: now + 220 });
 }
 
 function tryBuild(entity, now) {
- if (!valid(entity) || entity.dimension.id !== CONFIG.overworld || !String(entity.typeId).startsWith("apoc:infected_")) return;
- let zone;
- try { zone = ZoneRegistry.resolve(entity.dimension.id, entity.location); } catch { return; }
- if (zone.type !== "outlaw") return;
- const state = buildStates.get(entity.id) || { nextTick: 0, placed: 0 };
- if (now < state.nextTick || state.placed >= CONFIG.builderMaxBlocksPerMob) return;
+ if (!entity.typeId.startsWith("apoc:infected_") || !valid(entity) || entity.hasTag("daily_event_entity")) return;
+ const dim = entity.dimension, pos = entity.location;
+ const prev = buildStates.get(entity.id);
+ if (prev && now < prev.nextTick) return;
+ const zone = ZoneRegistry.resolve(dim.id, pos);
+ if (zone.type !== "outlaw" || isPvpArea(dim.id, pos) || isWeeklyArea(dim.id, pos)) return;
  const target = findTarget(entity, 16);
- if (!target || target.location.y < entity.location.y + 1.2) return;
- const dir = vector(entity.location, target.location);
- const position = {
-  x: Math.floor(entity.location.x + dir.x * 1.2),
-  y: Math.floor(entity.location.y - 0.1),
-  z: Math.floor(entity.location.z + dir.z * 1.2)
- };
- try {
-  const block = entity.dimension.getBlock(position);
-  if (!block?.isAir) return;
+ if (!target || target.location.y - pos.y < 1.2 || !entity.isOnGround || isFlashDisabled(entity)) {
+  buildStates.delete(entity.id);
+  return;
+ }
+ const sameChase = prev?.target === target.id && now - prev.nextTick <= CONFIG.builderCheckInterval * 2;
+ const placed = sameChase ? prev.placed : 0;
+ const state = { target: target.id, x: pos.x, z: pos.z, y: pos.y, placed, nextTick: now };
+ buildStates.set(entity.id, state);
+ if (!sameChase || placed >= 2 || Math.hypot(pos.x-prev.x, pos.y-prev.y, pos.z-prev.z) > 0.45) return;
+ const total = Number(entity.getDynamicProperty("apoc:steps_placed") || 0);
+ if (total >= CONFIG.builderMaxBlocksPerMob) return;
+ const tx = target.location.x - pos.x, tz = target.location.z - pos.z;
+ const dx = Math.abs(tx) >= Math.abs(tz) ? Math.sign(tx) || 1 : 0;
+ const dz = dx ? 0 : Math.sign(tz);
+ const x = Math.floor(pos.x) + dx, y = Math.floor(pos.y + 0.05), z = Math.floor(pos.z) + dz;
+ // The two shoulders of a pillar remain reachable when the block straight ahead is occupied.
+ for (const side of [0, 1, -1]) {
+  const cell = { x: x + side*dz, y, z: z - side*dx };
+  const block = dim.getBlock(cell);
+  if (!block?.isAir || !block.above()?.isAir || !block.above(2)?.isAir) continue;
+  const floor = block.below();
+  if (!floor || floor.isAir || floor.isLiquid || floor.isSolid === false) continue;
+  if (isPvpArea(dim.id, cell) || isWeeklyArea(dim.id, cell) || ZoneRegistry.resolve(dim.id, cell).type !== "outlaw") continue;
   block.setType("minecraft:cobblestone");
-  buildStates.set(entity.id, { nextTick: now + CONFIG.builderCooldownTicks, placed: state.placed + 1 });
- } catch {}
+  entity.setDynamicProperty("apoc:steps_placed", total + 1);
+  infectedPose(entity, "build", "apoc_infected_build");
+  state.placed++;
+  state.nextTick = now + CONFIG.builderCooldownTicks;
+  break;
+ }
 }
 
 export class SpecialInfectedAI {
+ static nextBuildCheck = 0;
+ static nextCleanup = 600;
  static tick() {
   const now = system.currentTick;
   const players = world.getAllPlayers();
@@ -184,7 +222,8 @@ export class SpecialInfectedAI {
   };
   const seen = new Set();
   const seenBuild = new Set();
-  const doBuild = now % CONFIG.builderCheckInterval === 0;
+  const doBuild = now >= this.nextBuildCheck;
+  if (doBuild) this.nextBuildCheck = now + CONFIG.builderCheckInterval;
   for (const player of players) {
    let dim, loc;
    try { dim = player.dimension; loc = player.location; } catch { continue; }
@@ -193,21 +232,24 @@ export class SpecialInfectedAI {
      if (seen.has(entity.id) || !valid(entity)) continue;
      seen.add(entity.id);
      if (isFlashDisabled(entity)) {
+      const phase = states.get(entity.id)?.phase;
+      if (["windup", "charge", "slam", "summon", "scream"].includes(phase)) infectedPose(entity, "release");
       setState(entity, { phase: "stunned", nextTick: now + 12 });
       continue;
      }
      handler(entity, now);
     }
    }
-   if (doBuild) {
+   if (doBuild && dim.id === CONFIG.overworld) {
     for (const entity of dim.getEntities({ location: loc, maxDistance: 48, tags: ["apoc_hostile"] })) {
      if (seenBuild.has(entity.id)) continue;
      seenBuild.add(entity.id);
-     tryBuild(entity, now);
+     try { tryBuild(entity, now); } catch {}
     }
    }
   }
-  if (now % 600 === 0) {
+  if (now >= this.nextCleanup) {
+   this.nextCleanup = now + 600;
    for (const [id, state] of states) if (now - Number(state.nextTick || 0) > 2400) states.delete(id);
    for (const [id, state] of buildStates) if (now - Number(state.nextTick || 0) > 2400) buildStates.delete(id);
   }

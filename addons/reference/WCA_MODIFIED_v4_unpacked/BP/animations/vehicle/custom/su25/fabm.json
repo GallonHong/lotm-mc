@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.su_fabm_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 5.0,
+            "timeline": {
+                  "0.0": ["/function svet", "/camerashake add @s 0.11 0.1 rotational", "@s fabm_bullet", "/function su_fabm"]
+            }
+        }
+    }
+}

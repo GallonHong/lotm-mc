@@ -56,13 +56,13 @@ export class ManualControlSession {
   try {
    const session = this.read(player);
    if (!session) return true;
-   player.camera.clear();
+   if (this.categories.length) player.camera.clear();
    // Restore FPV's directional/jump settings normally, while preserving the
    // core's independent Movement lock until revive, final respawn or cleanup.
    try {
     for (const [category, enabled] of session.permissions) player.inputPermissions.setPermissionCategory(category, enabled);
    } finally {
-    if (participant(player) && (player.hasTag("pvp:downed") || player.hasTag("pvp:dead"))) {
+    if (this.categories.length && participant(player) && (player.hasTag("pvp:downed") || player.hasTag("pvp:dead"))) {
      player.inputPermissions.movementEnabled = false;
     }
    }

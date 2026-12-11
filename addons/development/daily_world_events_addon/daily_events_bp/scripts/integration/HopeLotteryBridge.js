@@ -5,7 +5,7 @@ const pending = new Map();
 const byPlayer = new Map();
 let sequence = 0;
 export class HopeLotteryBridge {
- static request(player, callback) {
+ static request(player, callback, page) {
   const previous = byPlayer.get(player.id);
   if (previous) pending.delete(previous);
   const nonce = `hp_${Date.now().toString(36)}_${(++sequence).toString(36)}`;
@@ -18,7 +18,7 @@ export class HopeLotteryBridge {
   byPlayer.set(player.id, nonce);
   pending.set(nonce, { playerId: player.id, finish });
   system.runTimeout(() => finish(null), 30);
-  try { player.runCommand(`scriptevent sapi:hope_lottery_request ${nonce}`); }
+  try { player.runCommand(`scriptevent sapi:hope_lottery_request ${nonce}${Number.isInteger(page) ? " "+page : ""}`); }
   catch { finish(null); }
  }
 
@@ -28,8 +28,9 @@ export class HopeLotteryBridge {
   const request = pending.get(packet?.nonce);
   if (!request || !player || request.playerId !== player.id) return false;
   if (packet.version !== 1 || typeof packet.subtitle !== "string" || typeof packet.body !== "string"
-   || packet.subtitle.length > 120 || packet.body.length > 1600) return false;
-  request.finish({ subtitle: packet.subtitle, body: packet.body });
+   || packet.subtitle.length > 220 || packet.body.length > 1600) return false;
+  request.finish({ title:String(packet.title || '当期军需').slice(0,120), subtitle:packet.subtitle, body:packet.body,
+   poolId: typeof packet.poolId === 'string' ? packet.poolId : undefined, page:Number.isInteger(packet.page) ? packet.page : 0, count:Number.isInteger(packet.count) ? packet.count : 1 });
   return true;
  }
 }

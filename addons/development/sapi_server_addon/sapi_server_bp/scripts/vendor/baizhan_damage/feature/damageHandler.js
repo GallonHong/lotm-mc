@@ -1,5 +1,5 @@
 import { getInnateArmorPoints } from './utils/mobArmor.js';
-import { CUSTOM_SHIELDS, SHIELD_IDS, calculateShieldBlock, isFrontalShieldHit } from './utils/shieldRules.js';
+import { CUSTOM_SHIELDS, SHIELD_IDS, calculateShieldBlock, isFrontalShieldHit, riotReflectActive } from './utils/shieldRules.js';
 import { getArmorHealthProfile } from '../data/armorHealth.js';
 import { getEquipmentCombatBonuses } from '../data/equipmentCombat.js';
 import { intrinsicArmorPoints } from '../data/droneArmor.js';
@@ -30,6 +30,71 @@ export const WEAPON_ARCHETYPE_STATS = {
 };
 
 export const ARMOR_PIECE_VALUES = {
+ armor_6d45: 12,
+ armor_ala_spc: 10,
+ armor_analyzer: 4,
+ armor_assault_vest: 12,
+ armor_bdu_woodland_bottom: 7,
+ armor_bdu_woodland_top: 8,
+ armor_ca_pvs31: 7,
+ armor_emr_6b13: 13,
+ armor_epic_ghillie_suit: 9,
+ armor_epic_titan_vest: 18,
+ armor_fraternity: 4,
+ armor_gasmask: 5,
+ armor_goggles_black: 4,
+ armor_goggles_red: 4,
+ armor_gorka_bottom: 8,
+ armor_hazmat_top: 8,
+ armor_helmet_tactical: 8,
+ armor_immortal_mask: 5,
+ armor_immortal_pants: 8,
+ armor_immortal_vest: 12,
+ armor_jpc_2: 10,
+ armor_killa_6b13: 18,
+ armor_mch_fc: 8,
+ armor_mlt_hg2: 20,
+ armor_mob_chest: 15,
+ armor_mob_mask: 8,
+ armor_mob_pants: 9,
+ armor_night_goggles: 4,
+ armor_night_vision: 5,
+ armor_ocf_gpnvg18: 8,
+ armor_oc_amp: 5,
+ armor_police_vest: 9,
+ armor_tactical_helmet: 8,
+ armor_tech: 7,
+ armor_titan_chest: 18,
+ armor_vest_heavy: 12,
+ armor_vest_light: 8,
+ armor_wasp_boots: 5,
+ armor_wasp_mask: 5,
+ armor_wasp_pants: 7,
+ armor_wasp_rig: 10,
+ cloth_beanie_black: 2,
+ cloth_boonie_woodland: 2,
+ cloth_cargo_tan: 3,
+ cloth_cowboy_brown: 2,
+ cloth_flannel_red: 3,
+ cloth_hawaiian_red: 2,
+ cloth_hoodie_black: 3,
+ cloth_hunting_vest: 4,
+ cloth_jean_blue: 3,
+ cloth_leather_black: 4,
+ cloth_overall_blue: 3,
+ cloth_puffer_blue: 3,
+ cloth_shemagh_tan: 2,
+ cloth_sweater_white: 2,
+ cloth_trackpants_black: 2,
+ cloth_ushanka: 3,
+ cloth_varsity_red: 3,
+ 'test_gun:diving_boots': 4,
+ 'test_gun:diving_chestplate': 8,
+ 'test_gun:diving_helmet': 5,
+ 'test_gun:diving_leggings': 7,
+ flash_shield: 7,
+ arreio: 20,
+ riot_shield: 7,
  // 原版原貌装甲 (Vanilla Armors)
  leather_helmet: 1, leather_chestplate: 3, leather_leggings: 2, leather_boots: 1,
  golden_helmet: 2, golden_chestplate: 5, golden_leggings: 3, golden_boots: 1,
@@ -42,31 +107,27 @@ export const ARMOR_PIECE_VALUES = {
  // 【先进战术装备 ATG】新增高科技与特种防具 (Advanced Tactical Armors)
  // 金色传说品质 (Gold / Legendary)
  armor_mlt_hg2: 16,
- armor_mlt_hg2_desert: 16,
  armor_killa_6b13: 14,
  armor_ocf_gpnvg18: 6,
- armor_ocf_gpnvg18_desert: 6,
- armor_ocf_gpnvg18_up: 6,
+
+
 
  // 紫色史诗品质 (Purple / Epic)
  armor_mch_fc: 6,
- armor_mch_fc_desert: 6,
- armor_mch_fc_up: 6,
  armor_ca_pvs31: 5,
- armor_ca_pvs31_desert: 5,
- armor_ca_pvs_31_up: 5,
+
+
  armor_jpc_2: 8,
- armor_jpc_2_desert: 8,
 
  // 蓝色精良品质 (Blue / Rare)
  armor_emr_6b13: 10,
  armor_ala_spc: 8,
  armor_oc_amp: 4,
- armor_black_ghillie: 5,
- armor_m50: 4,
+
+
 
  // 绿色优秀品质 (Green / Uncommon)
- armor_oak_ghillie: 4,
+
  armor_goggles_black: 3,
  armor_goggles_red: 3,
 
@@ -76,6 +137,7 @@ export const ARMOR_PIECE_VALUES = {
  armor_mob_chest: 12,     // 堡垒重装胸甲 (原 9 -> 12)
  arreio: 16,              // 深渊·四臂机械外骨骼 (神话级 16点护甲)
  armor_assault_vest: 9,    // 重装突击背心 (原 7 -> 9)
+ armor_6d45: 9,
  armor_vest_heavy: 9,     // 重型防弹背心 (原 7 -> 9)
  armor_police_vest: 7,     // 警用防弹衣 (原 5 -> 7)
  armor_vest_light: 6, // 普通品质小幅增强：枪械护甲 5 -> 6；原版 protection 4 -> 5。
@@ -173,8 +235,9 @@ export class DamageHandler {
      // Flame bypass must not regain shield mitigation through the armor estimate.
      if (ignoreShields && SHIELD_IDS.includes(item.typeId)) continue;
      const rawName = item.typeId.includes(':') ? item.typeId.split(':')[1].toLowerCase() : item.typeId.toLowerCase();
-     if (ARMOR_PIECE_VALUES[rawName] !== undefined) {
-      points += ARMOR_PIECE_VALUES[rawName];
+     const pieceValue = ARMOR_PIECE_VALUES[item.typeId] ?? ARMOR_PIECE_VALUES[rawName];
+     if (pieceValue !== undefined) {
+      points += pieceValue;
      } else {
       // 智能启发式兜底：按关键词与装备槽智能推算护甲，确保未来装备或联动装备绝对生效
       if (rawName.includes('titan') || rawName.includes('mob_chest') || rawName.includes('mlt_hg2')) points += 16;
@@ -280,7 +343,7 @@ export class DamageHandler {
     } catch {}
     // Reflect 50% of actual incoming damage BEFORE shield/defender armor, not wounds,
     // managed melee or a perfect parry, which never reflected before.
-    const reflect = item.typeId === 'test_gun:riot_shield' && gun.category !== 'melee' && !gun.techniqueParried;
+    const reflect = item.typeId === 'test_gun:riot_shield' && gun.category !== 'melee' && !gun.techniqueParried && riotReflectActive(target);
     let reflectDmg = 0;
     if (reflect && isEntityValid(shooter) && shooter.id !== target.id) {
      reflectDmg = incoming * 0.50;
@@ -329,7 +392,6 @@ export class DamageHandler {
   const sHead = (shooterEquip?.getEquipment(EquipmentSlot.Head)?.typeId || '').toLowerCase();
   const sChest = (shooterEquip?.getEquipment(EquipmentSlot.Chest)?.typeId || '').toLowerCase();
   const sLegs = (shooterEquip?.getEquipment(EquipmentSlot.Legs)?.typeId || '').toLowerCase();
-  const sFeet = (shooterEquip?.getEquipment(EquipmentSlot.Feet)?.typeId || '').toLowerCase();
 
   const gunId = (gun.id || '').toLowerCase();
   const gunCat = (gun.category || gun.type || '').toLowerCase();
@@ -352,7 +414,7 @@ export class DamageHandler {
    critRate += 0.25; // GPNVG-18 全景四目夜视仪：+25% 全枪械暴击率
    critMultiplier = 1.85; // 暴击伤害倍率提升至 1.85x
    dmgMultiplier += 0.10; // 全局精准伤害加成 +10%
-  } else if (sHead.includes('armor_ca_pvs31') || sHead.includes('armor_ca_pvs_31')) {
+  } else if (sHead.includes('armor_ca_pvs31')) {
    critRate += (isSniper || isRifle) ? 0.20 : 0.15; // PVS-31: +15% 暴击率 (步枪/狙击 +20%)
    critMultiplier = 1.65;
    dmgMultiplier += 0.08;
@@ -402,20 +464,6 @@ export class DamageHandler {
   } else if (sChest.includes('armor_ala_spc')) {
    dmgMultiplier += 0.15; // 骷髅SPC: 全枪械伤害 +15%
    critRate += 0.08;
-  } else if (sChest.includes('armor_black_ghillie')) {
-   if (isSniper) {
-    dmgMultiplier += shooter?.isSneaking ? 0.40 : 0.25; // 暗夜狙击手：潜行时狙击枪 +40% 伤害
-    critRate += shooter?.isSneaking ? 0.30 : 0.15;
-   } else {
-    dmgMultiplier += 0.10;
-   }
-  } else if (sChest.includes('armor_oak_ghillie')) {
-   if (isSniper) {
-    dmgMultiplier += 0.25;
-    critRate += 0.15;
-   } else {
-    dmgMultiplier += 0.08;
-   }
   } else if (sChest.includes('armor_titan_chest') || sChest.includes('armor_epic_titan_vest')) {
    dmgMultiplier += isLmg ? 0.30 : 0.20; // 泰坦外骨骼：全枪械增伤 +20% (机枪 +30%)
   } else if (sChest.includes('armor_assault_vest') || sChest.includes('armor_vest_heavy')) {
@@ -441,24 +489,12 @@ export class DamageHandler {
   if (sLegs.includes('armor_mob_pants') && shooter?.isSneaking) {
    dmgMultiplier += 0.18; // 堡垒防暴裤：下蹲架枪威力提升 18%
   }
-  if (sFeet.includes('armor_m50')) {
-   critRate += 0.05; // M50面具配件：专注瞄准 +5% 暴击率
-  }
 
   // 3.16.3: modest missing armor passives and civilian clothing, additive to existing bonuses.
   const equipmentBonuses = getEquipmentCombatBonuses(shooterEquip, EquipmentSlot);
   critRate += equipmentBonuses.critBonus;
   dmgMultiplier += equipmentBonuses.damageBonus;
 
-  // These accessories are declared in Feet/Legs by the item JSON, not Head/Chest.
-  if ((sFeet === 'test_gun:armor_goggles_black' || sFeet === 'test_gun:armor_goggles_red') && !sHead.includes('armor_goggles_black') && !sHead.includes('armor_goggles_red')) critRate += 0.08;
-  if (sLegs === 'test_gun:armor_black_ghillie' && !sChest.includes('armor_black_ghillie')) {
-   dmgMultiplier += isSniper ? (shooter?.isSneaking ? 0.40 : 0.25) : 0.10;
-   if (isSniper) critRate += shooter?.isSneaking ? 0.30 : 0.15;
-  } else if (sLegs === 'test_gun:armor_oak_ghillie' && !sChest.includes('armor_oak_ghillie')) {
-   dmgMultiplier += isSniper ? 0.25 : 0.08;
-   if (isSniper) critRate += 0.15;
-  }
   // 1.2 无人机战术增益（跨包 player tag 契约，见 droneCombatBuff.js；只加暴击率与伤害）
   const droneBuff = readDroneCombatBuff(shooter);
   critRate += droneBuff.critRate;
@@ -515,7 +551,7 @@ export class DamageHandler {
     }
    } else if (headId.includes('armor_ocf_gpnvg18')) {
     hsMult = Math.max(1.10, hsMult - 0.60); // GPNVG-18: 吸收 60% 爆头加成
-   } else if (headId.includes('armor_ca_pvs31') || headId.includes('armor_ca_pvs_31')) {
+   } else if (headId.includes('armor_ca_pvs31')) {
     hsMult = Math.max(1.15, hsMult - 0.50); // PVS-31: 吸收 50% 爆头加成
    } else if (headId.includes('armor_helmet_tactical') || headId.includes('armor_tactical_helmet') || headId.includes('armor_tech')) {
     hsMult = Math.max(1.15, hsMult - 0.50); // 战术防暴头盔吸收 50% 爆头额外伤害
@@ -646,7 +682,12 @@ export class DamageHandler {
    };
    if (isCritHit) DamageIndicator.markCritical(target.id);
    if (headshot) DamageIndicator.markHeadshot(target.id);
-   const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, finalDamage, damageOptions, currentDamage, activeShieldSlot, blockedDamage));
+   const hull = target.typeId === "minecraft:player" ? target.getComponent("minecraft:riding")?.entityRidingOn : target;
+   const hullFactor = hull?.typeId === "ab_ve:tigr_m" || hull?.typeId === "ab_ve:btr4e" ? hull.getProperty("ab_ve:bullet_factor") : undefined;
+   const explosive = gun.isRocketLauncher || /grenade|rocket|missile|bomb/.test(gun.projectileTypeId ?? "");
+   const bulletMultiplier = typeof hullFactor === "number" && !isFlame && !explosive ? hullFactor : 1;
+   const impactDamage = finalDamage * bulletMultiplier;
+   const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, impactDamage, damageOptions, currentDamage * bulletMultiplier, activeShieldSlot, blockedDamage));
    if (applied !== true) return false;
    if (isFlame) {
     try {

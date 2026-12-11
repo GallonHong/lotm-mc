@@ -35,7 +35,7 @@ export const CONFIG = Object.freeze({
  keepInventoryRequired: true,
  protectedHotbarSlots: 9,
  extractionRadius: 9,
- extractionSeconds: 10,
+ extractionSeconds: 20,
  cityBaseY: 63,
  cityHalfSize: 384,
  cityTileSize: 128,
@@ -50,6 +50,7 @@ export const CONFIG = Object.freeze({
   { x: -256, z: 256 }, { x: -128, z: 256 }, { x: 0, z: 256 }, { x: 128, z: 256 }, { x: 256, z: 256 }
  ],
  hostileCapPerPlayer: 12,
+ hostileBonusChance: 0.12,
  hostileSpawnIntervalTicks: 80,
  bossCheckIntervalTicks: 1200,
  bossChancePerCheck: 0.08,
@@ -91,7 +92,7 @@ export const CONFIG = Object.freeze({
   { key: "spitter", weight: 13 }, { key: "runner", weight: 8 },
   { key: "shrieker", weight: 10 }, { key: "charger", weight: 11 },
   { key: "hunter", weight: 12 }, { key: "tyrant", weight: 3 },
-  { key: "raider", weight: 10 }
+  { key: "raider", weight: 5 }
  ],
  bossPool: [
   { id: "apoc_boss:fog_man", weight: 26, urbanLegend: true },

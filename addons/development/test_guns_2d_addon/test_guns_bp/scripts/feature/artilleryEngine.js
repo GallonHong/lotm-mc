@@ -1,3 +1,4 @@
+import { GunVisuals } from './gunVisuals.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { pvpCanAttack, isPvpParticipant, pvpMatch } from './utils/pvpRules.js';
 import { world, system, EntityDamageCause } from '@minecraft/server';
@@ -23,6 +24,7 @@ export class ArtilleryEngine {
   if (!pvpCanAttack(player)) return;
   if (!player || !player.isValid) return;
   if (this.isMenuOpen.has(player.id)) return;
+  GunVisuals.cancelInspect(player);
 
   const now = Date.now();
   const last = this.lastOpenTime.get(player.id) || 0;
@@ -132,7 +134,7 @@ export class ArtilleryEngine {
    if (nextDamage >= maxDur) {
     equippable.setEquipment('Mainhand', undefined);
     player.dimension.playSound('random.break', player.location, { volume: 1.2, pitch: 0.85 });
-    player.onScreenDisplay?.setActionBar?.('§c你的【AK-47 · 战术指挥官】已磨损报废!§r');
+    player.onScreenDisplay?.setActionBar?.('§c你的【AKM「群星」】已磨损报废!§r');
    } else {
     durComp.damage = nextDamage;
     equippable.setEquipment('Mainhand', mainhand);

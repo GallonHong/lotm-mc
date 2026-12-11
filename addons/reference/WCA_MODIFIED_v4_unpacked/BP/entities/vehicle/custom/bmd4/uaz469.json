@@ -1,0 +1,702 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:bmd4",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+			"properties": {
+				"addon:perekras": {
+					"type": "int",
+					"range": [0, 1],
+					"default": 0,
+					"client_sync": true
+				}
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "ride_bmp",
+          "uaz2"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.bmd4",
+        "ride_bmp": "controller.animation.ride_bmp",
+        "uaz2": "controller.animation.bmd4_2"
+      }
+    },
+    "component_groups": {
+      "death":{
+        "minecraft:knockback_resistance": {
+          "value": 1.0
+        },
+        "minecraft:rideable": {
+          "seat_count": 0
+        },
+        "minecraft:damage_sensor": {
+            "triggers": {
+                "cause": "all",
+                "deals_damage": false
+            }
+        },
+          "minecraft:mark_variant": {
+            "value": 2
+          }
+        },
+      "addon:goool": {
+        "minecraft:mark_variant": {
+          "value": 1
+        },
+      "minecraft:on_death": {
+        "event": "death",
+        "target": "self"
+      },
+        "minecraft:type_family": {
+          "family": [ "vehicle","vehicle_immunity","bmd4" ]
+        },
+        "minecraft:breathable": {
+          "totalSupply": 1,
+          "suffocateTime": 0
+        },
+    "minecraft:scale": {
+          "value": 1.0
+        },"minecraft:collision_box": {
+    "width": 3,
+    "height": 2
+  },
+       "minecraft:movement": {
+          "value": 0.2
+          },
+          "minecraft:movement.basic": {
+  
+          },
+          "minecraft:jump.static": {
+          },
+        "minecraft:health": {
+          "value": 10000000,
+          "max": 10000000
+        },
+        "minecraft:nameable": {
+        },
+      "minecraft:inventory": {
+          "inventory_size": 27,
+          "container_type": "container", 
+          "private": false
+        },
+  
+          "minecraft:knockback_resistance": {
+          "value": 1.0
+        },
+        "minecraft:rideable": {
+          "seat_count": 7,
+          "interact_text": "Drive",
+          "seats": [
+            {
+              "position": [0, 0, 2],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 0,
+              "max_rider_count": 1
+            },
+             {
+               "position": [0, 0, 2],
+               "lock_rider_rotation": 0,
+               "min_rider_count": 2,
+               "max_rider_count": 2
+             },
+            {
+              "position": [0, 0, 0],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 2,
+              "max_rider_count": 2
+             },
+            {
+              "position": [0, -0.17, 2],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 3,
+              "max_rider_count": 3
+            },
+            {
+              "position": [0, 0, 0],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 3,
+              "max_rider_count": 3
+            },
+             {
+              "position": [-0.5, 1.1, 1],
+               "min_rider_count": 3,
+               "max_rider_count": 3
+              },
+              {
+                "position": [0, -0.17, 2],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 4,
+                "max_rider_count": 4
+              },
+              {
+                "position": [0, 0, 0],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 4,
+                "max_rider_count": 4
+              },
+              {
+                "position": [-0.5, 1.1, 1],
+                "min_rider_count": 4,
+                "max_rider_count": 4
+               },
+               {
+                "position": [0.75, 1.1, -0.5],
+                 "min_rider_count": 4,
+                 "max_rider_count": 4
+                },
+                {
+                  "position": [0, -0.17, 2],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 5,
+                  "max_rider_count": 5
+                },
+                {
+                  "position": [0, 0, 0],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 5,
+                  "max_rider_count": 5
+                },
+                {
+                  "position": [-0.5, 1.1, 1],
+                  "min_rider_count": 5,
+                  "max_rider_count": 5
+               },
+                 {
+                  "position": [0.75, 1.1, 1],
+                   "min_rider_count": 5,
+                   "max_rider_count": 5
+                  },
+                  {
+                    "position": [-0.75, 1.1, 1],
+                    "min_rider_count": 5,
+                    "max_rider_count": 5
+                   },
+                {
+                  "position": [0, 0, 0],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 6,
+                  "max_rider_count": 6
+                },
+                {
+                  "position": [0, 0, 0],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 6,
+                  "max_rider_count": 6
+                },
+                {
+                  "position": [-0.5, 1.1, 1],
+                  "min_rider_count": 6,
+                  "max_rider_count": 6
+               },
+                 {
+                  "position": [0.75, 1.1, 1],
+                   "min_rider_count": 6,
+                   "max_rider_count": 6
+                  },
+                  {
+                    "position": [-0.75, 1.1, 1],
+                    "min_rider_count": 6,
+                    "max_rider_count": 6
+                   },
+                   {
+                     "position": [0, 2.2, -0.1],
+                     "min_rider_count": 6,
+                     "max_rider_count": 6
+                    }  ,
+                   {
+                   "position": [0.75, 1.4, 1.7],
+                      "min_rider_count": 7,
+                      "max_rider_count": 7
+                   },
+                   {
+                     "position": [0, 0, 0],
+                     "lock_rider_rotation": 0,
+                     "min_rider_count": 7,
+                     "max_rider_count": 7
+                   },
+                   {
+                     "position": [0, -0.25, 0],
+                     "lock_rider_rotation": 0,
+                     "min_rider_count": 7,
+                     "max_rider_count": 7
+                   },
+                   {
+                     "position": [-0.5, 1.1, 1],
+                     "min_rider_count": 7,
+                     "max_rider_count": 7
+                  },
+                    {
+                     "position": [0.75, 1.1, 1],
+                      "min_rider_count": 7,
+                      "max_rider_count": 7
+                     },
+                     {
+                       "position": [-0.75, 1.1, 1],
+                       "min_rider_count": 7,
+                       "max_rider_count": 7
+                      },
+                      {
+                        "position": [0, 2.2, -0.1],
+                        "lock_rider_rotation": 0,
+                        "min_rider_count": 7,
+                        "max_rider_count": 7
+                       }  
+                  ]
+        },
+        "minecraft:input_ground_controlled": {
+        },
+        
+  
+        "minecraft:physics": {
+        }
+      },
+      "addon:ungoool": {
+        "minecraft:knockback_resistance": {
+          "value": 1.0
+        },
+        "minecraft:mark_variant": {
+          "value": 1
+        },
+        "minecraft:on_death": {
+          "event": "death",
+          "target": "self"
+        },
+        "minecraft:collision_box": {
+          "width": 3,
+          "height": 2.2
+        },
+        "minecraft:health": {
+          "value": 10000000,
+          "max": 10000000
+        },
+        "minecraft:hurt_on_condition": {
+          "damage_conditions": [
+            {
+              "filters": {
+                "test": "in_lava",
+                "subject": "self",
+                "operator": "==",
+                "value": true
+              },
+              "cause": "lava",
+              "damage_per_tick": 4
+            }
+          ]
+        },
+        "minecraft:rideable": {
+          "seat_count": 7,
+          "interact_text": "Drive",
+          "seats": [
+            {
+              "position": [0, 0, 2],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 0,
+              "max_rider_count": 1
+            },
+             {
+               "position": [0, 0, 2],
+               "lock_rider_rotation": 0,
+               "min_rider_count": 2,
+               "max_rider_count": 2
+             },
+            {
+              "position": [0, 0, 0],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 2,
+              "max_rider_count": 2
+             },
+            {
+              "position": [0, 0, 0],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 3,
+              "max_rider_count": 3
+            },
+            {
+              "position": [0, 0, 0],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 3,
+              "max_rider_count": 3
+            },
+             {
+              "position": [-0.5, 1.1, 0.75],
+               "min_rider_count": 3,
+               "max_rider_count": 3
+              },
+              {
+                "position": [0, 0, 0],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 4,
+                "max_rider_count": 4
+              },
+              {
+                "position": [0, 0, 0],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 4,
+                "max_rider_count": 4
+              },
+              {
+                "position": [-0.5, 1.1, 0.75],
+                "min_rider_count": 4,
+                "max_rider_count": 4
+               },
+               {
+                "position": [0.75, 1.1, -0.5],
+                 "min_rider_count": 4,
+                 "max_rider_count": 4
+                },
+                {
+                  "position": [0, 0, 0],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 5,
+                  "max_rider_count": 5
+                },
+                {
+                  "position": [0, 0, 0],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 5,
+                  "max_rider_count": 5
+                },
+                {
+                  "position": [-0.5, 1.1, 0.75],
+                  "min_rider_count": 5,
+                  "max_rider_count": 5
+               },
+                 {
+                  "position": [0.75, 1.1, -0.5],
+                   "min_rider_count": 5,
+                   "max_rider_count": 5
+                  },
+                  {
+                    "position": [-0.75, 1.1, -0.5],
+                    "min_rider_count": 5,
+                    "max_rider_count": 5
+                   },
+                {
+                  "position": [0, 0, 0],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 6,
+                  "max_rider_count": 6
+                },
+                {
+                  "position": [0, 0, 0],
+                  "lock_rider_rotation": 0,
+                  "min_rider_count": 6,
+                  "max_rider_count": 6
+                },
+                {
+                  "position": [-0.5, 1.1, 0.75],
+                  "min_rider_count": 6,
+                  "max_rider_count": 6
+               },
+                 {
+                  "position": [0.75, 1.1, -0.5],
+                   "min_rider_count": 6,
+                   "max_rider_count": 6
+                  },
+                  {
+                    "position": [-0.75, 1.1, -0.5],
+                    "min_rider_count": 6,
+                    "max_rider_count": 6
+                   },
+                   {
+                     "position": [0, 2.2, -0.1],
+                     "min_rider_count": 6,
+                     "max_rider_count": 6
+                    }  ,
+                   {
+                   "position": [0.75, 1.4, 1.7],
+                      "min_rider_count": 7,
+                      "max_rider_count": 7
+                   },
+                   {
+                     "position": [0, 0, 0],
+                     "lock_rider_rotation": 0,
+                     "min_rider_count": 7,
+                     "max_rider_count": 7
+                   },
+                   {
+                     "position": [0, 0, 0],
+                     "lock_rider_rotation": 0,
+                     "min_rider_count": 7,
+                     "max_rider_count": 7
+                   },
+                   {
+                     "position": [-0.5, 1.1, 0.75],
+                     "min_rider_count": 7,
+                     "max_rider_count": 7
+                  },
+                    {
+                     "position": [0.75, 1.1, -0.5],
+                      "min_rider_count": 7,
+                      "max_rider_count": 7
+                     },
+                     {
+                       "position": [-0.75, 1.1, -0.5],
+                       "min_rider_count": 7,
+                       "max_rider_count": 7
+                      },
+                      {
+                        "position": [0, 2.2, -0.1],
+                        "lock_rider_rotation": 0,
+                        "min_rider_count": 7,
+                        "max_rider_count": 7
+                       }  
+                  ]
+        },
+        "minecraft:is_stackable": {
+        },
+        "minecraft:physics": {
+        },
+        "minecraft:pushable": {
+          "is_pushable": false,
+          "is_pushable_by_piston": false
+        }
+      }
+    },
+    "components": {
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:on_death": {
+        "event": "death",
+        "target": "self"
+      },
+      "minecraft:health": {
+        "value": 10000000,
+        "max": 10000000
+      },
+      "minecraft:collision_box": {
+        "width": 3,
+        "height": 2.5
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:rideable": {
+        "seat_count": 7,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, 0, 2],
+            "lock_rider_rotation": 0,
+            "min_rider_count": 0,
+            "max_rider_count": 1
+          },
+           {
+             "position": [0, 0, 2],
+             "lock_rider_rotation": 0,
+             "min_rider_count": 2,
+             "max_rider_count": 2
+           },
+          {
+            "position": [0, 0, 0],
+            "lock_rider_rotation": 0,
+            "min_rider_count": 2,
+            "max_rider_count": 2
+           },
+          {
+            "position": [0, 0, 2],
+            "lock_rider_rotation": 0,
+            "min_rider_count": 3,
+            "max_rider_count": 3
+          },
+          {
+            "position": [0, 0, 0],
+            "lock_rider_rotation": 0,
+            "min_rider_count": 3,
+            "max_rider_count": 3
+          },
+           {
+            "position": [-0.5, 1.1, 0.75],
+             "min_rider_count": 3,
+             "max_rider_count": 3
+            },
+            {
+              "position": [0, 0, 0],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 4,
+              "max_rider_count": 4
+            },
+            {
+              "position": [0, 0, 0],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 4,
+              "max_rider_count": 4
+            },
+            {
+              "position": [-0.5, 1.1, 0.75],
+              "min_rider_count": 4,
+              "max_rider_count": 4
+             },
+             {
+              "position": [0.75, 1.1, -0.5],
+               "min_rider_count": 4,
+               "max_rider_count": 4
+              },
+              {
+                "position": [0, 0, 0],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 5,
+                "max_rider_count": 5
+              },
+              {
+                "position": [0, 0, 0],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 5,
+                "max_rider_count": 5
+              },
+              {
+                "position": [-0.5, 1.1, 0.75],
+                "min_rider_count": 5,
+                "max_rider_count": 5
+             },
+               {
+                "position": [0.75, 1.1, -0.5],
+                 "min_rider_count": 5,
+                 "max_rider_count": 5
+                },
+                {
+                  "position": [-0.75, 1.1, -0.5],
+                  "min_rider_count": 5,
+                  "max_rider_count": 5
+                 },
+              {
+                "position": [0, 0, 0],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 6,
+                "max_rider_count": 6
+              },
+              {
+                "position": [0, 0, 0],
+                "lock_rider_rotation": 0,
+                "min_rider_count": 6,
+                "max_rider_count": 6
+              },
+              {
+                "position": [-0.5, 1.1, 0.75],
+                "min_rider_count": 6,
+                "max_rider_count": 6
+             },
+               {
+                "position": [0.75, 1.1, -0.5],
+                 "min_rider_count": 6,
+                 "max_rider_count": 6
+                },
+                {
+                  "position": [-0.75, 1.1, -0.5],
+                  "min_rider_count": 6,
+                  "max_rider_count": 6
+                 },
+                 {
+                   "position": [0, 2.2, -0.1],
+                   "lock_rider_rotation": 0,
+                   "min_rider_count": 6,
+                   "max_rider_count": 6
+                  }  ,
+                 {
+                  "position": [0.75, 1.4, 1.7],
+                    "min_rider_count": 7,
+                    "max_rider_count": 7
+                 },
+                 {
+                   "position": [0, 0.7, 2],
+                   "lock_rider_rotation": 0,
+                   "min_rider_count": 7,
+                   "max_rider_count": 7
+                 },
+                 {
+                   "position": [0, 0, 0],
+                   "lock_rider_rotation": 0,
+                   "min_rider_count": 7,
+                   "max_rider_count": 7
+                 },
+                 {
+                   "position": [-0.5, 0, 0.75],
+                   "lock_rider_rotation": 0,
+                   "min_rider_count": 7,
+                   "max_rider_count": 7
+                },
+                  {
+                   "position": [0.75, 0, -0.5],
+                   "lock_rider_rotation": 0,
+                    "min_rider_count": 7,
+                    "max_rider_count": 7
+                   },
+                   {
+                     "position": [-0.75, 0, -0.5],
+                     "lock_rider_rotation": 0,
+                     "min_rider_count": 7,
+                     "max_rider_count": 7
+                    },
+                    {
+                      "position": [0, 2.2, -0.1],
+                      "lock_rider_rotation": 0,
+                      "min_rider_count": 7,
+                      "max_rider_count": 7
+                     }  
+                ]
+      },
+      "minecraft:is_stackable": {
+      },
+      "minecraft:physics": {
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      }
+    },
+    "events": {
+      "perekras0": {"set_property":  {"addon:perekras": 0}},
+      "perekras1": {"set_property":  {"addon:perekras": 1}},
+
+      "addon:sperma": {
+        "remove": {
+          "component_groups": [
+            "addon:ungoool"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "addon:goool"
+          ]
+        }
+      },
+      "addon:unsperma": {
+        "remove": {
+          "component_groups": [
+            "addon:goool"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "addon:ungoool"
+          ]
+        }
+      },
+      "death": {
+        "add": {
+          "component_groups": [
+          "death"
+          ]
+        }
+      }
+    }
+  }
+}

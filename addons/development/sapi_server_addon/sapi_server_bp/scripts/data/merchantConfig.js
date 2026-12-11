@@ -135,14 +135,16 @@ export const MERCHANT_CATEGORIES = Object.freeze([
    { id: "test_gun:part_stock", name: "枪托", buyPrice: 140, sellPrice: 60, sellGroup: "controlled" },
    { id: "test_gun:part_drum_mag", name: "弹鼓", buyPrice: 260, sellPrice: 120, sellGroup: "controlled" },
    { id: "test_gun:blueprint_ak47", name: "AK-47 普通蓝图", buyPrice: 3500 },
-   { id: "test_gun:blueprint_scarh", name: "SCAR-H Rare 蓝图", buyPrice: 9000 },
-   { id: "test_gun:blueprint_svd", name: "SVD Rare 蓝图", buyPrice: 10000 },
+   { id: "test_gun:blueprint_scarh", name: "M7 哨戒突击步枪蓝图", buyPrice: 9000 },
+   { id: "test_gun:blueprint_svd", name: "Mk 14 EBR Rare 蓝图", buyPrice: 10000 },
    { id: "test_gun:blueprint_p90", name: "P90 Rare 蓝图", buyPrice: 8500 },
   ],
  },
  {
   id: "advanced_armory", name: "§5高级军备商", icon: "textures/items/nether_star", description: "限定 G52 战术闪光盾蓝图与高级防暴半成品；抽奖从主菜单进入。",
   items: [
+   { id: "test_gun:zu23", name: "ZU-23-2 双管机炮 · 成品", icon: "textures/items/field_guns/zu23", buyPrice: 120000, sellPrice: 0 },
+   { id: "test_gun:m777", name: "M777 榴弹炮 · 成品", icon: "textures/items/field_guns/m777", buyPrice: 160000, sellPrice: 0 },
    { id: "test_gun:blueprint_flash_shield", name: "G52 闪光盾蓝图", buyPrice: 26000, dailyLimit: 1 },
    { id: "test_gun:blueprint_wa2000", name: "WA2000「精密连狙」蓝图", buyPrice: 28000, dailyLimit: 1 },
    { id: "test_gun:part_heavy_barrel", name: "重型加固合金枪管", buyPrice: 1200, sellPrice: 500, sellGroup: "controlled" },

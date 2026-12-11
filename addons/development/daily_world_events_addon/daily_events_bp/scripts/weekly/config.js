@@ -38,7 +38,7 @@ export const WEEKLY_BOSSES = Object.freeze({
   description: "腐化祭坛上的畸变统领。不同难度只改变护甲，不改变最大生命值。",
   blueprints: Object.freeze([
    Object.freeze({ id: "test_gun:blueprint_scarh_stripper", name: "SCAR-H 剥甲者蓝图" }),
-   Object.freeze({ id: "test_gun:blueprint_mgl", name: "MGL 蓝图" })
+   Object.freeze({ id: "test_gun:blueprint_mgl", name: "M32 MGL 蓝图" })
   ]),
   materials: Object.freeze([
    Object.freeze({ id: "test_gun:part_heavy_barrel", amount: 2, name: "重型加固合金枪管" }),

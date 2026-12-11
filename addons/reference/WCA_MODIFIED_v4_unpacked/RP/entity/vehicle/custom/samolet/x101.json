@@ -1,0 +1,63 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:x101",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/x101",
+		 "gdr": "textures/entity/su25_gdr"
+      },
+      "geometry": {
+        "default": "geometry.x101"
+      },
+      "animations": {
+         "move": "animation.su25.move",
+         "zapal2": "animation.zapal2",
+         "x101": "animation.x101",
+        "on_ground": "animation.su25.on_ground",
+        "retract_gear": "animation.su25.retract_gear",
+        "su25_controller": "controller.animation.mi24.move",
+        "su25_on_ground_controller": "controller.animation.su25.on_ground",
+        "su25_retract_gear_controller": "controller.animation.su25.retract_gear",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+		  "animate": [
+       "su25_controller",
+          "look_at_target",
+          {"zapal2": "q.has_rider"},
+          {"x101": "!q.has_rider"},
+          "su25_on_ground_controller",
+          "su25_retract_gear_controller"
+		  ]
+      },
+      "render_controllers": [
+        "controller.render.car"
+      ],
+      "spawn_egg": {
+         "texture": "spawn_x101",
+        "texture_index": 0
+      },
+      "particle_effects": {
+        "rpg7gazi": "addon:rpg7gazi",
+        "flash": "addon:ptyr_flash",
+        "iskr2": "addon:iskr2",
+        "big_explosionvspuh2": "addon:big_explosionvspuh2",
+        "gaz30": "addon:gaz30",
+        "tank": "tank:on_fire",
+		  "dim": "addon:ptyr_dim",
+        "iskri": "addon:iskri_dviglo"
+      },
+	  "sound_effects": {
+      "samolet": "addon.samolet"
+      },
+      "spawn_egg": {
+         "texture": "x101",
+        "texture_index": 0
+	  }
+    }
+  }
+}

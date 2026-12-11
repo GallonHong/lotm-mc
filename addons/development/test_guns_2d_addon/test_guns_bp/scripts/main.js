@@ -1,4 +1,5 @@
 import { ArmorHealth } from './feature/armorHealth.js';
+import './feature/fieldGuns.js';
 import './feature/octoTentacles.js';
 import { FlamethrowerEngine } from './feature/flamethrowerEngine.js';
 import { EpicGunPassives } from './feature/epicGunPassives.js';
@@ -7,8 +8,10 @@ import { PkmBurn } from './feature/pkmBurn.js';
 import './feature/survivalMeleeEngine.js';
 import { RailCannon } from './feature/railCannon.js';
 import { initializePvpGuns, tickPvpGunGuard, stopPvpGunTasks } from './feature/pvpIntegration.js';
-import { isPvpParticipant, pvpCanAttack } from './feature/utils/pvpRules.js';
+import { isCombatDowned, isPvpParticipant, pvpCanAttack } from './feature/utils/pvpRules.js';
+import { LegendaryGunSkills } from './feature/legendaryGunSkills.js';
 import { GunVisuals } from './feature/gunVisuals.js';
+import { updateCameraMuzzlePose } from './feature/utils/muzzleUtils.js';
 import { ItemStack } from '@minecraft/server';
 import { MeleeEngine } from './feature/meleeEngine.js';
 import { ArtilleryEngine } from './feature/artilleryEngine.js';
@@ -25,7 +28,7 @@ import { JetpackEngine } from './feature/jetpackEngine.js';
 import { ArmorEngine } from './feature/armorEngine.js';
 import { DamageHandler } from './feature/damageHandler.js';
 import { DamageIndicator } from './feature/damageIndicator.js';
-import { getGunById } from './data/guns.js';
+import { getGunById, preparedSkillWeapons, startUseSkillWeapons } from './data/guns.js';
 
 console.warn('=== [Test Guns 2D Addon] Initializing (Left-Click Reload + Shift-Right-Click ADS/Skill) ===');
 
@@ -55,6 +58,20 @@ function subscribeBefore(eventsObj, eventName, handler) {
  return false;
 }
 
+// Patrols use native ranged AI. Only the impact is resolved as a Test Guns hit.
+const patrolRounds = {
+ 'apoc:imperial_round_rifle':   { skipScriptKnockback: true, category: 'rifle',   stats: { damage: 5, armorPenetration: 0.25 } },
+ 'apoc:imperial_round_smg':     { skipScriptKnockback: true, category: 'smg',     stats: { damage: 4, armorPenetration: 0.25 } },
+ 'apoc:imperial_round_shotgun': { skipScriptKnockback: true, category: 'shotgun', stats: { damage: 10, armorPenetration: 0.25 } },
+ 'apoc:imperial_round_marksman':{ skipScriptKnockback: true, category: 'sniper',  stats: { damage: 8, armorPenetration: 0.25 } }
+};
+const COMMANDER = 'test_gun:ak47_commander';
+
+function preparationCooldown(player, gun) {
+ if (LegendaryGunSkills.supports(gun)) return LegendaryGunSkills.getRemainingCooldown(player, gun);
+ return SkillManager.getRemainingCooldown(player);
+}
+
 function startWeaponReload(player, gun) {
  return gun?.isFlamethrower ? FlamethrowerEngine.startReload(player, gun) : ReloadManager.startReload(player, gun);
 }
@@ -62,13 +79,62 @@ function startWeaponReload(player, gun) {
 class AddonController {
  constructor() {
   this.lastHeldItem = new Map();
+  this.preparedSkills = new Map();
   this.auraTick = 0;
   this.registerEvents();
   this.startGameLoop();
   console.warn('=== [Test Guns 2D Addon] Loaded Successfully with ADS & Left-Click Reload ===');
  }
 
+ leftClickGun(player, gun) {
+  if (!GunVisuals.supportsInspect(gun.id)) return startWeaponReload(player, gun);
+  const ammo = getCurrentAmmo(player, gun);
+  if (!pvpCanAttack(player) || ReloadManager.isReloading(player) || SkillManager.isOverdriveActive(player)) return;
+  ShootManager.setTriggerState(player, false);
+  if (player.isSneaking && gun.id === COMMANDER) {
+   this.preparedSkills.delete(player.id);
+   ArtilleryEngine.openMenu(player);
+   return;
+  }
+  if (player.isSneaking && preparedSkillWeapons.has(gun.id)) {
+   GunVisuals.cancelInspect(player);
+   const cooldown = preparationCooldown(player, gun);
+   if (cooldown > 0) {
+    this.preparedSkills.delete(player.id);
+    showAmmoHUD(player, gun, ammo, `§c${gun.skillName}冷却中（剩余 ${cooldown} 秒）§r`);
+    return;
+   }
+   this.preparedSkills.set(player.id, { gunId: gun.id, slot: player.selectedSlotIndex });
+   showAmmoHUD(player, gun, ammo, `§6${gun.skillName}已准备，右键释放§r`);
+   return;
+  }
+  this.preparedSkills.delete(player.id);
+  if (ammo < gun.maxAmmo) return startWeaponReload(player, gun);
+  GunVisuals.inspect(player, gun);
+ }
+
  registerEvents() {
+  const hasSwing = subscribeAfter(world.afterEvents, 'playerSwingStart', ({player, heldItemStack, swingSource}) => {
+   if (GunVisuals.supportsInspect(heldItemStack?.typeId) && ['Attack', 'Mine', 'None'].includes(swingSource)) {
+    this.leftClickGun(player, getGunById(heldItemStack.typeId));
+   }
+  });
+  const hitWithGun = (player, gun) => {
+   if (GunVisuals.supportsInspect(gun.id) && (hasSwing || getHeldGun(player)?.gun.id !== gun.id)) return;
+   this.leftClickGun(player, gun);
+  };
+
+  subscribeAfter(world.afterEvents, 'projectileHitEntity', event => {
+   const shooter = event.source;
+   if (shooter?.typeId !== 'apoc:imperial_patrol') return;
+   const gun = patrolRounds[event.projectile.typeId];
+   if (!gun) return;
+   const target = event.getEntityHit()?.entity;
+   if (!target || target.typeId === shooter.typeId) return;
+   if (target.typeId === 'minecraft:player' &&
+       (isPvpParticipant(target) || target.hasTag('pvp:admission') || isCombatDowned(target))) return;
+   DamageHandler.handleHit(null, shooter, target, gun, event.location);
+  });
     // 1. 【左键击打方块 (entityHitBlock) -> 立即触发手动换弹】
   subscribeAfter(world.afterEvents, 'entityHitBlock', (event) => {
    try {
@@ -80,7 +146,7 @@ class AddonController {
     if (mainhand) {
      const gun = getGunById(mainhand.typeId);
      if (gun) {
-      startWeaponReload(player, gun);
+      hitWithGun(player, gun);
      }
     }
    } catch {}
@@ -97,7 +163,7 @@ class AddonController {
     if (gun) {
      event.cancel = true; // 阻止持枪破坏方块
      system.run(() => {
-      startWeaponReload(player, gun);
+      hitWithGun(player, gun);
      });
     }
    } catch {}
@@ -114,12 +180,6 @@ class AddonController {
      event.cancel = true;
      system.run(() => BaizhanEngine.use(player, getGunById(item.typeId)));
      return;
-    }
-    if (player.isSneaking && item.typeId === 'test_gun:ak47_commander') {
-     event.cancel = true;
-     system.run(() => {
-      ArtilleryEngine.openMenu(player);
-     });
     }
    } catch {}
   });
@@ -144,7 +204,7 @@ class AddonController {
 
     const gun = getGunById(item.typeId);
     // Pistols begin only on itemStartUse; completion must not re-arm a released hold.
-    if (gun?.type === 'pistol') return;
+    if (gun?.type === 'pistol' || startUseSkillWeapons.has(gun?.id)) return;
     // itemUse is not the start-of-hold event; never create a charge on completion.
     if (gun?.isFlamethrower) return; // itemUse may be the completion event, never latch a flame hold.
     if (gun?.isBaizhan) { BaizhanEngine.use(player, gun); return; }
@@ -152,10 +212,7 @@ class AddonController {
     if (gun) {
      if (player.isSneaking) {
       // Shift + 右键分支判定
-      if (gun.id === 'test_gun:ak47_commander') {
-       ArtilleryEngine.openMenu(player);
-       ShootManager.setTriggerState(player, false);
-      } else if (gun.hasSkill) {
+      if (gun.hasSkill) {
        // 拥有专属主动技能的枪械 -> 释放战术技能
        SkillManager.tryActivateSkill(player, gun);
        ShootManager.setTriggerState(player, false);
@@ -182,6 +239,7 @@ class AddonController {
     const item = event.itemStack;
     if (!player || !item) return;
 
+    if (item.typeId === 'test_gun:riot_shield') { ShieldEngine.triggerReflect(player); return; }
     if (item.typeId === 'test_gun:kukri_machete' || item.typeId === 'test_gun:katana') {
      MeleeEngine.handleSkillUse(player, item);
      return;
@@ -191,6 +249,20 @@ class AddonController {
     if (gun?.isFlamethrower) { FlamethrowerEngine.begin(player, gun); return; }
     if (gun?.isBaizhan) { BaizhanEngine.use(player, gun); return; }
     if (gun?.isRailCannon) { RailCannon.begin(player, gun); return; }
+    if (startUseSkillWeapons.has(gun?.id)) {
+     GunVisuals.cancelInspect(player);
+     const prepared = this.preparedSkills.get(player.id);
+     this.preparedSkills.delete(player.id);
+     if (prepared?.gunId === gun.id && prepared.slot === player.selectedSlotIndex) {
+      ShootManager.setTriggerState(player, false);
+      if (LegendaryGunSkills.supports(gun)) LegendaryGunSkills.activate(player, gun);
+      else SkillManager.tryActivateSkill(player, gun);
+     } else {
+      ShootManager.setTriggerState(player, true);
+      ShootManager.tick(player, gun);
+     }
+     return;
+    }
     if (gun?.type === 'pistol') {
      ShootManager.startPistolHold(player, gun);
      ShootManager.tick(player, gun);
@@ -198,10 +270,7 @@ class AddonController {
     }
     if (gun) {
      if (player.isSneaking) {
-      if (gun.id === 'test_gun:ak47_commander') {
-       ArtilleryEngine.openMenu(player);
-       ShootManager.setTriggerState(player, false);
-      } else if (gun.hasSkill) {
+      if (gun.hasSkill) {
        SkillManager.tryActivateSkill(player, gun);
        ShootManager.setTriggerState(player, false);
       } else {
@@ -269,7 +338,7 @@ class AddonController {
       const gun = getGunById(mainhand.typeId);
       if (gun) {
        // 持枪左键命中 -> 手动换弹
-       startWeaponReload(player, gun);
+       hitWithGun(player, gun);
       } else {
        // 近战武器
        MeleeEngine.handleEntityHit(player, hitEntity);
@@ -280,24 +349,36 @@ class AddonController {
   });
 
   subscribeAfter(world.afterEvents, 'playerSpawn', (event) => {
+   updateCameraMuzzlePose(event.player, false);
+   this.preparedSkills.delete(event.player.id);
+   LegendaryGunSkills.clearEntity(event.player);
+   GunVisuals.reset(event.player);
    ArmorHealth.onSpawn(event.player, event.initialSpawn);
    system.run(() => ArmorHealth.tick(event.player));
   });
 
   subscribeAfter(world.afterEvents, 'entityDie', (event) => {
-   if (event.deadEntity?.typeId === 'minecraft:player') ArmorHealth.clearPlayer(event.deadEntity);
-   if (event.deadEntity) ShootManager.clearPlayer(event.deadEntity);
+   if (event.deadEntity?.typeId === 'minecraft:player') {
+    this.preparedSkills.delete(event.deadEntity.id);
+    GunVisuals.cancelInspect(event.deadEntity);
+    ArmorHealth.clearPlayer(event.deadEntity);
+   }
+   if (event.deadEntity) {
+    LegendaryGunSkills.clearEntity(event.deadEntity.id);
+    ShootManager.clearPlayer(event.deadEntity);
+   }
    EpicGunPassives.observeDeath(event);
    if (event.deadEntity) EpicGunPassives.clearEntity(event.deadEntity.id);
    if (event.deadEntity) { FlamethrowerEngine.clear(event.deadEntity.id); PkmBurn.clearEntity(event.deadEntity.id); BaizhanEngine.clear(event.deadEntity.id); }
   });
 
   subscribeAfter(world.afterEvents, 'playerLeave', (event) => {
+   updateCameraMuzzlePose({id:event.playerId}, false);
    PkmBurn.clearEntity(event.playerId);
    EpicGunPassives.clearEntity(event.playerId);
    RailCannon.cancel(event.playerId);
-   stopPvpGunTasks({ id: event.playerId });
    GunVisuals.clearPlayer(event.playerId);
+   stopPvpGunTasks({ id: event.playerId });
    ShootManager.clearPlayer(event.playerId);
    ReloadManager.reloadingPlayers.delete(event.playerId);
    SkillManager.clearPlayer(event.playerId);
@@ -305,6 +386,7 @@ class AddonController {
    ArmorEngine.clearPlayer(event.playerId);
    ArmorHealth.clearPlayer(event.playerId);
    this.lastHeldItem.delete(event.playerId);
+   this.preparedSkills.delete(event.playerId);
   });
  }
 
@@ -330,10 +412,16 @@ class AddonController {
     }
 
     const held = getHeldGun(player);
+    if (held?.gun.isRailCannon && !RailCannon.sessions.has(player.id)) RailCannon.ensureSession(player);
+    LegendaryGunSkills.tick(player, held?.gun);
     EpicGunPassives.tickPlayer(player, held?.gun);
     const lastItemId = this.lastHeldItem.get(player.id);
     const currentItemId = held ? held.item.typeId : null;
 
+    GunVisuals.updateInspect(player, currentItemId);
+    updateCameraMuzzlePose(player, currentItemId, !!held && !ReloadManager.isReloading(player) && !GunVisuals.isInspecting(player));
+    const prepared = this.preparedSkills.get(player.id);
+    if (prepared && (prepared.gunId !== currentItemId || prepared.slot !== player.selectedSlotIndex || !pvpCanAttack(player))) this.preparedSkills.delete(player.id);
     if (lastItemId !== currentItemId) {
      EpicGunPassives.clearPlayer(player.id);
      this.lastHeldItem.set(player.id, currentItemId);
@@ -348,12 +436,20 @@ class AddonController {
      }
     }
 
+    const aimRequested = !!held && player.isSneaking;
+    GunVisuals.updateAim(player, aimRequested, currentItemId);
     FlamethrowerEngine.tickPlayer(player, held?.gun);
     BaizhanEngine.tickPlayer(player, held?.gun);
     if (held && !held.gun.isBaizhan && !held.gun.isFlamethrower) {
      ShootManager.tick(player, held.gun);
     }
 
+    if (held?.gun.id === 'test_gun:kc17_creation') {
+     // Read the authoritative magazine after both firing and reload completion.
+     const rounds = Math.floor(getCurrentAmmo(player, held.gun));
+     const displayed = player.getProperty('test_gun:kc17_ammo');
+     if (typeof displayed === 'number' && displayed !== rounds) player.setProperty('test_gun:kc17_ammo', rounds);
+    }
     SkillManager.tick(player, held ? held.gun : null);
     // Keep ammo/durability alive while merely holding a weapon. Specialized
     // charge/reload/overdrive writers own their states and must not be overwritten.
@@ -361,7 +457,8 @@ class AddonController {
         pvpCanAttack(player) && !ReloadManager.isReloading(player) &&
         !RailCannon.charges.has(player.id) && !ShootManager.arcChargeTicks.has(player.id) &&
         !SkillManager.isOverdriveActive(player) && !SkillManager.isSmartAimActive(player, held.gun)) {
-     showAmmoHUD(player, held.gun, getCurrentAmmo(player, held.gun));
+     const status = this.preparedSkills.has(player.id) ? `§6${held.gun.skillName}已准备，右键释放§r` : '';
+     showAmmoHUD(player, held.gun, getCurrentAmmo(player, held.gun), status);
     }
 
    }
@@ -394,7 +491,7 @@ function handleTgCommand(player, rawText) {
   try {
    inv?.container?.addItem(new ItemStack('test_gun:usas12', 1));
    inv?.container?.addItem(new ItemStack('test_gun:ammo_shotgun', 64));
-   player.sendMessage('§d已获得 1 把【USAS-12 嗜血狂潮】与 64 发霰弹！§r');
+   player.sendMessage('§d已获得 1 把【AA-12 嗜血狂潮】与 64 发霰弹！§r');
   } catch (e) {
    player.sendMessage('§c获取失败: ' + e);
   }
@@ -402,7 +499,7 @@ function handleTgCommand(player, rawText) {
   try {
    inv?.container?.addItem(new ItemStack('test_gun:pkm', 1));
    inv?.container?.addItem(new ItemStack('test_gun:ammo_belt_100', 4));
-   player.sendMessage('§5已获得 1 把【PKM 烈焰重机枪】与 400 发弹链箱！§r');
+   player.sendMessage('§5已获得 1 把【Mk 48 烈焰重机枪】与 400 发弹链箱！§r');
   } catch (e) {
    player.sendMessage('§c获取失败: ' + e);
   }
@@ -445,6 +542,22 @@ if (system.afterEvents?.scriptEventReceive) {
   try {
    const id = String(event.id || '').toLowerCase();
    const player = event.sourceEntity;
+   if (id === 'tg:vehicle_impact' && ['ab_ve:btr4e','ab_ve:tigr_m','ab_ve:ka52'].includes(player?.typeId)) {
+    const {loc, shooter, targets, direct, damage, penetration} = JSON.parse(event.message);
+    const owner = world.getEntity(shooter);
+    if (owner?.typeId !== 'minecraft:player' || owner.dimension.id !== player.dimension.id) return;
+    const target = direct && world.getEntity(direct);
+    if (target?.isValid && target.dimension.id === player.dimension.id) {
+     const amount = DamageHandler.calculateArmorReduction(damage,DamageHandler.estimateArmorPoints(target),penetration);
+     target.applyDamage(amount,{cause:'override',damagingEntity:owner});
+    }
+    if (Array.isArray(targets)) {
+     const gun = getGunById('test_gun:m79');
+     GrenadeEngine.explode(player.dimension,loc,shooter,{...gun,stats:{...gun.stats,armorPenetration:penetration}},null,null,
+      {owner, targets:targets.map(id => world.getEntity(id)).filter(entity => entity?.isValid && entity.dimension.id === player.dimension.id)});
+    }
+    return;
+   }
    if (!player || player.typeId !== 'minecraft:player') return;
 
    // Opt-in, one delayed read only: no polling, animations, tags or gameplay mutation.

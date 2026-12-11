@@ -1,0 +1,240 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.btr80a_player": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "start": "query.is_riding && query.is_item_name_any('slot.weapon.mainhand',0,'addon:btr80a_m2hb_fire')"
+            }
+          ]
+        },
+        "start": {
+          "on_entry": [
+            "/effect @e[type=addon:btr80a_turret,c=1] invisibility 1 1 true",
+            "/execute as @p[c=1,r=2] at @s positioned ~ ~ ~ run title @s title hud.btr801s",
+            "/effect @e[type=player,c=1] resistance 1 200 true",
+            "/effect @e[type=player,c=1] invisibility 1 1 true"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            },
+            {
+              "stop": "query.is_riding && !query.is_item_name_any('slot.weapon.mainhand',0,'addon:btr80a_m2hb_fire')"
+            }
+          ]
+        },
+        "stop": {
+          "on_entry": [
+            "/effect @e[type=addon:btr80a_turret,c=1] invisibility 0 1 true",
+            "/execute as @p[c=1,r=2] at @s positioned ~ ~ ~ run title @s title hud.btr801s clear",
+            "/effect @e[type=player,c=1] resistance 0 200 true",
+            "/effect @e[type=player,c=1] invisibility 0 1 true"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.btr80a_player_2": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "shoot": "query.is_item_name_any('slot.weapon.mainhand',0,'addon:btr80a_m2hb_fire') && !query.equipped_item_any_tag('slot.weapon.mainhand','empty') && query.is_using_item && query.all_animations_finished && query.head_x_rotation(0) <= 22.5"
+            },
+            {
+              "reload": "query.is_item_name_any('slot.weapon.mainhand',0,'addon:btr80a_m2hb_mag') && !query.equipped_item_any_tag('slot.weapon.mainhand','empty') && query.is_using_item && query.all_animations_finished"
+            }
+          ]
+        },
+        "shoot": {
+          "animations": ["btr80a_m2hb_fire"],
+          "transitions": [
+            {
+              "unfire": "query.all_animations_finished"
+            }
+          ]
+        },
+        "unfire": {
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ],
+          "on_entry": [
+            "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+            "/event entity @s unfire"
+          ]
+        },
+        "reload": {
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ],
+          "on_entry": [
+            "/event entity @e[type=addon:btr80a_turret,c=1,r=2] btr80a_reload"
+          ]
+        }
+      }
+    },
+    "controller.animation.btr80a_turret": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "start": "query.has_player_rider && query.scoreboard('btr80a_m2hb') != 200"
+            },
+            {
+              "start_empty": "query.has_player_rider && query.scoreboard('btr80a_m2hb') == 200"
+            }
+          ]
+        },
+        "start": {
+          "on_entry": [
+            "/give @p[c=1] addon:btr80a_m2hb_fire 1 1 {\"minecraft:item_lock\":{ \"mode\": \"lock_in_inventory\" }}"
+          ],
+          "transitions": [
+            {
+              "default": "!query.has_player_rider"
+            },
+            {
+              "start_empty": "query.scoreboard('btr80a_m2hb') == 200"
+            }
+          ]
+        },
+        "start_empty": {
+          "on_entry": [
+            "/give @p[c=1] addon:btr80a_m2hb_mag 1 1 {\"minecraft:item_lock\":{ \"mode\": \"lock_in_inventory\" }}"
+          ],
+          "transitions": [
+            {
+              "reload": "query.property('btr80a:m2hb') == 1"
+            },
+            {
+              "default": "!query.has_player_rider"
+            }
+          ]
+        },
+        "reload": {
+          "animations": ["btr80a_m2hb_reload"],
+          "transitions": [
+            {
+              "default": "!query.has_player_rider"
+            },
+            {
+              "start": "query.all_animations_finished"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.btr80a_dviglo": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "da2": "query.health < 999500"
+            }
+          ]
+        },
+        "da2": {
+          "on_entry": [
+            "/effect @e[type=addon:btr80a,c=1] slowness 2 222"
+          ],
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.btr80a": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "dviglo": "query.mark_variant != 2 && query.is_alive && !query.has_rider"
+            },
+            {
+              "start": "query.has_player_rider"
+            }
+          ]
+        },
+        "dviglo": {
+          "on_entry": [
+            "/summon addon:btr80a_dviglo",
+            "/ride @e[type=addon:btr80a_dviglo,c=1] start_riding @s",
+            "/summon addon:btr80a_kapsula",
+            "/ride @e[type=addon:btr80a_kapsula,c=1] start_riding @s",
+            "/summon addon:btr80a_pass",
+            "/summon addon:btr80a_pass",
+            "/summon addon:btr80a_pass",
+            "/summon addon:btr80a_pass",
+            "/summon addon:btr80a_pass",
+            "/summon addon:btr80a_pass",
+            "/ride @e[type=addon:btr80a_pass,c=3] start_riding @s",
+            "/summon addon:btr80a_turret",
+            "/ride @e[type=addon:btr80a_turret,c=1] start_riding @s"
+          ],
+          "transitions": [
+            {
+              "start": "query.has_player_rider"
+            }
+          ]
+        },
+        "start": {
+          "transitions": [
+            {
+              "stop": "!query.has_player_rider"
+            }
+          ],
+          "on_entry": [
+            "/event entity @s addon:sperma"
+          ]
+        },
+        "stop": {
+          "transitions": [
+            {
+              "start": "query.has_player_rider"
+            },
+            {
+              "stop2": "1.0"
+            }
+          ],
+          "on_entry": [
+            "/ride @e[type=addon:btr80a_dviglo,c=1] stop_riding",
+            "/ride @e[type=addon:btr80a_kapsula,c=1] stop_riding",
+            "/ride @e[type=addon:btr80a_pass,c=3] stop_riding",
+            "/ride @e[type=addon:btr80a_turret,c=1] stop_riding",
+            "/event entity @s addon:unsperma",
+            "/ride @e[type=addon:btr80a_dviglo,c=1] start_riding @e[type=addon:btr80a,c=1]",
+            "/ride @e[type=addon:btr80a_kapsula,c=1] start_riding @e[type=addon:btr80a,c=1]",
+            "/ride @e[type=addon:btr80a_pass,c=3] start_riding @e[type=addon:btr80a,c=1]",
+            "/ride @e[type=addon:btr80a_turret,c=1] start_riding @e[type=addon:btr80a,c=1]"
+          ]
+        },
+        "stop2": {
+          "transitions": [
+            {
+              "start": "query.has_player_rider"
+            }
+          ],
+          "on_entry": [
+            "/ride @e[type=addon:btr80a_dviglo,c=1] start_riding @e[type=addon:btr80a,c=1]",
+            "/ride @e[type=addon:btr80a_kapsula,c=1] start_riding @e[type=addon:btr80a,c=1]",
+            "/ride @e[type=addon:btr80a_pass,c=3] start_riding @e[type=addon:btr80a,c=1]",
+            "/ride @e[type=addon:btr80a_turret,c=1] start_riding @e[type=addon:btr80a,c=1]"
+          ]
+        }
+      }
+    }
+  }
+}

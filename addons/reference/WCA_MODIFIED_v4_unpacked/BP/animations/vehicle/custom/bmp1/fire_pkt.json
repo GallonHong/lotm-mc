@@ -1,0 +1,12 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.bmp1_pkt_1_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.01,
+            "timeline": {
+                  "0.0": ["/function svet", "/camerashake add @s 0.11 0.1 rotational", "@s 7.62x54_bullet",  "/particle addon:gilza_12_72 ^-0.25 ^0.5 ^1.3", "/particle addon:30mmflashm ^-0.25 ^0.4 ^1.1", "/particle addon:30mmflash2m ^-0.25 ^0.4 ^1.1", "/particle mw:big_explosionvspuh2 ^-0.25 ^0.4 ^1.2", "/particle addon:gaz30m ^-0.25 ^0.4 ^1.2", "/particle addon:iskr2m ^-0.25 ^0.4 ^1.2", "/playsound addon.pkm @a ^^^0.10 200 1", "/playsound addon.vus @a", "/function bmp1_pkt_1"]
+            }
+        }
+    }
+}

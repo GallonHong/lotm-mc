@@ -1,0 +1,100 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_azov_azov",
+        "npc_name": "Азов",
+        "text": "",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_m_tac_1",
+              "give @p ua:f_multicam_azov",
+              "give @p ua:tactic_backpack_multicam_azov",
+              "give @p ua:h_ops_multicam2_lenta",
+              "give @p addon:m4a1_m68",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Разведчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_avs_multicam_1",
+              "give @p ua:f_softshell_olive_multicam_azov",
+              "give @p usa:b_molle_1",
+              "give @p ua:h_ops_multicam1_lenta",
+              "give @p addon:m4a1_m68_pbs",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Гранатамётчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_avs_multicam_1",
+              "give @p ua:f_multicam_azov_ecwcs",
+              "give @p addon:rpg_sumka",
+              "give @p ua:h_ops_multicam2_lenta",
+              "give @p addon:m4a1_m68",
+              "give @p addon:rpoa 2",
+              "give @p addon:rpg7",
+              "give @p addon:pg7vl_item 4",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Пулемётчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_m_tac_1",
+              "give @p ua:f_multicam_azov_ecwcs",
+              "give @p ua:tactic_backpack_multicam_azov",
+              "give @p ua:h_ops_multicam1_lenta",
+              "give @p addon:m249pip_m68",
+              "give @p addon:m249_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "Снайпер",
+            "commands": [
+              "clear @p",
+              "give @p item:camouflage_forest",
+              "give @p ua:f_hizhak",
+              "give @p ua:tactic_backpack_multicam_azov",
+              "give @p ua:h_ops_multicam1_lenta",
+              "give @p addon:svd",
+              "give @p addon:svd_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:green_5"
+            ]
+          },
+          {
+            "name": "дальше",
+            "commands": [
+              "dialogue open @p @p pa_azov_azov1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

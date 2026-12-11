@@ -1,0 +1,44 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:pkt52",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/btr82",
+        "bmp2_kord": "textures/entity/vehicle/kpvt"
+      },
+      "geometry": {
+        "default":  "geometry.btr82b1",
+        "bmp2_kord": "geometry.kpvt"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.btr82_kord = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"look_at_target_tigr_m_turret": "!c.is_first_person"},
+          {"tigr_m_turret": "!c.is_first_person"},
+          {"tigr_m_turret_first": "c.is_first_person"},
+          {"btr82_kord_fire_controller": "variable.btr82_kord"}
+
+        ]
+      },
+      "animations": {
+        "tigr_m_turret": "animation.tigr_m_turret",
+        "tigr_m_turret_first": "animation.tigr_m_turret_first",
+        "look_at_target_tigr_m_turret": "animation.humanoid.look_at_target_tigr_m_turret",
+        "btr82_kord_fire_controller": "controller.animation.btr82_kord_fire",
+        "shoot": "animation.btr82_kord_shoot"
+      },
+      "render_controllers": [ 
+        "controller.render.car",
+        "controller.render.kpvt" ]
+    }
+  }
+}

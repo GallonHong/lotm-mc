@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:d30_turret",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/d30",
+        "pricel": "textures/entity/vehicle/art"
+      },
+      "animations": {
+        "uaz469": "controller.animation.tigr_m_kord_turret",
+        "goida": "animation.humanoid.look_at_target_tunk", 
+        "reload": "animation.tigr_m_kord_reload"
+      },
+      "scripts": {
+        "animate": [
+        {"goida": "q.has_rider"},
+        "uaz469"
+        ]
+      },
+      "geometry": {
+        "default": "geometry.d30",
+        "pricel": "geometry.art"
+      },
+      "render_controllers": [
+        "controller.render.car",
+        "controller.render.pricel"
+      ],
+			"sound_effects": {
+				"kordvihod": "addon.kordvihod",
+				"kordvhod": "addon.kordvhod",
+				"kordzatvor": "addon.kordzatvor",
+				"kordlenta": "addon.kordlenta",
+				"kordopen": "addon.kordopen",
+				"kordclose": "addon.kordclose"
+      },
+      "particle_effects": {
+        "dumsm_min2": "addon:dumsm_min2_2",
+        "babahtank_min": "addon:babahtank_min"
+      },
+      "spawn_egg": {
+         "texture": "d30",
+        "texture_index": 0
+      }
+    }
+  }
+}

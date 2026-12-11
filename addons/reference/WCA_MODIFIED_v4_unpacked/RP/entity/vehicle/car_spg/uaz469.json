@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:car_spg",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/car_dhk",
+        "death": "textures/entity/vehicle/car_death"
+      },
+      "geometry": {
+        "default": "geometry.car_dhk",
+        "death": "geometry.car_death"
+      },
+      "animations": {
+         "move": "animation.m1151_move",
+         "rul": "animation.m1151_rul",
+         "engine": "animation.m1151_engine",
+         "engine_on": "animation.m1151_engine_on",
+        "m1151": "controller.animation.m1151",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "m1151",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.m1151": "q.mark_variant != 2" },
+        { "controller.render.car_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.car_engine",
+				"engine_on": "addon.car_engine_on"
+      },
+      "spawn_egg": {
+         "texture": "spawn_m1151",
+        "texture_index": 0
+      }
+    }
+  }
+}

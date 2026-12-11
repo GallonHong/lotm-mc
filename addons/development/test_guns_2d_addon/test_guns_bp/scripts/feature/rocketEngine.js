@@ -1,3 +1,4 @@
+import { PASSABLE_PLANTS } from '../data/baizhan.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { pvpCanAttack, isPvpParticipant } from './utils/pvpRules.js';
 import { RecoilManager } from './recoilManager.js';
@@ -100,7 +101,10 @@ export class RocketEngine {
      if (r.homingTargetId) {
      try {
       const targetEnt = world.getEntity(r.homingTargetId);
-      if (targetEnt?.isValid) {
+      if (SkillManager.isJavelinJammed(targetEnt)) {
+       r.homingTargetId = null;
+       r.gravity = 0.015;
+      } else if (targetEnt?.isValid) {
        const tx = targetEnt.location.x - r.pos.x;
        const ty = (targetEnt.location.y + 1.0) - r.pos.y;
        const tz = targetEnt.location.z - r.pos.z;
@@ -176,7 +180,8 @@ export class RocketEngine {
     if (!hasCollided) {
      try {
       const checkBlock = dim.getBlock(nextPos);
-      if (checkBlock && !checkBlock.isAir && !checkBlock.isLiquid) {
+      if (checkBlock && !checkBlock.isAir && !checkBlock.isLiquid &&
+          !(r.gun?.isJavelin && PASSABLE_PLANTS.has(checkBlock.typeId))) {
        hasCollided = true;
        impactLoc = {
         x: curPos.x,
@@ -201,7 +206,10 @@ export class RocketEngine {
     if (r.homingTargetId) {
      try {
       const targetEnt = world.getEntity(r.homingTargetId);
-      if (targetEnt?.isValid) {
+      if (SkillManager.isJavelinJammed(targetEnt)) {
+       r.homingTargetId = null;
+       r.gravity = 0.015;
+      } else if (targetEnt?.isValid) {
        const tx = targetEnt.location.x - r.pos.x;
        const ty = (targetEnt.location.y + 1.0) - r.pos.y;
        const tz = targetEnt.location.z - r.pos.z;

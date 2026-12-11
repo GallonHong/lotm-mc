@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ab_ve:ka52",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ab_ve/ka52"
+      },
+      "geometry": {
+        "default": "geometry.ka52"
+      },
+      "sound_effects": { "engine": "ab_ve.ka52.rotor" },
+      "animations": {
+        "rotors": "animation.ab_ve.ka52_rotors"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "rotors": "q.has_rider"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_v",
+        "npc_name": "§l§4 ВЫТЯЗЬ",
+        "text": "выбери свой класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p item:redut",
+              "give @p addon:gorka",
+              "give @p item:black_mask",
+              "give @p pa:zsh_1_2",
+              "give @p addon:vityaz",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_1"
+            ]
+          },
+          {
+            "name": "разведчик ",
+            "commands": [
+              "clear @p",
+              "give @p item:redut",
+              "give @p item:gorka_3_pants_r6sh122",
+              "give @p item:black_mask",
+              "give @p item:altyn",
+              "give @p addon:aks74u_pbs4",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:rgd5 3",
+              "give @p addon:ai2 3",
+              "give @p ru:white_1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

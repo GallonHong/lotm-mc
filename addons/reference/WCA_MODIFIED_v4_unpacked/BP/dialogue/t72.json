@@ -1,0 +1,48 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "t72_start",
+            "npc_name": "T72",
+            "text": "Гойда, брат!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t72,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t72_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Десант",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:t72_kapsula,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]",
+                     "/effect @s[type=player,r=2] invisibility 0 0 true"
+                  ]
+               },
+               {
+                  "name": "Окраска обычная",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0"
+                  ]
+               },
+               {
+                  "name": "Окраска ВСУ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

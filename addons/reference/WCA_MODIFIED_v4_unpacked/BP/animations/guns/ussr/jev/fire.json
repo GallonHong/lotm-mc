@@ -1,0 +1,17 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.jevfire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.00,
+            "timeline": {
+                  "0.0": ["/camerashake add @s 0.2 0.1 rotational", "/summon addon:jev_bullet ^ ^2 ^", "/playanimation @s animation.rpg7_shoot", "/playsound addon.ptyr @a ^^^0.10 200 1", "/replaceitem entity @s slot.weapon.mainhand 0 addon:jev_empty" ],
+                  "0.1": "/tp @e[type=jev_bullet,c=1] ~~2~",
+                  "0.2": "/tp @e[type=jev_bullet,c=1] ~~2~",
+                  "0.3": "/tp @e[type=jev_bullet,c=1] ~~2~",
+                  "0.4": "/tp @e[type=jev_bullet,c=1] ~~2~",
+                  "0.5": ["/tp @e[type=jev_bullet,c=1] ~`2~"]
+            }
+        }
+    }
+}

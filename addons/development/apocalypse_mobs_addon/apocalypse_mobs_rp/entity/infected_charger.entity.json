@@ -7,23 +7,26 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/apoc_original/infected_charger"
+        "default": "textures/entity/ranzie/charger"
       },
       "geometry": {
-        "default": "geometry.apoc.original_charger"
+        "default": "geometry.apoc.ranzie_infected"
       },
       "animations": {
-        "base": "animation.humanoid.base_pose",
-        "move": "animation.humanoid.move",
         "look": "animation.humanoid.look_at_target.default",
-        "attack": "animation.zombie.attack_bare_hand"
+        "walk": "animation.apoc.ranzie_infected.walking",
+        "rush": "animation.apoc.ranzie_infected.running",
+        "swing": "animation.apoc.ranzie_infected.attack_time2",
+        "attack_steps": "animation.apoc.ranzie_infected.attack_walk",
+        "locomotion": "controller.animation.apoc.infected_locomotion",
+        "death": "animation.apoc.ranzie_infected.death"
       },
       "scripts": {
         "animate": [
-          "base",
-          "move",
-          "look",
-          "attack"
+          "locomotion",
+          {
+            "look": "query.is_alive"
+          }
         ]
       },
       "render_controllers": [

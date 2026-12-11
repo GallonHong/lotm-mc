@@ -1,3 +1,5 @@
+import {cyclePilotWeapon} from "./Ka52Control.js";
+import { armorVehicles } from "./ArmoredVehicles.js";
 import { locked } from "../pvp/PvpLifePolicy.js";
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -10,6 +12,8 @@ const REPAIR_COST_PER_POINT = 30; // 每 1 点耐久维修费用 (金币)
 const REFUEL_GOLD_COST = 500;  // 快捷金币加满油费用 (金币)
 
 const VEHICLE_META = {
+ "ab_ve:tigr_m": { displayName: "Tigr-M 装甲巡逻车", icon: "textures/items/armored/tigr_m", category: "car" },
+ "ab_ve:btr4e": { displayName: "BTR-4E 装甲输送车", icon: "textures/items/armored/btr4e", category: "car" },
  "ab_ve:truck": {
   displayName: "皮卡货车",
   icon: "textures/items/blueprints/blueprint_truck.png",
@@ -25,6 +29,7 @@ const VEHICLE_META = {
   icon: "textures/items/blueprints/blueprint_ambulance.png",
   category: "car"
  },
+ "ab_ve:ka52": {displayName:"§cKa-52 武装直升机 [神话]",icon:"textures/items/armored/ka52",category:"plane"},
  "ab_ve:helicopter": {
   displayName: "军用直升机",
   icon: "textures/items/blueprints/blueprint_helicopter.png",
@@ -52,7 +57,17 @@ export class VehicleGarageManager {
    const raw = player.getDynamicProperty(GARAGE_PROP_KEY);
    if (typeof raw === "string" && raw.trim().length > 0) {
     const parsed = JSON.parse(raw);
-    return typeof parsed === "object" && parsed !== null ? parsed : {};
+    if (!parsed || typeof parsed !== "object") return {};
+    // Destruction can happen while a teammate drives the offline owner's vehicle.
+    for (const typeId of [...Object.keys(armorVehicles),"ab_ve:ka52"]) {
+     const record = parsed[typeId];
+     if (!record?.entityId) continue;
+     const key = "ab_ve:wreck_" + record.entityId;
+     if (world.getDynamicProperty(key) !== true) continue;
+     Object.assign(record, {durability:0, kaLoadout:undefined, rounds:0, cannonRounds:0, isSpawned:false, entityId:null});
+     if (this.savePlayerGarage(player,parsed)) world.setDynamicProperty(key,undefined);
+    }
+    return parsed;
    }
   } catch (e) {
    console.warn(`[VehicleGarage] Failed to parse garage for ${player.name}: ${e}`);
@@ -299,6 +314,10 @@ export class VehicleGarageManager {
 
   const actions = [];
 
+  if (typeId === "ab_ve:ka52" && player.getComponent("riding")?.entityRidingOn?.typeId === typeId) {
+   form.button("机载火控 · 切换武器 / 领取火控器");
+   actions.push(() => cyclePilotWeapon(player));
+  }
   // 按钮 1：召唤 / 传送到身边
   if (!v.isSpawned) {
    if (dura <= 0) {
@@ -396,7 +415,9 @@ export class VehicleGarageManager {
     existingEntity = world.getEntity(v.entityId);
    } catch {}
 
+   if ((armorVehicles[typeId] || typeId === "ab_ve:ka52") && !existingEntity?.isValid) return player.sendMessage("装甲车所在区块尚未加载，请靠近原车后重定位。");
    if (existingEntity && existingEntity.isValid) {
+    if ((armorVehicles[typeId] || typeId === "ab_ve:ka52") && existingEntity.getComponent("rideable").getRiders().length) return player.sendMessage("请等待车上人员下车后再重定位。");
     try {
      existingEntity.teleport(spawnLoc, {
       dimension: player.dimension,
@@ -406,6 +427,7 @@ export class VehicleGarageManager {
      try { player.runCommand("playsound random.pop @s ~~~ 0.8 1.2"); } catch {}
      return;
     } catch (e) {
+     if (armorVehicles[typeId] || typeId === "ab_ve:ka52") return player.sendMessage("载具重定位失败，请稍后重试。");
      console.warn(`[VehicleGarage] Teleport existing entity failed, will respawn: ${e}`);
     }
    }
@@ -427,8 +449,12 @@ export class VehicleGarageManager {
    try { spawned.setProperty("ab_ve:special", v.specialLevel || 0); } catch {}
    try { spawned.setProperty("ab_ve:color", v.color || 0); } catch {}
 
+   if (typeId === "ab_ve:ka52") spawned.setDynamicProperty("ab_ve:ka_loadout",v.kaLoadout);
    // 应用燃油
    FuelManager.setFuel(spawned, v.fuel ?? 100);
+   if (armorVehicles[typeId]) spawned.setDynamicProperty("ab_ve:rounds",v.rounds ?? 0);
+
+   if (typeId === "ab_ve:btr4e") spawned.setDynamicProperty("ab_ve:cannon_rounds",v.cannonRounds ?? 0);
 
    // 应用耐久与破损贴图
    const healthComp = spawned.getComponent("minecraft:health");
@@ -478,7 +504,17 @@ export class VehicleGarageManager {
    } catch {}
   }
 
+  if ((armorVehicles[typeId] || typeId === "ab_ve:ka52") && v.isSpawned && !foundEntity?.isValid) return player.sendMessage("请靠近已投放的装甲车后召回。");
   if (foundEntity && foundEntity.isValid) {
+   if (typeId === "ab_ve:ka52") {
+    if (foundEntity.getComponent("rideable").getRiders().length) return player.sendMessage("请等待机组离座后再召回。");
+    v.kaLoadout=foundEntity.getDynamicProperty("ab_ve:ka_loadout");
+   }
+   if (armorVehicles[typeId]) {
+    if (foundEntity.getComponent("rideable").getRiders().length) return player.sendMessage("请等待车上人员下车后再召回。");
+    if (typeId === "ab_ve:btr4e") v.cannonRounds = foundEntity.getDynamicProperty("ab_ve:cannon_rounds") ?? 0;
+    v.rounds = foundEntity.getDynamicProperty("ab_ve:rounds") ?? 0;
+   }
    // 同步燃油
    try {
     v.fuel = Math.floor(FuelManager.getFuel(foundEntity));
@@ -694,6 +730,7 @@ export class VehicleGarageManager {
    .body(
     `§e型号: §f${meta.displayName} §6│ §e车漆: §f${colorName}\n` +
     `§e当前钱包余额: §6${money} 金币\n\n` +
+    (specList[currSpecialLevel]?.cannonDamage ? `§f当前${specList[currSpecialLevel].menu_name}\n` : "") +
     `§f选择升级项目以强化载具各项生存性能：`
    );
 
@@ -722,7 +759,7 @@ export class VehicleGarageManager {
   }
 
   // 按钮 3：车漆涂装定制
-  form.button(`外观车漆喷涂\n§r§f当前: §e${colorName}`, "textures/asiagobagels/vehicles/ui/storage.png");
+  if (typeId !== "ab_ve:ka52" && !armorVehicles[typeId]) form.button(`外观车漆喷涂\n§r§f当前: §e${colorName}`, "textures/asiagobagels/vehicles/ui/storage.png");
 
   // 按钮 4：返回控制面板
   form.button("§l§2返回控制面板", "textures/ui/undo");
@@ -738,7 +775,7 @@ export class VehicleGarageManager {
     this.executeUpgrade(player, typeId, "accelerationLevel", "ab_ve:acceleration", nextAcc, "动力加速");
    } else if (sel === 2 && hasSpecial) {
     this.executeUpgrade(player, typeId, "specialLevel", "ab_ve:special", nextSpec, nextSpec ? nextSpec.menu_name : "专属特权");
-   } else if ((sel === 2 && !hasSpecial) || (sel === 3 && hasSpecial)) {
+   } else if (typeId !== "ab_ve:ka52" && !armorVehicles[typeId] && ((sel === 2 && !hasSpecial) || (sel === 3 && hasSpecial))) {
     this.openColorSelectMenu(player, typeId);
    } else {
     this.openVehicleControlPanel(player, typeId);
@@ -860,14 +897,18 @@ export class VehicleGarageManager {
   * @param {string} ownerId 
   * @param {string} typeId 
   */
- static onVehicleDestroyed(ownerId, typeId) {
+ static onVehicleDestroyed(ownerId, typeId, entityId) {
   if (!ownerId || !typeId) return;
 
   const owner = world.getAllPlayers().find(p => p.id === ownerId);
+  if (!owner && (armorVehicles[typeId] || typeId === "ab_ve:ka52") && entityId) world.setDynamicProperty("ab_ve:wreck_" + entityId,true);
   if (owner) {
    const garage = this.getPlayerGarage(owner);
    if (garage[typeId]) {
     garage[typeId].durability = 0;
+    if (typeId === "ab_ve:ka52") delete garage[typeId].kaLoadout;
+    if (armorVehicles[typeId]) garage[typeId].rounds = 0;
+    if (typeId === "ab_ve:btr4e") garage[typeId].cannonRounds = 0;
     garage[typeId].isSpawned = false;
     garage[typeId].entityId = null;
     this.savePlayerGarage(owner, garage);

@@ -1,0 +1,436 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.guns": {
+			"initial_state": "draw",
+			"states": {
+				"draw": {
+					"animations": [
+						"draw"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"idle": "q.any_animation_finished"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"emptyinspect": "v.emptyinspect > 0"
+						},
+						{
+							"tacreload": "v.tacreload > 0"
+						},
+						{
+							"reload": "v.reload > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0 && v.reload <=0 && v.tacreload <=0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0 && v.reload <=0 && v.tacreload <=0"
+						}
+					]
+				},
+				"idle": {
+					"animations": [
+						"idle"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"emptyinspect": "v.emptyinspect > 0"
+						},
+						{
+							"tacreload": "v.tacreload > 0"
+						},
+						{
+							"reload": "v.reload > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0 && v.reload <=0 && v.tacreload <=0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0 && v.reload <=0 && v.tacreload <=0"
+						}
+					]
+				},
+				"inspect": {
+					"animations": [
+						"inspect"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"idle": "q.any_animation_finished"
+						},
+						{
+							"emptyinspect": "v.emptyinspect > 0"
+						},
+						{
+							"tacreload": "v.tacreload > 0"
+						},
+						{
+							"reload": "v.reload > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0 && v.reload <=0 && v.tacreload <=0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0 && v.reload <=0 && v.tacreload <=0"
+						}
+					]
+				},
+				"emptyinspect": {
+					"animations": [
+						"emptyinspect"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"idle": "q.any_animation_finished"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"tacreload": "v.tacreload > 0"
+						},
+						{
+							"reload": "v.reload > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0 && v.reload <=0 && v.tacreload <=0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0 && v.reload <=0 && v.tacreload <=0"
+						}
+					]
+				},
+				"tacreload": {
+					"on_entry": [
+						"v.reload_t = query.life_time;"
+					],
+					"on_exit": [
+						"v.reload_t = query.life_time;"
+					],
+					"animations": [
+						{
+							"tacreload": "!q.is_sneaking"
+						},
+						{
+							"tacreload_ads": "q.is_sneaking"
+						}
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"idle": "q.any_animation_finished"
+						}
+					]
+				},
+				"reload": {
+					"on_entry": [
+						"v.reload_t = query.life_time;"
+					],
+					"on_exit": [
+						"v.reload_t = query.life_time;"
+					],
+					"animations": [
+						{
+							"reload": "!q.is_sneaking"
+						},
+						{
+							"reload_ads": "q.is_sneaking"
+						}
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"idle": "q.any_animation_finished"
+						}
+					]
+				},
+				"firing_1": {
+					"animations": [
+						{ "fire": "(v.ads_scoped ?? 0) == 1 ? 0.2 : 1" },
+						"idle"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"idle": "v.attachable_fire1 <= 0 && v.attachable_fire2 <= 0 && v.reload <=0 && v.tacreload <=0 && q.all_animations_finished"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"emptyinspect": "v.emptyinspect > 0"
+						},
+						{
+							"tacreload": "v.tacreload > 0"
+						},
+						{
+							"reload": "v.reload > 0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0 && v.reload <=0 && v.tacreload <=0"
+						}
+					]
+				},
+				"firing_2": {
+					"animations": [
+						{ "fire2": "(v.ads_scoped ?? 0) == 1 ? 0.2 : 1" },
+						"idle"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"idle": "v.attachable_fire1 <= 0 && v.attachable_fire2 <= 0 && v.reload <=0 && v.tacreload <=0 && q.all_animations_finished"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"emptyinspect": "v.emptyinspect > 0"
+						},
+						{
+							"tacreload": "v.tacreload > 0"
+						},
+						{
+							"reload": "v.reload > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0 && v.reload <=0 && v.tacreload <=0"
+						}
+					]
+				},
+				"unequip": {
+					"animations": [
+						"unequip"
+					],
+					"on_entry": [
+						"v.time = q.life_time;"
+					],
+					"transitions": [
+						{
+							"draw": "q.any_animation_finished && (q.life_time - v.time) >= 1"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.minigun": {
+			"initial_state": "draw",
+			"states": {
+				"draw": {
+					"animations": [
+						"draw"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"overheat": "v.overheat > 0"
+						},
+						{
+							"idle": "q.any_animation_finished"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0"
+						}
+					]
+				},
+				"idle": {
+					"animations": [
+						"idle"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"overheat": "v.overheat > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0"
+						}
+					]
+				},
+				"inspect": {
+					"animations": [
+						"inspect"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"overheat": "v.overheat > 0"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"idle": "q.any_animation_finished"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0"
+						}
+					]
+				},
+				"overheat": {
+					"animations": [
+						"overheat",
+						"idle"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"idle": "q.all_animations_finished"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0"
+						}
+					]
+				},
+				"firing_1": {
+					"animations": [
+						"fire",
+						"idle"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"overheat": "v.overheat > 0"
+						},
+						{
+							"idle": "v.attachable_fire1 <= 0 && v.attachable_fire2 <= 0 && q.all_animations_finished"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"firing_2": "v.attachable_fire2 > 0"
+						}
+					]
+				},
+				"firing_2": {
+					"animations": [
+						"fire2",
+						"idle"
+					],
+					"transitions": [
+						{
+							"unequip": "v.unequip > 0"
+						},
+						{
+							"overheat": "v.overheat > 0"
+						},
+						{
+							"idle": "v.attachable_fire1 <= 0 && v.attachable_fire2 <= 0 && q.all_animations_finished"
+						},
+						{
+							"draw": "v.draw > 0"
+						},
+						{
+							"inspect": "v.inspect > 0"
+						},
+						{
+							"firing_1": "v.attachable_fire1 > 0"
+						}
+					]
+				},
+				"unequip": {
+					"animations": [
+						"unequip"
+					],
+					"on_entry": [
+						"v.time = q.life_time;"
+					],
+					"transitions": [
+						{
+							"draw": "q.any_animation_finished && (q.life_time - v.time) >= 1"
+						}
+					]
+				}
+			}
+		}
+	}
+}

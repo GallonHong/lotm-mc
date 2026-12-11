@@ -14,10 +14,10 @@ export const HOPE_POST_QUIZZES = [
   options: [
    "Boss 会直接掉落 Legendary 蓝图",
    "限定 Epic 池内所有限定 Epic 蓝图合计概率为 5%",
-   "Commander AK 的 Legendary 蓝图可以在工作台合成"
+   "AKM「群星」 的 Legendary 蓝图可以在工作台合成"
   ],
   answer: 1,
-  explanation: "限定 Epic 蓝图共享 5% 总概率；Legendary 蓝图不由怪物直接掉落，Commander AK 蓝图也不可合成。"
+  explanation: "限定 Epic 蓝图共享 5% 总概率；Legendary 蓝图不由怪物直接掉落，AKM「群星」 蓝图也不可合成。"
  },
  {
   prompt: "安全区广播正在核实玩家守则，哪一条是真的？",

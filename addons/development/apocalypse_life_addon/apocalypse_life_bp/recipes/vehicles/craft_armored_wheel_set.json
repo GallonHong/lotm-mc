@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ab_ve:craft_armored_wheel_set"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "WAW"
+    ],
+    "key": {
+      "W": {
+        "item": "ab_ve:wheel_pair"
+      },
+      "A": {
+        "item": "ab_ve:armor_plate"
+      }
+    },
+    "result": {
+      "item": "ab_ve:armored_wheel_set",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "ab_ve:wheel_pair"
+      }
+    ]
+  }
+}

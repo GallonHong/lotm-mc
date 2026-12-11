@@ -1,0 +1,122 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:leo_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "leo:dum": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "leo:lom": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "leo:fyg": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "leo:hra": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "leo:mg": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "dum",
+          "lom",
+          "hra",
+          "fyg",
+          "mg"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.leo_turret",
+        "dum": "controller.animation.leo_dum_turret",
+        "leo_dum_reload": "animation.leo_dum_reload",
+        "lom": "controller.animation.leo_lom_turret",
+        "leo_lom_reload": "animation.leo_lom_reload",
+        "fyg": "controller.animation.leo_fyg_turret",
+        "leo_fyg_reload": "animation.leo_fyg_reload",
+        "hra": "controller.animation.leo_hra_turret",
+        "leo_kum_reload": "animation.leo_hra_reload",
+        "mg": "controller.animation.leo_mg_turret",
+        "leo_mg_reload": "animation.leo_mg_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, 0.42, 0]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","leo" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "leo_mg_reload": {"set_property":  {"leo:mg": 1}},
+      "leo_mg_reload_finish": {"set_property":  {"leo:mg": 0}},
+      "leo_lom_reload": {"set_property":  {"leo:lom": 1}},
+      "leo_lom_reload_finish": {"set_property":  {"leo:lom": 0}},
+      "leo_fyg_reload": {"set_property":  {"leo:fyg": 1}},
+      "leo_fyg_reload_finish": {"set_property":  {"leo:fyg": 0}},
+      "leo_hra_reload": {"set_property":  {"leo:hra": 1}},
+      "leo_hra_reload_finish": {"set_property":  {"leo:hra": 0}},
+      "leo_dum_reload": {"set_property":  {"leo:dum": 1}},
+      "leo_dum_reload_finish": {"set_property":  {"leo:dum": 0}}
+    }
+  }
+}

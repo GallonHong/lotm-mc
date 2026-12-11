@@ -1,0 +1,87 @@
+{
+    "format_version": "1.17.10",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "addon:vzruv_100mm",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "runtime_identifier": "minecraft:snowball"
+        },
+        "component_groups": {
+        "minecraft:exploding": {
+            "minecraft:explode": {
+                "fuseLength": 0,
+                "fuseLit": true,
+                "power": 10,
+                "causes_fire": true,
+                "fire_affected_by_griefing": true,
+                "destroy_affected_by_griefing": true,
+                "breaks_blocks": false
+            }
+        }
+        },
+        "components": {
+			"minecraft:tick_world": {
+				"distance_to_players": 250,
+				"never_despawn": false,
+				"radius": 1
+			},
+            "minecraft:timer": {
+                "time": [
+                    3,
+                    3
+                ],
+                "looping": false,
+                "time_down_event": {
+                    "event": "minecraft:explode",
+                    "target": "self"
+                }
+            },
+            "minecraft:collision_box": {
+                "width": 0.25,
+                "height": 0.25
+            },
+            "minecraft:scale": {
+                "value": 0.8
+            },
+            "minecraft:projectile": {
+                "onHit": {
+                    "impact_damage": {
+                        "damage": 10000,
+                        "knockback": true,
+                        "semi_random_diff_damage": false
+                    },
+                    "stick_in_ground": {
+                        "shake_time": 2
+                    },
+                    "definition_event": {
+                        "affectProjectile": true,
+                        "eventTrigger": {
+                            "event": "minecraft:explode",
+                            "target": "self"
+                        }
+                    }
+                },
+                "power": 5,
+                "gravity": 0.03,
+                "angleoffset": 0
+            },
+            "minecraft:physics": {}
+        },
+        "events": {
+            "minecraft:explode": {
+                "queue_command": {
+                    "command": [
+                        "particle addon:gol ~0.5 ~0.5 ~"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "minecraft:exploding"
+                    ]
+                }
+            }
+        }
+    }
+}

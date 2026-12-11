@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.test_gun.m777_aim": {
+      "loop": true,
+      "bones": {
+        "corpus": {
+          "rotation": [
+            0,
+            "q.property('test_gun:yaw')",
+            0
+          ]
+        },
+        "pushka_bmp3": {
+          "rotation": [
+            "q.property('test_gun:pitch')",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

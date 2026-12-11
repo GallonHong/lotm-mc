@@ -28,7 +28,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:ak74u',
-  name: 'AK-74U',
+  name: 'AK-74',
   tier: 'common',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -79,7 +79,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:bizon',
-  name: 'PP-19 Bizon',
+  name: 'TMP',
   tier: 'common',
   type: 'smg',
   mode: FireMode.AUTO,
@@ -132,7 +132,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:arx',
-  name: 'ARX-160',
+  name: 'G36C',
   tier: 'rare',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -183,7 +183,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:svd',
-  name: 'SVD Dragunov',
+  name: 'Mk 14 EBR',
   tier: 'rare',
   type: 'sniper',
   mode: FireMode.SEMI,
@@ -255,7 +255,7 @@ export const GUNS = [
  // Epic Quality
  {
   id: 'test_gun:pkm',
-  name: 'PKM 烈焰重机枪',
+  name: 'Mk 48 烈焰重机枪',
   tier: 'epic',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -291,7 +291,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:usas12',
-  name: 'USAS-12 嗜血狂潮',
+  name: 'AA-12 嗜血狂潮',
   tier: 'epic',
   type: 'shotgun',
   mode: FireMode.AUTO,
@@ -330,7 +330,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:m82',
-  name: 'Barrett M82',
+  name: 'GM6 Lynx',
   tier: 'epic',
   explosiveChance: 0.20,
   type: 'sniper',
@@ -350,7 +350,7 @@ export const GUNS = [
  // Legendary Quality
  {
   id: 'test_gun:ak47_commander',
-  name: 'AK-47 指挥官',
+  name: 'AKM「群星」',
   tier: 'legendary',
   type: 'rifle',
   mode: FireMode.AUTO,
@@ -369,7 +369,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:vector',
-  name: 'HK MP7',
+  name: 'M7 棱镜「暴走狂潮」',
   tier: 'legendary',
   type: 'smg',
   mode: FireMode.AUTO,
@@ -389,7 +389,7 @@ export const GUNS = [
  },
  {
   id: 'test_gun:mgl',
-  name: 'MGL 40mm',
+  name: 'M32 MGL 40mm',
   tier: 'legendary',
   type: 'special',
   mode: FireMode.SEMI,
@@ -473,10 +473,10 @@ export const GUNS = [
   mode: FireMode.AUTO, maxAmmo: 20, fireRate: 4, shootPower: 13.5,
   recoil: 0.32, reloadTime: 48, shootSound: 'test_gun.scarh_shoot',
   ammoTypeId: 'test_gun:ammo_rifle', projectileTypeId: 'test_gun:bullet_rifle', hasSkill: false,
-  stats: { damage: 18, headshotMultiplier: 1.85, armorPenetration: 0.45, damageDropOff: 0.012, maxRange: 90, knockback: { x: 0.55, y: 0.25 } }
+  stats: { damage: 20, headshotMultiplier: 1.85, armorPenetration: 0.45, damageDropOff: 0.012, maxRange: 90, knockback: { x: 0.55, y: 0.25 } }
  },
  {
-  id: 'test_gun:mp5k_relay', visualIndex: 28, name: 'MP5K「接力者」', tier: 'epic', type: 'smg',
+  id: 'test_gun:mp5k_relay', visualIndex: 28, name: 'MP5「接力者」', tier: 'epic', type: 'smg',
   mode: FireMode.AUTO, maxAmmo: 30, fireRate: 2, shootPower: 10.5,
   recoil: 0.13, reloadTime: 40, shootSound: 'test_gun.p90_shoot',
   ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_smg', hasSkill: false,

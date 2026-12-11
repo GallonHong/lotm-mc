@@ -1,0 +1,33 @@
+{
+	"format_version": "1.20.30",
+	"minecraft:item": {
+		"description": {
+			"identifier": "tacz:marlboro",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:max_stack_size": 1,
+			"minecraft:display_name": {
+				"value": "§cMarlboro"
+			},
+			"minecraft:icon": {
+				"texture": "marlboro"
+			},
+			"minecraft:hand_equipped": true,
+			"minecraft:use_modifiers": {
+				"use_duration": 3600,
+				"movement_modifier": 1.0
+			},
+			"minecraft:food": {
+				"nutrition": 0,
+				"saturation_modifier": 0,
+				"can_always_eat": true
+			},
+			"minecraft:creative_category": {
+				"parent": "equipment"
+			}
+		}
+	}
+}

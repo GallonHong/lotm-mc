@@ -1,0 +1,27 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.native.m7.weapon": {
+      "geometry": "Geometry.tg3d_native_m7_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_m7"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "sight": "!v.tg3d_ads_requested"
+        },
+        {
+          "m7_open_sights": "v.tg3d_ads_requested"
+        }
+      ]
+    }
+  }
+}

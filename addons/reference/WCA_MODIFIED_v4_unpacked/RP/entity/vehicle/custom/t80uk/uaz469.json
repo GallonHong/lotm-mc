@@ -1,0 +1,68 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:t80uk",
+      "materials": {
+        "flash": "flash",
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/t80uk",
+        "ykr": "textures/entity/vehicle/t80uk",
+        "dz0": "textures/entity/vehicle/dz0_bmp2m",
+        "dz": "textures/entity/vehicle/dz_t90",
+        "gusla": "textures/entity/vehicle/gus_t90a",
+        "gusla_2": "textures/entity/vehicle/gus2_t90a",
+        "death": "textures/entity/vehicle/t80ukd",
+        "death_ykr": "textures/entity/vehicle/t80ukd"
+      },
+      "geometry": {
+        "default": "geometry.t80uk",
+        "death": "geometry.t80uk_d",
+        "dz": "geometry.dviglo",
+        "gusla": "geometry.gus_t80uk"
+      },
+      "animations": {
+         "move": "animation.bmp2_move",
+         "rul2": "animation.bt222r_rul",
+         "engine": "animation.uaz469_engine",
+         "engine_on": "animation.uaz469_engine_on",
+        "uaz469": "controller.animation.uaz469",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "uaz469",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul2"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.perekras": "q.mark_variant != 2" },
+        { "controller.render.dz": "q.mark_variant != 2" },
+        { "controller.render.bmp2d_gusla": "!query.is_moving && q.is_alive" },
+        { "controller.render.bmp2d_gusla_move": "query.is_moving && q.is_alive" },
+        { "controller.render.car_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.bmp2_eng",
+				"engine_on": "addon.bmp2_on"
+      },
+      "particle_effects": {
+        "gazi_100mm2": "addon:gazi_100mm2",
+        "dviglo_dim": "addon:dviglo_dim",
+        "crash": "ww2:crash",
+        "crash2": "ww2:crash2",
+        "crash3": "ww2:crash3",
+        "tank": "tank:on_fire",
+        "iskri": "addon:iskri_dviglo"
+      },
+      "spawn_egg": {
+         "texture": "spawn_t72",
+        "texture_index": 0
+      }
+    }
+  }
+}

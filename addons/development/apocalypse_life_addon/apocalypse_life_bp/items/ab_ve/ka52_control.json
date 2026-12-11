@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ab_ve:ka52_control",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Ka-52 火控器 · 攻击切换 / 使用开火"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:item_lock": {
+        "mode": "lock_in_slot"
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 1000000,
+        "movement_modifier": 1.0
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "ab_dr:drone_fire_control"
+        }
+      },
+      "minecraft:keep_on_death": {},
+      "minecraft:food": {
+        "nutrition": 0,
+        "saturation_modifier": 0,
+        "can_always_eat": true
+      }
+    }
+  }
+}

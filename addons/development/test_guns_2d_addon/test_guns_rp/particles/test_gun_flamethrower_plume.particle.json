@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:flamethrower_plume",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/flamethrower_flame"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 2
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.02
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": "variable.plume_radius * 0.09",
+        "direction": "outwards"
+      },
+      "minecraft:particle_initial_speed": 0.12,
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.28
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0, 360)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          0.4,
+          0
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "variable.plume_radius",
+          "variable.plume_radius"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 32,
+          "texture_height": 32,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            32,
+            32
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          "1 - 0.18 * variable.particle_age / variable.particle_lifetime",
+          "0.85 - 0.35 * variable.particle_age / variable.particle_lifetime",
+          "0.78 * (1 - variable.particle_age / variable.particle_lifetime)"
+        ]
+      }
+    }
+  }
+}

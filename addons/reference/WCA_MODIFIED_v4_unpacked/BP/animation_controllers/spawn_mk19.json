@@ -1,0 +1,39 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.spawn_mk19": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "reload": "query.is_item_name_any('slot.weapon.mainhand',0,'addon:spawn_mk19') && q.is_using_item"
+                        }
+                    ]
+                },
+                "reload": {
+                    "animations": [
+                         "spawn_mk19"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "query.all_animations_finished"
+                        },
+                        {
+                            "unreload": "!query.is_item_name_any('slot.weapon.mainhand',0,'addon:spawn_mk19')"
+                        }
+                    ]
+                },
+                "unreload": {
+                    "on_entry": [
+                    ],
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

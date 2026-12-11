@@ -1,0 +1,37 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:ak103_gp25",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/ak103",
+        "gl": "textures/guns/gp25"
+      },
+      "geometry": {
+        "default":  "geometry.ak103",
+        "gl":  "geometry.gp25"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.ak103 = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"ak103_controller": "c.is_first_person"},
+          {"ak103_fire_controller": "variable.ak103 && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "ak103_controller": "controller.animation.ak103",
+        "ak103_reload": "animation.ak103_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow","controller.render.gl" ]
+    }
+  }
+}

@@ -1,0 +1,881 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.first_person.hide_fallback": {
+      "loop": true,
+      "bones": { "root": { "scale": 0 } }
+    },
+    "animation.tg3d.first_person.pose_compact": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "0 * (1 - variable.tg3d_aim)",
+            "-2 * (1 - variable.tg3d_aim)",
+            "-4 * (1 - variable.tg3d_aim)"
+          ],
+          "position": [
+            "math.lerp(0.85, variable.tg3d_view_aim_x + 0.55, variable.tg3d_aim)",
+            "math.lerp(0.1, variable.tg3d_view_aim_y + 2.8, variable.tg3d_aim)",
+            "math.lerp(0.08, variable.tg3d_view_aim_z, variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.pose_standard": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "0 * (1 - variable.tg3d_aim)",
+            "-2 * (1 - variable.tg3d_aim)",
+            "-4 * (1 - variable.tg3d_aim)"
+          ],
+          "position": [
+            "math.lerp(1.1, variable.tg3d_view_aim_x + 0.55, variable.tg3d_aim)",
+            "math.lerp(0.48, variable.tg3d_view_aim_y + 2.8, variable.tg3d_aim)",
+            "math.lerp(0.15, variable.tg3d_view_aim_z, variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.pose_heavy": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "0 * (1 - variable.tg3d_aim)",
+            "-2 * (1 - variable.tg3d_aim)",
+            "-4 * (1 - variable.tg3d_aim)"
+          ],
+          "position": [
+            "math.lerp(0.78, variable.tg3d_view_aim_x + 0.55, variable.tg3d_aim)",
+            "math.lerp(0.32, variable.tg3d_view_aim_y + 2.8, variable.tg3d_aim)",
+            "math.lerp(0.25, variable.tg3d_view_aim_z, variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.fire_light": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "-3.1 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            0,
+            "-0.32 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ],
+          "position": [
+            0,
+            "-0.09 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            "0.48 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.fire_standard": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "-4.25 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            0,
+            "-0.48 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ],
+          "position": [
+            0,
+            "-0.09 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            "0.65 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.fire_heavy": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "-5.6 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            0,
+            "-0.67 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ],
+          "position": [
+            0,
+            "-0.09 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            "0.88 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.fire_stream": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "-1.0 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            0,
+            "-0.14 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ],
+          "position": [
+            0,
+            "-0.09 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            "0.25 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.fire_rail": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "-3.2 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            0,
+            "-0.28 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ],
+          "position": [
+            0,
+            "-0.09 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)",
+            "0.58 * variable.tg3d_recoil_motion * (1 - 0.45 * variable.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_magazine": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [9, -5, -13],
+            "0.4": [17, -10, -23],
+            "0.64": [17, -10, -23],
+            "0.8": [6, -3, -7],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0, -1.4, 1],
+            "0.4": [0, -2.4, 1.8],
+            "0.64": [0, -2.3, 1.7],
+            "0.8": [0, -1, 0.65],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_ak47": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [7, -14, -8],
+            "0.39": [11, -28, -14],
+            "0.58": [11, -28, -14],
+            "0.7": [9, -23, -10],
+            "0.84": [4, -10, -4],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0.2, -0.65, 0.6],
+            "0.39": [0.45, -1.6, 1.15],
+            "0.58": [0.45, -1.6, 1.15],
+            "0.7": [0.32, -1.15, 0.85],
+            "0.84": [0.14, -0.45, 0.35],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_top": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [8, 5, 7],
+            "0.4": [14, 13, 16],
+            "0.64": [14, 13, 16],
+            "0.8": [5, 3, 6],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0, -1.4, 1],
+            "0.4": [0, -2.4, 1.8],
+            "0.64": [0, -2.3, 1.7],
+            "0.8": [0, -1, 0.65],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_tube": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [11, -7, -11],
+            "0.4": [17, -13, -20],
+            "0.64": [17, -13, -20],
+            "0.8": [6, -3, -7],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0, -1.4, 1],
+            "0.4": [0, -2.4, 1.8],
+            "0.64": [0, -2.3, 1.7],
+            "0.8": [0, -1, 0.65],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_launcher": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [12, -4, -8],
+            "0.4": [21, -8, -14],
+            "0.64": [21, -8, -14],
+            "0.8": [8, -3, -6],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0, -1.4, 1],
+            "0.4": [0, -2.4, 1.8],
+            "0.64": [0, -2.3, 1.7],
+            "0.8": [0, -1, 0.65],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_heavy": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [8, -3, -9],
+            "0.4": [16, -9, -17],
+            "0.64": [16, -9, -17],
+            "0.8": [8, -3, -7],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0, -1.4, 1],
+            "0.4": [0, -2.4, 1.8],
+            "0.64": [0, -2.3, 1.7],
+            "0.8": [0, -1, 0.65],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_rail": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [8, -4, -8],
+            "0.4": [15, -8, -16],
+            "0.64": [15, -8, -16],
+            "0.8": [6, -3, -6],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0, -1.4, 1],
+            "0.4": [0, -2.4, 1.8],
+            "0.64": [0, -2.3, 1.7],
+            "0.8": [0, -1, 0.65],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.reload_cylinder": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [7, -7, -12],
+            "0.4": [12, -16, -27],
+            "0.64": [12, -16, -27],
+            "0.8": [4, -4, -8],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.18": [0, -1.4, 1],
+            "0.4": [0, -2.4, 1.8],
+            "0.64": [0, -2.3, 1.7],
+            "0.8": [0, -1, 0.65],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_magazine": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "magazine": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.21": [0, 0, 0],
+            "0.39": [0, 0, 9],
+            "0.55": [0, 0, 9],
+            "0.7": [0, 0, 0],
+            "0.84": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.21": [0, 0, 0],
+            "0.39": [0, -5.3, -0.7],
+            "0.55": [0, -5.3, -0.7],
+            "0.7": [0, -0.954, 0],
+            "0.84": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_rocking_magazine": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "magazine": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.21": [0, 0, 0],
+            "0.39": [14, 0, 0],
+            "0.55": [14, 0, 0],
+            "0.7": [0, 0, 0],
+            "0.84": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.21": [0, 0, 0],
+            "0.39": [0, -5.6, 1.9],
+            "0.55": [0, -5.6, 1.9],
+            "0.7": [0, -1.008, 0],
+            "0.84": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_belt": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "belt": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.21": [0, 0, 0],
+            "0.39": [0, 0, -12],
+            "0.55": [0, 0, -12],
+            "0.7": [0, 0, 0],
+            "0.84": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.21": [0, 0, 0],
+            "0.39": [-1.4, -1.8, 0],
+            "0.55": [-1.4, -1.8, 0],
+            "0.7": [0, -0.324, 0],
+            "0.84": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_fire_slide": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "slide": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.08": [0, 0, 0],
+            "0.16": [0, 0, 0.82],
+            "0.48": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_fire_action": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "action": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.08": [0, 0, 0],
+            "0.18": [0, 0, 0.68],
+            "0.6": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_fire_bolt": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "bolt": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.08": [0, 0, 0],
+            "0.18": [0, 0, 0.72],
+            "0.55": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_fire_j_action": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "j_action": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.08": [0, 0, 0],
+            "0.18": [0, 0, 0.64],
+            "0.52": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_fire_j_pump": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "j_pump": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.08": [0, 0, 0],
+            "0.53": [0, 0, 1.15],
+            "0.94": [0, 0, 0],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_fire_spinny": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "spinny": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.33": [0, 0, 20],
+            "0.66": [0, 0, 40],
+            "1.0": [0, 0, 60]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_m1014": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "j_action": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.092219": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.092219": [0.0, 0.0, 3.32],
+            "0.250735": [0.0, 0.0, 3.32],
+            "0.262251": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_mp7": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "magazine": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.136660": [0.0, 0.0, 0.0],
+            "0.161480": [0.0, 0.0, 0.0],
+            "0.204971": [14.4834, -8.31, -10.2574],
+            "0.254649": [14.4834, -8.31, -10.2574],
+            "0.341632": [0.0, 0.0, 0.0],
+            "0.366452": [0.0, 0.0, 0.0],
+            "0.397533": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.136660": [0.0, 0.0, 0.0],
+            "0.161480": [0.0, -4.57, 0.17],
+            "0.204971": [1.5849, -15.805, 4.1253],
+            "0.254649": [0.6519, -14.6725, 9.0306],
+            "0.341632": [0.0, -4.29, 0.21],
+            "0.366452": [0.0, -4.29, 0.21],
+            "0.397533": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_p90": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "magazine": {
+          "rotation": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.101695": [0.0, 0.0, 0.0],
+            "0.129932": [4.75, 0.0, 0.0],
+            "0.169492": [4.75, 0.0, 0.0],
+            "0.226000": [1.2222, 38.0143, 15.4898],
+            "0.305085": [1.2222, 38.0143, 15.4898],
+            "0.389831": [4.7412, -0.2897, 3.488],
+            "0.418068": [4.7354, 0.3723, -4.4846],
+            "0.435017": [4.2354, 0.3723, -4.4846],
+            "0.474576": [7.25, 0.0, 0.0],
+            "0.491525": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.101695": [0.0, 0.0, 0.0],
+            "0.129932": [0.0, 0.0, 0.0],
+            "0.169492": [0.0, 0.5, 6.66],
+            "0.197729": [2.772, 0.688, 11.936],
+            "0.226000": [5.54, -0.52, 17.21],
+            "0.305085": [5.54, -0.52, 17.21],
+            "0.344644": [2.772, 0.688, 11.936],
+            "0.389831": [0.0, 0.5, 6.66],
+            "0.418068": [0.0, 0.0, 0.0],
+            "0.435017": [0.0, 0.0, 0.0],
+            "0.474576": [0.0, -0.14, 0.0],
+            "0.491525": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        },
+        "action": {
+          "position": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.627119": [0.0, 0.0, 0.0],
+            "0.655356": [0.0, 0.0, 3.2],
+            "0.672305": [0.0, 0.0, 3.2],
+            "0.683627": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_rhino": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "chamber": {
+          "rotation": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.039791": [0.0, 0.0, 0.0],
+            "0.059701": [0.0, 0.0, 70.25],
+            "0.089552": [0.0, 0.0, 62.5],
+            "0.646776": [0.0, 0.0, 62.5],
+            "0.676627": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.039791": [0.0, 0.0, 0.0],
+            "0.646776": [0.0, 0.0, 0.0],
+            "0.676627": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        },
+        "loader": {
+          "rotation": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.328358": [0.0, 0.0, 0.0],
+            "0.348269": [0.0, 0.0, 0.0],
+            "0.358209": [0.0, 0.0, 0.0],
+            "0.487552": [0.0, 0.0, 0.0],
+            "0.507463": [0.0, 0.0, 17.75],
+            "0.527373": [0.0, 0.0, 17.75],
+            "0.567164": [13.8135, 20.5255, 20.8618],
+            "0.606955": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.328358": [0.0, 0.0, 0.0],
+            "0.348269": [0.3352, 3.8651, -0.3985],
+            "0.358209": [0.486, 3.184, -2.39],
+            "0.487552": [0.486, 3.184, -2.39],
+            "0.507463": [0.294, 3.184, -2.388],
+            "0.527373": [0.294, 3.184, -2.388],
+            "0.547254": [0.498, 3.4, -1.176],
+            "0.567164": [3.242, 3.794, 2.972],
+            "0.606955": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "scale": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.328358": [0.0, 0.0, 0.0],
+            "0.348269": [1.0, 1.0, 1.0],
+            "0.358209": [1.0, 1.0, 1.0],
+            "0.487552": [1.0, 1.0, 1.0],
+            "0.567164": [1.0, 1.0, 1.0],
+            "0.577104": [0.0, 0.0, 0.0],
+            "0.606955": [0.0, 0.0, 0.0],
+            "1.000000": [1, 1, 1]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_xm7": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "magazine": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.146211": [0.0, 0.0, 0.0],
+            "0.169579": [0.0, 0.0, 0.0],
+            "0.210526": [14.4834, -8.31, -10.2574],
+            "0.257298": [14.4834, -8.31, -10.2574],
+            "0.309930": [-2.8111, -3.989, 0.4042],
+            "0.333333": [0.0, 0.0, 0.0],
+            "0.362561": [0.0, 0.0, 0.0],
+            "0.391825": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.146211": [0.0, 0.0, 0.0],
+            "0.169579": [0.0, -7.6, 0.0],
+            "0.210526": [0.6519, -14.6725, 4.2306],
+            "0.257298": [0.6519, -14.6725, 4.2306],
+            "0.309930": [0.0231, -3.1052, -0.3449],
+            "0.333333": [0.0, -2.51, 0.0],
+            "0.362561": [0.0, -2.51, 0.0],
+            "0.391825": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        },
+        "bolt": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.625719": [0.0, 0.0, 0.0],
+            "0.684211": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.625719": [0.0, 0.0, 0.0],
+            "0.660807": [0.0, 0.0, 3.6],
+            "0.684211": [0.0, 0.0, 3.6],
+            "0.695895": [0.0, 0.0, 3.2],
+            "0.707614": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_m870": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "j_pump": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.101585": [0.0, 0.0, 0.0],
+            "0.126976": [0.0, 0.0, 0.0],
+            "0.257153": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.101585": [0.0, 0.0, 0.0],
+            "0.126976": [0.0, 0.0, 0.0],
+            "0.142863": [0.0, 0.0, 4.13],
+            "0.244447": [0.0, 0.0, 4.13],
+            "0.257153": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        },
+        "j_action": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.126976": [0.0, 0.0, 0.0],
+            "0.244447": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.101585": [0.0, 0.0, 0.0],
+            "0.126976": [0.0, 0.0, 0.0],
+            "0.142863": [0.0, 0.0, 3.34],
+            "0.244447": [0.0, 0.0, 3.34],
+            "0.257153": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_ump45": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "magazine": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.285003": [0.0, 0.0, 0.0],
+            "0.305013": [0.0, 0.0, 0.0],
+            "0.339993": [51.4834, -8.31, -10.2574],
+            "0.380014": [51.4834, -8.31, -10.2574],
+            "0.435004": [0.0, 0.0, 0.0],
+            "0.455015": [0.0, 0.0, 0.0],
+            "0.480005": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.285003": [0.0, 0.0, 0.0],
+            "0.305013": [0.0, -1.94, -0.43],
+            "0.339993": [-0.3785, -15.6199, 2.9085],
+            "0.380014": [-0.3785, -15.6199, 2.9085],
+            "0.435004": [0.0, -1.94, -0.43],
+            "0.455015": [0.0, -1.94, -0.43],
+            "0.480005": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        },
+        "bolt": {
+          "rotation": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.069991": [0.0, 0.0, 0.0],
+            "0.090001": [0.0, 0.0, 0.0],
+            "0.114991": [0.0, 0.0, 0.0],
+            "0.140011": [0.0, 0.0, -35.0],
+            "0.669997": [0.0, 0.0, -35.0],
+            "0.675007": [0.0, 0.0, 0.0],
+            "0.680017": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0.0, 0.0, 0.0],
+            "0.069991": [0.0, 0.0, 0.0],
+            "0.090001": [0.0, 0.0, 4.2],
+            "0.114991": [0.0, 0.0, 4.2],
+            "0.140011": [-0.08, 0.11, 4.2],
+            "0.669997": [-0.08, 0.112, 4.2],
+            "0.675007": [0.0, 0.0, 4.2],
+            "0.680017": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.tg3d.first_person.part_reload_vep_wa2000": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "magazine": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.205596": [0.0, 0.0, 0.0],
+            "0.242998": [0.0, 0.0, 0.0],
+            "0.285053": [49.0403, 11.8918, 5.3963],
+            "0.331763": [49.0403, 11.8918, 5.3963],
+            "0.401856": [0.0, 0.0, 0.0],
+            "0.415875": [0.0, 0.0, 0.0],
+            "0.448594": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.205596": [0.0, 0.0, 0.0],
+            "0.242998": [0.0, -2.54, 0.0],
+            "0.285053": [2.2043, -7.9604, 8.9125],
+            "0.331763": [2.2043, -7.9604, 8.9125],
+            "0.401856": [0.0, -2.34, 0.0],
+            "0.415875": [0.0, -2.34, 0.0],
+            "0.448594": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        },
+        "bolt": {
+          "rotation": {
+            "0.000000": [0, 0, 0],
+            "0.598116": [0.0, 0.0, 0.0],
+            "0.672891": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          },
+          "position": {
+            "0.000000": [0, 0, 0],
+            "0.598116": [0.0, 0.0, 0.0],
+            "0.644854": [0.0, 0.0, 6.86],
+            "0.658872": [0.0, 0.0, 6.86],
+            "0.672891": [0.0, 0.0, 0.0],
+            "1.000000": [0, 0, 0]
+          }
+        }
+      }
+    }
+  }
+}

@@ -100,7 +100,7 @@
             0
           ],
           "rotation": [
-            -3,
+            "4 * variable.tg3d_kick * variable.tg3d_aim",
             0,
             0
           ]
@@ -149,7 +149,7 @@
       "bones": {
         "weapon": {
           "rotation": [
-            "15 * variable.tg3d_pose_run - (!context.is_first_person ? 3 * variable.tg3d_aim : 0)",
+            "15 * variable.tg3d_pose_run",
             "-18 * variable.tg3d_pose_run",
             "-18 * variable.tg3d_pose_run"
           ],
@@ -161,6 +161,17 @@
         }
       }
     },
+    "animation.tg3d.muzzle_second": {
+      "animation_length": 0.05,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "muzzle_flash",
+            "locator": "muzzle"
+          }
+        ]
+      }
+    },
     "animation.tg3d.muzzle_direct": {
       "animation_length": 0.05,
       "particle_effects": {
@@ -170,6 +181,34 @@
             "locator": "muzzle"
           }
         ]
+      }
+    },
+    "animation.tg3d.prism.hold_third": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            24,
+            0
+          ],
+          "rotation": [
+            85,
+            0,
+            0
+          ],
+          "scale": 0.46
+        },
+        "weapon": {
+          "position": [
+            0,
+            0,
+            -10
+          ]
+        },
+        "additional_magazine": {
+          "scale": 0
+        }
       }
     }
   }

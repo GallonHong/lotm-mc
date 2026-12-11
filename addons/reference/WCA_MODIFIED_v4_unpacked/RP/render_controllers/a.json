@@ -1,0 +1,82 @@
+{
+  "format_version":"1.8.0",
+  "render_controllers": {
+        "controller.render.large_item": {
+            "geometry": "Geometry.default",
+            "materials": [{ "*": "variable.is_enchanted ? Material.enchanted : Material.default" }],
+            "textures": ["Texture.default", "Texture.enchanted"]
+        },
+    "controller.render.bmp3_pushka": {
+       "geometry": "Geometry.bmp3",
+       "materials": [ { "*": "Material.slime" } ],
+       "textures": [ "Texture.bmp3" ],
+       "is_hurt_color": {},
+       "on_fire_color": {}
+      },
+      "controller.render.letchik": {
+         "geometry": "Geometry.letchik",
+         "materials": [ { "*": "Material.default" } ],
+         "textures": [ "Texture.letchik" ],
+         "is_hurt_color": {},
+         "on_fire_color": {}
+        },
+    "controller.render.bmp2d_gusla_move22222222222": {
+       "geometry": "Geometry.gusla",
+       "materials": [ { "*": "Material.flash" } ],
+       "textures": [ "Texture.gusla" ],
+       "is_hurt_color": {},
+       "on_fire_color": {},
+       "uv_anim": {
+         "offset": [
+           0.0,
+           "math.mod(math.floor(query.life_time * 10),2) / 2"
+         ],
+         "scale": [
+           1.0,
+           "1 / 2"
+         ]
+       }
+      },
+      "controller.render.pricel22": {
+          "textures": [
+            "query.get_name == 'sand' ? Texture.sand : (Texture.pricel)"],
+          "geometry": "Geometry.pricel",
+          "materials": [
+            { "*": "Material.default" }
+          ],
+          "part_visibility": [
+            { "*": true },
+            { "pricel": "!q.no_rider" },
+            { "anteni": "!q.is_driver" },
+            { "krishka": "!q.has_rider" },
+            { "pushka": "!q.has_rider" },
+            { "2a42": "!q.has_rider" },
+            { "2a72": "!q.has_rider" },
+            { "gilza_bmp3": "!q.has_rider" },
+            { "gilza_2a72": "!q.has_rider" }
+          ],
+          "is_hurt_color": {},
+          "on_fire_color": {}
+        },
+	"controller.render.bmp2d": {
+      "textures": ["Texture.default"],
+      "geometry": "Geometry.default",
+      "materials": [
+        { "*": "Material.default" }
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {}
+    },
+    "controller.render.bmp2d_gusla222222222": {
+        "textures": [
+    "Texture.gusla_2"
+      ],
+        "geometry": "Geometry.gusla",
+        "materials": [
+          { "*": "Material.default" }
+        ],
+        "is_hurt_color": {},
+        "on_fire_color": {}
+      }
+  }
+}

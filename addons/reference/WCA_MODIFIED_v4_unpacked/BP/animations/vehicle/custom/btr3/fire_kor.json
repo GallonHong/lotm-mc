@@ -1,0 +1,13 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.btr3_kor_fire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.8,
+            "timeline": {
+                  "0.1": ["/function svet", "/camerashake add @s 0.11 0.1 rotational", "@s ptyr_bullet", "/particle addon:30mmflash ^1.4 ^0.3 ^0.9", "/particle addon:30mmflash2 ^1.4 ^0.3 ^0.9", "/particle mw:big_explosionvspuh2 ^1.4 ^0.3 ^0.9", "/particle addon:gaz30m ^1.4 ^0.3 ^0.9", "/particle addon:iskr2m ^1.4 ^0.3 ^0.9", "/particle addon:30mmflash ^1.4 ^0.3 ^-0.9", "/particle addon:30mmflash2 ^1.4 ^0.3 ^-0.9", "/particle mw:big_explosionvspuh2 ^1.4 ^0.3 ^-0.9", "/particle addon:gaz30m ^1.4 ^0.3 ^-0.9", "/particle addon:iskr2m ^1.4 ^0.3 ^-0.9", "/playsound addon.ptyr @a ^^^0.10 200 1", "/playsound addon.vus @a", "/function btr3_kor"],
+                  "0.4": [ "/playanimation @e[type=addon:ptyr_bullet] animation.zapal2" ]
+            }
+        }
+    }
+}

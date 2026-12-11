@@ -1,0 +1,87 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_vdv_vdv_1",
+        "npc_name": "ДШРГ МОСКАЛЬ (ВДВ)",
+        "text": "выбери свой класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "снайпер",
+            "commands": [
+              "clear @p[tag=vdv]",
+              "give @p[tag=vdv] ru:b_ranec_vkpo",
+              "give @p[tag=vdv] ru:f_vkpo_emr_dhrg",
+              "give @p[tag=vdv] item:camouflage_forest",
+              "give @p[tag=vdv] ru:h_6b47_vkpo_geor_black",
+              "give @p[tag=vdv] addon:svds",
+              "give @p[tag=vdv] addon:svd_mag 7",
+              "give @p[tag=vdv] addon:rgd5 3",
+              "give @p[tag=vdv] addon:ai2 3",
+              "give @p[tag=vdv] ru:white_2",
+              "give @p[tag=vdv] addon:s"
+            ]
+          },
+          {
+            "name": "штурмовик",
+            "commands": [
+              "clear @p[tag=vdv]",
+              "give @p[tag=vdv] ru:v_6sh117_vkpo_1",
+              "give @p[tag=vdv] ru:f_vkpo_emr_dhrg",
+              "give @p[tag=vdv] ru:b_ranec_vkpo",
+              "give @p[tag=vdv] ru:h_6b47_vkpo_geor_black",
+              "give @p[tag=vdv] addon:ak12_gp25",
+              "give @p[tag=vdv] addon:ak74_mag 7",
+              "give @p[tag=vdv] addon:vog25 10",
+              "give @p[tag=vdv] addon:rgd5 3",
+              "give @p[tag=vdv] addon:ai2 3",
+              "give @p[tag=vdv] ru:white_2"
+            ]
+          },
+          {
+            "name": "пулемётчик ",
+            "commands": [
+              "clear @p[tag=vdv]",
+              "give @p[tag=vdv] ru:v_6sh117_vkpo_1",
+              "give @p[tag=vdv] ru:f_vkpo_emr_dhrg",
+              "give @p[tag=vdv] ru:b_ranec_vkpo",
+              "give @p[tag=vdv] ru:h_6b47_vkpo_geor",
+              "give @p[tag=vdv] addon:pkp",
+              "give @p[tag=vdv] addon:pkm_mag 7",
+              "give @p[tag=vdv] addon:rgd5 3",
+              "give @p[tag=vdv] addon:ai2 3",
+              "give @p[tag=vdv] ru:white_2"
+            ]
+          },
+          {
+            "name": "Гранатамётчик",
+            "commands": [
+              "clear @p[tag=vdv]",
+              "give @p[tag=vdv] addon:rpg_sumka",
+              "give @p[tag=vdv] ru:f_vkpo_emr_dhrg",
+              "give @p[tag=vdv] ru:v_6sh117_vkpo_1",
+              "give @p[tag=vdv] ru:h_6b47_vkpo_geor_black",
+              "give @p[tag=vdv] addon:ak12",
+              "give @p[tag=vdv] addon:ak74_mag 5",
+              "give @p[tag=vdv] addon:rpg7",
+              "give @p[tag=vdv] addon:pg7vl_item 4",
+              "give @p[tag=vdv] addon:rpoa 3",
+              "give @p[tag=vdv] addon:rgd5 3",
+              "give @p[tag=vdv] addon:ai2 3",
+              "give @p[tag=vdv] ru:white_2"
+            ]
+          },
+          {
+            "name": "дальше",
+            "commands": [
+              "dialogue open @p[tag=vdv] @p[tag=vdv] pa_vdv1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

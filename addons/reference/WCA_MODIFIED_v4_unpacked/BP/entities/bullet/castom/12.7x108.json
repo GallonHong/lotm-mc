@@ -1,0 +1,95 @@
+{
+    "format_version": "1.8.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "addon:12.7x108_bullet",
+            "runtime_identifier": "minecraft:snowball",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "scripts": {
+                  "animate":[
+                    "particle"
+                  ]
+            },
+            "animations":{
+             "particle": "controller.animation.particle2"
+            }
+        },
+        "components": {
+            "minecraft:timer": {
+                "time": [
+                    3,
+                    3
+                ],
+                "looping": false,
+                "time_down_event": {
+                    "event": "minecraft:explode",
+                    "target": "self"
+                }
+            },
+			 "minecraft:type_family": {
+        "family": [ "bullet","t90a" ]
+      },
+	     "minecraft:scale": {
+		   "value": 3
+		  },
+            "minecraft:collision_box": {
+                "width": 0.01,
+                "height": 0.01
+            },
+            "minecraft:break_blocks": {
+                "breakable_blocks": [
+                "glass",
+                "glass_pane",
+                "stained_glass",
+                "stained_glass_pane"
+                ]
+            },
+                "minecraft:projectile": {
+                    "on_hit": {
+                        "impact_damage": {
+                            "damage": [
+                                1000,
+                                    2000
+                            ],
+                            "knockback": false,
+                            "destroy_on_hit": true
+                        },
+                        "stick_in_ground": {
+                            "shake_time": 2
+                        },
+                        "definition_event": {
+                            "affectProjectile": true,
+                            "eventTrigger": {
+                                "event": "krovotek",
+                                "target": "self"
+                            }
+                        }
+                    },
+                    "power": 3,
+                    "gravity": 0.001,
+                    "inertia": 1,
+                    "uncertaintyBase": 3,
+                    "anchor": 1,
+                    "offset": [
+                        0,
+                        -0.1,
+                        2
+                    ],
+                    "reflectOnHurt": false,
+                    "catch_fire": false
+                },
+            "minecraft:physics": {}
+        },
+        "events": {
+            "minecraft:explode": {
+                "run_command": {
+                    "command": [
+                        "kill @s"
+                    ]
+                }
+            }
+        }
+    }
+}

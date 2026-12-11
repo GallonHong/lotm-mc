@@ -2,6 +2,7 @@
 // Rarity is pinned to the item definitions. Existing tactical passives remain in DamageHandler.
 export const EQUIPMENT_CRIT_BY_RARITY = Object.freeze({ common: 0.02, uncommon: 0.03, rare: 0.04, epic: 0.05, legendary: 0.06 });
 export const EQUIPMENT_COMBAT = Object.freeze(Object.fromEntries(Object.entries({
+ "test_gun:armor_6d45": { "slot": "Chest", "rarity": "epic", "critBonus": 0.03 },
  "test_gun:armor_fraternity": {
   "slot": "Head",
   "rarity": "common"
@@ -51,10 +52,6 @@ export const EQUIPMENT_COMBAT = Object.freeze(Object.fromEntries(Object.entries(
   "rarity": "epic"
  },
  "test_gun:armor_mlt_hg2": {
-  "slot": "Chest",
-  "rarity": "legendary"
- },
- "test_gun:armor_mlt_hg2_desert": {
   "slot": "Chest",
   "rarity": "legendary"
  },

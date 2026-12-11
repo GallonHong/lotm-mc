@@ -1,0 +1,63 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:prism_m7_impact",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/liegui_spark"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": "3 + 2 * v.prism_overdrive + v.prism_entity_hit"
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.01
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 0.025,
+        "direction": "outwards"
+      },
+      "minecraft:particle_initial_speed": "math.random(0.9, 2.1) + 0.9 * v.prism_overdrive",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "0.14 + 0.10 * v.particle_random_2"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          -3,
+          0
+        ],
+        "linear_drag_coefficient": 3
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.10 + 0.07 * v.particle_random_2",
+          "0.035 + 0.02 * v.prism_entity_hit"
+        ],
+        "facing_camera_mode": "lookat_direction",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            16,
+            16
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.particle_random_1 < 0.5 ? 0.35 : 1",
+          "v.particle_random_1 < 0.5 ? 0.9 : 0.34",
+          1,
+          "1 - v.particle_age / v.particle_lifetime"
+        ]
+      }
+    }
+  }
+}

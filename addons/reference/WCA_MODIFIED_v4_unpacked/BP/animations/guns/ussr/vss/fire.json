@@ -1,0 +1,15 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.vssfire": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 0.25,
+            "timeline": {
+                  "0.0": ["/function svet", "/camerashake add @s 0.1 0.1 rotational", "@s 9x39_bullet", "/playanimation @s animation.asval_shoot", "/playsound addon.akm_pbs @a ^^^0.10 200 1", "/function vss", "/function vss_hold" ],
+               "0.1": [
+                "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+                "@s unfire"]
+            }
+        }
+    }
+}

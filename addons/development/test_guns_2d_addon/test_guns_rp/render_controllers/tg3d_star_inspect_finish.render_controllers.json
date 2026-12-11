@@ -1,0 +1,26 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.inspect.shell": {
+      "geometry": "Geometry.star_sweep",
+      "materials": [
+        {
+          "*": "Material.scope"
+        }
+      ],
+      "textures": [
+        "Texture.star_sweep"
+      ],
+      "uv_anim": {
+        "scale": [
+          1,
+          0.001
+        ],
+        "offset": [
+          0,
+          "0.002 + 0.994 * math.clamp((v.star_core_time - 9.94) / 5.55,0,1)"
+        ]
+      }
+    }
+  }
+}

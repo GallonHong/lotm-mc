@@ -1,0 +1,480 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.gun.ads": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"blend_transition": 0.45,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"action_delay1"
+					],
+					"transitions": [
+						{
+							"ads": "q.is_sneaking"
+						}
+					]
+				},
+				"ads": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"ads"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"delay2": {
+					"blend_transition": 0.4,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"action_delay2"
+					],
+					"transitions": [
+						{
+							"setup": "q.any_animation_finished"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.gun.ads_scoped": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"blend_transition": 0.45,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 0;"
+					],
+					"animations": [
+						"action_delay1"
+					],
+					"transitions": [
+						{
+							"ads_acog_ta31_in": "q.is_sneaking && v.scope == 2"
+						},
+						{
+							"ads_elcan_4x_in": "q.is_sneaking && v.scope == 3"
+						},
+						{
+							"ads_holo_in": "q.is_sneaking && v.scope == 4"
+						},
+						{
+							"ads_mkhd_in": "q.is_sneaking && v.scope == 5"
+						},
+						{
+							"ads_t2_in": "q.is_sneaking && v.scope == 6"
+						},
+						{
+							"ads": "q.is_sneaking"
+						}
+					]
+				},
+				"ads": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"ads"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"ads_acog_ta31_in": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 1;"
+					],
+					"animations": [
+						"ads_acog_ta31",
+						"mask_delay"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						},
+						{
+							"ads_acog_ta31": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_acog_ta31": {
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 1;"
+					],
+					"on_exit": [
+						"v.ads_scoped = 0;"
+					],
+					"animations": [
+						"ads_acog_ta31"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"ads_elcan_4x_in": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 1;"
+					],
+					"animations": [
+						"ads_elcan_4x",
+						"mask_delay"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						},
+						{
+							"ads_elcan_4x": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_elcan_4x": {
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 1;"
+					],
+					"on_exit": [
+						"v.ads_scoped = 0;"
+					],
+					"animations": [
+						"ads_elcan_4x"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"delay2": {
+					"blend_transition": 0.4,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 0;"
+					],
+					"animations": [
+						"action_delay2"
+					],
+					"transitions": [
+						{
+							"setup": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_holo_in": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 1;"
+					],
+					"animations": [
+						"ads_holo",
+						"mask_delay"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						},
+						{
+							"ads_holo": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_holo": {
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 1;"
+					],
+					"on_exit": [
+						"v.ads_scoped = 0;"
+					],
+					"animations": [
+						"ads_holo"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"ads_mkhd_in": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 1;"
+					],
+					"animations": [
+						"ads_mkhd",
+						"mask_delay"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						},
+						{
+							"ads_mkhd": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_mkhd": {
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 1;"
+					],
+					"on_exit": [
+						"v.ads_scoped = 0;"
+					],
+					"animations": [
+						"ads_mkhd"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"ads_t2_in": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 1;"
+					],
+					"animations": [
+						"ads_t2",
+						"mask_delay"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						},
+						{
+							"ads_t2": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_t2": {
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 1;"
+					],
+					"on_exit": [
+						"v.ads_scoped = 0;"
+					],
+					"animations": [
+						"ads_t2"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.gun.ads_scoped_ai_awp": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"blend_transition": 0.45,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 0;"
+					],
+					"animations": [
+						"action_delay1"
+					],
+					"transitions": [
+						{
+							"ads_mkhd_in": "q.is_sneaking && v.scope == 5"
+						},
+						{
+							"ads": "q.is_sneaking"
+						}
+					]
+				},
+				"ads": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"ads"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"delay2": {
+					"blend_transition": 0.4,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 0;"
+					],
+					"animations": [
+						"action_delay2"
+					],
+					"transitions": [
+						{
+							"setup": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_mkhd_in": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 1;"
+					],
+					"animations": [
+						"ads_mkhd",
+						"mask_delay"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						},
+						{
+							"ads_mkhd": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_mkhd": {
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 1;"
+					],
+					"on_exit": [
+						"v.ads_scoped = 0;"
+					],
+					"animations": [
+						"ads_mkhd"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.gun.ads_scoped_fzbe_mosin": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"blend_transition": 0.45,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 0;"
+					],
+					"animations": [
+						"action_delay1"
+					],
+					"transitions": [
+						{
+							"ads_pu_in": "q.is_sneaking && v.scope == 7"
+						},
+						{
+							"ads": "q.is_sneaking"
+						}
+					]
+				},
+				"ads": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"ads"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				},
+				"delay2": {
+					"blend_transition": 0.4,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 0;"
+					],
+					"animations": [
+						"action_delay2"
+					],
+					"transitions": [
+						{
+							"setup": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_pu_in": {
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 0;",
+						"v.scope_aim = 1;"
+					],
+					"animations": [
+						"ads_pu",
+						"mask_delay"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						},
+						{
+							"ads_pu": "q.any_animation_finished"
+						}
+					]
+				},
+				"ads_pu": {
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true,
+					"on_entry": [
+						"v.ads_scoped = 1;"
+					],
+					"on_exit": [
+						"v.ads_scoped = 0;"
+					],
+					"animations": [
+						"ads_pu"
+					],
+					"transitions": [
+						{
+							"delay2": "!q.is_sneaking"
+						}
+					]
+				}
+			}
+		}
+	}
+}

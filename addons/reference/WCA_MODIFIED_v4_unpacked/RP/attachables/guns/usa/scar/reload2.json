@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:scar_reload2",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/nato/scar"
+      },
+      "geometry": {
+        "default":  "geometry.scar"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.scar = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"scar_controller": "c.is_first_person"},
+          {"scar_controller_third": "!c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "scar_controller": "controller.animation.scar",
+        "scar_controller_third": "controller.animation.scar_third",
+        "scar_reload2": "animation.scar_reload2",
+        "scar_reload2_third": "animation.scar_reload2_third"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "namespace": "ui:common",
+
+  "category_button@common.button": {
+    "$_texture|default": "textures/ui/White",
+    "$pressed_button_name": "button.student_button",
+    "size": [ 20, 20 ],
+    "$start|default": 10,
+    "$index|default": 0,
+    "$button_alpha|default": 0.7,
+    "$hover_text|default": "",
+    "collection_index": "$index",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "student_buttons_collection",
+        "binding_collection_prefix": "student_buttons"
+      },
+      { "binding_name": "#title_text" },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#title_text - $flag:attachments_nav = #title_text)",
+        "target_property_name": "#enabled"
+      }
+    ],
+    "controls": [
+      {"content": {
+        "type": "image",
+        "layer": 5,
+        "bindings": [
+          { "binding_name": "#dialogtext" },
+          {
+            "binding_type": "view",
+            "source_property_name": "(('%.' + ($start + 50) + 's') * #dialogtext - ('%.' + $start + 's') * #dialogtext - '\t')",
+            "target_property_name": "#texture"
+          }
+        ]
+      }},
+      {"selection": {
+        "type": "image",
+        "texture": "textures/ui/focus_border_white",
+        "size": ["100% + 2px", "100% + 2px"],
+        "bindings": [
+          { "binding_name": "#dialogtext" },
+          {
+            "binding_type": "view",
+            "source_property_name": "(('%.10s' * #dialogtext - ':') = $index)",
+            "target_property_name": "#visible"
+          }
+        ],
+        "layer": 6
+      }},
+      {"frame": {
+        "type": "image",
+        "texture": "textures/ui/focus_border_white",
+        "alpha": 0.15,
+        "color": [0, 0, 0],
+        "layer": 6
+      }},
+      {"default": {
+        "type": "image",
+        "texture": "$_texture",
+        "alpha": "$button_alpha",
+        "color": [0.5, 0.5, 0.5]
+      }},
+      {"hover": {
+        "type": "image",
+        "texture": "$_texture",
+        "alpha": "$button_alpha",
+        "color": [0.6, 0.6, 0.6],
+        "controls": [
+          {"text": {
+            "type": "label",
+            "text": "$hover_text",
+            "offset": [1, 20],
+            "shadow": true
+          }},
+          {"selection": {
+            "type": "image",
+            "texture": "textures/ui/focus_border_white",
+            "size": ["100% + 2px", "100% + 2px"],
+            "layer": 6
+          }}
+        ]
+      }},
+      {"pressed": {
+        "type": "image",
+        "alpha": "$button_alpha",
+        "texture": "$_texture",
+        "color": [0.4, 0.4, 0.4]
+      }}
+    ]
+  },
+
+  "nav_button@common.button": {
+    "$_texture|default": "textures/ui/White",
+    "$pressed_button_name": "button.student_button",
+    "$index|default": 0,
+    "layer": 4,
+    "size": [20, 20],
+    "$button_alpha|default": 0.7,
+    "collection_index": "$index",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "student_buttons_collection",
+        "binding_collection_prefix": "student_buttons"
+      }
+    ],
+    "controls": [
+      {"content": {
+        "type": "label",
+        "text": "#student_button_text",
+        "shadow": true,
+        "layer": 5,
+        "bindings": [
+          {
+            "binding_name": "#student_button_text",
+            "binding_type": "collection",
+            "binding_collection_name": "student_buttons_collection"
+          }
+        ]
+      }},
+      {"frame": {
+        "type": "image",
+        "texture": "textures/ui/focus_border_white",
+        "alpha": 0.15,
+        "color": [0, 0, 0],
+        "layer": 6
+      }},
+      {"default": {
+        "type": "image",
+        "texture": "$_texture",
+        "alpha": "$button_alpha",
+        "color": [0.5, 0.5, 0.5]
+      }},
+      {"hover": {
+        "type": "image",
+        "texture": "$_texture",
+        "alpha": "$button_alpha",
+        "color": [0.6, 0.6, 0.6],
+        "controls": [
+          {"selection": {
+            "type": "image",
+            "texture": "textures/ui/focus_border_white",
+            "size": ["100% + 2px", "100% + 2px"],
+            "layer": 6
+          }}
+        ]
+      }},
+      {"pressed": {
+        "type": "image",
+        "texture": "$_texture",
+        "alpha": "$button_alpha",
+        "color": [0.4, 0.4, 0.4]
+      }}
+    ]
+  }
+}

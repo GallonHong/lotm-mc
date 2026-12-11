@@ -2,50 +2,59 @@
   "resource_pack_name": "test_guns_rp",
   "texture_name": "atlas.items",
   "texture_data": {
+    "test_gun_kc17_creation": {"textures": "textures/items/model_refresh/kc17_creation"},
+    "test_gun_blueprint_kc17_creation": {"textures": "textures/blueprints/model_refresh/kc17_creation"},
+    "test_gun_dualblade_saint": {"textures": "textures/items/model_refresh/dualblade_saint"},
+    "test_gun_blueprint_dualblade_saint": {"textures": "textures/blueprints/model_refresh/dualblade_saint"},
+    "test_gun_armor_6d45": {"textures":"textures/items/armor_6d45"},
+    "test_gun_m777": {"textures":"textures/items/field_guns/m777"},
+    "test_gun_zu23": {"textures":"textures/items/field_guns/zu23"},
     "test_gun_ak47": {
-      "textures": "textures/guns/ak47_dz"
+      "textures": "textures/items/model_refresh/ak47"
     },
     "test_gun_ak74u": {
-      "textures": "textures/guns/ak74u_dz"
+      "textures": "textures/items/model_refresh/ak74u"
     },
     "test_gun_shotgun": {
-      "textures": "textures/guns/m870_dz"
+      "textures": "textures/items/model_refresh/shotgun"
     },
     "test_gun_m1897": {
       "textures": "textures/guns/m1897_dz"
     },
     "test_gun_bizon": {
-      "textures": "textures/guns/bizon_actual"
+      "textures": "textures/items/model_refresh/bizon"
     },
     "test_gun_glock": {
-      "textures": "textures/guns/glock_dz"
+      "textures": "textures/items/model_refresh/glock"
     },
+    "test_gun_qbz95": { "textures": "textures/items/model_refresh/qbz95" },
+    "test_gun_blueprint_qbz95": { "textures": "textures/blueprints/model_refresh/qbz95" },
     "test_gun_scarh": {
-      "textures": "textures/guns/scarh_actual"
+      "textures": "textures/items/model_refresh/scarh"
     },
     "test_gun_arx": {
-      "textures": "textures/guns/arx_actual"
+      "textures": "textures/items/model_refresh/arx"
     },
     "test_gun_p90": {
-      "textures": "textures/guns/p90_actual"
+      "textures": "textures/items/model_refresh/p90"
     },
     "test_gun_deagle": {
       "textures": "textures/guns/deagle_actual"
     },
     "test_gun_svd": {
-      "textures": "textures/guns/svd_dz"
+      "textures": "textures/items/model_refresh/svd"
     },
     "test_gun_m1014": {
-      "textures": "textures/guns/m1014_dz"
+      "textures": "textures/items/model_refresh/m1014"
     },
     "test_gun_m82": {
-      "textures": "textures/guns/m82_actual"
+      "textures": "textures/items/model_refresh/m82"
     },
     "test_gun_vector": {
-      "textures": "textures/guns/vector_base"
+      "textures": "textures/items/model_refresh/vector"
     },
     "test_gun_mgl": {
-      "textures": "textures/guns/mgl_actual"
+      "textures": "textures/items/model_refresh/mgl"
     },
     "test_gun_arc_emitter": {
       "textures": "textures/guns/arc_emitter_actual"
@@ -102,7 +111,7 @@
       "textures": "textures/parts/part_heavy_barrel"
     },
     "test_gun_part_drum_mag": {
-      "textures": "textures/parts/part_receiver"
+      "textures": "textures/parts/drum_mag_inventory_generated"
     },
     "test_gun_part_shield_frame": {
       "textures": "textures/parts/part_shield_frame"
@@ -111,19 +120,19 @@
       "textures": "textures/parts/part_military_fcu"
     },
     "test_gun_part_plasma_core": {
-      "textures": "textures/ammo/ammo_battery"
+      "textures": "textures/parts/plasma_core_inventory_generated"
     },
     "test_gun_part_tungsten_bolt": {
       "textures": "textures/parts/part_heavy_barrel"
     },
     "test_gun_part_deflection_generator": {
-      "textures": "textures/items/riot_shield"
+      "textures": "textures/parts/deflection_generator_inventory_generated"
     },
     "test_gun_part_ion_thruster": {
-      "textures": "textures/items/jetpack"
+      "textures": "textures/parts/ion_thruster_inventory_generated"
     },
     "test_gun_blueprint_blank": {
-      "textures": "textures/blueprints/blueprint_blank"
+      "textures": "textures/blueprints/generated/blank"
     },
     "test_gun_blueprint_common": {
       "textures": "textures/blueprints/blueprint_common"
@@ -141,7 +150,7 @@
       "textures": "textures/guns/m79_dz"
     },
     "test_gun_blueprint_m79": {
-      "textures": "textures/blueprints/blueprint_rare"
+      "textures": "textures/blueprints/generated/m79"
     },
     "test_gun_rpg": {
       "textures": "textures/guns/rpg"
@@ -150,19 +159,19 @@
       "textures": "textures/ammo/ammo_rocket"
     },
     "test_gun_blueprint_rpg": {
-      "textures": "textures/blueprints/blueprint_rpg"
+      "textures": "textures/blueprints/generated/rpg"
     },
     "test_gun_flash_shield": {
       "textures": "textures/items/flash_shield"
     },
     "test_gun_blueprint_flash_shield": {
-      "textures": "textures/blueprints/blueprint_flash_shield"
+      "textures": "textures/blueprints/generated/flash_shield"
     },
     "test_gun_ak47_commander": {
-      "textures": "textures/guns/ak47_commander"
+      "textures": "textures/items/model_refresh/ak47_commander"
     },
     "test_gun_blueprint_ak47_commander": {
-      "textures": "textures/blueprints/blueprint_ak47_commander"
+      "textures": "textures/blueprints/model_refresh/ak47_commander"
     },
     "test_gun_combat_knife": {
       "textures": "textures/items/combat_knife"
@@ -180,13 +189,13 @@
       "textures": "textures/items/katana"
     },
     "test_gun_blueprint_kukri_machete": {
-      "textures": "textures/blueprints/blueprint_kukri_machete"
+      "textures": "textures/blueprints/generated/kukri_machete"
     },
     "test_gun_blueprint_katana": {
-      "textures": "textures/blueprints/blueprint_katana"
+      "textures": "textures/blueprints/generated/katana"
     },
     "test_gun_usas12": {
-      "textures": "textures/guns/usas12"
+      "textures": "textures/items/model_refresh/usas12"
     },
     "test_gun_part_fabric_rag": {
       "textures": "textures/parts/part_fabric_rag"
@@ -201,7 +210,7 @@
       "textures": "textures/parts/part_ceramic_plate"
     },
     "test_gun_part_exo_core": {
-      "textures": "textures/parts/part_exo_core"
+      "textures": "textures/parts/exo_core_inventory_generated"
     },
     "test_gun_cloth_beanie_black": {
       "textures": "textures/clothing/cloth_beanie_black"
@@ -255,7 +264,7 @@
       "textures": "textures/clothing/cloth_trackpants_black"
     },
     "test_gun_armor_tactical_helmet": {
-      "textures": "textures/clothing/armor_tactical_helmet"
+      "textures": "textures/armor/tactical_helmet_inventory_generated"
     },
     "test_gun_armor_gasmask": {
       "textures": "textures/clothing/armor_gasmask"
@@ -270,7 +279,7 @@
       "textures": "textures/clothing/armor_police_vest"
     },
     "test_gun_armor_assault_vest": {
-      "textures": "textures/clothing/armor_assault_vest"
+      "textures": "textures/armor/assault_vest_inventory_generated"
     },
     "test_gun_armor_hazmat_top": {
       "textures": "textures/clothing/armor_hazmat_top"
@@ -282,37 +291,37 @@
       "textures": "textures/clothing/armor_gorka_bottom"
     },
     "test_gun_armor_epic_titan_vest": {
-      "textures": "textures/clothing/armor_epic_titan_vest"
+      "textures": "textures/armor/epic_titan_vest_inventory_generated"
     },
     "test_gun_armor_epic_ghillie_suit": {
       "textures": "textures/clothing/armor_epic_ghillie_suit"
     },
     "test_gun_pkm": {
-      "textures": "textures/guns/pkm"
+      "textures": "textures/items/model_refresh/pkm"
     },
     "test_gun_rpk": {
-      "textures": "textures/guns/rpk"
+      "textures": "textures/items/model_refresh/rpk"
     },
     "test_gun_m1014_ward": {
-      "textures": "textures/guns/m1014_ward"
+      "textures": "textures/items/model_refresh/m1014_ward"
     },
     "test_gun_ammo_belt_100": {
       "textures": "textures/ammo/ammo_belt_100_generated"
     },
     "test_gun_blueprint_pkm": {
-      "textures": "textures/blueprints/blueprint_epic"
+      "textures": "textures/blueprints/model_refresh/pkm"
     },
     "test_gun_blueprint_rpk": {
-      "textures": "textures/blueprints/blueprint_rare"
+      "textures": "textures/blueprints/model_refresh/rpk"
     },
     "test_gun_blueprint_m1014_ward": {
-      "textures": "textures/blueprints/blueprint_epic"
+      "textures": "textures/blueprints/model_refresh/m1014_ward"
     },
     "test_gun_blueprint_usas12": {
-      "textures": "textures/blueprints/blueprint_epic"
+      "textures": "textures/blueprints/model_refresh/usas12"
     },
     "test_gun_blueprint_dbss": {
-      "textures": "textures/blueprints/blueprint_legendary"
+      "textures": "textures/blueprints/generated/dbss"
     },
     "test_gun_armor_night_vision": {
       "textures": "textures/items/armor_night_vision"
@@ -366,109 +375,67 @@
       "textures": "textures/items/pamobile/atg_mlt_hg2"
     },
     "test_gun_blueprint_armor_mlt_hg2": {
-      "textures": "textures/blueprints/blueprint_legendary"
-    },
-    "test_gun_armor_mlt_hg2_desert": {
-      "textures": "textures/items/pamobile/atg_mlt_hg2_desert"
+      "textures": "textures/blueprints/generated/armor_mlt_hg2"
     },
     "test_gun_armor_killa_6b13": {
       "textures": "textures/items/pamobile/atg_killa_6b13"
     },
     "test_gun_blueprint_armor_killa_6b13": {
-      "textures": "textures/blueprints/blueprint_legendary"
+      "textures": "textures/blueprints/generated/armor_killa_6b13"
     },
     "test_gun_armor_ocf_gpnvg18": {
       "textures": "textures/items/pamobile/atg_ocf_gpnvg18"
     },
     "test_gun_blueprint_armor_ocf_gpnvg18": {
-      "textures": "textures/blueprints/blueprint_legendary"
-    },
-    "test_gun_armor_ocf_gpnvg18_desert": {
-      "textures": "textures/items/pamobile/atg_ocf_gpnvg18_desert"
-    },
-    "test_gun_armor_ocf_gpnvg18_up": {
-      "textures": "textures/items/pamobile/atg_ocf_gpnvg18_up"
+      "textures": "textures/blueprints/generated/armor_ocf_gpnvg18"
     },
     "test_gun_armor_mch_fc": {
       "textures": "textures/items/pamobile/atg_mch_fc"
     },
     "test_gun_blueprint_armor_mch_fc": {
-      "textures": "textures/blueprints/blueprint_epic"
-    },
-    "test_gun_armor_mch_fc_desert": {
-      "textures": "textures/items/pamobile/atg_mch_fc_desert"
-    },
-    "test_gun_armor_mch_fc_up": {
-      "textures": "textures/items/pamobile/atg_mch_fc_up"
+      "textures": "textures/blueprints/generated/armor_mch_fc"
     },
     "test_gun_armor_ca_pvs31": {
       "textures": "textures/items/pamobile/atg_ca_pvs31"
     },
     "test_gun_blueprint_armor_ca_pvs31": {
-      "textures": "textures/blueprints/blueprint_epic"
-    },
-    "test_gun_armor_ca_pvs31_desert": {
-      "textures": "textures/items/pamobile/atg_ca_pvs31_desert"
-    },
-    "test_gun_armor_ca_pvs_31_up": {
-      "textures": "textures/items/pamobile/atg_ca_pvs_31_up"
+      "textures": "textures/blueprints/generated/armor_ca_pvs31"
     },
     "test_gun_armor_jpc_2": {
       "textures": "textures/items/pamobile/atg_jpc_2"
     },
     "test_gun_blueprint_armor_jpc_2": {
-      "textures": "textures/blueprints/blueprint_epic"
-    },
-    "test_gun_armor_jpc_2_desert": {
-      "textures": "textures/items/pamobile/atg_jpc_2_desert"
+      "textures": "textures/blueprints/generated/armor_jpc_2"
     },
     "test_gun_armor_emr_6b13": {
       "textures": "textures/items/pamobile/atg_emr_6b13"
     },
     "test_gun_blueprint_armor_emr_6b13": {
-      "textures": "textures/blueprints/blueprint_rare"
+      "textures": "textures/blueprints/generated/armor_emr_6b13"
     },
     "test_gun_armor_ala_spc": {
       "textures": "textures/items/pamobile/atg_ala_spc"
     },
     "test_gun_blueprint_armor_ala_spc": {
-      "textures": "textures/blueprints/blueprint_rare"
+      "textures": "textures/blueprints/generated/armor_ala_spc"
     },
     "test_gun_armor_oc_amp": {
       "textures": "textures/items/pamobile/atg_oc_amp"
     },
     "test_gun_blueprint_armor_oc_amp": {
-      "textures": "textures/blueprints/blueprint_rare"
-    },
-    "test_gun_armor_black_ghillie": {
-      "textures": "textures/items/pamobile/atg_black_ghillie"
-    },
-    "test_gun_blueprint_armor_black_ghillie": {
-      "textures": "textures/blueprints/blueprint_rare"
-    },
-    "test_gun_armor_oak_ghillie": {
-      "textures": "textures/items/pamobile/atg_oak_ghillie"
-    },
-    "test_gun_blueprint_armor_oak_ghillie": {
-      "textures": "textures/blueprints/blueprint_common"
-    },
-    "test_gun_armor_m50": {
-      "textures": "textures/items/pamobile/atg_m50"
-    },
-    "test_gun_blueprint_armor_m50": {
-      "textures": "textures/blueprints/blueprint_rare"
+      "textures": "textures/blueprints/generated/armor_oc_amp"
     },
     "test_gun_armor_goggles_black": {
       "textures": "textures/items/pamobile/atg_goggles_black"
     },
     "test_gun_blueprint_armor_goggles_black": {
-      "textures": "textures/blueprints/blueprint_common"
+      "textures": "textures/blueprints/generated/armor_goggles_black"
     },
     "test_gun_armor_goggles_red": {
       "textures": "textures/items/pamobile/atg_goggles_red"
     },
     "test_gun_blueprint_armor_goggles_red": {
-      "textures": "textures/blueprints/blueprint_common"
+      "textures": "textures/blueprints/generated/armor_goggles_red"
     },
     "test_gun_part_armor_plate": {
       "textures": "textures/items/pamobile/atg_armor_plate"
@@ -480,7 +447,7 @@
       "textures": "textures/guns/liegui"
     },
     "test_gun_blueprint_liegui": {
-      "textures": "textures/items/blueprint_liegui"
+      "textures": "textures/blueprints/generated/liegui"
     },
     "test_gun_salvage_cleaver": {
       "textures": "textures/items/survival_melee/salvage_cleaver"
@@ -492,7 +459,7 @@
       "textures": "textures/items/survival_melee/pulse_spear"
     },
     "test_gun_blueprint_baizhan": {
-      "textures": "textures/blueprints/blueprint_legendary"
+      "textures": "textures/blueprints/generated/baizhan"
     },
     "test_gun_baizhan": {
       "textures": "textures/guns/baizhan"
@@ -501,19 +468,19 @@
       "textures": "textures/guns/scarh_stripper"
     },
     "test_gun_blueprint_scarh_stripper": {
-      "textures": "textures/guns/blueprint_scarh_stripper"
+      "textures": "textures/blueprints/generated/scarh_stripper"
     },
     "test_gun_mp5k_relay": {
-      "textures": "textures/guns/mp5k_relay"
+      "textures": "textures/items/model_refresh/mp5k_relay"
     },
     "test_gun_blueprint_mp5k_relay": {
-      "textures": "textures/guns/blueprint_mp5k_relay"
+      "textures": "textures/blueprints/model_refresh/mp5k_relay"
     },
     "test_gun_python_finale": {
       "textures": "textures/guns/python_finale"
     },
     "test_gun_blueprint_python_finale": {
-      "textures": "textures/guns/blueprint_python_finale"
+      "textures": "textures/blueprints/generated/python_finale"
     },
     "test_gun_flamethrower": {
       "textures": "textures/guns/flamethrower"
@@ -522,7 +489,7 @@
       "textures": "textures/guns/high_pressure_fuel"
     },
     "test_gun_blueprint_flamethrower": {
-      "textures": "textures/guns/blueprint_flamethrower"
+      "textures": "textures/blueprints/generated/flamethrower"
     },
     "octo_arreio": {
       "textures": "textures/octo/ock_arreio_icon"
@@ -546,25 +513,136 @@
       "textures": "textures/items/vep_m134"
     },
     "test_gun_blueprint_m134": {
-      "textures": "textures/items/blueprint_liegui"
+      "textures": "textures/blueprints/generated/m134"
     },
     "test_gun_javelin": {
       "textures": "textures/items/vep_javelin"
     },
     "test_gun_blueprint_javelin": {
-      "textures": "textures/items/blueprint_liegui"
+      "textures": "textures/blueprints/generated/javelin"
     },
     "test_gun_mp7": {
-      "textures": "textures/items/vep_mp7"
+      "textures": "textures/items/model_refresh/mp7"
     },
     "test_gun_blueprint_mp7": {
-      "textures": "textures/items/blueprint_arx"
+      "textures": "textures/blueprints/model_refresh/vector"
     },
     "test_gun_wa2000": {
-      "textures": "textures/items/vep_wa2000"
+      "textures": "textures/items/model_refresh/wa2000"
     },
     "test_gun_blueprint_wa2000": {
-      "textures": "textures/items/blueprint_arx"
+      "textures": "textures/blueprints/model_refresh/wa2000"
+    },
+    "test_gun_blueprint_ak47": {
+      "textures": "textures/blueprints/model_refresh/ak47"
+    },
+    "test_gun_blueprint_ak74u": {
+      "textures": "textures/blueprints/model_refresh/ak74u"
+    },
+    "test_gun_blueprint_arc": {
+      "textures": "textures/blueprints/generated/arc"
+    },
+    "test_gun_blueprint_armor_analyzer": {
+      "textures": "textures/blueprints/generated/armor_analyzer"
+    },
+    "test_gun_blueprint_armor_fraternity": {
+      "textures": "textures/blueprints/generated/armor_fraternity"
+    },
+    "test_gun_blueprint_armor_immortal_mask": {
+      "textures": "textures/blueprints/generated/armor_immortal_mask"
+    },
+    "test_gun_blueprint_armor_immortal_pants": {
+      "textures": "textures/blueprints/generated/armor_immortal_pants"
+    },
+    "test_gun_blueprint_armor_immortal_vest": {
+      "textures": "textures/blueprints/generated/armor_immortal_vest"
+    },
+    "test_gun_blueprint_armor_mob_chest": {
+      "textures": "textures/blueprints/generated/armor_mob_chest"
+    },
+    "test_gun_blueprint_armor_mob_mask": {
+      "textures": "textures/blueprints/generated/armor_mob_mask"
+    },
+    "test_gun_blueprint_armor_mob_pants": {
+      "textures": "textures/blueprints/generated/armor_mob_pants"
+    },
+    "test_gun_blueprint_armor_night_vision": {
+      "textures": "textures/blueprints/generated/armor_night_vision"
+    },
+    "test_gun_blueprint_armor_tech": {
+      "textures": "textures/blueprints/generated/armor_tech"
+    },
+    "test_gun_blueprint_armor_wasp_boots": {
+      "textures": "textures/blueprints/generated/armor_wasp_boots"
+    },
+    "test_gun_blueprint_armor_wasp_mask": {
+      "textures": "textures/blueprints/generated/armor_wasp_mask"
+    },
+    "test_gun_blueprint_armor_wasp_pants": {
+      "textures": "textures/blueprints/generated/armor_wasp_pants"
+    },
+    "test_gun_blueprint_armor_wasp_rig": {
+      "textures": "textures/blueprints/generated/armor_wasp_rig"
+    },
+    "test_gun_blueprint_arx": {
+      "textures": "textures/blueprints/model_refresh/arx"
+    },
+    "test_gun_blueprint_bizon": {
+      "textures": "textures/blueprints/model_refresh/bizon"
+    },
+    "test_gun_blueprint_deagle": {
+      "textures": "textures/blueprints/generated/deagle"
+    },
+    "test_gun_blueprint_glock": {
+      "textures": "textures/blueprints/model_refresh/glock"
+    },
+    "test_gun_blueprint_helmet_tactical": {
+      "textures": "textures/blueprints/generated/helmet_tactical"
+    },
+    "test_gun_blueprint_jetpack": {
+      "textures": "textures/blueprints/generated/jetpack"
+    },
+    "test_gun_blueprint_m1014": {
+      "textures": "textures/blueprints/model_refresh/m1014"
+    },
+    "test_gun_blueprint_m1897": {
+      "textures": "textures/blueprints/generated/m1897"
+    },
+    "test_gun_blueprint_m82": {
+      "textures": "textures/blueprints/model_refresh/m82"
+    },
+    "test_gun_blueprint_m870": {
+      "textures": "textures/blueprints/model_refresh/shotgun"
+    },
+    "test_gun_blueprint_mgl": {
+      "textures": "textures/blueprints/model_refresh/mgl"
+    },
+    "test_gun_blueprint_mp7_epic": {
+      "textures": "textures/blueprints/model_refresh/mp7"
+    },
+    "test_gun_blueprint_octo_arreio": {
+      "textures": "textures/blueprints/generated/octo_arreio"
+    },
+    "test_gun_blueprint_p90": {
+      "textures": "textures/blueprints/model_refresh/p90"
+    },
+    "test_gun_blueprint_riot_shield": {
+      "textures": "textures/blueprints/generated/riot_shield"
+    },
+    "test_gun_blueprint_scarh": {
+      "textures": "textures/blueprints/model_refresh/scarh"
+    },
+    "test_gun_blueprint_svd": {
+      "textures": "textures/blueprints/model_refresh/svd"
+    },
+    "test_gun_blueprint_titan_chest": {
+      "textures": "textures/blueprints/generated/titan_chest"
+    },
+    "test_gun_blueprint_vest_heavy": {
+      "textures": "textures/blueprints/generated/vest_heavy"
+    },
+    "test_gun_blueprint_vest_light": {
+      "textures": "textures/blueprints/generated/vest_light"
     }
   }
 }

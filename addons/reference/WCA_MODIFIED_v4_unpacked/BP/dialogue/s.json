@@ -1,0 +1,100 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "sso_scene",
+        "npc_name": "ССО Украины",
+        "text": "",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p ua:h_ops_mawka",
+              "give @p ua:v_peryn_mawka",
+              "give @p ua:tactic_backpack",
+              "give @p ua:mawka",
+              "give @p addon:m4a1_m68",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Разведчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_peryn_mawka",
+              "give @p ua:mawka_flis",
+              "give @p ua:tactic_backpack",
+              "give @p ua:h_ops_mawka",
+              "give @p addon:m4a1_m68_pbs",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Гранатамётчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_korsar_m3s",
+              "give @p ua:mm14_flis",
+              "give @p addon:rpg_sumka",
+              "give @p ua:h_ops_mm14_lenta",
+              "give @p addon:m4a1_m68",
+              "give @p addon:rpoa 2",
+              "give @p addon:rpg7",
+              "give @p addon:pg7vl_item 4",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Пулемётчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_korsar_m3s",
+              "give @p ua:f_mm14",
+              "give @p ua:tactic_backpack",
+              "give @p ua:h_ops_mm14_lenta",
+              "give @p addon:m249pip_m68",
+              "give @p addon:m249_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Снайпер",
+            "commands": [
+              "clear @p",
+              "give @p item:camouflage_forest",
+              "give @p ua:f_hizhak",
+              "give @p ua:tactic_backpack",
+              "give @p ua:h_ops_mawka",
+              "give @p addon:svd",
+              "give @p addon:svd_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "дальше",
+            "commands": [
+              "dialogue open @p @p sso1_scene"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

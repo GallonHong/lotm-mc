@@ -1,0 +1,117 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.asval": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo = query.is_item_name_any('slot.inventory', 0, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 1, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 2, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 3, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 4, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 5, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 6, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 7, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 8, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 9, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 10, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 11, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 12, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 13, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 14, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 15, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 16, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 17, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 18, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 19, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 20, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 21, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 22, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 23, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 24, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 25, 'addon:asval_mag') || query.is_item_name_any('slot.inventory', 26, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 0, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 1, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 2, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 3, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 4, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 5, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 6, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 7, 'addon:asval_mag') || query.is_item_name_any('slot.hotbar', 8, 'addon:asval_mag');",
+                        "variable.ammo2 = query.is_item_name_any('slot.hotbar', 0, 'addon:asval') || query.is_item_name_any('slot.hotbar', 1, 'addon:asval') || query.is_item_name_any('slot.hotbar', 2, 'addon:asval') || query.is_item_name_any('slot.hotbar', 3, 'addon:asval') || query.is_item_name_any('slot.hotbar', 4, 'addon:asval') || query.is_item_name_any('slot.hotbar', 5, 'addon:asval') || query.is_item_name_any('slot.hotbar', 6, 'addon:asval') || query.is_item_name_any('slot.hotbar', 7, 'addon:asval') || query.is_item_name_any('slot.hotbar', 8, 'addon:asval');"
+                    ],
+                    "transitions": [
+                        {
+                            "shoot": "(query.property('asval:gp25') == 0 || query.property('asval:gp25') == 4) && q.property('addon:gun') == 0 && query.equipped_item_any_tag('slot.weapon.mainhand','asval') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "unfire": "query.equipped_item_any_tag('slot.weapon.mainhand','asval') && !q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "reload": "q.property('addon:gun') == 1 && query.equipped_item_any_tag('slot.weapon.mainhand','asval') && q.is_using_item && query.all_animations_finished && v.ammo"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:asval_mag') && q.scoreboard('asval') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2"
+                        },
+                        {
+                            "hold_gp1": "query.equipped_item_any_tag('slot.weapon.mainhand','asval') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.property('asval:gp25') == 1"
+                        },
+                        {
+                            "hold_gp": "query.equipped_item_any_tag('slot.weapon.mainhand','asval') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.property('asval:gp25') == 3"
+                        }
+                    ]
+                },
+                "shoot": {
+                    "animations": [
+                        "asvalfire"
+                    ],
+                    "transitions": [
+                        {
+                            "unfire": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unfire": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+                        "@s unfire"
+                    ]
+                },
+                "reload2": {
+                    "animations": [
+                        "asvalreload2"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "reload": {
+                    "animations": [
+                        "asvalreload"
+                    ],
+                    "transitions": [
+                        {
+                            "unreload": "q.property('addon:gun') != 2 && !query.equipped_item_any_tag('slot.weapon.mainhand','asval')"
+                        },
+                        {
+                            "unreload": "!query.equipped_item_any_tag('slot.weapon.mainhand','asval')"
+                        },
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unreload": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "@s gun:empty"
+                    ]
+                },
+                "hold_empty": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar §cEmpty"
+                    ]
+                },
+                "hold_gp": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                },
+                "hold_gp1": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

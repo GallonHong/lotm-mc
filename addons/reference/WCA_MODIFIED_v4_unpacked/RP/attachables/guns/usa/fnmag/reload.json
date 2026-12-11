@@ -1,0 +1,44 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:fnmag_reload",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/nato/fnmag"
+      },
+      "geometry": {
+        "default":  "geometry.fnmag"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.fnmag = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"fnmag_item": "c.is_first_person"},
+          {"fnmag_item_third": "!c.is_first_person && !query.is_riding"},
+          {"fnmag_controller_sneak": "!c.is_first_person && query.is_riding"},
+          {"fnmag_controller": "c.is_first_person"},
+          {"fnmag_controller_third": "!c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "fnmag_controller": "controller.animation.fnmag",
+        "fnmag_controller_third": "controller.animation.fnmag_third",
+        "fnmag_controller_sneak": "controller.animation.fnmag_sneak",
+        "fnmag_sneak": "animation.fnmag_sneak",
+        "fnmag_reload_sneak": "animation.fnmag_reload_sneak",
+        "fnmag_reload2_sneak": "animation.fnmag_reload2_sneak",
+        "fnmag_item_third": "animation.fnmag_item_third",
+        "fnmag_item": "animation.fnmag_item",
+        "fnmag_reload": "animation.fnmag_reload",
+        "fnmag_reload_third": "animation.fnmag_reload_third"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

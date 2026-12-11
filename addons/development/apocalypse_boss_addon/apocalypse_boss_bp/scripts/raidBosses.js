@@ -1,3 +1,4 @@
+import { bossSkillTargets } from "./bossSkillTargets.js";
 import { isCombatExcluded } from "./downedTarget.js";
 /**
  * Raid bosses imported from the "Bosses Rise" reference add-on (Block Factory).
@@ -20,6 +21,7 @@ import { isPvpArea } from "./pvpIsolation.js";
 import { isLiveEntity, isWeeklyBoss, canWeeklyBossTarget, enforceWeeklyArmor } from "./weeklyRaid.js";
 
 const RAID_ARMOR = 10;
+const WEEKLY_DAMAGE_MULTIPLIER = 0.7;
 const SANDWORM = "apoc_boss:sandworm";
 const ABOMINATION = "apoc_boss:abomination";
 const RAID_TYPES = new Set([SANDWORM, ABOMINATION]);
@@ -31,10 +33,11 @@ const tick = () => system.currentTick;
 const stateOf = entity => {
  let entry = runtime.get(entity.id);
  if (!entry) {
-  entry = { initialized: false, busyUntil: 0, nextAttack: 0 };
+  const weekly = isWeeklyBoss(entity);
+  entry = { initialized: false, busyUntil: 0, nextAttack: 0, damageMultiplier: weekly ? WEEKLY_DAMAGE_MULTIPLIER : 1 };
   runtime.set(entity.id, entry);
   // Restore native AI on ordinary bosses already persisted before component groups.
-  if (!isWeeklyBoss(entity)) { try { entity.triggerEvent("apoc_boss:normal_spawn"); } catch {} }
+  if (!weekly) { try { entity.triggerEvent("apoc_boss:normal_spawn"); } catch {} }
  }
  return entry;
 };
@@ -71,10 +74,14 @@ function canTarget(entity, player) {
  } catch { return false; }
 }
 
+function raidTargets(entity, center, radius) {
+ if (isWeeklyBoss(entity)) return entity.dimension.getEntities({ location: center, maxDistance: radius, families: ["player"] });
+ return bossSkillTargets(entity.dimension, center, radius);
+}
+
 function playersNear(entity, radius) {
  try {
-  return entity.dimension
-   .getEntities({ location: entity.location, maxDistance: radius, families: ["player"] })
+  return raidTargets(entity, entity.location, radius)
    .filter(player => canTarget(entity, player));
  } catch { return []; }
 }
@@ -90,7 +97,7 @@ function hitPlayers(entity, center, radius, amount, options = {}) {
  const dimension = entity.dimension;
  let players = [];
  try {
-  players = dimension.getEntities({ location: center, maxDistance: radius, families: ["player"] });
+  players = raidTargets(entity, center, radius);
  } catch {}
  for (const player of players) {
   if (!canTarget(entity, player)) continue;
@@ -203,7 +210,7 @@ function sandwormEarthquake(entity, entry) {
     });
    }
    spawnParticle(entity, "bf_bossesrise:earthquake_splash");
-   hitPlayers(entity, center, 10, 18, { knockUp: 0.9, knockBack: 1.2, slowTicks: 40 });
+   hitPlayers(entity, center, 10, 18 * entry.damageMultiplier, { knockUp: 0.9, knockBack: 1.2, slowTicks: 40 });
    playSound(entity, "bf_bossesrise.sandworm.rumble_1", { volume: 1.6, pitch: 0.9 });
    if (pulses >= 6) {
     try { system.clearRun(interval); } catch {}
@@ -235,7 +242,7 @@ function sandwormDive(entity, target, entry) {
    setProperty(entity, SANDWORM_STATE, "emerged");
    spawnParticle(entity, "bf_bossesrise:earthquake_splash");
    spawnParticle(entity, "bf_bossesrise:knockback_hit");
-   hitPlayers(entity, entity.location, 6.5, 26, { knockUp: 1.0, knockBack: 1.4 });
+   hitPlayers(entity, entity.location, 6.5, 26 * entry.damageMultiplier, { knockUp: 1.0, knockBack: 1.4 });
   }, 8);
  }, 16);
 }
@@ -249,7 +256,7 @@ function sandwormScreech(entity, entry) {
  spawnParticle(entity, "bf_bossesrise:sandworm_earthquake_zone");
  system.runTimeout(() => {
   if (!isLiveEntity(entity)) return;
-  hitPlayers(entity, entity.location, 24, 10, { slowTicks: 120, weakTicks: 100, knockBack: 0.6 });
+  hitPlayers(entity, entity.location, 24, 10 * entry.damageMultiplier, { slowTicks: 120, weakTicks: 100, knockBack: 0.6 });
   spawnParticle(entity, "bf_bossesrise:sandworm_vulnerability");
   playSound(entity, "bf_bossesrise.sandworm.sand_explosion_impact", { volume: 2.5 });
  }, 14);
@@ -330,7 +337,7 @@ function abominationMelee(entity, entry, kind) {
    spawnParticle(entity, "bf_bossesrise:abomination_smash_1");
    spawnParticle(entity, "bf_bossesrise:abomination_impact_dust");
    playSound(entity, "bf_bossesrise.abomination_smash_impact", { volume: 3 });
-   hitPlayers(entity, entity.location, 8.5, 40, { knockUp: 1.4, knockBack: 1.3 });
+   hitPlayers(entity, entity.location, 8.5, 40 * entry.damageMultiplier, { knockUp: 1.4, knockBack: 1.3 });
   }, 16);
  } else if (kind === ABOMINATION_STATES.AREA_ATTACK) {
   entry.busyUntil = start + 35;
@@ -340,7 +347,7 @@ function abominationMelee(entity, entry, kind) {
   system.runTimeout(() => {
    if (!isLiveEntity(entity)) return;
    spawnParticle(entity, "bf_bossesrise:abomination_smash_2");
-   hitPlayers(entity, entity.location, 7, 32, { knockBack: 1.0, slowTicks: 60 });
+   hitPlayers(entity, entity.location, 7, 32 * entry.damageMultiplier, { knockBack: 1.0, slowTicks: 60 });
   }, 10);
  } else {
   entry.busyUntil = start + 25;
@@ -348,7 +355,7 @@ function abominationMelee(entity, entry, kind) {
   playSound(entity, "bf_bossesrise.abomination_attack_03", { volume: 2 });
   system.runTimeout(() => {
    if (!isLiveEntity(entity)) return;
-   hitPlayers(entity, entity.location, 5, 26);
+   hitPlayers(entity, entity.location, 5, 26 * entry.damageMultiplier);
   }, 8);
  }
  system.runTimeout(() => {
@@ -387,7 +394,7 @@ function abominationCharge(entity, entry, target) {
    }
    try { entity.teleport(next, { checkForBlocks: false }); } catch {}
    spawnParticle(entity, "bf_bossesrise:abomination_charge_run");
-   hitPlayers(entity, entity.location, 3.5, 30, { knockBack: 1.6, knockUp: 0.7 });
+   hitPlayers(entity, entity.location, 3.5, 30 * entry.damageMultiplier, { knockBack: 1.6, knockUp: 0.7 });
   }
   if (steps >= 24) {
    try { system.clearRun(interval); } catch {}
@@ -407,7 +414,7 @@ function abominationWallStun(entity, entry) {
  setProperty(entity, "bf_bossesrise:state_id", ABOMINATION_STATES.WALL_STUN);
  playSound(entity, "bf_bossesrise.abomination_chargeknocked_03", { volume: 3 });
  spawnParticle(entity, "bf_bossesrise:abomination_impact_dust");
- hitPlayers(entity, entity.location, 6, 20, { knockBack: 1.2 });
+ hitPlayers(entity, entity.location, 6, 20 * entry.damageMultiplier, { knockBack: 1.2 });
  system.runTimeout(() => {
   if (!isLiveEntity(entity)) return;
   setProperty(entity, "bf_bossesrise:is_wall_collision", false);
@@ -426,7 +433,7 @@ function abominationScream(entity, entry) {
   if (!isLiveEntity(entity)) return;
   spawnParticle(entity, "bf_bossesrise:abomination_scream_1");
   spawnParticle(entity, "bf_bossesrise:abomination_scream_2");
-  hitPlayers(entity, entity.location, 20, 22, { slowTicks: 100, weakTicks: 100, knockBack: 1.2 });
+  hitPlayers(entity, entity.location, 20, 22 * entry.damageMultiplier, { slowTicks: 100, weakTicks: 100, knockBack: 1.2 });
  }, 18);
  system.runTimeout(() => {
   if (isLiveEntity(entity)) setProperty(entity, "bf_bossesrise:state_id", ABOMINATION_STATES.IDLE);
@@ -450,7 +457,7 @@ function abominationMeteors(entity, entry, target) {
     if (!isLiveEntity(entity)) return;
     spawnParticleAt(entity.dimension, "bf_bossesrise:abomination_impact_dust_small", location);
     playSound(entity, "bf_bossesrise.abomination_smash_impact", { volume: 2.5, pitch: 0.8 });
-    hitPlayers(entity, location, 5, 24, { knockUp: 0.8, knockBack: 0.8 });
+    hitPlayers(entity, location, 5, 24 * entry.damageMultiplier, { knockUp: 0.8, knockBack: 0.8 });
    }, 20);
   }, index * 8);
  }
@@ -472,7 +479,7 @@ function abominationRampage(entity, entry) {
   pulses++;
   spawnParticle(entity, "bf_br:abomination_circle");
   spawnParticle(entity, "bf_bossesrise:abomination_rampage_1");
-  hitPlayers(entity, entity.location, 10, 14, { knockBack: 1.4 });
+  hitPlayers(entity, entity.location, 10, 14 * entry.damageMultiplier, { knockBack: 1.4 });
   if (pulses >= 7) {
    try { system.clearRun(interval); } catch {}
    if (isLiveEntity(entity)) setProperty(entity, "bf_bossesrise:state_id", ABOMINATION_STATES.IDLE);
@@ -497,7 +504,7 @@ function abominationGrab(entity, entry, target) {
    return;
   }
   setProperty(entity, "bf_bossesrise:state_id", ABOMINATION_STATES.GRAB_SUCCESS);
-  try { target.applyDamage(34, { cause: "entityAttack", damagingEntity: entity }); } catch {}
+  try { target.applyDamage(34 * entry.damageMultiplier, { cause: "entityAttack", damagingEntity: entity }); } catch {}
   try { target.applyImpulse({ x: 0, y: 1.1, z: 0 }); } catch {}
   playSound(entity, "bf_bossesrise.abomination_d2_scream", { volume: 2.5 });
  }, 28);
@@ -505,7 +512,7 @@ function abominationGrab(entity, entry, target) {
   if (!isLiveEntity(entity)) return;
   if (canTarget(entity, target)) {
    setProperty(entity, "bf_bossesrise:state_id", ABOMINATION_STATES.GRAB_THROW);
-   try { target.applyDamage(28, { cause: "entityAttack", damagingEntity: entity }); } catch {}
+   try { target.applyDamage(28 * entry.damageMultiplier, { cause: "entityAttack", damagingEntity: entity }); } catch {}
    try {
     const dx = target.location.x - entity.location.x;
     const dz = target.location.z - entity.location.z;

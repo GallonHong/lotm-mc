@@ -1,0 +1,92 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.tg3d.kc17.inspection_ribbons",
+        "texture_width": 4,
+        "texture_height": 4,
+        "visible_bounds_width": 9,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "kc17fp_hand_slot",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "kc17fp_view_root",
+          "parent": "kc17fp_hand_slot",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "kc17fp_inspect_ribbon_0",
+          "parent": "kc17fp_view_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.038,
+                0,
+                -0.038
+              ],
+              "size": [
+                0.076,
+                1,
+                0.076
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "kc17fp_inspect_ribbon_1",
+          "parent": "kc17fp_view_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.038,
+                0,
+                -0.038
+              ],
+              "size": [
+                0.076,
+                1,
+                0.076
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

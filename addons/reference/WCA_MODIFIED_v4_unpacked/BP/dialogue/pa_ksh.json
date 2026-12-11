@@ -1,0 +1,96 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_ksh",
+        "npc_name": "§l§6 3 КШБ",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "снайпер",
+            "commands": [
+              "clear @p[tag=ksh]",
+              "give @p[tag=ksh] addon:sniper_camouflage",
+              "give @p[tag=ksh] item:multicam",
+              "give @p[tag=ksh] addon:plate_sand",
+              "give @p[tag=ksh] addon:backpack_sand",
+              "give @p[tag=ksh] addon:balaklava_sand",
+              "give @p[tag=ksh] addon:svd",
+              "give @p[tag=ksh] addon:svd_mag 7",
+              "give @p[tag=ksh] addon:m67 3",
+              "give @p[tag=ksh] addon:ifak 3",
+              "give @p[tag=ksh] ua:blue_3"
+            ]
+          },
+          {
+            "name": "пулемётчик ",
+            "commands": [
+              "clear @p[tag=ksh]",
+              "give @p[tag=ksh] addon:plate_sand1",
+              "give @p[tag=ksh] item:ecwcs_clottegs_multicam",
+              "give @p[tag=ksh] addon:backpack_sand",
+              "give @p[tag=ksh] addon:opscore_sand",
+              "give @p[tag=ksh] addon:m249pip_eotech",
+              "give @p[tag=ksh] addon:m249_mag 7",
+              "give @p[tag=ksh] addon:m67 3",
+              "give @p[tag=ksh] addon:ifak 3",
+              "give @p[tag=ksh] ua:blue_3"
+            ]
+          },
+          {
+            "name": "трубочист ",
+            "commands": [
+              "clear @p[tag=ksh]",
+              "give @p[tag=ksh] addon:plate_sand1",
+              "give @p[tag=ksh] item:black_multicam",
+              "give @p[tag=ksh] addon:backpack_sand",
+              "give @p[tag=ksh] addon:opscore_sand",
+              "give @p[tag=ksh] addon:akms_tactical",
+              "give @p[tag=ksh] addon:akm_mag 5",
+              "give @p[tag=ksh] addon:m72 3",
+              "give @p[tag=ksh] addon:m67 3",
+              "give @p[tag=ksh] addon:ifak 3",
+              "give @p[tag=ksh] addon:balaklava_sand 3",
+              "give @p[tag=ksh] ua:blue_3"
+            ]
+          },
+          {
+            "name": "штурмовик ",
+            "commands": [
+              "clear @p[tag=ksh]",
+              "give @p[tag=ksh] addon:plate_sand",
+              "give @p[tag=ksh] addon:goptac_multicam",
+              "give @p[tag=ksh] addon:backpack_sand",
+              "give @p[tag=ksh] addon:opscore_sand",
+              "give @p[tag=ksh] addon:akms_tactical",
+              "give @p[tag=ksh] addon:akm_mag 7",
+              "give @p[tag=ksh] addon:m67 3",
+              "give @p[tag=ksh] addon:ifak 3",
+              "give @p[tag=ksh] addon:balaklava_sand",
+              "give @p[tag=ksh] ua:blue_3"
+            ]
+          },
+          {
+            "name": "разведчик ",
+            "commands": [
+              "clear @p[tag=ksh]",
+              "give @p[tag=ksh] addon:plate_sand",
+              "give @p[tag=ksh] item:ecwcs_clottegs_multicam",
+              "give @p[tag=ksh] addon:backpack_sand",
+              "give @p[tag=ksh] addon:kepka",
+              "give @p[tag=ksh] addon:balaklava_sand",
+              "give @p[tag=ksh] addon:hk416_pbs",
+              "give @p[tag=ksh] addon:m16_mag 7",
+              "give @p[tag=ksh] addon:m67 3",
+              "give @p[tag=ksh] addon:ifak 3",
+              "give @p[tag=ksh] ua:blue_3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

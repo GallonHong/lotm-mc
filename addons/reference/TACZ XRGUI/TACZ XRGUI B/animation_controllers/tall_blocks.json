@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.target.spawn_rotation": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            { "north": "math.round(query.body_y_rotation / 90) == 0" },
+            { "east":  "math.round(query.body_y_rotation / 90) == 1" },
+            { "south": "math.abs(math.round(query.body_y_rotation / 90)) == 2" },
+            { "west":  "math.round(query.body_y_rotation / 90) == -1" }
+          ]
+        },
+        "north": {
+          "on_entry": [
+            "/execute unless block ~ ~1 ~ air run event entity @s instant_despawn",
+            "/setblock ~ ~ ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"north\", \"tacz:y_lvl\"=1] keep",
+            "/setblock ~ ~1 ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"north\", \"tacz:y_lvl\"=2] keep",
+            "/playsound dig.wood @a ~ ~ ~",
+            "@s instant_despawn"
+          ]
+        },
+        "east": {
+          "on_entry": [
+            "/execute unless block ~ ~1 ~ air run event entity @s instant_despawn",
+            "/setblock ~ ~ ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"east\", \"tacz:y_lvl\"=1] keep",
+            "/setblock ~ ~1 ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"east\", \"tacz:y_lvl\"=2] keep",
+            "/playsound dig.wood @a ~ ~ ~",
+            "@s instant_despawn"
+          ]
+        },
+        "south": {
+          "on_entry": [
+            "/execute unless block ~ ~1 ~ air run event entity @s instant_despawn",
+            "/setblock ~ ~ ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"south\", \"tacz:y_lvl\"=1] keep",
+            "/setblock ~ ~1 ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"south\", \"tacz:y_lvl\"=2] keep",
+            "/playsound dig.wood @a ~ ~ ~",
+            "@s instant_despawn"
+          ]
+        },
+        "west": {
+          "on_entry": [
+            "/execute unless block ~ ~1 ~ air run event entity @s instant_despawn",
+            "/setblock ~ ~ ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"west\", \"tacz:y_lvl\"=1] keep",
+            "/setblock ~ ~1 ~ tacz:target_block [\"minecraft:cardinal_direction\"=\"west\", \"tacz:y_lvl\"=2] keep",
+            "/playsound dig.wood @a ~ ~ ~",
+            "@s instant_despawn"
+          ]
+        }
+      }
+    }
+  }
+}

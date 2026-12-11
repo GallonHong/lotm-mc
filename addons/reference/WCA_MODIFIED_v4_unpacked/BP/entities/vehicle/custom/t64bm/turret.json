@@ -1,0 +1,131 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:t64bm_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "t64bm:kord_a": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t64bv:tyha_a": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t64bv:lom": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t64bv:fyg": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t64bv:kum": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "t64bv:pkt_a": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "tyha1_a",
+          "lom1",
+          "kum1",
+          "fyg1",
+          "pkt1_a"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.t64bm_turret",
+        "tyha1_a": "controller.animation.t64bv_tyha_a_turret",
+        "t64bv_tyha_a_reload": "animation.t64bv_tyha_a_reload",
+        "lom1": "controller.animation.t64bv_lom_turret",
+        "t64bv_lom_reload": "animation.t64bv_lom_reload",
+        "fyg1": "controller.animation.t64bv_fyg_turret",
+        "t64bv_fyg_reload": "animation.t64bv_fyg_reload",
+        "kum1": "controller.animation.t64bv_kum_turret",
+        "t64bv_kum_reload": "animation.t64bv_kum_reload",
+        "pkt1_a": "controller.animation.t64bv_pkt_a_turret",
+        "t64bv_kord_a_reload": "animation.t64bv_kord_a_reload",
+        "t64bv_pkt_a_reload": "animation.t64bv_pkt_a_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, 0.22, 0]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","t64bm" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "t64bm_reload": {"set_property":  {"t64bm:kord_a": 1}},
+      "t64bv_pkt_a_reload": {"set_property":  {"t64bv:pkt_a": 1}},
+      "t64bv_pkt_a_reload_finish": {"set_property":  {"t64bv:pkt_a": 0}},
+      "t64bv_lom_reload": {"set_property":  {"t64bv:lom": 1}},
+      "t64bv_lom_reload_finish": {"set_property":  {"t64bv:lom": 0}},
+      "t64bv_fyg_reload": {"set_property":  {"t64bv:fyg": 1}},
+      "t64bv_fyg_reload_finish": {"set_property":  {"t64bv:fyg": 0}},
+      "t64bv_kum_reload": {"set_property":  {"t64bv:kum": 1}},
+      "t64bv_kum_reload_finish": {"set_property":  {"t64bv:kum": 0}},
+      "t64bv_tyha_a_reload": {"set_property":  {"t64bv:tyha_a": 1}},
+      "t64bv_tyha_a_reload_finish": {"set_property":  {"t64bv:tyha": 0}},
+      "t64bm_reload_finish": {"set_property":  {"t64bm:kord_a": 0}}
+    }
+  }
+}

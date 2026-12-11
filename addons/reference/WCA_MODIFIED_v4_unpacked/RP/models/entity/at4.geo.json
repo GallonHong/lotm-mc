@@ -1,0 +1,154 @@
+{
+	"format_version": "1.16.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.at4",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "bone",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "root",
+					"parent": "bone",
+					"pivot": [6, 21, -5],
+					"rotation": [0, 0, -180]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [0, 12, 7]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [0, 24, 7]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [0, 24, 7]
+				},
+				{
+					"name": "hat",
+					"parent": "head",
+					"pivot": [0, 24, 7]
+				},
+				{
+					"name": "cape",
+					"parent": "body",
+					"pivot": [0, 24, 10]
+				},
+				{
+					"name": "leftArm",
+					"parent": "body",
+					"pivot": [5, 22, 7],
+					"binding": "'leftitem'"
+				},
+				{
+					"name": "leftSleeve",
+					"parent": "leftArm",
+					"pivot": [5, 22, 7]
+				},
+				{
+					"name": "leftItem",
+					"parent": "leftArm",
+					"pivot": [6, 15, 8]
+				},
+				{
+					"name": "leftArmgun",
+					"parent": "leftArm",
+					"pivot": [4.75, 22, 7],
+					"binding": "'leftitem'"
+				},
+				{
+					"name": "gun",
+					"parent": "leftArmgun",
+					"pivot": [4.75, 15.5, 9],
+					"rotation": [90, 0, 0]
+				},
+				{
+					"name": "m72",
+					"parent": "gun",
+					"pivot": [4.75, 17.75, 10],
+					"cubes": [
+						{"origin": [5, 29, 0], "size": [5, 5, 31], "pivot": [9, 29, 14], "rotation": [0, 0, -42.5], "uv": [0, 0]},
+						{"origin": [4.75, 20.45, 25], "size": [2, 7, 2], "pivot": [6.75, 25.45, 25], "rotation": [0, 0, 5], "uv": [0, 47]},
+						{"origin": [3.85, 33, 15], "size": [1, 1.05, 1], "uv": [8, 47]},
+						{"origin": [0.525, 30.875, 13], "size": [2, 2, 4], "pivot": [1.525, 31.875, 15], "rotation": [0, 0, -42.5], "uv": [31, 40]},
+						{"origin": [2.65, 29.975, 12], "size": [3.65, 3.35, 6], "uv": [44, 36]},
+						{"origin": [4, 28, 29], "size": [7, 7, 4], "pivot": [9, 29, 47], "rotation": [0, 0, -42.5], "uv": [0, 36]},
+						{"origin": [4, 28, -4], "size": [7, 7, 4], "pivot": [9, 29, 14], "rotation": [0, 0, -42.5], "uv": [22, 36]}
+					],
+					"locators": {
+						"trubam72": [6.75, 29.575, -7.75],
+						"truba2m72": [6.75, 29.575, -4.75],
+						"soplo2m72": [6.75, 29.575, 36],
+						"soplo3m72": [6.75, 29.575, 33],
+						"soplom72": [5.75, 30.575, 3]
+					}
+				},
+				{
+					"name": "mushkam72",
+					"parent": "m72",
+					"pivot": [4.75, 19.6, 3.55]
+				},
+				{
+					"name": "chika",
+					"parent": "m72",
+					"pivot": [4.75, 17.75, 10]
+				},
+				{
+					"name": "rightArm",
+					"parent": "body",
+					"pivot": [-5, 22, 7]
+				},
+				{
+					"name": "rightSleeve",
+					"parent": "rightArm",
+					"pivot": [-5, 22, 7]
+				},
+				{
+					"name": "rightItem",
+					"parent": "rightArm",
+					"pivot": [-6, 15, 8],
+					"locators": {
+						"lead_hold": [20, 15, -6]
+					}
+				},
+				{
+					"name": "jacket",
+					"parent": "body",
+					"pivot": [0, 24, 7]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "root",
+					"pivot": [1.9, 12, 7]
+				},
+				{
+					"name": "leftPants",
+					"parent": "leftLeg",
+					"pivot": [1.9, 12, 7]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "root",
+					"pivot": [-1.9, 12, 7]
+				},
+				{
+					"name": "rightPants",
+					"parent": "rightLeg",
+					"pivot": [-1.9, 12, 7]
+				}
+			]
+		}
+	]
+}

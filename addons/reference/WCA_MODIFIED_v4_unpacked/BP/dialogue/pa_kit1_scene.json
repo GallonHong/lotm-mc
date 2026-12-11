@@ -1,0 +1,28 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pa_kit1_pa_kit1_kit",
+        "npc_name": "§l§fKIT",
+        "text": "выбери страну:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Ukraine",
+            "commands": [
+              "dialogue open @p @p pa_vubor111_vubor_1"
+            ]
+          },
+          {
+            "name": "Russia",
+            "commands": [
+              "dialogue open @p @p pa_vubor111_vubor_2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:rhg_empty",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/rhg"
+      },
+      "geometry": {
+        "default":  "geometry.rhg"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.rhg = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"rhg_controller": "c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "rhg": "animation.rhg_empty",
+        "rhg_sprint": "animation.rhg_empty",
+        "rhg_sprint_third": "animation.rhg_empty",
+        "rhg_third": "animation.rhg_empty",
+        "rhg_aim_third": "animation.rhg_empty",
+        "rhg_controller": "controller.animation.rhg",
+        "rhg_reload": "animation.rhg_reload_item",
+        "rhg_aim": "animation.rhg_aim_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

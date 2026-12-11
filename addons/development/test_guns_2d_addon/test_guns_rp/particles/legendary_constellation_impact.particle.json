@@ -1,0 +1,61 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:legendary_constellation_impact",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/legendary_constellation"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": "v.contact_entity > 0.5 ? 1 : 3"
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {
+        "direction": [
+          "v.contact_entity > 0.5 ? 0 : v.contact_nx + (1 - math.abs(v.contact_nx)) * math.random(-1.4, 1.4)",
+          "v.contact_entity > 0.5 ? 1 : v.contact_ny + (1 - math.abs(v.contact_ny)) * math.random(-1.4, 1.4)",
+          "v.contact_entity > 0.5 ? 0 : v.contact_nz + (1 - math.abs(v.contact_nz)) * math.random(-1.4, 1.4)"
+        ]
+      },
+      "minecraft:particle_initial_speed": "v.contact_entity > 0.5 ? 0 : math.random(1.8, 2.8)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 2
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "v.contact_entity > 0.5 ? 0.39 : 0.27"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "v.contact_entity > 0.5 ? 0.42 : math.lerp(0.56, 0.12, math.clamp(v.particle_age / 0.16, 0, 1))",
+          "v.contact_entity > 0.5 ? 0.42 : math.lerp(0.56, 0.12, math.clamp(v.particle_age / 0.16, 0, 1))"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 192,
+          "texture_height": 64,
+          "uv": [
+            "v.contact_entity > 0.5 || v.particle_age < 0.055 ? 64 : 0",
+            0
+          ],
+          "uv_size": [
+            64,
+            64
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          "1 - v.particle_age / v.particle_lifetime"
+        ]
+      }
+    }
+  }
+}

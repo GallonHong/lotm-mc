@@ -1,0 +1,13 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.smawreload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 3.166671,
+            "timeline": {
+                  "0.0": [ "/replaceitem entity @s slot.weapon.mainhand 0 addon:smaw_reload"],
+                  "3.16667": [  "/replaceitem entity @s slot.weapon.mainhand 0 addon:smaw", "/clear @s addon:smaw_reload","/clear @s addon:smaw_snaryad 0 1", "/give @s addon:smaw_snaryad_empty", "/scoreboard players set @s smaw 1" ]
+            }
+        }
+    }
+}

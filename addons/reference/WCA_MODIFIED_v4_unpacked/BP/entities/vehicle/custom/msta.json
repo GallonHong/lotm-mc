@@ -1,0 +1,95 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:ms_turret",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "ms:kord": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.ms_turret",
+        "ms_kord_reload": "animation.ms_kord_reload"
+      }
+    },
+    "component_groups": {},
+    "components": {
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": false
+        }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "MSTA-B",
+        "seats": [
+          {
+            "position": [
+              1.5,
+              0.1,
+              0
+            ]
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "vehicle",
+          "vehicle",
+          "msta"
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 1,
+        "height": 1
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      }
+    },
+    "events": {
+      "ms_reload": {
+        "set_property": {
+          "ms:kord": 1
+        }
+      },
+      "ms_reload_finish": {
+        "set_property": {
+          "ms:kord": 0
+        }
+      }
+    }
+  }
+}

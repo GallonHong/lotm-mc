@@ -1,0 +1,63 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:stre",
+      "materials": {
+        "flash": "flash",
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/stre",
+        "death": "textures/entity/vehicle/mtlbd",
+        "gusla": "textures/entity/vehicle/gus2",
+        "gusla_2": "textures/entity/vehicle/gus"
+      },
+      "geometry": {
+        "default": "geometry.stre",
+        "death": "geometry.mtlbd",
+        "gusla": "geometry.gus_mt"
+      },
+      "animations": {
+         "move": "animation.bmp2_move",
+         "move2": "animation.dumgus",
+         "rul": "animation.uaz469_rul",
+         "engine": "animation.uaz469_engine",
+         "engine_on": "animation.uaz469_engine_on",
+        "uaz469": "controller.animation.uaz469",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "uaz469",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.car": "q.mark_variant != 2" },
+        { "controller.render.bmp2d_gusla": "!query.is_moving && q.is_alive" },
+        { "controller.render.bmp2d_gusla_move": "query.is_moving && q.is_alive" },
+        { "controller.render.car_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.bmp2_eng",
+				"engine_on": "addon.bmp2_on"
+      },
+      "particle_effects": {
+        "gazi_100mm2": "addon:gazi_100mm2",
+        "dviglo_dim": "addon:dviglo_dim",
+        "crash": "ww2:crash",
+        "crash2": "ww2:crash2",
+        "crash3": "ww2:crash3",
+        "tank": "tank:on_fire",
+        "iskri": "addon:iskri_dviglo"
+      },
+      "spawn_egg": {
+        "texture": "stre2",
+        "texture_index": 0
+      }
+    }
+  }
+}

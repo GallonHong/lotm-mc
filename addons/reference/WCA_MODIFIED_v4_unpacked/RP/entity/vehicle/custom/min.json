@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:min_turret",
+      "materials": {
+        "default": "spider",
+        "pricel": "slime"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/2c12",
+        "pricel": "textures/entity/vehicle/art"
+      },
+      "animations": {
+        "uaz469": "controller.animation.tigr_m_kord_turret",
+        "reload": "animation.tigr_m_kord_reload"
+      },
+      "scripts": {
+        "animate": [
+        "uaz469"
+        ]
+      },
+      "geometry": {
+        "default": "geometry.2c12",
+        "pricel": "geometry.pustota"
+      },
+      "render_controllers": [
+        "controller.render.car",
+        "controller.render.pricel"
+      ],
+			"sound_effects": {
+				"kordvihod": "addon.kordvihod",
+				"kordvhod": "addon.kordvhod",
+				"kordzatvor": "addon.kordzatvor",
+				"kordlenta": "addon.kordlenta",
+				"kordopen": "addon.kordopen",
+				"kordclose": "addon.kordclose"
+      },
+      "particle_effects": {
+        "dumsm_min2": "addon:gaz30",
+        "babahtank_min": "addon:30mmflash"
+      },
+      "spawn_egg": {
+         "texture": "2c12",
+        "texture_index": 0
+      }
+    }
+  }
+}

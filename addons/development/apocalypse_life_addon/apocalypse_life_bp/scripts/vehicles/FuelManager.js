@@ -1,3 +1,4 @@
+import {pilotHud} from "./Ka52Control.js";
 import { world, system, ItemStack, EquipmentSlot } from "@minecraft/server";
 import { Config } from "../config.js";
 
@@ -96,16 +97,13 @@ export class FuelManager {
   * 每 Tick 更新燃油消耗与驾驶舱 HUD 状态
   * @returns {boolean} 发动机是否正常运行 (true 为有油运行，false 为缺油熄火)
   */
- static updateFuelAndHud(vehicle, player, isMoving) {
+ static updateFuelAndHud(vehicle, player, isMoving, velocity) {
   if (!vehicle || !vehicle.isValid || !player) return false;
 
   let fuel = this.getFuel(vehicle);
   const typeId = vehicle.typeId;
-  const isHelicopter = typeId === "ab_ve:helicopter";
+  const isHelicopter = typeId === "ab_ve:helicopter" || typeId === "ab_ve:ka52";
 
-  // 计算当前速度 (MC中 1格/tick = 72 km/h)
-  const vel = vehicle.getVelocity();
-  const speed = Math.round(Math.sqrt(vel.x * vel.x + vel.z * vel.z) * 72);
 
   // 燃油消耗逻辑：移动中消耗
   const burnRate = Config.fuel.consumptionRates[typeId] || 0.015;
@@ -127,6 +125,10 @@ export class FuelManager {
    return false;
   }
 
+  if (system.currentTick % 5 !== 0) return true;
+
+  const vel = velocity ?? vehicle.getVelocity();
+  const speed = Math.round(Math.hypot(vel.x, vel.z) * 72);
   // 绘制 10 格刻度条
   const percent = Math.floor(fuel);
   const filledSlots = Math.round((fuel / Config.fuel.maxFuel) * 10);
@@ -156,7 +158,7 @@ export class FuelManager {
   } catch {}
 
   const bar = barColor + "█".repeat(filledSlots) + "§8" + "░".repeat(Math.max(0, 10 - filledSlots));
-  this.sendActionBar(player, `${hpText}§e[${bar}§e] ${percent}% §7| 时速: §b${speed} km/h`);
+  this.sendActionBar(player, `${hpText}§e[${bar}§e] ${percent}% §7| 时速: §b${speed} km/h${typeId === "ab_ve:ka52" ? pilotHud(player) : ""}`);
 
   return true;
  }

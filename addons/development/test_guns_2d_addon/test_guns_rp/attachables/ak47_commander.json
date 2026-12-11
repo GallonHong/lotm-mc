@@ -5,106 +5,208 @@
       "identifier": "test_gun:ak47_commander",
       "materials": {
         "default": "entity_alphatest",
-        "enchanted": "entity_alphatest_glint"
+        "enchanted": "entity_alphatest_glint",
+        "scope": "entity_alphablend",
+        "tg3d_constellation_emissive": "entity_emissive_alpha",
+        "emissive": "entity_emissive_alpha",
+        "mesh_translucent": "entity_alphablend"
       },
       "textures": {
-        "default": "textures/entity/tg3d/smooth/ak47_commander_default",
-        "f1": "textures/entity/tg3d/smooth/ak47_commander_f1",
-        "f2": "textures/entity/tg3d/smooth/ak47_commander_f2",
-        "f3": "textures/entity/tg3d/smooth/ak47_commander_f3",
-        "f4": "textures/entity/tg3d/smooth/ak47_commander_f4",
-        "f5": "textures/entity/tg3d/smooth/ak47_commander_f5",
-        "f6": "textures/entity/tg3d/smooth/ak47_commander_f6",
-        "f7": "textures/entity/tg3d/smooth/ak47_commander_f7",
-        "f8": "textures/entity/tg3d/smooth/ak47_commander_f8",
-        "f9": "textures/entity/tg3d/smooth/ak47_commander_f9",
-        "f10": "textures/entity/tg3d/smooth/ak47_commander_f10",
-        "f11": "textures/entity/tg3d/smooth/ak47_commander_f11",
-        "f12": "textures/entity/tg3d/smooth/ak47_commander_f12",
-        "f13": "textures/entity/tg3d/smooth/ak47_commander_f13",
-        "enchanted": "textures/misc/enchanted_item_glint"
+        "default": "textures/entity/tg3d_native/akm_constellation",
+        "inspect_star_core": "textures/entity/tg3d_trio/inspect_star_core",
+        "enchanted": "textures/misc/enchanted_item_glint",
+        "star_sweep": "textures/entity/tg3d_trio/star_sweep"
       },
       "geometry": {
-        "default": "geometry.tg3d.ak47_commander",
-        "f1": "geometry.tg3d.ak47_commander_f1",
-        "f2": "geometry.tg3d.ak47_commander_f2",
-        "f3": "geometry.tg3d.ak47_commander_f3",
-        "f4": "geometry.tg3d.ak47_commander_f4",
-        "f5": "geometry.tg3d.ak47_commander_f5",
-        "f6": "geometry.tg3d.ak47_commander_f6",
-        "f7": "geometry.tg3d.ak47_commander_f7",
-        "f8": "geometry.tg3d.ak47_commander_f8",
-        "f9": "geometry.tg3d.ak47_commander_f9",
-        "f10": "geometry.tg3d.ak47_commander_f10",
-        "f11": "geometry.tg3d.ak47_commander_f11",
-        "f12": "geometry.tg3d.ak47_commander_f12",
-        "f13": "geometry.tg3d.ak47_commander_f13"
+        "default": "geometry.tg3d.native.akm_constellation.lod",
+        "inspect_star_core": "geometry.tg3d.inspect.star_core",
+        "first_person": "geometry.tg3d.trio.ak47_commander",
+        "star_sweep": "geometry.tg3d.inspect.shell"
       },
       "animations": {
+        "view_pose": "animation.tg3d.first_person.pose_standard",
+        "view_recoil": "animation.tg3d.first_person.fire_standard",
+        "view_reload": "animation.tg3d.first_person.reload_magazine",
         "hold_first": "animation.tg3d.hold_first",
-        "hold_third": "animation.tg3d.hold_third",
+        "hold_third": "animation.tg3d.trio.ak47_commander.tp_hold",
         "idle": "animation.tg3d.idle",
         "sprint": "animation.tg3d.sprint",
-        "aim_first": "animation.tg3d.aim_first",
         "aim_third": "animation.tg3d.aim_third",
         "still": "animation.tg3d.still",
         "weapon_action": "animation.tg3d.weapon_action",
         "tg3d_pose_direct": "animation.tg3d.pose_direct",
-        "tg3d_muzzle_direct": "animation.tg3d.muzzle_direct"
+        "fp_hold": "animation.tg3d.trio.ak47_commander.fp_hold",
+        "no_flash": "animation.tg3d.trio.ak47_commander.no_flash",
+        "equip": "animation.tg3d.trio.ak47_commander.equip",
+        "idle_first": "animation.tg3d.trio.ak47_commander.idle",
+        "hipfire_alt": "animation.tg3d.trio.ak47_commander.hipfire_alt",
+        "hipfire": "animation.tg3d.trio.ak47_commander.hipfire",
+        "reload": "animation.tg3d.trio.ak47_commander.reload",
+        "inspect": "animation.tg3d.trio.ak47_commander.inspect",
+        "ambient": "animation.tg3d.trio.ak47_commander.ambient",
+        "aim_shot_alt": "animation.tg3d.trio.ak47_commander.aim_shot_alt",
+        "aim_shot": "animation.tg3d.trio.ak47_commander.aim_shot",
+        "aim_track": "animation.tg3d.trio.ak47_commander.aim_track",
+        "muzzle_first0": "animation.tg3d.trio.ak47_commander.muzzle_first0",
+        "muzzle_first1": "animation.tg3d.trio.ak47_commander.muzzle_first1",
+        "muzzle_third0": "animation.tg3d.trio.ak47_commander.muzzle_third0",
+        "muzzle_third1": "animation.tg3d.trio.ak47_commander.muzzle_third1",
+        "sprint_first": "animation.tg3d.trio.ak47_commander.sprint"
       },
       "scripts": {
         "animate": [
           {
-            "hold_first": "context.is_first_person"
-          },
-          {
             "hold_third": "!context.is_first_person"
           },
-          "tg3d_pose_direct",
-          "weapon_action",
           {
-            "tg3d_muzzle_direct": "variable.tg3d_fire_pulse"
+            "tg3d_pose_direct": "!c.is_first_person"
           },
           {
-            "aim_first": "context.is_first_person"
+            "weapon_action": "!context.is_first_person"
           },
           {
             "aim_third": "!context.is_first_person && variable.tg3d_aim"
+          },
+          {
+            "fp_hold": "c.is_first_person"
+          },
+          {
+            "equip": "c.is_first_person && v.art_item_age < 0.38 && v.trio_kind == 0"
+          },
+          {
+            "idle_first": "(c.is_first_person && v.art_item_age >= 0.38 && v.trio_kind == 0) ? 1 - v.art_aim_phase : 0"
+          },
+          {
+            "aim_track": "c.is_first_person && v.trio_kind != 2 && v.trio_kind != 5 && v.art_item_age >= 0.38"
+          },
+          {
+            "no_flash": "c.is_first_person && v.trio_kind != 1"
+          },
+          {
+            "ambient": "c.is_first_person"
+          },
+          {
+            "hipfire": "c.is_first_person && !v.art_ads_requested && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0"
+          },
+          {
+            "hipfire_alt": "c.is_first_person && !v.art_ads_requested && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1"
+          },
+          {
+            "aim_shot": "c.is_first_person && v.art_ads_requested && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0"
+          },
+          {
+            "aim_shot_alt": "c.is_first_person && v.art_ads_requested && v.trio_kind == 1 && math.mod(v.trio_shot,2) == 1"
+          },
+          {
+            "reload": "c.is_first_person && v.trio_kind == 2"
+          },
+          {
+            "inspect": "c.is_first_person && v.trio_kind == 5"
+          },
+          {
+            "muzzle_first0": "!v.trio_camera_owns && (c.is_first_person && v.tg3d_fire_pulse && math.mod(v.tg3d_shot, 2) == 0)"
+          },
+          {
+            "muzzle_first1": "!v.trio_camera_owns && (c.is_first_person && v.tg3d_fire_pulse && math.mod(v.tg3d_shot, 2) == 1)"
+          },
+          {
+            "muzzle_third0": "!c.is_first_person && v.tg3d_fire_pulse && math.mod(v.tg3d_shot, 2) == 0"
+          },
+          {
+            "muzzle_third1": "!c.is_first_person && v.tg3d_fire_pulse && math.mod(v.tg3d_shot, 2) == 1"
+          },
+          {
+            "sprint_first": "v.trio_run"
           }
         ],
         "pre_animation": [
+          "v.trio_camera_owns = c.is_first_person && (c.owning_entity -> v.tg3d_camera_supported);",
+          "v.star_fallback_skin = c.is_first_person && !v.trio_camera_owns && (c.owning_entity -> v.tg3d_trio_held) == 20;",
           "variable.tg3d_view_aim_y = -0.848404;",
           "variable.tg3d_view_aim_x = 5.0;",
-          "variable.tg3d_sneaking = (context.owning_entity -> query.is_sneaking);",
+          "variable.tg3d_view_aim_z = 0.8;",
+          "variable.tg3d_sneaking = ((c.owning_entity -> q.is_sneaking) || ((c.owning_entity -> q.has_property('test_gun:ads_active')) ? (c.owning_entity -> q.property('test_gun:ads_active')) : 0));",
           "variable.tg3d_sprinting = (context.owning_entity -> query.is_sprinting);",
           "variable.tg3d_using = (context.owning_entity -> query.is_using_item);",
           "variable.tg3d_owner_age = (context.owning_entity -> query.life_time);",
-          "variable.tg3d_shot = (context.owning_entity -> (variable.tg3d_shot ?? 0));",
-          "variable.tg3d_stamp = (context.owning_entity -> (variable.tg3d_stamp ?? -100));",
-          "variable.tg3d_owner_gun = (context.owning_entity -> (variable.tg3d_gun ?? 0));",
-          "variable.tg3d_owner_kind = (context.owning_entity -> (variable.tg3d_kind ?? 0));",
-          "variable.tg3d_progress = math.clamp((context.owning_entity -> (variable.tg3d_progress ?? 0)), 0, 1);",
-          "variable.tg3d_valid = context.item_slot == 'main_hand' && variable.tg3d_owner_gun == 20 && variable.tg3d_owner_age >= variable.tg3d_stamp && variable.tg3d_owner_age - variable.tg3d_stamp < 0.3;",
+          "variable.tg3d_packet = (context.owning_entity -> query.has_property('test_gun:visual_action')) ? (context.owning_entity -> query.property('test_gun:visual_action')) : 0;",
+          "variable.tg3d_started = variable.tg3d_packet != (variable.tg3d_last_packet ?? -1) ? variable.tg3d_owner_age : (variable.tg3d_started ?? 0);",
+          "variable.tg3d_last_packet = variable.tg3d_packet;",
+          "variable.tg3d_elapsed = math.max(0, variable.tg3d_owner_age - variable.tg3d_started);",
+          "variable.tg3d_duration = math.mod(math.floor(variable.tg3d_packet / 512), 256) * 0.05;",
+          "variable.tg3d_shot = math.floor(variable.tg3d_packet / 131072);",
+          "variable.tg3d_owner_gun = math.mod(variable.tg3d_packet, 64);",
+          "variable.tg3d_owner_kind = variable.tg3d_elapsed < variable.tg3d_duration ? math.mod(math.floor(variable.tg3d_packet / 64), 8) : 0;",
+          "variable.tg3d_progress = math.clamp(variable.tg3d_elapsed / math.max(0.05, variable.tg3d_duration), 0, 1);",
+          "variable.tg3d_valid = context.item_slot == 'main_hand' && variable.tg3d_owner_gun == 20 && variable.tg3d_owner_kind > 0;",
           "variable.tg3d_reloading = variable.tg3d_valid && variable.tg3d_owner_kind == 2;",
-          "variable.tg3d_aim = variable.tg3d_aim + ((variable.tg3d_sneaking && !variable.tg3d_reloading ? 1 : 0) - variable.tg3d_aim) * math.clamp(query.delta_time * 16, 0, 1);",
+          "v.tg3d_ads_now = (c.owning_entity -> q.life_time);",
+          "v.tg3d_ads_step = math.clamp(v.tg3d_ads_now - (v.tg3d_ads_last_time ?? v.tg3d_ads_now), 0, 0.2) * 1.666667;",
+          "v.tg3d_ads_last_time = v.tg3d_ads_now;",
+          "v.tg3d_ads_linear = math.clamp((v.tg3d_ads_linear ?? 0) + ((!v.tg3d_reloading && v.tg3d_sneaking) ? v.tg3d_ads_step : -v.tg3d_ads_step), 0, 1);",
+          "variable.tg3d_aim = v.tg3d_ads_linear * v.tg3d_ads_linear * (3 - 2 * v.tg3d_ads_linear);",
           "variable.tg3d_kick = variable.tg3d_valid && variable.tg3d_owner_kind == 1 ? math.clamp(math.min(variable.tg3d_progress / 0.2, (1 - variable.tg3d_progress) / 0.8), 0, 1) : 0;",
           "variable.tg3d_reload_shape = variable.tg3d_reloading ? math.sin(variable.tg3d_progress * 180) : 0;",
           "variable.tg3d_pose_run = variable.tg3d_pose_run + ((!variable.tg3d_reloading && !variable.tg3d_sneaking && variable.tg3d_sprinting && !variable.tg3d_using ? 1 : 0) - variable.tg3d_pose_run) * math.clamp(query.delta_time * 12, 0, 1);",
           "variable.tg3d_pose_idle = !variable.tg3d_reloading && !variable.tg3d_sneaking ? 1 - variable.tg3d_pose_run : 0;",
           "variable.tg3d_fire_pulse = variable.tg3d_valid && variable.tg3d_owner_kind == 1 && variable.tg3d_shot != variable.tg3d_seen_shot;",
-          "variable.tg3d_seen_shot = variable.tg3d_valid && variable.tg3d_owner_kind == 1 ? variable.tg3d_shot : variable.tg3d_seen_shot;"
+          "variable.tg3d_recoil_impulse = variable.tg3d_reloading ? 0 : (variable.tg3d_fire_pulse ? math.min(variable.tg3d_recoil_impulse + 1, 1.35) : variable.tg3d_recoil_impulse * math.pow(0.5, query.delta_time * 17));",
+          "variable.tg3d_recoil_motion = math.lerp(variable.tg3d_recoil_motion, variable.tg3d_recoil_impulse, 1 - math.pow(0.5, query.delta_time * 34));",
+          "variable.tg3d_seen_shot = variable.tg3d_valid && variable.tg3d_owner_kind == 1 ? variable.tg3d_shot : variable.tg3d_seen_shot;",
+          "v.art_item_age = v.art_item_age + q.delta_time;",
+          "v.art_crouch = ((c.owning_entity -> q.is_sneaking) || ((c.owning_entity -> q.has_property('test_gun:ads_active')) ? (c.owning_entity -> q.property('test_gun:ads_active')) : 0));",
+          "v.art_ads_requested = v.art_crouch;",
+          "v.trio_packet = (c.owning_entity -> q.has_property('test_gun:visual_action')) ? (c.owning_entity -> q.property('test_gun:visual_action')) : 0;",
+          "v.trio_age = c.owning_entity -> q.life_time;",
+          "v.trio_at = v.trio_packet != (v.trio_last ?? -1) ? v.trio_age : (v.trio_at ?? 0);",
+          "v.trio_last = v.trio_packet;",
+          "v.trio_raw = math.mod(math.floor(v.trio_packet / 64), 8);",
+          "v.trio_duration = math.mod(math.floor(v.trio_packet / 512), 256) * (v.trio_raw == 5 ? 0.1 : 0.05);",
+          "v.trio_elapsed = math.max(0, v.trio_age - v.trio_at);",
+          "v.trio_kind = math.mod(v.trio_packet,64) == 20 && v.trio_elapsed < v.trio_duration ? v.trio_raw : 0;",
+          "v.trio_shot = math.floor(v.trio_packet / 131072);",
+          "v.trio_progress = math.clamp(v.trio_elapsed / math.max(0.05,v.trio_duration),0,1);",
+          "v.star_core_time = v.trio_kind == 5 ? v.trio_progress * 16.4 : 0;",
+          "v.star_core_lit = v.star_core_time >= 9.55 && v.star_core_time <= 15.4;",
+          "v.art_aim_phase = v.trio_kind == 2 || v.trio_kind == 5 ? 0 : ((c.owning_entity -> q.has_property('test_gun:ads_phase')) ? (c.owning_entity -> q.property('test_gun:ads_phase')) / 12 : v.art_ads_requested);",
+          "v.trio_run = c.is_first_person && v.trio_kind == 0 && !v.art_ads_requested ? math.lerp(v.trio_run, (c.owning_entity -> q.is_sprinting), math.clamp(q.delta_time * 14,0,1)) : 0;"
         ],
         "initialize": [
-          "variable.tg3d_seen_shot = 0;",
+          "variable.tg3d_last_packet = -1;",
+          "variable.tg3d_started = 0;",
+          "variable.tg3d_fire_pulse = 0;",
+          "variable.tg3d_reloading = 0;",
+          "variable.tg3d_pose_idle = 0;",
+          "variable.tg3d_valid = 0;",
+          "variable.tg3d_shot = 0;",
+          "variable.tg3d_seen_shot = -1;",
+          "variable.tg3d_recoil_impulse = 0;",
+          "variable.tg3d_recoil_motion = 0;",
           "variable.tg3d_pose_run = 0;",
-          "variable.tg3d_aim = 0;"
+          "variable.tg3d_aim = 0;",
+          "v.art_item_age = 0;",
+          "v.art_aim_phase = 0;",
+          "v.trio_last = -1;",
+          "v.trio_at = 0;",
+          "v.trio_run = 0;"
         ]
       },
       "render_controllers": [
-        "controller.render.tg3d.ak47_commander"
+        {
+          "controller.render.tg3d.trio.inspect_star_core": "!v.trio_camera_owns && c.is_first_person && v.star_core_lit"
+        },
+        {
+          "controller.render.tg3d.trio.ak47_commander": "!v.trio_camera_owns && (c.is_first_person)"
+        },
+        {
+          "controller.render.tg3d.akm_constellation.lod": "!v.trio_camera_owns && (!c.is_first_person)"
+        },
+        {
+          "controller.render.tg3d.inspect.shell": "(!v.trio_camera_owns && (c.is_first_person)) && v.star_core_time > 9.94 && v.star_core_time < 15.49"
+        }
       ],
       "particle_effects": {
-        "muzzle_flash": "test_gun:muzzle_flash_circle"
+        "muzzle_flash": "test_gun:constellation_muzzle_flash"
       }
     }
   }

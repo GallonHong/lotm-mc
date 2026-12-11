@@ -1,0 +1,13 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.ka52_ltc2_reload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 6.01,
+            "timeline": {
+                "0.0": "/playsound addon.reload_bmp2 @a ^^^0.10 10 1",
+                  "6": [  "/event entity @s ka52_ltc2_reload_finish", "/scoreboard players set @s ka52_ltc2 0", "/clear @p addon:ka_ltc_mag 0 1" ]
+            }
+        }
+    }
+}

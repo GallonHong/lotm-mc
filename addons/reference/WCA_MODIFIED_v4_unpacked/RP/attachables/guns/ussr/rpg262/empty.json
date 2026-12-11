@@ -1,0 +1,38 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:rpg18_empty",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/rpg18"
+      },
+      "geometry": {
+        "default":  "geometry.rpg18"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.rpg18 = c.item_slot == 'main_hand';"
+        ],
+        "animate": [
+          {"rpg18_controller": "c.is_first_person"}
+        ]
+      },
+      "animations": {
+        "rpg18": "animation.rpg18_empty",
+        "rpg18_sprint": "animation.rpg18_empty",
+        "rpg18_sprint_third": "animation.rpg18_empty",
+        "rpg18_third": "animation.rpg18_empty",
+        "rpg18_aim_third": "animation.rpg18_empty",
+        "rpg18_controller": "controller.animation.rpg18",
+        "rpg18_reload": "animation.rpg18_reload_item",
+        "rpg18_aim": "animation.rpg18_aim_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

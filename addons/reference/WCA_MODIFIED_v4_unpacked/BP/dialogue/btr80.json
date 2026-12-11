@@ -1,0 +1,51 @@
+{
+   "format_version": "1.17.20",
+   "minecraft:npc_dialogue": {
+      "scenes": [
+         {
+            "scene_tag": "btr80_start",
+            "npc_name": "BTR-80",
+            "text": "Громи противника!",
+            "buttons": [
+               {
+                  "name": "Водитель",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:btr80,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Стрелок",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:btr80_turret,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]"
+                  ]
+               },
+               {
+                  "name": "Десант",
+                  "commands": [
+                     "/ride @s start_riding @e[type=addon:btr80_pass,r=5,c=1]",
+                     "/playsound addon.open_new @a[r=3]",
+                     "/effect @s[type=player,r=2] resistance 200 200 true",
+                     "/effect @s[type=player,r=2] regeneration 200 200 true",
+                     "/effect @s[type=player,r=2] health_boost 200 200 true",
+                     "/effect @s[type=player,r=2] invisibility 200 200 true"
+                  ]
+               },
+               {
+                  "name": "перекрас обычный",
+                  "commands": [
+                     "/event entity @e[r=5] perekras0"
+                  ]
+               },
+               {
+                  "name": "перекрас ВСУ",
+                  "commands": [
+                     "/event entity @e[r=5] perekras1"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

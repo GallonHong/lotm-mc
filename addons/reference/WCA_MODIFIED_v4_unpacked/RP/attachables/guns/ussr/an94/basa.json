@@ -1,0 +1,35 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:an94",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/an94"
+      },
+      "geometry": {
+        "default":  "geometry.an94"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.an94 = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"an94_controller": "c.is_first_person"},
+          {"an94_fire_controller": "variable.an94 && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "an94_controller": "controller.animation.an94",
+        "an94_reload": "animation.an94_reload_item"
+      },
+      "render_controllers": [ "controller.render.crossbow" ]
+    }
+  }
+}

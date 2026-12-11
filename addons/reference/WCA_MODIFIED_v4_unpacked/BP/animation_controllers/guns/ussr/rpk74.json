@@ -1,0 +1,195 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.rpk74": {
+            "initial_state": "default",
+            "states": {
+            "default": {
+            "transitions": [
+                       {
+            "shoot": "query.equipped_item_any_tag('slot.weapon.mainhand','rpk74') && !query.equipped_item_any_tag('slot.weapon.mainhand','empty') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+             "unfire": "query.equipped_item_any_tag('slot.weapon.mainhand','rpk74') && !query.equipped_item_any_tag('slot.weapon.mainhand','empty') && !q.is_using_item && query.all_animations_finished"
+                         },
+                         {
+              "reload": "query.equipped_item_any_tag('slot.weapon.mainhand','rpk74') && query.equipped_item_any_tag('slot.weapon.mainhand','empty') && q.is_using_item && query.all_animations_finished && query.is_item_name_any('slot.inventory', 0, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 1, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 2, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 3, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 4, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 5, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 6, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 7, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 8, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 9, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 10, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 11, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 12, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 13, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 14, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 15, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 16, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 17, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 18, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 19, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 20, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 21, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 22, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 23, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 24, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 25, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 26, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 0, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 1, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 2, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 3, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 4, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 5, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 6, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 7, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 8, 'addon:rpk74_mag')"
+                          },
+                          {
+               "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:rpk74_mag') && q.scoreboard('rpk74') != 0 && q.is_using_item && query.all_animations_finished && query.is_item_name_any('slot.hotbar', 0, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 1, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 2, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 3, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 4, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 5, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 6, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 7, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 8, 'addon:rpk74')"
+                           }
+                    ]
+                },
+            "shoot": {
+            "animations": ["rpk74fire"],
+            "transitions": [
+                {
+                  "unfire": "q.all_animations_finished"
+                }
+                   ]
+                },
+                "unfire": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+                    "@s unfire"
+                  ]
+                },
+                "reload2": {
+                "animations": ["rpk74reload2"],
+                "transitions": [
+                          {
+                "default":"q.all_animations_finished"
+                }
+                       ]
+                    },
+            "reload": {
+            "animations": ["rpk74reload"],
+            "transitions": [
+                {
+      "unreload":"!query.equipped_item_any_tag('slot.weapon.mainhand','reload') && !query.equipped_item_any_tag('slot.weapon.mainhand','rpk74')"
+      },
+                {
+      "unreload":"!query.equipped_item_any_tag('slot.weapon.mainhand','rpk74')"
+      },
+                      {
+            "default":"q.all_animations_finished"
+            }
+                   ]
+                },
+                "unreload": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/clear @s addon:rpk74_reload",
+                    "/give @s addon:rpk74_empty"
+                  ]
+                },
+                "hold": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/function rpk74_hold"
+                  ]
+                },
+                "hold_empty": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/title @s actionbar §cEmpty"
+                  ]
+                }
+            }
+        }
+    }
+}{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.rpk74": {
+            "initial_state": "default",
+            "states": {
+            "default": {
+            "transitions": [
+                       {
+            "shoot": "query.equipped_item_any_tag('slot.weapon.mainhand','rpk74') && !query.equipped_item_any_tag('slot.weapon.mainhand','empty') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+             "unfire": "query.equipped_item_any_tag('slot.weapon.mainhand','rpk74') && !query.equipped_item_any_tag('slot.weapon.mainhand','empty') && !q.is_using_item && query.all_animations_finished"
+                         },
+                         {
+              "reload": "query.equipped_item_any_tag('slot.weapon.mainhand','rpk74') && query.equipped_item_any_tag('slot.weapon.mainhand','empty') && q.is_using_item && query.all_animations_finished && query.is_item_name_any('slot.inventory', 0, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 1, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 2, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 3, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 4, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 5, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 6, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 7, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 8, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 9, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 10, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 11, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 12, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 13, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 14, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 15, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 16, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 17, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 18, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 19, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 20, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 21, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 22, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 23, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 24, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 25, 'addon:rpk74_mag') || query.is_item_name_any('slot.inventory', 26, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 0, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 1, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 2, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 3, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 4, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 5, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 6, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 7, 'addon:rpk74_mag') || query.is_item_name_any('slot.hotbar', 8, 'addon:rpk74_mag')"
+                          },
+                          {
+               "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:rpk74_mag') && q.scoreboard('rpk74') != 0 && q.is_using_item && query.all_animations_finished && query.is_item_name_any('slot.hotbar', 0, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 1, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 2, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 3, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 4, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 5, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 6, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 7, 'addon:rpk74') || query.is_item_name_any('slot.hotbar', 8, 'addon:rpk74')"
+                           }
+                    ]
+                },
+            "shoot": {
+            "animations": ["rpk74fire"],
+            "transitions": [
+                {
+                  "unfire": "q.all_animations_finished"
+                }
+                   ]
+                },
+                "unfire": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+                    "@s unfire"
+                  ]
+                },
+                "reload2": {
+                "animations": ["rpk74reload2"],
+                "transitions": [
+                          {
+                "default":"q.all_animations_finished"
+                }
+                       ]
+                    },
+            "reload": {
+            "animations": ["rpk74reload"],
+            "transitions": [
+                {
+      "unreload":"!query.equipped_item_any_tag('slot.weapon.mainhand','reload') && !query.equipped_item_any_tag('slot.weapon.mainhand','rpk74')"
+      },
+                {
+      "unreload":"!query.equipped_item_any_tag('slot.weapon.mainhand','rpk74')"
+      },
+                      {
+            "default":"q.all_animations_finished"
+            }
+                   ]
+                },
+                "unreload": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/clear @s addon:rpk74_reload",
+                    "/give @s addon:rpk74_empty"
+                  ]
+                },
+                "hold": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/function rpk74_hold"
+                  ]
+                },
+                "hold_empty": {
+                  "transitions": [
+                    {
+                      "default": "1.0"
+                    }
+                  ],
+                  "on_entry": [
+                    "/title @s actionbar §cEmpty"
+                  ]
+                }
+            }
+        }
+    }
+}

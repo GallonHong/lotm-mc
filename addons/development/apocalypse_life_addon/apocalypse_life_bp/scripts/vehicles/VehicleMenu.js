@@ -81,6 +81,7 @@ export class VehicleMenu {
    .body(
     `§e型号: §f${typeName} §6│ §e车漆: §f${colorName}\n` +
     `§e油量: §a${fuel}% §6│ §e钱包: §6${money} ${Config.economy.currencySymbol}\n\n` +
+    (specList[currSpecialLevel]?.cannonDamage ? `§f当前${specList[currSpecialLevel].menu_name}\n` : "") +
     `§f选择升级项目以强化载具各项生存性能：`
    );
 

@@ -1,0 +1,1125 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.viewmodel_sway_x": {
+            "initial_state": "x0",
+            "states": {
+                "x0": {
+                    "animations": [
+                        "x0"
+                    ],
+                    "transitions": [
+                        { "x0tox1": "v.gunsway_x == 1" },
+                        { "x0tox2": "v.gunsway_x == 2" },
+                        { "x0tox3": "v.gunsway_x == 3" },
+                        { "x0tox4": "v.gunsway_x == 4" },
+                        { "x0tox1_1": "v.gunsway_x == -1" },
+                        { "x0tox2_1": "v.gunsway_x == -2" },
+                        { "x0tox3_1": "v.gunsway_x == -3" },
+                        { "x0tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x0tox1": {
+                    "animations": ["x0tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x0tox2": {
+                    "animations": ["x0tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x0tox3": {
+                    "animations": ["x0tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x0tox4": {
+                    "animations": ["x0tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x0tox1_1": {
+                    "animations": ["x0tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x0tox2_1": {
+                    "animations": ["x0tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x0tox3_1": {
+                    "animations": ["x0tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x0tox4_1": {
+                    "animations": ["x0tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x1": {
+                    "animations": ["x1"],
+                    "transitions": [
+                        { "x1tox0": "v.gunsway_x == 0" },
+                        { "x1tox2": "v.gunsway_x == 2" },
+                        { "x1tox3": "v.gunsway_x == 3" },
+                        { "x1tox4": "v.gunsway_x == 4" },
+                        { "x1tox1_1": "v.gunsway_x == -1" },
+                        { "x1tox2_1": "v.gunsway_x == -2" },
+                        { "x1tox3_1": "v.gunsway_x == -3" },
+                        { "x1tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x1tox0": {
+                    "animations": ["x1tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x1tox2": {
+                    "animations": ["x1tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x1tox3": {
+                    "animations": ["x1tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x1tox4": {
+                    "animations": ["x1tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x1tox1_1": {
+                    "animations": ["x1tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x1tox2_1": {
+                    "animations": ["x1tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x1tox3_1": {
+                    "animations": ["x1tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x1tox4_1": {
+                    "animations": ["x1tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2": {
+                    "animations": ["x2"],
+                    "transitions": [
+                        { "x2tox0": "v.gunsway_x == 0" },
+                        { "x2tox1": "v.gunsway_x == 1" },
+                        { "x2tox3": "v.gunsway_x == 3" },
+                        { "x2tox4": "v.gunsway_x == 4" },
+                        { "x2tox1_1": "v.gunsway_x == -1" },
+                        { "x2tox2_1": "v.gunsway_x == -2" },
+                        { "x2tox3_1": "v.gunsway_x == -3" },
+                        { "x2tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x2tox0": {
+                    "animations": ["x2tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x2tox1": {
+                    "animations": ["x2tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2tox3": {
+                    "animations": ["x2tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x2tox4": {
+                    "animations": ["x2tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x2tox1_1": {
+                    "animations": ["x2tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2tox2_1": {
+                    "animations": ["x2tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2tox3_1": {
+                    "animations": ["x2tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2tox4_1": {
+                    "animations": ["x2tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3": {
+                    "animations": ["x3"],
+                    "transitions": [
+                        { "x3tox0": "v.gunsway_x == 0" },
+                        { "x3tox1": "v.gunsway_x == 1" },
+                        { "x3tox2": "v.gunsway_x == 2" },
+                        { "x3tox4": "v.gunsway_x == 4" },
+                        { "x3tox1_1": "v.gunsway_x == -1" },
+                        { "x3tox2_1": "v.gunsway_x == -2" },
+                        { "x3tox3_1": "v.gunsway_x == -3" },
+                        { "x3tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x3tox0": {
+                    "animations": ["x3tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x3tox1": {
+                    "animations": ["x3tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3tox2": {
+                    "animations": ["x3tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x3tox4": {
+                    "animations": ["x3tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x3tox1_1": {
+                    "animations": ["x3tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3tox2_1": {
+                    "animations": ["x3tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3tox3_1": {
+                    "animations": ["x3tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3tox4_1": {
+                    "animations": ["x3tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4": {
+                    "animations": ["x4"],
+                    "transitions": [
+                        { "x4tox0": "v.gunsway_x == 0" },
+                        { "x4tox1": "v.gunsway_x == 1" },
+                        { "x4tox2": "v.gunsway_x == 2" },
+                        { "x4tox3": "v.gunsway_x == 3" },
+                        { "x4tox1_1": "v.gunsway_x == -1" },
+                        { "x4tox2_1": "v.gunsway_x == -2" },
+                        { "x4tox3_1": "v.gunsway_x == -3" },
+                        { "x4tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x4tox0": {
+                    "animations": ["x4tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x4tox1": {
+                    "animations": ["x4tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4tox2": {
+                    "animations": ["x4tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x4tox3": {
+                    "animations": ["x4tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x4tox1_1": {
+                    "animations": ["x4tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4tox2_1": {
+                    "animations": ["x4tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4tox3_1": {
+                    "animations": ["x4tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4tox4_1": {
+                    "animations": ["x4tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "x1_1": {
+                    "animations": ["x1_1"],
+                    "transitions": [
+                        { "x1_1tox0": "v.gunsway_x == 0" },
+                        { "x1_1tox1": "v.gunsway_x == 1" },
+                        { "x1_1tox2": "v.gunsway_x == 2" },
+                        { "x1_1tox3": "v.gunsway_x == 3" },
+                        { "x1_1tox4": "v.gunsway_x == 4" },
+                        { "x1_1tox2_1": "v.gunsway_x == -2" },
+                        { "x1_1tox3_1": "v.gunsway_x == -3" },
+                        { "x1_1tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x1_1tox0": {
+                    "animations": ["x1_1tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x1_1tox1": {
+                    "animations": ["x1_1tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x1_1tox2": {
+                    "animations": ["x1_1tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x1_1tox3": {
+                    "animations": ["x1_1tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x1_1tox4": {
+                    "animations": ["x1_1tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x1_1tox2_1": {
+                    "animations": ["x1_1tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x1_1tox3_1": {
+                    "animations": ["x1_1tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x1_1tox4_1": {
+                    "animations": ["x1_1tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "x2_1": {
+                    "animations": ["x2_1"],
+                    "transitions": [
+                        { "x2_1tox0": "v.gunsway_x == 0" },
+                        { "x2_1tox1": "v.gunsway_x == 1" },
+                        { "x2_1tox2": "v.gunsway_x == 2" },
+                        { "x2_1tox3": "v.gunsway_x == 3" },
+                        { "x2_1tox4": "v.gunsway_x == 4" },
+                        { "x2_1tox1_1": "v.gunsway_x == -1" },
+                        { "x2_1tox3_1": "v.gunsway_x == -3" },
+                        { "x2_1tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x2_1tox0": {
+                    "animations": ["x2_1tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x2_1tox1": {
+                    "animations": ["x2_1tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2_1tox2": {
+                    "animations": ["x2_1tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x2_1tox3": {
+                    "animations": ["x2_1tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x2_1tox4": {
+                    "animations": ["x2_1tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x2_1tox1_1": {
+                    "animations": ["x2_1tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2_1tox3_1": {
+                    "animations": ["x2_1tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x2_1tox4_1": {
+                    "animations": ["x2_1tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "x3_1": {
+                    "animations": ["x3_1"],
+                    "transitions": [
+                        { "x3_1tox0": "v.gunsway_x == 0" },
+                        { "x3_1tox1": "v.gunsway_x == 1" },
+                        { "x3_1tox2": "v.gunsway_x == 2" },
+                        { "x3_1tox3": "v.gunsway_x == 3" },
+                        { "x3_1tox4": "v.gunsway_x == 4" },
+                        { "x3_1tox1_1": "v.gunsway_x == -1" },
+                        { "x3_1tox2_1": "v.gunsway_x == -2" },
+                        { "x3_1tox4_1": "v.gunsway_x == -4" }
+                    ]
+                },
+                "x3_1tox0": {
+                    "animations": ["x3_1tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x3_1tox1": {
+                    "animations": ["x3_1tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3_1tox2": {
+                    "animations": ["x3_1tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x3_1tox3": {
+                    "animations": ["x3_1tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x3_1tox4": {
+                    "animations": ["x3_1tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x3_1tox1_1": {
+                    "animations": ["x3_1tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3_1tox2_1": {
+                    "animations": ["x3_1tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x3_1tox4_1": {
+                    "animations": ["x3_1tox4_1"],
+                    "transitions": [
+                        { "x4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "x4_1": {
+                    "animations": ["x4_1"],
+                    "transitions": [
+                        { "x4_1tox0": "v.gunsway_x == 0" },
+                        { "x4_1tox1": "v.gunsway_x == 1" },
+                        { "x4_1tox2": "v.gunsway_x == 2" },
+                        { "x4_1tox3": "v.gunsway_x == 3" },
+                        { "x4_1tox4": "v.gunsway_x == 4" },
+                        { "x4_1tox1_1": "v.gunsway_x == -1" },
+                        { "x4_1tox2_1": "v.gunsway_x == -2" },
+                        { "x4_1tox3_1": "v.gunsway_x == -3" }
+                    ]
+                },
+                "x4_1tox0": {
+                    "animations": ["x4_1tox0"],
+                    "transitions": [
+                        { "x0": "q.any_animation_finished" }
+                    ]
+                },
+                "x4_1tox1": {
+                    "animations": ["x4_1tox1"],
+                    "transitions": [
+                        { "x1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4_1tox2": {
+                    "animations": ["x4_1tox2"],
+                    "transitions": [
+                        { "x2": "q.any_animation_finished" }
+                    ]
+                },
+                "x4_1tox3": {
+                    "animations": ["x4_1tox3"],
+                    "transitions": [
+                        { "x3": "q.any_animation_finished" }
+                    ]
+                },
+                "x4_1tox4": {
+                    "animations": ["x4_1tox4"],
+                    "transitions": [
+                        { "x4": "q.any_animation_finished" }
+                    ]
+                },
+                "x4_1tox1_1": {
+                    "animations": ["x4_1tox1_1"],
+                    "transitions": [
+                        { "x1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4_1tox2_1": {
+                    "animations": ["x4_1tox2_1"],
+                    "transitions": [
+                        { "x2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "x4_1tox3_1": {
+                    "animations": ["x4_1tox3_1"],
+                    "transitions": [
+                        { "x3_1": "q.any_animation_finished" }
+                    ]
+                }
+            }
+        },
+        "controller.animation.viewmodel_sway_y": {
+            "initial_state": "y0",
+            "states": {
+                "y0": {
+                    "animations": [
+                        "y0"
+                    ],
+                    "transitions": [
+                        { "y0toy1": "v.gunsway_y == 1" },
+                        { "y0toy2": "v.gunsway_y == 2" },
+                        { "y0toy3": "v.gunsway_y == 3" },
+                        { "y0toy4": "v.gunsway_y == 4" },
+                        { "y0toy1_1": "v.gunsway_y == -1" },
+                        { "y0toy2_1": "v.gunsway_y == -2" },
+                        { "y0toy3_1": "v.gunsway_y == -3" },
+                        { "y0toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y0toy1": {
+                    "animations": ["y0toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y0toy2": {
+                    "animations": ["y0toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y0toy3": {
+                    "animations": ["y0toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y0toy4": {
+                    "animations": ["y0toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y0toy1_1": {
+                    "animations": ["y0toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y0toy2_1": {
+                    "animations": ["y0toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y0toy3_1": {
+                    "animations": ["y0toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y0toy4_1": {
+                    "animations": ["y0toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y1": {
+                    "animations": ["y1"],
+                    "transitions": [
+                        { "y1toy0": "v.gunsway_y == 0" },
+                        { "y1toy2": "v.gunsway_y == 2" },
+                        { "y1toy3": "v.gunsway_y == 3" },
+                        { "y1toy4": "v.gunsway_y == 4" },
+                        { "y1toy1_1": "v.gunsway_y == -1" },
+                        { "y1toy2_1": "v.gunsway_y == -2" },
+                        { "y1toy3_1": "v.gunsway_y == -3" },
+                        { "y1toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y1toy0": {
+                    "animations": ["y1toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y1toy2": {
+                    "animations": ["y1toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y1toy3": {
+                    "animations": ["y1toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y1toy4": {
+                    "animations": ["y1toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y1toy1_1": {
+                    "animations": ["y1toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y1toy2_1": {
+                    "animations": ["y1toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y1toy3_1": {
+                    "animations": ["y1toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y1toy4_1": {
+                    "animations": ["y1toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2": {
+                    "animations": ["y2"],
+                    "transitions": [
+                        { "y2toy0": "v.gunsway_y == 0" },
+                        { "y2toy1": "v.gunsway_y == 1" },
+                        { "y2toy3": "v.gunsway_y == 3" },
+                        { "y2toy4": "v.gunsway_y == 4" },
+                        { "y2toy1_1": "v.gunsway_y == -1" },
+                        { "y2toy2_1": "v.gunsway_y == -2" },
+                        { "y2toy3_1": "v.gunsway_y == -3" },
+                        { "y2toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y2toy0": {
+                    "animations": ["y2toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y2toy1": {
+                    "animations": ["y2toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2toy3": {
+                    "animations": ["y2toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y2toy4": {
+                    "animations": ["y2toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y2toy1_1": {
+                    "animations": ["y2toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2toy2_1": {
+                    "animations": ["y2toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2toy3_1": {
+                    "animations": ["y2toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2toy4_1": {
+                    "animations": ["y2toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3": {
+                    "animations": ["y3"],
+                    "transitions": [
+                        { "y3toy0": "v.gunsway_y == 0" },
+                        { "y3toy1": "v.gunsway_y == 1" },
+                        { "y3toy2": "v.gunsway_y == 2" },
+                        { "y3toy4": "v.gunsway_y == 4" },
+                        { "y3toy1_1": "v.gunsway_y == -1" },
+                        { "y3toy2_1": "v.gunsway_y == -2" },
+                        { "y3toy3_1": "v.gunsway_y == -3" },
+                        { "y3toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y3toy0": {
+                    "animations": ["y3toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y3toy1": {
+                    "animations": ["y3toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3toy2": {
+                    "animations": ["y3toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y3toy4": {
+                    "animations": ["y3toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y3toy1_1": {
+                    "animations": ["y3toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3toy2_1": {
+                    "animations": ["y3toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3toy3_1": {
+                    "animations": ["y3toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3toy4_1": {
+                    "animations": ["y3toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4": {
+                    "animations": ["y4"],
+                    "transitions": [
+                        { "y4toy0": "v.gunsway_y == 0" },
+                        { "y4toy1": "v.gunsway_y == 1" },
+                        { "y4toy2": "v.gunsway_y == 2" },
+                        { "y4toy3": "v.gunsway_y == 3" },
+                        { "y4toy1_1": "v.gunsway_y == -1" },
+                        { "y4toy2_1": "v.gunsway_y == -2" },
+                        { "y4toy3_1": "v.gunsway_y == -3" },
+                        { "y4toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y4toy0": {
+                    "animations": ["y4toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y4toy1": {
+                    "animations": ["y4toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4toy2": {
+                    "animations": ["y4toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y4toy3": {
+                    "animations": ["y4toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y4toy1_1": {
+                    "animations": ["y4toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4toy2_1": {
+                    "animations": ["y4toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4toy3_1": {
+                    "animations": ["y4toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4toy4_1": {
+                    "animations": ["y4toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "y1_1": {
+                    "animations": ["y1_1"],
+                    "transitions": [
+                        { "y1_1toy0": "v.gunsway_y == 0" },
+                        { "y1_1toy1": "v.gunsway_y == 1" },
+                        { "y1_1toy2": "v.gunsway_y == 2" },
+                        { "y1_1toy3": "v.gunsway_y == 3" },
+                        { "y1_1toy4": "v.gunsway_y == 4" },
+                        { "y1_1toy2_1": "v.gunsway_y == -2" },
+                        { "y1_1toy3_1": "v.gunsway_y == -3" },
+                        { "y1_1toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y1_1toy0": {
+                    "animations": ["y1_1toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y1_1toy1": {
+                    "animations": ["y1_1toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y1_1toy2": {
+                    "animations": ["y1_1toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y1_1toy3": {
+                    "animations": ["y1_1toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y1_1toy4": {
+                    "animations": ["y1_1toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y1_1toy2_1": {
+                    "animations": ["y1_1toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y1_1toy3_1": {
+                    "animations": ["y1_1toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y1_1toy4_1": {
+                    "animations": ["y1_1toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "y2_1": {
+                    "animations": ["y2_1"],
+                    "transitions": [
+                        { "y2_1toy0": "v.gunsway_y == 0" },
+                        { "y2_1toy1": "v.gunsway_y == 1" },
+                        { "y2_1toy2": "v.gunsway_y == 2" },
+                        { "y2_1toy3": "v.gunsway_y == 3" },
+                        { "y2_1toy4": "v.gunsway_y == 4" },
+                        { "y2_1toy1_1": "v.gunsway_y == -1" },
+                        { "y2_1toy3_1": "v.gunsway_y == -3" },
+                        { "y2_1toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y2_1toy0": {
+                    "animations": ["y2_1toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y2_1toy1": {
+                    "animations": ["y2_1toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2_1toy2": {
+                    "animations": ["y2_1toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y2_1toy3": {
+                    "animations": ["y2_1toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y2_1toy4": {
+                    "animations": ["y2_1toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y2_1toy1_1": {
+                    "animations": ["y2_1toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2_1toy3_1": {
+                    "animations": ["y2_1toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y2_1toy4_1": {
+                    "animations": ["y2_1toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "y3_1": {
+                    "animations": ["y3_1"],
+                    "transitions": [
+                        { "y3_1toy0": "v.gunsway_y == 0" },
+                        { "y3_1toy1": "v.gunsway_y == 1" },
+                        { "y3_1toy2": "v.gunsway_y == 2" },
+                        { "y3_1toy3": "v.gunsway_y == 3" },
+                        { "y3_1toy4": "v.gunsway_y == 4" },
+                        { "y3_1toy1_1": "v.gunsway_y == -1" },
+                        { "y3_1toy2_1": "v.gunsway_y == -2" },
+                        { "y3_1toy4_1": "v.gunsway_y == -4" }
+                    ]
+                },
+                "y3_1toy0": {
+                    "animations": ["y3_1toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y3_1toy1": {
+                    "animations": ["y3_1toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3_1toy2": {
+                    "animations": ["y3_1toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y3_1toy3": {
+                    "animations": ["y3_1toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y3_1toy4": {
+                    "animations": ["y3_1toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y3_1toy1_1": {
+                    "animations": ["y3_1toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3_1toy2_1": {
+                    "animations": ["y3_1toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y3_1toy4_1": {
+                    "animations": ["y3_1toy4_1"],
+                    "transitions": [
+                        { "y4_1": "q.any_animation_finished" }
+                    ]
+                },
+
+                "y4_1": {
+                    "animations": ["y4_1"],
+                    "transitions": [
+                        { "y4_1toy0": "v.gunsway_y == 0" },
+                        { "y4_1toy1": "v.gunsway_y == 1" },
+                        { "y4_1toy2": "v.gunsway_y == 2" },
+                        { "y4_1toy3": "v.gunsway_y == 3" },
+                        { "y4_1toy4": "v.gunsway_y == 4" },
+                        { "y4_1toy1_1": "v.gunsway_y == -1" },
+                        { "y4_1toy2_1": "v.gunsway_y == -2" },
+                        { "y4_1toy3_1": "v.gunsway_y == -3" }
+                    ]
+                },
+                "y4_1toy0": {
+                    "animations": ["y4_1toy0"],
+                    "transitions": [
+                        { "y0": "q.any_animation_finished" }
+                    ]
+                },
+                "y4_1toy1": {
+                    "animations": ["y4_1toy1"],
+                    "transitions": [
+                        { "y1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4_1toy2": {
+                    "animations": ["y4_1toy2"],
+                    "transitions": [
+                        { "y2": "q.any_animation_finished" }
+                    ]
+                },
+                "y4_1toy3": {
+                    "animations": ["y4_1toy3"],
+                    "transitions": [
+                        { "y3": "q.any_animation_finished" }
+                    ]
+                },
+                "y4_1toy4": {
+                    "animations": ["y4_1toy4"],
+                    "transitions": [
+                        { "y4": "q.any_animation_finished" }
+                    ]
+                },
+                "y4_1toy1_1": {
+                    "animations": ["y4_1toy1_1"],
+                    "transitions": [
+                        { "y1_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4_1toy2_1": {
+                    "animations": ["y4_1toy2_1"],
+                    "transitions": [
+                        { "y2_1": "q.any_animation_finished" }
+                    ]
+                },
+                "y4_1toy3_1": {
+                    "animations": ["y4_1toy3_1"],
+                    "transitions": [
+                        { "y3_1": "q.any_animation_finished" }
+                    ]
+                }
+            }
+        }
+    }
+}

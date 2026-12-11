@@ -31,8 +31,8 @@
     "value": 1.0
    },
    "minecraft:collision_box": {
-    "width": 1.8,
-    "height": 9.5
+    "width": 5.2,
+    "height": 19.0
    },
    "minecraft:movement": {
     "value": 0.38
@@ -222,6 +222,7 @@
    }
   },
   "component_groups": {
+   "daily:news_boss": {"minecraft:health": {"value": 9600, "max": 9600}},
    "apoc_boss:calm": {
     "minecraft:behavior.nearest_attackable_target": {
       "priority": 99,
@@ -260,6 +261,7 @@
    }
   },
   "events": {
+   "daily:news_boss": {"add": {"component_groups": ["daily:news_boss"]}},
    "minecraft:stop_aggro": {
     "add": {
      "component_groups": [

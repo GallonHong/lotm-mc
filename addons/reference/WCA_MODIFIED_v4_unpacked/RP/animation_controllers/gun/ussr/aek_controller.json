@@ -1,0 +1,336 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.gun_idle": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.guns"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"idle": "v.guns"}
+					],
+					"transitions": [
+						{"hold2": "q.is_using_item"},
+						{"hold2": "v.attack_time"},
+						{"hold2": "q.is_sneaking || q.property('addon:gun') == 3 || q.property('addon:gun') == 2 || q.is_sprinting"},
+						{"idle": "q.all_animations_finished && !q.is_using_item"}
+					],
+					"blend_transition": 0.1
+				},
+				"hold2": {
+					"animations": [
+						{"idle": "v.guns"}
+					],
+					"transitions": [
+						{"hold": "q.is_using_item"},
+						{"hold": "v.attack_time"},
+						{"hold": "q.is_sneaking || q.property('addon:gun') == 3 || q.property('addon:gun') == 2 || q.is_sprinting"},
+						{"idle": "q.all_animations_finished && !q.is_using_item"}
+					],
+					"blend_transition": 0.1
+				},
+				"idle": {
+					"animations": [
+						{"idle2": "v.guns"}
+					],
+					"transitions": [
+						{"hold": "v.attack_time"},
+						{"hold": "!v.guns"},
+						{"hold": "q.is_using_item"},
+						{"hold": "q.property('addon:gun') == 2"},
+						{"hold": "q.is_sneaking"},
+						{"hold": "q.is_sprinting && !q.is_using_item"},
+						{"hold": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.1
+				}
+			}
+		},
+		"controller.animation.aek_sneak": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.aek"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"aek_sneak": "v.aek"}
+					],
+					"transitions": [
+						{"reload": "q.property('addon:gun') == 2"},
+						{"reload2": "q.property('addon:gun') == 3"},
+                        {"moving": "query.is_riding && query.ground_speed > 0.0"}
+					],
+					"blend_transition": 0.1
+				},
+                "moving": {
+                    "animations": [
+                        {"crawl2": "v.aek"}
+                    ],
+                    "blend_transition": 0.1,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "hold": "query.is_riding && query.ground_speed == 0.0"
+                        },
+                        {
+                            "default": "!query.is_riding"
+                        }
+                    ]
+                },
+				"reload": {
+					"animations": [
+						{"aek_reload_sneak": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "q.property('addon:gun') != 2"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"aek_reload2_sneak": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "q.property('addon:gun') != 3"}
+					]
+				}
+			}
+		},
+		"controller.animation.aek_third": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.aek"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"aek_third": "v.aek"}
+					],
+					"transitions": [
+						{"hold2": "q.all_animations_finished && q.is_using_item"},
+						{"gun_third": "q.all_animations_finished && !q.is_using_item"},
+						{"reload_gp25": "q.property('aek:gp25') == 2"},
+						{"reload": "q.property('addon:gun') == 2"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.1
+				},
+				"hold2": {
+					"animations": [
+						{"aek_third": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished && q.is_using_item"},
+						{"gun_third": "q.all_animations_finished && !q.is_using_item"},
+						{"reload_gp25": "q.property('aek:gp25') == 2"},
+						{"reload": "q.property('addon:gun') == 2"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.1
+				},
+				"gun_third": {
+					"animations": [
+						{"gun_third": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.is_using_item"},
+						{"reload_gp25": "q.property('aek:gp25') == 2"},
+						{"reload": "q.property('addon:gun') == 2"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.15
+				},
+				"reload_gp25": {
+					"animations": [
+						{"gp25_aek_reload_third": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "q.property('aek:gp25') == 3"}
+					]
+				},
+				"reload": {
+					"animations": [
+						{"aek_reload_third": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "q.property('addon:gun') != 2"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"aek_reload2_third": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "q.property('addon:gun') != 3"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"aek_aim_third": "v.aek"}
+					],
+					"transitions": [
+						{"reload_gp25": "q.property('aek:gp25') == 2"},
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.property('addon:gun') == 2"},
+						{"reload2": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"aek_sprint_third": "v.aek"}
+					],
+					"transitions": [
+						{"reload_gp25": "q.property('aek:gp25') == 2"},
+						{"hold": "!q.is_sprinting"},
+						{"hold": "q.is_using_item"},
+						{"reload": "q.property('addon:gun') == 2"},
+						{"reload2": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		},
+		"controller.animation.aek": {
+			"initial_state": "setup",
+			"states": {
+				"setup": {
+					"transitions": [
+						{"hold": "variable.aek"}
+					]
+				},
+				"hold": {
+					"animations": [
+						{"aek": "v.aek && !query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"},
+						{"aek_gp25": "v.aek && query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"}
+					],
+					"transitions": [
+						{"reload": "q.property('addon:gun') == 2"},
+						{"aim": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"reload2": "q.property('addon:gun') == 3"},
+						{"gp25": "q.property('aek:gp25') == 1 || q.property('aek:gp25') == 3"}
+					],
+					"blend_transition": 0.1
+				},
+				"gl": {
+					"animations": [
+						{"aek_gp25_gl": "v.aek"}
+					],
+					"transitions": [
+						{"gp25": "q.all_animations_finished"}
+					],
+					"blend_transition": 0.1
+				},
+				"ungl": {
+					"animations": [
+						{"aek_gp25_ungl": "v.aek"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"}
+					],
+					"blend_transition": 0.1
+				},
+				"gp25": {
+					"animations": [
+						{"aek_gp25": "v.aek"}
+					],
+					"transitions": [
+						{"reload_gp25": "q.property('aek:gp25') == 2"},
+						{"aim_gp25": "q.is_sneaking"},
+						{"sprint": "q.is_sprinting && !q.is_using_item"},
+						{"hold": "q.property('aek:gp25') == 0 || q.property('aek:gp25') == 4"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload_gp25": {
+					"animations": [
+						{"gp25_aek_reload": "v.aek"}
+					],
+					"transitions": [
+						{"gp25": "q.all_animations_finished"},
+						{"gp25": "q.property('aek:gp25') == 3"}
+					]
+				},
+				"aim_gp25": {
+					"animations": [
+						{"gp25_aek_aim": "v.aek"}
+					],
+					"transitions": [
+						{"aim": "q.property('aek:gp25') == 0 || q.property('aek:gp25') == 4"},
+						{"gp25": "!q.is_sneaking"},
+						{"reload_gp25": "q.property('aek:gp25') == 2"}
+					],
+					"blend_transition": 0.1
+				},
+				"reload": {
+					"animations": [
+						{"aek_reload": "v.aek && !query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"},
+						{"aek_gp25_reload": "v.aek && query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "q.property('addon:gun') != 2"}
+					]
+				},
+				"reload2": {
+					"animations": [
+						{"aek_reload2": "v.aek && !query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"},
+						{"aek_gp25_reload2": "v.aek && query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"}
+					],
+					"transitions": [
+						{"hold": "q.all_animations_finished"},
+						{"hold": "q.property('addon:gun') != 3"}
+					]
+				},
+				"aim": {
+					"animations": [
+						{"aek_aim": "v.aek && !v.eotech && !query.equipped_item_any_tag('slot.weapon.mainhand','1p87') && !query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"},
+						{"aek_aim_gp25": "v.aek && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && !v.eotech && !query.equipped_item_any_tag('slot.weapon.mainhand','1p87')"},
+						{"aek_aim_eotech": "v.aek && v.eotech"}
+					],
+					"transitions": [
+						{"aim_gp25": "q.property('aek:gp25') == 1 || q.property('aek:gp25') == 3"},
+						{"hold": "!q.is_sneaking"},
+						{"reload": "q.property('addon:gun') == 2"},
+						{"reload2": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.1
+				},
+				"sprint": {
+					"animations": [
+						{"aek_sprint_gp25": "v.aek && query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"},
+						{"aek_sprint": "v.aek && !query.equipped_item_any_tag('slot.weapon.mainhand','gp25')"}
+					],
+					"transitions": [
+					{"gp25": "!q.is_sprinting && q.property('aek:gp25') == 1 || q.property('aek:gp25') == 3"},
+						{"hold": "!q.is_sprinting"},
+						{"hold": "q.is_using_item"},
+						{"reload": "q.property('addon:gun') == 2"},
+						{"reload2": "q.property('addon:gun') == 3"}
+					],
+					"blend_transition": 0.2
+				}
+			}
+		}
+	}
+}

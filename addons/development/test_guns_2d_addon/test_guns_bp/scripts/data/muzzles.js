@@ -1,5 +1,6 @@
 // Generated from canonical model muzzle locators. Do not edit by hand.
 export const MUZZLES = {
+ "test_gun:qbz95": [0, 3.29, -19.3],
  "test_gun:baizhan": [0, 5, -25.1],
  "test_gun:ak47": [
   0,
@@ -31,11 +32,7 @@ export const MUZZLES = {
   4.35,
   -7.775
  ],
- "test_gun:scarh": [
-  0,
-  3.55,
-  -16.8
- ],
+ "test_gun:scarh": [0, 3.5, -22.3],
  "test_gun:arx": [
   0,
   2.5,
@@ -96,11 +93,7 @@ export const MUZZLES = {
   2.25,
   -20.3
  ],
- "test_gun:ak47_commander": [
-  0,
-  3.5,
-  -15.15
- ],
+ "test_gun:ak47_commander": [0, 0.5936, -16.74089],
  "test_gun:vector": [
   0,
   2.5,
@@ -125,4 +118,6 @@ export const MUZZLES = {
  "test_gun:scarh_stripper": [0, 4.1, -15.1],
  "test_gun:mp5k_relay": [0, 3.9, -8.8],
  "test_gun:python_finale": [0, 4.1, -10],
+ 'test_gun:kc17_creation': [0, 2.81563, -19.99447],
+ 'test_gun:dualblade_saint': [0, 1.3, -14.4954],
 };

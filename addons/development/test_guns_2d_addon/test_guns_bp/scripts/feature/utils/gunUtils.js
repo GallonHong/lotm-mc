@@ -10,7 +10,9 @@ export function getHeldGun(player) {
 }
 
 export function getGunDynamicKey(gunId) {
- return 'tg_ammo_' + gunId.replace(':', '_');
+ // Both weapons shipped with empty magazines. Start their new ammo records full once.
+ const resetMagazine = gunId === 'test_gun:baizhan' || gunId === 'test_gun:flamethrower';
+ return 'tg_ammo_' + gunId.replace(':', '_') + (resetMagazine ? '_v2' : '');
 }
 
 export function getCurrentAmmo(player, gun) {
@@ -22,10 +24,8 @@ export function getCurrentAmmo(player, gun) {
    return Math.max(0, Math.min(gun.maxAmmo, ammo));
   }
   if (isPvpDowned(player)) return 0;
-  // Baizhan starts empty outside PvP; pickup/reconnect must not mint ammo.
-  const initial = isPvpParticipant(player) ? gun.maxAmmo : (gun.initialAmmo ?? gun.maxAmmo);
-  player.setDynamicProperty(key, initial);
-  return initial;
+  player.setDynamicProperty(key, gun.maxAmmo);
+  return gun.maxAmmo;
  } catch {
   if (isPvpDowned(player)) return 0;
   return (gun.isBaizhan || gun.isFlamethrower || gun.isRailCannon) ? 0 : gun.maxAmmo;

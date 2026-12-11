@@ -1,0 +1,41 @@
+
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "addon:vss",
+      "materials": {
+        "default": "slime_outer",
+        "gun": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/guns/ussr/vss"
+      },
+      "geometry": {
+        "default":  "geometry.vss"
+      },
+      "scripts": {
+        "pre_animation": [
+           "v.main_hand = c.item_slot == 'main_hand';",
+           "v.vss = c.item_slot == 'main_hand';",
+           "v.fire = q.main_hand_item_use_duration > 0.0f;"
+        ],
+        "animate": [
+          {"vss_controller": "c.is_first_person"},
+          {"vss_fire_controller": "variable.vss && variable.is_first_person"}
+
+        ]
+      },
+      "animations": {
+        "vss_aim": "animation.vss_aim",
+        "vss_controller": "controller.animation.vss",
+        "vss_fire_controller": "controller.animation.vss_fire",
+        "vss_shoot": "animation.vss_shoot",
+        "vss_reload": "animation.vss_reload_item"
+      },
+      "render_controllers": [ 
+				{ "controller.render.gun": "!c.is_first_person" },
+				{ "controller.render.crossbow": "c.is_first_person" } ]
+    }
+  }
+}

@@ -51,28 +51,6 @@ GEAR_DEFS = {
             }
         }
     },
-    'armor_mlt_hg2_desert': {
-        'name': '§6军用科技 HG2 全身重甲 沙漠色 [传说]§r',
-        'en_name': '§6Militech HG2 Armor Desert [Legendary]§r',
-        'desc': '§7被动: 16点护甲，-65%枪械终伤，常驻+8HP金心护盾，机枪/重武器伤害+25%，散布-35%，移速-8%§r\n§8§o“军工级全身防弹复合机甲沙漠迷彩涂装版。”§r',
-        'en_desc': '§7Passive: 16 Armor, -65% Gun Damage Taken, +8HP Absorption, +25% LMG/Heavy Gun Dmg, -35% Spread, -8% Speed.§r',
-        'slot': 'slot.armor.chest',
-        'quality': 'gold',
-        'protection': 16,
-        'durability': 1200,
-        'geom': 'geometry.atg_mlt_hg2_desert',
-        'tex': 'textures/entity/pamobile/atg_mlt_hg2_desert',
-        'icon': 'textures/items/pamobile/atg_mlt_hg2_desert',
-        'layer': 'variable.chest_layer_visible = 0.0;',
-        'has_blueprint': False, # crafted from standard hg2 + dye or blueprint
-        'armor_recipe': {
-            'pattern': ['B', 'D'],
-            'key': {
-                'B': 'test_gun:armor_mlt_hg2',
-                'D': 'minecraft:yellow_dye'
-            }
-        }
-    },
     'armor_killa_6b13': {
         'name': '§66B13「基拉」突击防弹衣 [传说]§r',
         'en_name': '§66B13 Killa Assault Body Armor [Legendary]§r',
@@ -195,49 +173,6 @@ GEAR_DEFS = {
             }
         }
     },
-    'armor_mch_fc_desert': {
-        'name': '§5MICH 2000 面罩头盔 沙漠色 [史诗]§r',
-        'en_name': '§5MICH 2000 Face Shield Helmet Desert [Epic]§r',
-        'desc': '§7被动: 6点护甲，-35%头部减伤，100%阻断爆头额外伤害，举镜瞄准稳定性大幅提升，腰射散布-30%§r',
-        'en_desc': '§7Passive: 6 Armor, -35% Head Damage, 100% Blocks Extra Headshot Multiplier, +Stability, -30% Hipfire Spread.§r',
-        'slot': 'slot.armor.head',
-        'quality': 'purple',
-        'protection': 6,
-        'durability': 750,
-        'geom': 'geometry.atg_mch_fc_desert',
-        'tex': 'textures/entity/pamobile/atg_mch_fc_desert',
-        'icon': 'textures/items/pamobile/atg_mch_fc_desert',
-        'layer': 'variable.helmet_layer_visible = 0.0;',
-        'has_blueprint': False,
-        'armor_recipe': {
-            'pattern': ['B', 'D'],
-            'key': {
-                'B': 'test_gun:armor_mch_fc',
-                'D': 'minecraft:yellow_dye'
-            }
-        }
-    },
-    'armor_mch_fc_up': {
-        'name': '§5MICH 2000 面罩盔 (面罩掀起) [史诗]§r',
-        'en_name': '§5MICH 2000 Helmet (Shield Up) [Epic]§r',
-        'desc': '§7防弹面罩翻起透气状态。可在工作台无损翻下。§r',
-        'en_desc': '§7Riot shield flipped up. Can toggle in crafting grid.§r',
-        'slot': 'slot.armor.head',
-        'quality': 'purple',
-        'protection': 6,
-        'durability': 750,
-        'geom': 'geometry.atg_mch_fc_up',
-        'tex': 'textures/entity/pamobile/atg_mch_fc_up',
-        'icon': 'textures/items/pamobile/atg_mch_fc_up',
-        'layer': 'variable.helmet_layer_visible = 0.0;',
-        'has_blueprint': False,
-        'armor_recipe': {
-            'pattern': ['B'],
-            'key': {
-                'B': 'test_gun:armor_mch_fc'
-            }
-        }
-    },
 
     # Purple Epic Head (Craftable Blueprint)
     'armor_ca_pvs31': {
@@ -349,28 +284,6 @@ GEAR_DEFS = {
                 'B': 'test_gun:blueprint_armor_jpc_2',
                 'P': 'test_gun:part_armor_plate',
                 'K': 'test_gun:part_kevlar_sheet'
-            }
-        }
-    },
-    'armor_jpc_2_desert': {
-        'name': '§5Crye JPC 2.0 战术背心 沙漠色 [史诗]§r',
-        'en_name': '§5Crye JPC 2.0 Desert [Epic]§r',
-        'desc': '§7被动: 8点护甲，-35%枪械终伤，全枪械伤害+20%，移动速度+10%，换弹速度加快25%§r',
-        'en_desc': '§7Passive: 8 Armor, -35% Gun Damage, +20% Weapon Damage, +10% Speed, +25% Reload Speed.§r',
-        'slot': 'slot.armor.chest',
-        'quality': 'purple',
-        'protection': 8,
-        'durability': 650,
-        'geom': 'geometry.atg_jpc_2_desert',
-        'tex': 'textures/entity/pamobile/atg_jpc_2_desert',
-        'icon': 'textures/items/pamobile/atg_jpc_2_desert',
-        'layer': 'variable.chest_layer_visible = 0.0;',
-        'has_blueprint': False,
-        'armor_recipe': {
-            'pattern': ['B', 'D'],
-            'key': {
-                'B': 'test_gun:armor_jpc_2',
-                'D': 'minecraft:yellow_dye'
             }
         }
     },

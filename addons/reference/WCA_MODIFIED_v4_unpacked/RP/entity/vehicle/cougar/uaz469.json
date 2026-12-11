@@ -1,0 +1,53 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:cougar",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/cougar",
+        "obves": "textures/entity/vehicle/m1151_obves_camo",
+        "death": "textures/entity/vehicle/cougar_death",
+        "camo": "textures/entity/vehicle/kozak2",
+        "obves_camo": "textures/entity/vehicle/m1151_obves_camo",
+        "death_camo": "textures/entity/vehicle/cougar_death"
+      },
+      "geometry": {
+        "default": "geometry.cougar",
+        "obves": "geometry.m1151_obves",
+        "death": "geometry.cougar_death"
+      },
+      "animations": {
+         "move": "animation.m1151_move",
+         "rul": "animation.m1151_rul",
+         "engine": "animation.m1151_engine",
+         "engine_on": "animation.m1151_engine_on",
+        "cougar": "controller.animation.cougar",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+       "animate": [
+       "cougar",
+       {"move":"q.modified_move_speed"},
+       "look_at_target",
+       "rul"
+      ]
+      },
+      "render_controllers": [
+        { "controller.render.m1151": "q.mark_variant != 2" },
+        { "controller.render.obves": "q.mark_variant != 2" },
+        { "controller.render.car_death": "q.mark_variant == 2" }
+      ],
+			"sound_effects": {
+				"engine": "addon.car_engine",
+				"engine_on": "addon.car_engine_on"
+      },
+      "spawn_egg": {
+         "texture": "spawn_cougar",
+        "texture_index": 0
+      }
+    }
+  }
+}

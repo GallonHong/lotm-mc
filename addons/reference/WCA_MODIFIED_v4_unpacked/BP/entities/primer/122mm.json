@@ -1,0 +1,107 @@
+{
+    "format_version": "1.17.10",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "addon:122mm",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "runtime_identifier": "minecraft:snowball"
+        },
+        "component_groups": {
+        "minecraft:exploding": {
+            "minecraft:explode": {
+                "fuseLength": 0,
+                "fuseLit": true,
+                "power": 3,
+                "fire_affected_by_griefing": true,
+                "destroy_affected_by_griefing": true,
+                "breaks_blocks": true
+            }
+        }
+        },
+        "components": {
+			"minecraft:tick_world": {
+				"distance_to_players": 2500,
+				"never_despawn": false,
+				"radius": 1
+			},
+            "minecraft:timer": {
+                "time": [
+                    3000,
+                    3000
+                ],
+                "looping": false,
+                "time_down_event": {
+                    "event": "minecraft:explode",
+                    "target": "self"
+                }
+            },
+            "minecraft:collision_box": {
+                "width": 0.25,
+                "height": 0.25
+            },
+            "minecraft:scale": {
+                "value": 1
+            },
+            "minecraft:projectile": {
+                "onHit": {
+                    "impact_damage": {
+                        "damage": 50000,
+                        "knockback": true,
+                        "semi_random_diff_damage": false
+                    },
+                    "stick_in_ground": {
+                        "shake_time": 2
+                    },
+                    "definition_event": {
+                        "affectProjectile": true,
+                        "eventTrigger": {
+                            "event": "minecraft:explode",
+                            "target": "self"
+                        }
+                    }
+                },
+                "power": 10,
+                "gravity": 0.070,
+                "uncertaintyBase": 4,
+                "angleoffset": 0
+            },
+            "minecraft:physics": {}
+        },
+        "events": {
+            "minecraft:explode": {
+                "queue_command": {
+                    "command": [
+                        "damage @e[r=7] 10000 entity_explosion entity @s",
+                        "damage @e[r=10,tag=!riding] 10000 entity_explosion entity @s",
+                        "damage @e[r=45,tag=!riding] 2000 entity_explosion entity @s",
+                        "particle addon:grab",
+                        "particle addon:vog_dim2",
+                        "particle tank:shockwave ~ ~ ~",
+                        "particle mw:big_explosionvspuh_min ~ ~ ~",
+                        "particle addon:iskr_min ~ ~ ~",
+                        "particle addon:flahbah1_min ~ ~ ~",
+                        "playsound addon.m777_bah @a[r=200]",
+                        "playsound addon.m777_bah_b @a[r=1000]",
+                        "fill ~-10 ~0 ~-10 ~10 ~10 ~10 air replace oak_leaves",
+                        "particle addon:babahtank2dum2_min ~ ~3 ~",
+                        "particle addon:babahtank2dum2_min ~ ~3 ~",
+                        "particle addon:dumsm_min ~ ~2.5 ~",
+                        "particle addon:dumsm_min ~ ~2.5 ~",
+                        "particle addon:babahtank_min",
+                        "playsound addon.kontuziya @a[r=5.5]",
+                        "effect @a[r=4] slowness 3 1 true",
+                        "effect @a[r=4] blindness 3 1 true",
+                        "camerashake add @a[r=5.5] 0.5 0.5 rotational"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "minecraft:exploding"
+                    ]
+                }
+            }
+        }
+    }
+}

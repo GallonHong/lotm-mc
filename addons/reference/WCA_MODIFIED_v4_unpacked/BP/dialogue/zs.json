@@ -1,0 +1,47 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "ohb1_scene",
+        "npc_name": "3 ОШБр",
+        "text": "выбери класс:",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Специалист ПВО",
+            "commands": [
+              "clear @p",
+              "give @p usa:v_iotv",
+              "give @p ua:f_ocp_3oshb",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:h_ops_lenta_blue",
+              "give @p addon:m4a1_eotech",
+              "give @p addon:ugla 3",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Лидер",
+            "commands": [
+              "clear @p[tag=l]",
+              "give @p[tag=l] ua:v_m_tac",
+              "give @p[tag=l] ua:f_ocp_3oshb",
+              "give @p[tag=l] usa:molle_3_ocp",
+              "give @p[tag=l] ua:opscore_sso",
+              "give @p[tag=l] addon:m4a1_eotech",
+              "give @p[tag=l] addon:m16_mag 9",
+              "give @p[tag=l] addon:m67 4",
+              "give @p[tag=l] addon:ifak 4",
+              "give @p[tag=l] ua:green_5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

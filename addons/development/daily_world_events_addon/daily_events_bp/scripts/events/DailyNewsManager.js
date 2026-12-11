@@ -57,6 +57,16 @@ export class DailyNewsManager {
   }
  }
 
+ static closeInterruptedNews() {
+  const archive = this.getArchive();
+  const closed = new Set(archive.filter(entry => entry.phase !== "active").map(entry => entry.instanceId));
+  for (const entry of archive) {
+   if (!entry.publicNews || entry.phase !== "active" || closed.has(entry.instanceId)) continue;
+   this.publishEventResult({...entry, newsPresetId:entry.presetId, center:entry.location, deadline:entry.publishedAt}, null, false, "服务器重启，活动已结束");
+   closed.add(entry.instanceId);
+  }
+ }
+
  static listToday() {
   const today = dayKey();
   return this.getArchive().filter(entry => entry.dayKey === today).sort((a, b) => Number(b.publishedAt) - Number(a.publishedAt));
@@ -83,9 +93,10 @@ export class DailyNewsManager {
   const locationName = clean(instance.locationName || instance.zoneName || "未知地点");
   const coords = coordinateText(instance.center);
   const values = { location: locationName, coords, event: template?.name || instance.templateId };
-  const message = render(preset.lead, values);
+  const message = render(preset.lead, values) + (instance.deadline ? `　限时行动，${timeText(instance.deadline)} 截止。` : "");
   const entry = this.record({
    instanceId: instance.instanceId,
+   publicNews: Boolean(instance.deadline),
    presetId: preset.id,
    templateId: instance.templateId,
    phase: "active",
@@ -109,12 +120,13 @@ export class DailyNewsManager {
   const values = { location: locationName, coords, event: template?.name || instance.templateId, reason: clean(reason, "未知原因") };
   const entry = this.record({
    instanceId: instance.instanceId,
+   publicNews: Boolean(instance.deadline),
    presetId: preset.id,
    templateId: instance.templateId,
    phase: success ? "success" : "failed",
    category: "事件战报",
    headline: success ? `${preset.headline}·行动完成` : `${preset.headline}·行动失败`,
-   message: render(success ? preset.success : preset.failure, values),
+   message: render(success ? preset.success : preset.failure, values) + (!success && instance.deadline && reason ? "（"+clean(reason)+"）" : ""),
    danger: preset.danger,
    dimension: instance.dimension,
    locationName,
@@ -144,10 +156,10 @@ export class DailyNewsManager {
   const color = entry.phase === "success" ? "§a" : entry.phase === "failed" ? "§c" : Number(entry.danger) >= 5 ? "§4" : "§6";
   const label = entry.phase === "active" ? entry.category : "事件战报";
   for (const player of world.getAllPlayers()) {
-   if (isPvpPlayer(player)) continue;
+   if (!entry.publicNews && isPvpPlayer(player)) continue;
    try {
-    player.sendMessage(`${color}§l【${label}】§r${color}${entry.headline}\n§f${entry.message}\n§7地点：§e${entry.locationName} §8(${coords})`);
-    if (urgent || Number(entry.danger) >= 5) {
+    player.sendMessage(`${color}§l【${label}】§r${color}${entry.headline}\n§f${entry.message}\n§7地点：§e${entry.locationName} §8(${coords})${entry.publicNews ? " · "+entry.dimension : ""}`);
+    if (!isPvpPlayer(player) && (urgent || Number(entry.danger) >= 5)) {
      player.onScreenDisplay.setTitle(`${color}${entry.headline}`, {
       subtitle: `§f${entry.locationName} §e(${coords})`, fadeInDuration: 5, stayDuration: 55, fadeOutDuration: 12
      });

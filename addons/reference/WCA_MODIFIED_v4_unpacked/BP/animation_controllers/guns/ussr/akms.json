@@ -1,0 +1,317 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.akms": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo_gl = query.is_item_name_any('slot.inventory', 0, 'addon:vog25') || query.is_item_name_any('slot.inventory', 1, 'addon:vog25') || query.is_item_name_any('slot.inventory', 2, 'addon:vog25') || query.is_item_name_any('slot.inventory', 3, 'addon:vog25') || query.is_item_name_any('slot.inventory', 4, 'addon:vog25') || query.is_item_name_any('slot.inventory', 5, 'addon:vog25') || query.is_item_name_any('slot.inventory', 6, 'addon:vog25') || query.is_item_name_any('slot.inventory', 7, 'addon:vog25') || query.is_item_name_any('slot.inventory', 8, 'addon:vog25') || query.is_item_name_any('slot.inventory', 9, 'addon:vog25') || query.is_item_name_any('slot.inventory', 10, 'addon:vog25') || query.is_item_name_any('slot.inventory', 11, 'addon:vog25') || query.is_item_name_any('slot.inventory', 12, 'addon:vog25') || query.is_item_name_any('slot.inventory', 13, 'addon:vog25') || query.is_item_name_any('slot.inventory', 14, 'addon:vog25') || query.is_item_name_any('slot.inventory', 15, 'addon:vog25') || query.is_item_name_any('slot.inventory', 16, 'addon:vog25') || query.is_item_name_any('slot.inventory', 17, 'addon:vog25') || query.is_item_name_any('slot.inventory', 18, 'addon:vog25') || query.is_item_name_any('slot.inventory', 19, 'addon:vog25') || query.is_item_name_any('slot.inventory', 20, 'addon:vog25') || query.is_item_name_any('slot.inventory', 21, 'addon:vog25') || query.is_item_name_any('slot.inventory', 22, 'addon:vog25') || query.is_item_name_any('slot.inventory', 23, 'addon:vog25') || query.is_item_name_any('slot.inventory', 24, 'addon:vog25') || query.is_item_name_any('slot.inventory', 25, 'addon:vog25') || query.is_item_name_any('slot.inventory', 26, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 0, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 1, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 2, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 3, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 4, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 5, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 6, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 7, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 8, 'addon:vog25');",
+                        "variable.ammo = query.is_item_name_any('slot.inventory', 0, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 1, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 2, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 3, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 4, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 5, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 6, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 7, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 8, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 9, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 10, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 11, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 12, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 13, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 14, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 15, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 16, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 17, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 18, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 19, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 20, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 21, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 22, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 23, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 24, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 25, 'addon:akm_mag') || query.is_item_name_any('slot.inventory', 26, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 0, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm_mag') || query.is_item_name_any('slot.hotbar', 8, 'addon:akm_mag');",
+                        "variable.ammo2 = query.is_item_name_any('slot.hotbar', 0, 'addon:akms') || query.is_item_name_any('slot.hotbar', 1, 'addon:akms') || query.is_item_name_any('slot.hotbar', 2, 'addon:akms') || query.is_item_name_any('slot.hotbar', 3, 'addon:akms') || query.is_item_name_any('slot.hotbar', 4, 'addon:akms') || query.is_item_name_any('slot.hotbar', 5, 'addon:akms') || query.is_item_name_any('slot.hotbar', 6, 'addon:akms') || query.is_item_name_any('slot.hotbar', 7, 'addon:akms') || query.is_item_name_any('slot.hotbar', 8, 'addon:akms');",
+                        "variable.ammo2_1 = query.is_item_name_any('slot.hotbar', 0, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 1, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 2, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 3, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 4, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 5, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 6, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 7, 'addon:akms_pbs1') || query.is_item_name_any('slot.hotbar', 8, 'addon:akms_gp25');",
+                        "variable.ammo2_2 = query.is_item_name_any('slot.hotbar', 0, 'addon:akm') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm') || query.is_item_name_any('slot.hotbar', 8, 'addon:akm');",
+                        "variable.ammo2_3 = query.is_item_name_any('slot.hotbar', 0, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm_pbs1') || query.is_item_name_any('slot.hotbar', 8, 'addon:akm_gp25');",
+                        "variable.ammo2_4 = query.is_item_name_any('slot.hotbar', 0, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 8, 'addon:akm_gp25');",
+                        "variable.ammo2_5 = query.is_item_name_any('slot.hotbar', 0, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm_gp25_pbs1') || query.is_item_name_any('slot.hotbar', 8, 'addon:ak74m_maskhalat');",
+                        "variable.ammo2_6 = query.is_item_name_any('slot.hotbar', 0, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 1, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 2, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 3, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 4, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 5, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 6, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 7, 'addon:akms_gp25') || query.is_item_name_any('slot.hotbar', 8, 'addon:akms_gp25');",
+                        "variable.ammo2_7 = query.is_item_name_any('slot.hotbar', 0, 'addon:akm') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm') || query.is_item_name_any('slot.hotbar', 8, 'addon:akm');",
+                        "variable.ammo2_8 = query.is_item_name_any('slot.hotbar', 0, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 8, 'addon:akm_gp25');",
+                        "variable.ammo2_9 = query.is_item_name_any('slot.hotbar', 0, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 1, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 2, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 3, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 4, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 5, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 6, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 7, 'addon:akm_gp25') || query.is_item_name_any('slot.hotbar', 8, 'addon:akm_gp25');",
+                        "variable.ammo2_10 = query.is_item_name_any('slot.hotbar', 0, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 1, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 2, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 3, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 4, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 5, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 6, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 7, 'addon:ak74m_maskhalat') || query.is_item_name_any('slot.hotbar', 8, 'addon:ak74m_maskhalat');"
+                    ],
+                    "transitions": [
+                        {
+                            "shoot": "(query.property('akms:gp25') == 0 || query.property('akms:gp25') == 4) && q.property('addon:gun') == 0 && !query.equipped_item_any_tag('slot.weapon.mainhand','pbs1') && query.equipped_item_any_tag('slot.weapon.mainhand','akms') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "shoot_pbs": "(query.property('akms:gp25') == 0 || query.property('akms:gp25') == 4) && q.property('addon:gun') == 0 && query.equipped_item_any_tag('slot.weapon.mainhand','pbs1') && query.equipped_item_any_tag('slot.weapon.mainhand','akms') && q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "unfire": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && !q.is_using_item && query.all_animations_finished"
+                        },
+                        {
+                            "reload": "q.property('addon:gun') == 1 && query.equipped_item_any_tag('slot.weapon.mainhand','akms') && q.is_using_item && query.all_animations_finished && v.ammo"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_1"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_2"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_3"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_4"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_5"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_6"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_7"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_8"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_9"
+                        },
+                        {
+                            "reload2": "query.is_item_name_any('slot.weapon.mainhand', 1, 'addon:akm_mag') && q.scoreboard('akms') != 0 && q.is_using_item && query.all_animations_finished && v.ammo2_10"
+                        },
+                        {
+                            "hold_gp1": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.property('akms:gp25') == 1"
+                        },
+                        {
+                            "hold_gp": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.property('akms:gp25') == 3"
+                        }
+                    ]
+                },
+                "shoot": {
+                    "animations": [
+                        "akmsfire"
+                    ],
+                    "transitions": [
+                        {
+                            "unfire": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "shoot_pbs": {
+                    "animations": [
+                        "akmsfire_pbs"
+                    ],
+                    "transitions": [
+                        {
+                            "unfire": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unfire": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/fill ^10^10^10 ^-10^-6^-10 air replace light_block",
+                        "@s unfire"
+                    ]
+                },
+                "reload2": {
+                    "animations": [
+                        "akmsreload2"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "reload": {
+                    "animations": [
+                        "akmsreload"
+                    ],
+                    "transitions": [
+                        {
+                            "unreload": "q.property('addon:gun') != 2 && !query.equipped_item_any_tag('slot.weapon.mainhand','akms')"
+                        },
+                        {
+                            "unreload": "!query.equipped_item_any_tag('slot.weapon.mainhand','akms')"
+                        },
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "unreload": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "@s gun:empty"
+                    ]
+                },
+                "hold_empty": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar §cEmpty"
+                    ]
+                },
+                "hold_gp": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                },
+                "hold_gp1": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.akms_gp25_pereclucheniye": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo_gl = query.is_item_name_any('slot.inventory', 0, 'addon:vog25') || query.is_item_name_any('slot.inventory', 1, 'addon:vog25') || query.is_item_name_any('slot.inventory', 2, 'addon:vog25') || query.is_item_name_any('slot.inventory', 3, 'addon:vog25') || query.is_item_name_any('slot.inventory', 4, 'addon:vog25') || query.is_item_name_any('slot.inventory', 5, 'addon:vog25') || query.is_item_name_any('slot.inventory', 6, 'addon:vog25') || query.is_item_name_any('slot.inventory', 7, 'addon:vog25') || query.is_item_name_any('slot.inventory', 8, 'addon:vog25') || query.is_item_name_any('slot.inventory', 9, 'addon:vog25') || query.is_item_name_any('slot.inventory', 10, 'addon:vog25') || query.is_item_name_any('slot.inventory', 11, 'addon:vog25') || query.is_item_name_any('slot.inventory', 12, 'addon:vog25') || query.is_item_name_any('slot.inventory', 13, 'addon:vog25') || query.is_item_name_any('slot.inventory', 14, 'addon:vog25') || query.is_item_name_any('slot.inventory', 15, 'addon:vog25') || query.is_item_name_any('slot.inventory', 16, 'addon:vog25') || query.is_item_name_any('slot.inventory', 17, 'addon:vog25') || query.is_item_name_any('slot.inventory', 18, 'addon:vog25') || query.is_item_name_any('slot.inventory', 19, 'addon:vog25') || query.is_item_name_any('slot.inventory', 20, 'addon:vog25') || query.is_item_name_any('slot.inventory', 21, 'addon:vog25') || query.is_item_name_any('slot.inventory', 22, 'addon:vog25') || query.is_item_name_any('slot.inventory', 23, 'addon:vog25') || query.is_item_name_any('slot.inventory', 24, 'addon:vog25') || query.is_item_name_any('slot.inventory', 25, 'addon:vog25') || query.is_item_name_any('slot.inventory', 26, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 0, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 1, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 2, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 3, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 4, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 5, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 6, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 7, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 8, 'addon:vog25');"
+                    ],
+                    "transitions": [
+                        {
+                            "gl": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && !q.is_riding && variable.attack_time && query.property('akms:gp25') == 0"
+                        },
+                        {
+                            "gl2": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && !q.is_riding && variable.attack_time && query.property('akms:gp25') == 4"
+                        },
+                        {
+                            "ungl": "!query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.property('akms:gp25') == 1"
+                        },
+                        {
+                            "ungl2": "!query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.property('akms:gp25') == 3"
+                        },
+                        {
+                            "ungl": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && variable.attack_time && query.property('akms:gp25') == 1"
+                        },
+                        {
+                            "ungl2": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && variable.attack_time && query.property('akms:gp25') == 3"
+                        },
+                        {
+                            "ungl": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && q.is_riding && query.property('akms:gp25') == 1"
+                        },
+                        {
+                            "ungl2": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && q.is_riding && query.property('akms:gp25') == 3"
+                        }
+                    ]
+                },
+                "hold_gp": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar GP-25"
+                    ]
+                },
+                "hold_gp1": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar GP-25 §cEmpty"
+                    ]
+                },
+                "gl": {
+                    "animations": [
+                        "akms_gp25_gl"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar GP-25 §cEmpty"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "gl2": {
+                    "animations": [
+                        "akms_gp25_gl2"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar GP-25"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "ungl": {
+                    "animations": [
+                        "akms_gp25_ungl"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar Rifle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "ungl2": {
+                    "animations": [
+                        "akms_gp25_ungl2"
+                    ],
+                    "on_entry": [
+                        "/title @s actionbar Rifle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.gp25_akms": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "variable.ammo_gl = query.is_item_name_any('slot.inventory', 0, 'addon:vog25') || query.is_item_name_any('slot.inventory', 1, 'addon:vog25') || query.is_item_name_any('slot.inventory', 2, 'addon:vog25') || query.is_item_name_any('slot.inventory', 3, 'addon:vog25') || query.is_item_name_any('slot.inventory', 4, 'addon:vog25') || query.is_item_name_any('slot.inventory', 5, 'addon:vog25') || query.is_item_name_any('slot.inventory', 6, 'addon:vog25') || query.is_item_name_any('slot.inventory', 7, 'addon:vog25') || query.is_item_name_any('slot.inventory', 8, 'addon:vog25') || query.is_item_name_any('slot.inventory', 9, 'addon:vog25') || query.is_item_name_any('slot.inventory', 10, 'addon:vog25') || query.is_item_name_any('slot.inventory', 11, 'addon:vog25') || query.is_item_name_any('slot.inventory', 12, 'addon:vog25') || query.is_item_name_any('slot.inventory', 13, 'addon:vog25') || query.is_item_name_any('slot.inventory', 14, 'addon:vog25') || query.is_item_name_any('slot.inventory', 15, 'addon:vog25') || query.is_item_name_any('slot.inventory', 16, 'addon:vog25') || query.is_item_name_any('slot.inventory', 17, 'addon:vog25') || query.is_item_name_any('slot.inventory', 18, 'addon:vog25') || query.is_item_name_any('slot.inventory', 19, 'addon:vog25') || query.is_item_name_any('slot.inventory', 20, 'addon:vog25') || query.is_item_name_any('slot.inventory', 21, 'addon:vog25') || query.is_item_name_any('slot.inventory', 22, 'addon:vog25') || query.is_item_name_any('slot.inventory', 23, 'addon:vog25') || query.is_item_name_any('slot.inventory', 24, 'addon:vog25') || query.is_item_name_any('slot.inventory', 25, 'addon:vog25') || query.is_item_name_any('slot.inventory', 26, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 0, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 1, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 2, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 3, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 4, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 5, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 6, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 7, 'addon:vog25') || query.is_item_name_any('slot.hotbar', 8, 'addon:vog25');"
+                    ],
+                    "transitions": [
+                        {
+                            "reload": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.is_using_item && query.property('akms:gp25') == 1 && v.ammo_gl"
+                        },
+                        {
+                            "shoot": "query.equipped_item_any_tag('slot.weapon.mainhand','akms') && query.equipped_item_any_tag('slot.weapon.mainhand','gp25') && query.is_using_item && query.property('akms:gp25') == 3"
+                        }
+                    ]
+                },
+                "reload": {
+                    "animations": [
+                        "gp25_akms_reload"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "shoot": {
+                    "animations": [
+                        "gp25_akms"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

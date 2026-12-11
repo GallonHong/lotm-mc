@@ -41,7 +41,7 @@ const APOCALYPSE_MOBS = Object.freeze({
  heavy: "apoc:infected_heavy",
  tyrant: "apoc:infected_tyrant",
  broodmother: "apoc:infected_broodmother",
- raider: "apoc:raider_rifleman"
+ raider: "apoc:imperial_patrol"
 });
 
 const VANILLA_HOSTILES = new Set([
@@ -242,6 +242,24 @@ function isUnsafeFloor(block) {
   id.includes("bed") || id.includes("wool") || id.includes("loot_crate") || id.includes("spawner");
 }
 
+function cityMobStandingSpot(dimension,x,y,z) {
+ const at = h => dimension.getBlock({x,y:h,z});
+ const floor = at(y);
+ if (isUnsafeFloor(floor) || floor.typeId === "minecraft:powder_snow") return null;
+ const layer = "minecraft:snow_layer";
+ if (floor.typeId === layer) {
+  const support = at(y-1);
+  if (isUnsafeFloor(support) || support.typeId === "minecraft:powder_snow") return null;
+ }
+ let feet = at(y+1);
+ if (feet?.typeId === layer) {
+  y++;
+  feet = at(y+1);
+ }
+ if (!isAir(feet) || !isAir(at(y+2))) return null;
+ return {x:x+0.5,y:y+1,z:z+0.5};
+}
+
 function findExtractionMobSpot(dimension, player, allowIndoor = true) {
  const surfaceY = CONFIG.cityBaseY + 1;
  const wantIndoor = allowIndoor && Math.random() < 0.10;
@@ -264,22 +282,16 @@ function findExtractionMobSpot(dimension, player, allowIndoor = true) {
     for (const dy of [0, -1, 1, -2, 2, -3, 3]) {
      const floorY = startY + dy;
      if (floorY < surfaceY || floorY > topY - 3) continue;
-     const floor = dimension.getBlock({ x, y: floorY, z });
-     if (isUnsafeFloor(floor)) continue;
-     const feet = dimension.getBlock({ x, y: floorY + 1, z });
-     const head = dimension.getBlock({ x, y: floorY + 2, z });
-     if (isAir(feet) && isAir(head)) return { x: x + 0.5, y: floorY + 1, z: z + 0.5 };
+     const spot = cityMobStandingSpot(dimension,x,floorY,z);
+     if (spot) return spot;
     }
    }
 
    // 90% 街道地面刷新（含室内回退）：仅查街道高度 ±2 格，绝不上高楼屋顶
    for (const dy of [0, 1, -1, 2, -2]) {
     const floorY = surfaceY + dy;
-    const floor = dimension.getBlock({ x, y: floorY, z });
-    if (isUnsafeFloor(floor)) continue;
-    const feet = dimension.getBlock({ x, y: floorY + 1, z });
-    const head = dimension.getBlock({ x, y: floorY + 2, z });
-    if (isAir(feet) && isAir(head)) return { x: x + 0.5, y: floorY + 1, z: z + 0.5 };
+    const spot = cityMobStandingSpot(dimension,x,floorY,z);
+    if (spot) return spot;
    }
   } catch {}
  }
@@ -493,14 +505,12 @@ function replaceRandSMarkers(dimension, x, z, footprint, structureName, district
  const markers = RANDS_ALL_SPAWNERS[structureName] || RANDS_SPAWNER_MARKERS[structureName] || [];
  const sz = RANDS_ALL_SIZES[structureName] || [footprint.xCells * 16, footprint.height || 16, footprint.zCells * 16];
  const tiers = mixedStructureCrateTiers(districtIndex, row, column, markers.length);
- const floorPromote = { common: "rare", rare: "epic", epic: "legendary", legendary: "legendary", mythic: "mythic" };
  for (let markerIndex = 0; markerIndex < markers.length; markerIndex++) {
   const [rawDx, rawDy, rawDz] = markers[markerIndex];
   const [dx, dy, dz] = rotateMarker(rawDx, rawDy, rawDz, sz[0], sz[2], rotation);
   const block = dimension.getBlock({ x: x + dx, y: structureY + dy, z: z + dz });
   if (!block || block.typeId !== "minecraft:mob_spawner") continue;
-  let tier = tiers[markerIndex];
-  if (dy >= 8) tier = floorPromote[tier] || tier;
+  const tier = tiers[markerIndex];
   const crateBlock = CRATE_BLOCK_BY_TIER[tier] || CRATE_BLOCK_BY_TIER.common;
   try { block.setType(crateBlock); }
   catch {
@@ -1430,9 +1440,24 @@ function dropBackpack(player, location = null, dimension = null, preferCurrent =
 
 function spawnExtractionMob(player) {
  const nearby = player.dimension.getEntities({ location: player.location, maxDistance: 48, tags: ["apoc_hostile"] });
- if (nearby.length >= CONFIG.hostileCapPerPlayer) return;
+ // A city patrol expands on the spawn event. Reserve its remaining seats for this tick.
+ const reserved = nearby.reduce((sum,e) => e.typeId === APOCALYPSE_MOBS.raider && !e.hasTag("apoc_patrol_ready")
+  ? sum + (e.hasTag("apoc_patrol_limit5") ? 4 : 5) : sum, 0);
+ const free = CONFIG.hostileCapPerPlayer-nearby.length-reserved;
+ if (free <= 0) return;
  const choice = weighted(CONFIG.mobPool);
- const count = nearby.length < 4 ? 2 : 1;
+ if (choice.key === "raider") {
+  if (free < 5 || nearby.some(e => e.typeId === APOCALYPSE_MOBS.raider)) return;
+  const pos = findExtractionMobSpot(player.dimension,player,true);
+  if (!pos) return;
+  const captain = player.dimension.spawnEntity(APOCALYPSE_MOBS.raider,pos);
+  captain.addTag("apoc_hostile");
+  captain.addTag("apoc_director");
+  if (free === 5) captain.addTag("apoc_patrol_limit5");
+  return;
+ }
+ const baseCount = nearby.length < 4 ? 2 : 1;
+ const count = Math.min(free, baseCount + (Math.random() < CONFIG.hostileBonusChance ? 1 : 0));
  for (let index = 0; index < count; index++) {
   const location = findExtractionMobSpot(player.dimension, player, true);
   if (!location) continue;
@@ -1442,6 +1467,7 @@ function spawnExtractionMob(player) {
    entity.addTag("apoc_director");
    entity.addTag("apoc_extraction_hostile");
    entity.addTag("apoc_zone_extraction");
+   try { entity.triggerEvent("apoc:enable_extraction_breach"); } catch {}
    assignMobArmor(entity, "city", 40);
   } catch (error) {
    if (system.currentTick - mobSpawnFailureNoticeTick >= 1200) {
@@ -1465,6 +1491,7 @@ function spawnHordeWave(player, wave) {
   try {
    const entity = player.dimension.spawnEntity(APOCALYPSE_MOBS[key], location);
    for (const tag of ["apoc_hostile", "apoc_director", "apoc_extraction_hostile", "apoc_zone_extraction", "apoc_extraction_horde"]) entity.addTag(tag);
+   try { entity.triggerEvent("apoc:enable_extraction_breach"); } catch {}
    assignMobArmor(entity, "city", 40);
    spawned++;
   } catch {}
@@ -1508,6 +1535,7 @@ function spawnBoss(player, force = false) {
  try {
   const boss = player.dimension.spawnEntity(profile.id, location);
   boss.addTag("apoc_extraction_boss"); boss.addTag("apoc_hostile"); boss.addTag("apoc_zone_extraction");
+  try { boss.triggerEvent("apoc:enable_extraction_breach"); } catch {}
   assignMobArmor(boss, "city", 40);
   world.sendMessage(`§4[都市警报] ${profile.urbanLegend ? "都市传说" : "变异首领"}已在摸金都市出现：${profile.id}`);
   return { spawned: true, id: profile.id, entity: boss };
@@ -1691,10 +1719,27 @@ system.runInterval(() => {
   if (!job) continue;
   const activePoint = points().find(value => value.id === job.pointId);
   if (!activePoint || distance2D(player.location, activePoint) > CONFIG.extractionRadius) {
-   extractionJobs.delete(player.id); player.sendMessage("§c[撤离] 已离开撤离点，倒计时取消。"); continue;
+   extractionJobs.delete(player.id);
+   try { player.onScreenDisplay.setActionBar(""); } catch {}
+   player.sendMessage("§c[撤离] 已离开撤离点，倒计时取消。");
+   continue;
   }
   const elapsed = system.currentTick - job.startedTick;
-  if (elapsed >= CONFIG.extractionSeconds * 20) { extractionJobs.delete(player.id); try { player.runCommand("scriptevent sapi:bp_event extraction_success"); } catch {} returnPlayer(player, "撤离成功，已保全全部携带物资。"); }
+  const totalTicks = CONFIG.extractionSeconds * 20;
+  if (elapsed >= totalTicks) {
+   extractionJobs.delete(player.id);
+   try { player.onScreenDisplay.setActionBar(""); } catch {}
+   try { player.runCommand("scriptevent sapi:bp_event extraction_success"); } catch {}
+   returnPlayer(player, "撤离成功，已保全全部携带物资。");
+  } else {
+   const progress = Math.min(1, elapsed / totalTicks);
+   const filled = Math.floor(progress * 10);
+   const remainSec = Math.max(1, Math.ceil((totalTicks - elapsed) / 20));
+   const pct = Math.floor(progress * 100);
+   try {
+    player.onScreenDisplay.setActionBar(`§e[撤离中: ${activePoint.name}] §a${"■".repeat(filled)}§7${"□".repeat(10 - filled)} §f${remainSec}s (${pct}%)`);
+   } catch {}
+  }
  }
 }, 10);
 
@@ -1733,9 +1778,18 @@ subscribe(world.beforeEvents?.playerInteractWithBlock, "extractionSpawnerInterac
  });
 });
 
+let spawnLeaderOffset = 0;
 system.runInterval(() => {
- const players = world.getAllPlayers().filter(player => !pvpParticipant(player) && player.dimension.id === CONFIG.dimensionId);
- for (const player of players) {
+ const players = world.getDimension(CONFIG.dimensionId).getPlayers().filter(p => !pvpParticipant(p));
+ if (!players.length) return;
+ const leaders = [];
+ const start = spawnLeaderOffset % players.length;
+ spawnLeaderOffset = (start + 1) % players.length;
+ for (let i = 0; i < players.length; i++) {
+  const player = players[(start + i) % players.length];
+  const pos = player.location;
+  if (leaders.some(p => (p.x-pos.x)**2 + (p.y-pos.y)**2 + (p.z-pos.z)**2 <= 256)) continue;
+  leaders.push(pos);
   try { spawnExtractionMob(player); } catch {}
  }
 }, CONFIG.hostileSpawnIntervalTicks);

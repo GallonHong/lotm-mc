@@ -185,6 +185,7 @@
    }
   },
   "component_groups": {
+   "daily:news_boss": {"minecraft:health": {"value": 6600, "max": 6600}},
    "apoc_boss:calm": {
     "minecraft:behavior.nearest_attackable_target": {
       "priority": 99,
@@ -223,6 +224,7 @@
    }
   },
   "events": {
+   "daily:news_boss": {"add": {"component_groups": ["daily:news_boss"]}},
    "minecraft:stop_aggro": {
     "add": {
      "component_groups": [

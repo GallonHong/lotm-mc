@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ab_ve:craft_armor_plate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [{"item": "survival_vehicle:scrap_metal"}],
+    "pattern": [
+      " S ",
+      "SIS",
+      " IS"
+    ],
+    "key": {
+      "S": {
+        "item": "survival_vehicle:scrap_metal"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "ab_ve:armor_plate",
+      "count": 1
+    }
+  }
+}

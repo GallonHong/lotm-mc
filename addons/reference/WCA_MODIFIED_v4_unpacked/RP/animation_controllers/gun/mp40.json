@@ -1,0 +1,165 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mp40": {
+      "initial_state": "setup",
+      "states": {
+        "setup": {
+          "transitions": [
+            {
+              "mp40": "variable.mp40"
+            }]
+        },
+        "mp40": {
+          "animations": [
+            {
+              "mp40": "variable.mp40"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40_sprint": "variable.mp40 && query.is_sprinting"
+            },
+            {
+              "mp40_reload": "variable.mp40 && query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+            },
+            {
+              "mp40_scope": "variable.mp40 && query.is_sneaking && !query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+            },
+            {
+              "gp25_scope": "variable.mp40 && query.is_sneaking && query.equipped_item_any_tag('slot.weapon.offhand','vog25')"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "mp40_reload": {
+          "animations": [
+            {
+              "mp40_reload": "variable.mp40"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40": "variable.mp40 && query.all_animations_finished"
+            }
+          ]
+        },
+        "mp40_sprint": {
+          "animations": [
+            {
+              "mp40_sprint": "variable.mp40"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40": "variable.mp40 && !query.is_sprinting"
+            },
+            {
+              "mp40_scope": "variable.mp40 && query.is_sneaking && !query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+            },
+            {
+              "gp25_scope": "variable.mp40 && query.is_sneaking && query.equipped_item_any_tag('slot.weapon.offhand','vog25')"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "mp40_scope": {
+          "animations": [
+            {
+              "mp40_scope": "variable.mp40 && !query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40": "variable.mp40 && !query.is_sneaking"
+            },
+            {
+              "mp40_reload": "variable.mp40 && query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+            },
+            {
+              "gp25_scope": "variable.mp40 && query.is_sneaking && query.equipped_item_any_tag('slot.weapon.offhand','vog25')"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        }
+      }
+    },
+    "controller.animation.mp40_third": {
+      "initial_state": "setup",
+      "states": {
+        "setup": {
+          "transitions": [
+            {
+              "mp40_third": "variable.guns"
+            }]
+        },
+        "mp40": {
+          "animations": [
+            {
+              "mp40_third": "variable.guns"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40_sprint_third": "variable.guns && query.is_sprinting"
+            },
+            {
+              "mp40_reload_third": "variable.guns && query.equipped_item_any_tag('slot.weapon.mainhand','reload')"
+            },
+            {
+              "mp40_scope_third": "variable.guns && query.is_sneaking"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "mp40_reload": {
+          "animations": [
+            {
+              "mp40_reload_third": "variable.guns"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40_third": "variable.guns && query.all_animations_finished"
+            }
+          ]
+        },
+        "mp40_sprint": {
+          "animations": [
+            {
+              "mp40_sprint_third": "variable.guns"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40_third": "variable.guns && !query.is_sprinting"
+            },
+            {
+              "mp40_scope_third": "variable.guns && query.is_sneaking"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "mp40_scope_third": {
+          "animations": [
+            {
+              "mp40_scope_third": "variable.guns"
+            }
+          ],
+          "transitions": [
+            {
+              "mp40_third": "variable.guns && !query.is_sneaking"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        }
+      }
+    }
+  }
+}

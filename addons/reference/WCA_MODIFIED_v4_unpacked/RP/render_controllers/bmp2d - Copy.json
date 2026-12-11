@@ -1,0 +1,59 @@
+{
+  "format_version":"1.8.0",
+  "render_controllers": {
+    "controller.render.letchik": {
+       "geometry": "Geometry.letchik",
+       "materials": [ { "*": "Material.default" } ],
+       "textures": [ "Texture.letchik" ],
+       "is_hurt_color": {},
+       "on_fire_color": {}
+      },
+    "controller.render.bmp2d_gusla_move2222": {
+       "geometry": "Geometry.gusla",
+       "materials": [ { "*": "Material.flash" } ],
+       "textures": [ "Texture.gusla" ],
+       "is_hurt_color": {},
+       "on_fire_color": {},
+       "uv_anim": {
+         "offset": [
+           0.0,
+           "math.mod(math.floor(query.life_time * 10),2) / 2"
+         ],
+         "scale": [
+           1.0,
+           "1 / 2"
+         ]
+       }
+      },
+      "controller.render.btr80": {
+          "textures": [
+            "query.get_name == 'sand' ? Texture.sand : (Texture.default)"],
+          "geometry": "Geometry.default",
+          "materials": [
+            { "*": "Material.default" }
+          ],
+          "is_hurt_color": {},
+          "on_fire_color": {}
+        },
+	"controller.render.bmp2d": {
+      "textures": ["Texture.default"],
+      "geometry": "Geometry.default",
+      "materials": [
+        { "*": "Material.default" }
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {}
+    },
+    "controller.render.bmp2d_gusla2222": {
+        "textures": [
+    "Texture.gusla_2"
+      ],
+        "geometry": "Geometry.gusla",
+        "materials": [
+          { "*": "Material.default" }
+        ],
+        "is_hurt_color": {},
+        "on_fire_color": {}
+      }
+  }
+}

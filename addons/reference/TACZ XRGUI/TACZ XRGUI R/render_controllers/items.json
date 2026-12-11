@@ -1,0 +1,493 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.mount": {
+			"geometry": "Geometry.akm_mount",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.mount"
+			]
+		},
+		"controller.render.item.fp": {
+			"geometry": "Geometry.fp",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"laser_beam": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"mag_extended": "v.magazine >= 0"
+				},
+				{
+					"mag_extended2": "v.magazine >= 0"
+				},
+				{
+					"mag_standard": "v.magazine < 0"
+				},
+				{
+					"mag_standard2": "v.magazine < 0"
+				},
+				{
+					"mount": "v.scope != -1"
+				},
+				{
+					"muzzle_default": "v.muzzle == -1"
+				},
+				{
+					"righthand": "(v.menu_open ?? 0) <= 0"
+				},
+				{
+					"lefthand": "(v.menu_open ?? 0) <= 0"
+				}
+			],
+			"textures": [
+				"Texture.fp"
+			]
+		},
+		"controller.render.item.fp_arm": {
+			"geometry": "Geometry.arm",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.arm"
+			]
+		},
+		"controller.render.item.tp": {
+			"geometry": "Geometry.tp",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"laser_beam": "Material.glow"
+				}
+			],
+			"textures": [
+				"Texture.tp"
+			]
+		},
+		"controller.render.lighter_fire": {
+			"geometry": "Geometry.fire",
+			"arrays": {
+				"textures": {
+					"array.frames": [
+						"texture.flame_1",
+						"texture.flame_2",
+						"texture.flame_3",
+						"texture.flame_4",
+						"texture.flame_7",
+						"texture.flame_8"
+					]
+				}
+			},
+			"textures": [
+				"array.frames  [math.mod(Math.floor(query.life_time * 15), 8)]"
+			],
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			]
+		},
+		"controller.render.item.fp_scope_acog_ta31": {
+			"geometry": "Geometry.scope_acog_ta31",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"sc_red_illuminated": "Material.glow"
+				},
+				{
+					"sc_division_illuminated": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"sc_division": "v.ads_scoped == 1"
+				},
+				{
+					"sc_division_illuminated": "v.ads_scoped == 1"
+				},
+				{
+					"sc_hip_scope_body": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon12": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone7": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_red_illuminated": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone6": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone10": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone14": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone18": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone22": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone26": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone30": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_screw": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_back": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_part": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_group4": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone5": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon3": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon5": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone3": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_base": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_lens": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_ocular": "v.scope_aim == 0"
+				},
+				{
+					"sc_aim_back": "v.scope_aim == 1"
+				}
+			],
+			"textures": [
+				"Texture.scope_acog_ta31"
+			]
+		},
+		"controller.render.item.fp_scope_elcan_4x": {
+			"geometry": "Geometry.scope_elcan_4x",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"sc_crosshair_illuminated": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"sc_division": "v.ads_scoped == 1"
+				},
+				{
+					"sc_crosshair_illuminated": "v.ads_scoped == 1"
+				},
+				{
+					"sc_hip_lens": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_elcan": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_group2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_mount": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_shell": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon3": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon4": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon5": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_octagon": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_hexadecagon2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_ocular": "v.scope_aim == 0"
+				}
+			],
+			"textures": [
+				"Texture.scope_elcan_4x"
+			]
+		},
+		"controller.render.item.fp_muzzle_silencer_knight_qd": {
+			"geometry": "Geometry.muzzle_silencer_knight_qd",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				}
+			],
+			"textures": [
+				"Texture.muzzle_silencer_knight_qd"
+			]
+		},
+		"controller.render.item.fp_ak47_scope_holo": {
+			"geometry": "Geometry.scope_holo",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"sc_division_illuminated": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"sc_division": "v.ads_scoped == 1"
+				},
+				{
+					"sc_hip_ocular": "v.scope_aim == 0"
+				}
+			],
+			"textures": [
+				"Texture.scope_holo"
+			]
+		},
+		"controller.render.item.fp_ak47_scope_mkhd": {
+			"geometry": "Geometry.scope_mkhd",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"sc_lens_illuminated": "Material.glow"
+				},
+				{
+					"sc_scope_division_illuminated": "Material.glow"
+				},
+				{
+					"sc_bone": "Material.glow"
+				},
+				{
+					"sc_dot_illuminated": "Material.glow"
+				},
+				{
+					"sc_sight_division_illuminated": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"sc_divisions": "v.ads_scoped == 1"
+				},
+				{
+					"sc_hip_mount": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_main": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_top": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_side": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_lens_illuminated": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_default_sight": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_ocular_scope_2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_ocular_sight": "v.scope_aim == 0"
+				}
+			],
+			"textures": [
+				"Texture.scope_mkhd"
+			]
+		},
+		"controller.render.item.fp_ai_awp_scope_mkhd": {
+			"geometry": "Geometry.scope_mkhd",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"sc_lens_illuminated": "Material.glow"
+				},
+				{
+					"sc_scope_division_illuminated": "Material.glow"
+				},
+				{
+					"sc_bone": "Material.glow"
+				},
+				{
+					"sc_dot_illuminated": "Material.glow"
+				},
+				{
+					"sc_sight_division_illuminated": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"sc_divisions": "v.ads_scoped == 1"
+				},
+				{
+					"sc_hip_mount": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_main": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_bone2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_top": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_side": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_lens_illuminated": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_default_sight": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_ocular_scope_2": "v.scope_aim == 0"
+				},
+				{
+					"sc_hip_ocular_sight": "v.scope_aim == 0"
+				}
+			],
+			"textures": [
+				"Texture.scope_mkhd"
+			]
+		},
+		"controller.render.item.fp_ak47_scope_t2": {
+			"geometry": "Geometry.scope_t2",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"sc_division_illuminated": "Material.glow"
+				},
+				{
+					"sc_bone": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"sc_division": "v.ads_scoped == 1"
+				},
+				{
+					"sc_hip_ocular": "v.scope_aim == 0"
+				}
+			],
+			"textures": [
+				"Texture.scope_t2"
+			]
+		},
+		"controller.render.item.fp_fzbe_mosin_scope_pu": {
+			"geometry": "Geometry.scope_pu",
+			"materials": [
+				{
+					"*": "Material.default"
+				},
+				{
+					"pu_crosshair_illuminated": "Material.glow"
+				},
+				{
+					"pu_cross_illuminated": "Material.glow"
+				}
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"pu_division": "v.ads_scoped == 1"
+				},
+				{
+					"pu_crosshair_illuminated": "v.ads_scoped == 1"
+				},
+				{
+					"pu_cross_illuminated": "v.ads_scoped == 1"
+				}
+			],
+			"textures": [
+				"Texture.scope_pu"
+			]
+		}
+	}
+}

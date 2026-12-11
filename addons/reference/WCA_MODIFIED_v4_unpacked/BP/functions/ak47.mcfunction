@@ -1,0 +1,1 @@
+titleraw @s[scores={ak47=0..30}] actionbar {"rawtext":[{"text":"§l"},{"score":{"name":"@s","objective":"ak47"}},{"text":"/30"}]}

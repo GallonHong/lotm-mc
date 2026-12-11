@@ -1,0 +1,87 @@
+{
+    "format_version": "1.17.10",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "addon:152kasetmm",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "runtime_identifier": "minecraft:snowball"
+        },
+        "component_groups": {
+        "minecraft:exploding": {
+            "minecraft:explode": {
+                "fuseLength": 0,
+                "fuseLit": true,
+                "power": 0,
+                "fire_affected_by_griefing": true,
+                "destroy_affected_by_griefing": true,
+                "breaks_blocks": false
+            }
+        }
+        },
+        "components": {
+			"minecraft:tick_world": {
+				"distance_to_players": 2500,
+				"never_despawn": false,
+				"radius": 1
+			},
+            "minecraft:timer": {
+                "time": [
+                    3000,
+                    3000
+                ],
+                "looping": false,
+                "time_down_event": {
+                    "event": "minecraft:explode",
+                    "target": "self"
+                }
+            },
+            "minecraft:collision_box": {
+                "width": 0.25,
+                "height": 0.25
+            },
+            "minecraft:scale": {
+                "value": 15
+            },
+            "minecraft:projectile": {
+                "onHit": {
+                    "impact_damage": {
+                        "damage": 50000,
+                        "knockback": true,
+                        "semi_random_diff_damage": false
+                    },
+                    "stick_in_ground": {
+                        "shake_time": 2
+                    },
+                    "definition_event": {
+                        "affectProjectile": true,
+                        "eventTrigger": {
+                            "event": "minecraft:explode",
+                            "target": "self"
+                        }
+                    }
+                },
+                "power": 10,
+                "gravity": 0.075,
+                "uncertaintyBase": 3,
+                "angleoffset": 0
+            },
+            "minecraft:physics": {}
+        },
+        "events": {
+            "minecraft:explode": {
+                "queue_command": {
+                    "command": [
+                        "summon addon:kaseta ~ ~20 ~"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "minecraft:exploding"
+                    ]
+                }
+            }
+        }
+    }
+}

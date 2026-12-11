@@ -1,0 +1,98 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:bmp1_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "bmp1:kord": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bmp1:ptrk_1": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bmp1:pkt_1": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "ptrk_1",
+          "pkt_1"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.bmp1_turret",
+        "ptrk_1": "controller.animation.bmp1_ptrk_1_turret",
+        "bmp1_ptrk_1_reload": "animation.bmp1_ptrk_1_reload",
+        "pkt_1": "controller.animation.bmp1_pkt_1_turret",
+        "bmp1_kord_reload": "animation.bmp1_kord_reload",
+        "bmp1_pkt_1_reload": "animation.bmp1_pkt_1_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, -0.3, 0]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","bmp1" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "bmp1_reload": {"set_property":  {"bmp1:kord": 1}},
+      "bmp1_pkt_1_reload": {"set_property":  {"bmp1:pkt_1": 1}},
+      "bmp1_pkt_1_reload_finish": {"set_property":  {"bmp1:pkt_1": 0}},
+      "bmp1_ptrk_1_reload": {"set_property":  {"bmp1:ptrk_1": 1}},
+      "bmp1_ptrk_1_reload_finish": {"set_property":  {"bmp1:ptrk_1": 0}},
+      "bmp1_reload_finish": {"set_property":  {"bmp1:kord": 0}}
+    }
+  }
+}

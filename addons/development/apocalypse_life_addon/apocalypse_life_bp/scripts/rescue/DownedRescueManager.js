@@ -573,9 +573,6 @@ export class DownedRescueManager {
  static init() {
   console.warn("[DownedRescueManager] Downed & Rescue System initializing...");
 
-  // 1. 强制确保持续即时复活 (保证倒地瞬间不弹出原版死亡停顿界面)
-  this.enforceGamerules();
-
   // Remove only stale Life locks after reload/reconnect, not a pending respawn.
   const clearStaleLock = player => {
    if (!this.activeInstances.has(player.id) && !this.pendingDowns.has(player.id)) {
@@ -601,7 +598,12 @@ export class DownedRescueManager {
     } catch {}
    }, 40);
   };
-  for (const player of world.getAllPlayers()) afterRespawn(player);
+  // Script API v2 evaluates main.js before world state is accessible.
+  // Register the listeners immediately and defer world reads/writes until load.
+  world.afterEvents.worldLoad.subscribe(() => {
+   this.enforceGamerules();
+   for (const player of world.getAllPlayers()) afterRespawn(player);
+  });
   world.afterEvents?.playerSpawn?.subscribe(({ player }) => afterRespawn(player));
   world.afterEvents?.playerLeave?.subscribe(({ playerId }) => this.poseTokens.delete(playerId));
 
@@ -763,7 +765,9 @@ export class DownedRescueManager {
   try {
    world.gameRules.doImmediateRespawn = true;
    world.gameRules.keepInventory = true;
-  } catch {}
+  } catch (error) {
+   console.warn(`[DownedRescue] Could not set respawn game rules: ${error}`);
+  }
  }
 
  static isPlayerDowned(player) {

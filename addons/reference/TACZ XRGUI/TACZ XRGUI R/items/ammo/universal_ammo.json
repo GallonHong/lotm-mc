@@ -1,0 +1,29 @@
+{
+	"format_version": "1.20.30",
+	"minecraft:item": {
+		"description": {
+			"identifier": "tacz:universal_ammo",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:stacked_by_data": true,
+			"minecraft:hand_equipped": true,
+			"minecraft:max_stack_size": 64,
+			"minecraft:can_destroy_in_creative": true,
+			"minecraft:food": {
+				"can_always_eat": true
+			},
+			"minecraft:icon": {
+				"texture": "universal_ammo"
+			},
+			"minecraft:display_name": {
+				"value": "§bUniversal Ammo (all guns)"
+			},
+			"minecraft:creative_category": {
+				"parent": "equipment"
+			}
+		}
+	}
+}

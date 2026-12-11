@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:uahik_teh",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/uahik"
+      },
+      "animations": {
+         "dvigl221o": "animation.uaz469_dviglo22222",
+         "dvi2211glo2": "animation.uaz469_dviglo2222"
+      },
+      "scripts": {
+        "animate": [
+        {"dvi211glo":"query.health < 999750 && query.health >= 999500"},
+        {"dvig22111lo2":"query.health < 999500"}
+        ]
+      },
+      "geometry": {
+        "default": "geometry.uahik"
+      },
+      "render_controllers": [
+        "controller.render.car"
+      ],
+      "particle_effects": {
+        "dviglo_dim": "addon:dviglo_d222im",
+        "iskri": "addon:iskri_dvi1111glo"
+      },
+      "spawn_egg": {
+         "texture": "uahik",
+        "texture_index": 0
+      }
+    }
+  }
+}

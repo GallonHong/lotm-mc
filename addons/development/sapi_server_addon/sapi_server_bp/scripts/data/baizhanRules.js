@@ -61,7 +61,7 @@ export function traceCover(dimension, start, direction, maxDistance, maxBlocks =
   try { block = dimension.getBlock(cell); } catch { block = undefined; }
   if (!block) return { ...result, distance: travel, end: point(start,dir,travel) };
   const id = block.typeId;
-  const air = block.isAir === true || ['minecraft:air','minecraft:cave_air','minecraft:void_air'].includes(id);
+  const air = block.isAir === true || ['minecraft:air','minecraft:cave_air','minecraft:void_air','test_gun:shield_flash_light'].includes(id);
   const liquid = block.isLiquid === true || ['minecraft:water','minecraft:flowing_water','minecraft:lava','minecraft:flowing_lava'].includes(id);
   if (!air && (liquid || block.isSolid !== false || PENETRABLE_BLOCKS.has(id))) {
    if (liquid || !PENETRABLE_BLOCKS.has(id) || result.cells.length >= maxBlocks) {

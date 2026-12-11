@@ -1,0 +1,250 @@
+{
+    "format_version": "1.8.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "addon:25mm",
+            "runtime_identifier": "minecraft:snowball",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "scripts": {
+                  "animate":[
+                    "particle"
+                  ]
+            },
+            "animations":{
+             "particle": "controller.animation.particle_30mmbb"
+            }
+        },
+        "components": {
+            "minecraft:timer": {
+                "time": [
+                    999,
+                    999
+                ],
+                "looping": false,
+                "time_down_event": {
+                    "event": "minecraft:explode",
+                    "target": "self"
+                }
+            },
+			 "minecraft:type_family": {
+        "family": [ "bullet","t90a" ]
+      },
+	     "minecraft:scale": {
+		   "value": 3
+		  },
+            "minecraft:collision_box": {
+                "width": 0.01,
+                "height": 0.01
+            },
+            "minecraft:break_blocks": {
+                "breakable_blocks": [
+                "glass",
+                "glass_pane",
+                "stained_glass",
+                "stained_glass_pane",
+                "mangrove_planks",
+                "mangrove_log",
+                "mud_bricks",
+                "polished_deepslate",
+                "polished_deepslate_slab",
+                "polished_deepslate_stairs",
+                "polished_deepslate_wall",
+                "dirt_with_roots",
+                "tinted_glass",
+                "acacia_door",
+                "acacia_stairs",
+                "acacia_trapdoor",
+                "birch_door",
+                "birch_stairs",
+                "birch_trapdoor",
+                "bookshelf",
+                "brick_block",
+                "brick_stairs",
+                "white_concrete",
+                "orange_concrete",
+                "magenta_concrete",
+                "light_blue_concrete",
+                "yellow_concrete",
+                "lime_concrete",
+                "pink_concrete",
+                "gray_concrete",
+                "light_gray_concrete",
+                "cyan_concrete",
+                "purple_concrete",
+                "blue_concrete",
+                "brown_concrete",
+                "green_concrete",
+                "red_concrete",
+                "black_concrete",
+                "white_concrete_powder",
+                "orange_concrete_powder",
+                "magenta_concrete_powder",
+                "light_blue_concrete_powder",
+                "yellow_concrete_powder",
+                "lime_concrete_powder",
+                "pink_concrete_powder",
+                "gray_concrete_powder",
+                "light_gray_concrete_powder",
+                "cyan_concrete_powder",
+                "purple_concrete_powder",
+                "blue_concrete_powder",
+                "brown_concrete_powder",
+                "green_concrete_powder",
+                "red_concrete_powder",
+                "black_concrete_powder",
+                "crafting_table",
+                "crimson_fence",
+                "crimson_fence_gate",
+                "crimson_trapdoor",
+                "dirt",
+                "coarse_dirt",
+                "infested_stone",
+                "infested_cobblestone",
+                "infested_stone_bricks",
+                "infested_mossy_stone_bricks",
+                "infested_cracked_stone_bricks",
+                "infested_chiseled_stone_bricks",
+                "granite_stairs",
+                "grass_block",
+                "grass_path",
+                "gravel",
+                "hardened_clay",
+                "iron_bars",
+                "iron_block",
+                "jungle_door",
+                "jungle_fence_gate",
+                "jungle_pressure_plate",
+                "jungle_sign",
+                "jungle_stairs",
+                "jungle_trapdoor",
+                "oak_leaves",
+                "spruce_leaves",
+                "birch_leaves",
+                "jungle_leaves",
+                "acacia_leaves",
+                "dark_oak_leaves",
+                "oak_log",
+                "spruce_log",
+                "birch_log",
+                "jungle_log",
+                "acacia_log",
+                "dark_oak_log",
+                "oak_stairs",
+                "oak_planks",
+                "spruce_planks",
+                "birch_planks",
+                "jungle_planks",
+                "acacia_planks",
+                "dark_oak_planks",
+                "soul_sand",
+                "soul_soil",
+                "spruce_button",
+                "spruce_door",
+                "spruce_fence_gate",
+                "spruce_pressure_plate",
+                "spruce_sign",
+                "spruce_stairs",
+                "spruce_trapdoor",
+                "stone",
+                "granite",
+                "polished_granite",
+                "diorite",
+                "polished_diorite",
+                "andesite",
+                "stone_brick_stairs",
+                "normal_stone_slab",
+                "stone_stairs",
+                "stripped_acacia_log",
+                "stripped_birch_log",
+                "stripped_crimson_hyphae",
+                "stripped_crimson_stem",
+                "stripped_dark_oak_log",
+                "stripped_jungle_log",
+                "stripped_oak_log",
+                "stripped_spruce_log",
+                "oak_wood",
+                "spruce_wood",
+                "jungle_wood",
+                "acacia_wood",
+                "dark_oak_wood",
+                "stripped_oak_wood",
+                "stripped_spruce_wood",
+                "stripped_birch_wood",
+                "stripped_jungle_wood",
+                "stripped_acacia_wood",
+                "stripped_dark_oak_wood",
+                "oak_slab",
+                "spruce_slab",
+                "birch_slab",
+                "jungle_slab",
+                "acacia_slab",
+                "dark_oak_slab",
+                "petrified_oak_slab",
+                "white_wool",
+                "orange_wool",
+                "magenta_wool",
+                "light_blue_wool",
+                "yellow_wool",
+                "lime_wool",
+                "pink_wool",
+                "gray_wool",
+                "light_gray_wool",
+                "cyan_wool",
+                "purple_wool",
+                "blue_wool",
+                "brown_wool",
+                "green_wool",
+                "red_wool",
+                "black_wool",
+                "farmland"
+                ]
+            },
+                "minecraft:projectile": {
+                    "on_hit": {
+                        "impact_damage": {
+                            "damage": [
+                                4000,
+                                    4500
+                            ],
+                            "knockback": false,
+                            "destroy_on_hit": true
+                        },
+                        "stick_in_ground": {
+                            "shake_time": 2
+                        },
+                        "definition_event": {
+                            "affectProjectile": true,
+                            "eventTrigger": {
+                                "event": "krovotek",
+                                "target": "self"
+                            }
+                        }
+                    },
+                    "power": 27.5,
+                    "gravity": 0.1,
+                    "inertia": 1,
+                    "uncertaintyBase": 3,
+                    "anchor": 1,
+                    "offset": [
+                        0,
+                        -0.5,
+                        4.5
+                    ],
+                    "reflectOnHurt": false,
+                    "catch_fire": false
+                },
+            "minecraft:physics": {}
+        },
+        "events": {
+            "minecraft:explode": {
+                "run_command": {
+                    "command": [
+                        "function pidoras"
+                    ]
+                }
+            }
+        }
+    }
+}

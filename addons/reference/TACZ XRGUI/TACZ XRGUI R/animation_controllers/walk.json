@@ -1,0 +1,94 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.viewmodel_walk": {
+            "initial_state": "setup",
+            "states": {
+                "setup": {
+                    "blend_transition": 0.4,
+                    "blend_via_shortest_path": true,
+                    "animations": [
+                        "noanim"
+                    ],
+                    "transitions": [
+                        {
+                            "walk_forward": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 1"
+                        },
+                        {
+                            "walk_sideway": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 2"
+                        },
+                        {
+                            "walk_backward": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 3"
+                        }
+                    ]
+                },
+                "walk_forward": {
+                    "blend_transition": 0.4,
+                    "blend_via_shortest_path": true,
+                    "animations": [
+                        "walk_forward"
+                    ],
+                    "transitions": [
+                        {
+                            "walk_sideway": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 2"
+                        },
+                        {
+                            "walk_backward": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 3"
+                        },
+                        {
+                            "delay": "(q.is_sprinting || q.is_sneaking || q.modified_move_speed < 0.2 || !(v.walk_direction == 1 || v.walk_direction == 2 || v.walk_direction == 3)) && q.any_animation_finished"
+                        }
+                    ]
+                },
+                "walk_sideway": {
+                    "blend_transition": 0.4,
+                    "blend_via_shortest_path": true,
+                    "animations": [
+                        "walk_sideway"
+                    ],
+                    "transitions": [
+                        {
+                            "walk_forward": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 1"
+                        },
+                        {
+                            "walk_backward": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 3"
+                        },
+                        {
+                            "delay": "(q.is_sprinting || q.is_sneaking || q.modified_move_speed < 0.2 || !(v.walk_direction == 1 || v.walk_direction == 2 || v.walk_direction == 3)) && q.any_animation_finished"
+                        }
+                    ]
+                },
+                "walk_backward": {
+                    "blend_transition": 0.4,
+                    "blend_via_shortest_path": true,
+                    "animations": [
+                        "walk_backward"
+                    ],
+                    "transitions": [
+                        {
+                            "walk_forward": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 1"
+                        },
+                        {
+                            "walk_sideway": "q.modified_move_speed > 0.2 && !q.is_sprinting && !q.is_sneaking && v.walk_direction == 2"
+                        },
+                        {
+                            "delay": "(q.is_sprinting || q.is_sneaking || q.modified_move_speed < 0.2 || !(v.walk_direction == 1 || v.walk_direction == 2 || v.walk_direction == 3)) && q.any_animation_finished"
+                        }
+                    ]
+                },
+                "delay": {
+                    "blend_transition": 0.4,
+                    "blend_via_shortest_path": true,
+                    "animations": [
+                        "action_delay1"
+                    ],
+                    "transitions": [
+                        {
+                            "setup": "q.any_animation_finished"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

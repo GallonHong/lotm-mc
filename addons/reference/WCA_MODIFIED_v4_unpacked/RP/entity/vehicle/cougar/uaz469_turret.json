@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "addon:cougar_turret",
+      "materials": {
+        "default": "spider"
+      },
+      "textures": {
+        "default": "textures/entity/vehicle/cougar_turret",
+        "camo": "textures/entity/vehicle/cougar_turret",
+        "m2hb": "textures/entity/vehicle/cougar_turret"
+      },
+      "animations": {
+        "uaz469": "controller.animation.cougar_m2hb_turret",
+        "reload": "animation.cougar_m2hb_reload"
+      },
+      "scripts": {
+        "animate": [
+        "uaz469"
+        ]
+      },
+      "geometry": {
+        "default": "geometry.cougar_turret",
+        "m2hb": "geometry.cougar_m2"
+      },
+      "render_controllers": [
+        "controller.render.m1151",
+        "controller.render.m2hb"
+      ],
+			"sound_effects": {
+				"m2hbvihod": "addon.kordvihod",
+				"m2hbvhod": "addon.kordvhod",
+				"m2hbzatvor": "addon.kordzatvor",
+				"m2hblenta": "addon.kordlenta",
+				"m2hbopen": "addon.kordopen",
+				"m2hbclose": "addon.kordclose"
+      }
+    }
+  }
+}

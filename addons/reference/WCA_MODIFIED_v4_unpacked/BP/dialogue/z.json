@@ -1,0 +1,100 @@
+{
+  "format_version": "1.17.20",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "ohb_scene",
+        "npc_name": "3 ОШБР",
+        "text": "",
+        "on_open_commands": [],
+        "on_close_commands": [],
+        "buttons": [
+          {
+            "name": "Штурмовик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_avs_multicam",
+              "give @p ua:f_ocp_3oshb",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:h_ops_lenta_blue",
+              "give @p addon:ak74m_zenit_eotech",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Разведчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_m_tac",
+              "give @p ua:f_ocp_3oshb_ubacs",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:h_ops_lenta_blue",
+              "give @p addon:m4a1_eotech_pbs",
+              "give @p addon:m16_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Гранатамётчик",
+            "commands": [
+              "clear @p",
+              "give @p ua:v_m_tac",
+              "give @p ua:f_ocp_3oshb",
+              "give @p addon:rpg_sumka",
+              "give @p ua:h_ops_lenta_blue",
+              "give @p addon:ak74m_zenit_eotech",
+              "give @p addon:rpoa 2",
+              "give @p addon:rpg7",
+              "give @p addon:pg7vl_item 4",
+              "give @p addon:ak74_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Пулемётчик",
+            "commands": [
+              "clear @p",
+              "give @p usa:v_iotv",
+              "give @p ua:f_ocp_3oshb",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:h_ops_lenta_blue",
+              "give @p addon:m249pip_eotech",
+              "give @p addon:m249_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "Снайпер",
+            "commands": [
+              "clear @p",
+              "give @p item:camouflage_forest",
+              "give @p ua:f_hizhak",
+              "give @p usa:molle_3_ocp",
+              "give @p ua:h_ops_lenta_blue",
+              "give @p addon:svd",
+              "give @p addon:svd_mag 7",
+              "give @p addon:m67 3",
+              "give @p addon:ifak 3",
+              "give @p ua:blue_5"
+            ]
+          },
+          {
+            "name": "дальше",
+            "commands": [
+              "dialogue open @p @p ohb1_scene"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

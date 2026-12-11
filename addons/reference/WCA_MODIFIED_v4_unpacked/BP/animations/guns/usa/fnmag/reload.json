@@ -1,0 +1,22 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.fnmagreload": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 5.51,
+            "timeline": {
+                  "0.0": [ "/replaceitem entity @s slot.weapon.mainhand 0 addon:fnmag_reload","v.fnmag_ammo = q.scoreboard('fnmag');"],
+                  "5.5": [  "/replaceitem entity @s slot.weapon.mainhand 0 addon:fnmag", "/clear @s addon:fnmag_reload","/clear @s addon:fnmag_mag 0 1", "/give @s addon:fnmag_mag_empty", "/scoreboard players set @s fnmag 1","v.fnmag_ammo = q.scoreboard('fnmag');", "@s fnmag_reload" ]
+            }
+        },
+        "animation.fnmagreload2": {
+            "loop":"hold_on_last_frame",
+            "animation_length": 5.1251,
+            "timeline": {
+                  "0.0": [ "/clear @s addon:fnmag", "/replaceitem entity @s slot.weapon.mainhand 0 addon:fnmag_reload2"],
+                  "3.0": [  "/function fnmagreload", "/scoreboard players set @s fnmag 0","v.fnmag_ammo = q.scoreboard('fnmag');", "@s fnmag_reload"],
+                  "5.125": [  "/replaceitem entity @s slot.weapon.mainhand 0 addon:fnmag", "v.fnmag_ammo = q.scoreboard('fnmag');" ]
+            }
+        }
+    }
+}

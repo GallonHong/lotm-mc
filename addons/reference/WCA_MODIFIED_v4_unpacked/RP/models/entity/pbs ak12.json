@@ -1,0 +1,118 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.pbs_ak12",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "rightArmgun5",
+					"pivot": [-5, 22, 0]
+				},
+				{
+					"name": "rightArmgun4",
+					"parent": "rightArmgun5",
+					"pivot": [-5, 22, 0]
+				},
+				{
+					"name": "gun3",
+					"parent": "rightArmgun4",
+					"pivot": [-4.5, 13.25, -2.4],
+					"rotation": [90, 0, 0]
+				},
+				{
+					"name": "bolt2",
+					"parent": "gun3",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "uper2",
+					"parent": "gun3",
+					"pivot": [-5, 13.9, -6.9]
+				},
+				{
+					"name": "rukoyatka2",
+					"parent": "uper2",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "barrel2",
+					"parent": "uper2",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "handguard2",
+					"parent": "uper2",
+					"pivot": [-5, 14.69531, -4.42344]
+				},
+				{
+					"name": "celik2",
+					"parent": "uper2",
+					"pivot": [-5, 13.9, -6.65]
+				},
+				{
+					"name": "celik_da2",
+					"parent": "celik2",
+					"pivot": [-5, 15.725, -2.44445]
+				},
+				{
+					"name": "peq",
+					"parent": "uper2",
+					"pivot": [-5.875, 14.7, -6.4]
+				},
+				{
+					"name": "magazine2",
+					"parent": "gun3",
+					"pivot": [-4.5, 11.75, -5.9]
+				},
+				{
+					"name": "bullet4",
+					"parent": "magazine2",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "bullet3",
+					"parent": "magazine2",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "lower2",
+					"parent": "gun3",
+					"pivot": [-5, 12.25, -4.9]
+				},
+				{
+					"name": "stock2",
+					"parent": "lower2",
+					"pivot": [-4.99999, 13.44909, 4.01903]
+				},
+				{
+					"name": "glushak",
+					"parent": "gun3",
+					"pivot": [-4.99999, 14.64006, -18.15781],
+					"cubes": [
+						{
+							"origin": [-4.72438, 14.2828, -23.8437],
+							"size": [0.84688, 0.84688, 5.27188],
+							"pivot": [-5, 14.69531, -6.42344],
+							"rotation": [0, 0, 45],
+							"uv": {
+								"north": {"uv": [16, 16], "uv_size": [6, 6]},
+								"east": {"uv": [0, 0], "uv_size": [42, 6]},
+								"south": {"uv": [16, 24], "uv_size": [6, 6]},
+								"west": {"uv": [0, 8], "uv_size": [42, 6]},
+								"up": {"uv": [0, 16], "uv_size": [6, 42]},
+								"down": {"uv": [8, 58], "uv_size": [6, -42]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

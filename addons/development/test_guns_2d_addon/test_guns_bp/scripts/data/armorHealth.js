@@ -1,9 +1,8 @@
 // Explicit armor IDs and actual wearable slots, pinned to this pack's item definitions.
 // Health Boost changes real maximum health in increments of 4 HP, never absorption.
 // Civilian clothes, shields, vanilla/foreign equipment and inventory items grant no bonus.
-export const ARMOR_HEALTH_CAP = 140;
-export const ARMOR_BASE_HEALTH = 20;
 export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.entries({
+ "test_gun:armor_6d45": { "slot": "Chest", "rarity": "epic", "healthBonus": 8, "firearmReduction": 0.08 },
  "test_gun:armor_ala_spc": {
   "slot": "Chest",
   "rarity": "epic",
@@ -32,22 +31,7 @@ export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.ent
   "healthBonus": 8,
   "firearmReduction": 0.1
  },
- "test_gun:armor_black_ghillie": {
-  "slot": "Legs",
-  "rarity": "rare",
-  "healthBonus": 16
- },
  "test_gun:armor_ca_pvs31": {
-  "slot": "Head",
-  "rarity": "epic",
-  "healthBonus": 16
- },
- "test_gun:armor_ca_pvs31_desert": {
-  "slot": "Head",
-  "rarity": "epic",
-  "healthBonus": 16
- },
- "test_gun:armor_ca_pvs_31_up": {
   "slot": "Head",
   "rarity": "epic",
   "healthBonus": 16
@@ -81,12 +65,12 @@ export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.ent
   "healthBonus": 8
  },
  "test_gun:armor_goggles_black": {
-  "slot": "Feet",
+  "slot": "Head",
   "rarity": "uncommon",
   "healthBonus": 8
  },
  "test_gun:armor_goggles_red": {
-  "slot": "Feet",
+  "slot": "Head",
   "rarity": "uncommon",
   "healthBonus": 8
  },
@@ -175,45 +159,18 @@ export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.ent
   "healthBonus": 24,
   "firearmReduction": 0.16
  },
- "test_gun:armor_jpc_2_desert": {
-  "slot": "Chest",
-  "rarity": "rare",
-  "healthBonus": 24,
-  "firearmReduction": 0.16
- },
  "test_gun:armor_killa_6b13": {
   "slot": "Chest",
   "rarity": "legendary",
   "healthBonus": 40,
   "firearmReduction": 0.28
  },
- "test_gun:armor_m50": {
-  "slot": "Feet",
-  "rarity": "rare",
-  "healthBonus": 12
- },
  "test_gun:armor_mch_fc": {
   "slot": "Head",
   "rarity": "epic",
   "healthBonus": 16
  },
- "test_gun:armor_mch_fc_desert": {
-  "slot": "Head",
-  "rarity": "epic",
-  "healthBonus": 16
- },
- "test_gun:armor_mch_fc_up": {
-  "slot": "Head",
-  "rarity": "epic",
-  "healthBonus": 16
- },
  "test_gun:armor_mlt_hg2": {
-  "slot": "Chest",
-  "rarity": "legendary",
-  "healthBonus": 40,
-  "firearmReduction": 0.3
- },
- "test_gun:armor_mlt_hg2_desert": {
   "slot": "Chest",
   "rarity": "legendary",
   "healthBonus": 40,
@@ -245,27 +202,12 @@ export const ARMOR_HEALTH_PROFILES = Object.freeze(Object.fromEntries(Object.ent
   "rarity": "rare",
   "healthBonus": 12
  },
- "test_gun:armor_oak_ghillie": {
-  "slot": "Legs",
-  "rarity": "uncommon",
-  "healthBonus": 12
- },
  "test_gun:armor_oc_amp": {
   "slot": "Head",
   "rarity": "rare",
   "healthBonus": 12
  },
  "test_gun:armor_ocf_gpnvg18": {
-  "slot": "Head",
-  "rarity": "legendary",
-  "healthBonus": 20
- },
- "test_gun:armor_ocf_gpnvg18_desert": {
-  "slot": "Head",
-  "rarity": "legendary",
-  "healthBonus": 20
- },
- "test_gun:armor_ocf_gpnvg18_up": {
   "slot": "Head",
   "rarity": "legendary",
   "healthBonus": 20
@@ -368,11 +310,10 @@ export function getArmorHealthBonus(equippable, slots) {
   if (durability && durability.damage >= durability.maxDurability) continue;
   bonus += profile.healthBonus;
  }
- return Math.min(ARMOR_HEALTH_CAP - ARMOR_BASE_HEALTH, bonus);
+ return bonus;
 }
 
-export function armorBoostAmplifier(bonus, baseMax) {
- // A foreign base-max override is respected. Never add beyond 100 ourselves.
- const allowed = Math.min(Math.max(0, bonus), Math.max(0, ARMOR_HEALTH_CAP - baseMax));
- return Math.floor(allowed / 4) - 1;
+export function armorBoostAmplifier(bonus) {
+ // Bedrock encodes the native effect amplifier in the range 0..255.
+ return Number.isFinite(bonus) ? Math.min(255, Math.floor(Math.max(0, bonus) / 4) - 1) : -1;
 }

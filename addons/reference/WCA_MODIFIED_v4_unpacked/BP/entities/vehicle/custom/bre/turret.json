@@ -1,0 +1,109 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "addon:bre_turret",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "bre:kord": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bre:m76": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bre:tow": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "bre:m240": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      },
+      "scripts": {
+        "animate": [
+          "uaz",
+          "m76",
+          "tow",
+          "m240"
+        ]
+      },
+      "animations": {
+        "uaz": "controller.animation.bre_turret",
+        "m76": "controller.animation.bre_m76_turret",
+        "bre_m76_reload": "animation.bre_m76_reload",
+        "tow": "controller.animation.bre_tow_turret",
+        "bre_tow_reload": "animation.bre_tow_reload",
+        "m240": "controller.animation.bre_m240_turret",
+        "bre_kord_reload": "animation.bre_kord_reload",
+        "bre_m240_reload": "animation.bre_m240_reload"
+      }
+    },
+	  "component_groups": {
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+          "triggers": {
+              "cause": "all",
+              "deals_damage": false
+          }
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "interact_text": "Drive",
+        "seats": [
+          {
+            "position": [0, 1, 0]
+           }
+        ]
+
+      },
+      "minecraft:type_family": {
+        "family": [ "vehicle","vehicle_immunity","bre" ]
+      },
+      "minecraft:breathable": {
+        "breathes_solids": true,
+        "totalSupply": 0,
+        "suffocateTime": 0
+      },
+  "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+},
+        "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:input_ground_controlled": {
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      }
+    },
+	  "events": {
+      "bre_reload": {"set_property":  {"bre:kord": 1}},
+      "bre_m240_reload": {"set_property":  {"bre:m240": 1}},
+      "bre_m240_reload_finish": {"set_property":  {"bre:m240": 0}},
+      "bre_tow_reload": {"set_property":  {"bre:tow": 1}},
+      "bre_tow_reload_finish": {"set_property":  {"bre:tow": 0}},
+      "bre_m76_reload": {"set_property":  {"bre:m76": 1}},
+      "bre_m76_reload_finish": {"set_property":  {"bre:m76": 0}},
+      "bre_reload_finish": {"set_property":  {"bre:kord": 0}}
+    }
+  }
+}

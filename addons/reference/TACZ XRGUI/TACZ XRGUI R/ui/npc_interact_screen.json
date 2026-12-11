@@ -1,0 +1,387 @@
+{
+	"namespace": "npc_interact",
+	"attachments_menu_title": {
+		"type": "image",
+		"anchor_from": "top_left",
+		"anchor_to": "top_left",
+		"texture": "textures/ui/Black",
+		"alpha": 0.7,
+		"min_size": [
+			200,
+			0
+		],
+		"offset": [
+			5,
+			5
+		],
+		"size": [
+			"100%c + 10px",
+			"100%c + 10px"
+		],
+		"controls": [
+			{
+				"_title_text": {
+					"type": "label",
+					"text": "#title_text",
+					"shadow": true,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						}
+					]
+				}
+			}
+		]
+	},
+	"navigation_buttons": {
+		"type": "stack_panel",
+		"ignored": "$ignore_navigation",
+		"orientation": "horizontal",
+		"anchor_from": "top_middle",
+		"anchor_to": "top_middle",
+		"offset": [
+			0,
+			30
+		],
+		"collection_name": "student_buttons_collection",
+		"size": [
+			"100%c",
+			"100%cm"
+		],
+		"controls": [
+			{
+				"left_button@ui:common.nav_button": {
+					"$index": 0
+				}
+			},
+			{
+				"spacer0": {
+					"type": "panel",
+					"size": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"confirm_button@ui:common.nav_button": {
+					"$index": 1,
+					"size": [
+						100,
+						20
+					]
+				}
+			},
+			{
+				"spacer1": {
+					"type": "panel",
+					"size": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"right_button@ui:common.nav_button": {
+					"$index": 2
+				}
+			}
+		],
+		"bindings": [
+			{
+				"binding_name": "#student_button_visible",
+				"binding_type": "collection",
+				"binding_name_override": "#visible",
+				"binding_collection_name": "student_buttons_collection"
+			}
+		]
+	},
+	"top_buttons": {
+		"type": "stack_panel",
+		"anchor_from": "top_right",
+		"anchor_to": "top_right",
+		"offset": [
+			-5,
+			5
+		],
+		"orientation": "horizontal",
+		"size": [
+			"100%c",
+			"100%cm"
+		],
+		"collection_name": "student_buttons_collection",
+		"controls": [
+			{
+				"button_1@ui:common.category_button": {
+					"$start": 10,
+					"$index": 0,
+					"$hover_text": "Extended Mag"
+				}
+			},
+			{
+				"spacer0": {
+					"type": "panel",
+					"size": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"button_2@ui:common.category_button": {
+					"$start": 60,
+					"$index": 1,
+					"$hover_text": "Laser"
+				}
+			},
+			{
+				"spacer1": {
+					"type": "panel",
+					"size": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"button_3@ui:common.category_button": {
+					"$start": 110,
+					"$index": 2,
+					"$hover_text": "Grip"
+				}
+			},
+			{
+				"spacer2": {
+					"type": "panel",
+					"size": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"button_4@ui:common.category_button": {
+					"$start": 160,
+					"$index": 3,
+					"$hover_text": "Stock"
+				}
+			},
+			{
+				"spacer3": {
+					"type": "panel",
+					"size": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"button_5@ui:common.category_button": {
+					"$start": 210,
+					"$index": 4,
+					"$hover_text": "Muzzle"
+				}
+			},
+			{
+				"spacer4": {
+					"type": "panel",
+					"size": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"button_6@ui:common.category_button": {
+					"$start": 260,
+					"$index": 5,
+					"$hover_text": "Scope"
+				}
+			}
+		]
+	},
+	"attachments_menu": {
+		"$ignore_navigation|default": false,
+		"type": "panel",
+		"controls": [
+			{
+				"title@npc_interact.attachments_menu_title": {}
+			},
+			{
+				"buttons@npc_interact.navigation_buttons": {}
+			},
+			{
+				"top_buttons@npc_interact.top_buttons": {}
+			},
+			{
+				"preview@npc_interact.attachment_preview": {}
+			}
+		]
+	},
+	"npc_screen_contents": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "insert_front",
+				"value": [
+					{
+						"attachments_menu@npc_interact.attachments_menu": {
+							"bindings": [
+								{
+									"binding_name": "#title_text"
+								},
+								{
+									"binding_name": "#student_view_visible"
+								},
+								{
+									"binding_type": "view",
+									"source_property_name": "(not (#title_text - $flag:attachments_nav = #title_text) and #student_view_visible)",
+									"target_property_name": "#visible"
+								}
+							]
+						}
+					},
+					{
+						"attachments_menu_main@npc_interact.attachments_menu": {
+							"$ignore_navigation": true,
+							"bindings": [
+								{
+									"binding_name": "#title_text"
+								},
+								{
+									"binding_name": "#student_view_visible"
+								},
+								{
+									"binding_type": "view",
+									"source_property_name": "(not (#title_text - $flag:attachments_category = #title_text) and #student_view_visible)",
+									"target_property_name": "#visible"
+								}
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	"npc_screen_contents/student": {
+		"bindings": [
+			{
+				"binding_name": "#title_text"
+			},
+			{
+				"binding_name": "#student_view_visible"
+			},
+			{
+				"binding_type": "view",
+				"source_property_name": "((#title_text - $flag:attachments_nav - $flag:attachments_category = #title_text) and #student_view_visible)",
+				"target_property_name": "#visible"
+			}
+		]
+	},
+	"attachment_preview": {
+		"type": "panel",
+		"size": [
+			44,
+			62
+		],
+		"anchor_from": "top_left",
+		"anchor_to": "top_left",
+		"offset": [
+			17,
+			32
+		],
+		"ignored": "$ignore_navigation",
+		"$icon_start": 310,
+		"controls": [
+			{
+				"bg": {
+					"type": "image",
+					"texture": "textures/ui/White",
+					"color": [
+						0.08,
+						0.1,
+						0.16
+					],
+					"alpha": 0.65,
+					"size": [
+						44,
+						44
+					],
+					"layer": 1
+				}
+			},
+			{
+				"frame": {
+					"type": "image",
+					"texture": "textures/ui/focus_border_white",
+					"alpha": 0.45,
+					"size": [
+						44,
+						44
+					],
+					"layer": 4
+				}
+			},
+			{
+				"icon": {
+					"type": "image",
+					"size": [
+						38,
+						38
+					],
+					"anchor_from": "top_middle",
+					"anchor_to": "top_middle",
+					"offset": [
+						0,
+						3
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#dialogtext"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(('%.' + ($icon_start + 50) + 's') * #dialogtext - ('%.' + $icon_start + 's') * #dialogtext - '\\t')",
+							"target_property_name": "#texture"
+						}
+					]
+				}
+			},
+			{
+				"label": {
+					"type": "label",
+					"text": "#name",
+					"color": [
+						1,
+						1,
+						1
+					],
+					"layer": 3,
+					"text_alignment": "center",
+					"font_scale_factor": 0.8,
+					"size": [
+						100,
+						10
+					],
+					"anchor_from": "top_middle",
+					"anchor_to": "top_middle",
+					"offset": [
+						0,
+						48
+					],
+					"bindings": [
+						{
+							"binding_name": "#dialogtext"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(('%.' + ($icon_start + 100) + 's') * #dialogtext - ('%.' + ($icon_start + 50) + 's') * #dialogtext - '\\t')",
+							"target_property_name": "#name"
+						}
+					]
+				}
+			}
+		]
+	}
+}

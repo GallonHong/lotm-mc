@@ -1,9 +1,11 @@
+import { bossSkillTargets } from "./bossSkillTargets.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "./pvpIsolation.js";
 import { world, system } from "@minecraft/server";
 import { CONFIG } from "./config.js";
 import { SpawnDirector } from "./spawnDirector.js";
 import { CombatAI } from "./combatAI.js";
 import { SpecialInfectedAI } from "./specialInfectedAI.js";
+import { PATROL, dropPatrolLoot, restorePatrolGun } from "./imperialPatrol.js";
 import { LootManager } from "./loot.js";
 import { WorldEventDirector } from "./events.js";
 import { AdminMenu, isAdmin } from "./admin.js";
@@ -21,6 +23,7 @@ function subscribe(signal, label, handler) {
 
 SpawnDirector.registerVanillaSuppression();
 SpawnDirector.registerSpawnConfiguration();
+subscribe(world.afterEvents?.entityLoad, "entityLoad", restorePatrolGun);
 try { world.setDynamicProperty(CONFIG.heartbeatKey, Date.now()); } catch {}
 
 const lootAfterSubscribed = subscribe(world.afterEvents?.playerInteractWithBlock, "after playerInteractWithBlock", event => {
@@ -62,6 +65,7 @@ subscribe(world.afterEvents?.entityDie, "entityDie", event => {
   } catch {}
  }
 
+ if (dead?.typeId === PATROL) { dropPatrolLoot(dead,killer); return; }
  try { LootManager.handleMobDeath(dead); } catch (error) { console.warn(`[Apocalypse][Loot] mob drop error: ${error}`); }
 });
 
@@ -179,11 +183,7 @@ class BossSkillEngine {
     if (currentTick - info.lastSkillTick < 120) continue;
     
     // 获取附近目标
-    const targets = dim.getEntities({
-     location: boss.location,
-     maxDistance: 24,
-     families: ['player']
-    }).filter(player => !isPvpExcluded(player));
+    const targets = bossSkillTargets(dim, boss.location, 24).filter(player => !isPvpExcluded(player));
     
     if (targets.length === 0) continue;
     const target = targets[0]; // 锁定最近玩家
@@ -212,7 +212,7 @@ class BossSkillEngine {
     dim.spawnParticle('minecraft:water_splash_particle', { x: bLoc.x, y: bLoc.y + 1, z: bLoc.z });
 
     // 技能1: 深渊水浪吸聚 (漩涡吸怪)
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 16, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 16)) {
      if (isPvpExcluded(p)) continue;
      const pLoc = p.location;
      const pullX = (bLoc.x - pLoc.x) * 0.15;
@@ -228,7 +228,7 @@ class BossSkillEngine {
      dim.spawnParticle('minecraft:critical_hit_emitter', { x: bLoc.x, y: bLoc.y + 1.5, z: bLoc.z });
 
      // 正面锥形水波冲击
-     for (const p of dim.getEntities({ location: bLoc, maxDistance: 10, families: ['player'] })) {
+     for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isPvpExcluded(p)) continue;
       p.applyDamage(8, { cause: 'magic', damagingEntity: boss });
       p.applyKnockback((tLoc.x - bLoc.x) * 0.3, (tLoc.z - bLoc.z) * 0.3, 1.2, 0.4);
@@ -244,7 +244,7 @@ class BossSkillEngine {
     dim.playSound('random.anvil_land', bLoc, { volume: 2.0, pitch: 0.7 });
     dim.spawnParticle('minecraft:huge_explosion_emitter', bLoc);
 
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 12, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 12)) {
      if (isPvpExcluded(p)) continue;
      p.applyDamage(10, { cause: 'entityAttack', damagingEntity: boss });
      p.applyKnockback(0, 0, 0.2, 1.1); // 击飞至空中
@@ -284,7 +284,7 @@ class BossSkillEngine {
     dim.playSound('random.fizz', tLoc, { volume: 2.0, pitch: 0.8 });
 
     dim.spawnParticle('minecraft:dragon_breath_fire', tLoc);
-    for (const p of dim.getEntities({ location: tLoc, maxDistance: 5, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, tLoc, 5)) {
      if (isPvpExcluded(p)) continue;
      p.addEffect('poison', 100, { amplifier: 1, showParticles: true });
      p.addEffect('weakness', 100, { amplifier: 1, showParticles: true });
@@ -324,7 +324,7 @@ class BossSkillEngine {
     dim.playSound('random.anvil_land', bLoc, { volume: 2.5, pitch: 0.5 });
     dim.spawnParticle('minecraft:huge_explosion_emitter', bLoc);
 
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 10, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isPvpExcluded(p)) continue;
      p.applyDamage(14, { cause: 'contact', damagingEntity: boss });
      p.applyKnockback(0, 0, 0, 1.3);
@@ -340,7 +340,7 @@ class BossSkillEngine {
     dim.playSound('sirenhead.screech', bLoc, { volume: 3.5, pitch: 0.9 });
     dim.spawnParticle('minecraft:sonic_explosion', { x: bLoc.x, y: bLoc.y + 7.5, z: bLoc.z });
 
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 32, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 32)) {
      if (isPvpExcluded(p)) continue;
      p.addEffect('slowness', 80, { amplifier: 1, showParticles: true });
      p.applyDamage(8, { cause: 'sonicBoom', damagingEntity: boss });
@@ -396,7 +396,7 @@ class BossSkillEngine {
     dim.spawnParticle('minecraft:large_explosion', bLoc);
 
     // 强力野性践踏与击飞
-    for (const p of dim.getEntities({ location: bLoc, maxDistance: 8, families: ['player'] })) {
+    for (const p of bossSkillTargets(dim, bLoc, 8)) {
      if (isPvpExcluded(p)) continue;
      p.applyDamage(7, { cause: 'entityAttack', damagingEntity: boss });
      p.applyKnockback(dx * 0.4, dz * 0.4, 1.4, 0.5);

@@ -16,6 +16,7 @@ export class RecoilManager {
    } catch {}
   }
   return spreadProfile(gun.recoil, state.count, {
+   sniperADS: gun.type === 'sniper' && player.isSneaking,
    sneaking: player.isSneaking, sprinting: player.isSprinting,
    sprintFire: Boolean(gun?.sprintFire),
    falling: player.isFalling, climbing: player.isClimbing, mobPants

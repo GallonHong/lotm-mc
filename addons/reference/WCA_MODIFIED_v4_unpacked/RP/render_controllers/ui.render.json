@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.spinning_module": {
+      "geometry": "Geometry.spinning_module",
+      "materials": [
+        {
+          "*": "Material.spinning_module"
+        }
+      ],
+      "textures": [
+        "Texture.spinning_module",
+        "Texture.blank",
+        "Texture.blank"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {},
+      "uv_anim": {
+        "offset": [
+          "((180 + query.camera_rotation(1)) / 360) * 0.3333333333",
+          0
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

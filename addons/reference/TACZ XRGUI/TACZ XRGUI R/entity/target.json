@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10",
+    "minecraft:client_entity": {
+      "description": {
+        "identifier": "tacz:target",
+        "materials": {
+          "default": "entity_alphatest"
+        },
+        "textures": {
+          "default": "textures/blocks/target_block"
+        },
+        "geometry": {
+          "default": "geometry.target"
+        },
+        "animations": {
+          "spawn": "animation.target.spawn",
+          "up": "animation.target.up",
+          "down": "animation.target.down",
+          "ac": "controller.animation.target"
+        },
+        "scripts": {
+          "animate": [
+            {
+              "ac": "q.mark_variant != 0"
+            },
+            {
+              "spawn": "q.mark_variant == 0"
+            }
+          ]
+        },
+        "render_controllers": [
+          "controller.render.default"
+        ]
+      }
+    }
+  }
+  
