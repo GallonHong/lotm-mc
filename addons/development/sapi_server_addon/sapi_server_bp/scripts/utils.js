@@ -5,6 +5,14 @@ import { Config } from "./config.js";
  * 工具函数集合
  */
 export class Utils {
+ static lastHint = new WeakMap();
+ static hint(player,text){
+  if(!player)return;
+  const now=system.currentTick,prior=this.lastHint.get(player);
+  if(prior?.text===text&&now-prior.at<50)return;
+  this.lastHint.set(player,{at:now,text});
+  try{player.onScreenDisplay.setActionBar(text);}catch{player.sendMessage(text);}
+ }
  /**
   * 向指定玩家发送带前缀的消息
   * @param {import("@minecraft/server").Player} player 
@@ -12,7 +20,7 @@ export class Utils {
   */
  static tell(player, text) {
   if (!player) return;
-  player.sendMessage(`§l[§e系统§r§l]§r${text}`);
+  player.sendMessage(`§7[系统] §r${text}`);
  }
 
  /**
@@ -73,7 +81,7 @@ export class Utils {
   * @param {string} text 
   */
  static broadcast(text) {
-  world.sendMessage(`§l[§6公告§r§l]§r${text}`);
+  world.sendMessage(`§6[公告] §r${text}`);
  }
 
  /**

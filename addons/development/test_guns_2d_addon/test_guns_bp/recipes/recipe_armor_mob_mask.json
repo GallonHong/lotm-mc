@@ -1,34 +1,35 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_armor_mob_mask"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "BPB",
-      "THT",
-      " I "
-    ],
-    "key": {
-      "B": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_armor_mob_mask"
       },
-      "P": {
+      {
         "item": "test_gun:part_ceramic_plate"
       },
-      "T": {
-        "item": "test_gun:part_tungsten_bolt"
+      {
+        "item": "test_gun:part_circuit"
       },
-      "H": {
-        "item": "test_gun:armor_helmet_tactical"
+      {
+        "item": "test_gun:part_iit"
       },
-      "I": {
-        "item": "minecraft:netherite_ingot"
+      {
+        "item": "test_gun:part_mech_chip"
+      },
+      {
+        "item": "test_gun:part_superalloy"
+      },
+      {
+        "item": "test_gun:part_quantum"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:armor_mob_mask",
       "count": 1

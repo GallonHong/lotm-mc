@@ -1,3 +1,6 @@
+import { Gunship } from './gunship.js';
+import { playerById } from './utils/playerFrame.js';
+import { BARRIER_HIT_CAP, deployBarrier, intercept, updateBarrier, barrierText, pruneBarriers } from './baizhanBarrier.js';
 import { BaizhanImpactFeedback } from './baizhanImpactFeedback.js';
 import { combatAuthority } from './utils/combatAuthority.js';
 import { DamageHandler } from './damageHandler.js';
@@ -6,7 +9,7 @@ import { world, system, EquipmentSlot, ScriptEventSource } from '@minecraft/serv
 import { BAIZHAN, chooseRound, unit, point, distance, machineDamageMultiplier } from '../data/baizhan.js';
 import { intrinsicBlastReduction } from '../data/droneArmor.js';
 import { getHeldGun, getCurrentAmmo, setCurrentAmmo } from './utils/gunUtils.js';
-import { pvpCanAttack, hasInfinitePvpReserve } from './utils/pvpRules.js';
+import { pvpCanAttack, isPvpParticipant } from './utils/pvpRules.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
 import { consumeAmmoFromInventory, countAmmoInInventory, isCreativePlayer } from './utils/inventoryUtils.js';
 import { getMuzzle, clipSegment } from './utils/muzzleUtils.js';
@@ -16,7 +19,7 @@ import { DamageIndicator } from './damageIndicator.js';
 import { RecoilManager } from './recoilManager.js';
 import { GunVisuals } from './gunVisuals.js';
 import { ReloadManager } from './reload.js';
-import { showAmmoHUD } from './ui.js';
+import { showAmmoHUD, showAmmoActionBar } from './ui.js';
 
 const ITEM_KEY = 'tg_baizhan_identity';
 const SHARED_ID_PREFIX = 'BAIZHAN_ID:';
@@ -34,7 +37,13 @@ function canOperate(player) {
 function context(entity) {
  try { return JSON.stringify([entity.dimension.id, entity.getTags().filter(t => t.startsWith('pvp:') || t.startsWith('sapi_team_') || ['apoc:downed','apoc_downed','apoc:downed_pending','apoc:true_death'].includes(t)).sort()]); } catch { return null; }
 }
-function tell(player, message) { try { const held = getHeldGun(player); if (held?.gun.isBaizhan) showAmmoHUD(player, held.gun, getCurrentAmmo(player, held.gun), `§7${message}§r`); } catch {} }
+function tell(player, message) { try {
+ const air=BaizhanEngine.players.get(player.id)?.air;
+ if (air && message.startsWith('§b机载机关炮')) {
+  showAmmoActionBar(player,message,air);
+  return;
+ }
+ const held = getHeldGun(player); if (held?.gun.isBaizhan) showAmmoHUD(player, held.gun, getCurrentAmmo(player, held.gun), `§7${message}§r`); } catch {} }
 function effect(dimension,id,location) { try { dimension.spawnParticle(id,location); } catch {} }
 function eligible(shooter,target) {
  try { return canOperate(shooter) && alive(target) && shooter.id !== target.id && shooter.dimension.id === target.dimension.id &&
@@ -57,13 +66,79 @@ export class BaizhanEngine {
   if (this.initialized) return;
   this.initialized = true;
   BaizhanWear.initialize();
+  // Scripted gun hits use override, which deliberately stays out of the native whitelist.
+  DamageHandler.guardArenaShot=(target,shooter,damage)=>{
+   const state=this.players.get(target.id);
+   if(!state?.mount||!valid(state.mount.entity)||!this.same(state)||distance(target.location,state.mount.origin)>.45)return damage;
+   const ev={hurtEntity:target,damage,damageSource:{cause:'projectile',damagingEntity:shooter}};
+   intercept(state,ev,system.currentTick);
+   return ev.cancel?0:ev.damage;
+  };
+  world.beforeEvents?.entityHurt?.subscribe(ev=>{
+   // Apply once, after the frontal barrier. Arena override hits already passed guardArenaShot.
+   const target=ev.hurtEntity;
+   if(target.typeId==='test_gun:gunship'){
+    const source=ev.damageSource?.damagingEntity;
+    for(const state of this.players.values()){
+     if(state.air?.plane?.id!==target.id)continue;
+     if(source && (source.id===state.player.id || isProtectedTeammate(source,state.player)))ev.cancel=true;
+     break;
+    }
+    return;
+   }
+   if(target.typeId!=='minecraft:player'||ev.cancel||!(ev.damage>0))return;
+   const state=this.players.get(target.id);
+   const reload=ReloadManager.reloadingPlayers.get(target.id);
+   if(!state?.mount && reload?.gunId!=='test_gun:dbss')return;
+   try{
+    const source=ev.damageSource;
+    const combat=(source?.damagingEntity || source?.damagingProjectile) &&
+     source.damagingEntity?.id!==target.id && source.cause!=='suicide' && source.cause!=='void';
+    if(state?.mount && valid(state.mount.entity)&&this.same(state)&&distance(target.location,state.mount.origin)<=.45){
+     // Other packs also use override damage. Our own hits already passed the barrier.
+     if(source?.cause==='override' && combat && DamageHandler.resolvingHit!==target.id){
+      const remaining=DamageHandler.guardArenaShot(target,source.damagingEntity??source.damagingProjectile,ev.damage);
+      if(remaining<=0)ev.cancel=true;
+      else if(remaining<ev.damage)ev.damage=remaining;
+     }else intercept(state,ev,system.currentTick);
+     if(combat&&!ev.cancel&&target.isSneaking&&system.currentTick>=state.mount.readyAt)ev.damage*=.85;
+    }else if(combat&&reload?.gunId==='test_gun:dbss'&&ReloadManager.protectsPact(target,getHeldGun(target)?.gun)){
+     ev.damage*=.90;
+    }
+   }catch{}
+  });
   system.afterEvents?.scriptEventReceive?.subscribe(event => this.receiveHit(event));
-  world.afterEvents?.playerSpawn?.subscribe(({player})=>this.clear(player));
+  world.afterEvents?.playerSpawn?.subscribe(({player})=>{
+   this.clear(player);
+   Gunship.recover(player);
+   this.releaseBrace(player);
+  });
+  // A saved component can survive a script reload even though the mount cannot.
+  system.run(()=>{for(const player of world.getAllPlayers())if(!this.players.get(player.id)?.mount?.braced){this.releaseBrace(player);if(!this.airActive(player))Gunship.recover(player);}});
+ }
+ static mountVisible(player,value) {
+  try { if(player?.getProperty('test_gun:bz_mounted')!==value) player.setProperty('test_gun:bz_mounted',value); } catch {}
+ }
+ static releaseBrace(player) {
+  this.mountVisible(player,false);
+  try { player?.triggerEvent('test_gun:baizhan_unbrace'); if(player?.hasTag('pvp:active'))player.triggerEvent('test_gun:arena_enter'); } catch {}
+ }
+ static updateBrace(state) {
+  const mount=state.mount;
+  if(!mount||mount.braced||system.currentTick<mount.readyAt)return;
+  try { state.player.triggerEvent('test_gun:baizhan_brace'); mount.braced=true; } catch {}
  }
  static clear(player) {
   const id = typeof player === 'string' ? player : player.id;
   const state = this.players.get(id);
-  const owner=state?.player||(typeof player==='object'?player:world.getAllPlayers().find(p=>p.id===id));
+  const owner=state?.player||(typeof player==='object'?player:playerById(id));
+  if(state?.air){
+   Gunship.stop(state);
+   // A switch between two guns need not change the vitals 'weapon' bit.
+   try { if(owner?.isValid)showAmmoActionBar(owner,''); } catch {}
+  }
+  if(state?.mount)this.mountVisible(owner,false);
+  if(state?.mount?.braced)this.releaseBrace(owner);
   this.removeSession(owner);
   this.players.delete(id);
   if (state) BaizhanWear.settle(state.player,state.token,state.wearScope);
@@ -110,10 +185,20 @@ export class BaizhanEngine {
    if(token.length>128)return null;
    // ItemStack dynamic properties are private to the Guns BP UUID. The one
    // shared lore marker proves this held item to SAPI without moving wear debt.
-   if(fresh||(authority==='server'&&!sharedIdentity(item,token))){
-    const lore=item.getLore?.()||[],pvp=lore.filter(line=>line.startsWith('PVP_MATCH:'));
-    const display=fresh?['§7手持100发弹仓 · 潜行1秒架枪 / 起身收枪','§7右键手动射击 · 架枪直接消耗背包机枪弹药','§7五种随机弹头 · 架枪穿透最多2格软掩体','§7对载具/无人机×2 · 现有弹药按1物品/发计数']:lore.filter(line=>!line.startsWith(SHARED_ID_PREFIX)&&!line.startsWith('PVP_MATCH:'));
-    item.setLore([...display.slice(0,19-pvp.length),...(authority==='server'?[SHARED_ID_PREFIX+token]:[]),...pvp]);
+   const lore=(item.getLore?.()||[]).filter(line=>!line.startsWith('§b战垒重铸 ')),oldGuard='§7右键手动射击 · 架枪消耗备弹并展开正面护盾';
+   const skill='§b空中炮艇 §7潜行左键呼叫 · 转动视角瞄准，按住右键连射机关炮，左键退出 · 本体可受伤，临时金心约为最大生命20% · 30秒 / 冷却5分钟';
+   if(fresh||!lore.includes(skill)||lore.includes(oldGuard)||(authority==='server'&&!sharedIdentity(item,token))){
+    const pvp=lore.filter(line=>line.startsWith('PVP_MATCH:'));
+    const guard=`§7右键射击 · 架枪消耗备弹 · 正面每次最多格挡${BARRIER_HIT_CAP}点，可与盾牌叠加`;
+    if(!fresh&&authority==='local'){
+     const lines=lore.map(line=>line===oldGuard?guard:line);
+     if(!lines.includes(skill)&&lines.length<20)lines.push(skill);
+     item.setLore(lines);
+    }
+    else {
+     const display=fresh?['§7手持120发弹仓 · 潜行1秒架枪 / 起身收枪',guard,'§7五种随机弹头 · 架枪穿透最多2格软掩体','§7对载具/无人机×2 · 现有弹药按1物品/发计数']:lore.filter(line=>!line.startsWith(SHARED_ID_PREFIX)&&!line.startsWith('PVP_MATCH:')).map(line=>line===oldGuard?guard:line);
+     item.setLore([...display.filter(line=>line!==skill).slice(0,18-pvp.length),skill,...(authority==='server'?[SHARED_ID_PREFIX+token]:[]),...pvp]);
+    }
     if(equipment.setEquipment(EquipmentSlot.Mainhand,item)===false)return null;
     const saved=equipment.getEquipment(EquipmentSlot.Mainhand);
     if(saved?.getDynamicProperty(ITEM_KEY)!==token||(authority==='server'&&!sharedIdentity(saved,token)))return null;
@@ -144,9 +229,27 @@ export class BaizhanEngine {
   }catch{return false;}
  }
  static stop(player) { const state = this.players.get(player.id); if(state){state.trigger=false;BaizhanWear.settle(player,state.token,state.wearScope);} }
+ static airActive(p){return !!this.players.get(p.id)?.air;}
+ static airControl(p,gun){
+  const state=this.ensure(p,gun);
+  if(!state||ReloadManager.isReloading(p))return;
+  const now=system.currentTick;
+  if(now<(state.airInputUntil??0))return;
+  state.airInputUntil=now+6;
+  if(state.air){Gunship.stop(state);tell(p,'已退出炮艇');return;}
+  if(!p.isSneaking)return;
+  const result=Gunship.start(state);
+  if(state.air){
+   GunVisuals.cancelInspect(p);
+   if(state.mount)this.retrieve(state);
+   state.waitForStand=true;
+  }
+  tell(p,result);
+ }
  static use(player,gun) {
   const state = this.ensure(player,gun);
   if (!state) return;
+  if(state.air){state.trigger=true;state.triggerUntil=system.currentTick+BAIZHAN.maxBurstTicks;Gunship.fire(state);return;}
   // Input may arrive before the first crouch tick. Never fire a handheld shot
   // through that ordering window; deployment is driven by posture alone.
   if (player.isSneaking && !state.mount) this.deploy(state);
@@ -175,11 +278,15 @@ export class BaizhanEngine {
    const entity = player.dimension.spawnEntity(BAIZHAN.mountId,origin);
    if(!valid(entity))throw new Error('mount not valid');
    state.mount={entity,origin,readyAt:system.currentTick+BAIZHAN.deployTicks};
+   deployBarrier(state,system.currentTick);
+   this.mountVisible(player,true);
    entity.addTag(`baizhan_owner:${player.id}`);
    this.aim(state);
   } catch { this.retrieve(state); state.waitForStand=true; tell(player,'架枪未成功，请起身后重试。'); }
  }
  static retrieve(state) {
+  this.mountVisible(state.player,false);
+  if(state.mount?.braced)this.releaseBrace(state.player);
   this.rotateSession(state);
   BaizhanWear.settle(state.player,state.token,state.wearScope);
   if(state.mount) { try { if(valid(state.mount.entity))state.mount.entity.remove(); } catch {} }
@@ -200,6 +307,7 @@ export class BaizhanEngine {
  static tickPlayer(player,gun) {
   if(!gun?.isBaizhan) { if(this.players.has(player.id))this.clear(player); return; }
   const state=this.ensure(player,gun); if(!state)return;
+  if(state.air){Gunship.tick(state,tell);if(!state.air)tell(player,'炮艇连接结束');return;}
   if(player.isSneaking) {
    if(!state.mount)this.deploy(state);
    if(state.mount) {
@@ -207,6 +315,8 @@ export class BaizhanEngine {
      this.retrieve(state);state.waitForStand=true;tell(player,'架枪已收回，请起身后重新架设。');return;
     }
     this.aim(state);
+    this.updateBrace(state);
+    updateBarrier(state,system.currentTick);
    }
   } else {
    if(state.mount)this.retrieve(state);
@@ -217,10 +327,12 @@ export class BaizhanEngine {
   else if(state.trigger)this.stop(player);
   if(system.currentTick-state.lastHud>=5&&system.currentTick>=(state.hintUntil||0)) {
    state.lastHud=system.currentTick;
+   const cd=Gunship.cooldown(player);
+   const airText=cd?' §7炮艇 '+cd+'秒':' §e炮艇 §a潜行左键';
    if(state.mount) {
     const remaining=Math.max(0,state.mount.readyAt-system.currentTick);
-    tell(player,remaining?`架设中 ${Math.floor((1-remaining/BAIZHAN.deployTicks)*100)}% · 保持潜行`:'已架设 · 消耗备弹 · 右键射击 / 起身收枪');
-   } else if(!state.waitForStand)tell(player,'手持 · 潜行架枪');
+    tell(player,remaining?`架设中 ${Math.floor((1-remaining/BAIZHAN.deployTicks)*100)}% · 保持潜行`:(state.mount.braced?'§b霸体 §r':'')+barrierText(state,system.currentTick)+airText);
+   } else if(!state.waitForStand)tell(player,'手持 · 潜行架枪'+airText);
   }
  }
  static serviceReady(state) {
@@ -257,15 +369,17 @@ export class BaizhanEngine {
   origin=resolved.origin;direction=resolved.direction;
   // Reserve exactly once, before emission. Mount draws from opened 100-round belt reserve first;
   // creative/PvP helpers intentionally use virtual reserve without consuming inventory boxes.
-  const freeMounted = isCreativePlayer(player) || hasInfinitePvpReserve(player);
+  const freeMounted = isCreativePlayer(player);
   const MOUNT_BELT_PROP = 'tg_baizhan_mounted_belt_rounds';
-  const mountedBeltRounds = mounted && !freeMounted ? Math.max(0, Math.floor(Number(player.getDynamicProperty?.(MOUNT_BELT_PROP) || 0))) : 0;
+  const mountedBeltRounds = mounted && !freeMounted && !isPvpParticipant(player) ? Math.max(0, Math.floor(Number(player.getDynamicProperty?.(MOUNT_BELT_PROP) || 0))) : 0;
   if((mounted?(freeMounted?9999:(mountedBeltRounds>0?mountedBeltRounds:countAmmoInInventory(player,BAIZHAN.ammoId))):getCurrentAmmo(player,gun))<1) {
    this.stop(player);if(!mounted)ReloadManager.startReload(player,gun);else tell(player,'背包没有机枪弹药。');return;
   }
   if(!BaizhanWear.reserve(player,state.token)){this.stop(player);return;}
   if(mounted) {
-   if(!freeMounted) {
+   if(isPvpParticipant(player)){
+    if(consumeAmmoFromInventory(player,BAIZHAN.ammoId,1)!==1){BaizhanWear.cancelReservation(player,state.token);this.stop(player);return;}
+   }else if(!freeMounted) {
     let rounds = mountedBeltRounds;
     if(rounds<=0) {
      if(consumeAmmoFromInventory(player,BAIZHAN.ammoId,1)!==1){BaizhanWear.cancelReservation(player,state.token);this.stop(player);tell(player,'背包没有机枪弹药。');return;}
@@ -333,7 +447,7 @@ export class BaizhanEngine {
   // current burn path on every pulse, so moving behind cover stops the DOT.
   if(shot.kind==='burn'&&(distance(shot.origin,shot.impact)>BAIZHAN.range||clipSegment(state.player.dimension,shot.origin,shot.impact).blocked))return;
   const direct=shot.kind==='direct';
-  const gun={...state.gun,noHealthFallback:true,disableCritical:!direct,disableHeadshot:!direct,
+  const gun={...state.gun,skipArenaBarrier:!direct,noHealthFallback:true,disableCritical:!direct,disableHeadshot:!direct,
    fixedArmorPenetration:shot.round==='piercing'?0.85:undefined,
    stats:{...state.gun.stats,damage:shot.damage*machineDamageMultiplier(target)*(shot.kind==='splash'?1-intrinsicBlastReduction(target.typeId):1),
     damageDropOff:direct?state.gun.stats.damageDropOff:0,knockback:direct?state.gun.stats.knockback:undefined}};
@@ -398,6 +512,7 @@ export class BaizhanEngine {
   this.burns.set(key,{state,target,mounted,targetContext:context(target),expires:system.currentTick+BAIZHAN.burnTicks,next:system.currentTick+BAIZHAN.burnInterval});
  }
  static tick() {
+  if(system.currentTick%100===0)pruneBarriers(system.currentTick);
   for(const [id,state]of this.players){
    if(!this.same(state)){this.clear(id);continue;}
    if(state.serviceRequest&&system.currentTick-state.serviceRequest.issuedTick>BAIZHAN.guardTicks){

@@ -1,3 +1,7 @@
+import { dungeonTemplate } from "./dungeons/dungeonTemplates.js";
+import { useCase } from "./dungeons/archiveRuntime.js";
+import { dungeonCrateOnly } from "./dungeons/cratePolicy.js";
+import { activityTimer } from "./runtime/activity.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "./pvpIsolation.js";
 import { world, system, ItemStack, BlockPermutation } from "@minecraft/server";
 import { CONFIG, MOB_TARGETS } from "./config.js";
@@ -11,9 +15,16 @@ import { DailyMenu, DailyAdminMenu, isAdmin } from "./ui/DailyMenu.js";
 import { MerchantMenu, NpcDialogue } from "./ui/NpcDialogue.js";
 import { merchantByEntity } from "./merchants/merchantConfig.js";
 import { IntegrationBridge } from "./integration/IntegrationBridge.js";
+import { VALLEY_DEV, ValleyDebug } from "./dungeons/valleyDebug.js";
+import { workshopCrafted } from "./dungeons/valleyRuntime.js";
+import { schoolArmorDeath, schoolRadio } from "./dungeons/valleySchool.js";
+import { ValleyDialogue } from "./dungeons/valleyDialogue.js";
+import { ValleyMusic } from "./dungeons/valleyMusic.js";
+import { ValleyGuide } from "./dungeons/valleyGuide.js";
 import { DungeonManager } from "./dungeons/DungeonManager.js";
 import { DungeonMenu } from "./ui/DungeonMenu.js";
 import { WeeklyRaidManager } from "./weekly/manager.js";
+import { onlinePlayers, playerById as findOnline } from "./runtime/online.js";
 import { WeeklySpawnGuard, initializeWeeklySpawnGuard } from "./weekly/spawnGuard.js";
 import { WeeklyMenu } from "./weekly/menu.js";
 import { LootCrateManager } from "./rewards/LootCrateManager.js";
@@ -24,7 +35,7 @@ import { DailyNewsManager } from "./events/DailyNewsManager.js";
 import { HopeLotteryBridge } from "./integration/HopeLotteryBridge.js";
 import { HopePostManager } from "./events/HopePostManager.js";
 
-console.warn("[DailyEvents] Survival Daily, World Events & Multi-Dungeon v0.19.0 initializing...");
+console.warn(`[DailyEvents] Survival Daily, World Events & Multi-Dungeon v${CONFIG.version} initializing...`);
 
 const contributors = new Map();
 const recognizedMobs = new Set(Object.values(MOB_TARGETS).flat());
@@ -44,8 +55,18 @@ function subscribe(signal, label, handler) {
 // Binding a block custom component makes empty-hand and normal-item interaction
 // an explicit action. The world event below remains as a compatibility fallback.
 const lootCrateComponentSignal = system.beforeEvents?.startup || world.beforeEvents?.worldInitialize;
+subscribe(lootCrateComponentSignal,"archive case items",event=>{
+ event.itemComponentRegistry.registerCustomComponent("daily:case_use",{
+  onUse({source,itemStack}){
+   if(source?.typeId==="minecraft:player")system.run(()=>useCase(DungeonManager.playerInstance(source),source,itemStack));
+  }
+ });
+});
 subscribe(lootCrateComponentSignal, "loot crate component registration", event => {
  try {
+  event.blockComponentRegistry.registerCustomComponent("daily:archive_interact",{
+   onPlayerInteract({player,block}){if(player&&block)system.run(()=>DungeonManager.onBlockInteract({player,block}));}
+  });
   event.blockComponentRegistry.registerCustomComponent("daily:loot_crate_interact", {
    onPlayerInteract(componentEvent) {
     const player = componentEvent.player;
@@ -53,7 +74,7 @@ subscribe(lootCrateComponentSignal, "loot crate component registration", event =
     if (!player || !block) return;
     system.run(() => {
      try {
-      DungeonManager.onBlockInteract({ player, block });
+      if (DungeonManager.onBlockInteract({ player, block })) return;
       LootCrateManager.interact({ player, block });
      }
      catch (error) { console.warn(`[DailyEvents] custom loot crate interaction failed: ${error}`); }
@@ -78,10 +99,10 @@ function scriptEventContext(event) {
   let playerName = "";
   try { playerName = decodeURIComponent(match[1]); } catch { playerName = match[1]; }
   try { message = decodeURIComponent(match[2]); } catch { message = match[2]; }
-  if (!player) player = world.getAllPlayers().find(value => value.name === playerName) || null;
+  if (!player) player = onlinePlayers().find(value => value.name === playerName) || null;
  }
  if (!player) {
-  const online = world.getAllPlayers();
+  const online = onlinePlayers();
   if (online.length === 1) player = online[0];
  }
  return { player, message };
@@ -103,8 +124,6 @@ function recordContributor(entity, player) {
  map[player.id] = system.currentTick;
  contributors.set(entity.id, map);
 }
-
-function findOnline(id) { return world.getAllPlayers().find(player => player.id === id) || null; }
 
 function sapiTeamTag(player) {
  try { return player.getTags().find(tag => tag.startsWith("sapi_team_")) || ""; }
@@ -129,12 +148,20 @@ function closeEnoughForTeamCredit(player, dead, deadDimId, deadLoc) {
 function handleNpcInteraction(player, target) {
  if (isPvpPlayer(player)) return false;
  if (!player || !target) return false;
+ if(target.hasTag("archive_actor") && DungeonManager.inspectArchive(player,target))return true;
+ if(target.typeId==="daily:valley_luyuan" && player.hasTag("daily_valley_radio")){
+  const i=DungeonManager.playerInstance(player);
+  if(i?.stageData?.school && i.guide?.actor?.id===target.id){schoolRadio(i,player);return true;}
+ }
+ if(target.typeId.startsWith("daily:valley_") && ValleyDialogue.open(DungeonManager.playerInstance(player),player,target)) return true;
  const loreScene = target.typeId === "daily:lore_npc_101" ? "lore_101_main"
   : target.typeId === "daily:lore_npc_forest" ? "lore_forest_main"
   : target.typeId === "daily:lore_npc_swamp" ? "lore_swamp_main"
   : null;
  if (loreScene) {
-  NpcDialogue.open(player, target, loreScene);
+  if(target.typeId==="daily:lore_npc_101" && target.hasTag("hope_resident"))return true;
+  const fromBoard=loreScene==="lore_101_main" && player.hasTag("hope_scoreboard");
+  NpcDialogue.open(player, target, fromBoard?"lore_101_record":loreScene);
   return true;
  }
  let commissioner = target.typeId === "daily:commissioner";
@@ -152,6 +179,7 @@ function handleNpcInteraction(player, target) {
 function handleEntityDeath(event) {
  const dead = event.deadEntity;
  if (!dead) return;
+ if(dead.typeId==="daily:school_btr4e"){schoolArmorDeath(dead);contributors.delete(dead.id);return;}
  if (dead.typeId !== "minecraft:player" && WeeklyRaidManager.handleBossDeath(dead)) return;
  let deadDimId = null;
  let deadLoc = null;
@@ -171,21 +199,21 @@ function handleEntityDeath(event) {
  const map = contributors.get(dead.id) || {};
  contributors.delete(dead.id);
  const credited = new Map();
+ const teams = new Set();
  for (const [playerId, tick] of Object.entries(map)) {
   if (system.currentTick - Number(tick) > 300) continue;
   const player = findOnline(playerId);
   if (!closeEnoughForTeamCredit(player, dead, deadDimId, deadLoc)) continue;
   credited.set(player.id, player);
   const teamTag = sapiTeamTag(player);
-  if (teamTag) {
-   for (const teammate of world.getAllPlayers()) {
-    if (sapiTeamTag(teammate) === teamTag && closeEnoughForTeamCredit(teammate, dead, deadDimId, deadLoc)) credited.set(teammate.id, teammate);
-   }
-  }
+  if (teamTag) teams.add(teamTag);
+ }
+ if(teams.size)for(const teammate of onlinePlayers()){
+  if(!credited.has(teammate.id)&&teams.has(sapiTeamTag(teammate))&&closeEnoughForTeamCredit(teammate,dead,deadDimId,deadLoc))credited.set(teammate.id,teammate);
  }
  for (const player of credited.values()) {
   if (recognizedMobs.has(dead.typeId)) {
-   DailyQuestManager.onKillCredit(player, dead.typeId);
+   DailyQuestManager.onKillCredit(player, dead.typeId,deadLoc,Object.prototype.hasOwnProperty.call(map,player.id) && deadDimId==="minecraft:overworld");
    HopePostManager.record(player, "kills", 1);
   }
   if (recognizedBosses.has(dead.typeId)) {
@@ -196,6 +224,7 @@ function handleEntityDeath(event) {
   WorldEventManager.recordCombat(dead, player, 0, true);
   DungeonManager.recordCombat(dead, player, 0, true);
  }
+ WorldEventManager.onWaveDeath(dead);
  WorldEventManager.onBossDeath(dead);
 }
 
@@ -292,7 +321,7 @@ subscribe(world.afterEvents?.playerSpawn, "playerSpawn", event => {
  system.runTimeout(() => {
   try { WeeklyRaidManager.handlePlayerSpawn(event.player, event.initialSpawn); }
   catch (error) { console.warn(`[Weekly] spawn recovery failed: ${error}`); }
-  try { DungeonManager.handlePlayerSpawn(event.player); }
+  try { ValleyMusic.recover(event.player); ValleyGuide.recover(event.player); DungeonManager.handlePlayerSpawn(event.player); }
   catch (error) { console.warn(`[DailyEvents] dungeon respawn failed: ${error}`); }
  }, 1);
  system.runTimeout(() => {
@@ -308,6 +337,19 @@ subscribe(world.afterEvents?.playerSpawn, "playerSpawn", event => {
  }, 20);
 });
 
+// Permanent arena geometry. Story interaction and scripted changes use the room receipt.
+const fixedBlock=b=>b&&dungeonCrateOnly(b.dimension.id,b.location);
+const preventBuild=e=>{if(fixedBlock(e.block))e.cancel=true;};
+subscribe(world.beforeEvents?.playerBreakBlock,"dungeon walls",preventBuild);
+if(world.beforeEvents?.playerPlaceBlock)subscribe(world.beforeEvents.playerPlaceBlock,"dungeon construction",preventBuild);
+else if(world.afterEvents?.playerPlaceBlock)subscribe(world.afterEvents.playerPlaceBlock,"dungeon construction fallback",e=>{
+ if(fixedBlock(e.block))e.block.setType("minecraft:air");
+});
+subscribe(world.beforeEvents?.explosion,"dungeon terrain",e=>{
+ if(e.dimension.id!=="minecraft:overworld")return;
+ const blocks=e.getImpactedBlocks(),keep=blocks.filter(b=>!fixedBlock(b));
+ if(keep.length!==blocks.length)e.setImpactedBlocks(keep);
+});
 subscribe(world.afterEvents?.playerBreakBlock, "playerBreakBlock", event => {
  if (isPvpPlayer(event.player)) return;
  try {
@@ -327,14 +369,39 @@ subscribe(world.afterEvents?.entityHurt, "entityHurt", event => {
 
 subscribe(world.afterEvents?.entityDie, "entityDie", handleEntityDeath);
 
-const craftedSubscribed = subscribe(world.afterEvents?.playerCraftedItem, "playerCraftedItem", event => {
+const craftedSignal = world.afterEvents?.playerCraftRecipe ?? world.afterEvents?.playerCraftedItem;
+const directCraft = !!craftedSignal && subscribe(craftedSignal, "craft", event => {
  try {
   const item = event.itemStack || event.craftedItemStack;
-  if (event.player && item) DailyQuestManager.onCraft(event.player, item.typeId, item.amount || 1);
+  if (event.player && item) {
+   workshopCrafted(event.player,item.typeId);
+   DailyQuestManager.onCraft(event.player,item.typeId,item.amount||1);
+  }
  } catch {}
 });
-if (!craftedSubscribed) console.warn("[DailyEvents] playerCraftedItem is unavailable; craft-group daily tasks cannot advance on this server build.");
 
+DailyQuestManager.craftAvailable = directCraft;
+function receiveCraft(event) {
+ if ((directCraft && event.id!=="daily:bench_v1") || event.sourceEntity || event.sourceBlock || event.initiator ||
+     String(event.sourceType).toLowerCase() !== "server") return;
+ if (event.message === "ready") { DailyQuestManager.craftAvailable = true; return; }
+ try {
+  const [id, item, amount] = JSON.parse(event.message);
+  if ((!DailyQuestManager.craftAvailable && event.id!=="daily:bench_v1") || typeof id !== "string" || typeof item !== "string" ||
+      !item.startsWith("test_gun:") || !Number.isSafeInteger(amount) || amount < 1) return;
+  const player = findOnline(id);
+  if (player) { workshopCrafted(player,item); DailyQuestManager.onCraft(player, item, amount); }
+ } catch {}
+}
+
+subscribe(world.afterEvents?.playerLeave,"forget quest summary",({playerId})=>DailyQuestManager.forget(playerId));
+const valleyBefore = subscribe(world.beforeEvents?.playerInteractWithEntity,"valley dialogue",event=>{
+ if(event.target?.typeId==="daily:lore_npc_101" && event.target.hasTag("hope_resident"))return;
+ const {player,target}=event;
+ if(!/^daily:valley_(luyuan|zhou|suhe|aqi|xiaoman|father)$/.test(target?.typeId) && !/^daily:lore_npc_(101|forest|swamp)$/.test(target?.typeId))return;
+ event.cancel=true;
+ system.run(()=>{try {handleNpcInteraction(player,target);} catch {}});
+});
 const interactAfter = subscribe(world.afterEvents?.playerInteractWithEntity, "after playerInteractWithEntity", event => {
  if (EntityLootCrateManager.interact(event.player, event.target)) return;
  handleNpcInteraction(event.player, event.target);
@@ -343,6 +410,7 @@ if (!interactAfter) {
  subscribe(world.beforeEvents?.playerInteractWithEntity, "before playerInteractWithEntity", event => {
   const player = event.player;
   const target = event.target;
+  if(valleyBefore && (target?.typeId?.startsWith("daily:valley_") || target?.typeId?.startsWith("daily:lore_npc_")))return;
   system.run(() => {
    if (EntityLootCrateManager.interact(player, target)) return;
    handleNpcInteraction(player, target);
@@ -358,14 +426,56 @@ subscribe(world.afterEvents?.entityHitEntity, "entityHitEntity", event => {
 
 subscribe(world.afterEvents?.playerInteractWithBlock, "playerInteractWithBlock", event => {
  try {
-  DungeonManager.onBlockInteract(event);
+  if (DungeonManager.onBlockInteract(event)) return;
   LootCrateManager.interact(event);
  } catch (error) { console.warn(`[DailyEvents] loot crate interaction failed: ${error}`); }
 });
 
 subscribe(system.afterEvents?.scriptEventReceive, "scriptEventReceive", event => {
- const { player, message } = scriptEventContext(event);
  const id = String(event.id || "").toLowerCase();
+ if(id==="daily:school_radio"){
+  const p=event.sourceEntity;
+  if(p?.typeId==="minecraft:player" && p.hasTag("daily_valley_radio"))schoolRadio(DungeonManager.playerInstance(p),p);
+  return;
+ }
+ if(id==="daily:archive_read"){
+  if(event.sourceEntity?.typeId==="minecraft:player")DungeonManager.inspectArchive(event.sourceEntity,null,event.message);
+  return;
+ }
+ if(id==="daily:valley_talk"){
+  const p=event.sourceEntity;
+  if(p?.typeId==="minecraft:player") ValleyDialogue.receive(DungeonManager.playerInstance(p),p,event.message);
+  return;
+ }
+ if (VALLEY_DEV && id==="daily:valley_debug" && event.sourceEntity?.typeId==="minecraft:player") {
+  const p=event.sourceEntity;
+  ValleyDebug.report(p,DungeonManager.playerInstance(p),"");
+  return;
+ }
+ if (id === "daily:craft_v1" || id==="daily:bench_v1") return receiveCraft(event);
+ if(id==="daily:harbor"){
+  const p=event.sourceEntity,request=event.message;
+  system.runTimeout(()=>{try{if(valid(p))harborDesk(p,request);}catch(err){console.warn("[Harbor] "+err);}},3);
+  return;
+ }
+ if(id==="daily:hope_trial_exit"){
+  const p=event.sourceEntity, step=String(event.message);
+  if(p?.typeId!=="minecraft:player" || !isAdmin(p) || !/^(?:[0-9]|[1-5][0-9]|60)$/.test(step))return;
+  if(DungeonManager.playerInstance(p)?.templateId!=="newcomer_valley"){
+   p.sendMessage("§e试跑只能从曙光谷教程直接跳出。");return;
+  }
+  if(!DungeonManager.exit(p))return;
+  const resume=attempt=>{
+   if(!valid(p) || !isAdmin(p))return;
+   if(!p.hasTag("daily_in_dungeon"))p.runCommand("scriptevent hope:trial "+step);
+   else if(attempt<11)system.runTimeout(()=>resume(attempt+1),10);
+   else p.sendMessage("§e背包尚未恢复，暂未传送。");
+  };
+  system.runTimeout(()=>resume(0),5);
+  return;
+ }
+ if (!id.startsWith("daily:") && id!=="sapi:daily_probe" && id!=="dungeon:cancel_death") return;
+ const { player, message } = scriptEventContext(event);
  if (id === "daily:hope_lottery_snapshot") {
   HopeLotteryBridge.receive(player, message);
   return;
@@ -384,7 +494,7 @@ subscribe(system.afterEvents?.scriptEventReceive, "scriptEventReceive", event =>
  else if (id === "daily:quests") system.runTimeout(() => DailyMenu.openQuests(player), 2);
  else if (id === "daily:claim") system.runTimeout(() => {
   const count = DailyQuestManager.claimCompleted(player);
-  player.sendMessage(count ? `§a已领取 ${count} 项任务奖励。` : "§e没有可领取的任务奖励。");
+  if (!count) player.sendMessage("§e没有可领取的任务奖励。");
   NpcDialogue.syncPlayer(player);
  }, 2);
  else if (id === "daily:activity") system.runTimeout(() => DailyMenu.openActivity(player), 2);
@@ -395,7 +505,7 @@ subscribe(system.afterEvents?.scriptEventReceive, "scriptEventReceive", event =>
  }, 2);
  else if (id === "daily:pending") system.runTimeout(() => {
   const count = RewardManager.claimPending(player);
-  player.sendMessage(count ? `§a已补发 ${count} 项物资。` : "§e暂无可补发物资，或背包空间仍不足。");
+  if (!count) player.sendMessage("§e暂无可补发物资，或背包空间仍不足。");
  }, 2);
  else if (id === "daily:help") system.runTimeout(() => DailyMenu.openHelp(player), 2);
  else if (id === "daily:news") system.runTimeout(() => DailyMenu.openNews(player), 2);
@@ -436,6 +546,12 @@ subscribe(system.afterEvents?.scriptEventReceive, "scriptEventReceive", event =>
 
 subscribe(world.beforeEvents?.chatSend, "chatSend", event => {
  const lower = String(event.message || "").trim().toLowerCase();
+ if (VALLEY_DEV && /^!剧情(?: *(?:显示|隐藏))?$/.test(lower)) {
+  event.cancel=true;
+  const p=event.sender;
+  system.run(()=>ValleyDebug.report(p,DungeonManager.playerInstance(p),lower.slice(3).trim()));
+  return;
+ }
  if (!lower.startsWith("!daily") && !lower.startsWith("!news") && !lower.startsWith("!event") && !lower.startsWith("!dungeon")) return;
  event.cancel = true;
  const player = event.sender;
@@ -443,25 +559,28 @@ subscribe(world.beforeEvents?.chatSend, "chatSend", event => {
  system.run(() => handleCommand(player, message));
 });
 
-system.runInterval(() => {
+WorldEventManager.wake = activityTimer(CONFIG.eventTickTicks, () => WorldEventManager.active.size, () => {
  try { WorldEventManager.tick(); } catch (error) { console.warn(`[DailyEvents] event tick failed: ${error}`); }
-}, CONFIG.eventTickTicks);
+});
 
-system.runInterval(() => {
- try { WeeklyRaidManager.tick(); } catch (error) { console.warn(`[Weekly] tick failed: ${error}`); }
- try { DungeonManager.tick(); } catch (error) { console.warn(`[DailyEvents] dungeon tick failed: ${error}`); }
-}, 10);
+const wakeInstances = activityTimer(10,
+ () => WeeklyRaidManager.rooms.size || WeeklyRaidManager.pendingReturns.size || DungeonManager.active.size,
+ () => {
+  if (WeeklyRaidManager.rooms.size || WeeklyRaidManager.pendingReturns.size) {
+   try { WeeklyRaidManager.tick(); } catch (error) { console.warn(`[Weekly] tick failed: ${error}`); }
+  }
+  if (DungeonManager.active.size) {
+   try { DungeonManager.tick(); } catch (error) { console.warn(`[DailyEvents] dungeon tick failed: ${error}`); }
+  }
+ });
+WeeklyRaidManager.wake = DungeonManager.wake = wakeInstances;
 
 system.runInterval(() => {
  try { WorldEventManager.scanNodes(); } catch (error) { console.warn(`[DailyEvents] node scan failed: ${error}`); }
 }, CONFIG.eventScanTicks);
 
 system.runInterval(() => {
- try { LootCrateManager.tick(); } catch (error) { console.warn(`[DailyEvents] loot crate reset failed: ${error}`); }
-}, CONFIG.lootCrateResetScanTicks);
-
-system.runInterval(() => {
- try { EntityLootCrateManager.scanAndSpawn(); } catch (error) { console.warn(`[DailyEvents] entity loot crate scan failed: ${error}`); }
+ try { EntityLootCrateManager.scanAndSpawn(onlinePlayers()); } catch (error) { console.warn(`[DailyEvents] entity loot crate scan failed: ${error}`); }
 }, CONFIG.entityCrateSpawnScanTicks);
 
 const overworldSpawnerInteractCooldown = new Map();
@@ -472,12 +591,29 @@ subscribe(world.beforeEvents?.playerInteractWithBlock, "overworldSpawnerInteract
  if (!player?.isValid || !block?.isValid) return;
  if (isPvpExcluded(player)) return;
  if (String(player.dimension?.id || "").replace("minecraft:", "") !== "overworld") return;
+ if(player.hasTag("daily_archive") && event.isFirstEvent!==false){
+  const dim=block.dimension,loc=block.location;
+  if(DungeonManager.archiveTarget(player,block)){
+   event.cancel=true;
+   system.run(()=>{try{DungeonManager.onBlockInteract({player,block:dim.getBlock(loc)});}catch{}});
+   return;
+  }
+ }
+ if(player.hasTag("daily_valley_reserve") && event.isFirstEvent!==false &&
+    ["minecraft:red_carpet","minecraft:white_concrete","minecraft:white_wool","minecraft:red_concrete","minecraft:redstone_lamp","minecraft:iron_block","minecraft:sea_lantern","minecraft:spruce_planks"].includes(block.typeId)){
+  // Some non-interactive blocks never produce an after-event with empty hands.
+  const loc=block.location,dim=block.dimension;
+  system.run(()=>{try{const target=dim.getBlock(loc);if(target)DungeonManager.onBlockInteract({player,block:target});}catch{}});
+ }
  if (block.typeId !== "minecraft:mob_spawner" && block.typeId !== "minecraft:monster_spawner") return;
  if (isPvpArea(player.dimension.id, block.location)) return;
  event.cancel = true;
  const key = `${block.location.x},${block.location.y},${block.location.z}`;
  const now = system.currentTick;
  if ((overworldSpawnerInteractCooldown.get(key) || 0) >= now) return;
+ if (overworldSpawnerInteractCooldown.size >= 64) {
+  for (const [cell, until] of overworldSpawnerInteractCooldown) if (until < now) overworldSpawnerInteractCooldown.delete(cell);
+ }
  overworldSpawnerInteractCooldown.set(key, now + 5);
  const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
  const dim = player.dimension;
@@ -485,6 +621,10 @@ subscribe(world.beforeEvents?.playerInteractWithBlock, "overworldSpawnerInteract
   try {
    const target = dim.getBlock(loc);
    if (!target || (target.typeId !== "minecraft:mob_spawner" && target.typeId !== "minecraft:monster_spawner")) return;
+   if(dungeonCrateOnly(dim.id,loc)){
+    if(player.isValid&&player.hasTag("daily_valley_reserve"))DungeonManager.convertClinicSpawner(player,target);
+    return;
+   }
    target.setPermutation(BlockPermutation.resolve("daily:loot_crate_scavenger"));
    try { dim.playSound("block.barrel.open", loc); } catch {}
    try { player.onScreenDisplay?.setActionBar("§a[废墟搜刮] 已转换为 §e野外物资箱§a，再次右键开启！"); } catch {}
@@ -511,21 +651,23 @@ function ensureMigrationPump() {
  }, 1);
 }
 
-system.runInterval(() => {
- if (!LegacyCrateBackfillManager.enabled) return;
+LegacyCrateBackfillManager.wake = activityTimer(100, () => LegacyCrateBackfillManager.enabled, () => {
  try {
-  if (LegacyCrateBackfillManager.enqueueAroundPlayers() > 0) ensureMigrationPump();
+  if (LegacyCrateBackfillManager.enqueueAroundPlayers(onlinePlayers()) > 0) ensureMigrationPump();
  } catch (error) { console.warn(`[DailyEvents] surface scan queue failed: ${error}`); }
-}, 100);
+});
 
 system.runInterval(() => {
- for (const player of world.getAllPlayers()) {
+ for (const player of onlinePlayers()) {
   if (isPvpPlayer(player)) continue;
-  try { DailyQuestManager.pollInventory(player); DailyQuestManager.pollSales(player); NpcDialogue.syncPlayer(player); } catch {}
+  try {
+   const state=DailyQuestManager.ensureState(player);
+   DailyQuestManager.sync(player,state);
+   DailyQuestManager.pollInventory(player,state);
+   DailyQuestManager.pollSales(player,state);
+   NpcDialogue.syncPlayer(player,state);
+  } catch {}
  }
-}, 100);
-
-system.runInterval(() => {
  try { world.setDynamicProperty(CONFIG.heartbeatKey, Date.now()); } catch {}
  for (const [entityId, map] of contributors) {
   if (Object.values(map).every(tick => system.currentTick - Number(tick) > 300)) contributors.delete(entityId);
@@ -533,3 +675,21 @@ system.runInterval(() => {
 }, 100);
 
 console.warn(`[DailyEvents] DailyQuestManager, DailyNewsManager, RewardManager, LootCrateManager, EntityLootCrateManager, DungeonManager and ${Object.keys(EVENT_TEMPLATES).length} event templates initialized.`);
+
+// Use the same score-qualified personal clear as the dungeon economy.
+function harborDesk(p,request){
+ if(p?.typeId!=="minecraft:player" || isPvpPlayer(p) || p.hasTag("daily_in_dungeon") ||
+    p.dimension.id!=="minecraft:overworld")return;
+ const at=p.location;
+ if(Math.hypot(at.x-2366.5,at.y-29,at.z-1239.5)>8)return;
+ if(request==="solo"&&p.hasTag("hope_harbor_intro")){
+  if(!DungeonManager.hasHarborRecord(p))return DungeonMenu.confirmStart(p,dungeonTemplate("outpost_defense",true),null);
+  request="history";
+ }
+ if(request==="history"){
+  if(!DungeonManager.hasHarborRecord(p))return p.sendMessage("§e还没有通关记录。灰港剧情需个人贡献 6，普通档案需 12。");
+  p.addTag("hope_harbor_clear");
+  p.runCommand("scriptevent hope:district cleared");
+  return;
+ }
+}

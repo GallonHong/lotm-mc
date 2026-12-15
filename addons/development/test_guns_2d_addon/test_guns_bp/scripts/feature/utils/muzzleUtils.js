@@ -1,11 +1,16 @@
 import { ordinaryMuzzleOffset } from './ordinaryMuzzle.js';
 import { MUZZLES } from '../../data/muzzles.js';
-import { resolveBlockRaycastHit } from './raycastUtils.js';
+import { bulletFilterFor, resolveBlockRaycastHit } from './raycastUtils.js';
 
 const distance = (a, b) => Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
 
 const cameraAim = new Map();
 const trioCamera = {
+ 'test_gun:guts': {hipScale:.9,adsScale:.9,hip:[3.6,16.61,7.2],ads:[0,19.61501,6.3],pitch:0,yaw:0},
+ 'test_gun:malorian_3516': { hipScale: .9, adsScale: .9, hip: [3.6,19.31,14.4], ads: [0,21.2928,13.5], pitch: 0, yaw: 0 },
+ 'test_gun:yinglong': { hipScale: .9, adsScale: .9, hip: [3.6,18.41,9], ads: [3.6,18.41,9], pitch: 0, yaw: 0 },
+ 'test_gun:overwatch': { hipScale: .9, adsScale: .9, hip: [3.6,13.91,18.9], ads: [0,14.44288,16.9], pitch: 0, yaw: 0 },
+ 'test_gun:type19_scroll': { hipScale: .9, adsScale: .9, hip: [2.1319,16.7656,14.5687], ads: [0,17.2747,14.5687], pitch: 0, yaw: 0 },
  'test_gun:kc17_creation': { hipScale: 1.09, adsScale: 0.88, hip: [3.65, 21.0, 9.3], ads: [-0.04, 23.55401, 8.8], pitch: 0, yaw: 0 },
  'test_gun:ak47_commander': { hipScale: 1.09, adsScale: 0.83, hip: [3.9, 21.4, 11.8], ads: [0, 24.62618, 10], pitch: 2, yaw: 5 },
  'test_gun:dualblade_saint': { hipScale: 1.29, adsScale: 0.91, hip: [4.0, 22.45, 10.6], ads: [0, 25.092685, 9.8], pitch: 2, yaw: 5 },
@@ -68,7 +73,13 @@ export function estimateMuzzle(player, gun) {
   const phase = player.getProperty?.('test_gun:ads_phase');
   const aim = Number.isFinite(phase) ? Math.max(0, Math.min(1, phase / 12)) : Number(!!player.isSneaking);
   const offset = ordinaryMuzzleOffset(gun?.id, aim);
-  if (offset) {
+  if (gun?.dualAuto) {
+   // ea7 wrapper at [0,18.91,13.6], mirrored grips tilted ten degrees.
+   const units = 0.9375 / 16;
+   lateral = (gun.dualSide ?? 1) * 0.85 * (9 + 2.5 * Math.sin(Math.PI / 18)) * units;
+   vertical = (18.91 - 27.41 + 0.85 * (4.5 + 2.5 * Math.cos(Math.PI / 18))) * units;
+   reach = (13.6 - 1.2 * aim + 11 * 0.85) * units;
+  } else if (offset) {
    ({ lateral, vertical, reach } = offset);
   } else {
    lateral = 6 / 16 + model[0] * 0.85 / 16;
@@ -85,26 +96,26 @@ export function estimateMuzzle(player, gun) {
 
 // Fail closed on unavailable chunks/raycast errors. Never move a muzzle through
 // a wall simply because its desired origin is on the far side of that wall.
-export function clipSegment(dimension, start, end) {
+export function clipSegment(dimension, start, end, blockFilter) {
  const length = distance(start, end);
  if (length < 1e-6) return { location: start, blocked: false };
  const direction = { x: (end.x-start.x)/length, y: (end.y-start.y)/length, z: (end.z-start.z)/length };
  try {
   const hit = dimension.getBlockFromRay(start, direction, {
-   maxDistance: length, includePassableBlocks: false, includeLiquidBlocks: false,
+   ...blockFilter, maxDistance: length, includePassableBlocks: false, includeLiquidBlocks: false,
   });
   if (!hit) return { location: end, blocked: false };
   const resolved = resolveBlockRaycastHit(hit, direction);
   if (!resolved) return { location: start, blocked: true, reason: 'unavailable' };
   const travel = Math.max(0, Math.min(length, distance(start, resolved.surface) - 0.04));
-  return { location: { x: start.x + direction.x*travel, y: start.y + direction.y*travel, z: start.z + direction.z*travel }, blocked: true, reason: 'collision', contact: resolved };
+  return { location: { x: start.x + direction.x*travel, y: start.y + direction.y*travel, z: start.z + direction.z*travel }, blocked: true, reason: 'collision', contact: resolved, blockCell: hit.block.location };
  } catch {
   return { location: start, blocked: true, reason: 'unavailable' };
  }
 }
 
 export function getMuzzle(player, gun) {
- return clipSegment(player.dimension, player.getHeadLocation(), estimateMuzzle(player, gun));
+ return clipSegment(player.dimension, player.getHeadLocation(), estimateMuzzle(player, gun), bulletFilterFor(gun,player));
 }
 
 export function getMuzzleLocation(player, gun) { return getMuzzle(player, gun).location; }

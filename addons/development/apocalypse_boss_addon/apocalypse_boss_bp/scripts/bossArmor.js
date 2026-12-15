@@ -31,6 +31,7 @@ export function assignBossSpawnArmor(entity, origin) {
    return assignMobArmor(entity, "city", 40);
   }
   const zone = resolveBossArmorZone(origin.dimensionId, origin.location);
+  if (zone === "severe") return assignMobArmor(entity, "severe", 30);
   if (zone === "outlaw") return assignMobArmor(entity, "outlaw", 20);
   if (zone === "law") return assignMobArmor(entity, "law", 10);
   // Manually summoned safe-zone bosses also receive armor: conservative 0–10.

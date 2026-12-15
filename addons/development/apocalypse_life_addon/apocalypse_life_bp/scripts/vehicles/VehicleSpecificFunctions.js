@@ -1,4 +1,4 @@
-import { participant } from "../pvp/PvpLifePolicy.js";
+import { participant, canPlayerAct } from "../pvp/PvpLifePolicy.js";
 import { system, ItemStack, world } from "@minecraft/server";
 import * as VC from "./VehicleConstants.js";
 
@@ -18,7 +18,16 @@ export class VehicleSpecificFunctions {
   const auraAmplifier = specialEntry ? specialEntry.amplifier : 0;
 
   try {
-   vehicle.runCommand(`effect @e[r=${auraRange},family=player,tag=!pvp:participant] regeneration 6 ${auraAmplifier} true`);
+   for (const ally of vehicle.dimension.getPlayers({ location: vehicle.location, maxDistance: auraRange })) {
+    try {
+     if (participant(ally) || !canPlayerAct(ally)) continue;
+     const hp = ally.getComponent("minecraft:health");
+     if (!hp || hp.currentValue <= 0) continue;
+     const amount = hp.effectiveMax * (10 + 5 * auraAmplifier) / 100;
+     if (hp.currentValue < hp.effectiveMax) hp.setCurrentValue(Math.min(hp.effectiveMax, hp.currentValue + amount));
+     ally.addEffect("regeneration", 120, { amplifier: auraAmplifier, showParticles: false });
+    } catch {}
+   }
    vehicle.playAnimation(`animation.ab_ve.ambulance.heal_aura.${specialLevel}`);
   } catch {}
 

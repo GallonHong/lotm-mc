@@ -40,7 +40,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.item_default"
+        { "controller.render.item_default": "!c.is_first_person || c.item_slot != 'off_hand' || !(c.owning_entity -> v.tg3d_two_hand_fp)" }
       ]
     }
   }

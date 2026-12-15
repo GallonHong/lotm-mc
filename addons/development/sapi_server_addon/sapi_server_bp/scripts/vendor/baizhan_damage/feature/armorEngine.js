@@ -119,11 +119,17 @@ export class ArmorEngine {
 	 * @param {Entity} entity 
 	 * @returns {number} 0.0 到 1.0 之间的抗击退系数
 	 */
+	static hasRegionalKnockbackImmunity(entity) {
+		return entity.typeId !== "minecraft:player" && entity.hasTag("apoc:regional_knockback_immune");
+	}
+
 	static getKnockbackResistance(entity) {
 		if (!entity || !isEntityValid(entity)) return 0;
 		try {
+			if (this.hasRegionalKnockbackImmunity(entity)) return 1;
 			const equ = entity.getComponent('minecraft:equippable');
-			if (!equ) return 0;
+			const cityResistance = entity.typeId !== "minecraft:player" && entity.hasTag("apoc_city_high_knockback") ? 0.8 : 0;
+			if (!equ) return cityResistance;
 
 			let total = 0;
 			const slots = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
@@ -146,7 +152,7 @@ export class ArmorEngine {
 					total += val;
 				}
 			}
-			return Math.min(1.0, Math.max(0, total));
+			return Math.min(1.0, Math.max(cityResistance, total));
 		} catch {
 			return 0;
 		}

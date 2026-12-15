@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:storm_doctor",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/alex"
+      },
+      "geometry": {
+        "default": "geometry.humanoid"
+      },
+      "animations": {
+        "base": "animation.humanoid.base_pose",
+        "walk": "animation.daily.valley.lead"
+      },
+      "scripts": {
+        "animate": [
+          "base",
+          {
+            "walk": "q.property('daily:walking')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

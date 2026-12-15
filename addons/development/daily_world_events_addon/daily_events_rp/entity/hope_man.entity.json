@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:hope_man",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/hope_man"
+      },
+      "geometry": {
+        "default": "geometry.daily.hope_man"
+      },
+      "animations": {
+        "base": "animation.humanoid.base_pose",
+        "look": "animation.humanoid.look_at_target.default"
+      },
+      "scripts": {
+        "animate": [
+          "base",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

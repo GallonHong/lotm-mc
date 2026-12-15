@@ -7,6 +7,7 @@ function read(p){try{const s=p.getDynamicProperty(KEY);return typeof s==='string
 function blockedByOtherMode(p){return p.hasTag('pvp:dead')||p.hasTag('pvp:downed')||p.hasTag('pvp:protected')||p.hasTag('pvp:admission')||p.hasTag('apoc:downed_pending')||p.hasTag('apoc:true_death')||p.hasTag('apoc:downed')||p.hasTag('apoc_downed')||p.getGameMode?.()==='spectator';}
 export function isRailStunned(p){if(p?.hasTag?.('tg:rail_stun_owner:sapi')&&p.hasTag(TAG))return true;const s=read(p);return !!s&&s.until>Date.now();}
 export function applyRailStun(target) {
+ if(target.hasTag?.('tg:dbss_possessed'))return;
  if(combatAuthority()!=='local'||target.hasTag?.('tg:rail_stun_owner:sapi')||blockedByOtherMode(target))return;
  if(target.typeId!=='minecraft:player') {
   // Bosses keep their mechanics; ordinary mobs receive brief movement/attack suppression.

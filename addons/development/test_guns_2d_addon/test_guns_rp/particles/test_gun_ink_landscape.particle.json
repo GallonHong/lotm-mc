@@ -1,0 +1,61 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:ink_landscape",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/tg_ink_peak"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 4
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 1.05
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          2.8,
+          1.05
+        ],
+        "facing_camera_mode": "rotate_y",
+        "uv": {
+          "texture_width": 128,
+          "texture_height": 48,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            128,
+            48
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          "math.clamp((1-v.particle_age/v.particle_lifetime)*2,0,1)"
+        ]
+      },
+      "minecraft:emitter_shape_disc": {
+        "radius": 5.8,
+        "plane_normal": [
+          0,
+          1,
+          0
+        ],
+        "surface_only": true,
+        "direction": "outwards"
+      }
+    }
+  }
+}

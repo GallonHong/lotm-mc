@@ -1,0 +1,359 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "apoc:pvp_bot",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "apoc:bot_red": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "apoc:bot_down": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "apoc:bot_shot": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "apoc:bot_reloading": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "apoc:bot_moving": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "apoc:bot_crouch": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "apoc:bot_aim": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "pvp_bot",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:nameable": {},
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:collision_box": {
+        "height": 1.8,
+        "width": 0.6
+      },
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:persistent": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/insured_guard_empty.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "0"
+      },
+      "minecraft:equipment": {
+        "slot_drop_chance": [
+          {
+            "slot": "slot.weapon.mainhand",
+            "drop_chance": 0
+          },
+          {
+            "slot": "slot.weapon.offhand",
+            "drop_chance": 0
+          },
+          {
+            "slot": "slot.armor.head",
+            "drop_chance": 0
+          },
+          {
+            "slot": "slot.armor.chest",
+            "drop_chance": 0
+          },
+          {
+            "slot": "slot.armor.legs",
+            "drop_chance": 0
+          },
+          {
+            "slot": "slot.armor.feet",
+            "drop_chance": 0
+          }
+        ]
+      },
+      "minecraft:equippable": {
+        "slots": [
+          {
+            "slot": 0,
+            "accepted_items": [
+              "test_gun:flamethrower",
+              "test_gun:scarh_stripper",
+              "test_gun:mp5k_relay",
+              "test_gun:python_finale",
+              "test_gun:baizhan",
+              "test_gun:liegui",
+              "test_gun:ak47",
+              "test_gun:ak74u",
+              "test_gun:shotgun",
+              "test_gun:m1897",
+              "test_gun:bizon",
+              "test_gun:glock",
+              "test_gun:scarh",
+              "test_gun:arx",
+              "test_gun:p90",
+              "test_gun:deagle",
+              "test_gun:svd",
+              "test_gun:m1014",
+              "test_gun:rpk",
+              "test_gun:qbz95",
+              "test_gun:m79",
+              "test_gun:pkm",
+              "test_gun:m1014_ward",
+              "test_gun:usas12",
+              "test_gun:rpg",
+              "test_gun:m82",
+              "test_gun:ak47_commander",
+              "test_gun:vector",
+              "test_gun:mgl",
+              "test_gun:arc_emitter",
+              "test_gun:dbss"
+            ]
+          },
+          {
+            "slot": 1,
+            "accepted_items": [
+              "test_gun:riot_shield",
+              "test_gun:flash_shield"
+            ]
+          },
+          {
+            "slot": 2,
+            "accepted_items": []
+          },
+          {
+            "slot": 3,
+            "accepted_items": [
+              "test_gun:armor_jpc_2",
+              "test_gun:armor_police_vest",
+              "test_gun:armor_assault_vest",
+              "test_gun:armor_ala_spc",
+              "test_gun:armor_mlt_hg2",
+              "test_gun:armor_killa_6b13"
+            ]
+          },
+          {
+            "slot": 4,
+            "accepted_items": []
+          },
+          {
+            "slot": 5,
+            "accepted_items": []
+          }
+        ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.9
+      },
+      "minecraft:variant": {
+        "value": 0
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_variant",
+                  "value": 0
+                },
+                {
+                  "test": "bool_property",
+                  "domain": "apoc:bot_crouch",
+                  "value": true
+                },
+                {
+                  "test": "bool_property",
+                  "domain": "apoc:bot_down",
+                  "value": false
+                }
+              ]
+            },
+            "event": "apoc:pose_crouch",
+            "target": "self"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_variant",
+                  "value": 1
+                },
+                {
+                  "test": "bool_property",
+                  "domain": "apoc:bot_crouch",
+                  "value": false
+                },
+                {
+                  "test": "bool_property",
+                  "domain": "apoc:bot_down",
+                  "value": false
+                }
+              ]
+            },
+            "event": "apoc:pose_stand",
+            "target": "self"
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "apoc:downed": {
+        "minecraft:collision_box": {
+          "height": 0.78,
+          "width": 0.65
+        },
+        "minecraft:variant": {
+          "value": 2
+        }
+      },
+      "apoc:standing": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:collision_box": {
+          "height": 1.8,
+          "width": 0.6
+        }
+      },
+      "apoc:crouched": {
+        "minecraft:variant": {
+          "value": 1
+        },
+        "minecraft:collision_box": {
+          "height": 1.5,
+          "width": 0.6
+        }
+      }
+    },
+    "events": {
+      "apoc:bot_red": {
+        "set_property": {
+          "apoc:bot_red": true
+        }
+      },
+      "apoc:bot_blue": {
+        "set_property": {
+          "apoc:bot_red": false
+        }
+      },
+      "apoc:bot_fire": {
+        "set_property": {
+          "apoc:bot_shot": "!q.property('apoc:bot_shot')",
+          "apoc:bot_reloading": false
+        }
+      },
+      "apoc:bot_reload": {
+        "set_property": {
+          "apoc:bot_reloading": true
+        }
+      },
+      "apoc:bot_ready": {
+        "set_property": {
+          "apoc:bot_reloading": false
+        }
+      },
+      "apoc:bot_down": {
+        "set_property": {
+          "apoc:bot_down": true,
+          "apoc:bot_reloading": false,
+          "apoc:bot_crouch": false,
+          "apoc:bot_aim": false,
+          "apoc:bot_moving": false
+        },
+        "remove": {
+          "component_groups": [
+            "apoc:standing",
+            "apoc:crouched"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "apoc:downed"
+          ]
+        }
+      },
+      "apoc:bot_revive": {
+        "set_property": {
+          "apoc:bot_down": false,
+          "apoc:bot_reloading": false,
+          "apoc:bot_crouch": false,
+          "apoc:bot_aim": false,
+          "apoc:bot_moving": false
+        },
+        "remove": {
+          "component_groups": [
+            "apoc:downed",
+            "apoc:crouched"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "apoc:standing"
+          ]
+        }
+      },
+      "apoc:pose_crouch": {
+        "remove": {
+          "component_groups": [
+            "apoc:downed",
+            "apoc:standing"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "apoc:crouched"
+          ]
+        }
+      },
+      "apoc:pose_stand": {
+        "remove": {
+          "component_groups": [
+            "apoc:downed",
+            "apoc:crouched"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "apoc:standing"
+          ]
+        }
+      }
+    }
+  }
+}

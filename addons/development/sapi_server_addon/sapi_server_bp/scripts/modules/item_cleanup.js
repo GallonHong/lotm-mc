@@ -10,6 +10,7 @@ const DIMENSIONS = Object.freeze(["minecraft:overworld", "minecraft:nether", "mi
 
 /** 全服掉落物定时清理。按运营要求不设置死亡掉落或稀有物品豁免。 */
 export class ItemCleanupManager {
+ static started = false;
  static runId = null;
  static nextCleanupTick = 0;
  static warned = new Set();
@@ -18,9 +19,7 @@ export class ItemCleanupManager {
   return {
    enabled: Config.itemCleanup?.enabled !== false,
    intervalMinutes: Math.max(1, Math.floor(Number(Config.itemCleanup?.intervalMinutes) || 10)),
-   warningSeconds: Array.isArray(Config.itemCleanup?.warningSeconds)
-    ? Config.itemCleanup.warningSeconds.map(Number).filter(value => value > 0)
-    : [60, 30, 10],
+   warningSeconds: [Math.max(1,...(Config.itemCleanup?.warningSeconds??[60]).filter(n=>Number.isFinite(n)&&n>0))],
   };
  }
 
@@ -54,17 +53,33 @@ export class ItemCleanupManager {
  }
 
  static start() {
-  if (this.runId !== null) return;
+  if (this.started) return;
+  this.started = true;
   this.scheduleFromNow(this.getSettings());
-  this.runId = system.runInterval(() => this.tick(), 20);
   console.warn("[ItemCleanup] Global dropped-item cleanup initialized.");
  }
 
  static scheduleFromNow(settings = this.getSettings()) {
+  if (this.runId !== null) system.clearRun(this.runId);
+  this.runId = null;
   this.warned.clear();
   this.nextCleanupTick = settings.enabled
    ? system.currentTick + settings.intervalMinutes * 60 * 20
    : 0;
+  if (this.nextCleanupTick) this.scheduleWarning(settings);
+ }
+
+ // Keep one scheduled action: the next warning or the cleanup itself.
+ static scheduleWarning(settings) {
+  const left = this.nextCleanupTick - system.currentTick;
+  let delay = Math.max(1, left);
+  for (const warning of settings.warningSeconds ?? this.defaults().warningSeconds) {
+   if (!this.warned.has(warning)) delay = Math.min(delay, Math.max(1, left - warning * 20));
+  }
+  this.runId = system.runTimeout(() => {
+   this.runId = null;
+   this.tick();
+  }, delay);
  }
 
  static remainingSeconds() {
@@ -79,15 +94,16 @@ export class ItemCleanupManager {
    this.warned.clear();
    return;
   }
-  if (!this.nextCleanupTick) this.scheduleFromNow(settings);
+  if (!this.nextCleanupTick) return this.scheduleFromNow(settings);
   const remaining = this.remainingSeconds();
   for (const warning of [...settings.warningSeconds].sort((a, b) => b - a)) {
    if (remaining <= warning && remaining > 0 && !this.warned.has(warning)) {
     this.warned.add(warning);
-    Utils.broadcast(`§e地面掉落物将在 §c${warning} §e秒后全部清理，请立即拾取。`);
+    Utils.broadcast(`§e${remaining} 秒后清理地面物资。`);
    }
   }
   if (remaining <= 0) this.cleanup("system", true);
+  else this.scheduleWarning(settings);
  }
 
  static cleanup(actor = "system", announce = true) {
@@ -110,7 +126,7 @@ export class ItemCleanupManager {
    dimensionCounts.push(`${dimensionId.replace("minecraft:", "")}=${count}`);
   }
   this.scheduleFromNow(this.getSettings());
-  if (announce) Utils.broadcast(`§a地面掉落物清理完成，共清除 §e${total} §a个掉落实体。`);
+  if (announce && actor !== "system") Utils.broadcast(`§a地面掉落物清理完成，共清除 §e${total} §a个掉落实体。`);
   AuditManager.log("item_cleanup", actor, "all_dimensions", `count=${total} ${dimensionCounts.join(" ")}`);
   return total;
  }

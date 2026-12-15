@@ -1,70 +1,45 @@
 {
- "format_version": "1.20.50",
- "minecraft:item": {
-  "description": {
-   "identifier": "test_gun:tactical_axe",
-   "menu_category": {
-    "category": "equipment",
-    "group": "itemGroup.name.axe"
-   }
-  },
-  "components": {
-   "minecraft:max_stack_size": {
-    "value": 1
-   },
-   "minecraft:hand_equipped": {
-    "value": true
-   },
-   "minecraft:icon": "test_gun_tactical_axe",
-   "minecraft:display_name": {
-    "value": "§9战术突击破障斧 [优良]§r\n§7被动: 【重劈破甲】10点近战重伤，强力重劈大幅瓦解护甲防线§r\n§8§o“既能破拆封死的防空洞铁门，也能劈开拦路巨型变异体的坚韧骨骼。”§r"
-   },
-   "minecraft:damage": {
-    "value": 10
-   },
-   "minecraft:durability": {
-    "max_durability": 850
-   },
-   "minecraft:enchantable": {
-    "value": 15,
-    "slot": "sword"
-   },
-   "minecraft:repairable": {
-    "repair_items": [
-     {
-      "items": [
-       "minecraft:iron_ingot",
-       "test_gun:part_barrel"
-      ],
-      "repair_amount": 297
-     }
-    ]
-   },
-   "minecraft:digger": {
-    "use_efficiency": true,
-    "destroy_speeds": [
-     {
-      "block": "minecraft:oak_log",
-      "speed": 8
-     },
-     {
-      "block": "minecraft:birch_log",
-      "speed": 8
-     },
-     {
-      "block": "minecraft:spruce_log",
-      "speed": 8
-     },
-     {
-      "block": "minecraft:wood",
-      "speed": 8
-     },
-     {
-      "block": "minecraft:planks",
-      "speed": 8
-     }
-    ]
-   }
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "test_gun:tactical_axe",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:icon": "test_gun_tactical_axe",
+      "minecraft:display_name": {
+        "value": "§5堡垒·战术盾斧 [史诗]§r\n§7手持格挡12点 · 举盾额外减免正面65% · 潜行使用盾击\n§f连段 16 / 18 / 20 / 26  §e重击 38 · 10秒\n§7穿甲 40% · 建筑 75"
+      },
+      "minecraft:damage": 0,
+      "minecraft:durability": {
+        "max_durability": 1800
+      },
+      "minecraft:enchantable": {
+        "value": 12,
+        "slot": "sword"
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "test_gun:part_mechanical"
+            ],
+            "repair_amount": 360
+          }
+        ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 3200,
+        "movement_modifier": 0.7
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      }
+    }
   }
- }
 }

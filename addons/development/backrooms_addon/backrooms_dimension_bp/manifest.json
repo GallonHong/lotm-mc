@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Apocalypse Backrooms Dimension",
+    "description": "Register the isolated Level 0 and Death Level void dimension at startup.",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      120
+    ],
+    "uuid": "640837ad-03ed-4007-bff2-3a46e45a7c70"
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d5eec3c9-0d9b-421f-98d2-4303821757e2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "uuid": "1e7d5ac7-0c62-4e7a-b882-2ef4852113b0"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "beta"
+    }
+  ]
+}

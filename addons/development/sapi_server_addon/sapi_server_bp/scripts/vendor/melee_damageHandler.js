@@ -290,8 +290,8 @@ export class DamageHandler {
   if (armorPoints <= 0) return allowFractional ? baseDamage : Math.max(1.0, Math.round(baseDamage * 10) / 10);
   const effectivePiercing = Math.max(0, Math.min(1.0, armorPiercing !== undefined ? armorPiercing : 0.25));
   const effectiveArmor = Math.max(0, armorPoints * (1.0 - effectivePiercing));
-  // 强化护甲曲线：分母 16 -> 12，上限 70% -> 80%；保留各武器穿甲与动能保底。
-  const reductionRatio = Math.min(0.80, effectiveArmor / (effectiveArmor + 12.0));
+  // Shared PvE/PvP curve. Only the attack's own damage floor limits mitigation.
+  const reductionRatio = effectiveArmor / (effectiveArmor + 12.0);
   const reducedDamage = baseDamage * (1.0 - reductionRatio);
   const floorDamage = baseDamage * (floorRatio !== undefined ? floorRatio : 0.20);
   const finalDamage = Math.max(floorDamage, reducedDamage);
@@ -559,7 +559,7 @@ export class DamageHandler {
   }
 
   // Resolve offense completely, then shield, then defender armor/passives.
-  // 3.1 M1014 泰坦壁垒：【重装过载 / Armor-Scale Dynamic Damage】(自身护甲越厚伤害越高)
+  // 3.1 RS1-MA「铁幕」：【重装过载 / Armor-Scale Dynamic Damage】(自身护甲越厚伤害越高)
   if (gun.id === 'test_gun:m1014_ward' || gun.isArmorScaled) {
    const shooterArmor = (shooter && shooter.isValid()) ? this.estimateArmorPoints(shooter) : 0;
    // 每点自身护甲增伤 3.0% (满护甲 20点增伤 60%，泰坦套24点增伤 72%)

@@ -1,4 +1,5 @@
-import { locked, weeklyLocked } from "../pvp/PvpLifePolicy.js";
+import { playerById } from "../runtime/online.js";
+import { deploymentState, saveLifeState, locked, weeklyLocked } from "../pvp/PvpLifePolicy.js";
 import { world, system, EquipmentSlot, EntityComponentTypes, ItemStack } from "@minecraft/server";
 import { DRONE_REGISTRY } from "./DroneConstants.js";
 import { DroneClass } from "./DroneClass.js";
@@ -114,12 +115,20 @@ export class DroneGarageManager {
  /**
   * 召唤无人机出击伴飞
   */
- static summonDrone(player, droneId) {
-  if (locked(player, true)) return false;
+ static summonDrone(player, droneId, arena=null) {
+  const deployment=arena&&deploymentState(player,arena.matchId);
+  if(arena ? !deployment : locked(player, true))return false;
   if (!player || !player.isValid) return false;
   const config = DRONE_REGISTRY[droneId];
   if (!config) return false;
 
+  if(arena){
+   if(droneId==="camel" || config.entityType==="makercamp_dr:inventory_drone" || DroneClass.getActiveDrone(player.id))return false;
+   if(DroneCargoGuard.read(player.id)){
+    player.sendMessage("§e仍有货运机尚未收回，本局无法部署。");
+    return false;
+   }
+  }
   const hangar = this.getHangarData(player);
   const droneData = hangar.drones[droneId];
 
@@ -140,15 +149,17 @@ export class DroneGarageManager {
   }
 
   // Restore the exact persistent cargo entity before any replacement is allowed.
-  if (!this.restoreCargoDrone(player, true)) return false;
+  if (!arena && !this.restoreCargoDrone(player, true)) return false;
   // A loaded cargo hold must be moved safely first; failure cannot be followed
   // by a fresh spawn, otherwise two real drones/cargo copies could coexist.
-  if (this.recallDrone(player, false) === false) return false;
+  if (!arena && this.recallDrone(player, false) === false) return false;
   const latestHangar = this.getHangarData(player);
   const latestData = latestHangar.drones[droneId];
   if (!latestData || latestData.scrapped || latestData.durability <= 0 || latestData.fuel <= 0) return false;
-  latestHangar.currentDrone = droneId;
-  if (!this.saveHangarData(player, latestHangar)) return false;
+  if(!arena){
+   latestHangar.currentDrone = droneId;
+   if (!this.saveHangarData(player, latestHangar)) return false;
+  }
 
   // 在玩家右后方伴飞位置生成实体
   const pLoc = player.location;
@@ -161,8 +172,9 @@ export class DroneGarageManager {
    z: pLoc.z - Math.cos(rad) * rearDist - Math.sin(rad) * rightDist
   };
 
+  let entity;
   try {
-   const entity = player.dimension.spawnEntity(config.entityType, spawnLoc);
+   entity = player.dimension.spawnEntity(config.entityType, spawnLoc);
    entity.nameTag = `${config.tier.color}${config.name}\n§f[幸存者: ${player.name}]`;
 
    // 写入运行时标签
@@ -177,6 +189,13 @@ export class DroneGarageManager {
    } catch {}
 
    DroneClass.registerActiveDrone(player, entity, droneId, latestData);
+   if(arena){
+    const active=DroneClass.getActiveDrone(player.id);
+    if(active?.entityId!==entity.id)throw Error("无人机注册失败");
+    active.pvpMatchId=arena.matchId;
+    arena.sync(entity);
+    saveLifeState(player,{...deployment,available:false,disabled:false,entityId:entity.id,droneId});
+   }
    if (DroneCargoGuard.isCargo(entity)) {
     try { DroneCargoGuard.save(player.id, DroneClass.getActiveDrone(player.id)); }
     catch (error) { entity.remove(); DroneClass.unregisterActiveDrone(player.id); throw error; }
@@ -185,9 +204,13 @@ export class DroneGarageManager {
    this.lastAlertedFuelDecile.set(player.id, Math.floor(latestData.fuel / 10) * 10);
 
    player.sendMessage(`§a[战术机载网络] ${config.tier.color}${config.name} §a已成功部署起飞，进入自动巡航伴飞状态！`);
-   player.runCommand("playsound makercamp_dr.drone.summon @a ~~~ 0.8 1.0");
+   try{player.runCommand("playsound makercamp_dr.drone.summon @a ~~~ 0.8 1.0");}catch{}
    return true;
   } catch (e) {
+   if(arena&&entity){
+    if(DroneClass.getActiveDrone(player.id)?.entityId===entity.id)DroneClass.unregisterActiveDrone(player.id);
+    if(entity.isValid)entity.remove();
+   }
    console.error(`[DroneGarageManager] Spawn error: ${e}`);
    player.sendMessage("§c[战术机库] 起飞部署失败，当前空域受阻。");
    return false;
@@ -428,12 +451,12 @@ export class DroneGarageManager {
    const pending = { droneId, token: `${runtime.pvpMatchId}:${runtime.entityId}`,
     durability: Math.max(0, runtime.durability - 70), fuel: runtime.fuel };
    world.setDynamicProperty(`pvp:drone_crash:${ownerId}`, JSON.stringify(pending));
-   const player = world.getAllPlayers().find(p => p.id === ownerId);
+   const player = playerById(ownerId);
    if (player?.isValid) this.recoverPvpCrash(player);
    DroneClass.unregisterActiveDrone(ownerId);
    return;
   }
-  const player = world.getAllPlayers().find(p => p.id === ownerId);
+  const player = playerById(ownerId);
   if (!player || !player.isValid) return;
 
   const hangar = this.getHangarData(player);

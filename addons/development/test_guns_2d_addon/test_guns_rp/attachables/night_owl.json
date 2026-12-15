@@ -1,0 +1,59 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "test_gun:night_owl",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ea/night_owl"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.ea_night_owl_tp"
+      },
+      "animations": {
+        "tp_pull_in": "animation.tg3d.ea_night_owl.tp_pull_in",
+        "tp_shoot": "animation.tg3d.ea_night_owl.tp_shoot",
+        "tp_hold": "animation.tg3d.ea_night_owl.tp",
+        "fallback": "animation.tg3d.ea_night_owl.tp",
+        "tp_full_draw": "animation.tg3d.ea_night_owl.tp_full_draw"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "tp_hold": "!c.is_first_person"
+          },
+          {
+            "fallback": "c.is_first_person && !(c.owning_entity -> v.tg3d_camera_supported)"
+          },
+          {
+            "tp_pull_in": "v.ea_mode == 3 && v.ea_time < 0.85"
+          },
+          {
+            "tp_shoot": "v.ea_mode == 1"
+          },
+          {
+            "tp_full_draw": "v.ea_mode == 3 && v.ea_time >= 0.85"
+          }
+        ],
+        "initialize": [
+          "v.ea_prev = -1;",
+          "v.ea_started = 0;"
+        ],
+        "pre_animation": [
+          "v.ea_packet = (c.owning_entity -> q.has_property('test_gun:visual_action')) ? (c.owning_entity -> q.property('test_gun:visual_action')) : 0;",
+          "v.ea_started = v.ea_packet != v.ea_prev ? q.life_time : v.ea_started;",
+          "v.ea_prev = v.ea_packet;",
+          "v.ea_time = math.max(0,q.life_time-v.ea_started);",
+          "v.ea_mode = math.mod(v.ea_packet,64) == 44 && v.ea_time < math.mod(math.floor(v.ea_packet/512),256)*0.05 ? math.mod(math.floor(v.ea_packet/64),8) : 0;"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.tg3d.ea_night_owl_tp": "(!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported))"
+        }
+      ]
+    }
+  }
+}

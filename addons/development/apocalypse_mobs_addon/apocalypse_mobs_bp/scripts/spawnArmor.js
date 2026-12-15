@@ -1,4 +1,5 @@
-import { CONFIG, MOB_PROFILES } from "./config.js";
+import {regions} from "./regionLevels.js";
+import { CONFIG, MOB_PROFILES, ZONE_DIFFICULTY } from "./config.js";
 import { ZoneRegistry } from "./zones.js";
 import { isPvpExcluded } from "./pvpIsolation.js";
 import { assignMobArmor, readMobArmor } from "./mobArmor.js";
@@ -27,7 +28,7 @@ export function isArmorHostile(entity) {
 /** Source metadata wins over physical zone. Dungeon/city producers assign inline;
  * the deferred observer only fills missing data and never rerolls saved armor.
  */
-export function assignSpawnArmor(entity, spawnOrigin = null) {
+export function assignSpawnArmor(entity, spawnOrigin = null, resolved = null) {
  try {
   if (!isArmorHostile(entity) || isPvpExcluded(entity)) return null;
   const existing = readMobArmor(entity);
@@ -46,9 +47,11 @@ export function assignSpawnArmor(entity, spawnOrigin = null) {
    return assignMobArmor(entity, "city", 40);
   }
   // Use the actual spawn position, not the nearby player's side of a boundary.
-  const zone = ZoneRegistry.resolve(dimensionId, location).type;
-  if (zone === "law") return assignMobArmor(entity, "law", 10);
-  if (zone === "outlaw") return assignMobArmor(entity, "outlaw", 20);
+  const zoneInfo = resolved || ZoneRegistry.resolve(dimensionId, location);
+  const zone = zoneInfo.type;
+  const range = zoneInfo.level && entity.typeId.startsWith("apoc:infected_") && !isArmorBoss(entity)
+   ? regions[zoneInfo.level].armor : ZONE_DIFFICULTY[zone]?.ballisticArmor;
+  if (range) return assignMobArmor(entity, zone, range[1], Math.random, range[0]);
   // Safe zones do not naturally spawn enemies. If an administrator deliberately
   // summons a Boss there, give it the law-zone cap without changing suppression.
   if (zone === "safe" && isArmorBoss(entity)) return assignMobArmor(entity, "boss_safe", 10);

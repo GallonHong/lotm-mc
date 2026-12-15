@@ -1,0 +1,315 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sapi.toss": {
+      "animation_length": 0.5,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.1": [
+              -126,
+              10,
+              15
+            ],
+            "0.15": [
+              -136,
+              9,
+              11
+            ],
+            "0.25": [
+              -88,
+              0,
+              0
+            ],
+            "0.35": [
+              -45,
+              -3,
+              -5
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.1": [
+              -35,
+              14,
+              -6
+            ],
+            "0.25": [
+              -14,
+              6,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sapi.pvp_frag_draw": {
+      "loop": false,
+      "animation_length": 0.15,
+      "bones": {
+        "root": {
+          "rotation": {
+            "0.0": [
+              27.5,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              0,
+              0
+            ]
+          },
+          "position": {
+            "0.0": [
+              4,
+              -8,
+              0
+            ],
+            "0.075": [
+              2,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sapi.pvp_frag_hold": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "c.is_first_person ? -1 : 0",
+            0
+          ],
+          "rotation": [
+            "c.is_first_person ? -24 : -12",
+            0,
+            5
+          ],
+          "scale": "c.is_first_person ? 1.15 : 0.95"
+        }
+      }
+    },
+    "animation.sapi.pvp_smoke_draw": {
+      "loop": false,
+      "animation_length": 0.15,
+      "bones": {
+        "root": {
+          "rotation": {
+            "0.0": [
+              27.5,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              0,
+              0
+            ]
+          },
+          "position": {
+            "0.0": [
+              4,
+              -8,
+              0
+            ],
+            "0.075": [
+              2,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sapi.pvp_smoke_hold": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "c.is_first_person ? -1 : 0",
+            0
+          ],
+          "rotation": [
+            "c.is_first_person ? -24 : -12",
+            0,
+            5
+          ],
+          "scale": "c.is_first_person ? 1.15 : 0.95"
+        }
+      }
+    },
+    "animation.sapi.pvp_flash_draw": {
+      "loop": false,
+      "animation_length": 0.15,
+      "bones": {
+        "root": {
+          "rotation": {
+            "0.0": [
+              27.5,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              0,
+              0
+            ]
+          },
+          "position": {
+            "0.0": [
+              4,
+              -8,
+              0
+            ],
+            "0.075": [
+              2,
+              0,
+              0
+            ],
+            "0.15": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sapi.pvp_flash_hold": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "c.is_first_person ? -1 : 0",
+            0
+          ],
+          "rotation": [
+            "c.is_first_person ? -24 : -12",
+            0,
+            5
+          ],
+          "scale": "c.is_first_person ? 1.15 : 0.95"
+        }
+      }
+    },
+    "animation.sapi.bot_toss": {
+      "animation_length": 0.5,
+      "bones": {
+        "rightarm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.1": [
+              -52,
+              22,
+              10
+            ],
+            "0.15": [
+              -65,
+              25,
+              14
+            ],
+            "0.25": [
+              -18,
+              28,
+              0
+            ],
+            "0.35": [
+              20,
+              14,
+              -5
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "leftarm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.1": [
+              30,
+              -12,
+              -9
+            ],
+            "0.25": [
+              43,
+              -15,
+              -13
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sapi.toss_cancel": {
+      "animation_length": 0.05,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

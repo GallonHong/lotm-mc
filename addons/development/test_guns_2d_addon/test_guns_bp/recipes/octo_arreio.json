@@ -1,34 +1,35 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "octo:recipe_arreio"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "PBP",
-      "CEC",
-      "NPN"
-    ],
-    "key": {
-      "B": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_octo_arreio"
       },
-      "P": {
-        "item": "test_gun:part_ceramic_plate"
-      },
-      "C": {
+      {
         "item": "test_gun:part_mech_chip"
       },
-      "E": {
+      {
         "item": "test_gun:part_exo_core"
       },
-      "N": {
-        "item": "minecraft:netherite_ingot"
+      {
+        "item": "test_gun:part_nano"
+      },
+      {
+        "item": "test_gun:part_quantum"
+      },
+      {
+        "item": "test_gun:part_titan_core"
+      },
+      {
+        "item": "test_gun:part_mutation"
       }
-    },
+    ],
     "result": {
       "item": "octo:arreio",
       "count": 1

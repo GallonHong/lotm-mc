@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:valley_passenger",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/valley_luyuan"
+      },
+      "geometry": {
+        "default": "geometry.daily.valley_survivor"
+      },
+      "animations": {
+        "base": "animation.humanoid.base_pose",
+        "look": "animation.humanoid.look_at_target.default",
+        "wounded": "animation.daily.valley.wounded"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "base": "!q.property('daily:injured')"
+          },
+          {
+            "look": "!q.property('daily:injured')"
+          },
+          {
+            "wounded": "q.property('daily:injured')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

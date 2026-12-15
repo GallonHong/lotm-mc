@@ -1,0 +1,685 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.scroll.ink_motion": {
+      "loop": true,
+      "bones": {
+        "pa_bone14": {
+          "rotation": [
+            "2.5 * math.sin(q.life_time * 90 + 0)",
+            "2.2 * math.sin(q.life_time * 45 + 0)",
+            "0.9 * math.sin(q.life_time * 90 + 90)"
+          ],
+          "position": [
+            0,
+            ".16 * math.sin(q.life_time * 90 + 0)",
+            0
+          ]
+        },
+        "pa_bone19": {
+          "rotation": [
+            "3 * math.sin(q.life_time * 135 + 570)",
+            "3 * math.sin(q.life_time * 90 + 228)",
+            "3 * math.sin(q.life_time * 180 + 171)"
+          ]
+        },
+        "pa_bone20": {
+          "rotation": [
+            "3 * math.sin(q.life_time * 135 + 600)",
+            "-3 * math.sin(q.life_time * 90 + 240)",
+            "3 * math.sin(q.life_time * 180 + 180)"
+          ]
+        },
+        "pa_bone15": {
+          "rotation": [
+            "6 * math.sin(q.life_time * 135 + 450)",
+            "3 * math.sin(q.life_time * 90 + 180)",
+            "3 * math.sin(q.life_time * 180 + 135)"
+          ]
+        },
+        "pa_bone16": {
+          "rotation": [
+            "6 * math.sin(q.life_time * 135 + 480)",
+            "-3 * math.sin(q.life_time * 90 + 192)",
+            "3 * math.sin(q.life_time * 180 + 144)"
+          ]
+        },
+        "pa_bone6": {
+          "rotation": [
+            "1.7 * math.sin(q.life_time * 90 + 30)",
+            "-2 * math.sin(q.life_time * 90 + 90)",
+            "-2.6 * math.sin(q.life_time * 90 + 0)"
+          ]
+        },
+        "pa_bone21": {
+          "rotation": [
+            "1.7 * math.sin(q.life_time * 90 + 30)",
+            "2 * math.sin(q.life_time * 90 + 90)",
+            "2.6 * math.sin(q.life_time * 90 + 0)"
+          ]
+        },
+        "ink_tail0": {
+          "rotation": [
+            "-20 + 5 * math.sin(q.life_time * 90 + 360)",
+            "2.7 * math.sin(q.life_time * 90 + 400)",
+            "4.5 * math.sin(q.life_time * 90 + 0)"
+          ]
+        },
+        "ink_tail1": {
+          "rotation": [
+            "-9 + 5.6 * math.sin(q.life_time * 90 + 306)",
+            "2.7 * math.sin(q.life_time * 90 + 364)",
+            "4.5 * math.sin(q.life_time * 90 + 20)"
+          ]
+        },
+        "ink_tail2": {
+          "rotation": [
+            "1 + 6.2 * math.sin(q.life_time * 90 + 252)",
+            "2.7 * math.sin(q.life_time * 90 + 328)",
+            "4.5 * math.sin(q.life_time * 90 + 40)"
+          ]
+        },
+        "ink_tail3": {
+          "rotation": [
+            "11 + 6.8 * math.sin(q.life_time * 90 + 198)",
+            "2.7 * math.sin(q.life_time * 90 + 292)",
+            "4.5 * math.sin(q.life_time * 90 + 60)"
+          ]
+        },
+        "ink_tail4": {
+          "rotation": [
+            "15 + 7.4 * math.sin(q.life_time * 90 + 144)",
+            "2.7 * math.sin(q.life_time * 90 + 256)",
+            "4.5 * math.sin(q.life_time * 90 + 80)"
+          ]
+        },
+        "ink_tail5": {
+          "rotation": [
+            "10 + 8 * math.sin(q.life_time * 90 + 90)",
+            "2.7 * math.sin(q.life_time * 90 + 220)",
+            "4.5 * math.sin(q.life_time * 90 + 100)"
+          ]
+        },
+        "ink_tail6": {
+          "rotation": [
+            "6 + 8.6 * math.sin(q.life_time * 90 + 36)",
+            "2.7 * math.sin(q.life_time * 90 + 184)",
+            "4.5 * math.sin(q.life_time * 90 + 120)"
+          ]
+        },
+        "ink_nearmane0": {
+          "rotation": [
+            "-15 + 5 * math.sin(q.life_time * 135 + 328)",
+            "-2.7 * math.sin(q.life_time * 135 + 368)",
+            "4.5 * math.sin(q.life_time * 90 + -32)"
+          ]
+        },
+        "ink_nearmane1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 135 + 274)",
+            "-2.7 * math.sin(q.life_time * 135 + 332)",
+            "4.5 * math.sin(q.life_time * 90 + -12)"
+          ]
+        },
+        "ink_nearmane2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 135 + 220)",
+            "-2.7 * math.sin(q.life_time * 135 + 296)",
+            "4.5 * math.sin(q.life_time * 90 + 8)"
+          ]
+        },
+        "ink_nearmane3": {
+          "rotation": [
+            "-6 + 6.8 * math.sin(q.life_time * 135 + 166)",
+            "-2.7 * math.sin(q.life_time * 135 + 260)",
+            "4.5 * math.sin(q.life_time * 90 + 28)"
+          ]
+        },
+        "ink_nearmane4": {
+          "rotation": [
+            "12 + 7.4 * math.sin(q.life_time * 135 + 112)",
+            "-2.7 * math.sin(q.life_time * 135 + 224)",
+            "4.5 * math.sin(q.life_time * 90 + 48)"
+          ]
+        },
+        "ink_nearmist0": {
+          "rotation": [
+            "-29 + 5 * math.sin(q.life_time * 90 + 397)",
+            "-2.7 * math.sin(q.life_time * 90 + 437)",
+            "4.5 * math.sin(q.life_time * 90 + 37)"
+          ]
+        },
+        "ink_nearmist1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 90 + 343)",
+            "-2.7 * math.sin(q.life_time * 90 + 401)",
+            "4.5 * math.sin(q.life_time * 90 + 57)"
+          ]
+        },
+        "ink_nearmist2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 90 + 289)",
+            "-2.7 * math.sin(q.life_time * 90 + 365)",
+            "4.5 * math.sin(q.life_time * 90 + 77)"
+          ]
+        },
+        "ink_nearmist3": {
+          "rotation": [
+            "9 + 6.8 * math.sin(q.life_time * 90 + 235)",
+            "-2.7 * math.sin(q.life_time * 90 + 329)",
+            "4.5 * math.sin(q.life_time * 90 + 97)"
+          ]
+        },
+        "ink_nearmist4": {
+          "rotation": [
+            "-9 + 7.4 * math.sin(q.life_time * 90 + 181)",
+            "-2.7 * math.sin(q.life_time * 90 + 293)",
+            "4.5 * math.sin(q.life_time * 90 + 117)"
+          ]
+        },
+        "ink_heart_near": {
+          "scale": "1 + .075 * math.sin(q.life_time * 180 + 0) + .025 * math.sin(q.life_time * 360 + 0)"
+        },
+        "ink_farmane0": {
+          "rotation": [
+            "-15 + 5 * math.sin(q.life_time * 135 + 392)",
+            "2.7 * math.sin(q.life_time * 135 + 432)",
+            "4.5 * math.sin(q.life_time * 90 + 32)"
+          ]
+        },
+        "ink_farmane1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 135 + 338)",
+            "2.7 * math.sin(q.life_time * 135 + 396)",
+            "4.5 * math.sin(q.life_time * 90 + 52)"
+          ]
+        },
+        "ink_farmane2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 135 + 284)",
+            "2.7 * math.sin(q.life_time * 135 + 360)",
+            "4.5 * math.sin(q.life_time * 90 + 72)"
+          ]
+        },
+        "ink_farmane3": {
+          "rotation": [
+            "-6 + 6.8 * math.sin(q.life_time * 135 + 230)",
+            "2.7 * math.sin(q.life_time * 135 + 324)",
+            "4.5 * math.sin(q.life_time * 90 + 92)"
+          ]
+        },
+        "ink_farmane4": {
+          "rotation": [
+            "12 + 7.4 * math.sin(q.life_time * 135 + 176)",
+            "2.7 * math.sin(q.life_time * 135 + 288)",
+            "4.5 * math.sin(q.life_time * 90 + 112)"
+          ]
+        },
+        "ink_farmist0": {
+          "rotation": [
+            "-29 + 5 * math.sin(q.life_time * 90 + 463)",
+            "2.7 * math.sin(q.life_time * 90 + 503)",
+            "4.5 * math.sin(q.life_time * 90 + 103)"
+          ]
+        },
+        "ink_farmist1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 90 + 409)",
+            "2.7 * math.sin(q.life_time * 90 + 467)",
+            "4.5 * math.sin(q.life_time * 90 + 123)"
+          ]
+        },
+        "ink_farmist2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 90 + 355)",
+            "2.7 * math.sin(q.life_time * 90 + 431)",
+            "4.5 * math.sin(q.life_time * 90 + 143)"
+          ]
+        },
+        "ink_farmist3": {
+          "rotation": [
+            "9 + 6.8 * math.sin(q.life_time * 90 + 301)",
+            "2.7 * math.sin(q.life_time * 90 + 395)",
+            "4.5 * math.sin(q.life_time * 90 + 163)"
+          ]
+        },
+        "ink_farmist4": {
+          "rotation": [
+            "-9 + 7.4 * math.sin(q.life_time * 90 + 247)",
+            "2.7 * math.sin(q.life_time * 90 + 359)",
+            "4.5 * math.sin(q.life_time * 90 + 183)"
+          ]
+        },
+        "ink_heart_far": {
+          "scale": "1 + .075 * math.sin(q.life_time * 180 + 0) + .025 * math.sin(q.life_time * 360 + 0)"
+        },
+        "ink_air": {
+          "scale": "v.trio_action == 5 ? 1 : 0"
+        },
+        "ink_petal0": {
+          "position": [
+            "-1 * .56 * math.sin(180 * math.mod(q.life_time / 4 + 0,1))",
+            "1.45 * math.sin(180 * math.mod(q.life_time / 4 + 0,1)) - .85 * math.mod(q.life_time / 4 + 0,1)",
+            "2.4 * math.mod(q.life_time / 4 + 0,1)"
+          ],
+          "rotation": [
+            "260 * math.mod(q.life_time / 4 + 0,1)",
+            "200 * math.mod(q.life_time / 4 + 0,1)",
+            "-1 * 340 * math.mod(q.life_time / 4 + 0,1)"
+          ],
+          "scale": "math.max(0,math.min(1,2.8 * math.sin(180 * math.mod(q.life_time / 4 + 0,1))))"
+        },
+        "ink_petal1": {
+          "position": [
+            "1 * .56 * math.sin(180 * math.mod(q.life_time / 4 + 0.3333,1))",
+            "1.45 * math.sin(180 * math.mod(q.life_time / 4 + 0.3333,1)) - .85 * math.mod(q.life_time / 4 + 0.3333,1)",
+            "2.4 * math.mod(q.life_time / 4 + 0.3333,1)"
+          ],
+          "rotation": [
+            "260 * math.mod(q.life_time / 4 + 0.3333,1)",
+            "200 * math.mod(q.life_time / 4 + 0.3333,1)",
+            "1 * 340 * math.mod(q.life_time / 4 + 0.3333,1)"
+          ],
+          "scale": "math.max(0,math.min(1,2.8 * math.sin(180 * math.mod(q.life_time / 4 + 0.3333,1))))"
+        },
+        "ink_petal2": {
+          "position": [
+            "-1 * .56 * math.sin(180 * math.mod(q.life_time / 4 + 0.6667,1))",
+            "1.45 * math.sin(180 * math.mod(q.life_time / 4 + 0.6667,1)) - .85 * math.mod(q.life_time / 4 + 0.6667,1)",
+            "2.4 * math.mod(q.life_time / 4 + 0.6667,1)"
+          ],
+          "rotation": [
+            "260 * math.mod(q.life_time / 4 + 0.6667,1)",
+            "200 * math.mod(q.life_time / 4 + 0.6667,1)",
+            "-1 * 340 * math.mod(q.life_time / 4 + 0.6667,1)"
+          ],
+          "scale": "math.max(0,math.min(1,2.8 * math.sin(180 * math.mod(q.life_time / 4 + 0.6667,1))))"
+        },
+        "ink_bird0": {
+          "position": [
+            "-.46 * math.mod(q.life_time / 5 + 0,1)",
+            ".92 * math.mod(q.life_time / 5 + 0,1)",
+            "3.5 * math.mod(q.life_time / 5 + 0,1)"
+          ],
+          "scale": "math.max(0,math.sin(360 * math.mod(q.life_time / 5 + 0,1)))"
+        },
+        "ink_bird0b": {
+          "rotation": [
+            0,
+            0,
+            "-1 * (6 + 24 * math.sin(q.life_time * 600 + 0))"
+          ]
+        },
+        "ink_bird0a": {
+          "rotation": [
+            0,
+            0,
+            "1 * (6 + 24 * math.sin(q.life_time * 600 + 0))"
+          ]
+        },
+        "ink_bird1": {
+          "position": [
+            "-.46 * math.mod(q.life_time / 5 + 0.095,1)",
+            ".92 * math.mod(q.life_time / 5 + 0.095,1)",
+            "3.5 * math.mod(q.life_time / 5 + 0.095,1)"
+          ],
+          "scale": "math.max(0,math.sin(360 * math.mod(q.life_time / 5 + 0.095,1)))"
+        },
+        "ink_bird1b": {
+          "rotation": [
+            0,
+            0,
+            "-1 * (6 + 24 * math.sin(q.life_time * 600 + 100))"
+          ]
+        },
+        "ink_bird1a": {
+          "rotation": [
+            0,
+            0,
+            "1 * (6 + 24 * math.sin(q.life_time * 600 + 100))"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.scroll.ink_motion_tp": {
+      "loop": true,
+      "bones": {
+        "pa_bone14": {
+          "rotation": [
+            "2.5 * math.sin(q.life_time * 90 + 0)",
+            "2.2 * math.sin(q.life_time * 45 + 0)",
+            "0.9 * math.sin(q.life_time * 90 + 90)"
+          ],
+          "position": [
+            0,
+            ".16 * math.sin(q.life_time * 90 + 0)",
+            0
+          ]
+        },
+        "pa_bone19": {
+          "rotation": [
+            "3 * math.sin(q.life_time * 135 + 570)",
+            "3 * math.sin(q.life_time * 90 + 228)",
+            "3 * math.sin(q.life_time * 180 + 171)"
+          ]
+        },
+        "pa_bone20": {
+          "rotation": [
+            "3 * math.sin(q.life_time * 135 + 600)",
+            "-3 * math.sin(q.life_time * 90 + 240)",
+            "3 * math.sin(q.life_time * 180 + 180)"
+          ]
+        },
+        "pa_bone15": {
+          "rotation": [
+            "6 * math.sin(q.life_time * 135 + 450)",
+            "3 * math.sin(q.life_time * 90 + 180)",
+            "3 * math.sin(q.life_time * 180 + 135)"
+          ]
+        },
+        "pa_bone16": {
+          "rotation": [
+            "6 * math.sin(q.life_time * 135 + 480)",
+            "-3 * math.sin(q.life_time * 90 + 192)",
+            "3 * math.sin(q.life_time * 180 + 144)"
+          ]
+        },
+        "pa_bone6": {
+          "rotation": [
+            "1.7 * math.sin(q.life_time * 90 + 30)",
+            "-2 * math.sin(q.life_time * 90 + 90)",
+            "-2.6 * math.sin(q.life_time * 90 + 0)"
+          ]
+        },
+        "pa_bone21": {
+          "rotation": [
+            "1.7 * math.sin(q.life_time * 90 + 30)",
+            "2 * math.sin(q.life_time * 90 + 90)",
+            "2.6 * math.sin(q.life_time * 90 + 0)"
+          ]
+        },
+        "ink_tail0": {
+          "rotation": [
+            "-20 + 5 * math.sin(q.life_time * 90 + 360)",
+            "2.7 * math.sin(q.life_time * 90 + 400)",
+            "4.5 * math.sin(q.life_time * 90 + 0)"
+          ]
+        },
+        "ink_tail1": {
+          "rotation": [
+            "-9 + 5.6 * math.sin(q.life_time * 90 + 306)",
+            "2.7 * math.sin(q.life_time * 90 + 364)",
+            "4.5 * math.sin(q.life_time * 90 + 20)"
+          ]
+        },
+        "ink_tail2": {
+          "rotation": [
+            "1 + 6.2 * math.sin(q.life_time * 90 + 252)",
+            "2.7 * math.sin(q.life_time * 90 + 328)",
+            "4.5 * math.sin(q.life_time * 90 + 40)"
+          ]
+        },
+        "ink_tail3": {
+          "rotation": [
+            "11 + 6.8 * math.sin(q.life_time * 90 + 198)",
+            "2.7 * math.sin(q.life_time * 90 + 292)",
+            "4.5 * math.sin(q.life_time * 90 + 60)"
+          ]
+        },
+        "ink_tail4": {
+          "rotation": [
+            "15 + 7.4 * math.sin(q.life_time * 90 + 144)",
+            "2.7 * math.sin(q.life_time * 90 + 256)",
+            "4.5 * math.sin(q.life_time * 90 + 80)"
+          ]
+        },
+        "ink_tail5": {
+          "rotation": [
+            "10 + 8 * math.sin(q.life_time * 90 + 90)",
+            "2.7 * math.sin(q.life_time * 90 + 220)",
+            "4.5 * math.sin(q.life_time * 90 + 100)"
+          ]
+        },
+        "ink_tail6": {
+          "rotation": [
+            "6 + 8.6 * math.sin(q.life_time * 90 + 36)",
+            "2.7 * math.sin(q.life_time * 90 + 184)",
+            "4.5 * math.sin(q.life_time * 90 + 120)"
+          ]
+        },
+        "ink_nearmane0": {
+          "rotation": [
+            "-15 + 5 * math.sin(q.life_time * 135 + 328)",
+            "-2.7 * math.sin(q.life_time * 135 + 368)",
+            "4.5 * math.sin(q.life_time * 90 + -32)"
+          ]
+        },
+        "ink_nearmane1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 135 + 274)",
+            "-2.7 * math.sin(q.life_time * 135 + 332)",
+            "4.5 * math.sin(q.life_time * 90 + -12)"
+          ]
+        },
+        "ink_nearmane2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 135 + 220)",
+            "-2.7 * math.sin(q.life_time * 135 + 296)",
+            "4.5 * math.sin(q.life_time * 90 + 8)"
+          ]
+        },
+        "ink_nearmane3": {
+          "rotation": [
+            "-6 + 6.8 * math.sin(q.life_time * 135 + 166)",
+            "-2.7 * math.sin(q.life_time * 135 + 260)",
+            "4.5 * math.sin(q.life_time * 90 + 28)"
+          ]
+        },
+        "ink_nearmane4": {
+          "rotation": [
+            "12 + 7.4 * math.sin(q.life_time * 135 + 112)",
+            "-2.7 * math.sin(q.life_time * 135 + 224)",
+            "4.5 * math.sin(q.life_time * 90 + 48)"
+          ]
+        },
+        "ink_nearmist0": {
+          "rotation": [
+            "-29 + 5 * math.sin(q.life_time * 90 + 397)",
+            "-2.7 * math.sin(q.life_time * 90 + 437)",
+            "4.5 * math.sin(q.life_time * 90 + 37)"
+          ]
+        },
+        "ink_nearmist1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 90 + 343)",
+            "-2.7 * math.sin(q.life_time * 90 + 401)",
+            "4.5 * math.sin(q.life_time * 90 + 57)"
+          ]
+        },
+        "ink_nearmist2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 90 + 289)",
+            "-2.7 * math.sin(q.life_time * 90 + 365)",
+            "4.5 * math.sin(q.life_time * 90 + 77)"
+          ]
+        },
+        "ink_nearmist3": {
+          "rotation": [
+            "9 + 6.8 * math.sin(q.life_time * 90 + 235)",
+            "-2.7 * math.sin(q.life_time * 90 + 329)",
+            "4.5 * math.sin(q.life_time * 90 + 97)"
+          ]
+        },
+        "ink_nearmist4": {
+          "rotation": [
+            "-9 + 7.4 * math.sin(q.life_time * 90 + 181)",
+            "-2.7 * math.sin(q.life_time * 90 + 293)",
+            "4.5 * math.sin(q.life_time * 90 + 117)"
+          ]
+        },
+        "ink_heart_near": {
+          "scale": "1 + .075 * math.sin(q.life_time * 180 + 0) + .025 * math.sin(q.life_time * 360 + 0)"
+        },
+        "ink_farmane0": {
+          "rotation": [
+            "-15 + 5 * math.sin(q.life_time * 135 + 392)",
+            "2.7 * math.sin(q.life_time * 135 + 432)",
+            "4.5 * math.sin(q.life_time * 90 + 32)"
+          ]
+        },
+        "ink_farmane1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 135 + 338)",
+            "2.7 * math.sin(q.life_time * 135 + 396)",
+            "4.5 * math.sin(q.life_time * 90 + 52)"
+          ]
+        },
+        "ink_farmane2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 135 + 284)",
+            "2.7 * math.sin(q.life_time * 135 + 360)",
+            "4.5 * math.sin(q.life_time * 90 + 72)"
+          ]
+        },
+        "ink_farmane3": {
+          "rotation": [
+            "-6 + 6.8 * math.sin(q.life_time * 135 + 230)",
+            "2.7 * math.sin(q.life_time * 135 + 324)",
+            "4.5 * math.sin(q.life_time * 90 + 92)"
+          ]
+        },
+        "ink_farmane4": {
+          "rotation": [
+            "12 + 7.4 * math.sin(q.life_time * 135 + 176)",
+            "2.7 * math.sin(q.life_time * 135 + 288)",
+            "4.5 * math.sin(q.life_time * 90 + 112)"
+          ]
+        },
+        "ink_farmist0": {
+          "rotation": [
+            "-29 + 5 * math.sin(q.life_time * 90 + 463)",
+            "2.7 * math.sin(q.life_time * 90 + 503)",
+            "4.5 * math.sin(q.life_time * 90 + 103)"
+          ]
+        },
+        "ink_farmist1": {
+          "rotation": [
+            "4 + 5.6 * math.sin(q.life_time * 90 + 409)",
+            "2.7 * math.sin(q.life_time * 90 + 467)",
+            "4.5 * math.sin(q.life_time * 90 + 123)"
+          ]
+        },
+        "ink_farmist2": {
+          "rotation": [
+            "8 + 6.2 * math.sin(q.life_time * 90 + 355)",
+            "2.7 * math.sin(q.life_time * 90 + 431)",
+            "4.5 * math.sin(q.life_time * 90 + 143)"
+          ]
+        },
+        "ink_farmist3": {
+          "rotation": [
+            "9 + 6.8 * math.sin(q.life_time * 90 + 301)",
+            "2.7 * math.sin(q.life_time * 90 + 395)",
+            "4.5 * math.sin(q.life_time * 90 + 163)"
+          ]
+        },
+        "ink_farmist4": {
+          "rotation": [
+            "-9 + 7.4 * math.sin(q.life_time * 90 + 247)",
+            "2.7 * math.sin(q.life_time * 90 + 359)",
+            "4.5 * math.sin(q.life_time * 90 + 183)"
+          ]
+        },
+        "ink_heart_far": {
+          "scale": "1 + .075 * math.sin(q.life_time * 180 + 0) + .025 * math.sin(q.life_time * 360 + 0)"
+        },
+        "ink_air": {
+          "scale": 1
+        },
+        "ink_petal0": {
+          "position": [
+            "-1 * .56 * math.sin(180 * math.mod(q.life_time / 4 + 0,1))",
+            "1.45 * math.sin(180 * math.mod(q.life_time / 4 + 0,1)) - .85 * math.mod(q.life_time / 4 + 0,1)",
+            "2.4 * math.mod(q.life_time / 4 + 0,1)"
+          ],
+          "rotation": [
+            "260 * math.mod(q.life_time / 4 + 0,1)",
+            "200 * math.mod(q.life_time / 4 + 0,1)",
+            "-1 * 340 * math.mod(q.life_time / 4 + 0,1)"
+          ],
+          "scale": "math.max(0,math.min(1,2.8 * math.sin(180 * math.mod(q.life_time / 4 + 0,1))))"
+        },
+        "ink_petal1": {
+          "position": [
+            "1 * .56 * math.sin(180 * math.mod(q.life_time / 4 + 0.3333,1))",
+            "1.45 * math.sin(180 * math.mod(q.life_time / 4 + 0.3333,1)) - .85 * math.mod(q.life_time / 4 + 0.3333,1)",
+            "2.4 * math.mod(q.life_time / 4 + 0.3333,1)"
+          ],
+          "rotation": [
+            "260 * math.mod(q.life_time / 4 + 0.3333,1)",
+            "200 * math.mod(q.life_time / 4 + 0.3333,1)",
+            "1 * 340 * math.mod(q.life_time / 4 + 0.3333,1)"
+          ],
+          "scale": "math.max(0,math.min(1,2.8 * math.sin(180 * math.mod(q.life_time / 4 + 0.3333,1))))"
+        },
+        "ink_petal2": {
+          "position": [
+            "-1 * .56 * math.sin(180 * math.mod(q.life_time / 4 + 0.6667,1))",
+            "1.45 * math.sin(180 * math.mod(q.life_time / 4 + 0.6667,1)) - .85 * math.mod(q.life_time / 4 + 0.6667,1)",
+            "2.4 * math.mod(q.life_time / 4 + 0.6667,1)"
+          ],
+          "rotation": [
+            "260 * math.mod(q.life_time / 4 + 0.6667,1)",
+            "200 * math.mod(q.life_time / 4 + 0.6667,1)",
+            "-1 * 340 * math.mod(q.life_time / 4 + 0.6667,1)"
+          ],
+          "scale": "math.max(0,math.min(1,2.8 * math.sin(180 * math.mod(q.life_time / 4 + 0.6667,1))))"
+        },
+        "ink_bird0": {
+          "position": [
+            "-.46 * math.mod(q.life_time / 5 + 0,1)",
+            ".92 * math.mod(q.life_time / 5 + 0,1)",
+            "3.5 * math.mod(q.life_time / 5 + 0,1)"
+          ],
+          "scale": "math.max(0,math.sin(360 * math.mod(q.life_time / 5 + 0,1)))"
+        },
+        "ink_bird0b": {
+          "rotation": [
+            0,
+            0,
+            "-1 * (6 + 24 * math.sin(q.life_time * 600 + 0))"
+          ]
+        },
+        "ink_bird0a": {
+          "rotation": [
+            0,
+            0,
+            "1 * (6 + 24 * math.sin(q.life_time * 600 + 0))"
+          ]
+        },
+        "ink_bird1": {
+          "position": [
+            "-.46 * math.mod(q.life_time / 5 + 0.095,1)",
+            ".92 * math.mod(q.life_time / 5 + 0.095,1)",
+            "3.5 * math.mod(q.life_time / 5 + 0.095,1)"
+          ],
+          "scale": "math.max(0,math.sin(360 * math.mod(q.life_time / 5 + 0.095,1)))"
+        },
+        "ink_bird1b": {
+          "rotation": [
+            0,
+            0,
+            "-1 * (6 + 24 * math.sin(q.life_time * 600 + 100))"
+          ]
+        },
+        "ink_bird1a": {
+          "rotation": [
+            0,
+            0,
+            "1 * (6 + 24 * math.sin(q.life_time * 600 + 100))"
+          ]
+        }
+      }
+    }
+  }
+}

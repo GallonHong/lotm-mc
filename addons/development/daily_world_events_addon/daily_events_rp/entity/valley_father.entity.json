@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:valley_father",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/valley_father"
+      },
+      "geometry": {
+        "default": "geometry.daily.valley_survivor"
+      },
+      "animations": {
+        "base": "animation.humanoid.base_pose",
+        "look": "animation.humanoid.look_at_target.default",
+        "wounded": "animation.daily.valley.wounded",
+        "guard": "animation.daily.valley.father_guard"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "base": "!q.property('daily:injured')"
+          },
+          {
+            "look": "!q.property('daily:injured')"
+          },
+          {
+            "wounded": "q.property('daily:injured')"
+          },
+          {
+            "guard": "!q.property('daily:injured') && q.is_item_name_any('slot.weapon.mainhand',0,'test_gun:glock')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true
+    }
+  }
+}

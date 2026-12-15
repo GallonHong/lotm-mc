@@ -1,0 +1,34 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sapi:front_barricade",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.sapi.front_barricade",
+      "minecraft:material_instances": {
+        "cut": {
+          "texture": "front_cut",
+          "render_method": "opaque"
+        },
+        "log": {
+          "texture": "front_log",
+          "render_method": "opaque"
+        },
+        "*": {
+          "texture": "front_log",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_dampening": 15,
+      "minecraft:loot": "loot_tables/empty.json"
+    }
+  }
+}

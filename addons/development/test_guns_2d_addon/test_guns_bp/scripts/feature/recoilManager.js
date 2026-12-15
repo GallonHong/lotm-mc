@@ -15,12 +15,16 @@ export class RecoilManager {
     mobPants = Boolean(legs?.typeId.includes('armor_mob_pants'));
    } catch {}
   }
-  return spreadProfile(gun.recoil, state.count, {
+  const profile=spreadProfile(gun.recoil, state.count, {
    sniperADS: gun.type === 'sniper' && player.isSneaking,
    sneaking: player.isSneaking, sprinting: player.isSprinting,
    sprintFire: Boolean(gun?.sprintFire),
    falling: player.isFalling, climbing: player.isClimbing, mobPants
   });
+  if(player.hasTag?.('pvp:rappel')&&player.hasTag('pvp:active')){
+   profile.pitchDegrees*=1.25;profile.yawDegrees*=1.25;profile.pelletDegrees*=1.25;
+  }
+  return profile;
  }
 
  static getShotDirection(player, gun, viewDirection, profile, pellet = false, random = Math.random) {

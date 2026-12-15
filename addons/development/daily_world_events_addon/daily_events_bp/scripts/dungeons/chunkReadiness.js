@@ -10,18 +10,23 @@ export function arenaColumns(origin, maxX = 130, maxZ = 130) {
 }
 
 export function waitForArena(dimension, columns, schedule, onReady, onError, isCurrent = () => true) {
- let elapsed = 0, stable = 0;
- const poll = () => {
-  if (!isCurrent()) return;
-  let ready = 0;
-  for (const point of columns) {
-   try { if (dimension.getBlock(point)) ready++; } catch {}
+ // The maps are already baked. Retry only missing columns, then confirm
+ // the full set on the next tick before checking the landing and restoring props.
+ let elapsed=0, pending=columns, confirming=false;
+ const poll=()=>{
+  if(!isCurrent())return;
+  const missing=[];
+  for(const point of pending){
+   try{if(dimension.getBlock(point))continue;}catch{}
+   missing.push(point);
   }
-  stable = ready === columns.length ? stable + 1 : 0;
-  if (stable >= 2) return onReady();
-  if (elapsed >= 1200) return onError(new Error(`副本区块加载超时（${ready}/${columns.length}），未开始生成；请检查常加载区名额。`));
-  elapsed += 10;
-  schedule(poll, 10);
+  if(!missing.length&&confirming)return onReady();
+  if(elapsed>=1200)return onError(new Error(`副本区块加载超时（${columns.length-missing.length}/${columns.length}），尚未入场。`));
+  confirming=!missing.length;
+  pending=confirming?columns:missing;
+  const delay=Math.min(1200-elapsed,confirming?1:elapsed<20?2:elapsed<100?5:10);
+  elapsed+=delay;
+  schedule(poll,delay);
  };
  poll();
 }

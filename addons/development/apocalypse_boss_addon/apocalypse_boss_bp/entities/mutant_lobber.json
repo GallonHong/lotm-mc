@@ -120,7 +120,7 @@
       },
       "manalabs_zombie:charge_attack_cooldown": {
         "minecraft:attack": {
-          "damage": 10
+          "damage": 40
         },
         "minecraft:behavior.delayed_attack": {
           "priority": 1,
@@ -143,7 +143,7 @@
       },
       "manalabs_zombie:melee_attack": {
         "minecraft:attack": {
-          "damage": 10
+          "damage": 40
         },
         "minecraft:behavior.delayed_attack": {
           "priority": 1,
@@ -345,6 +345,102 @@
             "target": "self"
           }
         }
+      },
+      "apoc:archive_4800": {
+        "minecraft:health": {
+          "value": 4800,
+          "max": 4800
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_5760": {
+        "minecraft:health": {
+          "value": 5760,
+          "max": 5760
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_6000": {
+        "minecraft:health": {
+          "value": 6000,
+          "max": 6000
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_6720": {
+        "minecraft:health": {
+          "value": 6720,
+          "max": 6720
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_7200": {
+        "minecraft:health": {
+          "value": 7200,
+          "max": 7200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_7680": {
+        "minecraft:health": {
+          "value": 7680,
+          "max": 7680
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_8400": {
+        "minecraft:health": {
+          "value": 8400,
+          "max": 8400
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_9600": {
+        "minecraft:health": {
+          "value": 9600,
+          "max": 9600
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
       }
     },
     "components": {
@@ -453,8 +549,8 @@
         "priority": 0,
         "must_see": true,
         "reselect_targets": true,
-        "within_radius": 25.0,
-        "must_see_forget_duration": 17.0,
+        "within_radius": 25,
+        "must_see_forget_duration": 17,
         "entity_types": [
           {
             "filters": {
@@ -578,7 +674,7 @@
         "y_dist": 7
       },
       "minecraft:attack": {
-        "damage": 13
+        "damage": 52
       },
       "minecraft:movement": {
         "value": 0.31
@@ -719,6 +815,62 @@
       "manalabs_zombie:last_dmg_not_player": {
         "set_property": {
           "manalabs_zombie:last_dmg_player": false
+        }
+      },
+      "apoc:archive_4800": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_4800"
+          ]
+        }
+      },
+      "apoc:archive_5760": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_5760"
+          ]
+        }
+      },
+      "apoc:archive_6000": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_6000"
+          ]
+        }
+      },
+      "apoc:archive_6720": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_6720"
+          ]
+        }
+      },
+      "apoc:archive_7200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_7200"
+          ]
+        }
+      },
+      "apoc:archive_7680": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_7680"
+          ]
+        }
+      },
+      "apoc:archive_8400": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_8400"
+          ]
+        }
+      },
+      "apoc:archive_9600": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_9600"
+          ]
         }
       }
     }

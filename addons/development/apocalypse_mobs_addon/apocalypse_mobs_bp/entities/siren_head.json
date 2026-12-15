@@ -1,274 +1,361 @@
 {
- "format_version": "1.20.80",
- "minecraft:entity": {
-  "description": {
-   "identifier": "apoc_boss:siren_head",
-   "is_spawnable": true,
-   "is_summonable": true,
-   "is_experimental": false
-  },
-  "components": {
-   "minecraft:is_hidden_when_invisible": {},
-   "minecraft:nameable": {
-    "always_show": true,
-    "default_trigger": {
-     "trigger": "minecraft:on_named"
-    }
-   },
-   "minecraft:health": {
-    "value": 1600,
-    "max": 1600
-   },
-   "minecraft:scale": {
-    "value": 1.15
-   },
-   "minecraft:boss": {
-    "name": "警笛头 · 迷雾噩梦 (Siren Head)",
-    "should_darken_sky": true,
-    "hud_range": 72
-   },
-   "minecraft:knockback_resistance": {
-    "value": 1.0
-   },
-   "minecraft:collision_box": {
-    "width": 5.2,
-    "height": 19.0
-   },
-   "minecraft:movement": {
-    "value": 0.38
-   },
-   "minecraft:navigation.walk": {
-    "can_path_over_water": true,
-    "can_pass_doors": true,
-    "can_break_doors": true,
-    "avoid_water": false
-   },
-   "minecraft:movement.basic": {},
-   "minecraft:jump.static": {},
-   "minecraft:can_climb": {},
-   "minecraft:attack": {
-    "damage": 8
-   },
-   "minecraft:damage_sensor": {
-    "triggers": [
-     {
-      "cause": "fall",
-      "deals_damage": false
-     },
-     {
-      "cause": "drowning",
-      "deals_damage": false
-     },
-     {
-      "cause": "suffocation",
-      "deals_damage": false
-     }
-    ]
-   },
-   "minecraft:experience_reward": {
-    "on_death": "800"
-   },
-   "minecraft:loot": {
-    "table": "loot_tables/boss/siren_head.json"
-   },
-   "minecraft:type_family": {
-    "family": [
-     "monster",
-     "aberration",
-     "boss",
-     "apoc_boss"
-    ]
-   },
-   "minecraft:physics": {},
-   "minecraft:pushable": {
-    "is_pushable": false,
-    "is_pushable_by_piston": false
-   },
-   "minecraft:follow_range": {
-    "value": 80,
-    "max": 80
-   },
-   "minecraft:behavior.nearest_attackable_target": {
-     "priority": 1,
-     "must_see": false,
-     "within_radius": 80.0,
-     "entity_types": [
-       {
-         "filters": {
-           "all_of": [
-             {
-               "test": "is_family",
-               "subject": "other",
-               "value": "player"
-             },
-             {
-               "none_of": [
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed_pending"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed_waiting"
-                 }
-               ]
-             }
-           ]
-         },
-         "max_dist": 80,
-         "reevaluate_description": true
-       },
-       {
-         "filters": {
-           "all_of": [
-             {
-               "test": "is_family",
-               "subject": "other",
-               "value": "irongolem"
-             },
-             {
-               "none_of": [
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed_pending"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed_waiting"
-                 }
-               ]
-             }
-           ]
-         },
-         "max_dist": 60,
-         "reevaluate_description": true
-       }
-     ],
-     "persist_time": 0,
-     "reselect_targets": true
-   },
-   "minecraft:behavior.hurt_by_target": {
-     "priority": 2,
-     "entity_types": [
-       {
-         "filters": {
-           "none_of": [
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "apoc:downed"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "apoc:downed_pending"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "pvp:downed"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "pvp:downed_waiting"
-             }
-           ]
-         },
-         "reevaluate_description": true
-       }
-     ]
-   },
-   "minecraft:behavior.melee_attack": {
-    "priority": 3,
-    "speed_multiplier": 1.25,
-    "track_target": true,
-    "reach_multiplier": 2.2
-   },
-   "minecraft:behavior.random_stroll": {
-    "priority": 7,
-    "speed_multiplier": 0.85
-   },
-   "minecraft:behavior.look_at_player": {
-    "priority": 8,
-    "look_distance": 24
-   },
-   "minecraft:behavior.random_look_around": {
-    "priority": 9
-   }
-  },
-  "component_groups": {
-   "daily:news_boss": {"minecraft:health": {"value": 9600, "max": 9600}},
-   "apoc_boss:calm": {
-    "minecraft:behavior.nearest_attackable_target": {
-      "priority": 99,
-      "entity_types": [
-        {
-          "filters": {
-            "none_of": [
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "apoc:downed"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "apoc:downed_pending"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "pvp:downed"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "pvp:downed_waiting"
-              }
-            ]
-          },
-          "reevaluate_description": true
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "apoc_boss:siren_head",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:nameable": {
+        "always_show": true,
+        "default_trigger": {
+          "trigger": "minecraft:on_named"
         }
-      ],
-      "persist_time": 0,
-      "reselect_targets": true
+      },
+      "minecraft:health": {
+        "value": 1600,
+        "max": 1600
+      },
+      "minecraft:scale": {
+        "value": 1.15
+      },
+      "minecraft:boss": {
+        "name": "警笛头 · 迷雾噩梦 (Siren Head)",
+        "should_darken_sky": true,
+        "hud_range": 72
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:collision_box": {
+        "width": 5.2,
+        "height": 19
+      },
+      "minecraft:movement": {
+        "value": 0.38
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_pass_doors": true,
+        "can_break_doors": true,
+        "avoid_water": false
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:attack": {
+        "damage": 8
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": false
+          },
+          {
+            "cause": "drowning",
+            "deals_damage": false
+          },
+          {
+            "cause": "suffocation",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:experience_reward": {
+        "on_death": "800"
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/boss/siren_head.json"
+      },
+      "minecraft:type_family": {
+        "family": [
+          "monster",
+          "aberration",
+          "boss",
+          "apoc_boss"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:follow_range": {
+        "value": 80,
+        "max": 80
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": false,
+        "within_radius": 80,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "none_of": [
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed_pending"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed_waiting"
+                    }
+                  ]
+                }
+              ]
+            },
+            "max_dist": 80,
+            "reevaluate_description": true
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "irongolem"
+                },
+                {
+                  "none_of": [
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed_pending"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed_waiting"
+                    }
+                  ]
+                }
+              ]
+            },
+            "max_dist": 60,
+            "reevaluate_description": true
+          }
+        ],
+        "persist_time": 0,
+        "reselect_targets": true
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 2,
+        "entity_types": [
+          {
+            "filters": {
+              "none_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "apoc:downed"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "apoc:downed_pending"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "pvp:downed"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "pvp:downed_waiting"
+                }
+              ]
+            },
+            "reevaluate_description": true
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 3,
+        "speed_multiplier": 1.25,
+        "track_target": true,
+        "reach_multiplier": 2.2
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 7,
+        "speed_multiplier": 0.85
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "look_distance": 24
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      }
+    },
+    "component_groups": {
+      "daily:news_boss": {
+        "minecraft:health": {
+          "value": 9600,
+          "max": 9600
+        }
+      },
+      "apoc_boss:calm": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 99,
+          "entity_types": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "apoc:downed"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "apoc:downed_pending"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "pvp:downed"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "pvp:downed_waiting"
+                  }
+                ]
+              },
+              "reevaluate_description": true
+            }
+          ],
+          "persist_time": 0,
+          "reselect_targets": true
+        }
+      },
+      "apoc:archive_9500": {
+        "minecraft:health": {
+          "value": 9500,
+          "max": 9500
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_11400": {
+        "minecraft:health": {
+          "value": 11400,
+          "max": 11400
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_13300": {
+        "minecraft:health": {
+          "value": 13300,
+          "max": 13300
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_15200": {
+        "minecraft:health": {
+          "value": 15200,
+          "max": 15200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      }
+    },
+    "events": {
+      "daily:news_boss": {
+        "add": {
+          "component_groups": [
+            "daily:news_boss"
+          ]
+        }
+      },
+      "minecraft:stop_aggro": {
+        "add": {
+          "component_groups": [
+            "apoc_boss:calm"
+          ]
+        }
+      },
+      "apoc:archive_9500": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_9500"
+          ]
+        }
+      },
+      "apoc:archive_11400": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_11400"
+          ]
+        }
+      },
+      "apoc:archive_13300": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_13300"
+          ]
+        }
+      },
+      "apoc:archive_15200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_15200"
+          ]
+        }
+      }
     }
-   }
-  },
-  "events": {
-   "daily:news_boss": {"add": {"component_groups": ["daily:news_boss"]}},
-   "minecraft:stop_aggro": {
-    "add": {
-     "component_groups": [
-      "apoc_boss:calm"
-     ]
-    }
-   }
   }
- }
 }

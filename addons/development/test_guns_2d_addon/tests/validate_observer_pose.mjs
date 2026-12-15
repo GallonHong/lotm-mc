@@ -18,7 +18,7 @@ for (const name of [phase, ads]) assert.equal(properties[name].client_sync, true
 const values = new Map(Object.entries(properties).map(([key, def]) => [key, def.default]));
 const shooter = { id: 'remote-shooter', getProperty: k => values.get(k), setProperty: (k, v) => values.set(k, v) };
 const visuals = read(bp + 'scripts/feature/gunVisuals.js')
- .replace("import { system } from '@minecraft/server';", 'const system = { currentTick: 0 };')
+ .replace("import { system, EasingType } from '@minecraft/server';", 'const system = { currentTick: 0 };')
  .replace("import { GUNS } from '../data/guns.js';", 'const GUNS = [];');
 const { GunVisuals } = await import('data:text/javascript,' + encodeURIComponent(visuals));
 const aimInput = new Function('held', 'player', 'return ' + read(bp + 'scripts/main.js').match(/const aimRequested = (.+);/)[1]);
@@ -35,7 +35,7 @@ function evaluate(expr, v, q, c = {}) {
  }
  return compiled.get(expr)(v,q,c,math);
 }
-const inputs = new Set(['tg3d_has_entity','tg3d_ads_requested','tg3d_trio_held','is_holding_liegui',
+const inputs = new Set(['cyber_held','tg3d_has_entity','tg3d_ads_requested','tg3d_trio_held','is_holding_liegui',
  'is_holding_rifle','is_holding_pistol','is_holding_gun','tg3d_free_offhand','tg3d_ads_now','tg3d_ads_step','tg3d_ads_last_time','tg3d_ads_linear','tg3d_native_aim','tg3d_hand_aim','trio_action','tg3d_tp_aim','tg3d_tp_reload']);
 const rootController = json(rp+'animation_controllers/player.animation_controllers.json').animation_controllers['controller.animation.tg3d.player.root'];
 const holdAliases = ['gun_hold_tpp','liegui_hold_tpp','pistol_hold_tpp'];
@@ -120,12 +120,19 @@ for (const rel of readdirSync(join(root,rp,'models'), {recursive:true})) {
   const id = geometry.description.identifier;
   if (!requiredGeometry.has(id)) continue;
   const slot = geometry.bones.filter(b=>b.binding?.includes('item_slot_to_bone_name'));
-  assert.equal(slot.length,1,id+' must use one hand slot');
+  if(id==='geometry.tg3d.ea_python_finale_tp'){
+   assert.equal(slot.length,2);
+   assert.equal(slot[1].binding,"q.item_slot_to_bone_name('slot.weapon.offhand')");
+   assert(slot[0].binding.includes('context.item_slot'));
+  }else assert.equal(slot.length,1,id+' must use one hand slot');
   geometryRoots.set(id,slot[0].name);
  }
 }
 const attachAnimations = Object.assign({}, ...[
- 'tg3d.animation.json','tg3d_trio_ak47_commander.animation.json',
+ ...['webley','auto5','m1887','m1897','arc_rifle','one_barrel','martinihenry'].map(x=>'hx_'+x+'.animation.json'),
+ 'ea_baizhan.animation.json','ea_python_finale.animation.json','ea_night_owl.animation.json',
+ ...GUNS.filter(g=>g.cyberRig).map(g=>'cyber_'+g.id.slice(9)+'.animation.json'),
+ 'tg3d.animation.json','tg3d_cyber_grip.animation.json','tg3d_scroll.animation.json','tg3d_trio_ak47_commander.animation.json',
  'tg3d_trio_dualblade_saint.animation.json','tg3d_trio_kc17_creation.animation.json',
 ].map(file=>json(rp+'animations/'+file).animations));
 for (const desc of attachments) {
@@ -134,7 +141,27 @@ for (const desc of attachments) {
  const alias = desc.animations.tp_hold ? 'tp_hold' : 'hold_third';
  const animation = attachAnimations[desc.animations[alias]];
  const hand = animation?.bones?.[slot];
- assert.deepEqual(hand?.rotation,[85,0,0],desc.identifier+' weapon axis correction at the actual hand slot');
+ if(desc.identifier==='test_gun:malorian_3516'){
+  assert.equal(desc.animations.fallback,'animation.tg3d.hold_third');
+  assert.equal(desc.animations[alias],'animation.tg3d.silver_slot');
+  assert.equal(slot,'root');
+  const reference = attachAnimations[attachments.find(x=>x.identifier==='test_gun:qbz95').animations.hold_third].bones.root;
+  assert.deepEqual(hand.rotation,reference.rotation);
+  assert.deepEqual(hand.position,reference.position);
+  assert.equal(hand.scale,1.05);
+  assert.deepEqual(animation.bones.weapon.position,[0,-0.2,-0.7]);
+  for(const folder of ['tg3d_cyber','night']){
+   const parts=json(rp+'models/entity/'+folder+'/cyber_malorian_3516_tp.geo.json')['minecraft:geometry'][0].bones;
+   assert.equal(parts[1].name,'weapon');assert.equal(parts[1].parent,slot);
+   assert(parts.slice(2).every(b=>b.parent==='weapon'&&b.cubes?.length));
+   assert(!parts.some(b=>b.rotation||b.name==='cy40_wrapper'||b.name==='cy40_root'));
+  }
+  for(const pack of [rp,compat]){
+   const player=json(pack+'entity/player.entity.json')['minecraft:client_entity'].description;
+   assert(!JSON.stringify(player.scripts.animate).match(/(silver|cyber)_grip_/));
+   assert(!Object.keys(player.animations).some(k=>/^(silver|cyber)_grip_/.test(k)));
+  }
+ }else assert.deepEqual(hand?.rotation,[85,0,0],desc.identifier+' weapon axis correction at the actual hand slot');
  const condition = desc.scripts.animate.find(entry=>typeof entry==='object' && alias in entry)[alias];
  assert(evaluate(condition,{}, {}, {is_first_person:0}),desc.identifier);
  assert(!evaluate(condition,{}, {}, {is_first_person:1}),desc.identifier);

@@ -1,0 +1,63 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:stellar_tail",
+      "basic_render_parameters": {
+        "texture": "textures/particle/stellar_star",
+        "material": "particles_add"
+      }
+    },
+    "components": {
+      "minecraft:emitter_shape_point": {},
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 12
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "v.stellar_seconds"
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.56*v.stellar_power*(1-0.8*v.particle_random_1)",
+          "0.56*v.stellar_power*(1-0.8*v.particle_random_1)"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 128,
+          "texture_height": 128,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            128,
+            128
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.stellar_red",
+          "v.stellar_green",
+          "v.stellar_blue",
+          1
+        ]
+      },
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": true
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "v.stellar_dx*math.clamp(v.particle_age/v.stellar_seconds-0.32*v.particle_random_1,0,1)",
+          "v.stellar_dy*math.clamp(v.particle_age/v.stellar_seconds-0.32*v.particle_random_1,0,1)",
+          "v.stellar_dz*math.clamp(v.particle_age/v.stellar_seconds-0.32*v.particle_random_1,0,1)"
+        ]
+      }
+    }
+  }
+}

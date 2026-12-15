@@ -1,4 +1,5 @@
-import { allowOrdinaryAction, isMatchLocked, isWeeklyLocked } from "./match_access.js";
+import { onlinePlayers, playerById } from "../runtime/online.js";
+import { allowOrdinaryAction, isExtractionLocked, isMatchLocked, isWeeklyLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
 import { Config } from "../config.js";
@@ -6,6 +7,18 @@ import { Utils } from "../utils.js";
 import { AuditManager } from "./audit.js";
 import { OperationsManager } from "./operations.js";
 
+const TRAVEL_GOODS = Object.freeze({
+    warp_fall_forest: "聚合物枪托",
+    warp_mouth_swamp: "纤维补给",
+    warp_tech_council: "重型枪管",
+    warp_sand_castle: "重型枪管 · 接力者蓝图",
+    warp_white_tree: "陶瓷插板 · 史诗护甲蓝图",
+    warp_dobe_snow: "钨合金枪机",
+    warp_miska_uni: "电子科技资料 · 高级无人机蓝图",
+    warp_farstar_lighthouse: "军规火控单元",
+    warp_charles_pier: "机械数据芯片 · 保险物资箱",
+    warp_santopany: "等离子核心 · 保险物资箱"
+});
 const WARPS_KEY = "sapi:server:warps:v1";
 const HOMES_KEY = "sapi:homes:v1";
 const DEATH_KEY = "sapi:last_death:v1";
@@ -31,18 +44,6 @@ export const DEFAULT_WARPS = Object.freeze([
   createdAt: 0
  },
  {
-  id: "warp_101_dev",
-  name: "101开发区--安全区",
-  icon: "textures/ui/village_hero_effect",
-  dimension: "minecraft:overworld",
-  x: 2369.87,
-  y: 33.00,
-  z: 1259.69,
-  rotation: { x: 0, y: 0 },
-  createdBy: "system",
-  createdAt: 0
- },
- {
   id: "warp_camp_dev",
   name: "营地开发区--安全区",
   icon: "textures/ui/village_hero_effect",
@@ -50,6 +51,18 @@ export const DEFAULT_WARPS = Object.freeze([
   x: 1989.54,
   y: 22.50,
   z: 1359.29,
+  rotation: { x: 0, y: 0 },
+  createdBy: "system",
+  createdAt: 0
+ },
+ {
+  id: "warp_101_dev",
+  name: "101开发区--法制区",
+  icon: "textures/ui/village_hero_effect",
+  dimension: "minecraft:overworld",
+  x: 2369.87,
+  y: 33.00,
+  z: 1259.69,
   rotation: { x: 0, y: 0 },
   createdBy: "system",
   createdAt: 0
@@ -82,7 +95,7 @@ export const DEFAULT_WARPS = Object.freeze([
  // [等级 2 · 初中级非法制区 (按游戏底层坐标未在安全/法制区包围盒，默认全为非法制区)]
  {
   id: "warp_tech_council",
-  name: "科技会--非法制区",
+  name: "科技会--非法治区",
   icon: "textures/ui/icon_recipe_nature",
   dimension: "minecraft:overworld",
   x: 1275.00,
@@ -94,7 +107,7 @@ export const DEFAULT_WARPS = Object.freeze([
  },
  {
   id: "warp_sand_castle",
-  name: "沙石堡--非法制区",
+  name: "沙石堡--非法治区",
   icon: "textures/ui/World",
   dimension: "minecraft:overworld",
   x: 1123.00,
@@ -106,7 +119,7 @@ export const DEFAULT_WARPS = Object.freeze([
  },
  {
   id: "warp_white_tree",
-  name: "白树高地--非法制区",
+  name: "白树高地--非法治区",
   icon: "textures/ui/World",
   dimension: "minecraft:overworld",
   x: 3310.00,
@@ -118,7 +131,7 @@ export const DEFAULT_WARPS = Object.freeze([
  },
  {
   id: "warp_dobe_snow",
-  name: "多贝雪山--非法制区",
+  name: "多贝雪山--非法治区",
   icon: "textures/ui/World",
   dimension: "minecraft:overworld",
   x: 3373.00,
@@ -131,7 +144,7 @@ export const DEFAULT_WARPS = Object.freeze([
  // [等级 3 · 感染团队副本高危非法制区]
  {
   id: "warp_miska_uni",
-  name: "密斯卡大学--非法制区",
+  name: "密斯卡大学--非法治区",
   icon: "textures/ui/warning_alex",
   dimension: "minecraft:overworld",
   x: 2705.10,
@@ -144,7 +157,7 @@ export const DEFAULT_WARPS = Object.freeze([
  // [等级 4 · 交火争夺非法制区]
  {
   id: "warp_farstar_lighthouse",
-  name: "远星城-灯塔--非法制区",
+  name: "远星城-灯塔--非法治区",
   icon: "textures/items/iron_sword",
   dimension: "minecraft:overworld",
   x: 3149.00,
@@ -156,7 +169,7 @@ export const DEFAULT_WARPS = Object.freeze([
  },
  {
   id: "warp_charles_town",
-  name: "夏尔镇--非法制区",
+  name: "夏尔镇--重度感染区",
   icon: "textures/items/iron_sword",
   dimension: "minecraft:overworld",
   x: 2470.29,
@@ -168,7 +181,7 @@ export const DEFAULT_WARPS = Object.freeze([
  },
  {
   id: "warp_charles_pier",
-  name: "夏尔镇码头--非法制区",
+  name: "夏尔镇码头--重度感染区",
   icon: "textures/items/iron_sword",
   dimension: "minecraft:overworld",
   x: 1196.00,
@@ -180,12 +193,24 @@ export const DEFAULT_WARPS = Object.freeze([
  },
  {
   id: "warp_charles_powerplant",
-  name: "夏尔镇核电站--非法制区",
+  name: "夏尔镇核电站--重度感染区",
   icon: "textures/ui/warning_alex",
   dimension: "minecraft:overworld",
   x: 2024.00,
   y: 42.00,
   z: 4160.00,
+  rotation: { x: 0, y: 0 },
+  createdBy: "system",
+  createdAt: 0
+ },
+ {
+  id: "warp_santopany",
+  name: "圣托帕尼--重度感染区",
+  icon: "textures/ui/warning_alex",
+  dimension: "minecraft:overworld",
+  x: 306.5,
+  y: 36,
+  z: 3775.5,
   rotation: { x: 0, y: 0 },
   createdBy: "system",
   createdAt: 0
@@ -229,6 +254,11 @@ export class TeleportManager {
     }
     return warp;
    });
+   const addedWarp = DEFAULT_WARPS.find(warp => warp.id === "warp_santopany");
+   if (!updatedWarps.some(warp => warp.id === addedWarp.id)) {
+    updatedWarps.push({ ...addedWarp });
+    updated = true;
+   }
    if (updated) {
     this.saveWarps(updatedWarps);
     return updatedWarps;
@@ -532,14 +562,26 @@ export class TeleportManager {
   }
  }
 
+ static scheduleExpiry(expiresAt) {
+  if (this.expiryId !== undefined && this.expiryAt <= expiresAt) return;
+  if (this.expiryId !== undefined) system.clearRun(this.expiryId);
+  this.expiryAt = expiresAt;
+  this.expiryId = system.runTimeout(() => {
+   this.expiryId = undefined;
+   this.pruneRequests();
+  }, Math.max(1, Math.ceil((expiresAt - Date.now()) / 50)));
+ }
+
  static pruneRequests() {
   const now = Date.now();
+  let next = Infinity;
   for (const [id, request] of this.requests) {
    if (request.expiresAt <= now) {
     this.requests.delete(id);
     AuditManager.log("tpa_expire", request.fromName, request.toName, request.direction);
-   }
+   } else next = Math.min(next, request.expiresAt);
   }
+  if (Number.isFinite(next)) this.scheduleExpiry(next);
  }
 
  static sendTpaRequest(from, to, direction = "to") {
@@ -568,6 +610,7 @@ export class TeleportManager {
    expiresAt: Date.now() + Math.max(10, Number(Config.teleport?.tpaExpirySeconds) || 60) * 1000
   };
   this.requests.set(request.id, request);
+  this.scheduleExpiry(request.expiresAt);
   const description = request.direction === "here" ? `邀请你传送到 ${from.name}` : `请求传送到你身边`;
   Utils.tell(from, `§a已向 §e${to.name} §a发送请求，有效期 ${Config.teleport?.tpaExpirySeconds || 60} 秒。`);
   Utils.tell(to, `§e${from.name} §b${description}。请打开罗盘 个人传送 TPA 处理。`);
@@ -586,7 +629,7 @@ export class TeleportManager {
    return false;
   }
   this.requests.delete(requestId);
-  const requester = world.getAllPlayers().find(other => other.id === request.fromId);
+  const requester = playerById(request.fromId);
   if (!Utils.isValid(requester)) {
    Utils.tell(player, "§c请求方已经离线。");
    return false;
@@ -628,7 +671,9 @@ export class TeleportManager {
    die.subscribe(event => {
     try {
      const player = event.deadEntity;
-     if (player?.typeId !== "minecraft:player" || isMatchLocked(player) || isWeeklyLocked(player)) return;
+     // Extraction owns both the first knockdown and the final return. Do not
+     // enqueue a city !back location or invoke a player-facing service guard.
+     if (player?.typeId !== "minecraft:player" || isMatchLocked(player) || isWeeklyLocked(player) || isExtractionLocked(player)) return;
      const death = { ...this.snapshot(player, "死亡位置"), cause: String(event.damageSource?.cause || "unknown"), time: Date.now() };
      this.pendingDeaths.set(player.id, death);
      this.setDeathLocation(player, death);
@@ -638,7 +683,6 @@ export class TeleportManager {
     }
    });
   } else console.warn("[Teleport] entityDie event unavailable; death return disabled on this API version.");
-  system.runInterval(() => this.pruneRequests(), 200);
  }
 
  static handlePlayerSpawn(player) {
@@ -669,16 +713,13 @@ export class TeleportManager {
   this.pruneRequests();
   const incoming = [...this.requests.values()].filter(request => request.toId === player.id).length;
   const actions = [];
-  const form = new ActionFormData().title("§l§b个人传送").body(
-   `§eHome: §e${this.getHomes(player).length}/${Config.teleport?.maxHomes || 3}\n§e待处理 TPA: §e${incoming}\n§e死亡返回: ${this.getDeathLocation(player) ? "§a可用" : "§8无"}\n§a全部传送免费`
-  );
+  const form = new ActionFormData().title("§l§b个人传送")
+   .body("§7已设置的家  §e"+this.getHomes(player).length+"/"+(Config.teleport?.maxHomes||3)+"\n§7待处理邀请  §e"+incoming+"    §a全部免费");
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add("§l§aHome 管理", "textures/ui/icon_recipe_nature", () => this.openHomeMenu(player, () => this.openPlayerMenu(player, onBack)));
-  add(`§l§bTPA 玩家传送\n§r§8${incoming ? `有 ${incoming} 条待处理请求` : "发送或处理传送请求"}`, "textures/ui/FriendsIcon", () => this.openTpaMenu(player, () => this.openPlayerMenu(player, onBack)));
-  add("§l§c返回死亡位置\n§r§8免费，一次性返回", "textures/ui/World", () => {
-   this.returnToDeath(player);
-  });
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+  add("§e管理我的家\n§f设置与返回", "textures/ui/icon_recipe_nature", () => this.openHomeMenu(player, () => this.openPlayerMenu(player,onBack)));
+  add("§e玩家传送\n§f"+(incoming ? incoming+" 条待处理" : "发送传送请求"), "textures/ui/FriendsIcon", () => this.openTpaMenu(player, () => this.openPlayerMenu(player,onBack)));
+  add("§e返回死亡位置\n§f"+(this.getDeathLocation(player) ? "可返回一次" : "暂无记录"), "textures/ui/World", () => this.returnToDeath(player));
+  add(onBack ? "§f返回首页" : "§f关闭", "textures/ui/undo", () => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -758,7 +799,7 @@ export class TeleportManager {
 
  static openTpaPlayerSelect(player, direction, onBack = null) {
   if (!allowOrdinaryAction(player)) return false;
-  const players = world.getAllPlayers().filter(target => target.id !== player.id);
+  const players = onlinePlayers().filter(target => target.id !== player.id);
   const form = new ActionFormData().title(direction === "here" ? "§l邀请玩家过来" : "§l请求传送到玩家").body(players.length ? "§8请选择在线玩家。" : "§8当前没有其他在线玩家。");
   for (const target of players) form.button(target.name, "textures/ui/FriendsIcon");
   form.button("§l§8返回", "textures/ui/undo");
@@ -781,32 +822,39 @@ export class TeleportManager {
   });
  }
 
- static openWarpMenu(player, onBack = null) {
+ static openWarpMenu(player, onBack = null, page = 0) {
   if (!allowOrdinaryAction(player)) return false;
   const warps = this.getWarps();
-  const form = new ActionFormData()
-   .title("§l§b公共传送点")
-   .body(warps.length ? "§8全部公共传送均免费。已按区域危险程度由低到高排列：" : "§8管理员尚未创建公共传送点。");
-  for (const warp of warps) {
-   let subtitle = "§8免费传送";
-   let color = "§e";
-   if (warp.name.includes("--安全区")) {
-    color = "§2";
-    subtitle = "§8安全生活区 · 免费传送";
-   } else if (warp.name.includes("--法制区")) {
-    color = "§e";
-    subtitle = "§8法制秩序区 · 免费传送";
-   } else if (warp.name.includes("--非法制区")) {
-    color = "§c";
-    subtitle = "§8非法制危险区 · 免费传送";
-   }
-   form.button(`§l${color}${warp.name}\n${subtitle}`, warp.icon || "textures/ui/World");
+  const pages = Math.max(1,Math.ceil(warps.length/5));
+  page = Math.max(0,Math.min(page,pages-1));
+  const visible = warps.slice(page*5,page*5+5);
+  const form = new ActionFormData().title("§l§b公共传送点")
+   .body("§f目的地 "+warps.length+"   §a免费传送   §e"+(page+1)+" / "+pages);
+  for(let i=0;i<5;i++){
+   const warp=visible[i];
+   if(!warp){form.button("§8—");continue;}
+   const index=DEFAULT_WARPS.findIndex(row=>row.id===warp.id);
+   const marker=index<0?"自定":String(index+1).padStart(2,"0");
+   const [name,area] = String(warp.name).split("--");
+   const zone=area==="安全区"?"§a安全区":area==="法制区"?"§e法制区":
+    area==="重度感染区"?"§6重度感染区":area?.startsWith("非法")?"§c非法区":"§b公共地点";
+   const extra=TRAVEL_GOODS[warp.id]||("X "+Math.floor(warp.x)+"  Z "+Math.floor(warp.z));
+   form.button("§e"+marker+"  §l§f"+name+"§r\n"+zone+"  §7"+extra,warp.icon||"textures/ui/World");
   }
-  form.button("§l§8返回", "textures/ui/undo");
-  Utils.showForm(player, form, (res) => {
-   if (!allowOrdinaryAction(player)) return;
-   if (res.selection < warps.length) this.teleportToWarp(player, warps[res.selection]);
-   else onBack?.();
+  form.button(page>0?"§e上一页":"§7首页");
+  form.button(page+1<pages?"§e下一页":"§7末页");
+  form.button(onBack?"§f返回":"§f关闭");
+  Utils.showForm(player,form,res=>{
+   if(res.canceled||!allowOrdinaryAction(player))return;
+   const n=res.selection;
+   if(n===7)return onBack?.();
+   if(n<5 && visible[n]){
+    const target=this.getWarps().find(row=>row.id===visible[n].id);
+    if(target && target.x===visible[n].x && target.z===visible[n].z && target.y===visible[n].y &&
+       target.dimension===visible[n].dimension)return this.teleportToWarp(player,target);
+    Utils.tell(player,"§e目的地已变动，请重新选择。");
+   }
+   this.openWarpMenu(player,onBack,page+(n===5?-1:n===6?1:0));
   });
  }
 
@@ -821,9 +869,9 @@ export class TeleportManager {
    if (this.setSpawnWarp(player)) Utils.tell(player, "§a主城出生点已更新。");
    this.openAdminMenu(player, onBack);
   });
-  add("§l§b恢复默认明日之后出生点", "textures/ui/undo", () => {
+  add("§l§b恢复默认明日世界出生点", "textures/ui/undo", () => {
    this.restoreDefaultWarps(player);
-   Utils.tell(player, "§a已成功重置并补齐 14 个明日之后难度分区出生点！");
+   Utils.tell(player, "§a已成功重置并补齐 14 个明日世界难度分区出生点！");
    this.openAdminMenu(player, onBack);
   });
   add("§l§c删除传送点", "textures/ui/trash", () => this.openDeleteWarpMenu(player, onBack));
@@ -906,7 +954,7 @@ export class TeleportManager {
 
  static openPlayerDataAdmin(player, onBack = null) {
   if (!allowOrdinaryAction(player)) return false;
-  const players = world.getAllPlayers();
+  const players = onlinePlayers();
   const form = new ActionFormData().title("§l§c玩家传送数据管理").body("§8选择在线玩家。管理员可清理 Home、死亡点和待处理请求。");
   for (const target of players) form.button(`${target.name}\n§r§8Home ${this.getHomes(target).length} · 死亡点 ${this.getDeathLocation(target) ? "有" : "无"}`, "textures/ui/FriendsIcon");
   form.button("§l§8返回", "textures/ui/undo");

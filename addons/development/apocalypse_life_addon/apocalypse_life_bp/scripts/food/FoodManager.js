@@ -77,6 +77,7 @@ export class FoodManager {
     case "ab_ve:mre":
      // 军用自热口粮：生命恢复 I (120s) + 伤害吸收额外黄心 (120s)
      try {
+      if (health) health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 10 + health.effectiveMax * .10));
       player.addEffect("regeneration", 2400, { amplifier: 0 });
       player.addEffect("absorption", 2400, { amplifier: 1 });
      } catch {}
@@ -202,27 +203,27 @@ export class FoodManager {
 
     // ==================== 3. 战地急救医疗 ====================
     case "ab_ve:bandage":
-     // 止血绷带：恢复 4 点生命 (2 颗心) + 消除中毒
+     // 止血绷带：恢复 8 点 + 最大生命的 8% + 消除中毒
      if (health) {
-      health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 4));
+      health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 8 + health.effectiveMax * .08));
      }
      try {
       player.removeEffect("poison");
       player.removeEffect("fatal_poison");
      } catch {}
-     player.onScreenDisplay?.setActionBar?.("§f[医疗] 止血绷带包扎完毕！恢复 4 点生命。§r");
+     player.onScreenDisplay?.setActionBar?.("§f[医疗] 止血绷带包扎完毕！恢复 8 点 + 最大生命的 8%。§r");
      player.playSound("armor.equip_leather", { volume: 1.0, pitch: 1.0 });
      break;
 
     case "ab_ve:first_aid":
-     // 战术急救包：恢复 12 点生命 (6 颗心) + 生命恢复 I (15s)
+     // 战术急救包：恢复 20 点 + 最大生命的 25% + 生命恢复 I (15s)
      if (health) {
-      health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 12));
+      health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 20 + health.effectiveMax * .25));
      }
      try {
       player.addEffect("regeneration", 300, { amplifier: 0 });
      } catch {}
-     player.onScreenDisplay?.setActionBar?.("§l§a【急救包 IFAK】全面急救处置！大幅回血并持续自愈。§r");
+     player.onScreenDisplay?.setActionBar?.("§l§a【急救包 IFAK】全面急救处置！恢复 20 点 + 最大生命的 25%，持续再生 15 秒。§r");
      player.playSound("random.levelup", { volume: 0.9, pitch: 1.4 });
      break;
 

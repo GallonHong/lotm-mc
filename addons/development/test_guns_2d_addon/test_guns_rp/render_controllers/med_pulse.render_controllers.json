@@ -1,0 +1,79 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.cyber_med_pulse": {
+      "geometry": "Geometry.cyber_med_pulse",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "cy53_screen_normal_illuminated": "Material.cyber_lit"
+        },
+        {
+          "cy53_screen_empty_illuminated": "Material.cyber_lit"
+        },
+        {
+          "cy53_hud_root": "Material.cyber_lit"
+        },
+        {
+          "cy53_hud_illuminated": "Material.cyber_lit"
+        },
+        {
+          "cy53_left_hud": "Material.cyber_lit"
+        },
+        {
+          "cy53_right_hud": "Material.cyber_lit"
+        }
+      ],
+      "textures": [
+        "Texture.cyber_med_pulse"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "cy53_hud_root": "v.trio_ads > 0.85 && !v.cyber_draw"
+        },
+        {
+          "cy53_hud_illuminated": "v.trio_ads > 0.85 && !v.cyber_draw"
+        },
+        {
+          "cy53_left_hud": "v.trio_ads > 0.85 && !v.cyber_draw"
+        },
+        {
+          "cy53_right_hud": "v.trio_ads > 0.85 && !v.cyber_draw"
+        }
+      ]
+    },
+    "controller.render.tg3d.cyber_med_pulse_arms": {
+      "geometry": "Geometry.cyber_med_pulse_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.cyber_med_pulse_tp": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "cy53_screen_normal_illuminated": "Material.lit"
+        },
+        {
+          "cy53_screen_empty_illuminated": "Material.lit"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

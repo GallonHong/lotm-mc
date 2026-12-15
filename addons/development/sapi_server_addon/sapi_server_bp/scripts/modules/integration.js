@@ -1,7 +1,13 @@
+import { onlinePlayers } from "../runtime/online.js";
 import { allowOrdinaryAction, isExtractionLocked, isWeeklyLocked, isMatchLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { PlotSafeZone } from "./plot_safe_zone.js";
 import { RegionManager } from "./region.js";
+
+function playerUsable(player) {
+ try { return typeof player?.isValid === "function" ? player.isValid() : !!player?.isValid; }
+ catch { return false; }
+}
 
 const SERVER_HEARTBEAT = "interop:sapi_server_heartbeat";
 const LOTM_HEARTBEAT = "interop:lotm_heartbeat";
@@ -16,7 +22,7 @@ const SAPI_WARPS_KEY = "sapi:server:warps:v1";
 const HEARTBEAT_MAX_AGE_MS = 15000;
 
 // Read-only health probes are protocol traffic, not player menu actions. In
-// particular, this probe runs every 40 ticks, including while its carrier
+// particular, this probe can run while its carrier
 // player is fighting. Do not route it through a user-facing operation denial.
 function lockIndependentEvent(player, eventId) {
  return String(eventId).startsWith("pvp:") || eventId === "daily:weekly" || eventId === "sapi:daily_probe" ||
@@ -27,12 +33,44 @@ function lockIndependentEvent(player, eventId) {
 const APOCALYPSE_FALLBACK_SAFE_RADIUS = 64;
 
 const APOCALYPSE_PRESET_ZONES = Object.freeze([
- { name: "安全区 1", type: "safe", dimension: "minecraft:overworld", minX: 1949, maxX: 3035, minZ: 1463, maxZ: 2469, priority: 500 },
- { name: "安全区 2", type: "safe", dimension: "minecraft:overworld", minX: 2352, maxX: 2585, minZ: 1165, maxZ: 1303, priority: 500 },
- { name: "安全区 3", type: "safe", dimension: "minecraft:overworld", minX: 1942, maxX: 2087, minZ: 1273, maxZ: 1465, priority: 500 },
- { name: "法制区 1", type: "law", dimension: "minecraft:overworld", minX: 3450, maxX: 3869, minZ: 2033, maxZ: 2478, priority: 300 },
- { name: "法制区 2", type: "law", dimension: "minecraft:overworld", minX: 1687, maxX: 2250, minZ: 2509, maxZ: 3127, priority: 300 },
- { name: "副本隔离区", type: "safe", dimension: "minecraft:overworld", minX: 99950, maxX: 101100, minZ: 99950, maxZ: 100350, priority: 500 },
+ // Derived from 地图规划/主世界地域分布草案.json.
+ { name: "快乐101", type: "safe", dimension: "minecraft:overworld", minX: 2253, minZ: 1753, maxX: 2730, maxZ: 2118, priority: 500 },
+ { name: "营地", type: "safe", dimension: "minecraft:overworld", minX: 1934, minZ: 1244, maxX: 2107, maxZ: 1465, priority: 500 },
+ { name: "离岛", type: "law", dimension: "minecraft:overworld", minX: 1537, minZ: 248, maxX: 2535, maxZ: 1010, priority: 300 },
+ { name: "私人营地", type: "law", dimension: "minecraft:overworld", minX: 1515, minZ: 906, maxX: 2741, maxZ: 2132, priority: 300 },
+ { name: "私人营地", type: "law", dimension: "minecraft:overworld", minX: 2749, minZ: 1048, maxX: 3055, maxZ: 1820, priority: 300 },
+ { name: "茅斯沼泽", type: "law", dimension: "minecraft:overworld", minX: 1664, minZ: 2127, maxX: 2756, maxZ: 3319, priority: 300 },
+ { name: "秋日森林", type: "law", dimension: "minecraft:overworld", minX: 2751, minZ: 1857, maxX: 3871, maxZ: 3313, priority: 300 },
+ { name: "密斯卡大学", type: "outlaw", dimension: "minecraft:overworld", minX: 2267, minZ: 3333, maxX: 2739, maxZ: 3881, priority: 200 },
+ { name: "远星城", type: "outlaw", dimension: "minecraft:overworld", minX: 2757, minZ: 3316, maxX: 4251, maxZ: 4698, priority: 200 },
+ { name: "沙石堡", type: "outlaw", dimension: "minecraft:overworld", minX: 4, minZ: 502, maxX: 1524, maxZ: 2150, priority: 200 },
+ { name: "茅斯沼泽深腹", type: "outlaw", dimension: "minecraft:overworld", minX: 20, minZ: 2146, maxX: 1672, maxZ: 3354, priority: 200 },
+ { name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", minX: 3072, minZ: 1034, maxX: 4460, maxZ: 1862, priority: 200 },
+ { name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", minX: 3880, minZ: 1858, maxX: 4324, maxZ: 2894, priority: 200 },
+ { name: "白树高地", type: "outlaw", dimension: "minecraft:overworld", minX: 2552, minZ: -2, maxX: 4476, maxZ: 1022, priority: 200 },
+ { name: "快乐101", type: "safe", dimension: "minecraft:overworld", minX: 2253, minZ: 2119, maxX: 2730, maxZ: 2122, priority: 150 },
+ { name: "离岛", type: "law", dimension: "minecraft:overworld", minX: 2536, minZ: 248, maxX: 2543, maxZ: 1010, priority: 150 },
+ { name: "私人营地", type: "law", dimension: "minecraft:overworld", minX: 2742, minZ: 1048, maxX: 2745, maxZ: 1820, priority: 150 },
+ { name: "私人营地", type: "law", dimension: "minecraft:overworld", minX: 2746, minZ: 1048, maxX: 2748, maxZ: 1820, priority: 150 },
+ { name: "私人营地", type: "law", dimension: "minecraft:overworld", minX: 2742, minZ: 1857, maxX: 2746, maxZ: 2132, priority: 150 },
+ { name: "秋日森林", type: "law", dimension: "minecraft:overworld", minX: 2747, minZ: 1857, maxX: 2750, maxZ: 2132, priority: 150 },
+ { name: "私人营地", type: "law", dimension: "minecraft:overworld", minX: 3056, minZ: 1048, maxX: 3063, maxZ: 1820, priority: 150 },
+ { name: "秋日森林", type: "law", dimension: "minecraft:overworld", minX: 3872, minZ: 1858, maxX: 3875, maxZ: 2894, priority: 150 },
+ { name: "离岛", type: "law", dimension: "minecraft:overworld", minX: 1531, minZ: 502, maxX: 1536, maxZ: 1010, priority: 150 },
+ { name: "茅斯沼泽", type: "law", dimension: "minecraft:overworld", minX: 2253, minZ: 2123, maxX: 2730, maxZ: 2126, priority: 150 },
+ { name: "私人营地", type: "law", dimension: "minecraft:overworld", minX: 1515, minZ: 2133, maxX: 1672, maxZ: 2139, priority: 150 },
+ { name: "茅斯沼泽", type: "law", dimension: "minecraft:overworld", minX: 2267, minZ: 3320, maxX: 2739, maxZ: 3326, priority: 150 },
+ { name: "秋日森林", type: "law", dimension: "minecraft:overworld", minX: 2757, minZ: 3314, maxX: 3871, maxZ: 3314, priority: 150 },
+ { name: "白树高地", type: "outlaw", dimension: "minecraft:overworld", minX: 2544, minZ: 248, maxX: 2551, maxZ: 1010, priority: 50 },
+ { name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", minX: 3064, minZ: 1048, maxX: 3071, maxZ: 1820, priority: 50 },
+ { name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", minX: 3876, minZ: 1858, maxX: 3879, maxZ: 2894, priority: 50 },
+ { name: "沙石堡", type: "outlaw", dimension: "minecraft:overworld", minX: 1525, minZ: 502, maxX: 1530, maxZ: 1010, priority: 50 },
+ { name: "茅斯沼泽深腹", type: "outlaw", dimension: "minecraft:overworld", minX: 1515, minZ: 2140, maxX: 1672, maxZ: 2145, priority: 50 },
+ { name: "密斯卡大学", type: "outlaw", dimension: "minecraft:overworld", minX: 2267, minZ: 3327, maxX: 2739, maxZ: 3332, priority: 50 },
+ { name: "远星城", type: "outlaw", dimension: "minecraft:overworld", minX: 2757, minZ: 3315, maxX: 3871, maxZ: 3315, priority: 50 },
+ { name: "白树高地", type: "outlaw", dimension: "minecraft:overworld", minX: 3072, minZ: 1023, maxX: 4460, maxZ: 1028, priority: 50 },
+ { name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", minX: 3072, minZ: 1029, maxX: 4460, maxZ: 1033, priority: 50 },
+ { name: "副本隔离区", type: "safe", dimension: "minecraft:overworld", minX: 5904, maxX: 6831, minZ: 976, maxZ: 3439, minY: 240, priority: 500 },
 ]);
 
 function parseArray(raw) {
@@ -185,7 +223,7 @@ export class Integration {
   const dim = normalizeDimension(dimensionId);
   const pt = { x: Number(location.x), y: Number(location.y), z: Number(location.z) };
   const now = system.currentTick;
-  const cacheKey = `${dim}:${Math.floor(pt.x / 8)}:${Math.floor(pt.y / 16)}:${Math.floor(pt.z / 8)}`;
+  const cacheKey = `${dim}:${Math.floor(pt.x)}:${Math.floor(pt.y / 16)}:${Math.floor(pt.z)}`;
   const cached = this._zoneCache.get(cacheKey);
   if (cached && now < cached.exp) return cached.zone;
 
@@ -207,11 +245,16 @@ export class Integration {
    }
   } catch {}
 
-  // 1. 检查预设区域 (安全区 / 法制区)
+  const dynamicZones = readWorldArray(APOCALYPSE_ZONES_KEY);
+  const dynamicSafe = dynamicZones.find(z => z.type === "safe" && normalizeDimension(z.dimension) === dim &&
+   z.min && z.max && pt.x >= z.min.x && pt.x <= z.max.x && pt.y >= z.min.y && pt.y <= z.max.y && pt.z >= z.min.z && pt.z <= z.max.z);
+  if (dynamicSafe) return { type: "safe", name: dynamicSafe.name || "末日区域", color: "§a" };
+
+  // 1. 检查预设区域
   const preset = APOCALYPSE_PRESET_ZONES.find(z =>
    normalizeDimension(z.dimension) === dim &&
-   pt.x >= z.minX && pt.x <= z.maxX &&
-   pt.z >= z.minZ && pt.z <= z.maxZ
+   (z.minY===undefined || pt.y>=z.minY) && pt.x >= z.minX && Math.floor(pt.x) <= z.maxX &&
+   pt.z >= z.minZ && Math.floor(pt.z) <= z.maxZ
   );
   if (preset) {
    if (preset.type === "safe") return { type: "safe", name: preset.name, color: "§a" };
@@ -220,7 +263,6 @@ export class Integration {
   }
 
   // 2. 检查动态末日区域
-  const dynamicZones = readWorldArray(APOCALYPSE_ZONES_KEY);
   const dyn = dynamicZones.find(z =>
    normalizeDimension(z.dimension) === dim &&
    z.min && z.max &&
@@ -253,7 +295,7 @@ export class Integration {
    }
   }
 
-  // 4. 默认非法制区
+  if (dim === normalizeDimension("minecraft:overworld")) return { type: "severe", name: "重度感染区", color: "§4" };
   return { type: "outlaw", name: "非法制荒原", color: "§c" };
  }
 
@@ -342,13 +384,30 @@ export class Integration {
  }
 
  static startServerHeartbeat() {
+  this.probeCarrier = onlinePlayers()[0];
+  this.queueDailyProbe();
   this.startHeartbeat(SERVER_HEARTBEAT);
-  const probe = () => {
-   const player = world.getAllPlayers()[0];
-   if (player) this.probeDailyEvents(player);
-  };
-  system.runTimeout(probe, 20);
-  system.runInterval(probe, 40);
+ }
+
+ static queueDailyProbe(player) {
+  if (player && (!this.probeCarrier || this.probeCarrier.id === player.id)) this.probeCarrier = player;
+  if (!this.probeCarrier || this.probeQueued) return;
+  this.probeQueued = true;
+  system.runTimeout(() => {
+   this.probeQueued = false;
+   if (this.probeCarrier && Date.now() - this.dailyEventsPongAt >= 4000) this.probeDailyEvents(this.probeCarrier);
+  }, 20);
+ }
+
+ static playerLeft(id) {
+  this.pendingExtractionRequests.delete(id);
+  if (this.probeCarrier?.id === id) {
+   this.probeCarrier = undefined;
+   system.run(() => {
+    this.probeCarrier ??= onlinePlayers().find(p => p.id !== id);
+    this.queueDailyProbe();
+   });
+  }
  }
 
  static probeDailyEvents(player) {
@@ -376,6 +435,10 @@ export class Integration {
  static startHeartbeat(key) {
   const beat = () => {
    try { world.setDynamicProperty(key, Date.now()); } catch {}
+   if (key === SERVER_HEARTBEAT && this.probeCarrier && !this.probeQueued) {
+    if (!playerUsable(this.probeCarrier)) this.probeCarrier = onlinePlayers()[0];
+    if (this.probeCarrier && Date.now() - this.dailyEventsPongAt >= 4000) this.probeDailyEvents(this.probeCarrier);
+   }
   };
   beat();
   system.runInterval(beat, 100);
@@ -396,13 +459,29 @@ export class Integration {
      player.runCommand(`scriptevent ${eventId} ${envelope}`);
     } catch (error) {
      console.warn(`[Integration] Failed to send ${eventId}: ${error}`);
-     try { player.sendMessage("§c联动菜单打开失败，请确认目标 Addon 已启用。"); } catch {}
+     if (eventId !== "sapi:daily_probe") try { player.sendMessage("§c联动菜单打开失败，请确认目标 Addon 已启用。"); } catch {}
     }
    }, 3);
    return true;
   } catch {
    return false;
   }
+ }
+
+ static receiveExtractionAck(source,message) {
+  try{
+   const values = JSON.parse(message.startsWith("v1:") ? decodeURIComponent(message.slice(3)) : message);
+   if (!Array.isArray(values) || values.length !== 2) return;
+   const [id,request] = values;
+   if(typeof id!=="string"||!Number.isSafeInteger(request)||this.pendingExtractionRequests.get(id)!==request)return;
+   if(source&&(source.typeId!=="minecraft:player"||source.id!==id))return;
+   this.pendingExtractionRequests.delete(id);
+   const player=source||world.getEntity(id);
+   if(player?.typeId==="minecraft:player"){
+    player.setDynamicProperty(EXTRACTION_ACK,request);
+    player.setDynamicProperty(EXTRACTION_MENU_REQUEST,undefined);
+   }
+  }catch{}
  }
 
  static openExtractionMenu(player) {
@@ -418,12 +497,14 @@ export class Integration {
    this.pendingExtractionRequests.delete(player.id);
   }
   const requestId = Date.now();
+  const id=player.id;
   this.pendingExtractionRequests.set(player.id, requestId);
   try { player.setDynamicProperty(EXTRACTION_ACK, 0); } catch {}
   try { player.setDynamicProperty(EXTRACTION_MENU_REQUEST, requestId); } catch {}
-  try { player.sendMessage("§e正在连接摸金都市……Beta 维度首次初始化可能需要 10～20 秒，请勿重复点击。"); } catch {}
+  try { player.sendMessage("§e正在连接摸金都市。首次建城用时较长，进度会在聊天栏更新。"); } catch {}
   this.send(player, "extract:menu", String(requestId));
   const check = elapsedTicks => {
+   if(this.pendingExtractionRequests.get(id)!==requestId)return;
    try {
     if (Number(player.getDynamicProperty(EXTRACTION_ACK) || 0) === requestId) {
      this.pendingExtractionRequests.delete(player.id);
@@ -431,20 +512,23 @@ export class Integration {
     }
     if (elapsedTicks === 60) player.sendMessage("§6摸金都市仍在加载，后台会继续等待；首次进入生成城区时可能需要更久。");
     if (elapsedTicks < 400) {
-     system.runTimeout(() => check(elapsedTicks + 10), 10);
+     // Late pack startup: resend the same id, which the city deduplicates.
+     this.send(player,"extract:menu",String(requestId));
+     const next=elapsedTicks===60?200:400;
+     system.runTimeout(() => check(next),next-elapsedTicks);
      return;
     }
-    this.pendingExtractionRequests.delete(player.id);
+    this.pendingExtractionRequests.delete(id);
     let dimensionRegistered = false;
     try { dimensionRegistered = !!world.getDimension("apoc_extract:city"); } catch {}
     player.sendMessage(dimensionRegistered
      ? "§c摸金都市维度已注册，但玩法脚本没有确认菜单请求。请检查内容日志中是否出现 [ExtractionCity] v0.3.4 initialized，以及是否同时启用了 Beta APIs。"
      : "§c摸金都市行为脚本没有启动。请在当前世界的行为包列表启用 Apocalypse Extraction City BP v0.3.4，并开启 Beta APIs；仅导入 .mcaddon 不会自动给已有世界启用行为包。");
    } catch {
-    this.pendingExtractionRequests.delete(player.id);
+    this.pendingExtractionRequests.delete(id);
    }
   };
-  system.runTimeout(() => check(10), 10);
+  system.runTimeout(() => check(60),60);
  }
 
 }

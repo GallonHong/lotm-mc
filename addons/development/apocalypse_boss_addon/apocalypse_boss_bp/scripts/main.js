@@ -1,7 +1,8 @@
 import { bossSkillTargets } from "./bossSkillTargets.js";
 import { isCombatExcluded } from "./downedTarget.js";
 import "./bossArmor.js";
-import "./raidBosses.js";
+import { RAID_TYPES, tickRaidBoss } from "./raidBosses.js";
+import { installBossActivity } from "./bossActivity.js";
 import { isPvpPlayer, isPvpArea } from "./pvpIsolation.js";
 import { world, system } from '@minecraft/server';
 
@@ -11,43 +12,15 @@ import { world, system } from '@minecraft/server';
 class BossSkillEngine {
  static bossCooldowns = new Map(); // entityId -> { lastSkillTick, phase }
 
- static tick() {
-  const currentTick = system.currentTick;
-  
-  // 寻找大世界中的活跃 Boss
-  for (const player of world.getAllPlayers()) {
-   if (isCombatExcluded(player)) continue;
-   if (!player || !player.isValid()) continue;
-   const dim = player.dimension;
-   
-   const bosses = dim.getEntities({
-    families: ['apoc_boss'],
-    location: player.location,
-    maxDistance: 48
-   });
-
-   for (const boss of bosses) {
-    if (!boss || !boss.isValid()) continue;
-    
-    const bId = boss.id;
-    const bType = boss.typeId;
-    const info = this.bossCooldowns.get(bId) || { lastSkillTick: 0, skillIndex: 0 };
-    
-    // 每 6 秒 (120 ticks) 判定释放一次战斗技能
-    if (currentTick - info.lastSkillTick < 120) continue;
-    
-    // 获取附近目标
-    const targets = bossSkillTargets(dim, boss.location, 24).filter(player => !isCombatExcluded(player));
-    
-    if (targets.length === 0) continue;
-    const target = targets[0]; // 锁定最近玩家
-    
-    info.lastSkillTick = currentTick;
-    this.bossCooldowns.set(bId, info);
-
-    this.executeBossSkill(boss, bType, target, dim);
-   }
-  }
+ static tick(boss) {
+  const currentTick=system.currentTick;
+  const last=this.bossCooldowns.get(boss.id)??0;
+  if(currentTick-last<120)return;
+  const dim=boss.dimension;
+  const target=bossSkillTargets(dim,boss.location,24).find(p=>!isCombatExcluded(p));
+  if(!target)return;
+  this.bossCooldowns.set(boss.id,currentTick);
+  this.executeBossSkill(boss,boss.typeId,target,dim);
  }
 
  static executeBossSkill(boss, typeId, target, dim) {
@@ -80,7 +53,7 @@ class BossSkillEngine {
 
      for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isCombatExcluded(p)) continue;
-      p.applyDamage(8, { cause: 'magic', damagingEntity: boss });
+      p.applyDamage(40, { cause: 'magic', damagingEntity: boss });
       p.applyKnockback((tLoc.x - bLoc.x) * 0.3, (tLoc.z - bLoc.z) * 0.3, 1.2, 0.4);
      }
     }, 20);
@@ -96,7 +69,7 @@ class BossSkillEngine {
 
     for (const p of bossSkillTargets(dim, bLoc, 12)) {
      if (isCombatExcluded(p)) continue;
-     p.applyDamage(10, { cause: 'entityAttack', damagingEntity: boss });
+     p.applyDamage(50, { cause: 'entityAttack', damagingEntity: boss });
      p.applyKnockback(0, 0, 0.2, 1.1);
      p.addEffect('slowness', 60, { amplifier: 2, showParticles: true });
      p.onScreenDisplay?.setActionBar?.('§c血肉缝合体 发动【裂地重震】! 行动力受损!§r');
@@ -137,7 +110,7 @@ class BossSkillEngine {
      if (isCombatExcluded(p)) continue;
      p.addEffect('poison', 100, { amplifier: 1, showParticles: true });
      p.addEffect('weakness', 100, { amplifier: 1, showParticles: true });
-     p.applyDamage(6, { cause: 'magic', damagingEntity: boss });
+     p.applyDamage(30, { cause: 'magic', damagingEntity: boss });
      p.onScreenDisplay?.setActionBar?.('§2受到 爆破拆迁者 爆破震荡波冲击!§r');
     }
    } catch (e) {}
@@ -159,7 +132,7 @@ class BossSkillEngine {
     dim.playSound('mob.endermen.hit', behindPos, { volume: 2.0, pitch: 1.0 });
     dim.spawnParticle('minecraft:camera_shoot_explosion', behindPos);
 
-    target.applyDamage(12, { cause: 'entityAttack', damagingEntity: boss });
+    target.applyDamage(60, { cause: 'entityAttack', damagingEntity: boss });
     target.applyKnockback(dx * 0.2, dz * 0.2, 0.8, 0.3);
     target.onScreenDisplay?.setActionBar?.('§5死亡天使 发动了【高速追猎突袭】!§r');
    } catch (e) {}
@@ -174,7 +147,7 @@ class BossSkillEngine {
 
     for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isCombatExcluded(p)) continue;
-     p.applyDamage(14, { cause: 'contact', damagingEntity: boss });
+     p.applyDamage(70, { cause: 'contact', damagingEntity: boss });
      p.applyKnockback(0, 0, 0, 1.3);
      p.onScreenDisplay?.setActionBar?.('§6死亡天使女王 发动【女王震地裂击】!§r');
     }
@@ -191,7 +164,7 @@ class BossSkillEngine {
     for (const p of bossSkillTargets(dim, bLoc, 32)) {
      if (isCombatExcluded(p)) continue;
      p.addEffect('slowness', 80, { amplifier: 1, showParticles: true });
-     p.applyDamage(8, { cause: 'sonicBoom', damagingEntity: boss });
+     p.applyDamage(40, { cause: 'sonicBoom', damagingEntity: boss });
      try { p.runCommandAsync('camerashake add @s 0.25 0.40 rotational'); } catch {}
      p.onScreenDisplay?.setActionBar?.('§4警笛头 释放了【致命防空音爆】! 受到强力音波震慑!§r');
     }
@@ -200,12 +173,8 @@ class BossSkillEngine {
  }
 }
 
-// 每 10 刻运行一次 Boss AI 技能轮询
-system.runInterval(() => {
- try {
-  BossSkillEngine.tick();
- } catch (e) {}
-}, 10);
+installBossActivity(RAID_TYPES,boss=>BossSkillEngine.tick(boss),tickRaidBoss,
+ id=>BossSkillEngine.bossCooldowns.delete(id));
 
 if (world.afterEvents?.entitySpawn?.subscribe) world.afterEvents.entitySpawn.subscribe(({ entity }) => {
  try { if (entity.typeId.startsWith("apoc_boss:") && isPvpArea(entity.dimension.id, entity.location)) entity.remove(); } catch {}

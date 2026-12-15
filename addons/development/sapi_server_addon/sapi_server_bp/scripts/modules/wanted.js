@@ -1,3 +1,4 @@
+import { playerNamed } from "../runtime/online.js";
 import { allowOrdinaryAction } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
@@ -10,8 +11,7 @@ import { Utils } from "../utils.js";
 const BLACKLIST_KEY = "sapi:server:blacklist:v1";
 
 function onlinePlayer(name) {
- const normalized = normalizePlayerName(name);
- return world.getAllPlayers().find(player => normalizePlayerName(player.name) === normalized) || null;
+ return playerNamed(name);
 }
 
 function kickPlayer(player) {
@@ -25,7 +25,7 @@ export class WantedManager {
 
  static points(playerOrName) {
   const name = typeof playerOrName === "string" ? playerOrName : playerOrName?.name;
-  return Math.max(0, Math.floor(Number(SocialStore.getProfile(name, true)?.wantedPoints || 0)));
+  return SocialStore.wantedPoints(name);
  }
 
  static label(points) {
@@ -46,8 +46,9 @@ export class WantedManager {
   profile.wantedPoints = next;
   profile.wanted = this.label(next).replace(/§./g, "");
   profile.wantedUpdatedAt = Date.now();
-  SocialStore.saveProfile(profile);
-  const player = onlinePlayer(profile.name);
+  const saved = SocialStore.saveProfile(profile);
+  const player = typeof playerOrName === "object" && playerOrName?.id ? playerOrName : onlinePlayer(profile.name);
+  if (saved && player) this.track(player, next);
   if (player && next !== previous) {
    Utils.tell(player, `${next > previous ? "§c通缉值增加" : "§a通缉值降低"}：§e${previous} ${next} §8(${reason})`);
   }
@@ -57,7 +58,7 @@ export class WantedManager {
 
  static addPoints(playerOrName, amount, reason = "违法行为", actor = null) {
   const name = typeof playerOrName === "string" ? playerOrName : playerOrName?.name;
-  return this.setPoints(name, this.points(name) + Math.max(0, Math.floor(Number(amount) || 0)), reason, actor || playerOrName || name);
+  return this.setPoints(playerOrName, this.points(name) + Math.max(0, Math.floor(Number(amount) || 0)), reason, actor || playerOrName || name);
  }
 
  static isTradeRestricted(player) {
@@ -142,21 +143,43 @@ export class WantedManager {
   return true;
  }
 
+ static active = new Map();
+ static decayTimer;
+
+ static track(player, points = this.points(player)) {
+  if (points > 0) {
+   this.active.set(player.id, player);
+   if (this.decayTimer === undefined) this.decayTimer = system.runInterval(() => this.tickDecay(), 200);
+  } else this.untrack(player.id);
+ }
+
+ static untrack(id) {
+  this.active.delete(id);
+  if (!this.active.size && this.decayTimer !== undefined) {
+   system.clearRun(this.decayTimer);
+   this.decayTimer = undefined;
+  }
+ }
+
  static tickDecay() {
   const step = 200;
   const threshold = Math.max(1200, Number(Config.wanted?.decayMinutes || 10) * 1200);
-  for (const player of world.getAllPlayers()) {
-   if (this.points(player) <= 0) continue;
-   const accumulated = Number(this.decayTicks.get(player.id) || 0) + step;
+  for (const [id, player] of this.active) {
+   if (!Utils.isValid(player)) { this.onPlayerLeave(id); continue; }
+   const accumulated = Number(this.decayTicks.get(id) || 0) + step;
    if (accumulated >= threshold) {
-    this.decayTicks.set(player.id, accumulated - threshold);
-    this.setPoints(player, this.points(player) - 1, "在线自然衰减");
-   } else this.decayTicks.set(player.id, accumulated);
+    this.decayTicks.set(id, accumulated - threshold);
+    const current = this.points(player);
+    if (current > 0) this.setPoints(player, current - 1, "在线自然衰减");
+    else this.untrack(id);
+   } else this.decayTicks.set(id, accumulated);
   }
  }
 
  static onPlayerLeave(playerId) {
-  if (playerId) this.decayTicks.delete(playerId);
+  if (!playerId) return;
+  this.untrack(playerId);
+  this.decayTicks.delete(playerId);
  }
 
  static openAdminMenu(player, onBack = null) {

@@ -15,13 +15,33 @@
         "default": "textures/entity/tg3d_native/akm_constellation",
         "inspect_star_core": "textures/entity/tg3d_trio/inspect_star_core",
         "enchanted": "textures/misc/enchanted_item_glint",
-        "star_sweep": "textures/entity/tg3d_trio/star_sweep"
+        "star_running_lights": "textures/entity/tg3d_trio/star_running_lights",
+        "star_phase_1": "textures/entity/tg3d_trio/star_finish/phase_1",
+        "star_phase_2": "textures/entity/tg3d_trio/star_finish/phase_2",
+        "star_phase_3": "textures/entity/tg3d_trio/star_finish/phase_3",
+        "star_phase_4": "textures/entity/tg3d_trio/star_finish/phase_4",
+        "star_phase_5": "textures/entity/tg3d_trio/star_finish/phase_5",
+        "star_phase_6": "textures/entity/tg3d_trio/star_finish/phase_6",
+        "star_phase_7": "textures/entity/tg3d_trio/star_finish/phase_7",
+        "star_phase_8": "textures/entity/tg3d_trio/star_finish/phase_8",
+        "star_phase_9": "textures/entity/tg3d_trio/star_finish/phase_9",
+        "star_phase_10": "textures/entity/tg3d_trio/star_finish/phase_10",
+        "star_phase_11": "textures/entity/tg3d_trio/star_finish/phase_11",
+        "star_phase_12": "textures/entity/tg3d_trio/star_finish/phase_12",
+        "star_phase_13": "textures/entity/tg3d_trio/star_finish/phase_13",
+        "star_phase_14": "textures/entity/tg3d_trio/star_finish/phase_14",
+        "star_phase_15": "textures/entity/tg3d_trio/star_finish/phase_15",
+        "star_phase_16": "textures/entity/tg3d_trio/star_finish/phase_16",
+        "star_phase_17": "textures/entity/tg3d_trio/star_finish/phase_17",
+        "star_phase_18": "textures/entity/tg3d_trio/star_finish/phase_18"
       },
       "geometry": {
         "default": "geometry.tg3d.native.akm_constellation.lod",
         "inspect_star_core": "geometry.tg3d.inspect.star_core",
         "first_person": "geometry.tg3d.trio.ak47_commander",
-        "star_sweep": "geometry.tg3d.inspect.shell"
+        "star_sweep": "geometry.tg3d.inspect.shell",
+        "star_running_lights": "geometry.tg3d.trio.ak47_commander.running_lights",
+        "star_running_lights_lod": "geometry.tg3d.native.akm_constellation.lod.running_lights"
       },
       "animations": {
         "view_pose": "animation.tg3d.first_person.pose_standard",
@@ -51,7 +71,8 @@
         "muzzle_first1": "animation.tg3d.trio.ak47_commander.muzzle_first1",
         "muzzle_third0": "animation.tg3d.trio.ak47_commander.muzzle_third0",
         "muzzle_third1": "animation.tg3d.trio.ak47_commander.muzzle_third1",
-        "sprint_first": "animation.tg3d.trio.ak47_commander.sprint"
+        "sprint_first": "animation.tg3d.stride.ak47_commander_held",
+        "wind": "animation.tg3d.trio.ak47_commander.wind"
       },
       "scripts": {
         "animate": [
@@ -117,6 +138,9 @@
           },
           {
             "sprint_first": "v.trio_run"
+          },
+          {
+            "wind": "c.is_first_person && v.trio_kind == 6"
           }
         ],
         "pre_animation": [
@@ -166,10 +190,11 @@
           "v.trio_kind = math.mod(v.trio_packet,64) == 20 && v.trio_elapsed < v.trio_duration ? v.trio_raw : 0;",
           "v.trio_shot = math.floor(v.trio_packet / 131072);",
           "v.trio_progress = math.clamp(v.trio_elapsed / math.max(0.05,v.trio_duration),0,1);",
-          "v.star_core_time = v.trio_kind == 5 ? v.trio_progress * 16.4 : 0;",
+          "v.star_core_time = v.trio_kind == 5 ? v.trio_progress * 16.4 : (v.trio_kind == 6 ? 9.55 + 5.85*v.trio_progress : 0);",
+          "v.star_finish = c.is_first_person && v.star_core_time >= 10.04 && v.star_core_time < 15.27 ? math.clamp(math.floor((v.star_core_time - 10.04) / 0.29) + 1,1,18) : 0;",
           "v.star_core_lit = v.star_core_time >= 9.55 && v.star_core_time <= 15.4;",
-          "v.art_aim_phase = v.trio_kind == 2 || v.trio_kind == 5 ? 0 : ((c.owning_entity -> q.has_property('test_gun:ads_phase')) ? (c.owning_entity -> q.property('test_gun:ads_phase')) / 12 : v.art_ads_requested);",
-          "v.trio_run = c.is_first_person && v.trio_kind == 0 && !v.art_ads_requested ? math.lerp(v.trio_run, (c.owning_entity -> q.is_sprinting), math.clamp(q.delta_time * 14,0,1)) : 0;"
+          "v.art_aim_phase = v.trio_kind == 2 || v.trio_kind >= 5 ? 0 : ((c.owning_entity -> q.has_property('test_gun:ads_phase')) ? (c.owning_entity -> q.property('test_gun:ads_phase')) / 12 : v.art_ads_requested);",
+          "v.trio_run = c.is_first_person && v.art_item_age >= 0.38 && v.art_aim_phase < 0.01 && v.trio_kind == 0 && !v.art_ads_requested ? math.lerp(v.trio_run, (c.owning_entity -> q.is_sprinting), math.clamp(q.delta_time * 14,0,1)) : 0;"
         ],
         "initialize": [
           "variable.tg3d_last_packet = -1;",
@@ -202,7 +227,10 @@
           "controller.render.tg3d.akm_constellation.lod": "!v.trio_camera_owns && (!c.is_first_person)"
         },
         {
-          "controller.render.tg3d.inspect.shell": "(!v.trio_camera_owns && (c.is_first_person)) && v.star_core_time > 9.94 && v.star_core_time < 15.49"
+          "controller.render.tg3d.star_running_lights": "!v.trio_camera_owns && (c.is_first_person)"
+        },
+        {
+          "controller.render.tg3d.star_running_lights_lod": "!v.trio_camera_owns && (!c.is_first_person)"
         }
       ],
       "particle_effects": {

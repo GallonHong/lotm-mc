@@ -132,9 +132,9 @@ export const specialUpgrades = {
   { level: 2, special_value: 3, price: 8000, menu_name: "重型货仓 (27格)", icon: "textures/asiagobagels/vehicles/ui/storage.png" }
  ],
  "ab_ve:ambulance": [
-  { level: 0, range_value: 4, amplifier: 0, price: 0, menu_name: "基础医疗光环 (半径4格, 恢复I)", icon: "textures/asiagobagels/vehicles/ui/healing.png" },
-  { level: 1, range_value: 6, amplifier: 1, price: 4000, menu_name: "强化医疗光环 (半径6格, 恢复II)", icon: "textures/asiagobagels/vehicles/ui/healing.png" },
-  { level: 2, range_value: 8, amplifier: 2, price: 10000, menu_name: "高能战地医疗 (半径8格, 恢复III)", icon: "textures/asiagobagels/vehicles/ui/healing.png" }
+  { level: 0, range_value: 4, amplifier: 0, price: 0, menu_name: "基础医疗光环 (半径4格, 瞬回10%, 恢复I)", icon: "textures/asiagobagels/vehicles/ui/healing.png" },
+  { level: 1, range_value: 6, amplifier: 1, price: 4000, menu_name: "强化医疗光环 (半径6格, 瞬回15%, 恢复II)", icon: "textures/asiagobagels/vehicles/ui/healing.png" },
+  { level: 2, range_value: 8, amplifier: 2, price: 10000, menu_name: "高能战地医疗 (半径8格, 瞬回20%, 恢复III)", icon: "textures/asiagobagels/vehicles/ui/healing.png" }
  ]
 };
 

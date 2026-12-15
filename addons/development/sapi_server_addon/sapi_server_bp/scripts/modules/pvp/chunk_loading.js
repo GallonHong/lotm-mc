@@ -4,6 +4,7 @@ import { PVP_CONFIG as C } from './rules.js';
 export const INSTALLER_KEY='pvp:installer_restore_v1';
 export const LOAD_TIMEOUT_TICKS=2400; // 120 simulated seconds; generation is not synchronous.
 const activeInstallers=new Set();
+const pendingRecovery=new Set();
 const delay=ticks=>new Promise(resolve=>system.runTimeout(resolve,ticks));
 const valid=p=>{try{return !!p?.isValid();}catch{return false;}};
 const note=(p,text)=>{try{p.sendMessage(`§b[废土争夺战] §r${text}`);}catch{}};
@@ -67,11 +68,20 @@ export function recoverInstaller(player) {
   if(!r.admissionTag)player.removeTag('pvp:admission');
   player.setDynamicProperty(INSTALLER_KEY,undefined);
   note(player,'已恢复施工前的位置、模式和操作权限。');
- }catch(e){note(player,`施工状态恢复暂未完成，将自动重试：${e.message||e}`);console.warn(`[PVP installer recovery] ${e}`);}
+ }catch(e){
+  note(player,`施工状态恢复暂未完成，将自动重试：${e.message||e}`);console.warn(`[PVP installer recovery] ${e}`);
+  // Spawns and initialization cover offline players. Only failed restores
+  // need another attempt while the player is still online.
+  if(!pendingRecovery.has(player)){
+   pendingRecovery.add(player);
+   system.runTimeout(()=>{pendingRecovery.delete(player);recoverInstaller(player);},20);
+  }
+ }
  return true;
 }
 export function beginInstaller(player) {
  if(!valid(player))throw new Error('管理员不在线。');
+ const recordId=player.id;
  if(player.getDynamicProperty(INSTALLER_KEY)){
   recoverInstaller(player);
   if(player.getDynamicProperty(INSTALLER_KEY))throw new Error('上次施工状态尚未恢复，请先处理恢复。');
@@ -85,7 +95,11 @@ export function beginInstaller(player) {
   if(!valid(player))throw new ChunkLoadError('INSTALLER_LEFT','施工管理员已离线。');
   player.setGameMode(GameMode.spectator);player.inputPermissions.movementEnabled=false;
   player.teleport(location,{dimension:world.getDimension(C.dimension)});
- },finish(){activeInstallers.delete(player.id);recoverInstaller(player);}};
+ },finish(){
+  activeInstallers.delete(recordId);
+  // The installer can disconnect and rejoin while a tile is loading.
+  recoverInstaller(valid(player)?player:world.getAllPlayers().find(p=>p.id===recordId));
+ }};
 }
 
 let loadingTail=Promise.resolve();

@@ -33,6 +33,32 @@
       }
     },
     "component_groups": {
+      "apoc:city_minor_boss": {
+        "minecraft:health": {
+          "value": 320,
+          "max": 320
+        },
+        "minecraft:boss": {
+          "name": "暴食者",
+          "should_darken_sky": false,
+          "hud_range": 28
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/insured_guard_empty.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "0"
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 48,
+            "max_distance": 96
+          }
+        },
+        "minecraft:knockback_resistance": {
+          "value": 0.8
+        }
+      },
       "manalabs_zombie:digging_out": {
         "minecraft:movement": {
           "value": 0
@@ -124,7 +150,7 @@
           "attack_duration": 0.8,
           "hit_delay_pct": 0.5,
           "require_complete_path": true,
-          "reach_multiplier": 4.0,
+          "reach_multiplier": 4,
           "speed_multiplier": 1.35,
           "cooldown_time": 4,
           "priority": 0
@@ -187,6 +213,77 @@
       },
       "manalabs_zombie:despawn": {
         "minecraft:instant_despawn": {}
+      },
+      "apoc:insured_crate_guard": {
+        "minecraft:health": {
+          "value": 480,
+          "max": 480
+        },
+        "minecraft:boss": {
+          "name": "物资守卫 · 暴食者",
+          "should_darken_sky": false,
+          "hud_range": 32
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/insured_guard_empty.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "0"
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 48,
+            "max_distance": 96
+          }
+        }
+      },
+      "apoc:archive_3000": {
+        "minecraft:health": {
+          "value": 3000,
+          "max": 3000
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_3600": {
+        "minecraft:health": {
+          "value": 3600,
+          "max": 3600
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_4200": {
+        "minecraft:health": {
+          "value": 4200,
+          "max": 4200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_4800": {
+        "minecraft:health": {
+          "value": 4800,
+          "max": 4800
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
       }
     },
     "components": {
@@ -306,7 +403,7 @@
         ]
       },
       "minecraft:attack": {
-        "damage": 12
+        "damage": 48
       },
       "minecraft:follow_range": {
         "value": 64,
@@ -316,8 +413,8 @@
         "priority": 0,
         "must_see": true,
         "reselect_targets": true,
-        "within_radius": 25.0,
-        "must_see_forget_duration": 17.0,
+        "within_radius": 25,
+        "must_see_forget_duration": 17,
         "entity_types": [
           {
             "filters": {
@@ -449,6 +546,13 @@
       }
     },
     "events": {
+      "apoc:city_minor_boss": {
+        "add": {
+          "component_groups": [
+            "apoc:city_minor_boss"
+          ]
+        }
+      },
       "manalabs_zombie:randomize_close_attack": {
         "randomize": [
           {
@@ -562,6 +666,41 @@
       "manalabs_zombie:last_dmg_not_player": {
         "set_property": {
           "manalabs_zombie:last_dmg_player": false
+        }
+      },
+      "apoc:insured_crate_guard": {
+        "add": {
+          "component_groups": [
+            "apoc:insured_crate_guard"
+          ]
+        }
+      },
+      "apoc:archive_3000": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_3000"
+          ]
+        }
+      },
+      "apoc:archive_3600": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_3600"
+          ]
+        }
+      },
+      "apoc:archive_4200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_4200"
+          ]
+        }
+      },
+      "apoc:archive_4800": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_4800"
+          ]
         }
       }
     }

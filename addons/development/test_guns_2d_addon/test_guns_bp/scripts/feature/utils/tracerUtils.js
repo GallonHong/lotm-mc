@@ -20,7 +20,7 @@ export function drawTracerSegment(dimension, start, end, style) {
   variables.setFloat('variable.half_length', length / 2);
   variables.setFloat('variable.half_width', style.halfWidth);
   variables.setColorRGB('variable.tracer_color', style.color);
-  dimension.spawnParticle('test_gun:directional_tracer', center, variables);
+  dimension.spawnParticle(style.particle ?? 'test_gun:directional_tracer', center, variables);
   return 1;
  } catch {
   // Particles in unloaded chunks are optional feedback.

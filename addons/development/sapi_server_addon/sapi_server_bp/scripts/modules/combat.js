@@ -33,15 +33,16 @@ export class CombatManager {
 
  static recordProtectedAttack(attacker, victim) {
   if (!attacker || !victim || isMatchLocked(attacker) || isMatchLocked(victim)) return;
+  const key = `${attacker.id}:${victim.id}`;
+  const last = Number(this.crimeTicks.get(key) ?? -1000);
+  if (system.currentTick - last < 20) return;
   const zoneA = Integration.resolveCurrentZone(attacker.dimension.id, attacker.location);
   const zoneV = Integration.resolveCurrentZone(victim.dimension.id, victim.location);
   const protectedType = zoneA.type === "safe" || zoneV.type === "safe" ? "safe"
    : zoneA.type === "law" || zoneV.type === "law" ? "law" : "";
   if (!protectedType) return;
-  const key = `${attacker.id}:${victim.id}`;
-  const last = Number(this.crimeTicks.get(key) ?? -1000);
-  if (system.currentTick - last < 20) return;
   this.crimeTicks.set(key, system.currentTick);
+  this.scheduleExpiry();
   this.lastCriminalHit.set(victim.id, { attackerName: attacker.name, tick: system.currentTick, type: protectedType });
   WantedManager.addPoints(attacker, protectedType === "safe" ? 3 : 2, protectedType === "safe" ? "安全区攻击玩家" : "法制区攻击玩家");
  }
@@ -83,10 +84,16 @@ export class CombatManager {
    }
    this.recordProtectedAttack(attacker, victim);
   });
-  system.runInterval(() => {
+ }
+
+ static scheduleExpiry() {
+  if (this.expiryId !== undefined) return;
+  this.expiryId = system.runTimeout(() => {
+   this.expiryId = undefined;
    for (const [key, tick] of this.crimeTicks) if (system.currentTick - Number(tick) > 200) this.crimeTicks.delete(key);
    for (const [key, hit] of this.lastCriminalHit) if (system.currentTick - Number(hit.tick) > 400) this.lastCriminalHit.delete(key);
-  }, 200);
+   if (this.crimeTicks.size || this.lastCriminalHit.size) this.scheduleExpiry();
+  }, 201);
  }
 
  static onPlayerDeath(player) {

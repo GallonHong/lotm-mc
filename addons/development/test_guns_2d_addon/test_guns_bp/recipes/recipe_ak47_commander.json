@@ -1,34 +1,35 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_ak47_commander"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      " P ",
-      "RBS",
-      " N "
-    ],
-    "key": {
-      "P": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_ak47_commander"
       },
-      "R": {
-        "item": "test_gun:ak47"
-      },
-      "B": {
+      {
         "item": "test_gun:part_heavy_barrel"
       },
-      "S": {
-        "item": "test_gun:part_stock"
+      {
+        "item": "test_gun:part_tungsten_bolt"
       },
-      "N": {
-        "item": "minecraft:netherite_ingot"
+      {
+        "item": "test_gun:part_mech_chip"
+      },
+      {
+        "item": "test_gun:part_tech_data"
+      },
+      {
+        "item": "test_gun:part_superalloy"
+      },
+      {
+        "item": "test_gun:part_quantum"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:ak47_commander",
       "count": 1

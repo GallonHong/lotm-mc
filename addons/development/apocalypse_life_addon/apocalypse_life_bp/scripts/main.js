@@ -1,4 +1,7 @@
 import { armorVehicles, installArmoredSeats } from "./vehicles/ArmoredVehicles.js";
+import { menuPlayer } from "./runtime/online.js";
+import { useRappel } from "./pvpRappel.js";
+import { syncSchoolPoint, syncValleyLocator, forgetValleyMarker } from "./valleyLocator.js";
 import { PvpLifeManager } from "./pvp/PvpLifeManager.js";
 import { participant } from "./pvp/PvpLifePolicy.js";
 import { DroneClass } from "./drones/DroneClass.js";
@@ -10,12 +13,14 @@ import { VehicleMenu } from "./vehicles/VehicleMenu.js";
 import { FuelManager } from "./vehicles/FuelManager.js";
 import { VehicleGarageManager } from "./vehicles/VehicleGarageManager.js";
 import { FoodManager } from "./food/FoodManager.js";
+import { installNearbyOutlets } from "./vending/HopeOutlets.js";
 import { VendingMachine } from "./vending/VendingMachine.js";
 import { PianoSystem } from "./piano/PianoSystem.js";
 import { MedicalStation } from "./furniture/MedicalStation.js";
 import { TrainingTarget } from "./furniture/TrainingTarget.js";
 import { SeasonManager } from "./seasons/SeasonManager.js";
 import { TemperatureManager } from "./temperature/TemperatureManager.js";
+import { initChapter, tickChapter, recordHopeCraft, bindArcade } from "./story/ChapterOne.js";
 import { SeasonalEnvironment } from "./seasons/SeasonalEnvironment.js";
 import { DownedRescueManager } from "./rescue/DownedRescueManager.js";
 import * as VC from "./vehicles/VehicleConstants.js";
@@ -24,6 +29,14 @@ import { Config } from "./config.js";
 console.warn("[ApocalypseLife] Addon initializing with Vehicles, Foods, Medics, Vending Machines & Piano...");
 
 // Isolate synchronous subsystem failures without moving startup registrations to a later tick.
+// Applied to both native and scripted hits originating in the tutorial only.
+world.beforeEvents?.entityHurt?.subscribe(event=>{
+ if(event.cancel || event.hurtEntity?.typeId!=="minecraft:player" || !(event.damage>0))return;
+ const source=event.damageSource?.damagingEntity;
+ if(source?.hasTag("daily_valley_infected") && source.hasTag("daily_dungeon_enemy") &&
+    event.hurtEntity.hasTag("daily_in_dungeon"))event.damage=Math.min(source.typeId==="apoc:infected_tyrant" ? .4 : .5,event.damage);
+});
+
 function initSubsystem(name, initialize) {
  try { initialize(); }
  catch (error) { console.error(`[ApocalypseLife] ${name} init failed: ${error?.stack || error}`); }
@@ -34,12 +47,13 @@ initSubsystem("FoodManager", () => FoodManager.init());
 initSubsystem("VendingMachine", () => VendingMachine.init());
 initSubsystem("PianoSystem", () => PianoSystem.init());
 initSubsystem("TrainingTarget", () => TrainingTarget.init());
+initSubsystem("ChapterOne", initChapter);
 import("./arcade/ArcadeSystem.js")
- .then(({ initArcadeSystem }) => initSubsystem("ArcadeSystem", initArcadeSystem))
+ .then(({ initArcadeSystem, ensureHopeArcade }) => { initSubsystem("ArcadeSystem", initArcadeSystem); bindArcade(ensureHopeArcade); })
  .catch(error => console.error(`[ApocalypseLife] ArcadeSystem load failed: ${error?.stack || error}`));
 initSubsystem("SeasonManager", () => SeasonManager.init());
 initSubsystem("TemperatureManager", () => TemperatureManager.init());
-initSubsystem("SeasonalEnvironment", () => SeasonalEnvironment.init());
+initSubsystem("SeasonalEnvironment", () => SeasonalEnvironment.init(installNearbyOutlets,tickChapter));
 initSubsystem("DownedRescueManager", () => DownedRescueManager.init());
 initSubsystem("DroneClass", () => DroneClass.init());
 initSubsystem("PvpLifeManager", () => PvpLifeManager.init());
@@ -57,6 +71,17 @@ function subscribeAfterEvent(eventName, handler) {
  } catch {
   return false;
  }
+}
+
+// Daily Events uses server 1.x. Forward only crafted add-on items from the 2.x API.
+if (typeof system.sendScriptEvent === "function" && subscribeAfterEvent("playerCraftRecipe", ({player, itemStack}) => {
+ if(!player||!itemStack?.typeId)return;
+ if(itemStack.typeId==="ab_ve:bandage")return recordHopeCraft(player,itemStack.typeId,itemStack.amount||1);
+ if(!itemStack.typeId.startsWith("test_gun:"))return;
+ recordHopeCraft(player,itemStack.typeId);
+ system.sendScriptEvent("daily:craft_v1", JSON.stringify([player.id, itemStack.typeId, itemStack.amount]));
+})) {
+ system.run(() => system.sendScriptEvent("daily:craft_v1", "ready"));
 }
 
 const spawnerUseTick = new Map();
@@ -433,48 +458,32 @@ subscribeAfterEvent("itemUse", (event) => {
 });
 
 // 9. 跨包车载终端菜单联动 (从 SAPI Server 便捷终端唤起)
+world.afterEvents.playerLeave.subscribe(({playerId})=>forgetValleyMarker(playerId));
 if (system.afterEvents?.scriptEventReceive) {
  system.afterEvents.scriptEventReceive.subscribe((event) => {
+  if(event.id==="sapi:rappel")return useRappel(event.sourceEntity,event.message);
+  if(event.id==="daily:school_point")return syncSchoolPoint(event);
+  if(event.id==="daily:valley_locator")return syncValleyLocator(event);
+  if (event.id === "daily:valley_rescue") {
+   const p=event.sourceEntity, tag=event.message;
+   if (p?.typeId!=="minecraft:player" || !p.hasTag("daily_in_dungeon") ||
+       !/^daily_dng_[a-z0-9]+$/.test(tag) || !DownedRescueManager.isPlayerDowned(p)) return;
+   const [guide]=p.dimension.getEntities({type:"daily:valley_luyuan",tags:[tag],location:p.location,maxDistance:3,closest:1});
+   if (guide) DownedRescueManager.revivePlayer(p,"陆远");
+   return;
+  }
   // Chat confirmation tests the receiver without opening a form over chat.
   if (event.id === "drone:probe") {
    if (event.sourceEntity?.typeId === "minecraft:player") {
-    event.sourceEntity.sendMessage("§a[ApocalypseLife 1.4.17] 无人机事件监听正常。");
+    event.sourceEntity.sendMessage("§a[ApocalypseLife 1.4.40] 无人机事件监听正常。");
    }
    return;
   }
-  if (event.id === "vehicle:open_garage") {
-   let targetPlayer = null;
-   if (event.sourceEntity && event.sourceEntity.typeId === "minecraft:player") {
-    targetPlayer = event.sourceEntity;
-   } else if (event.message && event.message.includes("__sapi_player__=")) {
-    try {
-     const match = event.message.match(/__sapi_player__=([^&]+)/);
-     if (match && match[1]) {
-      const name = decodeURIComponent(match[1]);
-      targetPlayer = world.getAllPlayers().find(p => p.name === name);
-     }
-    } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
-   }
-   if (targetPlayer) {
-    VehicleGarageManager.openGarageMenu(targetPlayer);
-   }
-  }
-  if (event.id === "drone:open_hangar" || event.id === "drone:open_menu") {
-   let targetPlayer = null;
-   if (event.sourceEntity && event.sourceEntity.typeId === "minecraft:player") {
-    targetPlayer = event.sourceEntity;
-   } else if (event.message && event.message.includes("__sapi_player__=")) {
-    try {
-     const match = event.message.match(/__sapi_player__=([^&]+)/);
-     if (match && match[1]) {
-      const name = decodeURIComponent(match[1]);
-      targetPlayer = world.getAllPlayers().find(p => p.name === name);
-     }
-    } catch (e) { console.error("[ApocalypseLife] Failed to register ab_ve:entity_spawner:", e); }
-   }
-   if (targetPlayer) {
-    DroneMenu.openMainMenu(targetPlayer);
-   }
+  if (event.id === "vehicle:open_garage" || event.id === "drone:open_hangar" || event.id === "drone:open_menu") {
+   const player = menuPlayer(event);
+   if (!player) return;
+   if (event.id === "vehicle:open_garage") VehicleGarageManager.openGarageMenu(player);
+   else DroneMenu.openMainMenu(player);
   }
  });
 }
@@ -523,6 +532,7 @@ if (world.beforeEvents?.playerInteractWithBlock) {
   const player = event.player;
   const heldItem = getHeldMainhandItem(player) || event.itemStack;
 
+  if(event.cancel)return;
   // 手持指南针时直接执行唤起，绝不被无人机拦截
   if (heldItem?.typeId === "minecraft:compass" || heldItem?.typeId === "sapi:menu_compass") {
    system.runTimeout(() => {
@@ -567,7 +577,7 @@ if (world.beforeEvents?.playerInteractWithBlock) {
 if (world.beforeEvents?.playerInteractWithEntity) {
  world.beforeEvents.playerInteractWithEntity.subscribe((event) => {
   const player = event.player;
-  if (event.target?.typeId?.startsWith("vol_arcade:")) return;
+  if (event.target?.typeId?.startsWith("vol_arcade:") || event.target?.typeId?.startsWith("daily:lore_npc_") || event.target?.typeId?.startsWith("daily:hope_")) return;
   const heldItem = getHeldMainhandItem(player) || event.itemStack;
 
   if (heldItem?.typeId === "minecraft:compass" || heldItem?.typeId === "sapi:menu_compass") {

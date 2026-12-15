@@ -1,0 +1,176 @@
+{
+  "format_version": "1.17",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "case_outpost_defense_1",
+        "npc_name": "守备队长",
+        "text": "车已经到码头了。西楼墙上贴着住户名单，拿上它。东楼有个女孩一直不肯走。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_outpost_defense_1"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_outpost_defense_3",
+        "npc_name": "修表匠",
+        "text": "开发区候车室那只钟是我装的。我能自己走，你先去东楼。她说要等一个戴墨镜的人，我劝不动。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_outpost_defense_3"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_outpost_defense_4",
+        "npc_name": "东楼女孩",
+        "text": "姐姐许念在开发区等我。戴墨镜的叔叔说，港口的灯一亮就能上车。你会把灯点亮吗？",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_outpost_defense_4"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_outpost_defense_12",
+        "npc_name": "东楼女孩",
+        "text": "你见过那个戴墨镜的叔叔吗？上次他把座位让给了我，这次我想给他留一个。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_outpost_defense_12"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_storm_rescue_2_side",
+        "npc_name": "值班护士",
+        "text": "谢谢你来找我。带上柜子里的保温毯，别让周医生在外面淋太久。我从北边的安全通道出去。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_storm_rescue_2_side"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_storm_rescue_4",
+        "npc_name": "周医生",
+        "text": "样本怕热，人怕冷。你拿好箱子，我带着急救包。听见三声短铃，就往我身边靠。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_storm_rescue_4"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_convoy_escort_1",
+        "npc_name": "头车司机",
+        "text": "上车或沿公路走，都别落下后车。先检查油泵。桥那头的岗哨半小时前忽然不回话了。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_convoy_escort_1"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_convoy_escort_16",
+        "npc_name": "收货医生",
+        "text": "你听，是冷藏机转起来的声音。这一批能救下整个隔离区。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_convoy_escort_16"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_mutation_gauntlet_1",
+        "npc_name": "档案线人",
+        "text": "鉴定报告　尾音是零、七。七年前，雪山前哨的最后一笔补给也签了这个号码。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_mutation_gauntlet_1"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_mutation_gauntlet_6",
+        "npc_name": "调查队长",
+        "text": "你们前面是实验场的外门。我们的脚印到这里就断了。要是再听见这段话，记下日期。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_mutation_gauntlet_6"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_mutation_gauntlet_18",
+        "npc_name": "程洵",
+        "text": "我是程洵。别信广播，我在这里待了七年。去西门，我带你们走回忆廊。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_mutation_gauntlet_18"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_mutation_gauntlet_22",
+        "npc_name": "程洵",
+        "text": "要是进去以后见到一个熟人，先想想你最后一次见他的样子。记忆会把最痛的一刻改掉。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_mutation_gauntlet_22"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "case_mutation_gauntlet_45",
+        "npc_name": "程洵",
+        "text": "我负责记录回忆。起初，我们想让家属再见死者一次。后来母体学会了应答。第一声『爸爸』，是我教的。",
+        "buttons": [
+          {
+            "name": "我知道了",
+            "commands": [
+              "/execute as @initiator run scriptevent daily:archive_read case_mutation_gauntlet_45"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

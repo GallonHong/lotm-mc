@@ -1,0 +1,32 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.sg_rs1ma": {
+      "geometry": "Geometry.sg_rs1ma",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.sg_rs1ma"
+      ]
+    },
+    "controller.render.tg3d.sg_rs1ma_arms": {
+      "part_visibility": [
+        {
+          "m1014larm": "v.tg3d_free_offhand"
+        }
+      ],
+      "geometry": "Geometry.sg_rs1ma_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

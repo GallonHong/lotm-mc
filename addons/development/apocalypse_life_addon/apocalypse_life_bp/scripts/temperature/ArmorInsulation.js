@@ -58,6 +58,23 @@ const ARMOR_PROPERTIES = {
  "minecraft:netherite_chestplate": { cold: 0.16, heat: -0.08 }
 };
 
+const armorRules = Object.entries(ARMOR_PROPERTIES);
+const armorByType = new Map();
+function insulationFor(typeId) {
+ if (armorByType.has(typeId)) return armorByType.get(typeId);
+ const name = typeId.replace(/^[^:]+:/, "");
+ let result = ARMOR_PROPERTIES[typeId] || ARMOR_PROPERTIES[name] ||
+  armorRules.find(([key]) => name.includes(key))?.[1] || null;
+ if (!result) {
+  if (name.includes("helmet") || name.includes("boots")) result = { cold: 0.08, heat: 0 };
+  else if (name.includes("chest") || name.includes("vest")) result = { cold: 0.15, heat: 0 };
+  else if (name.includes("pants") || name.includes("leggings")) result = { cold: 0.12, heat: 0 };
+ }
+ if (armorByType.size >= 512) armorByType.clear();
+ armorByType.set(typeId, result);
+ return result;
+}
+
 export class ArmorInsulation {
  /**
   * 获取玩家全身护甲的综合防寒与散热系数
@@ -71,6 +88,7 @@ export class ArmorInsulation {
 
   let totalCold = 0;
   let totalHeat = 0;
+  let heavy = false;
 
   try {
    const equippable = player.getComponent("minecraft:equippable");
@@ -88,29 +106,11 @@ export class ArmorInsulation {
     if (!item) continue;
 
     const typeId = item.typeId;
-    // 去除命名空间前缀进行灵活模糊匹配
-    const cleanName = typeId.replace(/^[^:]+:/, "");
-
-    // 优先精准查找，其次模糊包含
-    let matched = ARMOR_PROPERTIES[typeId] || ARMOR_PROPERTIES[cleanName];
-    if (!matched) {
-     for (const [key, val] of Object.entries(ARMOR_PROPERTIES)) {
-      if (cleanName.includes(key)) {
-       matched = val;
-       break;
-      }
-     }
-    }
-
+    if(typeId === "test_gun:armor_hazmat_top" || typeId === "xp_backrooms:hazmat_suit_chestplate") heavy=true;
+    const matched = insulationFor(typeId);
     if (matched) {
      totalCold += matched.cold;
      totalHeat += matched.heat;
-    } else if (cleanName.includes("helmet") || cleanName.includes("boots")) {
-     totalCold += 0.08;
-    } else if (cleanName.includes("chest") || cleanName.includes("vest")) {
-     totalCold += 0.15;
-    } else if (cleanName.includes("pants") || cleanName.includes("leggings")) {
-     totalCold += 0.12;
     }
    }
   } catch (e) {
@@ -118,6 +118,7 @@ export class ArmorInsulation {
   }
 
   return {
+   ...(heavy ? {heavy:true} : {}),
    coldResistance: Math.max(0, Math.min(0.85, totalCold)), // 封顶 85% 防寒减免
    heatResistance: Math.max(-0.5, Math.min(0.5, totalHeat))
   };

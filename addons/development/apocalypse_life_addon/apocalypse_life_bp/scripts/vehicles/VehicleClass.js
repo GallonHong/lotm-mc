@@ -5,10 +5,11 @@ import * as VC from "./VehicleConstants.js";
 import { VehicleSpecificFunctions } from "./VehicleSpecificFunctions.js";
 import { FuelManager } from "./FuelManager.js";
 import { VehicleGarageManager } from "./VehicleGarageManager.js";
+import { ActiveMap } from "../runtime/ActiveMap.js";
 
 const vehicleKinds = new Map(Object.entries(VC.vehicles).flatMap(([kind, models]) =>
  models.map(model => [model.name, kind])));
-const loadedVehicles = new Map();
+const loadedVehicles = new ActiveMap(1,()=>VehicleClass.updateAllVehicles());
 
 export class VehicleClass {
  static crackingTimers = new Map();
@@ -207,7 +208,6 @@ export class VehicleClass {
     for (const entity of world.getDimension(dimension).getEntities({families:["ab_ve.vehicle"]})) track(entity);
    }
   });
-  system.runInterval(() => VehicleClass.updateAllVehicles(), 1);
  }
 
  static updateAllVehicles() {

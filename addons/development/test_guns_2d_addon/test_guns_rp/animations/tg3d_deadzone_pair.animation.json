@@ -1,0 +1,90 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.dz_pair.m79": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1,
+      "anim_time_update": "variable.tg3d_progress",
+      "bones": {
+        "dz_barrel": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.04763": [
+              0.0,
+              0,
+              0
+            ],
+            "0.09523": [
+              36.0,
+              0,
+              0
+            ],
+            "0.83334": [
+              36.0,
+              0,
+              0
+            ],
+            "0.86906": [
+              0.0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.tg3d.dz_pair.m1897": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.52,
+      "anim_time_update": "variable.tg3d_elapsed",
+      "bones": {
+        "dz_pump": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.28336": [
+              0,
+              0,
+              0.0
+            ],
+            "0.34": [
+              0,
+              0,
+              1.265
+            ],
+            "0.39664": [
+              0,
+              0,
+              1.265
+            ],
+            "0.51": [
+              0,
+              0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.tg3d.m1897.clearance": {
+      "loop": true,
+      "bones": {
+        "view_stock": {
+          "scale": "1 - math.hermite_blend(math.clamp((v.tg3d_aim - 0.18) / 0.55,0,1))"
+        }
+      }
+    }
+  }
+}

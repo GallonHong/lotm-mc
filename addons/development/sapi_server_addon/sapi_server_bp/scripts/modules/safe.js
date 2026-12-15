@@ -1,3 +1,4 @@
+import { isNavigation } from "./navigationItem.js";
 import { allowOrdinaryAction, isMatchLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData, ModalFormData } from "@minecraft/server-ui";
@@ -21,6 +22,9 @@ export class SafeManager {
  static attempts = new Map();
  static damageNotices = new Map();
  static nativeDamageTicks = new Map();
+ static loadedSafes = new Map();
+ static watchdogId;
+ static needsDiscovery = false;
  static transactionLocks = new Set();
  static registered = false;
 
@@ -84,7 +88,44 @@ export class SafeManager {
 
   // Test Gun 等 Addon 可能直接修改 health，完全绕过 hurt 事件。
   // 每 tick 检测百万原生生命的差值，把差值换算成保险箱耐久伤害后回满。
-  system.runInterval(() => this.watchdog(), Math.max(1, Number(this.settings.watchdogTicks || 1)));
+  // Seed already-loaded chunks once. The direct-health watchdog then only
+  // checks live safes, including those brought back by chunk loads.
+  const track = ({entity}) => {
+   try { if (entity.typeId === SAFE_TYPE) this.trackSafe(entity); } catch {}
+  };
+  try {
+   world.afterEvents.entityLoad.subscribe(track);
+   world.afterEvents.entitySpawn.subscribe(track);
+  } catch (error) {
+   this.needsDiscovery = true;
+   console.warn('[Safe] Entity lifecycle events unavailable: ' + error);
+  }
+  system.run(() => {
+   this.discoverSafes();
+   if (this.needsDiscovery) this.ensureWatchdog();
+  });
+ }
+
+ static ensureWatchdog() {
+  if (this.watchdogId !== undefined) return;
+  this.watchdogId = system.runInterval(() => this.watchdog(), Math.max(1, Number(this.settings.watchdogTicks || 1)));
+ }
+
+ static trackSafe(safe) {
+  if (!this.validSafe(safe)) return;
+  this.loadedSafes.set(safe.id, safe);
+  if(this.manors)try{this.manors.track(safe);}catch(error){console.warn("[Safe] index "+error);}
+  this.ensureWatchdog();
+ }
+
+ static discoverSafes(dimensions = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"]) {
+  for (const id of dimensions) {
+   try {
+    for (const safe of world.getDimension(id).getEntities({type:SAFE_TYPE})) this.trackSafe(safe);
+   } catch {
+    if (!this.needsDiscovery) system.runTimeout(() => this.discoverSafes([id]), 100);
+   }
+  }
  }
 
  static validSafe(safe) {
@@ -168,6 +209,7 @@ export class SafeManager {
 
   const location = { x: block.location.x + 0.5, y: block.location.y + 1, z: block.location.z + 0.5 };
   const dimension = block.dimension || player.dimension;
+  if(this.manors&&!this.manors.space(dimension.id,location))return Utils.tell(player,"§e保险箱名额已满，请升级庄园。");
   if (!this.placementAllowed(player, dimension, location)) {
    Utils.tell(player, "§c此处禁止放置保险箱。");
    Utils.sound.fail(player);
@@ -212,9 +254,14 @@ export class SafeManager {
 
  static deploy(player, dimension, location, password) {
   if (!allowOrdinaryAction(player)) return false;
+  if(!this.placementAllowed(player,dimension,location)||this.manors?.affected(dimension.id,location))return Utils.tell(player,"§e当前无法部署。");
+  if(this.manors&&!this.manors.space(dimension.id,location))return Utils.tell(player,"§e保险箱名额已满，请升级庄园。");
+  if(dimension.getEntities({type:SAFE_TYPE,location,maxDistance:1.1}).length)return Utils.tell(player,"§e位置已被占用。");
   let safe = null;
   try {
    safe = dimension.spawnEntity(SAFE_TYPE, location);
+   this.trackSafe(safe);
+   this.manors?.track(safe);
    const salt = this.createSalt();
    Utils.setProp(safe, PROP_OWNER, player.name);
    Utils.setProp(safe, PROP_SALT, salt);
@@ -232,7 +279,7 @@ export class SafeManager {
    Utils.tell(player, `§a保险箱已部署，初始耐久 §e${this.settings.maxDurability || 2000}§a。请牢记密码。`);
    Utils.sound.success(player);
   } catch (error) {
-   try { safe?.remove(); } catch {}
+   try { if(safe)this.manors?.track(safe,true);safe?.remove(); } catch {}
    Utils.tell(player, "§c保险箱部署失败，部署器未消耗或已返还。");
    console.warn(`[Safe] deployment failed: ${error}`);
   }
@@ -288,23 +335,25 @@ export class SafeManager {
   for (const [id, damagedAt] of this.nativeDamageTicks) {
    if (tick - Number(damagedAt) > 4) this.nativeDamageTicks.delete(id);
   }
-  for (const dimensionId of ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"]) {
-   let safes = [];
-   try { safes = world.getDimension(dimensionId).getEntities({ type: SAFE_TYPE }); }
-   catch { continue; }
-   for (const safe of safes) {
+  if (this.needsDiscovery) this.discoverSafes();
+  for (const [id, safe] of this.loadedSafes) {
+    if (!this.validSafe(safe)) { this.loadedSafes.delete(id); continue; }
     const missing = this.restoreNativeHealth(safe);
     if (missing <= 0 || this.isBreached(safe)) continue;
     const eventTick = Number(this.nativeDamageTicks.get(safe.id) ?? -1000);
     if (tick - eventTick <= 1) continue;
     // 没有伤害事件却出现生命差值，说明其他 Addon 直接写入了 health。
     this.applyVirtualDamage(safe, null, missing, true);
-   }
+  }
+  if (!this.needsDiscovery && !this.loadedSafes.size && !this.nativeDamageTicks.size && this.watchdogId !== undefined) {
+   system.clearRun(this.watchdogId);
+   this.watchdogId = undefined;
   }
  }
 
  static applyVirtualDamage(safe, damageSource, rawDamage, allowUnknownSource = false) {
   if (!this.validSafe(safe) || this.isBreached(safe)) return;
+  if(this.manors?.protectSafe(safe))return;
   const attacker = this.damagingPlayer(damageSource);
   if (!attacker && !allowUnknownSource) return;
 
@@ -357,6 +406,7 @@ export class SafeManager {
  }
 
  static requestAccess(player, safe) {
+  if(player.hasTag("sapi_manor_raider"))return;
   if (!allowOrdinaryAction(player)) return false;
   if (!Utils.isValid(player) || !this.validSafe(safe)) return;
   if (!this.requireInteractionDistance(player, safe)) return;
@@ -452,7 +502,7 @@ export class SafeManager {
   const playerContainer = player.getComponent("minecraft:inventory")?.container || player.getComponent("inventory")?.container;
   const safeContainer = this.getContainer(safe);
   if (!playerContainer || !safeContainer) return;
-  const stacks = this.occupiedSlots(playerContainer);
+  const stacks = this.occupiedSlots(playerContainer).filter(row=>!isNavigation(row.item));
   const actions = [];
   const form = new ActionFormData().title("§l§a存入保险箱")
    .body(stacks.length ? "§f点击后会存入该格的整组物品。" : "§f背包中没有可存入的物品。");
@@ -512,6 +562,7 @@ export class SafeManager {
   this.transactionLocks.add(safe.id);
   try {
    const item = source.getItem(sourceIndex);
+   if(action==="存入" && isNavigation(item))return;
    if (!item) return;
    const originalAmount = item.amount;
    const leftover = destination.addItem(item.clone());
@@ -522,7 +573,8 @@ export class SafeManager {
     return;
    }
    source.setItem(sourceIndex, leftover || undefined);
-   Utils.tell(player, `§a已${action} §e${this.itemLabel(item)} §ax${moved}。`);
+   if(action==="存入"&&player.hasTag("hope_orientation"))try{player.runCommand("scriptevent hope:lesson safe");}catch{}
+   Utils.hint(player, `§a已${action} §e${this.itemLabel(item)} §ax${moved}。`);
    AuditManager.log(action === "存入" ? "safe_deposit" : "safe_withdraw", player, safe.id, `${item.typeId} x${moved}`);
   } catch (error) {
    console.warn(`[Safe] ${action} transaction failed: ${error}`);
@@ -586,7 +638,7 @@ export class SafeManager {
     return;
    }
    AuditManager.log("safe_recover", player, safe.id, `remaining=${Math.ceil(this.durability(safe))}`);
-   try { safe.remove(); } catch {}
+   try { this.manors?.track(safe,true);safe.remove(); } catch {}
    Utils.tell(player, "§a保险箱已回收；再次放置时会恢复 2000 满耐久。");
    Utils.sound.success(player);
   });

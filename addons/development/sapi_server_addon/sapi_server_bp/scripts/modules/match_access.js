@@ -20,13 +20,7 @@ export function isExtractionLocked(player) {
 export function isBackroomsLocked(player) {
  try {
   if (!player) return false;
-  if (player.hasTag("apoc_backrooms:in_backrooms")) return true;
-  if (player.dimension?.id !== "minecraft:overworld") return false;
-  const loc = player.location;
-  if (!loc) return false;
-  const x = loc.x, z = loc.z;
-  return (x > 25000 && x < 32500 && z > 25000 && z < 32500) ||
-   (x >= -131072 && x < -24961 && z > -131072 && z < -24961);
+  return player.dimension?.id === "apoc_backrooms:liminal" || player.hasTag("apoc_backrooms:in_backrooms");
  } catch { return false; }
 }
 // This guards out-of-activity services (teleport, storage, commerce), not

@@ -5,7 +5,7 @@
 export const FLAMETHROWER = Object.freeze({
  id: 'test_gun:flamethrower', ammoId: 'test_gun:high_pressure_fuel',
  range: 10, halfAngleDegrees: 25, interval: 4, damage: 10,
- capacity: 60, reloadTicks: 60, armorPenetration: 0.15,
+ capacity: 60, reloadTicks: 98, armorPenetration: 0.15,
  heatThreshold: 5, heatExpiryTicks: 30, burnTicks: 80,
  burnInterval: 10, burnDamage: 1,
  guardTicks: 12, maxReplay: 4096, maxSources: 4096, maxHeatEntries: 8192,

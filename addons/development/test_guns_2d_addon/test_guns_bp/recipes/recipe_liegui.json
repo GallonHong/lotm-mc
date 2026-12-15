@@ -1,43 +1,35 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_liegui"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "HPH",
-      "RCT",
-      "SNF"
-    ],
-    "key": {
-      "H": {
-        "item": "test_gun:part_heavy_barrel"
-      },
-      "P": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_liegui"
       },
-      "R": {
-        "item": "test_gun:part_receiver"
+      {
+        "item": "test_gun:part_heavy_barrel"
       },
-      "C": {
+      {
+        "item": "test_gun:part_circuit"
+      },
+      {
         "item": "test_gun:part_plasma_core"
       },
-      "T": {
-        "item": "test_gun:part_tungsten_bolt"
+      {
+        "item": "test_gun:part_ion_thruster"
       },
-      "S": {
-        "item": "test_gun:part_stock"
+      {
+        "item": "test_gun:part_superalloy"
       },
-      "N": {
-        "item": "minecraft:netherite_ingot"
-      },
-      "F": {
-        "item": "test_gun:part_military_fcu"
+      {
+        "item": "test_gun:part_quantum"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:liegui",
       "count": 1

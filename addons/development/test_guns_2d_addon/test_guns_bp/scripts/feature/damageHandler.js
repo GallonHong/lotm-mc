@@ -1,3 +1,5 @@
+import { Heavy } from './heavySkills.js';
+import { legendaryImpact, prepareFeedback, confirmFeedback } from './paintingExecution.js';
 import { ShieldEngine } from './shieldEngine.js';
 import { getInnateArmorPoints } from './utils/mobArmor.js';
 import { CUSTOM_SHIELDS, SHIELD_IDS, calculateShieldBlock, isFrontalShieldHit, riotReflectActive } from './utils/shieldRules.js';
@@ -136,6 +138,27 @@ export const ARMOR_PIECE_VALUES = {
  cloth_trackpants_black: 2
 };
 
+// Mob equipment is not exposed by every Bedrock equippable implementation.
+function combatGear(entity) {
+ if(entity?.typeId!=='apoc:pvp_bot'){
+  const eq=entity?.getComponent?.('minecraft:equippable');
+  if(!eq||!entity.hasTag?.('pvp:active'))return eq;
+  // One hit only. Never retain mutable item stacks between shots or across a durability commit.
+  const slots=new Map();
+  return {getEquipment(slot){
+   if(!slots.has(slot))slots.set(slot,eq.getEquipment(slot));
+   return slots.get(slot);
+  }};
+ }
+ const tags=entity.getTags();
+ return {getEquipment(slot){
+  const key=slot===EquipmentSlot.Chest?'armor':slot===EquipmentSlot.Offhand?'shield':slot===EquipmentSlot.Mainhand?'gun':'';
+  if(!key)return;
+  const prefix='pvp:'+key+':';
+  const typeId=tags.find(t=>t.startsWith(prefix))?.slice(prefix.length);
+  return typeId?{typeId}:undefined;
+ }};
+}
 export class DamageHandler {
 	/**
 	 * 获取实体当前装甲的总抗击退比例 (0.0 ~ 1.0, 1.0 为 100% 击退免疫 / 无击退效果)
@@ -149,7 +172,7 @@ export class DamageHandler {
  /**
   * 估算目标实体的综合护甲点数 (0 ~ 24+)
   */
- static estimateArmorPoints(entity, ignoreShields = false) {
+ static estimateArmorPoints(entity, ignoreShields = false, gear) {
   if (!entity || !isEntityValid(entity)) return 0;
   // Apocalypse Life drones carry intrinsic chassis armor instead of equipment.
   const intrinsic = intrinsicArmorPoints(entity.typeId);
@@ -158,7 +181,7 @@ export class DamageHandler {
   // Assigned spawn armor is the total rating, not added to cosmetic random gear.
   if (innateArmor !== null) return innateArmor;
   try {
-   const equippable = entity.getComponent('minecraft:equippable');
+   const equippable = gear ?? combatGear(entity);
    if (!equippable) return 0;
 
    let points = 0;
@@ -232,8 +255,8 @@ export class DamageHandler {
   if (armorPoints <= 0) return allowFractional ? baseDamage : Math.max(1.0, Math.round(baseDamage * 10) / 10);
   const effectivePiercing = Math.max(0, Math.min(1.0, armorPiercing !== undefined ? armorPiercing : 0.25));
   const effectiveArmor = Math.max(0, armorPoints * (1.0 - effectivePiercing));
-  // 强化护甲曲线：分母 16 -> 12，上限 70% -> 80%；保留各武器穿甲与动能保底。
-  const reductionRatio = Math.min(0.80, effectiveArmor / (effectiveArmor + 12.0));
+  // Shared PvE/PvP curve. Only the attack's own damage floor limits mitigation.
+  const reductionRatio = effectiveArmor / (effectiveArmor + 12.0);
   const reducedDamage = baseDamage * (1.0 - reductionRatio);
   const floorDamage = baseDamage * (floorRatio !== undefined ? floorRatio : 0.20);
   const finalDamage = Math.max(floorDamage, reducedDamage);
@@ -255,7 +278,7 @@ export class DamageHandler {
  /** Resolve only a fresh, frontal scripted shield hit. No HP changes here.
   * A fully blocked hit returns false from handleHit so callers cannot add DOT,
   * heat, hit-count passives or attacker healing. Shield feedback/wear is separate. */
- static resolveShieldHit(target, shooter, incoming, impactLocation, gun = {}) {
+ static resolveShieldHit(target, shooter, incoming, impactLocation, gun = {}, gear) {
   const result = { damage: incoming, blockedDamage: 0, slot: undefined, respond: undefined };
   // Flamethrower direct pulses and their burns ignore shield guard.
   // Return before equipment selection: no flat/percent block, reflection or shield wear.
@@ -264,18 +287,42 @@ export class DamageHandler {
   if (!(Number.isFinite(incoming) && incoming > 0) || gun.damageOverTime || gun.techniqueShieldResolved || isCombatDowned(target) || isProtectedTeammate(shooter, target)) return result;
   try {
    if (['creative', 'spectator'].includes(String(target.getGameMode?.()).toLowerCase())) return result;
-   const eq = target.getComponent?.('minecraft:equippable');
+   const eq = gear ?? combatGear(target);
    const off = eq?.getEquipment(EquipmentSlot.Offhand), main = eq?.getEquipment(EquipmentSlot.Mainhand);
    const item = SHIELD_IDS.includes(off?.typeId) ? off : SHIELD_IDS.includes(main?.typeId) ? main : null;
-   if (!item || !isFrontalShieldHit(target, shooter)) return result;
+   const axe=main?.typeId==='test_gun:tactical_axe';
+   if(!item&&!axe)return result;
+   const front=isFrontalShieldHit(target,shooter);
+   if(axe){
+    // Passive applies whenever equipped. Raising the axe only reduces the front-facing remainder.
+    const braced=front&&this.axeGuard?.(target);
+    result.damage=Math.max(0,incoming-12)*(braced ? .35 : 1);
+    result.blockedDamage=incoming-result.damage;
+    result.respond=()=>{try{target.dimension.playSound('item.shield.block',target.location,{volume:.7,pitch:1.1});}catch{}};
+   }
+   // Compare the two guards on the same raw hit. Never charge both or stack reductions.
+   if(!item||!front)return result;
    const dur = item.getComponent?.('minecraft:durability');
    if (dur && dur.damage >= dur.maxDurability) return result;
-   const block = calculateShieldBlock(incoming, item.typeId, !!target.isSneaking);
+   const block = calculateShieldBlock(incoming, item.typeId, target.typeId==='apoc:pvp_bot'?!!target.getProperty?.('apoc:bot_crouch'):!!target.isSneaking);
+   if(axe&&!gun.techniqueParried&&block.damage>=result.damage)return result;
    if (gun.techniqueParried && CUSTOM_SHIELDS.includes(item.typeId)) { block.damage = 0; block.blockedDamage = incoming; }
    result.damage = block.damage; result.blockedDamage = block.blockedDamage;
    result.slot = EquipmentWear.isShield(item) ? (item === off ? EquipmentSlot.Offhand : EquipmentSlot.Mainhand) : undefined;
    const location = target.location;
    result.respond = () => {
+    if(target.typeId==='apoc:pvp_bot'&&CUSTOM_SHIELDS.includes(item.typeId)&&block.blockedDamage>0){
+     try{
+      const wear=Math.max(1,Math.floor(block.blockedDamage*(gun.id==='test_gun:m79'?2:1)/4));
+      const total=(target.getDynamicProperty('tg:bot_shield_wear')||0)+wear;
+      target.setDynamicProperty('tg:bot_shield_wear',total);
+      if(total>=(item.typeId==='test_gun:riot_shield'?500:350)){
+       target.removeTag('pvp:shield:'+item.typeId);
+       target.removeTag('pvp:reflecting');
+       target.runCommand('replaceitem entity @s slot.weapon.offhand 0 air');
+      }
+     }catch{}
+    }
     try {
      target.dimension.playSound('item.shield.block', location, { volume: 1.3, pitch: 1.1 });
      target.dimension.playSound('random.anvil_land', location, { volume: 0.7, pitch: 1.9 });
@@ -304,6 +351,23 @@ export class DamageHandler {
  /**
   * 执行综合伤害结算
   */
+ // Recover only confirmed HP loss. Absorption, blocked damage and overkill do not count.
+ static drainOverdrive(shooter, target, buff, before, impact) {
+  try {
+   if (!shooter?.isValid || isCombatDowned(shooter)) return;
+   const after = target.getComponent('minecraft:health')?.currentValue;
+   const hp = shooter.getComponent('minecraft:health');
+   if (!hp || !(hp.currentValue > 0) || !Number.isFinite(after)) return;
+   const lost = Math.min(impact, before - Math.max(0, after));
+   const heal = Math.min(lost * buff.drain, buff.remainingHeal, hp.effectiveMax - hp.currentValue);
+   if (heal > 0) {
+    const old = hp.currentValue;
+    hp.setCurrentValue(old + heal);
+    buff.remainingHeal = Math.max(0, buff.remainingHeal - Math.max(0, hp.currentValue - old));
+   }
+  } catch { /* A disappearing target cannot grant healing or invalidate a hit. */ }
+ }
+
  static handleHit(projectile, shooter, target, gun, impactLocation, directShot = null) {
   if (!target || !isEntityValid(target)) return;
   if (shooter && target.id === shooter.id) return;
@@ -318,18 +382,18 @@ export class DamageHandler {
   const targetLoc = target.location;
   const distance = MathUtils.distance(shooterLoc, targetLoc);
 
-  const baseDmg = stats.damage;
+  const baseDmg = stats.damage * (gun.pact?.multiplier(target) ?? 1);
   const dropFactor = Math.max(0.3, 1.0 - distance * (stats.damageDropOff ?? 0.02));
   let currentDamage = baseDmg * dropFactor;
 
   // ----------------------------------------------------
   // 1.1 射手战术装备攻击属性与致命暴击结算 (Offensive Stats & Critical Strike)
   // ----------------------------------------------------
-  let critRate = 0.05; // 基础 5% 暴击率
+  let critRate = 0.05 + (gun.meleeFinisher ? .2 : 0) + (gun.overdrive?.critBonus ?? 0); // 基础 5% 暴击率
   let critMultiplier = 1.5; // 基础 1.5x 暴击伤害倍率
   let dmgMultiplier = 1.0; // 武器基础伤害修正
 
-  const shooterEquip = (shooter && isEntityValid(shooter)) ? shooter.getComponent?.('minecraft:equippable') : undefined;
+  const shooterEquip = (shooter && isEntityValid(shooter)) ? combatGear(shooter) : undefined;
   const sHead = (shooterEquip?.getEquipment(EquipmentSlot.Head)?.typeId || '').toLowerCase();
   const sChest = (shooterEquip?.getEquipment(EquipmentSlot.Chest)?.typeId || '').toLowerCase();
   const sLegs = (shooterEquip?.getEquipment(EquipmentSlot.Legs)?.typeId || '').toLowerCase();
@@ -442,7 +506,7 @@ export class DamageHandler {
   dmgMultiplier += droneBuff.damage;
 
   // 1.3 幸存者战斗潜能属性强化 (Gene Combat Attributes)
-  if (shooter && shooter.typeId === 'minecraft:player') {
+  if (shooter && ['minecraft:player','apoc:pvp_bot'].includes(shooter.typeId)) {
    const gene = readGeneCombatAttributes(shooter);
    if (gene.critRate > 0) {
     critRate += gene.critRate;
@@ -459,11 +523,7 @@ export class DamageHandler {
   }
 
   // Probability only is clamped; no new cap reduces any pre-existing damage/passive.
-  const minigunBuff = gun?.id === 'test_gun:m134' && SkillManager.hasMinigunBuff(shooter, gun);
-  if (minigunBuff) {
-   critRate = 1.0;
-   dmgMultiplier += 0.20;
-  }
+  if(gun.forge) dmgMultiplier+=gun.forge.boost;
   critRate = Math.max(0, Math.min(1, critRate));
   currentDamage *= dmgMultiplier;
 
@@ -474,7 +534,7 @@ export class DamageHandler {
   }
 
   // 2. 目标防具减免被动检测 (Tactical Armor Passives)
-  const targetEquip = target.getComponent?.('minecraft:equippable');
+  const targetEquip = combatGear(target);
   const chestItem = targetEquip?.getEquipment(EquipmentSlot.Chest);
   const headItem = targetEquip?.getEquipment(EquipmentSlot.Head);
 
@@ -510,9 +570,9 @@ export class DamageHandler {
   }
 
   // Resolve offense completely, then shield, then defender armor/passives.
-  // 3.1 M1014 泰坦壁垒：【重装过载 / Armor-Scale Dynamic Damage】(自身护甲越厚伤害越高)
+  // 3.1 RS1-MA「铁幕」：【重装过载 / Armor-Scale Dynamic Damage】(自身护甲越厚伤害越高)
   if (gun.id === 'test_gun:m1014_ward' || gun.isArmorScaled) {
-   const shooterArmor = (shooter && isEntityValid(shooter)) ? this.estimateArmorPoints(shooter) : 0;
+   const shooterArmor = (shooter && isEntityValid(shooter)) ? this.estimateArmorPoints(shooter,false,shooterEquip) : 0;
    // 每点自身护甲增伤 3.0% (满护甲 20点增伤 60%，泰坦套24点增伤 72%)
    const armorBonusRatio = 1.0 + Math.min(1.0, shooterArmor * 0.03);
    currentDamage *= armorBonusRatio;
@@ -523,12 +583,14 @@ export class DamageHandler {
   }
 
   if (epicHit) currentDamage *= epicHit.multiplier;
-  const shield = this.resolveShieldHit(target, shooter, currentDamage, impactLocation, gun);
+  const shield = this.resolveShieldHit(target, shooter, currentDamage, impactLocation, gun, targetEquip);
   const activeShieldSlot = shield.slot, blockedDamage = shield.blockedDamage + Math.max(0, Number(gun.techniqueShieldBlocked) || 0);
   const shieldResponse = shield.respond;
+  // M79 doubles wear only on a confirmed arena shield block. Reflection still uses the real hit.
+  const shieldWear = gunId==='test_gun:m79' && target.hasTag?.('pvp:active') ? blockedDamage*2 : blockedDamage;
   currentDamage = shield.damage;
   if (blockedDamage > 0 && currentDamage <= 0) {
-   EquipmentWear.block(target, activeShieldSlot, blockedDamage);
+   EquipmentWear.block(target, activeShieldSlot, shieldWear);
    shieldResponse?.();
    return false;
   }
@@ -542,7 +604,7 @@ export class DamageHandler {
   }
 
   // 幸存者战术防卫免伤 (Target Gene Damage Reduction)
-  if (target && target.typeId === 'minecraft:player') {
+  if (target && ['minecraft:player','apoc:pvp_bot'].includes(target.typeId)) {
    const targetGene = readGeneCombatAttributes(target);
    const geneReduction = Math.max(0, Math.min(0.5, targetGene.damageReduction));
    if (geneReduction > 0) currentDamage *= 1 - geneReduction;
@@ -595,9 +657,6 @@ export class DamageHandler {
   } else if (gunId.includes('usas12')) {
    finalPenetration = 0.35;
    floorRatio = 0.22;
-  } else if (gunId.includes('dbss')) {
-   finalPenetration = 0.40;
-   floorRatio = 0.30;
   } else if (gunId.includes('rpg')) {
    finalPenetration = 0.80;
    floorRatio = 0.50;
@@ -613,17 +672,37 @@ export class DamageHandler {
   }
 
   // 4. 护甲与穿透计算 (双曲递减曲线 + 保底动能伤害)
-  const armorPoints = this.estimateArmorPoints(target, gun.isFlamethrower || gun.id === 'test_gun:flamethrower');
+  if(gun.forge)finalPenetration=Math.min(1,finalPenetration+gun.forge.pen);
+  const armorPoints = Heavy.armor(target)*this.estimateArmorPoints(target, gun.isFlamethrower || gun.id === 'test_gun:flamethrower',targetEquip);
   if (gun.tier === 'rare' && gunId !== 'test_gun:scarh') finalPenetration = Math.max(0, finalPenetration - 0.03);
   if (Number.isFinite(gun.fixedArmorPenetration)) finalPenetration = Math.max(0, Math.min(1, gun.fixedArmorPenetration));
   if (epicHit?.penetration !== null && epicHit?.penetration !== undefined) finalPenetration = epicHit.penetration;
-  const finalDamage = this.calculateArmorReduction(currentDamage, armorPoints, finalPenetration, floorRatio, blockedDamage > 0 || gun.isFlamethrower || gun.damageOverTime);
+  let finalDamage = this.calculateArmorReduction(currentDamage, armorPoints, finalPenetration, floorRatio, blockedDamage > 0 || gun.isFlamethrower || gun.damageOverTime);
 
+  if(target.typeId==='minecraft:player' && shooter &&
+     (!isMelee || gun.isBaizhan || gun.isRailCannon) && !gun.skipArenaBarrier &&
+     !gun.damageOverTime && !gun.isFlamethrower && !gun.skillDamage && this.guardArenaShot){
+   finalDamage=this.guardArenaShot(target,shooter,finalDamage);
+   if(finalDamage<=0){
+    // The mounted barrier absorbed only the remainder. Settle the offhand
+    // shield's own wear and feedback once, without applying a zero-HP hit.
+    if(blockedDamage>0){
+     EquipmentWear.block(target,activeShieldSlot,shieldWear);
+     shieldResponse?.();
+    }
+    return false;
+   }
+  }
   // 5. 施加无敌帧穿透伤害 (EntityDamageCause.override)
   const isFlame = !!(gun.isFlamethrower || gun.id === 'test_gun:flamethrower');
-  const skipScriptKnockback = gun.skipScriptKnockback || (!isMelee && !isShotgun && !isLmg && !isSpecial && !isEnergy &&
+  const arenaBullet=target.hasTag?.('pvp:active')&&shooter?.hasTag?.('pvp:active')&&
+   !isMelee&&!isSpecial&&!isEnergy&&!gun.skillDamage&&!gun.isGrenadeLauncher&&!gun.isRocketLauncher;
+  const skipScriptKnockback = arenaBullet || gun.skipScriptKnockback || (!isMelee && !isShotgun && !isLmg && !isSpecial && !isEnergy &&
    gun.ammoTypeId !== 'test_gun:ammo_50cal' && (isPistol || isSmg || isRifle || isSniper));
-  const kbResistance = skipScriptKnockback ? 0 : ArmorEngine.getKnockbackResistance(target);
+  let kbResistance = skipScriptKnockback ? 0 : ArmorEngine.getKnockbackResistance(target);
+  if (isShotgun && target.typeId !== "minecraft:player" && target.hasTag("apoc_city_high_knockback")) {
+   kbResistance = Math.min(kbResistance, 0.45);
+  }
   try {
    const damageOptions = {
     cause: EntityDamageCause.override,
@@ -635,9 +714,30 @@ export class DamageHandler {
    const hullFactor = hull?.typeId === "ab_ve:tigr_m" || hull?.typeId === "ab_ve:btr4e" ? hull.getProperty("ab_ve:bullet_factor") : undefined;
    const explosive = gun.isRocketLauncher || /grenade|rocket|missile|bomb/.test(gun.projectileTypeId ?? "");
    const bulletMultiplier = typeof hullFactor === "number" && !isFlame && !explosive ? hullFactor : 1;
-   const impactDamage = finalDamage * bulletMultiplier;
-   const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, impactDamage, damageOptions, currentDamage * bulletMultiplier, activeShieldSlot, blockedDamage));
+   const ordinaryDamage = finalDamage * bulletMultiplier;
+   const result = gun.id === 'test_gun:type19_scroll' || gun.finale ? {} : null;
+   const impactDamage = result ? legendaryImpact(target,gun,ordinaryDamage,Math.random,result) : ordinaryDamage;
+   const feedback = result?.kind && prepareFeedback(target,shooter,result.kind,gun.roundFX);
+   const drain = gun.overdrive;
+   let beforeHp = 0;
+   if (drain?.remainingHeal > 0) {
+    try { beforeHp = target.getComponent('minecraft:health')?.currentValue ?? 0; } catch {}
+   }
+   let applied;
+   try {
+    const apply = (amount=impactDamage) => {
+     const prior=this.resolvingHit;
+     this.resolvingHit=target.id;
+     try{return EquipmentWear.apply(target, amount, damageOptions, currentDamage * bulletMultiplier, activeShieldSlot, shieldWear, !isMelee);}
+     finally{this.resolvingHit=prior;}
+    };
+    applied = gun.pact ? gun.pact.apply(target,apply,impactDamage) : EpicGunPassives.applyHit(epicHit,apply);
+   } finally {
+    if(feedback) confirmFeedback(feedback,applied,target,system);
+   }
    if (applied !== true) return false;
+   if (beforeHp > 0) this.drainOverdrive(shooter, target, drain, beforeHp, impactDamage);
+   if(gun.forge?.burn && target.typeId!=='minecraft:player')try{target.setOnFire(2,true);}catch{}
    if (isFlame) {
     try {
      target.clearVelocity();
@@ -706,11 +806,10 @@ export class DamageHandler {
      target.clearVelocity();
     } catch {}
    }
-  // USAS-12「嗜血狂潮」& M134「火神过载」吸血结算
-  const minigunLifeSteal = gun?.id === 'test_gun:m134' && SkillManager.hasMinigunBuff(shooter, gun);
-  if (gun && (gun.isLifeSteal || gun.id === 'test_gun:usas12' || minigunLifeSteal) && shooter && isEntityValid(shooter) && shooter.typeId === 'minecraft:player' && !isCombatDowned(shooter)) {
+  // USAS-12「嗜血狂潮」& M134「火神降临」吸血结算
+  if (gun && (gun.isLifeSteal || gun.id === 'test_gun:usas12') && shooter && isEntityValid(shooter) && shooter.typeId === 'minecraft:player' && !isCombatDowned(shooter)) {
    try {
-    const ratio = minigunLifeSteal ? 0.10 : (gun.lifeStealRatio || 0.18);
+    const ratio = (gun.lifeStealRatio || 0.18);
     const healAmount = Math.max(0.5, Math.round(finalDamage * ratio * 10) / 10);
     
     const healthComp = shooter.getComponent('minecraft:health');
@@ -749,8 +848,8 @@ export class DamageHandler {
 
   }
 
-  // 6. 命中粒子特效与音效反馈
-  try {
+  // Pact impacts are grouped per discharge in shootUtils.
+  if (!gun.pact) try {
    const dim = target.dimension;
    const hitLoc = (impactLocation && Number.isFinite(impactLocation.x)) ? impactLocation : { x: targetLoc.x, y: targetLoc.y + 1.0, z: targetLoc.z };
    if (headshot) {

@@ -20,7 +20,11 @@ function setScore(player, id, displayName, value) {
  try {
   const target = player.scoreboardIdentity;
   const board = objective(id, displayName);
-  if (target && board) board.setScore(target, Math.max(0, Math.floor(Number(value) || 0)));
+  if (target && board) {
+   const next=Math.max(0,Math.floor(Number(value)||0));
+   try{if(board.getScore(target)===next)return;}catch{}
+   board.setScore(target,next);
+  }
  } catch {}
 }
 
@@ -38,10 +42,11 @@ function sapiAlive() {
 }
 
 export class NpcDialogue {
- static syncPlayer(player) {
+ static syncPlayer(player, state=null) {
   if (isPvpPlayer(player)) return;
-  const { state, complete } = DailyQuestManager.summary(player);
-  const claimable = state.quests.filter(quest => quest.completed && !quest.claimed).length;
+  state??=DailyQuestManager.ensureState(player);
+  let complete=0,claimable=0;
+  for(const quest of state.quests)if(quest.completed){complete++;if(!quest.claimed)claimable++;}
   setScore(player, SCORE_OBJECTIVES.complete, "Daily Completed", complete);
   setScore(player, SCORE_OBJECTIVES.activity, "Daily Activity", state.activity);
   setScore(player, SCORE_OBJECTIVES.claimable, "Daily Claimable", claimable);

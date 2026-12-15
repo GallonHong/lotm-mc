@@ -1,5 +1,5 @@
 export const CONFIG = Object.freeze({
- version: "0.10.8",
+ version: "0.10.22",
  dimensionId: "apoc_extract:city",
  heartbeatKey: "interop:apoc_extraction_heartbeat",
  menuRequestKey: "interop:apoc_extraction_menu_request:v1",
@@ -49,9 +49,16 @@ export const CONFIG = Object.freeze({
   { x: -256, z: 128 }, { x: -128, z: 128 }, { x: 0, z: 128 }, { x: 128, z: 128 }, { x: 256, z: 128 },
   { x: -256, z: 256 }, { x: -128, z: 256 }, { x: 0, z: 256 }, { x: 128, z: 256 }, { x: 256, z: 256 }
  ],
- hostileCapPerPlayer: 12,
- hostileBonusChance: 0.12,
- hostileSpawnIntervalTicks: 80,
+ hostileCapPerPlayer: 27,
+ hostileCapCityBase: 33,
+ hostileCapPerExtraGroup: 18,
+ hostileCapCityMax: 84,
+ streetGroupDelayTicks: 10,
+ hordeBatchSize: 4,
+ streetPackMin: 6,
+ streetPackMax: 9,
+ streetBatchSize: 3,
+ hostileSpawnIntervalTicks: 60,
  bossCheckIntervalTicks: 1200,
  bossChancePerCheck: 0.08,
  hordeCheckIntervalTicks: 1200,
@@ -88,11 +95,11 @@ export const CONFIG = Object.freeze({
   { id: "station_inner_se", name: "东南车站出口", x: 128, z: 128 }
  ],
  mobPool: [
-  { key: "mutant", weight: 18 }, { key: "heavy", weight: 15 },
-  { key: "spitter", weight: 13 }, { key: "runner", weight: 8 },
-  { key: "shrieker", weight: 10 }, { key: "charger", weight: 11 },
-  { key: "hunter", weight: 12 }, { key: "tyrant", weight: 3 },
-  { key: "raider", weight: 5 }
+  { key: "swarm", weight: 70 }, { key: "spitter", weight: 8 },
+  { key: "shrieker", weight: 4 }, { key: "charger", weight: 5 },
+  { key: "hunter", weight: 5 }, { key: "mutant", weight: 2 },
+  { key: "heavy", weight: 2 },
+  { key: "glutton", weight: 2 }, { key: "amalgam", weight: 2 }
  ],
  bossPool: [
   { id: "apoc_boss:fog_man", weight: 26, urbanLegend: true },

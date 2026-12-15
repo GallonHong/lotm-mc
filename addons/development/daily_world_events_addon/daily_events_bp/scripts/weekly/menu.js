@@ -1,4 +1,5 @@
-import { world, system } from "@minecraft/server";
+import { system } from "@minecraft/server";
+import { playerNamed as online } from "../runtime/online.js";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { WeeklyRaidManager } from "./manager.js";
 import { WeeklyRewards } from "./rewards.js";
@@ -7,7 +8,6 @@ import { inspectWeeklyMap, installWeeklyMap, resetWeeklyMap } from "./maps.js";
 
 const requests = new Map();
 const normalize = value => String(value || "").trim().toLowerCase();
-const online = name => world.getAllPlayers().find(p => normalize(p.name) === normalize(name));
 const tell = (p, message) => { try { p.sendMessage(`§6[围剿周本] §r${message}`); } catch {} };
 const roster = room => (room?.members || []).filter(member => member.status !== "left");
 function valid(player) {
@@ -128,7 +128,7 @@ export class WeeklyMenu {
   }
   add("§6领取待发放周奖励", () => {
    const result = WeeklyRewards.claimPending(player);
-   tell(player, result.needsReview ? "§c管理员需核对未完成发奖记录。" : `§a已发放 ${result.delivered || 0} 项，剩余 ${result.pending || 0} 项。请保持背包有空位。`);
+   if(result.needsReview || result.pending || !result.delivered) tell(player, result.needsReview ? "§c管理员需核对未完成发奖记录。" : `§a已发放 ${result.delivered || 0} 项，剩余 ${result.pending || 0} 项。请保持背包有空位。`);
    this.openSelection(player, party, onBack);
   }, "textures/ui/gift_square");
   if (admin(player)) add("§6管理员：周本地图安装/重置", () => this.openMaps(player, onBack), "textures/ui/op");

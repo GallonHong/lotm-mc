@@ -1,3 +1,11 @@
+import { isNavigation } from "./navigationItem.js";
+import {rewardIcons,rewardNames} from "./rewardNames.js";
+const grades=["§f普通","§a优良","§9稀有","§d史诗","§6传说","§c神话"];
+function materialLabel(id){
+ const item=id?.startsWith("test_gun:part_") && rewardNames[id];
+ return item ? grades[item[1]]+" · "+item[0]+"§r" : null;
+}
+import { rewardNotice } from "./rewardToast.js";
 import { allowOrdinaryAction, isMatchLocked } from "./match_access.js";
 import { world, ItemStack } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
@@ -109,19 +117,16 @@ export class MarketManager {
   if (!amount) return 0;
   EconomyManager.addBalance(player, amount);
   world.setDynamicProperty(this.payoutKey(player.name), undefined);
-  if (notify) {
-   Utils.tell(player, `§a寄卖行离线成交款已到账：${Utils.formatCurrency(amount)} §8（已扣除10%手续费）。`);
-   Utils.sound.success(player);
-  }
+  if (notify) {rewardNotice(player,"coin",amount,"mail");player.sendMessage("§d[交易] §f寄售到账 "+amount+" 金币。");}
   return amount;
  }
 
  static getDisplayName(itemOrListing) {
-  return itemOrListing.listingName || itemOrListing.nameTag || itemOrListing.displayName || itemOrListing.typeId;
+  return itemOrListing.listingName || materialLabel(itemOrListing.typeId) || itemOrListing.nameTag || itemOrListing.displayName || itemOrListing.typeId;
  }
 
  static getOriginalDisplayName(itemOrListing) {
-  return itemOrListing.nameTag || itemOrListing.displayName || itemOrListing.typeId;
+  return materialLabel(itemOrListing.typeId) || itemOrListing.nameTag || itemOrListing.displayName || itemOrListing.typeId;
  }
 
  static sanitizeListingName(value) {
@@ -144,6 +149,7 @@ export class MarketManager {
  }
 
  static getUnsafeReason(item) {
+  if(isNavigation(item))return "导航指南针不可交易";
   try {
    if ((item.getDynamicPropertyIds?.() || []).length > 0) return "带自定义动态数据的物品暂不支持寄卖";
   } catch {}
@@ -214,16 +220,11 @@ export class MarketManager {
   const mine = listings.filter(listing => listing.sellerName === player.name).length;
   const form = new ActionFormData()
    .title("§l§6玩家交易寄卖行")
-   .body(
-    `§e在售商品: §e${listings.length}\n` +
-    `§e我的寄卖: §b${mine} §8/ ${Config.market?.maxListingsPerPlayer ?? 10}\n` +
-    `§e成交手续费: §c${Math.round(this.feeRate * 100)}%\n` +
-    `§8卖家实收成交价的 ${Math.round((1 - this.feeRate) * 100)}%，离线成交款上线自动到账。`
-   )
-   .button("§l§a浏览寄卖商品\n§r§8购买其他玩家上架的物品", "textures/items/gold_ingot")
-   .button("§l§e上架背包物品\n§r§8选择物品、数量与单价", "textures/items/chest_minecart")
-   .button("§l§b我的寄卖\n§r§8查看或撤回尚未售出的商品", "textures/items/book_writable");
-  if (onBack) form.button("§l§8返回服务器菜单", "textures/ui/undo");
+   .body("§7在售 §e"+listings.length+" §7件   我的寄卖 §e"+mine+"/"+(Config.market?.maxListingsPerPlayer??10)+"\n§7成交手续费 §e"+Math.round(this.feeRate*100)+"%  §7· 离线款上线到账")
+   .button("§e浏览商品\n§f查看全部寄卖", "textures/items/gold_ingot")
+   .button("§e上架物品\n§f选择数量与单价", "textures/items/chest_minecart")
+   .button("§e我的寄卖\n§f查看或撤回商品", "textures/items/book_writable")
+   .button(onBack ? "§f返回首页" : "§f关闭", "textures/ui/undo");
   Utils.showForm(player, form, (res) => {
    if (!allowOrdinaryAction(player)) return;
    if (res.selection === 0) this.openBrowseUI(player, () => this.openMainUI(player, onBack));
@@ -250,7 +251,7 @@ export class MarketManager {
   const entries = [];
   for (let slot = 0; slot < container.size; slot++) {
    const item = container.getItem(slot);
-   if (item) entries.push({ slot, item });
+   if (item && !isNavigation(item)) entries.push({ slot, item });
   }
   if (!entries.length) {
    Utils.tell(player, "§8背包中没有可上架物品。");
@@ -334,29 +335,35 @@ export class MarketManager {
   });
  }
 
- static openBrowseUI(player, onBack = null, page = 0) {
+ static openBrowseUI(player, onBack = null, page = 0, grade = -2) {
   if (!allowOrdinaryAction(player)) return false;
-  const listings = this.getListings().filter(listing => listing.sellerName !== player.name && this.isItemAvailable(listing.typeId));
+  const listings = this.getListings().filter(listing => listing.sellerName !== player.name && this.isItemAvailable(listing.typeId) &&
+    (grade===-2 || (listing.typeId.startsWith("test_gun:part_") && (grade===-1 || rewardNames[listing.typeId]?.[1]===grade))));
   const pageSize = 20;
   const pageCount = Math.max(1, Math.ceil(listings.length / pageSize));
   const currentPage = Math.max(0, Math.min(page, pageCount - 1));
   const pageItems = listings.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
   const actions = [];
   const form = new ActionFormData()
-   .title(`§l§6寄卖商品 ${currentPage + 1}/${pageCount}`)
+   .title(`§r§l§6寄卖商品 ${currentPage + 1}/${pageCount}`)
    .body(pageItems.length ? "§8选择商品查看并购买。成交后系统扣除卖家10%手续费。" : "§8当前没有其他玩家的寄卖商品。");
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
+  add("§b筛选 · "+(grade===-2?"全部商品":grade===-1?"所有半成品":grades[grade]+"半成品"),"textures/ui/magnifyingGlass",()=>{
+   const options=new ActionFormData().title("寄卖行 · 半成品品质").button("全部商品").button("所有半成品");
+   for(const label of grades)options.button(label+"半成品");
+   Utils.showForm(player,options,res=>this.openBrowseUI(player,onBack,0,res.canceled?grade:res.selection-2));
+  });
   for (const listing of pageItems) {
    const originalName = this.getOriginalDisplayName(listing);
    const customLabel = listing.listingName ? `§8实际: ${originalName} | ` : "";
    add(
     `§e${this.getDisplayName(listing)} x${listing.amount}\n${customLabel}§e${listing.unitPrice}/件 §8| ${listing.sellerName}`,
-    "textures/items/emerald",
-    () => this.openBuyUI(player, listing.id, () => this.openBrowseUI(player, onBack, currentPage))
+    rewardIcons[listing.typeId] || "textures/items/emerald",
+    () => this.openBuyUI(player, listing.id, () => this.openBrowseUI(player, onBack, currentPage,grade))
    );
   }
-  if (currentPage > 0) add("§l§b上一页", "textures/ui/undo", () => this.openBrowseUI(player, onBack, currentPage - 1));
-  if (currentPage + 1 < pageCount) add("§l§b下一页 ", "textures/ui/refresh", () => this.openBrowseUI(player, onBack, currentPage + 1));
+  if (currentPage > 0) add("§l§b上一页", "textures/ui/undo", () => this.openBrowseUI(player, onBack, currentPage - 1,grade));
+  if (currentPage + 1 < pageCount) add("§l§b下一页 ", "textures/ui/refresh", () => this.openBrowseUI(player, onBack, currentPage + 1,grade));
   add("§l§8返回寄卖行", "textures/ui/undo", () => onBack?.());
   Utils.showForm(player, form, (res) => actions[res.selection]?.());
  }
@@ -384,7 +391,7 @@ export class MarketManager {
    if (res.canceled) return onBack?.();
    const quantity = Math.floor(Number(res.formValues?.[0]));
    const latest = this.getListing(listingId);
-   if (!latest || latest.sellerName === player.name || quantity < 1 || latest.amount < quantity) {
+   if (!latest || isNavigation(latest) || latest.sellerName === player.name || quantity < 1 || latest.amount < quantity) {
     Utils.tell(player, "§c商品状态已经变化，请刷新寄卖行。");
     return onBack?.();
    }
@@ -405,11 +412,12 @@ export class MarketManager {
    const onlineSeller = world.getAllPlayers().find(target => target.name === latest.sellerName);
    if (onlineSeller) {
     EconomyManager.addBalance(onlineSeller, sellerIncome);
-    Utils.tell(onlineSeller, `§a寄卖成交：${this.getDisplayName(latest)} x${quantity}，实收 ${Utils.formatCurrency(sellerIncome)}，手续费 ${Utils.formatCurrency(fee)}。`);
+    rewardNotice(onlineSeller,"coin",sellerIncome);
+    onlineSeller.sendMessage("§d[交易] §f"+this.getDisplayName(latest)+" ×"+quantity+" 已售出，到账 "+sellerIncome+" 金币。");
    } else {
     this.queuePayout(latest.sellerName, sellerIncome);
    }
-   Utils.tell(player, `§a购买成功：${this.getDisplayName(latest)} x${quantity}，支付 ${Utils.formatCurrency(total)}。`);
+   rewardNotice(player,"item",quantity,latest.typeId,this.getDisplayName(latest),"",false,total);
    BattlePassManager.recordEvent(player, "player_trade", 1);
    Utils.sound.buy(player);
    onBack?.();

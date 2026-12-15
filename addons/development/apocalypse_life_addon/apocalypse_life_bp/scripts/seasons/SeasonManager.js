@@ -1,3 +1,4 @@
+import { onlinePlayers } from "../runtime/online.js";
 import { world, system } from "@minecraft/server";
 
 export const SEASONS = {
@@ -108,7 +109,7 @@ export class SeasonManager {
    this.lastNotifiedSeason = info.id;
    
    // 全服广播
-   for (const player of world.getAllPlayers()) {
+   for (const player of onlinePlayers()) {
     try {
      player.sendMessage(`§6━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
      player.sendMessage(`§l${info.color}【末日时令更迭】§r`);

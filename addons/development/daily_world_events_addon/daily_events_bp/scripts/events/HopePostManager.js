@@ -342,8 +342,6 @@ export class HopePostManager {
    if (correct && RewardManager.reserve(player, `hope_post_quiz:${today}`)) {
     const coinResult = RewardManager.addCoins(player, QUIZ_REWARD);
     RewardManager.log(player, `hope_post_quiz:${today}`, "hope_post_quiz", "hope_post", coinResult);
-    player.sendMessage("§6[希望报] 情报判断正确，获得 1,000 金币！");
-    try { player.playSound("random.levelup", { volume: 0.8, pitch: 1.15 }); } catch {}
    } else if (!correct) {
     player.sendMessage("§c[希望报] 情报判断错误，本期没有奖励。");
     try { player.playSound("note.bass", { volume: 0.7, pitch: 0.8 }); } catch {}

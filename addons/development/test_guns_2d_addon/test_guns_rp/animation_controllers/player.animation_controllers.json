@@ -35,13 +35,13 @@
               "first_person_breathing_bob": "variable.attack_time <= 0.0"
             },
             {
-              "tg3d_right_hand": "(!variable.tg3d_native_fp || query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:qbz95', 'test_gun:rpk', 'test_gun:scarh')) && variable.is_holding_gun && !variable.is_using_vr && !variable.is_holding_liegui"
+              "tg3d_right_hand": "v.bz_fp || (!variable.tg3d_native_fp || query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:qbz95', 'test_gun:rpk', 'test_gun:scarh')) && variable.is_holding_gun && !variable.is_using_vr && !variable.is_holding_liegui"
             },
             {
               "liegui_right_hand": "variable.is_holding_gun && !variable.is_using_vr && variable.is_holding_liegui"
             },
             {
-              "tg3d_support_hand": "(!variable.tg3d_native_fp || query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:qbz95', 'test_gun:rpk', 'test_gun:scarh')) && variable.is_holding_gun && variable.tg3d_free_offhand && !variable.is_using_vr && !variable.is_holding_liegui"
+              "tg3d_support_hand": "(v.bz_fp && v.tg3d_free_offhand) || (!variable.tg3d_native_fp || query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:qbz95', 'test_gun:rpk', 'test_gun:scarh')) && variable.is_holding_gun && variable.tg3d_free_offhand && !variable.is_using_vr && !variable.is_holding_liegui"
             },
             {
               "liegui_support_hand": "variable.is_holding_gun && variable.tg3d_free_offhand && !variable.is_using_vr && variable.is_holding_liegui"
@@ -88,7 +88,7 @@
             "move.legs",
             "cape",
             {
-              "gun_hold_tpp": "(v.is_holding_rifle || v.tg3d_trio_held) && !v.is_holding_liegui"
+              "gun_hold_tpp": "(v.is_holding_rifle || v.tg3d_trio_held) && !v.is_holding_liegui && !v.is_holding_pistol"
             },
             {
               "liegui_hold_tpp": "v.is_holding_liegui"
@@ -172,7 +172,7 @@
               "attack.rotations": "variable.attack_time >= 0.0 && variable.item_use_normalized <= 0.0f && !(variable.is_holding_gun || v.tg3d_trio_held)"
             },
             {
-              "gun_hold_tpp": "(variable.is_holding_rifle || v.tg3d_trio_held) && !variable.is_holding_liegui"
+              "gun_hold_tpp": "(variable.is_holding_rifle || v.tg3d_trio_held) && !variable.is_holding_liegui && !variable.is_holding_pistol"
             },
             {
               "liegui_hold_tpp": "variable.is_holding_rifle && variable.is_holding_liegui"
@@ -199,7 +199,13 @@
               "tg_shield_main_tpp": "variable.tg3d_shield_main"
             },
             {
-              "tg_shield_off_tpp": "variable.tg3d_shield_off"
+              "tg_shield_off_tpp": "variable.tg3d_shield_off || (v.tg3d_has_entity && q.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:tactical_axe'))"
+            },
+            {
+              "observer_right": "v.ob_active"
+            },
+            {
+              "observer_left": "v.ob_active && v.tg3d_free_offhand"
             }
           ],
           "transitions": [
@@ -211,6 +217,51 @@
             },
             {
               "map_player": "variable.map_face_icon"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.tg3d.carry_driver": {
+      "initial_state": "held",
+      "states": {
+        "held": {
+          "animations": [
+            {
+              "bz_draw_rear": "v.bz_fp && !v.bz_action && v.bz_draw_clock < 1"
+            },
+            {
+              "bz_draw_support": "v.bz_fp && !v.bz_action && v.bz_draw_clock < 1 && v.tg3d_free_offhand"
+            },
+            {
+              "bz_inspect_rear": "v.bz_action && v.tg3d_kind == 5"
+            },
+            {
+              "bz_inspect_support": "v.bz_action && v.tg3d_kind == 5 && v.tg3d_free_offhand"
+            },
+            {
+              "link27_carry": "v.linked_gun == 27 ? (1) : 0"
+            },
+            {
+              "link27_reload": "v.linked_gun == 27 ? (v.linked_reload) : 0"
+            },
+            {
+              "link27_flash0": "v.linked_gun == 27 ? (v.linked_fire && math.mod(v.tg3d_shot,2)==0) : 0"
+            },
+            {
+              "link27_flash1": "v.linked_gun == 27 ? (v.linked_fire && math.mod(v.tg3d_shot,2)==1) : 0"
+            },
+            {
+              "link31_carry": "v.linked_gun == 31 ? (1) : 0"
+            },
+            {
+              "link31_reload": "v.linked_gun == 31 ? (v.linked_reload) : 0"
+            },
+            {
+              "link31_flash0": "v.linked_gun == 31 ? (v.linked_fire && math.mod(v.tg3d_shot,2)==0) : 0"
+            },
+            {
+              "link31_flash1": "v.linked_gun == 31 ? (v.linked_fire && math.mod(v.tg3d_shot,2)==1) : 0"
             }
           ]
         }

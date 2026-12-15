@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "test_gun:nano_hive_display",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/tg3d/nano_metal"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.nano_hive"
+      },
+      "animations": {
+        "float": "animation.tg3d.nano_hive"
+      },
+      "scripts": {
+        "animate": [
+          "float"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.tg3d.nano_hive"
+      ]
+    }
+  }
+}

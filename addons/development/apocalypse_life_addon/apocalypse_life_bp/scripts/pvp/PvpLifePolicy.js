@@ -45,7 +45,7 @@ export function saveLifeState(player, state) {
 }
 export function locked(player, notify = false) {
  if (!participant(player)) return false;
- if (notify) try { player.sendMessage("§e[PVP] 比赛期间不能召唤、整备或更换无人机/载具。"); } catch {}
+ if (notify) try { player.sendMessage("§e[PVP] 比赛中请用第 8 格指南针部署无人机，不能整备或更换机体。"); } catch {}
  return true;
 }
 /** Player input/medicine is separate from autonomous drone operation. */
@@ -53,8 +53,16 @@ export function canPlayerAct(player) {
  if (weeklyLocked(player)) {
   try { return live(player) && !player.hasTag("apoc:downed") && !player.hasTag("apoc:downed_pending") && !player.hasTag("apoc:true_death"); } catch { return false; }
  }
- if (!participant(player)) return true;
+ if (!participant(player)) return !player.hasTag("apoc:downed") && !player.hasTag("apoc:downed_pending") && !player.hasTag("apoc:true_death");
  return player.hasTag("pvp:active") && !player.hasTag("pvp:downed") && !player.hasTag("pvp:dead");
+}
+// Admission leaves one deployment available only for an empty starting seat.
+export function deploymentState(player,id){
+ if(!id || !player?.isValid || !participant(player) || !team(player) || matchId(player)!==id ||
+    weeklyLocked(player) || !canPlayerAct(player) || player.hasTag("pvp:downed_waiting") ||
+    player.hasTag("pvp:admission") || !live(player))return;
+ const state=lifeState(player);
+ if(state?.status==="active"&&state.matchId===id&&state.available===true&&!state.entityId)return state;
 }
 export function canControlDrone(player, drone) {
  return canPlayerAct(player) && canOperateDrone(player, drone);

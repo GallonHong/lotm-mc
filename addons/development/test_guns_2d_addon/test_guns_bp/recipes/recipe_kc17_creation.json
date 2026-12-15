@@ -1,46 +1,38 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_kc17_creation"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "PBF",
-      "RDT",
-      "SNM"
-    ],
-    "key": {
-      "P": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_kc17_creation"
       },
-      "B": {
-        "item": "test_gun:part_barrel"
+      {
+        "item": "test_gun:part_circuit"
       },
-      "F": {
+      {
         "item": "test_gun:part_military_fcu"
       },
-      "R": {
-        "item": "test_gun:part_receiver"
-      },
-      "D": {
+      {
         "item": "test_gun:part_mech_chip"
       },
-      "T": {
+      {
         "item": "test_gun:part_plasma_core"
       },
-      "S": {
-        "item": "test_gun:part_stock"
+      {
+        "item": "test_gun:part_nano"
       },
-      "N": {
-        "item": "minecraft:netherite_ingot"
+      {
+        "item": "test_gun:part_quantum"
       },
-      "M": {
-        "item": "test_gun:ammo_rifle"
+      {
+        "item": "test_gun:part_quantum"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:kc17_creation",
       "count": 1

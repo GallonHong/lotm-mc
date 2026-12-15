@@ -309,15 +309,30 @@ export class VendingMachine {
     if (VendingMachine.deductMoney(player, item.price)) {
      // 发放物品到玩家背包或脚下
      try {
-      const remaining = currentMoney - item.price;
-      player.runCommand(`give @s ${item.typeId} ${item.count}`);
-      player.runCommand("playsound random.levelup @s ~~~ 0.8 1.4");
-      player.runCommand("playsound random.pop @s ~~~ 1.0 1.2");
-      try { player.runCommand("scriptevent daily:vending_buy"); } catch {}
-      player.sendMessage(`§a[售货机] 采购成功！获得 ${item.name} ×${item.count}，剩余钱包: §e${remaining.toLocaleString()} 金币§a。`);
-     } catch (e) {
-      player.sendMessage(`§c[售货机] 出货异常，请联系管理员。`);
+      const delivery = player.runCommand(`give @s ${item.typeId} ${item.count}`);
+      if (!delivery.successCount) throw Error("delivery failed");
+     } catch {
+      let refunded = false;
+      try {
+       const wallet = world.scoreboard.getObjective("money");
+       const id = player.scoreboardIdentity;
+       const balance = wallet.getScore(id);
+       if (Number.isFinite(balance)) {
+        wallet.setScore(id, balance + item.price);
+        refunded = true;
+       }
+      } catch {}
+      player.sendMessage(refunded ? "§e[售货机] 出货失败，金币已退回。" : "§c[售货机] 退款异常，请联系管理员。");
+      return;
      }
+
+     if (item.price > 0) try { player.runCommand("scriptevent daily:vending_buy"); } catch {}
+     try {
+
+      player.runCommand("playsound random.pop @s ~~~ 1.0 1.2");
+     } catch {}
+     try{system.sendScriptEvent("sapi:reward_toast",JSON.stringify([player.id,[["item",item.count,item.typeId,item.name,"",false,item.price]]]));}
+     catch{player.onScreenDisplay?.setActionBar?.(item.name+" ×"+item.count+" · -"+item.price+" 金币");}
     } else {
      player.sendMessage(`§c[售货机] 扣款失败，请稍后再试。`);
     }

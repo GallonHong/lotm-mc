@@ -1,0 +1,104 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.tg3d.bp24_kindle_back": {
+      "geometry": "Geometry.bp24_kindle_back",
+      "textures": [
+        "Texture.bp24_kindle_back"
+      ],
+      "materials": [
+        {
+          "*": "Material.octo"
+        }
+      ],
+      "uv_anim": {
+        "offset": [
+          0,
+          "math.mod(math.floor(v.tg3d_elapsed * 19),32) / 32"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "color": {
+        "r": "v.bp24_finale ? .29 : 1",
+        "g": "v.bp24_finale ? .048 : 0.94",
+        "b": "v.bp24_finale ? .15 : 0.76",
+        "a": 1
+      }
+    },
+    "controller.render.tg3d.bp24_kindle": {
+      "geometry": "Geometry.bp24_kindle",
+      "textures": [
+        "Texture.bp24_kindle"
+      ],
+      "materials": [
+        {
+          "*": "Material.render"
+        }
+      ],
+      "uv_anim": {
+        "offset": [
+          0,
+          "math.mod(math.floor(v.tg3d_elapsed * 23),32) / 32"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "color": {
+        "r": 1,
+        "g": "v.bp24_finale ? .048 : 0.91",
+        "b": "v.bp24_finale ? .15 : 0.68",
+        "a": ".46 + .055 * math.sin(v.tg3d_elapsed * 590)"
+      }
+    },
+    "controller.render.tg3d.bp24_sunshaft": {
+      "geometry": "Geometry.bp24_sunshaft",
+      "textures": [
+        "Texture.bp24_sunshaft"
+      ],
+      "materials": [
+        {
+          "*": "Material.render"
+        }
+      ],
+      "color": {
+        "r": 0.8,
+        "g": 0.91,
+        "b": 1,
+        "a": ".55 * math.clamp((.88-v.tg3d_progress)*10,0,1)"
+      }
+    },
+    "controller.render.tg3d.bp24_reversal": {
+      "geometry": "Geometry.bp24_reversal",
+      "textures": [
+        "Texture.bp24_reversal"
+      ],
+      "materials": [
+        {
+          "*": "Material.render"
+        }
+      ],
+      "color": {
+        "r": 1,
+        "g": 0.04,
+        "b": 0.13,
+        "a": 0.91
+      }
+    },
+    "controller.render.tg3d.bp24_omens": {
+      "geometry": "Geometry.bp24_omens",
+      "textures": [
+        "Texture.bp24_omens"
+      ],
+      "materials": [
+        {
+          "*": "Material.bp24_jewel"
+        }
+      ]
+    }
+  }
+}

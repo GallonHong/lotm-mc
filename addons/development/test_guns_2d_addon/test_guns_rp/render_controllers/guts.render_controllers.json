@@ -1,0 +1,57 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.tg3d.cyber_guts": {
+      "geometry": "Geometry.cyber_guts",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.cyber_guts"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "cy43_bullet": "v.trio_action == 2"
+        },
+        {
+          "cy43_bullet_shell": "v.trio_action == 1 || v.trio_action == 2"
+        }
+      ]
+    },
+    "controller.render.tg3d.cyber_guts_arms": {
+      "geometry": "Geometry.cyber_guts_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "cy43_lefthand*": "v.tg3d_free_offhand"
+        }
+      ]
+    },
+    "controller.render.tg3d.cyber_guts_tp": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

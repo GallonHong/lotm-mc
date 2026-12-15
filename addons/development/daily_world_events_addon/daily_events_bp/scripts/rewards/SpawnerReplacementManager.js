@@ -1,3 +1,4 @@
+import { dungeonCrateOnly } from "../dungeons/cratePolicy.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "../pvpIsolation.js";
 import { BlockPermutation, world } from "@minecraft/server";
 import { CONFIG } from "../config.js";
@@ -68,6 +69,7 @@ export class SpawnerReplacementManager {
   const block = dimension.getBlock({ x, y, z });
   if (!block) throw new Error("chunk unavailable");
   if (block.typeId !== "minecraft:mob_spawner" && block.typeId !== "minecraft:monster_spawner") return 0;
+  if(dungeonCrateOnly(dimension.id,{x,y,z}))return 0;
   block.setPermutation(cratePermutation);
   return 1;
  }

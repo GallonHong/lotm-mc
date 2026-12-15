@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "test_gun:loiter_shard",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/loiter_palette"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.loiter_shard"
+      },
+      "animations": {
+        "tilt": "animation.tg3d.loiter_tilt"
+      },
+      "scripts": {
+        "animate": [
+          "tilt"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.tg3d.loiter"
+      ]
+    }
+  }
+}

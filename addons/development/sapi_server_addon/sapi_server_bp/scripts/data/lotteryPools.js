@@ -1,4 +1,5 @@
 export const LOTTERY_RARITIES = Object.freeze({
+ uncommon: { name:"优良", color:"§a", broadcast:false },
  common: { name: "§8普通", color: "§8", broadcast: false },
  rare: { name: "§9稀有", color: "§9", broadcast: false },
  epic: { name: "§5史诗", color: "§5", broadcast: true },
@@ -19,7 +20,7 @@ export const LEGENDARY_FEATURED_CANDIDATES = Object.freeze([
 const LIMITED_EPIC_BLUEPRINTS = [
  { key: "epic_pkm", id: "test_gun:blueprint_pkm", amount: 1, name: "§5Mk 48 烈焰重机枪设计图", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_usas12", id: "test_gun:blueprint_usas12", amount: 1, name: "§5AA-12 嗜血狂潮设计图", weight: 1, rarity: "epic", isPityTarget: true },
- { key: "epic_m1014_ward", id: "test_gun:blueprint_m1014_ward", amount: 1, name: "§5M1014 泰坦壁垒设计图", weight: 1, rarity: "epic", isPityTarget: true },
+ { key: "epic_m1014_ward", id: "test_gun:blueprint_m1014_ward", amount: 1, name: "§5RS1-MA「铁幕」设计图", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_mp7_new", id: "test_gun:blueprint_mp7_epic", amount: 1, name: "§5MP7「潜行突击」设计图 [史诗]", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_flash_shield", id: "test_gun:blueprint_flash_shield", amount: 1, name: "§5G52 战术闪光盾图纸", weight: 1, rarity: "epic", isPityTarget: true },
  { key: "epic_titan", id: "test_gun:blueprint_titan_chest", amount: 1, name: "§5泰坦动力外骨骼装甲蓝图", weight: 1, rarity: "epic", isPityTarget: true },
@@ -87,7 +88,7 @@ const STANDARD_LOTTERY_POOLS = [
    { id: "test_gun:blueprint_scarh", amount: 1, name: "M7 哨戒突击步枪蓝图", weight: 1, rarity: "rare" },
    { id: "test_gun:blueprint_svd", amount: 1, name: "Mk 14 EBR Rare 蓝图", weight: 1, rarity: "rare" },
    { id: "test_gun:blueprint_p90", amount: 1, name: "P90 Rare 蓝图", weight: 1, rarity: "rare" },
-   { id: "test_gun:blueprint_m1014", amount: 1, name: "M1014 Rare 蓝图", weight: 1, rarity: "rare" },
+   { id: "test_gun:blueprint_m1014", amount: 1, name: "AUTO-5 蓝图", weight: 1, rarity: "rare" },
    { id: "test_gun:blueprint_arx", amount: 1, name: "G36C Rare 蓝图", weight: 1, rarity: "rare" },
    { id: "survival_vehicle:vehicle_engine", amount: 1, name: "载具引擎", weight: 2, rarity: "rare" },
    { id: "survival_vehicle:vehicle_battery", amount: 1, name: "载具电池", weight: 2, rarity: "rare" },
@@ -111,7 +112,7 @@ const STANDARD_LOTTERY_POOLS = [
   items: [
    { id: "test_gun:blueprint_pkm", amount: 1, name: "Mk 48 限定 Epic 蓝图", weight: 2, rarity: "epic" },
    { id: "test_gun:blueprint_usas12", amount: 1, name: "AA-12 限定 Epic 蓝图", weight: 2, rarity: "epic" },
-   { id: "test_gun:blueprint_m1014_ward", amount: 1, name: "M1014 泰坦壁垒限定 Epic 蓝图", weight: 2, rarity: "epic" },
+   { id: "test_gun:blueprint_m1014_ward", amount: 1, name: "RS1-MA「铁幕」限定 Epic 蓝图", weight: 2, rarity: "epic" },
    { id: "test_gun:blueprint_flash_shield", amount: 1, name: "G52 限定 Epic 蓝图", weight: 1, rarity: "epic" },
    { id: "test_gun:blueprint_titan_chest", amount: 1, name: "泰坦外骨骼限定 Epic 蓝图", weight: 1, rarity: "epic" },
    { id: "test_gun:part_plasma_core", amount: 1, name: "等离子核心", weight: 3, rarity: "epic" },
@@ -141,7 +142,7 @@ const STANDARD_LOTTERY_POOLS = [
    { id: "test_gun:blueprint_scarh", amount: 1, name: "M7 哨戒突击步枪蓝图", weight: 1, rarity: "rare" },
    { id: "test_gun:blueprint_svd", amount: 1, name: "Mk 14 EBR Rare 蓝图", weight: 1, rarity: "rare" },
    { id: "test_gun:blueprint_p90", amount: 1, name: "P90 Rare 蓝图", weight: 1, rarity: "rare" },
-   { id: "test_gun:blueprint_m1014", amount: 1, name: "M1014 Rare 蓝图", weight: 1, rarity: "rare" },
+   { id: "test_gun:blueprint_m1014", amount: 1, name: "AUTO-5 蓝图", weight: 1, rarity: "rare" },
    { id: "test_gun:blueprint_arx", amount: 1, name: "G36C Rare 蓝图", weight: 1, rarity: "rare" },
   ],
  },
@@ -170,6 +171,7 @@ export const LIEGUI_LOTTERY_POOL = Object.freeze({
 export const BAIZHAN_LOTTERY_POOL = Object.freeze({
  ...LIEGUI_LOTTERY_POOL,
  id: "legendary_baizhan",
+ icon: "textures/items/redraw/blueprint_baizhan",
  singleCost:4000, tenCost:40000,
  name: "§l§c神话军备箱·百战",
  description: "百战神话蓝图仅限本池抽奖获得，基础概率 2%；最多 30 抽必出，抽中后保底重置。",
@@ -177,6 +179,21 @@ export const BAIZHAN_LOTTERY_POOL = Object.freeze({
  items: [
   { key: "legendary_baizhan_blueprint", id: "test_gun:blueprint_baizhan", amount: 1, name: "§c百战设计图 [神话]", weight: 2, rarity: "mythic", isPityTarget: true },
   ...LIEGUI_LOTTERY_POOL.items.filter(item => item.key !== LIEGUI_LOTTERY_POOL.pityPrizeKey),
+ ],
+});
+
+// Match Baizhan's mythic pricing, filler weights and pity threshold.
+export const DBSS_MYTHIC_PRESET = Object.freeze({
+ ...BAIZHAN_LOTTERY_POOL,
+ id: "preset_mythic_dbss",
+ presetCategory: "mythic",
+ name: "§l§c神话军备箱·DBSS 裁决者",
+ icon: "textures/items/redraw/blueprint_dbss",
+ description: "裁决者神话蓝图基础概率 2%，最多 30 抽必出。抽中蓝图后保底重置。",
+ pityPrizeKey: "mythic_dbss_blueprint",
+ items: [
+  { key: "mythic_dbss_blueprint", id: "test_gun:blueprint_dbss", amount: 1, name: "§cDBSS 裁决者设计图 [神话]", weight: 2, rarity: "mythic", isPityTarget: true },
+  ...BAIZHAN_LOTTERY_POOL.items.filter(item => !item.isPityTarget),
  ],
 });
 
@@ -196,7 +213,7 @@ export const OCTO_MYTHIC_LOTTERY_POOL = Object.freeze({
  ],
 });
 
-export const BUILT_IN_LOTTERY_POOLS = Object.freeze([...STANDARD_LOTTERY_POOLS, LIEGUI_LOTTERY_POOL, BAIZHAN_LOTTERY_POOL, OCTO_MYTHIC_LOTTERY_POOL]);
+export const BUILT_IN_LOTTERY_POOLS = Object.freeze([...STANDARD_LOTTERY_POOLS, LIEGUI_LOTTERY_POOL, BAIZHAN_LOTTERY_POOL, DBSS_MYTHIC_PRESET, OCTO_MYTHIC_LOTTERY_POOL]);
 
 // 战术无人机限定奖池定义 (默认未开启，需管理员在控制台手动开)
 export const DRONE_EPIC_LIMITED_POOL = Object.freeze({
@@ -340,7 +357,7 @@ function makeLegSinglePool(id, name, icon, adCopy, targetItems, desc, extraFille
   pityThreshold: 30,
   pityMode: "random_target",
   items: [
-   ...targetItems.map(t => ({ ...t, weight: 2, rarity: "legendary", isPityTarget: true })),
+   ...targetItems.map(t => ({ ...t, weight: 2, rarity: t.rarity ?? "legendary", isPityTarget: true })),
    ...extraFillers,
    ...baseFillers,
   ],
@@ -350,37 +367,37 @@ function makeLegSinglePool(id, name, icon, adCopy, targetItems, desc, extraFille
 /** 史诗预设奖池（一武器/一装备一个奖池，仅含非副本产出的 Epic 物品，一次只开放一个） */
 export const EPIC_PRESET_POOLS = Object.freeze([
  makeEpicSinglePool(
-  "preset_epic_pkm", "§5史诗限定·Mk 48 烈焰重机枪", "textures/items/amethyst_shard",
+  "preset_epic_pkm", "§5史诗限定·Mk 48 烈焰重机枪", "textures/items/redraw/blueprint_pkm",
   "101商会重火力配给！Mk 48 烈焰重机枪史诗蓝图独立卡池限时开放，20抽必得！",
   { key: "epic_pkm", id: "test_gun:blueprint_pkm", amount: 1, name: "§5Mk 48 烈焰重机枪设计图 [史诗]" },
   FILLERS_HEAVY_GUN
  ),
  makeEpicSinglePool(
-  "preset_epic_usas12", "§5史诗限定·AA-12 嗜血狂潮", "textures/items/amethyst_shard",
+  "preset_epic_usas12", "§5史诗限定·AA-12 嗜血狂潮", "textures/items/redraw/blueprint_usas12",
   "近战清潮神器！AA-12 嗜血狂潮全自动霰弹史诗蓝图独立卡池开放，20抽必得！",
   { key: "epic_usas12", id: "test_gun:blueprint_usas12", amount: 1, name: "§5AA-12 嗜血狂潮设计图 [史诗]" },
   FILLERS_SHOTGUN
  ),
  makeEpicSinglePool(
-  "preset_epic_m1014_ward", "§5史诗限定·M1014 泰坦壁垒", "textures/items/amethyst_shard",
-  "重装护甲联动增伤！M1014 泰坦壁垒史诗蓝图限时开放，20抽必得！",
-  { key: "epic_m1014_ward", id: "test_gun:blueprint_m1014_ward", amount: 1, name: "§5M1014 泰坦壁垒设计图 [史诗]" },
+  "preset_epic_m1014_ward", "§5史诗限定·RS1-MA「铁幕」", "textures/items/redraw/blueprint_m1014_ward",
+  "重装护甲联动增伤！RS1-MA「铁幕」史诗蓝图限时开放，20抽必得！",
+  { key: "epic_m1014_ward", id: "test_gun:blueprint_m1014_ward", amount: 1, name: "§5RS1-MA「铁幕」设计图 [史诗]" },
   FILLERS_SHOTGUN
  ),
  makeEpicSinglePool(
-  "preset_epic_flamethrower", "§5史诗限定·喷火器「热蚀」", "textures/items/blaze_rod",
+  "preset_epic_flamethrower", "§5史诗限定·喷火器「热蚀」", "textures/items/redraw/blueprint_flamethrower",
   "地下通道清剿利器！喷火器「热蚀」史诗蓝图独立卡池限时开启，20抽必得！",
   { key: "epic_flamethrower", id: "test_gun:blueprint_flamethrower", amount: 1, name: "§5喷火器「热蚀」蓝图 [史诗]" },
   FILLERS_ENERGY
  ),
  makeEpicSinglePool(
-  "preset_epic_flash_shield", "§5史诗限定·G52 战术闪光盾", "textures/items/iron_ingot",
+  "preset_epic_flash_shield", "§5史诗限定·G52 战术闪光盾", "textures/items/redraw/blueprint_flash_shield",
   "突击破点必备！G52 战术闪光盾史诗图纸独立卡池限时开放，20抽必得！",
   { key: "epic_flash_shield", id: "test_gun:blueprint_flash_shield", amount: 1, name: "§5G52 战术闪光盾图纸 [史诗]" },
   FILLERS_SHIELD_ARMOR
  ),
  makeEpicSinglePool(
-  "preset_epic_riot_shield", "§5史诗限定·战术反甲防暴盾", "textures/items/iron_ingot",
+  "preset_epic_riot_shield", "§5史诗限定·战术反甲防暴盾", "textures/items/redraw/blueprint_riot_shield",
   "前排坚盾配给！战术反甲防暴盾史诗结构图限时开放，20抽必得！",
   { key: "epic_riot_shield", id: "test_gun:blueprint_riot_shield", amount: 1, name: "§5战术反甲防暴盾结构图 [史诗]" },
   FILLERS_SHIELD_ARMOR
@@ -427,13 +444,23 @@ export const EPIC_PRESET_POOLS = Object.freeze([
   { key: "epic_reaper", id: "ab_dr:blueprint_reaper", amount: 1, name: "§5「死神」腐蚀自爆机蓝图 [高级]" },
   DRONE_EPIC_LIMITED_POOL.items.filter(i => i.rarity !== "epic")
  ),
+ makeEpicSinglePool(
+  "preset_epic_yinglong", "§5史诗限定·G-58「应龙」", "textures/items/redraw/blueprint_yinglong",
+  "G-58「应龙」史诗蓝图已开放。每20抽内至少获得1张本池专属蓝图。",
+  { key: "epic_yinglong", id: "test_gun:blueprint_yinglong", amount: 1, name: "§5G-58「应龙」设计图 [史诗]" }
+ ),
+ makeEpicSinglePool(
+  "preset_epic_night_owl", "§5史诗限定·Tactical Bow · 夜枭", "textures/items/redraw/blueprint_night_owl",
+  "夜枭史诗蓝图已开放。每20抽内至少获得1张本池专属蓝图。",
+  { key: "epic_night_owl", id: "test_gun:blueprint_night_owl", amount: 1, name: "§5Tactical Bow · 夜枭设计图 [史诗]" }
+ ),
  ARMORED_VEHICLE_POOLS[0],
 ]);
 
 /** 传说预设奖池（一武器/一装备一个奖池，严格排除特斯拉与 MGL，一次只开放一个） */
 export const LEGENDARY_PRESET_POOLS = Object.freeze([
  makeLegSinglePool(
-  "preset_leg_mp7", "§6传说限定·M7 棱镜「暴走狂潮」", "textures/items/nether_star",
+  "preset_leg_mp7", "§6传说限定·M7 棱镜「暴走狂潮」", "textures/items/redraw/blueprint_mp7",
   "极速狂潮冲锋！M7 棱镜「暴走狂潮」传说蓝图独立卡池限时开启，30抽必出！",
   [{ key: "leg_mp7", id: "test_gun:blueprint_mp7", amount: 1, name: "§6M7 棱镜「暴走狂潮」核心设计图 [传说]" }],
   "单目标传说池（M7 棱镜）；第 30 抽必出。",
@@ -441,7 +468,7 @@ export const LEGENDARY_PRESET_POOLS = Object.freeze([
   FILLERS_SMG
  ),
  makeLegSinglePool(
-  "preset_leg_commander", "§6传说限定·AKM「群星」", "textures/items/nether_star",
+  "preset_leg_commander", "§6传说限定·AKM「群星」", "textures/items/redraw/blueprint_ak47_commander",
   "战场统帅降临！AKM「群星」传说蓝图独立卡池限时开启，30抽必出！",
   [{ key: "leg_commander", id: "test_gun:blueprint_ak47_commander", amount: 1, name: "§6AKM「群星」设计图 [传说]" }],
   "单目标传说池（AKM「群星」）；第 30 抽必出。",
@@ -449,32 +476,30 @@ export const LEGENDARY_PRESET_POOLS = Object.freeze([
   FILLERS_HEAVY_GUN
  ),
  makeLegSinglePool(
-  "preset_leg_kc17_creation", "§6传说限定·KC17「造物纪元」", "textures/blueprints/model_refresh/kc17_creation",
+  "preset_leg_kc17_creation", "§6传说限定·KC17「造物纪元」", "textures/items/redraw/blueprint_kc17_creation",
   "KC17「造物纪元」传说蓝图已开放。每30抽内至少获得1张本池专属蓝图。",
   [{ key: "leg_kc17_creation", id: "test_gun:blueprint_kc17_creation", amount: 1, name: "§6KC17「造物纪元」设计图 [传说]" }],
   "本池唯一传说保底为KC17「造物纪元」设计图，抽中后重新计数。"
  ),
  makeLegSinglePool(
-  "preset_leg_dualblade_saint", "§6传说限定·双刃剑圣", "textures/blueprints/model_refresh/dualblade_saint",
+  "preset_leg_dualblade_saint", "§6传说限定·双刃剑圣", "textures/items/redraw/blueprint_dualblade_saint",
   "双刃剑圣传说蓝图已开放。每30抽内至少获得1张本池专属蓝图。",
   [{ key: "leg_dualblade_saint", id: "test_gun:blueprint_dualblade_saint", amount: 1, name: "§6双刃剑圣设计图 [传说]" }],
   "本池唯一传说保底为双刃剑圣设计图，抽中后重新计数。"
  ),
  makeLegSinglePool(
-  "preset_leg_liegui", "§6传说限定·裂轨 电磁重炮", "textures/items/nether_star",
+  "preset_leg_type19_scroll", "§6传说限定·TYPE-19「丹青万壑」", "textures/items/redraw/blueprint_type19_scroll",
+  "TYPE-19「丹青万壑」传说蓝图已开放。每30抽内至少获得1张本池专属蓝图。",
+  [{ key: "leg_type19_scroll", id: "test_gun:blueprint_type19_scroll", amount: 1, name: "§6TYPE-19「丹青万壑」设计图 [传说]" }],
+  "本池唯一传说保底为TYPE-19「丹青万壑」设计图，抽中后重新计数。"
+ ),
+ makeLegSinglePool(
+  "preset_leg_liegui", "§6传说限定·裂轨 电磁重炮", "textures/items/redraw/blueprint_liegui",
   "高能电磁破甲！裂轨电磁重炮传说蓝图独立卡池限时开启，30抽必出！",
   [{ key: "leg_liegui", id: "test_gun:blueprint_liegui", amount: 1, name: "§6裂轨 电磁重炮设计图 [传说]" }],
   "单目标传说池（裂轨）；第 30 抽必出。",
   [{ id: "test_gun:part_plasma_core", amount: 2, name: "特殊等离子核心 x2", weight: 4, rarity: "epic" }],
   FILLERS_ENERGY
- ),
- makeLegSinglePool(
-  "preset_leg_dbss", "§6传说限定·DBSS 裁决者", "textures/items/nether_star",
-  "双管毁灭风暴！DBSS 裁决者传说霰弹蓝图独立卡池限时开启，30抽必出！",
-  [{ key: "leg_dbss", id: "test_gun:blueprint_dbss", amount: 1, name: "§6DBSS 裁决者设计图 [传说]" }],
-  "单目标传说池（DBSS 裁决者）；第 30 抽必出。",
-  [{ id: "test_gun:ammo_shotgun", amount: 32, name: "霰弹药包 x32", weight: 4, rarity: "epic" }],
-  FILLERS_SHOTGUN
  ),
  makeLegSinglePool(
   "preset_leg_jetpack", "§6传说限定·战术离子喷气背包", "textures/items/nether_star",
@@ -537,16 +562,34 @@ export const LEGENDARY_PRESET_POOLS = Object.freeze([
   []
  ),
  makeLegSinglePool(
-  "preset_leg_m134", "§6传说限定·M134 火神加特林", "textures/items/vep_m134",
+  "preset_leg_m134", "§6传说限定·M134 火神加特林", "textures/items/redraw/blueprint_m134",
   "200发重型弹链！主动技能强化后50发子弹 100%暴击 + 10%吸血 + 20%伤害，30抽必出！",
   [{ key: "leg_m134", id: "test_gun:blueprint_m134", amount: 1, name: "§6M134「火神加特林」设计图 [传说]" }],
   "单目标传说池（M134 火神加特林）；第 30 抽必出。"
  ),
  makeLegSinglePool(
-  "preset_leg_javelin", "§6传说限定·Javelin 标枪导弹", "textures/items/vep_javelin",
+  "preset_leg_javelin", "§6传说限定·Javelin 标枪导弹", "textures/items/redraw/blueprint_javelin",
   "潜行锁定自瞄！高爆穿甲追踪导弹（不破坏地形），30抽必出！",
   [{ key: "leg_javelin", id: "test_gun:blueprint_javelin", amount: 1, name: "§6Javelin「标枪导弹」设计图 [传说]" }],
   "单目标传说池（Javelin 标枪导弹）；第 30 抽必出。"
+ ),
+ makeLegSinglePool(
+  "preset_leg_guts", "§6传说限定·Carnage「铁胆」", "textures/items/redraw/blueprint_guts",
+  "Carnage「铁胆」传说蓝图已开放。每30抽内至少获得1张本池专属蓝图。",
+  [{ key: "leg_guts", id: "test_gun:blueprint_guts", amount: 1, name: "§6Carnage「铁胆」设计图 [传说]" }],
+  "本池唯一传说保底为Carnage「铁胆」设计图，抽中后重新计数。"
+ ),
+ makeLegSinglePool(
+  "preset_leg_malorian_3516", "§6传说限定·马洛里安 3516「银手」", "textures/items/redraw/blueprint_malorian_3516",
+  "马洛里安 3516「银手」传说蓝图已开放。每30抽内至少获得1张本池专属蓝图。",
+  [{ key: "leg_malorian_3516", id: "test_gun:blueprint_malorian_3516", amount: 1, name: "§6马洛里安 3516「银手」设计图 [传说]" }],
+  "本池唯一传说保底为马洛里安 3516「银手」设计图，抽中后重新计数。"
+ ),
+ makeLegSinglePool(
+  "preset_leg_overwatch", "§6传说限定·SPT32「守望」", "textures/items/redraw/blueprint_overwatch",
+  "SPT32「守望」传说蓝图已开放。每30抽内至少获得1张本池专属蓝图。",
+  [{ key: "leg_overwatch", id: "test_gun:blueprint_overwatch", amount: 1, name: "§6SPT32「守望」设计图 [传说]" }],
+  "本池唯一传说保底为SPT32「守望」设计图，抽中后重新计数。"
  ),
  ARMORED_VEHICLE_POOLS[1],
 ]);

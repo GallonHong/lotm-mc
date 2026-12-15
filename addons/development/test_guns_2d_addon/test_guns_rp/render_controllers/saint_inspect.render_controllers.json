@@ -1,0 +1,71 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.saint.phase_trio": {
+      "geometry": "Geometry.saint_phase",
+      "textures": [
+        "Texture.saint_phase"
+      ],
+      "materials": [
+        {
+          "*": "Material.saint_vent_fire"
+        }
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "scale": [
+          1,
+          0.0078125
+        ],
+        "offset": [
+          0,
+          "math.floor(v.trio_progress * 127) / 128"
+        ]
+      }
+    },
+    "controller.render.tg3d.saint.phase_camera": {
+      "geometry": "Geometry.saint_phase",
+      "textures": [
+        "Texture.saint_phase"
+      ],
+      "materials": [
+        {
+          "*": "Material.saint_vent_fire"
+        }
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "scale": [
+          1,
+          0.0078125
+        ],
+        "offset": [
+          0,
+          "math.floor(v.tg3d_progress * 127) / 128"
+        ]
+      }
+    },
+    "controller.render.tg3d.saint.inspect_arms": {
+      "geometry": "Geometry.saint_inspect_arms",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "saintfp_inspection_support_hand_skin": "v.tg3d_free_offhand"
+        },
+        {
+          "saintfp_inspection_support_hand_sleeve_skin": "v.tg3d_free_offhand"
+        }
+      ]
+    }
+  }
+}

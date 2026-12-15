@@ -154,7 +154,7 @@ export class DailyNewsManager {
  static broadcast(entry, urgent) {
   const coords = coordinateText(entry.location);
   const color = entry.phase === "success" ? "§a" : entry.phase === "failed" ? "§c" : Number(entry.danger) >= 5 ? "§4" : "§6";
-  const label = entry.phase === "active" ? entry.category : "事件战报";
+  const label = entry.phase === "active" ? entry.category : "全服事件战报";
   for (const player of world.getAllPlayers()) {
    if (!entry.publicNews && isPvpPlayer(player)) continue;
    try {

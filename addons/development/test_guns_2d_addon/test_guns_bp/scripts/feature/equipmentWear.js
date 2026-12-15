@@ -71,9 +71,16 @@ export class EquipmentWear {
   if (!shieldSlot || !(Number.isFinite(blockedDamage) && blockedDamage > 0)) return;
   this.commit(target, this.snapshot(target, 0, shieldSlot, blockedDamage, false));
  }
- static apply(target, damage, options, wearDamage = damage, shieldSlot, blockedDamage = 0) {
+ static apply(target, damage, options, wearDamage = damage, shieldSlot, blockedDamage = 0, ranged = false) {
   if (!(Number.isFinite(damage) && damage > 0)) return false;
-  const snapshot = this.snapshot(target, wearDamage, shieldSlot, blockedDamage);
+  // Roll once per ranged hit before reading equipment. Never round every pellet up.
+  // Expected one armor point per 80 raw damage in matches, 32 elsewhere.
+  if (ranged) {
+   const budget = target.hasTag?.('pvp:active') ? 80 : 32;
+   wearDamage = Math.random() * budget < wearDamage ? 1 : 0;
+   if (!wearDamage && !(shieldSlot && blockedDamage > 0)) return target.applyDamage(damage, options);
+  }
+  const snapshot = this.snapshot(target, wearDamage, shieldSlot, blockedDamage, wearDamage > 0);
   // No anonymous/native fallback: a rejected/throwing hit must not bypass protection.
   const applied = target.applyDamage(damage, options);
   if (applied === true) this.commit(target, snapshot);

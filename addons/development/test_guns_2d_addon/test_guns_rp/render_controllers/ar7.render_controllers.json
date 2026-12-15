@@ -1,0 +1,32 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.ar7_gun": {
+      "geometry": "Geometry.ar7_gun",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_m7"
+      ]
+    },
+    "controller.render.tg3d.ar7_arms": {
+      "part_visibility": [
+        {
+          "ar7_lefthand_pos": "v.tg3d_free_offhand"
+        }
+      ],
+      "geometry": "Geometry.ar7_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

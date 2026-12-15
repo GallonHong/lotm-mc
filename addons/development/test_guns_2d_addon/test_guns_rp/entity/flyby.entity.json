@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "test_gun:flyby",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/flyby/airframe"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.flyby",
+        "lights": "geometry.tg3d.flyby_lights"
+      },
+      "animations": {
+        "cruise": "animation.tg3d.flyby"
+      },
+      "scripts": {
+        "animate": [
+          "cruise"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.tg3d.flyby",
+        "controller.render.tg3d.flyby_lights"
+      ],
+      "particle_effects": {
+        "wake": "test_gun:air_wake"
+      }
+    }
+  }
+}

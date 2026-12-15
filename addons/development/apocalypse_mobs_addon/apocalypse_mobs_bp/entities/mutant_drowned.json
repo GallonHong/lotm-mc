@@ -1,273 +1,412 @@
 {
- "format_version": "1.20.80",
- "minecraft:entity": {
-  "description": {
-   "identifier": "apoc_boss:mutant_drowned",
-   "is_spawnable": true,
-   "is_summonable": true,
-   "is_experimental": false
-  },
-  "components": {
-   "minecraft:is_hidden_when_invisible": {},
-   "minecraft:nameable": {
-    "always_show": true,
-    "default_trigger": {
-     "trigger": "minecraft:on_named"
-    }
-   },
-   "minecraft:health": {
-    "value": 900,
-    "max": 900
-   },
-   "minecraft:scale": {
-    "value": 1.5
-   },
-   "minecraft:boss": {
-    "name": "变异暴食者 (Mutant Drowned)",
-    "should_darken_sky": true,
-    "hud_range": 64
-   },
-   "minecraft:knockback_resistance": {
-    "value": 1.0
-   },
-   "minecraft:collision_box": {
-    "width": 1.2,
-    "height": 3.2
-   },
-   "minecraft:movement": {
-    "value": 0.34
-   },
-   "minecraft:navigation.walk": {
-    "can_path_over_water": true,
-    "can_pass_doors": true,
-    "can_break_doors": true,
-    "avoid_water": false
-   },
-   "minecraft:movement.basic": {},
-   "minecraft:jump.static": {},
-   "minecraft:can_climb": {},
-   "minecraft:attack": {
-    "damage": 5
-   },
-   "minecraft:damage_sensor": {
-    "triggers": [
-     {
-      "cause": "fall",
-      "deals_damage": false
-     },
-     {
-      "cause": "drowning",
-      "deals_damage": false
-     },
-     {
-      "cause": "suffocation",
-      "deals_damage": false
-     }
-    ]
-   },
-   "minecraft:experience_reward": {
-    "on_death": "300"
-   },
-   "minecraft:loot": {
-    "table": "loot_tables/boss/mutant_drowned.json"
-   },
-   "minecraft:type_family": {
-    "family": [
-     "monster",
-     "undead",
-     "drowned",
-     "boss",
-     "apoc_boss"
-    ]
-   },
-   "minecraft:physics": {},
-   "minecraft:pushable": {
-    "is_pushable": false,
-    "is_pushable_by_piston": false
-   },
-   "minecraft:follow_range": {
-    "value": 64,
-    "max": 64
-   },
-   "minecraft:behavior.nearest_attackable_target": {
-     "priority": 1,
-     "must_see": false,
-     "within_radius": 64.0,
-     "entity_types": [
-       {
-         "filters": {
-           "all_of": [
-             {
-               "test": "is_family",
-               "subject": "other",
-               "value": "player"
-             },
-             {
-               "none_of": [
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed_pending"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed_waiting"
-                 }
-               ]
-             }
-           ]
-         },
-         "max_dist": 64,
-         "reevaluate_description": true
-       },
-       {
-         "filters": {
-           "all_of": [
-             {
-               "test": "is_family",
-               "subject": "other",
-               "value": "irongolem"
-             },
-             {
-               "none_of": [
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "apoc:downed_pending"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed"
-                 },
-                 {
-                   "test": "has_tag",
-                   "subject": "other",
-                   "value": "pvp:downed_waiting"
-                 }
-               ]
-             }
-           ]
-         },
-         "max_dist": 48,
-         "reevaluate_description": true
-       }
-     ],
-     "persist_time": 0,
-     "reselect_targets": true
-   },
-   "minecraft:behavior.hurt_by_target": {
-     "priority": 2,
-     "entity_types": [
-       {
-         "filters": {
-           "none_of": [
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "apoc:downed"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "apoc:downed_pending"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "pvp:downed"
-             },
-             {
-               "test": "has_tag",
-               "subject": "other",
-               "value": "pvp:downed_waiting"
-             }
-           ]
-         },
-         "reevaluate_description": true
-       }
-     ]
-   },
-   "minecraft:behavior.melee_attack": {
-    "priority": 3,
-    "speed_multiplier": 1.2,
-    "track_target": true,
-    "reach_multiplier": 1.6
-   },
-   "minecraft:behavior.random_stroll": {
-    "priority": 7,
-    "speed_multiplier": 0.8
-   },
-   "minecraft:behavior.look_at_player": {
-    "priority": 8,
-    "look_distance": 12
-   },
-   "minecraft:behavior.random_look_around": {
-    "priority": 9
-   }
-  },
-  "component_groups": {
-   "apoc_boss:calm": {
-    "minecraft:behavior.nearest_attackable_target": {
-      "priority": 99,
-      "entity_types": [
-        {
-          "filters": {
-            "none_of": [
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "apoc:downed"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "apoc:downed_pending"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "pvp:downed"
-              },
-              {
-                "test": "has_tag",
-                "subject": "other",
-                "value": "pvp:downed_waiting"
-              }
-            ]
-          },
-          "reevaluate_description": true
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "apoc_boss:mutant_drowned",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:nameable": {
+        "always_show": true,
+        "default_trigger": {
+          "trigger": "minecraft:on_named"
         }
-      ],
-      "persist_time": 0,
-      "reselect_targets": true
+      },
+      "minecraft:health": {
+        "value": 900,
+        "max": 900
+      },
+      "minecraft:scale": {
+        "value": 1.5
+      },
+      "minecraft:boss": {
+        "name": "变异暴食者 (Mutant Drowned)",
+        "should_darken_sky": true,
+        "hud_range": 64
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:collision_box": {
+        "width": 1.2,
+        "height": 3.2
+      },
+      "minecraft:movement": {
+        "value": 0.34
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_pass_doors": true,
+        "can_break_doors": true,
+        "avoid_water": false
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:attack": {
+        "damage": 5
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": false
+          },
+          {
+            "cause": "drowning",
+            "deals_damage": false
+          },
+          {
+            "cause": "suffocation",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:experience_reward": {
+        "on_death": "300"
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/boss/mutant_drowned.json"
+      },
+      "minecraft:type_family": {
+        "family": [
+          "monster",
+          "undead",
+          "drowned",
+          "boss",
+          "apoc_boss"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:follow_range": {
+        "value": 64,
+        "max": 64
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": false,
+        "within_radius": 64,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "none_of": [
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed_pending"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed_waiting"
+                    }
+                  ]
+                }
+              ]
+            },
+            "max_dist": 64,
+            "reevaluate_description": true
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "irongolem"
+                },
+                {
+                  "none_of": [
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "apoc:downed_pending"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "pvp:downed_waiting"
+                    }
+                  ]
+                }
+              ]
+            },
+            "max_dist": 48,
+            "reevaluate_description": true
+          }
+        ],
+        "persist_time": 0,
+        "reselect_targets": true
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 2,
+        "entity_types": [
+          {
+            "filters": {
+              "none_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "apoc:downed"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "apoc:downed_pending"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "pvp:downed"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "pvp:downed_waiting"
+                }
+              ]
+            },
+            "reevaluate_description": true
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 3,
+        "speed_multiplier": 1.2,
+        "track_target": true,
+        "reach_multiplier": 1.6
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 7,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "look_distance": 12
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      }
+    },
+    "component_groups": {
+      "apoc:city_minor_boss": {
+        "minecraft:health": {
+          "value": 320,
+          "max": 320
+        },
+        "minecraft:boss": {
+          "name": "暴食者",
+          "should_darken_sky": false,
+          "hud_range": 28
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/insured_guard_empty.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "0"
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 48,
+            "max_distance": 96
+          }
+        },
+        "minecraft:knockback_resistance": {
+          "value": 0.8
+        }
+      },
+      "apoc:insured_crate_guard": {
+        "minecraft:health": {
+          "value": 480,
+          "max": 480
+        },
+        "minecraft:boss": {
+          "name": "物资守卫 · 暴食者",
+          "should_darken_sky": false,
+          "hud_range": 32
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/insured_guard_empty.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "0"
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 48,
+            "max_distance": 96
+          }
+        }
+      },
+      "apoc_boss:calm": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 99,
+          "entity_types": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "apoc:downed"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "apoc:downed_pending"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "pvp:downed"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "pvp:downed_waiting"
+                  }
+                ]
+              },
+              "reevaluate_description": true
+            }
+          ],
+          "persist_time": 0,
+          "reselect_targets": true
+        }
+      },
+      "apoc:archive_3000": {
+        "minecraft:health": {
+          "value": 3000,
+          "max": 3000
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_3600": {
+        "minecraft:health": {
+          "value": 3600,
+          "max": 3600
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_4200": {
+        "minecraft:health": {
+          "value": 4200,
+          "max": 4200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_4800": {
+        "minecraft:health": {
+          "value": 4800,
+          "max": 4800
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      }
+    },
+    "events": {
+      "apoc:city_minor_boss": {
+        "add": {
+          "component_groups": [
+            "apoc:city_minor_boss"
+          ]
+        }
+      },
+      "apoc:insured_crate_guard": {
+        "add": {
+          "component_groups": [
+            "apoc:insured_crate_guard"
+          ]
+        }
+      },
+      "minecraft:stop_aggro": {
+        "add": {
+          "component_groups": [
+            "apoc_boss:calm"
+          ]
+        }
+      },
+      "apoc:archive_3000": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_3000"
+          ]
+        }
+      },
+      "apoc:archive_3600": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_3600"
+          ]
+        }
+      },
+      "apoc:archive_4200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_4200"
+          ]
+        }
+      },
+      "apoc:archive_4800": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_4800"
+          ]
+        }
+      }
     }
-   }
-  },
-  "events": {
-   "minecraft:stop_aggro": {
-    "add": {
-     "component_groups": [
-      "apoc_boss:calm"
-     ]
-    }
-   }
   }
- }
 }

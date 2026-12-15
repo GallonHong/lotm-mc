@@ -1,0 +1,224 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sapi.rope.hang": {
+      "animation_length": 1,
+      "bones": {
+        "body": {
+          "rotation": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-33+2*math.sin(q.anim_time*720)",
+            0,
+            -12
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "-33-2*math.sin(q.anim_time*720)",
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "animation.sapi.rope.up": {
+      "animation_length": 1,
+      "bones": {
+        "body": {
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-40+20*math.sin(q.anim_time*720)",
+            0,
+            -12
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "-40-20*math.sin(q.anim_time*720)",
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "animation.sapi.rope.down": {
+      "animation_length": 1,
+      "bones": {
+        "body": {
+          "rotation": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-49+11*math.sin(q.anim_time*720)",
+            0,
+            -12
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "-49-11*math.sin(q.anim_time*720)",
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "animation.sapi.rope.side": {
+      "animation_length": 1,
+      "bones": {
+        "body": {
+          "rotation": [
+            -9,
+            0,
+            7
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-35+9*math.sin(q.anim_time*720)",
+            0,
+            -12
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "-35-9*math.sin(q.anim_time*720)",
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "animation.sapi.rope.cast": {
+      "animation_length": 0.6,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.15": [
+              -115,
+              8,
+              5
+            ],
+            "0.37": [
+              -72,
+              0,
+              0
+            ],
+            "0.6": [
+              -38,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sapi.rope.grip": {
+      "animation_length": 1,
+      "bones": {
+        "leftArm": {
+          "rotation": [
+            -136,
+            5,
+            -8
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            -46,
+            -6,
+            5
+          ]
+        }
+      }
+    },
+    "animation.sapi.rope.vault": {
+      "animation_length": 0.36,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              -10,
+              0,
+              0
+            ],
+            "0.16": [
+              21,
+              0,
+              3
+            ],
+            "0.36": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "leftLeg": {
+          "rotation": [
+            -59,
+            0,
+            -8
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            -13,
+            0,
+            8
+          ]
+        }
+      }
+    },
+    "animation.sapi.rope.off": {
+      "animation_length": 0.05,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sapi.rope.hook": {
+      "loop": true,
+      "bones": {
+        "hook": {
+          "rotation": [
+            "c.is_first_person ? -20 : -18",
+            "c.is_first_person ? 22 : 0",
+            "c.is_first_person ? -10 : 0"
+          ],
+          "position": [
+            0,
+            "c.is_first_person ? -3 : 0",
+            "c.is_first_person ? -3 : 0"
+          ]
+        }
+      }
+    }
+  }
+}

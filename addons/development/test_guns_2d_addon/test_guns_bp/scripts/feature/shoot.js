@@ -1,26 +1,104 @@
+import { playWeaponAudio, finishWeaponAudio } from './weaponAudio.js';
+import { Heavy } from './heavySkills.js';
 import { startUseSkillWeapons } from '../data/guns.js';
-import { pvpCanAttack } from './utils/pvpRules.js';
+import { pvpCanAttack, pvpMatch, pvpWeaponAllowed } from './utils/pvpRules.js';
 import { getMuzzleLocation } from './utils/muzzleUtils.js';
 import { GunVisuals } from './gunVisuals.js';
+import { FieldCare } from './fieldCare.js';
 import { RocketEngine } from './rocketEngine.js';
 import { RecoilManager } from './recoilManager.js';
-import { getCurrentAmmo, setCurrentAmmo } from './utils/gunUtils.js';
+import { Guts } from './guts.js';
+import { Demon } from './possession.js';
+import { BloodPact } from './bloodPact.js';
+import { getCurrentAmmo, setCurrentAmmo, getHeldGun } from './utils/gunUtils.js';
 import { fireBullet } from './utils/shootUtils.js';
 import { GrenadeEngine } from './grenadeEngine.js';
 import { ArcEngine } from './arcEngine.js';
-import { showAmmoHUD, showOutOfAmmoHUD, updateActionBar } from './ui.js';
+import { showAmmoHUD, showOutOfAmmoHUD } from './ui.js';
 import { ReloadManager } from './reload.js';
 import { SkillManager } from './skillManager.js';
 import { FireMode } from '../data/types.js';
 import { EquipmentSlot, EntityDamageCause, system } from '@minecraft/server';
 
 export class ShootManager {
+ static overwatchCharges = new Map();
+
+ static cancelOverwatch(player) {
+  const id = typeof player === 'string' ? player : player.id;
+  if (!this.overwatchCharges.delete(id) || typeof player === 'string') return;
+  // A new Malorian action may already own the light after a slot change.
+  try { if (player.getProperty('test_gun:cyber_light') !== 6) player.setProperty('test_gun:cyber_light',0); } catch {}
+  try { player.runCommand('stopsound @s test_gun.cyber_charge_rise'); } catch {}
+  try { player.runCommand('stopsound @s test_gun.cyber_charge_ready'); } catch {}
+ }
+
+ static toggleOverwatch(player,gun) {
+  const active=this.overwatchCharges.get(player.id);
+  if (!active) return this.beginOverwatch(player,gun,true);
+  if (!active.toggle || system.currentTick-active.start<3) return;
+  this.updateOverwatch(player,getHeldGun(player),true);
+ }
+
+ static beginOverwatch(player, gun, toggle=false) {
+  if (!pvpCanAttack(player) || ReloadManager.isReloading(player) || SkillManager.isOverdriveActive(player) ||
+      this.overwatchCharges.has(player.id) || this.playerCooldowns.get(player.id) > 0) return;
+  const held = getHeldGun(player);
+  if (held?.gun.id !== gun.id || !pvpWeaponAllowed(player, held.item)) return;
+  GunVisuals.cancelInspect(player);
+  this.setTriggerState(player, false);
+  if (!player.isSneaking || getCurrentAmmo(player, gun) <= 0) return this.executeShot(player, gun);
+  this.overwatchCharges.set(player.id, {
+   start: system.currentTick, slot: player.selectedSlotIndex, dimension: player.dimension.id,
+   match: pvpMatch(player), gun, toggle, percent: -1
+  });
+  try { player.playSound('test_gun.cyber_charge_rise',{volume:.64}); } catch {}
+  this.updateOverwatch(player, held);
+ }
+
+ static updateOverwatch(player, held, release = false) {
+  const charge = this.overwatchCharges.get(player.id);
+  if (!charge) return;
+  const { gun, start, slot, dimension, match } = charge;
+  const elapsed = system.currentTick - start;
+  if (held?.gun.id !== gun.id || slot !== player.selectedSlotIndex || dimension !== player.dimension.id ||
+      !player.isSneaking || !pvpCanAttack(player) || ReloadManager.isReloading(player) ||
+      SkillManager.isOverdriveActive(player) || elapsed > 600 || match !== pvpMatch(player)) {
+   this.cancelOverwatch(player);
+   return;
+  }
+  const progress = Math.min(1, elapsed / (gun.chargeTicks || 30));
+  if (release) {
+   // Both itemStopUse and itemReleaseUse can arrive for a single release.
+   this.cancelOverwatch(player);
+   if (this.playerCooldowns.get(player.id) > 0 || !pvpWeaponAllowed(player, held.item) ||
+       !(player.getComponent('minecraft:health')?.currentValue > 0)) return;
+   this.executeShot(player, { ...gun, chargeProgress: progress });
+   return;
+  }
+  const stage = Math.floor(progress * 5);
+  if (stage !== charge.stage) {
+   charge.stage = stage;
+   try { player.setProperty('test_gun:cyber_light',stage); } catch {}
+  }
+  const percent = Math.floor(progress * 100);
+  if (percent === charge.percent && elapsed % 10) return;
+  if (percent === 100 && charge.percent !== 100) {
+   try { player.playSound('test_gun.cyber_charge_ready',{volume:.78}); } catch {}
+   try { player.spawnParticle('test_gun:cyber_charged',getMuzzleLocation(player,gun)); } catch {}
+  } else if (progress < 1 && elapsed % 6 === 0 && percent !== charge.percent) {
+   try { player.spawnParticle('test_gun:cyber_focus',getMuzzleLocation(player,gun)); } catch {}
+  }
+  charge.percent = percent;
+  const releaseHint=charge.toggle ? '再按左键发射' : '松开右键发射';
+  showAmmoHUD(player,gun,getCurrentAmmo(player,gun),
+   (percent===100?'§6':'§b')+'蓄力 '+percent+'% · '+releaseHint);
+ }
+
  static playerCooldowns = new Map();
  static playerShooting = new Map();
  static playerLastUseTick = new Map(); // playerId -> system.currentTick
  static lastFireUpdateTick = new Map(); // Event and interval must not advance cooldown twice in one tick.
  static pistolHolds = new Map(); // Explicit itemStartUse sessions, never refreshed by shots.
- static arcChargeTicks = new Map(); // playerId -> number (0 ~ 20 ticks)
 
  // Food/use-duration items emit start and release events, not per-tick heartbeats.
  // Pistol hold-repeat is explicit; SEMI on snipers/launchers remains unchanged.
@@ -61,14 +139,11 @@ export class ShootManager {
   if (isDown) {
    this.playerLastUseTick.set(player.id, system.currentTick);
   } else {
+   finishWeaponAudio(player);
    this.stopBurstAudio(player);
    this.pistolHolds.delete(player.id);
    this.playerLastUseTick.delete(player.id);
-   const charge = this.arcChargeTicks.get(player.id) || 0;
-   if (charge > 0 && charge < 8) {
-    this.arcChargeTicks.delete(player.id);
-    updateActionBar(player, '§7[蓄能中断 / Charge Cancelled]§r');
-   }
+
   }
  }
 
@@ -101,14 +176,15 @@ export class ShootManager {
  static clearPlayer(player) {
   if (!player) return;
   const pId = typeof player === 'string' ? player : player.id;
+  finishWeaponAudio(player,false);
   this.stopBurstAudio(player);
   this.lastFireUpdateTick.delete(pId);
   this.pistolHolds.delete(pId);
+  this.cancelOverwatch(player);
   this.playerShotCounts.delete(pId);
   this.playerShooting.delete(pId);
   this.playerCooldowns.delete(pId);
   this.playerLastUseTick.delete(pId);
-  this.arcChargeTicks.delete(pId);
   RecoilManager.clearPlayer(pId);
  }
 
@@ -152,15 +228,16 @@ export class ShootManager {
    const durComp = mainhand.getComponent('minecraft:durability');
    if (!durComp) return;
 
-   const count = (this.playerShotCounts.get(player.id) || 0) + 1;
-   this.playerShotCounts.set(player.id, count);
+   const immediate = gun.id==='test_gun:rpg';
+   const count = immediate ? 1 : (this.playerShotCounts.get(player.id) || 0) + 1;
+   if(!immediate)this.playerShotCounts.set(player.id, count);
 
    const currentDamage = durComp.damage || 0;
    const maxDur = durComp.maxDurability || 500;
 
    // 仅在累计射击 6 发子弹，或即将损坏时才触发 setEquipment，避免频繁重置右键长按动画
-   if (count >= 6 || (currentDamage + count >= maxDur)) {
-    this.playerShotCounts.set(player.id, 0);
+   if (immediate || count >= 6 || (currentDamage + count >= maxDur)) {
+    if(!immediate)this.playerShotCounts.set(player.id, 0);
     const nextDamage = currentDamage + count;
 
     if (nextDamage >= maxDur) {
@@ -182,7 +259,7 @@ export class ShootManager {
   if (gun?.isBaizhan) return; // Dedicated posture/ammo/guard state machine.
   if (!pvpCanAttack(player)) { this.clearPlayer(player); ReloadManager.cancelReload(player); return; }
   const currentCd = this.playerCooldowns.get(player.id) || 0;
-  if (gun?.type === 'pistol' || gun?.shootLoop || startUseSkillWeapons.has(gun?.id)) {
+  if (gun?.isArcWeapon || gun?.type === 'pistol' || gun?.shootLoop || startUseSkillWeapons.has(gun?.id)) {
    if (this.lastFireUpdateTick.get(player.id) === system.currentTick) return;
    // An idle, ready interval consumes no firing/cooldown work. Leave this tick
    // available for itemStartUse, including a tap released before the next tick.
@@ -200,11 +277,13 @@ export class ShootManager {
 
   if (ReloadManager.isReloading(player)) {
    if (this.pistolHolds.has(player.id)) this.setTriggerState(player, false);
+   finishWeaponAudio(player);
    if (gun?.shootLoop) this.stopBurstAudio(player);
    ReloadManager.tick(player, gun);
    return;
   }
 
+  if (gun?.id === 'test_gun:overwatch') return;
   if (gun?.isRailCannon) return; // Explicit hold/release state belongs to RailCannon.
 
   if (!this.isTriggerDown(player, gun)) {
@@ -212,86 +291,30 @@ export class ShootManager {
   }
 
   if (currentCd <= 0 && gun) {
-   if (gun.isArcWeapon) {
-    this.processArcCharge(player, gun);
-   } else {
-    this.executeShot(player, gun);
-   }
+   this.executeShot(player, gun);
   }
  }
 
- /**
-  * 特斯拉高能电弧发射器：1.0 秒 (20 刻) 右键蓄力逻辑
-  */
- static processArcCharge(player, gun) {
-  if (!pvpCanAttack(player)) return;
-  const currentAmmo = getCurrentAmmo(player, gun);
-  if (currentAmmo <= 0) {
-   this.arcChargeTicks.delete(player.id);
-   showOutOfAmmoHUD(player, gun);
-   try {
-    player.dimension.playSound('random.click', player.location, { volume: 0.5, pitch: 1.2 });
-   } catch {}
-   this.playerCooldowns.set(player.id, 10);
-   ReloadManager.startReload(player, gun);
-   return;
-  }
-
-  // 关键修复：长按蓄力期间持续刷新看门狗心跳，杜绝超时误杀导致的“一直蓄力中断”！
-  this.refreshTriggerHeartbeat(player);
-
-  const currentTicks = (this.arcChargeTicks.get(player.id) || 0) + 1;
-  this.arcChargeTicks.set(player.id, currentTicks);
-
-  const CHARGE_MAX = 8; // 蓄力时长从 20 刻 (1.0秒) 缩减至 8 刻 (0.4秒) 迅捷蓄能
-  const progress = Math.min(1.0, currentTicks / CHARGE_MAX);
-  const percent = Math.floor(progress * 100);
-
-  const filled = Math.min(10, Math.floor(progress * 10));
-  const empty = 10 - filled;
-  const bar = '§b' + '■'.repeat(filled) + '§8' + '□'.repeat(empty) + '§r';
-
-  updateActionBar(player, `§e[特斯拉高压蓄能]§r${bar} §b${percent}% §r§7(按住右键蓄满击发)§r`);
-
-  try {
-   const pLoc = player.location;
-   const muzzle = getMuzzleLocation(player, gun);
-
-   player.dimension.spawnParticle('test_gun:arc_spark', muzzle);
-   if (currentTicks % 2 === 0) {
-    player.dimension.spawnParticle('minecraft:endrod', muzzle);
-    const pitch = 0.9 + (currentTicks / CHARGE_MAX) * 1.1;
-    player.dimension.playSound('random.orb', pLoc, { volume: 0.7, pitch: pitch });
-   }
-  } catch {}
-
-  // 蓄满 0.4 秒 (8 ticks) -> 释放高能电弧闪电
-  if (currentTicks >= CHARGE_MAX) {
-   this.arcChargeTicks.delete(player.id);
-
-   const newAmmo = currentAmmo - 1;
-   setCurrentAmmo(player, gun, newAmmo);
-
-   this.deductDurability(player, gun);
-   ArcEngine.fireArc(player, gun);
-   GunVisuals.fire(player, gun);
-
-   try {
-    player.dimension.playSound('ambient.weather.thunder', player.location, { volume: 2.0, pitch: 1.1 });
-    player.dimension.playSound('mob.ghast.fireball', player.location, { volume: 1.5, pitch: 1.4 });
-   } catch {}
-
-   showAmmoHUD(player, gun, newAmmo);
-   this.playerCooldowns.set(player.id, gun.fireRate || 10);
-   this.setTriggerState(player, false);
-  }
+ static tryCare(player,gun,targetId) {
+  if (gun.id!=='test_gun:deagle' || player.isSneaking || !pvpCanAttack(player) ||
+      ReloadManager.isReloading(player) || SkillManager.isOverdriveActive(player)) return false;
+  const result=FieldCare.ally(player,gun,targetId);
+  if (result===null) return false;
+  this.setTriggerState(player,false);
+  if (result) GunVisuals.care(player,gun);
+  showAmmoHUD(player,gun,getCurrentAmmo(player,gun));
+  return true;
  }
 
  static executeShot(player, gun) {
   if (!pvpCanAttack(player)) return;
+  if (gun.id==='test_gun:deagle' && this.tryCare(player,gun)) return;
   const currentAmmo = getCurrentAmmo(player, gun);
+  if (gun.bloodPact && BloodPact.casting(player)) return;
+  if(gun.guts && Guts.diving(player))return;
+  const possessed=gun.bloodPact && Demon.live(player);
 
-  if (currentAmmo <= 0) {
+  if (!possessed && currentAmmo <= 0) {
    if (gun.type === 'pistol') this.setTriggerState(player, false);
    showOutOfAmmoHUD(player, gun);
    try {
@@ -302,8 +325,9 @@ export class ShootManager {
    return;
   }
 
-  const newAmmo = currentAmmo - 1;
-  setCurrentAmmo(player, gun, newAmmo);
+  if (gun.bloodPact && !BloodPact.ready(player)) return;
+  const newAmmo = possessed ? gun.maxAmmo : currentAmmo - 1;
+  if (!possessed && setCurrentAmmo(player, gun, newAmmo) !== newAmmo && gun.bloodPact) return;
 
   // 0. 炸膛检测 (Misfire Malfunction)
   if (gun.misfireChance && Math.random() < gun.misfireChance) {
@@ -331,29 +355,41 @@ export class ShootManager {
 
   this.deductDurability(player, gun);
 
-  if (gun.isRocketLauncher) {
+  if (gun.isArcWeapon) {
+   ArcEngine.fireArc(player,gun);
+  } else if (gun.dualAuto) {
+   // Use the exact serial sent to the two animation tracks, including after reload or inspection.
+   const serial = GunVisuals.fire(player, gun);
+   fireBullet(player, {...Heavy.shot(player, gun), dualSide: serial % 2 === 0 ? -1 : 1});
+  } else if (gun.isRocketLauncher) {
    RocketEngine.launchRocket(player, gun);
   } else if (gun.isGrenadeLauncher) {
    GrenadeEngine.launchGrenade(player, gun);
-  } else if (SkillManager.isSmartAimActive(player, gun)) {
-   SkillManager.executeSmartAimShot(player, gun);
+  } else if (gun.bloodPact) {
+   BloodPact.fire(player,gun,shot=>fireBullet(player,shot));
+   if (!BloodPact.ready(player)) return;
   } else {
-   fireBullet(player, gun);
-   SkillManager.consumeMinigunShot(player, gun);
+   if (gun.id === 'test_gun:overwatch' && gun.chargeProgress > 0) {
+    const power=gun.chargeProgress;
+    try { player.dimension.playSound('test_gun.cyber_charge_release',player.location,
+     {volume:.2+.85*power*power,pitch:1.22-.32*power}); } catch {}
+   }
+   fireBullet(player, gun.guts ? Guts.shot(player,gun) : Heavy.shot(player,gun));
   }
 
-  GunVisuals.fire(player, gun);
+  if (!gun.dualAuto) GunVisuals.fire(player, gun);
 
   if (gun.shootSound) {
    try {
     if (gun.shootLoop) this.playBurstAudio(player, gun);
-    else player.dimension.playSound(gun.shootSound, player.location, {
+    else if (!playWeaponAudio(player, gun, system.currentTick)) player.dimension.playSound(gun.shootSound, player.location, {
      volume: 1.3,
      pitch: 0.95 + Math.random() * 0.1
     });
    } catch {}
   }
 
+  if (newAmmo === 0) finishWeaponAudio(player);
   if (gun.shootLoop && newAmmo === 0) this.stopBurstAudio(player);
 
   // 持续长按连发时，每次击发成功均自动延续看门狗心跳（避免长按被误熔断）
@@ -362,7 +398,8 @@ export class ShootManager {
   showAmmoHUD(player, gun, getCurrentAmmo(player, gun)); // Direct-kill refills may change the magazine.
   // Normal prism fire uses repeating 3, 3, 2 tick intervals through the magazine.
   const quickPrismShot = gun.id === 'test_gun:vector' && (gun.maxAmmo - newAmmo) % 3 === 0;
-  this.playerCooldowns.set(player.id, (gun.fireRate ?? 4) - (quickPrismShot ? 1 : 0));
+  const quickIntervalShot = gun.quickInterval && (gun.maxAmmo - newAmmo) % gun.quickInterval === 0;
+  this.playerCooldowns.set(player.id, (gun.fireRate ?? 4) - (quickPrismShot || quickIntervalShot ? 1 : 0));
 
   if ((gun.mode === FireMode.SEMI && !this.pistolHolds.has(player.id)) ||
       (gun.type === 'pistol' && getCurrentAmmo(player, gun) <= 0)) {

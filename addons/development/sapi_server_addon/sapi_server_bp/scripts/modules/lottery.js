@@ -1,3 +1,6 @@
+import { rewardIcons } from "./rewardNames.js";
+import {withMaterials} from "../data/industry.js";
+import {rewardNotice} from "./rewardToast.js";
 import { allowOrdinaryAction } from "./match_access.js";
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData, MessageFormData, ModalFormData } from "@minecraft/server-ui";
@@ -11,7 +14,7 @@ import {
  DRONE_LEGENDARY_FEATURED_CANDIDATES,
  EPIC_PRESET_POOLS,
  LEGENDARY_PRESET_POOLS,
- MYTHIC_PRESET_POOL, KA52_POOL, BAIZHAN_MYTHIC_PRESET,
+ MYTHIC_PRESET_POOL, KA52_POOL, BAIZHAN_MYTHIC_PRESET, DBSS_MYTHIC_PRESET,
 } from "../data/lotteryPools.js";
 
 const CUSTOM_POOLS_KEY = "sapi:lottery:custom_pools:v1";
@@ -23,6 +26,8 @@ const DRONE_LEGENDARY_FEATURED_KEY = "sapi:lottery:drone_leg_featured";
 const ACTIVE_EPIC_PRESET_KEY = "sapi:lottery:active_epic_preset";
 const ACTIVE_LEG_PRESET_KEY = "sapi:lottery:active_leg_preset";
 const MYTHIC_OCTO_OPEN_KEY = "sapi:lottery:mythic_octo_open";
+const DBSS_OPEN_KEY = "sapi:lottery:dbss_open";
+const OLD_DBSS_POOL_ID = "preset_leg_dbss";
 const WEAPON_FEATURES = {
  "test_gun:blueprint_titan_chest": "被动：免疫击退，抵御爆炸伤害。",
  "test_gun:blueprint_armor_mch_fc": "被动：阻断爆头额外伤害。",
@@ -48,20 +53,28 @@ const WEAPON_FEATURES = {
  "test_gun:blueprint_flamethrower": "被动【持续灼烧】用火舌覆盖前方扇区，持续叠加灼烧。",
  "test_gun:blueprint_flash_shield": "主动【战术闪光】使正面目标致盲、定身。",
  "test_gun:blueprint_riot_shield": "主动【动能反伤】开启后 5 秒内反射正面格挡的伤害。",
- "test_gun:blueprint_kc17_creation": "被动【构型】每命中3发获得1枚晶片，最多3枚。主动【轨道工坊】获得1枚晶片，随后6秒内触发跟击，冷却24秒。",
- "test_gun:blueprint_dualblade_saint": "被动【交锋】在12格内连续两次命中同一目标，留下4秒刃印。主动【绯光收刃】开启后5秒内命中带印目标会触发交叉斩，并溅射周围3格，冷却20秒。",
- "test_gun:blueprint_ak47_commander": "主动【战术火炮空袭】指定区域呼叫炮火支援。",
- "test_gun:blueprint_dbss": "主动【红莲龙息·锁敌】向前方锥形区域释放龙息。",
+ "test_gun:blueprint_kc17_creation": "【机械构筑】每命中敌怪5次获得1枚晶体，上限3枚。潜行左键【造物协议】展开1至4门浮游炮，持续12秒，冷却30秒。",
+ "test_gun:blueprint_dualblade_saint": "每命中敌怪6次释放剑气。潜行左键【剑圣降临】8秒内每3次触发，击杀回血并延长时间，最长14秒，冷却28秒。",
+ "test_gun:blueprint_night_owl": "右键蓄力，松开发射。左键检视，潜行左键循环切换猎杀、爆裂、冰霜、电磁、侦察箭。消耗原版箭。",
+ "test_gun:blueprint_guts": "潜行左键【疯子才会刹车】超载8秒，向下射击升空，空中伤害提高80%。直接击杀敌怪补2发并延长1秒，最多延长4秒。空中再次潜行左键俯冲，剩余时间越长，冲击越强。冷却35秒。",
+ "test_gun:blueprint_malorian_3516": "使用狙击枪/重型子弹（通用）。潜行左键【以我残躯化烈火】8秒内获得6发斩杀弹，末发引爆火翼。命中后敌对小怪和普通首领生命低于30%时斩杀，周本首领和玩家低于10%时斩杀。",
+ "test_gun:blueprint_yinglong": "开镜后自动锁定最多3名敌人。",
+ "test_gun:blueprint_overwatch": "潜行按左键蓄力，再按左键发射。也可长按右键，松开发射。蓄满1.5秒时伤害最高为5倍，对玩家的倍率降低。",
+ "test_gun:blueprint_type19_scroll": "直击有5%概率触发「斩」或「破」。普通感染者和帝国士兵被秒杀，野外和普通副本首领受到最大生命5%的伤害。周本首领和玩家免疫。潜行左键【万里江山】展开6秒水墨领域，墨韵增强伤害，冷却26秒。",
+ "test_gun:blueprint_ak47_commander": "主动【星陨时刻】展开星盘，降下三轮流星与终焉星核。",
+ "test_gun:blueprint_dbss": "【猎魔血契】命中叠至12层，龙息灼烧3秒。击杀回血4点，储备2发猎物弹，最多4发。换弹期间隐藏第三人称模型，装填速度提高25%。优先装入猎物弹，只要补入自身供奉弹，整次换弹扣4点生命，最低留1点。仅剩1点时用自身供奉弹须直接击杀，否则献祭，复活后猎杀3敌偿债满契。潜行左键【恶魔夺舍】吟唱1.5秒后献祭至半颗心，6秒内无敌、无限弹药、血契满层，收割敌人恢复生命。PvP 持续1.5秒，冷却60秒。",
  "test_gun:blueprint_liegui": "主动【裂空音波】释放穿行的音波；普通攻击可蓄力。",
  "test_gun:blueprint_baizhan": "架设压制：潜行架设机枪，架设后从弹链供弹。",
  "test_gun:blueprint_mp7": "近战特长：低后坐、高射速，适合短距离连续射击。",
- "test_gun:blueprint_m134": "主动【火神过载】强化接下来的连续射击，附带暴击和吸血。",
- "test_gun:blueprint_javelin": "制导攻击：锁定目标后发射追踪导弹。",
+ "test_gun:blueprint_m134": "【天火支援】持续开火积热。在露天潜行左键呼叫飞机，依次扫过前方宽21格、长60格的区域。",
+ "test_gun:blueprint_arc": "【电磁共振】三层电荷触发连锁爆裂。潜行左键释放雷霆禁锢，4秒内再次释放可聚怪。",
+ "test_gun:blueprint_mgl": "【机械寄生】普通命中削弱护甲。潜行左键释放蜂群协议，落地后4秒自动引爆，也可再次潜行左键提前引爆。",
+ "test_gun:blueprint_javelin": "潜行左键进入巡飞视角，转动视角操控，碰撞立即爆炸，右键释放低伤害集束导弹。潜行右键仍可锁定目标。",
  "test_gun:blueprint_octo_arreio": "机械臂：展开四条机械臂参与战斗。",
  "survival_vehicle:blueprint_ka52": "机载火控：机炮、S-8 火箭和旋风导弹可切换，副驾驶可释放干扰弹。"
 };
 
-const RARITY_IDS = ["common", "rare", "epic", "legendary", "mythic"];
+const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary", "mythic"];
 
 /**
  * 抽奖系统管理器
@@ -106,6 +119,12 @@ export class LotteryManager {
  static getActiveLegPresetId() {
   try {
    const val = world.getDynamicProperty(ACTIVE_LEG_PRESET_KEY);
+   if (val === OLD_DBSS_POOL_ID) {
+    // Promote once. Never reopen a mythic event an admin has explicitly closed.
+    if (world.getDynamicProperty(DBSS_OPEN_KEY) === undefined) world.setDynamicProperty(DBSS_OPEN_KEY,true);
+    this.setActiveLegPresetId("");
+    return "";
+   }
    if (val === BAIZHAN_MYTHIC_PRESET.id) {
     world.setDynamicProperty("sapi:lottery:baizhan_open",true);
     this.setActiveLegPresetId("");
@@ -117,6 +136,7 @@ export class LotteryManager {
   return LEGENDARY_PRESET_POOLS[0]?.id || "";
  }
  static setActiveLegPresetId(id) {
+  if (id && !LEGENDARY_PRESET_POOLS.some(p => p.id === id)) return false;
   try { world.setDynamicProperty(ACTIVE_LEG_PRESET_KEY, String(id || "")); return true; } catch { return false; }
  }
 
@@ -183,20 +203,27 @@ export class LotteryManager {
    const lp = LEGENDARY_PRESET_POOLS.find(p => p.id === activeLegId);
    if (lp) presets.push({ ...lp, builtIn: true });
   }
+  if (world.getDynamicProperty(DBSS_OPEN_KEY) === true) presets.push({...DBSS_MYTHIC_PRESET,builtIn:true});
   if (world.getDynamicProperty("sapi:lottery:baizhan_open") === true) presets.push({...BAIZHAN_MYTHIC_PRESET,builtIn:true});
   if (world.getDynamicProperty("sapi:lottery:ka52_open") === true) presets.push({...KA52_POOL,builtIn:true});
   if (this.isMythicOctoOpen()) {
    presets.push({ ...MYTHIC_PRESET_POOL, builtIn: true });
   }
   const custom = this.getCustomPools().filter(pool => pool.enabled !== false && Array.isArray(pool.items) && pool.items.length > 0);
-  return [...presets, ...custom];
+  return [...presets.map(withMaterials), ...custom];
  }
 
  static getPityMap(player) {
   try {
    const raw = player.getDynamicProperty(PLAYER_PITY_KEY);
    const data = typeof raw === "string" ? JSON.parse(raw) : {};
-   return data && typeof data === "object" ? data : {};
+   if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+   // Read old counters lazily. The next successful draw persists the new key.
+   if (OLD_DBSS_POOL_ID in data) {
+    data[DBSS_MYTHIC_PRESET.id] ??= data[OLD_DBSS_POOL_ID];
+    delete data[OLD_DBSS_POOL_ID];
+   }
+   return data;
   } catch {
    return {};
   }
@@ -242,36 +269,34 @@ export class LotteryManager {
   * @param {import("@minecraft/server").Player} player 
   * @param {Function} [onBack] 
   */
- static openLotteryMainUI(player, onBack = null) {
+ static openLotteryMainUI(player, onBack = null, page = 0) {
   if (!allowOrdinaryAction(player)) return false;
-  const balance = EconomyManager.getBalance(player);
-  const form = new ActionFormData()
-   .title("§l§d幸运抽奖大厅")
-   .body(
-    `§8═════════════════════════\n` +
-    `§e当前资产: ${Utils.formatCurrency(balance)}\n` +
-    `§8选择你感兴趣的神秘奖池，测测今日欧气！\n` +
-    `§8═════════════════════════`
-   );
-
-  const pools = this.getPools();
-  for (const pool of pools) {
-   form.button(`${pool.name}\n§r§8单抽: ${pool.singleCost} | 十连: ${pool.tenCost}`, pool.icon);
+  const pools=this.getPools();
+  const pages=Math.max(1,Math.ceil(pools.length/2));
+  page=Math.max(0,Math.min(page,pages-1));
+  const shown=pools.slice(page*2,page*2+2);
+  const progress=this.getPityMap(player);
+  const form=new ActionFormData().title("§l§d幸运抽奖大厅")
+   .body("§6"+Utils.formatCurrency(EconomyManager.getBalance(player))+"   §f"+(page+1)+" / "+pages);
+  for(let i=0;i<2;i++){
+   const pool=shown[i];
+   if(!pool){form.button("§7暂无开放奖池","textures/ui/apocalypse/lottery");continue;}
+   const target=pool.items.find(row=>row.isPityTarget || (pool.pityPrizeKey && row.key===pool.pityPrizeKey));
+   const counter=target && pool.pityThreshold>0 ? "保底 "+(Number(progress[pool.id])||0)+"/"+pool.pityThreshold : "无保底";
+   const icon=rewardIcons[target?.id] || pool.icon || "textures/ui/apocalypse/lottery";
+   const title=String(pool.name).replace(/§./g,"");
+   form.button("§l§f"+(title.length>24?title.slice(0,23)+"…":title)+"§r\n§6"+pool.singleCost+" 金币 / 抽   §b"+counter,icon);
   }
-
-  if (onBack) {
-   form.button("§l§c返回上级\n§r§8返回主菜单", "textures/ui/cancel");
-  }
-
-  Utils.showForm(player, form, (res) => {
-   if (!allowOrdinaryAction(player)) return;
-   if (res.canceled) return;
-   if (res.selection < pools.length) {
-    const selectedPool = pools[res.selection];
-    this.openPoolActionUI(player, selectedPool, () => this.openLotteryMainUI(player, onBack));
-   } else if (res.selection === pools.length && onBack) {
-    onBack();
-   }
+  form.button(page?"§e上一组":"§7首组");
+  form.button(page+1<pages?"§e下一组":"§7末组");
+  form.button(onBack?"§f返回":"§f关闭");
+  const refresh=()=>this.openLotteryMainUI(player,onBack,page);
+  Utils.showForm(player,form,res=>{
+   if(res.canceled || !allowOrdinaryAction(player))return;
+   const n=res.selection;
+   if(n===4)return onBack?.();
+   if(shown[n])return this.openPoolActionUI(player,shown[n],refresh);
+   this.openLotteryMainUI(player,onBack,page+(n===2?-1:n===3?1:0));
   });
  }
 
@@ -286,22 +311,21 @@ export class LotteryManager {
   const balance = EconomyManager.getBalance(player);
   const pity = this.getPityStatus(player, pool);
   const form = new ActionFormData()
-   .title(`§l${pool.name}`)
+   .title("§l§6奖池详情")
    .body(
-    `§8═════════════════════════\n` +
+    `§l§f${pool.name}§r\n` +
     `§e当前资产: ${Utils.formatCurrency(balance)}\n` +
-    `§8奖池说明: §e${pool.description}\n` +
+    `§f${pool.description}\n` +
+    (pool.id === DBSS_MYTHIC_PRESET.id ? "§7" + WEAPON_FEATURES["test_gun:blueprint_dbss"] + "\n" : "") +
     (pool.activeFeatured ? `§e本期 UP: §6${pool.activeFeatured.name}\n` : "") +
-    (pity ? `§e保底进度: §d${pity.current}/${pity.threshold} §8（再抽 ${pity.remaining} 次必出保底蓝图）\n` : "§8该奖池未启用保底\n") +
-    `§8═════════════════════════`
+    (pool.materialRates ? "§7半成品总概率  §6传说 "+pool.materialRates.legendary+"%  §c神话 "+pool.materialRates.mythic+"%§7（抽中继续累计保底）\n" : "") +
+    (pity ? `§e保底进度: §d${pity.current}/${pity.threshold} §7（再抽 ${pity.remaining} 次必出保底蓝图）\n` : "§7该奖池未启用保底\n")
    )
-   .button(`§l§a单抽 1 次\n§r§8消耗 ${pool.singleCost} 金币`, "textures/ui/generic_single_coin")
-   .button(`§l§6十连抽取\n§r§8消耗 ${pool.tenCost} 金币`, "textures/ui/generic_ten_coins")
-   .button(`§l§b奖池内容与概率\n§r§8查看全部可抽取物品`, "textures/ui/book_metas_default");
+   .button(`§l§a单抽 1 次\n§r§7消耗 ${pool.singleCost} 金币`, "textures/ui/generic_single_coin")
+   .button(`§l§6十连抽取\n§r§7消耗 ${pool.tenCost} 金币`, "textures/ui/generic_ten_coins")
+   .button(`§l§b奖池内容与概率\n§r§7查看全部可抽取物品`, "textures/ui/book_metas_default");
 
-  if (onBack) {
-   form.button("§l§c返回奖池列表\n§r§8选择其他奖池", "textures/ui/cancel");
-  }
+  form.button(onBack ? "§f返回奖池" : "§f关闭", "textures/ui/undo");
 
   Utils.showForm(player, form, (res) => {
    if (!allowOrdinaryAction(player)) return;
@@ -333,6 +357,7 @@ export class LotteryManager {
    return this.openLotteryMainUI(player);
   }
   pool = active;
+  if(count!==1 && count!==10)return;
   const cost = count === 1 ? pool.singleCost : pool.tenCost;
 
   if (!EconomyManager.hasBalance(player, cost)) {
@@ -355,7 +380,6 @@ export class LotteryManager {
   EconomyManager.removeBalance(player, cost);
 
   const results = [];
-  let hasRareOrAbove = false;
   const pityMap = this.getPityMap(player);
   let pityCount = Math.max(0, Math.floor(pityMap[pool.id] || 0));
   const pityThreshold = Math.max(0, Math.floor(pool.pityThreshold || 0));
@@ -376,17 +400,21 @@ export class LotteryManager {
     }
    }
 
+   if(!Utils.giveItem(player,chosen.id,chosen.amount)){
+    const refund=Math.round(cost*(count-i)/count);
+    EconomyManager.addBalance(player,refund);
+    Utils.tell(player,"§c奖品未能发放，已退还未完成抽取的 "+refund+" 金币。");
+    break;
+   }
    if (pityTargets.some(target => target.key === chosen.key)) pityCount = 0;
    else if (pityTargets.length) pityCount += 1;
    results.push({ item: chosen, forcedPity });
 
-   // 发放物品
-   Utils.giveItem(player, chosen.id, chosen.amount);
+
 
    // 稀有度判断与全服广播
    const rarityInfo = Config.lottery.rarities[chosen.rarity] || { name: "普通", broadcast: false };
    if (rarityInfo.broadcast) {
-    hasRareOrAbove = true;
     if (chosen.rarity === "mythic") {
      Utils.broadcast(`§l§6[神话欧皇降临 ] §e玩家 §b${player.name} §e一发入魂抽中了限定神话奖励：${chosen.name} §e！！！`);
     } else {
@@ -394,53 +422,51 @@ export class LotteryManager {
     }
    }
   }
+  if(!results.length)return onComplete?.();
   if (pityTargets.length) {
    pityMap[pool.id] = pityCount;
    this.savePityMap(player, pityMap);
   }
 
-  // 展示抽奖结果视窗
-  let resultText = `§8═════════ 抽奖结果 (${count} 连抽) ═════════\n\n`;
-  for (let i = 0; i < results.length; i++) {
-   const { item: it, forcedPity } = results[i];
-   const rarityInfo = Config.lottery.rarities[it.rarity] || { name: "普通", color: "§8" };
-   resultText += `§e[${i + 1}] [${rarityInfo.color}${rarityInfo.name}§e] ${it.name}${forcedPity ? " §d【保底】" : ""}\n`;
-  }
-  resultText += `\n§8═══════════════════════════════════\n`;
-  resultText += `§a已自动将获得的物品发放至你的背包！`;
-
-  const rarityRank = { common: 0, rare: 1, epic: 2, legendary: 3, mythic: 4 };
-  const highest = results.reduce((best, result) => rarityRank[result.item.rarity] > rarityRank[best] ? result.item.rarity : best, "common");
-  this.playDrawAnimation(player, highest, results.some(result => result.forcedPity), () => {
-   const form = new ActionFormData()
-    .title("§l§6抽奖结果揭晓！")
-    .body(resultText)
-    .button("§l§a再来一次", "textures/ui/refresh")
-    .button("§l§e返回奖池", "textures/ui/cancel");
-   Utils.showForm(player, form, (res) => {
-   if (!allowOrdinaryAction(player)) return;
-    if (res.selection === 0) this.executeDraw(player, pool, count, onComplete);
-    else if (onComplete) onComplete();
-   });
+  // Settlement is complete. Closing the reel cannot cancel, replay or duplicate a grant.
+  this.playDrawAnimation(player, results);
+  const rank = {common:0,uncommon:1,rare:2,epic:3,legendary:4,mythic:5};
+  const colors = ["§f","§a","§b","§d","§6","§c"];
+  const best = results.reduce((a,b) => (rank[b.item.rarity] ?? 0) > (rank[a.item.rarity] ?? 0) ? b : a);
+  const lines = results.map(({item,forcedPity},i) => {
+   const name = String(item.name || item.id).replace(/§./g,"").replace(/\s*[x×]\s*\d+$/i,"");
+   return `§7${String(i+1).padStart(2,"0")}  ${colors[rank[item.rarity] ?? 0]}${name} §f×${item.amount}${forcedPity ? " §d保底" : ""}`;
+  });
+  const form = new ActionFormData()
+   .title("§l§6抽奖结果揭晓！")
+   .body(`§f${pool.name}§r  §7· 已发放 ${results.length} 份\n\n${lines.join("\n")}`)
+   .button(`§6再抽 ${count} 次   ·   ${Utils.formatCurrency(cost)}`,rewardIcons[best.item.id] || pool.icon || "textures/ui/apocalypse/welfare")
+   .button(onComplete ? "返回奖池" : "关闭", "textures/ui/undo");
+  Utils.showForm(player, form, res => {
+   if (res.canceled || !allowOrdinaryAction(player)) return;
+   if (res.selection === 0) {
+    const latest = this.getPools().find(candidate => candidate.id === pool.id);
+    if (!latest || (count === 1 ? latest.singleCost : latest.tenCost) !== cost) return this.openLotteryMainUI(player);
+    this.executeDraw(player, latest, count, onComplete);
+   } else if (res.selection === 1) onComplete?.();
   });
  }
 
- static playDrawAnimation(player, rarity, forcedPity, onDone) {
-  const steps = [
-   { tick: 0, sound: "random.click", pitch: 0.75 },
-   { tick: 8, sound: "random.click", pitch: 0.95 },
-   { tick: 16, sound: "random.click", pitch: 1.2 },
-   { tick: 24, sound: rarity === "legendary" || rarity === "mythic" ? "random.totem" : rarity === "epic" ? "random.levelup" : "random.orb", pitch: forcedPity ? 0.8 : 1.15 },
-  ];
-  try { player.sendMessage(forcedPity ? "§d保底信号锁定，军备箱正在解封……" : "§8▣ 军备箱正在解锁……"); } catch {}
-  for (const step of steps) system.runTimeout(() => {
-   try { player.playSound(step.sound, { volume: 0.8, pitch: step.pitch }); } catch {}
-   try {
-    const particle = rarity === "legendary" || rarity === "mythic" ? "minecraft:totem_particle" : rarity === "epic" ? "minecraft:dragon_destroy_block" : "minecraft:basic_smoke_particle";
-    player.dimension.spawnParticle(particle, { x: player.location.x, y: player.location.y + 1.1, z: player.location.z });
-   } catch {}
-  }, step.tick);
-  system.runTimeout(() => onDone?.(), 34);
+ static playDrawAnimation(player, results) {
+  // The resource pack animates once. No inventory polling or reopening the form per frame.
+  for (const [tick,pitch] of [[2,1.35],[6,1.18],[12,1],[20,.85]]) {
+   system.runTimeout(() => {
+    try { player.playSound("random.click",{volume:.38,pitch}); } catch {}
+   },tick);
+  }
+  // The shared card queue merges equal items, plays one sound per kind and starts after 10 ticks.
+  system.runTimeout(() => {
+   const grade = {epic:"§d",legendary:"§6",mythic:"§c"};
+   for (const {item} of results) {
+    const label = (grade[item.rarity] || "") + (item.name || "");
+    rewardNotice(player,"item",item.amount,item.id,label,item.rarity);
+   }
+  },20);
  }
 
  /**
@@ -457,9 +483,10 @@ export class LotteryManager {
   let content = `§8═════════ 奖池概率公示 ═════════\n\n`;
   for (const it of eligibleItems) {
    const rarityInfo = Config.lottery.rarities[it.rarity] || { name: "普通", color: "§8" };
-   const chance = totalWeight > 0 ? ((it.weight / totalWeight) * 100).toFixed(1) : "0.0";
+   const chance = totalWeight > 0 ? ((it.weight / totalWeight) * 100).toFixed(2) : "0.00";
    content += `[${rarityInfo.color}${rarityInfo.name}§r] ${it.name} §8- 概率: §e${chance}%\n`;
   }
+  if (pool.materialRates) content += "\n§7以上为非保底抽取概率。抽中半成品不会重置蓝图保底。\n";
   if (!eligibleItems.length) content += "§8当前没有可用奖品。\n";
   const pityTargets = eligibleItems.filter(item => item.isPityTarget || item.key === pool.pityPrizeKey);
   if (pityTargets.length && pool.pityThreshold > 0) {
@@ -469,7 +496,7 @@ export class LotteryManager {
   content += `\n§8══════════════════════════════`;
 
   const form = new ActionFormData()
-   .title(`§l奖池概率: ${pool.name}`)
+   .title(`§r§l奖池概率: ${pool.name}`)
    .body(content)
    .button("§l§a确定并返回", "textures/ui/confirm");
 
@@ -552,7 +579,7 @@ export class LotteryManager {
     this.openAdminPoolManager(player, onBack);
    }
   );
-  for (const [key,preset] of [["sapi:lottery:ka52_open",KA52_POOL],["sapi:lottery:baizhan_open",BAIZHAN_MYTHIC_PRESET]]) {
+  for (const [key,preset] of [["sapi:lottery:ka52_open",KA52_POOL],["sapi:lottery:baizhan_open",BAIZHAN_MYTHIC_PRESET],[DBSS_OPEN_KEY,DBSS_MYTHIC_PRESET]]) {
    const open=world.getDynamicProperty(key)===true;
    add(`${preset.name} §r（${open?"已开启":"已关闭"}）`,preset.icon,()=>{
     world.setDynamicProperty(key,!open);
@@ -741,7 +768,7 @@ export class LotteryManager {
    .textField("显示名称", "钻石 x1")
    .textField("发放数量（1–64）", "1")
    .textField("抽取权重（正整数）", "10")
-   .dropdown("稀有度", ["普通", "稀有", "史诗", "传说", "神话"]);
+   .dropdown("稀有度", ["普通", "优良", "稀有", "史诗", "传说", "神话"]);
   Utils.showForm(player, form, (res) => {
    if (!allowOrdinaryAction(player)) return;
    if (res.canceled) return onBack?.();
@@ -765,7 +792,7 @@ export class LotteryManager {
       name: this.cleanText(displayName, normalizedId, 80),
       amount: this.number(amount, 1, 1, maxStack),
       weight: this.number(weight, 10, 1, 1000000),
-      rarity: RARITY_IDS[this.number(rarityIndex, 0, 0, 4)],
+      rarity: RARITY_IDS[this.number(rarityIndex, 0, 0, RARITY_IDS.length-1)],
      });
     });
    } catch (error) { Utils.tell(player, `§c保存失败：${error}`); }
@@ -827,7 +854,7 @@ export class LotteryManager {
    .textField("显示名称", "奖品名称", prize.name)
    .textField("发放数量", "1", String(prize.amount))
    .textField("抽取权重", "10", String(prize.weight))
-   .dropdown("稀有度", ["普通", "稀有", "史诗", "传说", "神话"], RARITY_IDS.indexOf(prize.rarity));
+   .dropdown("稀有度", ["普通", "优良", "稀有", "史诗", "传说", "神话"], RARITY_IDS.indexOf(prize.rarity));
   Utils.showForm(player, form, (res) => {
    if (!allowOrdinaryAction(player)) return;
    if (!res.canceled) {
@@ -843,7 +870,7 @@ export class LotteryManager {
        target.name = this.cleanText(displayName, normalizedId, 80);
        target.amount = this.number(amount, target.amount, 1, maxStack);
        target.weight = this.number(weight, target.weight, 1, 1000000);
-       target.rarity = RARITY_IDS[this.number(rarityIndex, 0, 0, 4)];
+       target.rarity = RARITY_IDS[this.number(rarityIndex, 0, 0, RARITY_IDS.length-1)];
       });
      } catch (error) { Utils.tell(player, `§c保存失败：${error}`); }
     } else Utils.tell(player, "§c物品标识符格式无效，或当前世界没有注册该物品。");

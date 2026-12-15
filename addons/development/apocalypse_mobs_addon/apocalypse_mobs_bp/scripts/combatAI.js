@@ -1,7 +1,8 @@
 import { infectedPose } from "./infectedPose.js";
+import { forActive, playerCandidates } from "./actorIndex.js";
 import { isCombatExcluded } from "./downedTarget.js";
 import { isPvpPlayer, isPvpArea } from "./pvpIsolation.js";
-import { world, system, EntityDamageCause, ItemStack } from "@minecraft/server";
+import { system, EntityDamageCause, ItemStack } from "@minecraft/server";
 import { NPC_WEAPONS } from "./config.js";
 import { ZoneRegistry } from "./zones.js";
 
@@ -64,15 +65,21 @@ export function isFlashDisabled(entity) {
  * 仅过滤旁观模式(spectator)，创造模式与生存模式均可被锁定与射击
  */
 export function findTarget(entity, maxDistance) {
- const players = entity.dimension.getPlayers({ location: entity.location, maxDistance }).filter(player => !isCombatExcluded(player));
+ const origin=entity.location;
+ // Longer-range callers still use the native query. The 48-block grid is
+ // conservative for all current AI search radii, including vertical distance.
+ const players=maxDistance<=48 ? playerCandidates(entity.dimension.id,origin) :
+  entity.dimension.getPlayers({location:origin,maxDistance}).map(player=>({player,pos:player.location}));
  let target = null;
  let best = Infinity;
- for (const player of players) {
+ if(!players)return null;
+ for (const {player,pos} of players) {
+  const distance=(origin.x-pos.x)**2+(origin.y-pos.y)**2+(origin.z-pos.z)**2;
+  if(distance>maxDistance*maxDistance||distance>=best||!valid(player)||isCombatExcluded(player))continue;
   try {
    const mode = String(player.getGameMode()).toLowerCase();
    if (mode === "spectator") continue;
   } catch {}
-  const distance = vector(entity.location, player.location).distance;
   if (distance < best) { target = player; best = distance; }
  }
  return target;
@@ -249,23 +256,13 @@ export class CombatAI {
  }
 
  static tick() {
-  const seenSpitters = new Set();
-  const seenRaiders = new Set();
-  const seenGuards = new Set();
-  for (const player of world.getAllPlayers()) {
-   if (isCombatExcluded(player)) continue;
-   let dim, loc;
-   try { dim = player.dimension; loc = player.location; } catch { continue; }
-   for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: "apoc:infected_spitter" })) {
-    if (!seenSpitters.has(entity.id)) { seenSpitters.add(entity.id); this.tickSpitter(entity); }
+  forActive("combat",isCombatExcluded,entity=>{
+   switch(entity.typeId){
+    case "apoc:infected_spitter": this.tickSpitter(entity); break;
+    case "apoc:raider_rifleman": this.tickRaider(entity); break;
+    case "apoc:shelter_guard": this.tickGuard(entity); break;
    }
-   for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: "apoc:raider_rifleman" })) {
-    if (!seenRaiders.has(entity.id)) { seenRaiders.add(entity.id); this.tickRaider(entity); }
-   }
-   for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: "apoc:shelter_guard" })) {
-    if (!seenGuards.has(entity.id)) { seenGuards.add(entity.id); this.tickGuard(entity); }
-   }
-  }
+  });
   if (system.currentTick % 200 === 0) this.prune();
  }
 

@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const json = path => JSON.parse(read(path));
 const visuals = read('test_guns_bp/scripts/feature/gunVisuals.js')
-  .replace("import { system } from '@minecraft/server';", 'const system = { currentTick: 0 };')
+  .replace("import { system, EasingType } from '@minecraft/server';", 'const system = { currentTick: 0 };')
   .replace("import { GUNS } from '../data/guns.js';", 'const GUNS = [];');
 const { GunVisuals } = await import('data:text/javascript,' + encodeURIComponent(visuals));
 const properties = new Map([['test_gun:ads_phase', 0], ['test_gun:ads_active', false]]);
@@ -57,6 +57,11 @@ for (const d of players) {
   const ids = new Set([...native.matchAll(/'test_gun:(\w+)'/g)].map(m => m[1]));
   for (const id of ids) {
     const a = json(rp + 'attachables/' + id + '.json')['minecraft:attachable'].description;
+    if(['shotgun','m1014','m1897'].includes(id)){
+     assert.equal(a.render_controllers[0]['controller.render.tg3d.original'],'!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported)');
+     assert(d.render_controllers.some(x=>x['controller.render.tg3d.hx'+(id==='shotgun'?3:id==='m1897'?4:12)]));
+     continue;
+    }
     assert.equal(a.render_controllers[0]['controller.render.tg3d.original'], '!v.tg3d_camera_owns_item', id);
     assert.deepEqual(a.scripts.animate.at(-1), { camera_hide_fallback: 'v.tg3d_camera_owns_item' });
     assert(a.scripts.pre_animation.some(x => x.startsWith('v.tg3d_camera_owns_item = c.is_first_person &&')));

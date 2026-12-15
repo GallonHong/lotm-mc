@@ -8,10 +8,129 @@
         "value": [
           {
             "apoc_tactical_crosshair_factory@hud.apoc_tactical_crosshair_factory": {}
+          },
+          {
+            "apoc_match_factory@hud.apoc_match_factory": {}
+          },
+          {
+            "valley_dev_factory@hud.valley_dev_factory": {}
+          },
+          {
+            "status_stack@hud.apoc_status_stack": {}
+          },
+          {
+            "reward_factory@hud.reward_factory": {}
+          },
+          {
+            "hope_tracker_factory@hud.hope_tracker_factory": {}
+          },
+          {
+            "apoc_chat_dock@hud.apoc_chat_dock": {}
           }
         ]
       }
     ]
+  },
+  "root_panel/chat_stack": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "chat_panel"
+      }
+    ]
+  },
+  "apoc_chat_dock": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "size": [
+      "35%",
+      "100%"
+    ],
+    "max_size": [
+      268,
+      "100%"
+    ],
+    "offset": [
+      -26,
+      48
+    ],
+    "controls": [
+      {
+        "squad_clearance": {
+          "type": "panel",
+          "size": [
+            "100%",
+            68
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_subtitle_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_subtitle_text_string - '【小队】') = #hud_subtitle_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "chat_panel@hud.chat_panel": {
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "max_size": [
+            "100%",
+            "26%"
+          ],
+          "clips_children": true,
+          "bindings": [
+            {
+              "binding_name": "#editor_chat_visible",
+              "binding_name_override": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chat_panel/stack_panel": {
+    "$apoc_rows": 3,
+    "variables": [
+      {
+        "requires": "$desktop_screen",
+        "$apoc_rows": 5
+      }
+    ],
+    "factory": {
+      "name": "chat_item_factory",
+      "max_children_size": "$apoc_rows",
+      "control_ids": {
+        "chat_item": "chat_item@hud.chat_grid_item"
+      }
+    }
+  },
+  "chat_grid_item/chat_background": {
+    "alpha": 0.25,
+    "propagate_alpha": false
+  },
+  "chat_grid_item/chat_background/chat_text": {
+    "text_alignment": "left"
+  },
+  "anim_chat_txt_wait": {
+    "duration": 6
+  },
+  "anim_chat_bg_wait": {
+    "duration": 6
+  },
+  "anim_chat_bg_alpha": {
+    "from": 0.25
   },
   "apoc_tactical_crosshair_factory": {
     "type": "panel",
@@ -130,8 +249,33 @@
       }
     ]
   },
+  "apoc_actionbar_message": {
+    "type": "image",
+    "anchor_from": "bottom_middle",
+    "anchor_to": "center",
+    "size": [
+      "100%c + 12px",
+      "100%c + 5px"
+    ],
+    "texture": "textures/ui/hud_tip_text_background",
+    "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+    "controls": [
+      {
+        "actionbar_message": {
+          "type": "label",
+          "text": "$actionbar_text",
+          "color": "$tool_tip_text",
+          "localize": false,
+          "alpha": "@hud.anim_actionbar_text_alpha_out"
+        }
+      }
+    ],
+    "property_bag": {
+      "#ab_raw": "$actionbar_text"
+    }
+  },
   "hud_actionbar_text": {
-    "type": "panel",
+    "type": "image",
     "size": [
       "100%",
       "100%"
@@ -144,38 +288,30 @@
     ],
     "controls": [
       {
-        "ordinary_message": {
-          "type": "image",
-          "anchor_from": "bottom_middle",
-          "anchor_to": "center",
+        "ordinary_message@hud.apoc_actionbar_message": {
           "offset": [
             0,
             -68
           ],
-          "size": [
-            "100%c + 12px",
-            "100%c + 5px"
-          ],
-          "texture": "textures/ui/hud_tip_text_background",
-          "alpha": "@hud.anim_actionbar_text_background_alpha_out",
-          "controls": [
-            {
-              "actionbar_message": {
-                "type": "label",
-                "text": "$actionbar_text",
-                "color": "$tool_tip_text",
-                "localize": false,
-                "alpha": "@hud.anim_actionbar_text_alpha_out"
-              }
-            }
-          ],
-          "property_bag": {
-            "#ab_raw": "$actionbar_text"
-          },
           "bindings": [
             {
               "binding_type": "view",
-              "source_property_name": "((#ab_raw - '【弹药栏】') = #ab_raw)",
+              "source_property_name": "(((#ab_raw - '【弹药栏】') = #ab_raw) and ((#ab_raw - '路程约') = #ab_raw))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "route_message@hud.apoc_actionbar_message": {
+          "offset": [
+            0,
+            -92
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(((#ab_raw - '【弹药栏】') = #ab_raw) and (not ((#ab_raw - '路程约') = #ab_raw)))",
               "target_property_name": "#visible"
             }
           ]
@@ -202,13 +338,2371 @@
           "bindings": [
             {
               "binding_type": "view",
-              "source_property_name": "(not ((#ab_raw - '【弹药栏】') = #ab_raw))",
+              "source_property_name": "((not ((#ab_raw - '【弹药栏】') = #ab_raw)) and (not (not ((#ab_raw - '【弹药栏】~V~') = #ab_raw))))",
               "target_property_name": "#visible"
             },
             {
               "binding_type": "view",
               "source_property_name": "(#ab_raw - '【弹药栏】')",
               "target_property_name": "#text"
+            }
+          ]
+        }
+      },
+      {
+        "ammo_with_vitals": {
+          "type": "panel",
+          "clips_children": true,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#ab_raw - '【弹药栏】') = #ab_raw)) and (not ((#ab_raw - '【弹药栏】~V~') = #ab_raw)))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "ammo_lines": {
+                "type": "label",
+                "text": "$actionbar_text",
+                "localize": false,
+                "shadow": true,
+                "text_alignment": "right",
+                "color": "$tool_tip_text",
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  0,
+                  -70
+                ],
+                "size": [
+                  210,
+                  "default"
+                ]
+              }
+            }
+          ],
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [
+            -4,
+            -9
+          ],
+          "size": [
+            210,
+            60
+          ]
+        }
+      }
+    ],
+    "texture": "textures/ui/hud_tip_text_background",
+    "alpha": 0,
+    "propagate_alpha": false
+  },
+  "hud_title_text": {
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(((((#hud_title_text_string - '【争夺战】') = #hud_title_text_string) and ((#hud_title_text_string - '【谷测】') = #hud_title_text_string)) and ((#hud_title_text_string - '~rw~') = #hud_title_text_string)) and ((#hud_title_text_string - '【追踪】') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "apoc_match_factory": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "factory": {
+      "name": "hud_title_text_factory",
+      "control_ids": {
+        "hud_title_text": "hud_title_text@hud.apoc_match_display"
+      }
+    }
+  },
+  "apoc_match_display": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 28,
+    "alpha": "@hud.anim_title_text_alpha_in",
+    "propagate_alpha": true,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - '【争夺战】') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "match": {
+          "type": "image",
+          "size": [
+            166,
+            "100%c + 2px"
+          ],
+          "offset": [
+            0,
+            15
+          ],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "controls": [
+            {
+              "plate": {
+                "type": "image",
+                "texture": "textures/ui/apocalypse/highlight",
+                "color": [
+                  0.093,
+                  0.083,
+                  0.068
+                ],
+                "alpha": 0.94,
+                "size": [
+                  "100%",
+                  "100%c + 14px"
+                ],
+                "keep_ratio": false,
+                "layer": 1,
+                "offset": [
+                  0,
+                  1
+                ],
+                "controls": [
+                  {
+                    "copy": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "font_size": "normal",
+                      "text_alignment": "center",
+                      "color": [
+                        1,
+                        0.94,
+                        0.8
+                      ],
+                      "shadow": true,
+                      "layer": 3,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '【争夺战】')",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "font_scale_factor": 1.1,
+                      "offset": [
+                        0,
+                        -3
+                      ]
+                    }
+                  },
+                  {
+                    "capture": {
+                      "type": "image",
+                      "texture": "textures/ui/apocalypse/highlight",
+                      "keep_ratio": false,
+                      "color": [
+                        0.34,
+                        0.275,
+                        0.19
+                      ],
+                      "size": [
+                        128,
+                        4
+                      ],
+                      "offset": [
+                        0,
+                        -3
+                      ],
+                      "anchor_from": "bottom_middle",
+                      "anchor_to": "bottom_middle",
+                      "layer": 2,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#hud_title_text_string - '/8秒') = #hud_title_text_string))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "stage_1@hud.apoc_capture_fill": {
+                            "size": [
+                              16,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '1/8秒') = #hud_title_text_string))"
+                          }
+                        },
+                        {
+                          "stage_2@hud.apoc_capture_fill": {
+                            "size": [
+                              32,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '2/8秒') = #hud_title_text_string))"
+                          }
+                        },
+                        {
+                          "stage_3@hud.apoc_capture_fill": {
+                            "size": [
+                              48,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '3/8秒') = #hud_title_text_string))"
+                          }
+                        },
+                        {
+                          "stage_4@hud.apoc_capture_fill": {
+                            "size": [
+                              64,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '4/8秒') = #hud_title_text_string))"
+                          }
+                        },
+                        {
+                          "stage_5@hud.apoc_capture_fill": {
+                            "size": [
+                              80,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '5/8秒') = #hud_title_text_string))"
+                          }
+                        },
+                        {
+                          "stage_6@hud.apoc_capture_fill": {
+                            "size": [
+                              96,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '6/8秒') = #hud_title_text_string))"
+                          }
+                        },
+                        {
+                          "stage_7@hud.apoc_capture_fill": {
+                            "size": [
+                              112,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '7/8秒') = #hud_title_text_string))"
+                          }
+                        },
+                        {
+                          "stage_8@hud.apoc_capture_fill": {
+                            "size": [
+                              128,
+                              4
+                            ],
+                            "$stage": "(not ((#hud_title_text_string - '8/8秒') = #hud_title_text_string))",
+                            "color": [
+                              1,
+                              0.79,
+                              0.39
+                            ]
+                          }
+                        },
+                        {
+                          "gap_1@hud.apoc_capture_gap": {
+                            "offset": [
+                              15,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "gap_2@hud.apoc_capture_gap": {
+                            "offset": [
+                              31,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "gap_3@hud.apoc_capture_gap": {
+                            "offset": [
+                              47,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "gap_4@hud.apoc_capture_gap": {
+                            "offset": [
+                              63,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "gap_5@hud.apoc_capture_gap": {
+                            "offset": [
+                              79,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "gap_6@hud.apoc_capture_gap": {
+                            "offset": [
+                              95,
+                              0
+                            ]
+                          }
+                        },
+                        {
+                          "gap_7@hud.apoc_capture_gap": {
+                            "offset": [
+                              111,
+                              0
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "texture": "textures/ui/apocalypse/highlight",
+          "keep_ratio": false,
+          "color": [
+            0.85,
+            0.45,
+            0.2
+          ],
+          "alpha": 0.9,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "squad": {
+          "type": "image",
+          "size": [
+            "100%c + 2px",
+            "100%c"
+          ],
+          "offset": [
+            -5,
+            62
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "controls": [
+            {
+              "plate": {
+                "type": "image",
+                "texture": "textures/ui/apocalypse/highlight",
+                "color": [
+                  0.093,
+                  0.083,
+                  0.068
+                ],
+                "alpha": 0.94,
+                "size": [
+                  "100%c + 14px",
+                  "100%c + 8px"
+                ],
+                "keep_ratio": false,
+                "layer": 1,
+                "offset": [
+                  1,
+                  0
+                ],
+                "controls": [
+                  {
+                    "copy": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "font_size": "normal",
+                      "text_alignment": "left",
+                      "color": [
+                        1,
+                        0.94,
+                        0.8
+                      ],
+                      "shadow": true,
+                      "layer": 3,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_subtitle_text_string",
+                          "binding_type": "global"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_subtitle_text_string - '【小队】')",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "font_scale_factor": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_subtitle_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_subtitle_text_string - '【小队】') = #hud_subtitle_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "texture": "textures/ui/apocalypse/highlight",
+          "keep_ratio": false,
+          "color": [
+            0.78,
+            0.63,
+            0.38
+          ],
+          "alpha": 0.9,
+          "propagate_alpha": false
+        }
+      }
+    ]
+  },
+  "apoc_capture_fill": {
+    "type": "image",
+    "texture": "textures/ui/apocalypse/highlight",
+    "keep_ratio": false,
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "color": [
+      0.95,
+      0.55,
+      0.205
+    ],
+    "layer": 1,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "$stage",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "apoc_capture_gap": {
+    "type": "image",
+    "texture": "textures/ui/apocalypse/highlight",
+    "keep_ratio": false,
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "size": [
+      1,
+      4
+    ],
+    "color": [
+      0.093,
+      0.083,
+      0.068
+    ],
+    "layer": 2
+  },
+  "valley_dev_factory": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "factory": {
+      "name": "hud_title_text_factory",
+      "control_ids": {
+        "hud_title_text": "hud_title_text@hud.valley_dev_display"
+      }
+    }
+  },
+  "valley_dev_display": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 31,
+    "alpha": "@hud.anim_title_text_alpha_in",
+    "propagate_alpha": true,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - '【谷测】') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "valley_progress": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "font_scale_factor": 0.8,
+          "text_alignment": "left",
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [
+            4,
+            -9
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string - '【谷测】')",
+              "target_property_name": "#text"
+            }
+          ],
+          "size": [
+            "50% - 100px",
+            "default"
+          ]
+        }
+      },
+      {
+        "school_capture": {
+          "type": "label",
+          "text": "#text",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "shadow": true,
+          "localize": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "text_alignment": "center",
+          "offset": [
+            0,
+            15
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_subtitle_text_string",
+              "binding_type": "global",
+              "binding_name_override": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "apoc_vitals_factory": {
+    "type": "panel",
+    "size": [
+      146,
+      42
+    ],
+    "factory": {
+      "name": "hud_actionbar_text_factory",
+      "control_ids": {
+        "hud_actionbar_text": "apoc_vitals@hud.apoc_vitals"
+      }
+    }
+  },
+  "apoc_vitals": {
+    "type": "panel",
+    "layer": 8,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      165,
+      37
+    ],
+    "property_bag": {
+      "#ab_raw": "$actionbar_text"
+    },
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#ab_raw - '【弹药栏】~V~') = #ab_raw))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "backrooms_sanity": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            225,
+            10
+          ],
+          "offset": [
+            0,
+            -9
+          ],
+          "clips_children": true,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((((#ab_raw - '理智 ') - '低温 ') - '高温 ') = #ab_raw))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "mind": {
+                "type": "label",
+                "text": "#text",
+                "localize": false,
+                "shadow": true,
+                "text_alignment": "left",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  -60
+                ],
+                "size": [
+                  230,
+                  "default"
+                ],
+                "property_bag": {
+                  "#ab_raw": "$actionbar_text"
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#ab_raw - '【弹药栏】~V~') - '~W~')",
+                    "target_property_name": "#text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "health_label": {
+          "type": "label",
+          "text": "生命",
+          "color": [
+            1,
+            0.38,
+            0.32
+          ],
+          "localize": false,
+          "shadow": true,
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            3
+          ],
+          "size": [
+            25,
+            11
+          ],
+          "font_scale_factor": 0.82
+        }
+      },
+      {
+        "armor_label": {
+          "type": "label",
+          "text": "护甲",
+          "color": [
+            0.42,
+            0.83,
+            1
+          ],
+          "localize": false,
+          "shadow": true,
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            13
+          ],
+          "size": [
+            25,
+            11
+          ],
+          "font_scale_factor": 0.82,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "((#ab_raw - '~W~') = #ab_raw)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "water_label": {
+          "type": "label",
+          "text": "水分",
+          "color": [
+            0.42,
+            0.83,
+            1
+          ],
+          "localize": false,
+          "shadow": true,
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            13
+          ],
+          "size": [
+            25,
+            11
+          ],
+          "font_scale_factor": 0.82,
+          "property_bag": {
+            "#ab_raw": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#ab_raw - '~W~') = #ab_raw))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "food_label": {
+          "type": "label",
+          "text": "饥饿",
+          "color": [
+            1,
+            0.79,
+            0.35
+          ],
+          "localize": false,
+          "shadow": true,
+          "text_alignment": "left",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            23
+          ],
+          "size": [
+            25,
+            11
+          ],
+          "font_scale_factor": 0.82
+        }
+      },
+      {
+        "values": {
+          "type": "panel",
+          "clips_children": true,
+          "controls": [
+            {
+              "digits": {
+                "type": "label",
+                "text": "$actionbar_text",
+                "localize": false,
+                "shadow": true,
+                "text_alignment": "left",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  210,
+                  "default"
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            100,
+            3
+          ],
+          "size": [
+            61,
+            30
+          ]
+        }
+      },
+      {
+        "bars": {
+          "type": "panel",
+          "clips_children": true,
+          "controls": [
+            {
+              "digits": {
+                "type": "label",
+                "text": "$actionbar_text",
+                "localize": false,
+                "shadow": false,
+                "text_alignment": "left",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  -30
+                ],
+                "size": [
+                  210,
+                  "default"
+                ]
+              }
+            },
+            {
+              "seam_fill": {
+                "type": "label",
+                "text": "$actionbar_text",
+                "localize": false,
+                "shadow": false,
+                "text_alignment": "left",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  1,
+                  -30
+                ],
+                "size": [
+                  210,
+                  "default"
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            23,
+            3
+          ],
+          "size": [
+            75,
+            30
+          ]
+        }
+      }
+    ]
+  },
+  "apoc_status_stack": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "offset": [
+      4,
+      -9
+    ],
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 8,
+    "controls": [
+      {
+        "status@hud.apoc_vitals_factory": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left"
+        }
+      },
+      {
+        "task_measure": {
+          "type": "label",
+          "text": "#text",
+          "localize": false,
+          "shadow": false,
+          "font_scale_factor": 0.8,
+          "text_alignment": "left",
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [
+            0,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string - '【谷测】')",
+              "target_property_name": "#text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '【谷测】') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "size": [
+            "50% - 100px",
+            "default"
+          ],
+          "alpha": 0
+        }
+      },
+      {
+        "hotbar_gap": {
+          "type": "panel",
+          "size": [
+            1,
+            20
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#hud_title_text_string - '【谷测】') = #hud_title_text_string)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "item_name_text": {
+    "visible": false
+  },
+  "item_name_text_root": {
+    "visible": false
+  },
+  "jukebox_popup_text": {
+    "visible": true
+  },
+  "reward_factory": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "factory": {
+      "name": "hud_title_text_factory",
+      "control_ids": {
+        "hud_title_text": "hud_title_text@hud.reward_stack"
+      }
+    }
+  },
+  "reward_stack": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "visible": false,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - '~rw~') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "alpha": "@hud.anim_title_text_alpha_in",
+    "propagate_alpha": true,
+    "layer": 32,
+    "controls": [
+      {
+        "plain": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_plain",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~plain~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~plain~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~plain~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "green": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_green",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~green~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~green~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~green~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "blue": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_blue",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~blue~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~blue~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~blue~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "epic": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_epic",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~epic~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~epic~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~epic~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "gold": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_gold",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~gold~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~gold~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~gold~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "myth": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_myth",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~myth~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~myth~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~myth~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "coin": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_coin",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~coin~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~coin~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~coin~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "level": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_level",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~level~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~level~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~level~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "xp": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_xp",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            148,
+            21
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~xp~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "row": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%c",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        17,
+                        17
+                      ],
+                      "layer": 2,
+                      "keep_ratio": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~xp~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('%.64s' * #card_data - '\t')",
+                          "target_property_name": "#texture",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "space": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "value": {
+                      "type": "label",
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "text_alignment": "left",
+                      "layer": 3,
+                      "font_scale_factor": 0.85,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_type": "global",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#hud_title_text_string - '~rw~xp~')",
+                          "target_property_name": "#card_data",
+                          "binding_condition": "visible"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#card_data - '%.64s' * #card_data)",
+                          "target_property_name": "#text",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      },
+      {
+        "region": {
+          "type": "image",
+          "texture": "textures/ui/apocalypse/reward_plain",
+          "keep_ratio": false,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            "7%"
+          ],
+          "size": [
+            220,
+            41
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '~rw~region~') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "area_label": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "text_alignment": "center",
+                "size": [
+                  212,
+                  34
+                ],
+                "shadow": true,
+                "text": "#text",
+                "bindings": [
+                  {
+                    "binding_name": "#hud_title_text_string",
+                    "binding_type": "global"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#hud_title_text_string - '~rw~region~')",
+                    "target_property_name": "#text"
+                  }
+                ]
+              }
+            }
+          ],
+          "uv": [
+            84,
+            0
+          ],
+          "uv_size": [
+            336,
+            66
+          ],
+          "alpha": 0.91,
+          "propagate_alpha": false
+        }
+      }
+    ]
+  },
+  "hope_tracker_factory": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "factory": {
+      "name": "hud_title_text_factory",
+      "control_ids": {
+        "hud_title_text": "hud_title_text@hud.hope_tracker"
+      }
+    }
+  },
+  "hope_tracker": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 31,
+    "alpha": "@hud.anim_title_text_alpha_in",
+    "propagate_alpha": true,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - '【追踪】') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "mission_card": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            34
+          ],
+          "size": [
+            "47%",
+            "100%c + 8px"
+          ],
+          "max_size": [
+            215,
+            "100%"
+          ],
+          "controls": [
+            {
+              "story_backdrop": {
+                "type": "image",
+                "texture": "textures/ui/hud_tip_text_background",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_title_text_string",
+                    "binding_type": "global"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#hud_title_text_string - '联盟委托') = #hud_title_text_string)",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "objective": {
+                "type": "label",
+                "text": "#text",
+                "localize": false,
+                "shadow": true,
+                "font_scale_factor": 0.78,
+                "text_alignment": "left",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  6,
+                  4
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#hud_title_text_string",
+                    "binding_type": "global"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#hud_title_text_string - '【追踪】')",
+                    "target_property_name": "#text"
+                  }
+                ],
+                "size": [
+                  "100% - 12px",
+                  "default"
+                ],
+                "layer": 2
+              }
             }
           ]
         }

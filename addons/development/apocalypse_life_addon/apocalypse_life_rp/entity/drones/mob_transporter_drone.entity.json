@@ -17,6 +17,7 @@
 				"controlled": "geometry.makercamp_dr.empty"
 			},
 			"animations": {
+				"companion_motion": "animation.apoc_life.companion_motion",
 				"ac.fly": "controller.animation.makercamp_dr.drone.fly",
 				"ac.shoot": "controller.animation.makercamp_dr.mob_transporer.shoot",
 
@@ -30,11 +31,14 @@
 				"beam_end": "animation.makercamp_dr.mob_transporter_drone.beam_end"
 			},
 			"scripts": {
+				"initialize": ["v.apoc_phase = math.random(0,360); v.apoc_bank = 0; v.apoc_last_flight = -1;"],
 				"pre_animation": [
 					"v.is_shooting = q.property('makercamp_dr:is_shooting');",
 					"v.is_controlled_by_player = q.property('makercamp_dr:controlled_by_player');"
 				],
-				"animate": ["ac.fly", "ac.shoot"]
+				"animate": [
+					{"companion_motion": "!v.is_controlled_by_player && q.distance_from_camera < 28"},
+					"ac.fly", "ac.shoot"]
 			},
 			"spawn_egg": {
 				"texture": "makercamp_dr:mob_transporter_drone"

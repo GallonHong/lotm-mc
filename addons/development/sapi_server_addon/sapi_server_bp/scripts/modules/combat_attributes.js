@@ -1,3 +1,4 @@
+import { onlinePlayers } from "../runtime/online.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { EconomyManager } from "./economy.js";
@@ -8,6 +9,8 @@ import { BattlePassManager } from "./battle_pass.js";
  * 幸存者战斗潜能属性定义表
  * 界面规范：严格去除灰色字体及任何Emoji图标
  */
+const hpByLevel = [0,12,24,40,60,80];
+const regenPercent = [0,0.4,0.7,1,1.4,2];
 export const COMBAT_ATTRIBUTES = {
 	crit_rate: {
 		id: "crit_rate",
@@ -59,10 +62,10 @@ export const COMBAT_ATTRIBUTES = {
 		maxLevel: 5,
 		prices: [5000, 15000, 30000, 55000, 90000],
 		icon: "textures/ui/regeneration_effect",
-		desc: "提升生命上限，每级增加4点真实HP并与防具无缝叠加",
-		getStatText: (lvl) => "+" + (lvl * 4) + " HP",
-		getNextStatText: (lvl) => "+" + ((lvl + 1) * 4) + " HP",
-		getBonus: (lvl) => lvl * 4
+		desc: "提升生命上限，各级累计增加12/24/40/60/80点真实HP并与防具无缝叠加",
+		getStatText: (lvl) => "+" + hpByLevel[lvl] + " HP",
+		getNextStatText: (lvl) => "+" + hpByLevel[lvl + 1] + " HP",
+		getBonus: (lvl) => hpByLevel[lvl] || 0
 	},
 	natural_regen: {
 		id: "natural_regen",
@@ -71,22 +74,8 @@ export const COMBAT_ATTRIBUTES = {
 		prices: [4000, 12000, 25000, 45000, 75000],
 		icon: "textures/ui/health_boost_effect",
 		desc: "脱离战斗5秒后自动缓慢恢复生命值",
-		getStatText: (lvl) => {
-			if (lvl <= 0) return "无效果";
-			if (lvl === 1) return "每4秒恢复1点";
-			if (lvl === 2) return "每3秒恢复1点";
-			if (lvl === 3) return "每2秒恢复1点";
-			if (lvl === 4) return "每2秒恢复2点";
-			return "每1秒恢复2点";
-		},
-		getNextStatText: (lvl) => {
-			const next = lvl + 1;
-			if (next === 1) return "每4秒恢复1点";
-			if (next === 2) return "每3秒恢复1点";
-			if (next === 3) return "每2秒恢复1点";
-			if (next === 4) return "每2秒恢复2点";
-			return "每1秒恢复2点";
-		},
+		getStatText: lvl => lvl ? "每秒恢复最大生命的" + regenPercent[lvl] + "%" : "无效果",
+		getNextStatText: lvl => "每秒恢复最大生命的" + regenPercent[lvl + 1] + "%",
 		getBonus: (lvl) => lvl
 	},
 	damage_reduction: {
@@ -107,7 +96,10 @@ export class CombatAttributesManager {
 
 	static lastCombatTicks = new Map();
 	static nextHealTicks = new Map();
-	static syncedPlayers = new Set();
+	static regenLevels = new Map();
+	static injured = new Map();
+	static healthEvents = false;
+	static regenTimer;
 
 	static markCombat(player) {
 		if (!player?.id) return;
@@ -121,8 +113,11 @@ export class CombatAttributesManager {
 
 	static init() {
 		this.registerEvents();
-		system.runInterval(() => this.tickRegen(), 10);
-		for (const player of world.getAllPlayers()) {
+		if (!this.healthEvents) {
+			// Compatibility fallback for hosts missing entityHealthChanged.
+			this.regenTimer = system.runInterval(() => this.tickRegen(), 10);
+		}
+		for (const player of onlinePlayers()) {
 			this.syncPlayerTags(player);
 		}
 		console.warn("[CombatAttributes] Initialized combat potential attributes manager.");
@@ -171,35 +166,35 @@ export class CombatAttributesManager {
 		if (!stats) stats = this.getStats(player);
 		try {
 			try { player.setDynamicProperty("gene_last_combat_tick", undefined); } catch {}
-			const currentTags = player.getTags() || [];
-			for (const tag of currentTags) {
-				if (typeof tag === "string" && tag.startsWith("gene:")) {
-					try { player.removeTag(tag); } catch {}
-				}
-			}
-
+			const wanted = new Set();
 			const critVal = COMBAT_ATTRIBUTES.crit_rate.getBonus(stats.crit_rate);
-			if (critVal > 0) player.addTag(`gene:crit:${critVal}`);
+			if (critVal > 0) wanted.add(`gene:crit:${critVal}`);
 
 			const lightVal = COMBAT_ATTRIBUTES.light_dmg.getBonus(stats.light_dmg);
-			if (lightVal > 0) player.addTag(`gene:light:${lightVal}`);
+			if (lightVal > 0) wanted.add(`gene:light:${lightVal}`);
 
 			const heavyVal = COMBAT_ATTRIBUTES.heavy_dmg.getBonus(stats.heavy_dmg);
-			if (heavyVal > 0) player.addTag(`gene:heavy:${heavyVal}`);
+			if (heavyVal > 0) wanted.add(`gene:heavy:${heavyVal}`);
 
 			const meleeVal = COMBAT_ATTRIBUTES.melee_dmg.getBonus(stats.melee_dmg);
-			if (meleeVal > 0) player.addTag(`gene:melee:${meleeVal}`);
+			if (meleeVal > 0) wanted.add(`gene:melee:${meleeVal}`);
 
 			const hpVal = COMBAT_ATTRIBUTES.max_hp.getBonus(stats.max_hp);
-			if (hpVal > 0) player.addTag(`gene:hp:${hpVal}`);
+			if (hpVal > 0) wanted.add(`gene:hp:${hpVal}`);
 
 			const drVal = COMBAT_ATTRIBUTES.damage_reduction.getBonus(stats.damage_reduction);
-			if (drVal > 0) player.addTag(`gene:dr:${drVal}`);
+			if (drVal > 0) wanted.add(`gene:dr:${drVal}`);
 
-			if (stats.natural_regen > 0) player.addTag(`gene:regen:${stats.natural_regen}`);
+			if (stats.natural_regen > 0) wanted.add(`gene:regen:${stats.natural_regen}`);
+			for (const tag of player.getTags() || []) {
+				if (tag.startsWith("gene:") && !wanted.delete(tag)) player.removeTag(tag);
+			}
+			for (const tag of wanted) player.addTag(tag);
 		} catch (e) {
 			console.warn(`[CombatAttributes] syncPlayerTags error: ${e}`);
 		}
+		this.regenLevels.set(player.id, stats.natural_regen || 0);
+		this.watchHealth(player);
 	}
 
 	/**
@@ -237,17 +232,7 @@ export class CombatAttributesManager {
 
 		const form = new ActionFormData()
 			.title("§l§6幸存者战斗潜能强化§r")
-			.body(
-				`§e当前钱包: §6${Utils.formatCurrency(balance)}\n` +
-				`§6──────────────────────────────\n` +
-				`§e【个人战斗属性面板】\n` +
-				`§f[暴击几率] §a${COMBAT_ATTRIBUTES.crit_rate.getStatText(stats.crit_rate)}  §f[生命上限] §a${COMBAT_ATTRIBUTES.max_hp.getStatText(stats.max_hp)}\n` +
-				`§f[轻武器伤害] §a${COMBAT_ATTRIBUTES.light_dmg.getStatText(stats.light_dmg)}  §f[综合免伤] §a${COMBAT_ATTRIBUTES.damage_reduction.getStatText(stats.damage_reduction)}\n` +
-				`§f[重武器伤害] §a${COMBAT_ATTRIBUTES.heavy_dmg.getStatText(stats.heavy_dmg)}  §f[脱战回血] §a${COMBAT_ATTRIBUTES.natural_regen.getStatText(stats.natural_regen)}\n` +
-				`§f[近战武器伤害] §a${COMBAT_ATTRIBUTES.melee_dmg.getStatText(stats.melee_dmg)}\n` +
-				`§6──────────────────────────────\n` +
-				`§e点击下方项目消耗金币进行强化:`
-			);
+			.body(`§7可用余额   §6${Utils.formatCurrency(balance)}`);
 
 		const attrKeys = [
 			"crit_rate",
@@ -262,22 +247,14 @@ export class CombatAttributesManager {
 		for (const key of attrKeys) {
 			const def = COMBAT_ATTRIBUTES[key];
 			const currLvl = stats[key] || 0;
-			if (currLvl < def.maxLevel) {
-				const cost = def.prices[currLvl];
-				const nextText = def.getNextStatText(currLvl);
-				form.button(
-					`§l§e${def.name} [Lv.${currLvl} -> Lv.${currLvl + 1}]\n§r§a费用: ${cost} 金币 §f│ 下级: ${nextText}`,
-					def.icon
-				);
-			} else {
-				form.button(
-					`§l§b${def.name} [已达满级 Lv.${currLvl} MAX]\n§r§f当前效果: ${def.getStatText(currLvl)}`,
-					def.icon
-				);
-			}
+			const full = currLvl >= def.maxLevel;
+			const current = def.getStatText(currLvl);
+			const compact = text => text.replace("每秒恢复最大生命的", "").replace("无效果", "0%");
+			const effect = full ? compact(current) : `${compact(current)} §7→ §a${compact(def.getNextStatText(currLvl))}`;
+			const price = full ? "§b已满级" : `${balance >= def.prices[currLvl] ? "§6" : "§c"}${def.prices[currLvl]} 金币`;
+			form.button(`§f${def.name}  §eLv.${currLvl}\n§a${effect}${key === "natural_regen" ? " /秒" : ""}\n${price}`, def.icon);
 		}
-
-		form.button("§l§c返回上一页\n§r§f返回便携终端菜单", "textures/ui/undo");
+		form.button(onBack ? "返回上一页" : "关闭", "textures/ui/undo");
 
 		Utils.showForm(player, form, (res) => {
 			if (res.canceled) return;
@@ -324,19 +301,7 @@ export class CombatAttributesManager {
 			stats[attrKey] = currLvl + 1;
 			this.saveStats(player, stats);
 
-			if (attrKey === "max_hp") {
-				system.runTimeout(() => {
-					try {
-						if (player.isValid()) {
-							const health = player.getComponent("minecraft:health");
-							if (health && health.currentValue > 0) {
-								health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 4));
-							}
-						}
-					} catch {}
-				}, 15);
-			}
-
+			// The armor health lease applies the HP increase once.
 			try {
 				player.dimension.playSound("random.levelup", player.location, { volume: 0.9, pitch: 1.2 });
 			} catch {}
@@ -352,31 +317,55 @@ export class CombatAttributesManager {
 		}
 	}
 
-	/**
-	 * 自然生命恢复轮询（每 0.5 秒判定一次绝对时间戳）
-	 */
+	// The health signal also catches direct health writes which entityHurt misses.
+	// Only watch injured players with a regeneration source until they are full.
+	static watchHealth(player) {
+		if (!this.healthEvents || !Utils.isValid(player)) return;
+		try {
+			const id = player.id;
+			const health = player.getComponent("minecraft:health");
+			let level = this.regenLevels.get(id);
+			if (level === undefined) level = this.getStats(player).natural_regen;
+			if (!level && health?.currentValue > 0 && health.currentValue < health.effectiveMax - 0.05) {
+				const tag = player.getTags()?.find(t => t.startsWith("gene:regen:"));
+				level = Number(tag?.split(":")[2]) || 0;
+			}
+			if (level > 0 && health?.currentValue > 0 && health.currentValue < health.effectiveMax - 0.05) {
+				this.injured.set(id, { player, level });
+				if (this.regenTimer === undefined) this.regenTimer = system.runInterval(() => this.tickRegen(), 10);
+			} else this.unwatchHealth(id);
+		} catch {}
+	}
+
+	static unwatchHealth(id) {
+		this.injured.delete(id);
+		if (!this.injured.size && this.healthEvents && this.regenTimer !== undefined) {
+			system.clearRun(this.regenTimer);
+			this.regenTimer = undefined;
+		}
+	}
+
 	static tickRegen() {
 		const currentTick = system.currentTick;
-		for (const player of world.getAllPlayers()) {
+		const candidates = this.healthEvents ? this.injured : new Map(onlinePlayers().map(player => [player.id, { player }]));
+		for (const [id, entry] of candidates) {
+			const player = entry.player;
 			try {
-				if (!Utils.isValid(player)) continue;
-				const stats = this.getStats(player);
-
-				// 首次接入会话时自动同步跨包实体Tag
-				if (!this.syncedPlayers.has(player.id)) {
-					this.syncedPlayers.add(player.id);
-					this.syncPlayerTags(player, stats);
-				}
-
-				let regenLvl = stats.natural_regen || 0;
-				if (regenLvl <= 0) {
-					const tag = player.getTags()?.find(t => t.startsWith("gene:regen:"));
-					if (tag) regenLvl = Number(tag.split(":")[2]) || 0;
+				if (!Utils.isValid(player)) { this.unwatchHealth(id); continue; }
+				let regenLvl = entry.level;
+				if (!this.healthEvents) {
+					regenLvl = this.getStats(player).natural_regen;
+					if (!regenLvl) {
+						const tag = player.getTags()?.find(t => t.startsWith("gene:regen:"));
+						regenLvl = Number(tag?.split(":")[2]) || 0;
+					}
 				}
 				if (regenLvl <= 0) continue;
-
 				const health = player.getComponent("minecraft:health");
-				if (!health || health.currentValue <= 0 || health.currentValue >= health.effectiveMax - 0.05) continue;
+				if (!health || health.currentValue <= 0 || health.currentValue >= health.effectiveMax - 0.05) {
+					this.unwatchHealth(id);
+					continue;
+				}
 
 				// 检查脱战状态 (5 秒 = 100 ticks 内未受到或造成伤害)
 				const lastCombat = this.lastCombatTicks.get(player.id);
@@ -389,23 +378,15 @@ export class CombatAttributesManager {
 				const nextHeal = this.nextHealTicks.get(player.id) || 0;
 				if (currentTick < nextHeal) continue;
 
-				// 判定回血周期与恢复量
-				// Lv.1: 每4秒1点 (80 ticks)
-				// Lv.2: 每3秒1点 (60 ticks)
-				// Lv.3: 每2秒1点 (40 ticks)
-				// Lv.4: 每2秒2点 (40 ticks)
-				// Lv.5: 每1秒2点 (20 ticks)
-				let intervalTicks = 80;
-				let healAmount = 1;
-				if (regenLvl === 2) { intervalTicks = 60; healAmount = 1; }
-				else if (regenLvl === 3) { intervalTicks = 40; healAmount = 1; }
-				else if (regenLvl === 4) { intervalTicks = 40; healAmount = 2; }
-				else if (regenLvl >= 5) { intervalTicks = 20; healAmount = 2; }
-
+				if (player.hasTag("apoc:downed") || player.hasTag("apoc:downed_pending") ||
+					player.hasTag("pvp:downed") || player.hasTag("pvp:dead") || player.hasTag("apoc:true_death")) continue;
+				const intervalTicks = 20;
+				const healAmount = health.effectiveMax * regenPercent[Math.min(5, regenLvl)] / 100;
 				this.nextHealTicks.set(player.id, currentTick + intervalTicks);
 
 				const targetHp = Math.min(health.effectiveMax, health.currentValue + healAmount);
 				health.setCurrentValue(targetHp);
+				if (targetHp >= health.effectiveMax - 0.05) this.unwatchHealth(id);
 
 				// 播放微弱生命回升粒子与轻柔提示音
 				try {
@@ -424,10 +405,17 @@ export class CombatAttributesManager {
 	 * 注册战斗伤害与免伤监听
 	 */
 	static registerEvents() {
+		try {
+			if (world.afterEvents?.entityHealthChanged?.subscribe) {
+				world.afterEvents.entityHealthChanged.subscribe(({ entity }) => {
+					if (entity?.typeId === "minecraft:player") this.watchHealth(entity);
+				}, { entityTypes: ["minecraft:player"] });
+				this.healthEvents = true;
+			}
+		} catch { this.healthEvents = false; }
 		world.afterEvents?.playerSpawn?.subscribe((event) => {
 			const player = event.player;
-			if (player && player.isValid()) {
-				this.syncedPlayers.add(player.id);
+			if (Utils.isValid(player)) {
 				this.syncPlayerTags(player);
 			}
 		});
@@ -436,14 +424,16 @@ export class CombatAttributesManager {
 			if (event.deadEntity?.typeId === "minecraft:player") {
 				this.nextHealTicks.delete(event.deadEntity.id);
 				this.lastCombatTicks.delete(event.deadEntity.id);
-				this.syncedPlayers.delete(event.deadEntity.id);
+				this.regenLevels.delete(event.deadEntity.id);
+				this.unwatchHealth(event.deadEntity.id);
 			}
 		});
 
 		world.afterEvents?.playerLeave?.subscribe((event) => {
 			this.nextHealTicks.delete(event.playerId);
 			this.lastCombatTicks.delete(event.playerId);
-			this.syncedPlayers.delete(event.playerId);
+			this.regenLevels.delete(event.playerId);
+			this.unwatchHealth(event.playerId);
 		});
 
 		const hurt = world.afterEvents?.entityHurt;

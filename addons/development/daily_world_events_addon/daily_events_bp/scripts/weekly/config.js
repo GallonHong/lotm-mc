@@ -24,7 +24,7 @@ export const WEEKLY_BOSSES = Object.freeze({
   id: "sirok", name: "斯洛克", entityTypeId: "apoc_boss:sandworm", hp: 20000, baseGold: 20000,
   description: "遗忘沙海中的噬沙巨兽。不同难度只改变护甲，不改变最大生命值。",
   blueprints: Object.freeze([
-   Object.freeze({ id: "test_gun:blueprint_python_finale", name: "Python 终曲蓝图" }),
+   Object.freeze({ id: "test_gun:blueprint_python_finale", name: "双持自动手枪「谢幕」设计图" }),
    Object.freeze({ id: "test_gun:blueprint_arc", name: "特斯拉蓝图" })
   ]),
   materials: Object.freeze([

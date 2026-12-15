@@ -27,6 +27,9 @@ function teamTag(entity) {
 
 /** SAPI 队伍标签是跨 Addon 的轻量契约；SAPI 未安装时自然退化为原行为。 */
 export function isProtectedTeammate(attacker, target) {
+ // Liminal is cooperative even when players have no SAPI team.
+ if (target?.typeId === "minecraft:player" && attacker?.typeId === "minecraft:player" &&
+     attacker.id !== target.id && target.dimension?.id === "apoc_backrooms:liminal") return true;
  if (weeklyBlocksDamage(attacker, target)) return true;
  const pvpBlocked = pvpBlocksDamage(attacker, target);
  if (pvpBlocked !== null) return pvpBlocked;

@@ -70,10 +70,17 @@ export class SocialStore {
   };
  }
 
- static getProfile(name, create = false) {
+ // Reading a numeric status must not parse the entire server directory or
+ // reconstruct friends and requests. The profile key already normalizes names.
+ static wantedPoints(name) {
+  if (!normalizePlayerName(name)) return 0;
+  const saved = readJson(profilePropertyKey(name), null);
+  return Math.max(0, Math.floor(Number(saved?.wantedPoints || 0)));
+ }
+
+ static getProfile(name, create = false, directory = this.directory()) {
   const normalized = normalizePlayerName(name);
   if (!normalized) return null;
-  const directory = this.directory();
   const knownName = directory[normalized]?.name || String(name).trim();
   const saved = readJson(profilePropertyKey(normalized), null);
   if (!saved && !create) return null;
@@ -104,7 +111,8 @@ export class SocialStore {
  }
 
  static allProfiles() {
-  return Object.values(this.directory()).map(entry => this.getProfile(entry.name, false)).filter(Boolean);
+  const directory = this.directory();
+  return Object.values(directory).map(entry => this.getProfile(entry.name, false, directory)).filter(Boolean);
  }
 
  static areFriends(leftName, rightName) {

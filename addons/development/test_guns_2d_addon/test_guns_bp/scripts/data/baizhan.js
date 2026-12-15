@@ -87,7 +87,7 @@ export function traceCover(dimension, start, direction, maxDistance, maxBlocks =
   // Stable @minecraft/server 1.x does not expose Block.isSolid. Flame rays use
   // explicit vanilla plant IDs instead; never infer passability from a tag,
   // missing property or a name containing "grass" (grass is also legacy soil).
-  const occupied = !air && (liquid || (passableBlockIds
+  const occupied = !air && !(passableBlockIds===PASSABLE_PLANTS && id==='sapi:front_grate') && (liquid || (passableBlockIds
    ? !passableBlockIds.has(id) || block.isWaterlogged === true
    : block.isSolid !== false || PENETRABLE_BLOCKS.has(id)));
   if (occupied) {
@@ -95,7 +95,7 @@ export function traceCover(dimension, start, direction, maxDistance, maxBlocks =
     // Preserve the exact stopping boundary for entity-ray clipping. The 0.01
     // visual offset must not erase a legal grazing hit immediately before a
     // wall. Existing consumers keep their conservative distance/end behavior.
-    return { ...result, hitBlock:true, collisionDistance:travel,
+    return { ...result, hitBlock:true, blockCell:{...cell}, collisionDistance:travel,
      distance: Math.max(0,travel-0.01), end: point(start,dir,Math.max(0,travel-0.01)) };
    }
    result.cells.push({ x: cell.x, y: cell.y, z: cell.z, typeId: id });

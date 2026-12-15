@@ -1,3 +1,4 @@
+import { onlinePlayers, playerById } from "../runtime/online.js";
 import { MessageFormData } from "@minecraft/server-ui";
 import { createJumpHold, readJumpPressed, updateJumpHold } from "./JumpHoldInput.js";
 import { participant } from "../pvp/PvpLifePolicy.js";
@@ -90,6 +91,7 @@ export class DownedPlayerInstance {
 
   // 全服或就近广播呼救 (全彩零灰色)
   this.broadcastHelpMessage();
+  this.player.sendMessage("§b倒地自救 §f手持肾上腺素按使用键，消耗 1 支立即起身。");
   this.player.sendMessage(DownedRescueManager.chatSurrenderAvailable
    ? "§e放弃救援：先松开跳跃，再长按3秒；也可聊天输入 !giveup 打开确认菜单。"
    : "§e放弃救援：先松开跳跃，再长按3秒。当前脚本环境不支持聊天确认入口。");
@@ -165,7 +167,7 @@ export class DownedPlayerInstance {
  broadcastHelpMessage() {
   try {
    const locStr = `[${Math.floor(this.location.x)}, ${Math.floor(this.location.y)}, ${Math.floor(this.location.z)}]`;
-   for (const p of world.getAllPlayers()) {
+   for (const p of onlinePlayers()) {
     if (p.id === this.id) continue;
     p.sendMessage(`§c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
     p.sendMessage(`§e【紧急求救】幸存者 §f@${this.player.name} §e身受重伤倒地濒死！`);
@@ -502,9 +504,7 @@ export class DownedPlayerInstance {
 
   // 广播阵亡提示
   try {
-   for (const p of world.getAllPlayers()) {
-    p.sendMessage(`§c幸存者 @${this.player.name} 伤势过重，不幸阵亡了...`);
-   }
+   world.sendMessage(`§c幸存者 @${this.player.name} 伤势过重，不幸阵亡了...`);
   } catch {}
 
   // 触发副本死亡与物资结算
@@ -545,7 +545,7 @@ export class DownedRescueManager {
    try {
     // Respawn may replace the old handle. Never modify the shared/default
     // animation controller: guns, vehicles and other players own their poses.
-    const current = world.getAllPlayers().find(p => p.id === id);
+    const current = playerById(id);
     if (!current?.isValid || !(current.getComponent(EntityComponentTypes.Health)?.currentValue > 0)) return;
     current.playAnimation("animation.apoc_life.downed_reset", {
      controller: POSE_CONTROLLER, blendOutTime: 0,
@@ -602,7 +602,7 @@ export class DownedRescueManager {
   // Register the listeners immediately and defer world reads/writes until load.
   world.afterEvents.worldLoad.subscribe(() => {
    this.enforceGamerules();
-   for (const player of world.getAllPlayers()) afterRespawn(player);
+   for (const player of onlinePlayers()) afterRespawn(player);
   });
   world.afterEvents?.playerSpawn?.subscribe(({ player }) => afterRespawn(player));
   world.afterEvents?.playerLeave?.subscribe(({ playerId }) => this.poseTokens.delete(playerId));
@@ -646,7 +646,7 @@ export class DownedRescueManager {
     const deadEntity = event.deadEntity;
     if (!deadEntity || deadEntity.typeId !== "minecraft:player" || participant(deadEntity)) return;
 
-    const player = world.getAllPlayers().find(p => p.id === deadEntity.id);
+    const player = playerById(deadEntity.id) ?? onlinePlayers().find(p => p.id === deadEntity.id);
     if (!player) return;
     this.beginPose(player); // Invalidate a revive/reset queued before this death.
 
@@ -738,27 +738,32 @@ export class DownedRescueManager {
     const { source: player, itemStack: item } = event;
     if (!player || player.typeId !== "minecraft:player" || !item) return;
 
-    if (this.isPlayerDowned(player)) {
-     if (item.typeId === "minecraft:totem_of_undying") {
-      system.run(() => {
-       const inst = this.activeInstances.get(player.id);
-       if (inst) {
-        inst.revive("不死图腾 (自救)");
-        const eq = player.getComponent("minecraft:equippable");
-        if (eq) {
-         if (item.amount > 1) {
-          item.amount -= 1;
-          eq.setEquipment(EquipmentSlot.Mainhand, item);
-         } else {
-          eq.setEquipment(EquipmentSlot.Mainhand, undefined);
-         }
-        }
-       }
-      });
-     }
-    }
+    const inst = this.activeInstances.get(player.id);
+    if (!inst) return;
+    const id = item.typeId;
+    if (id !== "ab_ve:adrenaline" && id !== "minecraft:totem_of_undying") return;
+    event.cancel = true; // No normal food buffs or second consumption.
+    const slot = player.selectedSlotIndex;
+    system.run(() => this.selfRescue(player, inst, slot, id));
    });
   }
+ }
+
+ static selfRescue(player, inst, slot, id) {
+  // A teammate, drone, disconnect or a new down can win the race before this tick.
+  if (!player.isValid || inst.ended || inst.player !== player ||
+      this.activeInstances.get(player.id) !== inst || participant(player) ||
+      player.selectedSlotIndex !== slot || player.hasTag("apoc:true_death")) return;
+  const bag = player.getComponent("minecraft:inventory")?.container;
+  const held = bag?.getItem(slot);
+  if (!held || held.typeId !== id || held.amount < 1 ||
+      held.getLore().some(line => line.startsWith("PVP_MATCH:"))) return;
+  if (held.amount === 1) bag.setItem(slot, undefined);
+  else {
+   held.amount -= 1;
+   bag.setItem(slot, held);
+  }
+  inst.revive(id === "ab_ve:adrenaline" ? "肾上腺素 (自救)" : "不死图腾 (自救)");
  }
 
  static enforceGamerules() {

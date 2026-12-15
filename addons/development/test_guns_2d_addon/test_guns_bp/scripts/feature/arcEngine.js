@@ -1,11 +1,13 @@
+import { drawTracerSegment, tracerStyle } from './utils/tracerUtils.js';
+import { Heavy } from './heavySkills.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { RecoilManager } from './recoilManager.js';
 import { getMuzzle, clipSegment } from './utils/muzzleUtils.js';
 import { world, EntityDamageCause } from '@minecraft/server';
 import { DamageHandler } from './damageHandler.js';
-import { resolveBlockRaycastHit } from './utils/raycastUtils.js';
+import { bulletBlockFilter, resolveBlockRaycastHit } from './utils/raycastUtils.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
-import { pvpCanAttack } from './utils/pvpRules.js';
+import { canTargetPvpBot, pvpCanAttack, isCombatDowned } from './utils/pvpRules.js';
 
 export class ArcEngine {
  static fireArc(player, gun) {
@@ -35,11 +37,11 @@ export class ArcEngine {
 
    let primaryTarget = null;
    let primaryHitPos = { x: hx + dx * maxRange, y: hy + dy * maxRange, z: hz + dz * maxRange };
-   let blockDist = maxRange;
+   let blockDist = maxRange, contact;
 
    try {
     const blockHit = dim.getBlockFromRay(headPos, viewDir, {
-     maxDistance: maxRange,
+     ...bulletBlockFilter, maxDistance: maxRange,
      includePassableBlocks: false,
      includeLiquidBlocks: false
     });
@@ -47,20 +49,23 @@ export class ArcEngine {
      const resolved = resolveBlockRaycastHit(blockHit, viewDir);
      if (resolved) {
       primaryHitPos = resolved.visual;
+      contact=resolved;
       blockDist = Math.hypot(resolved.surface.x - hx, resolved.surface.y - hy, resolved.surface.z - hz);
      }
     }
-   } catch {}
+   } catch { return; }
 
    try {
     const entHits = dim.getEntitiesFromRay(headPos, viewDir, {
      maxDistance: blockDist,
-     ignoreBlockCollision: false
+     ignoreBlockCollision: true
     });
     if (entHits && entHits.length > 0) {
      for (const eh of entHits) {
+      if (eh.distance >= blockDist) continue;
       const ent = eh.entity;
       if (!ent || !ent.isValid || ent.id === player.id) continue;
+      if (ent.typeId === 'test_gun:nano_hive_display') continue;
       if (ent.typeId === 'minecraft:item' || ent.typeId === 'minecraft:xp_orb') continue;
 
       primaryTarget = ent;
@@ -71,12 +76,15 @@ export class ArcEngine {
     }
    } catch {}
 
-   const barrelPath = muzzle.blocked ? muzzle : clipSegment(dim, muzzleLoc, primaryHitPos);
+   const barrelPath = muzzle.blocked ? muzzle : clipSegment(dim, muzzleLoc, primaryHitPos, bulletBlockFilter);
    if (barrelPath.blocked) {
     primaryTarget = null;
     primaryHitPos = barrelPath.location;
+    contact=barrelPath.contact;
    }
-   this.drawLightningBeam(dim, muzzleLoc, primaryHitPos);
+   const beamEnd=primaryTarget ? primaryHitPos : (contact?.effectOrigin ?? primaryHitPos);
+   this.drawLightningBeam(dim, muzzleLoc, beamEnd);
+   if(!primaryTarget&&contact)try{dim.spawnParticle('test_gun:arc_spark',beamEnd);}catch{}
 
    const hitSet = new Set([player.id]);
    const baseDamage = gun.stats?.damage || 32;
@@ -107,11 +115,15 @@ export class ArcEngine {
 
      for (const cand of candidates) {
       if (!cand || !cand.isValid || hitSet.has(cand.id)) continue;
+      if (cand.typeId === 'test_gun:nano_hive_display') continue;
       if (cand.typeId === 'minecraft:item' || cand.typeId === 'minecraft:xp_orb') continue;
 
       const cl = cand.location;
       const d = Math.hypot(cl.x - currentSourcePos.x, cl.y - currentSourcePos.y, cl.z - currentSourcePos.z);
       if (d < nextTargetDist) {
+       // A protected or downed participant must not consume a chain jump.
+       if (cand.typeId === 'apoc:pvp_bot' ? !canTargetPvpBot(player,cand) :
+           isProtectedTeammate(player,cand) || isCombatDowned(cand)) continue;
        nextTargetDist = d;
        nextTarget = cand;
       }
@@ -144,14 +156,15 @@ export class ArcEngine {
    dim.spawnParticle('minecraft:endrod', hitLoc);
   } catch {}
 
-  const armor = DamageHandler.estimateArmorPoints(target);
+  const armor = Heavy.armor(target)*DamageHandler.estimateArmorPoints(target);
   const finalDmg = DamageHandler.calculateArmorReduction(damage, armor, gun.stats?.armorPenetration || 0.40);
 
   try {
-   EquipmentWear.apply(target, finalDmg, {
+   const applied=EquipmentWear.apply(target, finalDmg, {
     cause: EntityDamageCause.override,
     damagingEntity: (attacker && attacker.isValid) ? attacker : undefined
    });
+   if(applied) Heavy.electric(attacker,gun,target,hitLoc);
   } catch {
    // Do not retry a failed hit without its source/protection metadata.
   }
@@ -179,21 +192,24 @@ export class ArcEngine {
   const dist = Math.hypot(dx, dy, dz);
   if (dist < 0.2) return;
 
-  const steps = Math.min(Math.floor(dist / 0.4), 60);
-
-  for (let i = 1; i <= steps; i++) {
-   const frac = i / steps;
-   const jx = (Math.random() - 0.5) * 0.15;
-   const jy = (Math.random() - 0.5) * 0.15;
-   const jz = (Math.random() - 0.5) * 0.15;
-
-   const px = sx + dx * frac + jx;
-   const py = sy + dy * frac + jy;
-   const pz = sz + dz * frac + jz;
-
-   try {
-    dimension.spawnParticle('test_gun:arc_beam', { x: px, y: py, z: pz });
-   } catch {}
+  // Continuous angular core with short forks. Both endpoints stay on the resolved hit path.
+  const count=Math.min(12,Math.max(2,Math.ceil(dist/1.35)));
+  const core=tracerStyle(.937, .996, 1, .032);
+  const glow=tracerStyle(.16,.72,1,.065);
+  const fork=tracerStyle(.5,.9,1,.018);
+  const jitter=Math.min(.42,dist*.058);
+  const noise=()=>jitter*(Math.random()*2-1);
+  let from=startPos;
+  for(let i=1;i<=count;i++){
+   const t=i/count;
+   const to=i===count?endPos:{x:sx+dx*t+noise(),y:sy+dy*t+noise(),z:sz+dz*t+noise()};
+   drawTracerSegment(dimension,from,to,glow);
+   drawTracerSegment(dimension,from,to,core);
+   if(i<count && i%4===2){
+    const tip={x:to.x+noise()*2,y:to.y+noise()*2,z:to.z+noise()*2};
+    drawTracerSegment(dimension,to,tip,fork);
+   }
+   from=to;
   }
  }
 }

@@ -24,24 +24,7 @@
      "default": 0.0,
      "client_sync": true
     },
-    "octo:w0": {
-     "type": "float",
-     "range": [
-      0.0,
-      3.0
-     ],
-     "default": 0.0,
-     "client_sync": true
-    },
-    "octo:r0": {
-     "type": "int",
-     "range": [
-      0,
-      1
-     ],
-     "default": 0,
-     "client_sync": true
-    },
+    "octo:arm_modes": {"type": "int", "range": [0, 1048575], "default": 0, "client_sync": true},
     "octo:x0": {
      "type": "float",
      "range": [
@@ -67,24 +50,6 @@
       30000000.0
      ],
      "default": 0.0,
-     "client_sync": true
-    },
-    "octo:w1": {
-     "type": "float",
-     "range": [
-      0.0,
-      3.0
-     ],
-     "default": 0.0,
-     "client_sync": true
-    },
-    "octo:r1": {
-     "type": "int",
-     "range": [
-      0,
-      1
-     ],
-     "default": 0,
      "client_sync": true
     },
     "octo:x1": {
@@ -114,24 +79,6 @@
      "default": 0.0,
      "client_sync": true
     },
-    "octo:w2": {
-     "type": "float",
-     "range": [
-      0.0,
-      3.0
-     ],
-     "default": 0.0,
-     "client_sync": true
-    },
-    "octo:r2": {
-     "type": "int",
-     "range": [
-      0,
-      1
-     ],
-     "default": 0,
-     "client_sync": true
-    },
     "octo:x2": {
      "type": "float",
      "range": [
@@ -157,24 +104,6 @@
       30000000.0
      ],
      "default": 0.0,
-     "client_sync": true
-    },
-    "octo:w3": {
-     "type": "float",
-     "range": [
-      0.0,
-      3.0
-     ],
-     "default": 0.0,
-     "client_sync": true
-    },
-    "octo:r3": {
-     "type": "int",
-     "range": [
-      0,
-      1
-     ],
-     "default": 0,
      "client_sync": true
     },
     "octo:x3": {

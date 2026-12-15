@@ -1,6 +1,23 @@
 {
   "format_version": "1.8.0",
   "animations": {
+    "animation.apoc_life.companion_motion": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            "t.fly = q.property('makercamp_dr:state') == 'active'; v.apoc_last_flight = t.fly ? q.life_time : v.apoc_last_flight; t.brake = math.clamp((q.life_time - v.apoc_last_flight) * 2.0, 0, 1); return 4 * (math.cos(t.brake * 360) - 1);",
+            0,
+            "t.side = q.position_delta(0) * math.cos(q.body_y_rotation) + q.position_delta(2) * math.sin(q.body_y_rotation); v.apoc_bank = math.lerp(v.apoc_bank, math.clamp(t.side * 54, -9, 9), math.min(1, q.delta_time * 9)); return v.apoc_bank;"
+          ],
+          "position": [
+            0,
+            "math.sin(q.life_time * 107 + v.apoc_phase) * 0.65",
+            0
+          ]
+        }
+      }
+    },
     "animation.makercamp_dr.drone.is_controlled_by_player": {
       "loop": true,
       "bones": {

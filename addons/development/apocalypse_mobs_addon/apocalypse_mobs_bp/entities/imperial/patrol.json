@@ -18,7 +18,9 @@
       }
     },
     "components": {
-      "minecraft:knockback_resistance": { "value": 0.72 },
+      "minecraft:knockback_resistance": {
+        "value": 0.72
+      },
       "minecraft:movement.basic": {},
       "minecraft:movement": {
         "value": 0.34
@@ -146,8 +148,17 @@
                 },
                 {
                   "all_of": [
-                    { "test": "is_family", "subject": "other", "value": "apoc_boss" },
-                    { "test": "has_tag", "subject": "other", "operator": "!=", "value": "weekly:boss" }
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "apoc_boss"
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "operator": "!=",
+                      "value": "weekly:boss"
+                    }
                   ]
                 },
                 {
@@ -226,8 +237,17 @@
                     },
                     {
                       "all_of": [
-                        { "test": "is_family", "subject": "other", "value": "apoc_boss" },
-                        { "test": "has_tag", "subject": "other", "operator": "!=", "value": "weekly:boss" }
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "apoc_boss"
+                        },
+                        {
+                          "test": "has_tag",
+                          "subject": "other",
+                          "operator": "!=",
+                          "value": "weekly:boss"
+                        }
                       ]
                     },
                     {
@@ -259,7 +279,10 @@
       },
       "minecraft:equipment": {
         "slot_drop_chance": [
-          { "slot": "slot.weapon.mainhand", "drop_chance": 0.0 }
+          {
+            "slot": "slot.weapon.mainhand",
+            "drop_chance": 0
+          }
         ]
       },
       "minecraft:equippable": {
@@ -377,7 +400,7 @@
         "minecraft:behavior.ranged_attack": {
           "priority": 6,
           "attack_interval_min": 1.4,
-          "attack_interval_max": 2.0,
+          "attack_interval_max": 2,
           "attack_radius": 24,
           "burst_interval": 0.1,
           "burst_shots": 3,
@@ -414,6 +437,496 @@
         },
         "minecraft:shooter": {
           "def": "apoc:imperial_round_marksman"
+        }
+      },
+      "hp_25": {
+        "minecraft:health": {
+          "value": 25,
+          "max": 25
+        }
+      },
+      "hp_28": {
+        "minecraft:health": {
+          "value": 28,
+          "max": 28
+        }
+      },
+      "hp_33": {
+        "minecraft:health": {
+          "value": 33,
+          "max": 33
+        }
+      },
+      "hp_43": {
+        "minecraft:health": {
+          "value": 43,
+          "max": 43
+        }
+      },
+      "hp_168": {
+        "minecraft:health": {
+          "value": 168,
+          "max": 168
+        }
+      },
+      "convoy_raider": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "must_see": true,
+          "must_see_forget_duration": 2,
+          "scan_interval": 10,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ab_ve.vehicle"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "daily_convoy_focus"
+                  }
+                ]
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "apoc:archive_70": {
+        "minecraft:health": {
+          "value": 70,
+          "max": 70
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_77": {
+        "minecraft:health": {
+          "value": 77,
+          "max": 77
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_84": {
+        "minecraft:health": {
+          "value": 84,
+          "max": 84
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_91": {
+        "minecraft:health": {
+          "value": 91,
+          "max": 91
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_95": {
+        "minecraft:health": {
+          "value": 95,
+          "max": 95
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_105": {
+        "minecraft:health": {
+          "value": 105,
+          "max": 105
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_114": {
+        "minecraft:health": {
+          "value": 114,
+          "max": 114
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_124": {
+        "minecraft:health": {
+          "value": 124,
+          "max": 124
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_210": {
+        "minecraft:health": {
+          "value": 210,
+          "max": 210
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_231": {
+        "minecraft:health": {
+          "value": 231,
+          "max": 231
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_252": {
+        "minecraft:health": {
+          "value": 252,
+          "max": 252
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_273": {
+        "minecraft:health": {
+          "value": 273,
+          "max": 273
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_320": {
+        "minecraft:health": {
+          "value": 320,
+          "max": 320
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_352": {
+        "minecraft:health": {
+          "value": 352,
+          "max": 352
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_384": {
+        "minecraft:health": {
+          "value": 384,
+          "max": 384
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_416": {
+        "minecraft:health": {
+          "value": 416,
+          "max": 416
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_960": {
+        "minecraft:health": {
+          "value": 960,
+          "max": 960
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_1056": {
+        "minecraft:health": {
+          "value": 1056,
+          "max": 1056
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_1152": {
+        "minecraft:health": {
+          "value": 1152,
+          "max": 1152
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_1248": {
+        "minecraft:health": {
+          "value": 1248,
+          "max": 1248
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "convoy_officer": {
+        "minecraft:type_family": {
+          "family": [
+            "imperial_supply",
+            "apoc_hostile",
+            "monster",
+            "mob",
+            "imperial_captain"
+          ]
+        },
+        "minecraft:persistent": {},
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 5,
+          "reselect_targets": true,
+          "within_radius": 24,
+          "must_see": true,
+          "must_see_forget_duration": 8,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:participant"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:admission"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed_pending"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed_waiting"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24
+            }
+          ],
+          "target_sneak_visibility_multiplier": 0.8,
+          "scan_interval": 50
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 110,
+            "max_distance": 128
+          }
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 2,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:participant"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:admission"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed_pending"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed_waiting"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "convoy_guard": {
+        "minecraft:type_family": {
+          "family": [
+            "imperial_supply",
+            "apoc_hostile",
+            "monster",
+            "mob"
+          ]
+        },
+        "minecraft:persistent": {},
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 5,
+          "reselect_targets": true,
+          "within_radius": 24,
+          "must_see": true,
+          "must_see_forget_duration": 8,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:participant"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:admission"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed_pending"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed_waiting"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24
+            }
+          ],
+          "target_sneak_visibility_multiplier": 0.8,
+          "scan_interval": 50
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 110,
+            "max_distance": 128
+          }
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 2,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:participant"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:admission"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed_pending"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed_waiting"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 40
+            }
+          ]
         }
       }
     },
@@ -520,6 +1033,209 @@
         "add": {
           "component_groups": [
             "marksman"
+          ]
+        }
+      },
+      "apoc:hp_25": {
+        "add": {
+          "component_groups": [
+            "hp_25"
+          ]
+        }
+      },
+      "apoc:hp_28": {
+        "add": {
+          "component_groups": [
+            "hp_28"
+          ]
+        }
+      },
+      "apoc:hp_33": {
+        "add": {
+          "component_groups": [
+            "hp_33"
+          ]
+        }
+      },
+      "apoc:hp_43": {
+        "add": {
+          "component_groups": [
+            "hp_43"
+          ]
+        }
+      },
+      "apoc:hp_168": {
+        "add": {
+          "component_groups": [
+            "hp_168"
+          ]
+        }
+      },
+      "apoc:convoy_attack": {
+        "add": {
+          "component_groups": [
+            "convoy_raider"
+          ]
+        }
+      },
+      "apoc:convoy_release": {
+        "remove": {
+          "component_groups": [
+            "convoy_raider"
+          ]
+        }
+      },
+      "apoc:archive_70": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_70"
+          ]
+        }
+      },
+      "apoc:archive_77": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_77"
+          ]
+        }
+      },
+      "apoc:archive_84": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_84"
+          ]
+        }
+      },
+      "apoc:archive_91": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_91"
+          ]
+        }
+      },
+      "apoc:archive_95": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_95"
+          ]
+        }
+      },
+      "apoc:archive_105": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_105"
+          ]
+        }
+      },
+      "apoc:archive_114": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_114"
+          ]
+        }
+      },
+      "apoc:archive_124": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_124"
+          ]
+        }
+      },
+      "apoc:archive_210": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_210"
+          ]
+        }
+      },
+      "apoc:archive_231": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_231"
+          ]
+        }
+      },
+      "apoc:archive_252": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_252"
+          ]
+        }
+      },
+      "apoc:archive_273": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_273"
+          ]
+        }
+      },
+      "apoc:archive_320": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_320"
+          ]
+        }
+      },
+      "apoc:archive_352": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_352"
+          ]
+        }
+      },
+      "apoc:archive_384": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_384"
+          ]
+        }
+      },
+      "apoc:archive_416": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_416"
+          ]
+        }
+      },
+      "apoc:archive_960": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_960"
+          ]
+        }
+      },
+      "apoc:archive_1056": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1056"
+          ]
+        }
+      },
+      "apoc:archive_1152": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1152"
+          ]
+        }
+      },
+      "apoc:archive_1248": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1248"
+          ]
+        }
+      },
+      "apoc:convoy_officer": {
+        "add": {
+          "component_groups": [
+            "convoy_officer"
+          ]
+        }
+      },
+      "apoc:convoy_guard": {
+        "add": {
+          "component_groups": [
+            "convoy_guard"
           ]
         }
       }

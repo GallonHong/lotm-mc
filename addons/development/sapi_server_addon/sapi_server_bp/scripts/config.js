@@ -5,8 +5,9 @@ import { MERCHANT_CATEGORIES, VANILLA_DAILY_SELL_CAP } from "./data/merchantConf
 export const Config = {
  system: {
   serverName: "§l§e我的§b明日§r",
-  version: "2.14.18",
+  version: "2.15.98",
   adminTag: "admin",
+  defaultAdminNames: ["Meritedhyh"],
   menuItem: "minecraft:compass",
   fallbackMenuItem: "sapi:menu_compass",
   menuItemName: "§r§l§6快捷导航菜单 §f(右键使用)",
@@ -18,7 +19,7 @@ export const Config = {
   maxHomes: 3, tpaExpirySeconds: 60, consumeDeathBack: true,
  },
  audit: { maxEntries: 200 },
- itemCleanup: { enabled: true, intervalMinutes: 10, warningSeconds: [60, 30, 10] },
+ itemCleanup: { enabled: true, intervalMinutes: 10, warningSeconds: [60] },
  social: { maxFriends: 50, teamMaxPlayers: 4, guildCreateCost: 15000, guildMaxMembers: 30 },
  guildLand: {
   pricePerChunk: 20000,
@@ -56,7 +57,7 @@ export const Config = {
  wanted: { tradeRestrictionPoints: 20, blacklistThreshold: 50, decayMinutes: 10, bailPerPoint: 3000, minimumBail: 60000 },
  vending: { buyPrice: 15000, cityPlacementFee: 5000, maxMachinesPerPlayer: 2, maxListings: 9, maxUnitPrice: 100000000, insurancePrice: 10000 },
  land: {
-  pricePerChunk: 3000, sellRefundRate: 0.7, maxPlotsPerPlayer: 5, maxPlotsForAdmin: 999,
+  pricePerChunk: 8000, prices: [8000, 15000, 25000, 40000], sellRefundRate: 0.6, maxPlotsPerPlayer: 4, maxPlotsForAdmin: 4,
   particleBorderType: "minecraft:villager_happy", borderParticleSeconds: 15,
   defaultFlags: {
    allowBreak: false, allowPlace: false, allowInteract: false, allowAttackEntity: false, allowExplosion: false,
@@ -67,7 +68,7 @@ export const Config = {
   maxDurability: 2000,
   nativeHealth: 1000000,
   interactionDistance: 2,
-  watchdogTicks: 1,
+  watchdogTicks: 10,
   normalDamageReduction: 0.90,
   passwordMinLength: 4,
   passwordMaxLength: 8,

@@ -3,8 +3,8 @@
  * Daily additionally enforces its live configured regions. Below-platform terrain
  * remains ordinary world. Bounds are half-open, with 3D effect padding. */
 export const WEEKLY_REGIONS = Object.freeze([
- { min: { x: 120000, y: 240, z: 120000 }, max: { x: 120160, y: 320, z: 120160 } },
- { min: { x: 120256, y: 240, z: 120000 }, max: { x: 120384, y: 320, z: 120128 } },
+ { min: { x: 5920, y: 240, z: 3552 }, max: { x: 6080, y: 320, z: 3712 } },
+ { min: { x: 6176, y: 240, z: 3552 }, max: { x: 6304, y: 320, z: 3680 } },
 ]);
 export function isWeeklyParticipant(entity) {
  try { return !!entity && (entity.hasTag("weekly:participant") || entity.hasTag("weekly:admission")); }

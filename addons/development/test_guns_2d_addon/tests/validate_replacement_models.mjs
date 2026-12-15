@@ -31,7 +31,7 @@ function cubes(geometry) {
 
 for (const [item, donor] of Object.entries(donors)) {
   const held = read(resolve(rp, 'attachables', item + '.json'))['minecraft:attachable'].description;
-  const mesh = (kind) => read(resolve(rp, 'models/entity/tg3d_native', donor + '.' + kind + '.geo.json'))['minecraft:geometry'][0];
+  const mesh = (kind) => read(item==='rpk' ? resolve(rp,'models/entity/mx',kind==='weapon'?'rpk_fp.geo.json':'rpk.geo.json') : resolve(rp, 'models/entity/tg3d_native', donor + '.' + kind + '.geo.json'))['minecraft:geometry'][0];
   const full = mesh('weapon');
   const fallback = mesh('lod');
   assert.equal(held.geometry.default, fallback.description.identifier, item + ' fallback mesh');

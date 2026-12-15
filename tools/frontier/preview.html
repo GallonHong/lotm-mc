@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>101 封锁街区 · 动态占点</title>
+<style>
+*{box-sizing:border-box}html{background:#101b22;color:#ecf2f2;font:15px/1.6 "Microsoft Yahei",sans-serif}body{margin:auto;padding:24px;max-width:1360px}header,nav,.row,.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #344650;padding-bottom:16px}small,.num{font:600 12px/1.5 Consolas,monospace;color:#eab469;letter-spacing:2px}h1{font-size:27px;line-height:1.4;margin:3px 0}h2{font-size:21px;margin:4px 0 15px}button{background:#20323b;color:#dae5e9;border:1px solid #38515c;border-radius:5px;padding:9px 16px;font:inherit;cursor:pointer}button:hover{border-color:#f2bc66}button.on{background:#ffc475;color:#172028;border-color:#ffc475;font-weight:bold}main{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:26px;margin-top:20px}article{min-width:0}aside{padding-top:6px}p{color:#b2c3ca;margin:9px 0 16px}aside section{border-bottom:1px solid #344650;padding-bottom:12px;margin-bottom:17px}.sides{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sides button{padding:6px 0;font-size:13px;line-height:1.6}.sides b{display:block;font:700 15px Consolas}.red b,.red strong{color:#ff9286}.blue b,.blue strong{color:#86c9ff}.gap{margin:12px 0 7px}.sides button.chosen{outline:2px solid currentColor}#hint{font:14px Consolas,monospace;color:#adc6ce;margin-left:auto}.viewer{background:#0b1419;border:1px solid #364b55;border-radius:7px;margin:13px 0;overflow:hidden}canvas{display:block;width:100%;max-height:76vh;aspect-ratio:6/5;object-fit:contain;cursor:crosshair}.legend{font-size:13px;gap:15px;color:#bdcdd0}.legend i{display:inline-block;width:11px;height:11px;margin-right:5px}label{cursor:pointer;color:#bccece}input{accent-color:#f6b96a;vertical-align:middle}#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.card{background:#192a32;padding:16px 20px;border:1px solid #304852;border-radius:8px}.art{display:flex;gap:8%;align-items:center;height:150px;margin-bottom:12px}.art img{width:44%;height:100%;object-fit:contain}.art span{font-size:14px;color:#96aeb9}.card h2{font-size:18px;margin:5px 0}.card p{margin:3px 0;font-size:14px}footer{margin-top:20px;color:#859ea9;font-size:13px} [hidden]{display:none!important}
+@media(max-width:960px){body{padding:12px}main{grid-template-columns:100%;gap:6px}#gallery{grid-template-columns:repeat(2,1fr)}button{padding:7px 12px}.art{height:112px}#hint{width:100%}canvas{max-height:none}}@media(max-width:540px){#gallery{grid-template-columns:1fr}.art{height:126px}h1{font-size:22px}}
+</style><header><div><small>101 &nbsp; / &nbsp; FIELD GUIDE &nbsp; + &nbsp; 04 × 04</small><h1>封锁街区 · 动态占点</h1></div><nav><button id="mapBtn" class="on">实装分层图</button><button id="gearBtn">近战图鉴</button></nav></header>
+<main id="view"><article>
+<nav id="floor"><button>地下停车场</button><button class="on">一楼</button><button>二楼</button><span id="hint">北 ↑　96 × 80 格</span></nav>
+<div class="viewer"><canvas width="1536" height="1280" id="plan"></canvas></div>
+<div class="legend"><span><i style="background:#a7b7b7"></i>固定结构</span><span><i style="background:#e5a456"></i>可拆木墙</span><span><i style="background:#5ad8e7"></i>玻璃</span><span><i style="background:#b9834b"></i>钢架木楼板</span><span><i style="background:#b3dcab"></i>楼梯</span></div>
+</article>
+<aside><section><small>01　/　OBJECTIVES</small><h2>六处据点 · 每次争夺一处</h2><div class="red"><div class="gap"><strong>北区与中央街道</strong></div><div class="sides" id="A"></div></div><div class="blue"><div class="gap"><strong>南区与地下车场</strong></div><div class="sides" id="B"></div></div><p>点击据点查看楼层。每 90 秒换点，提前 15 秒预告。1 / 2 / 3 人以上占领分别需要 6 / 4 / 3 秒。双方进圈时停分，先到 300 分或 10 分钟时领先获胜。</p></section>
+<section><small>02　/　LAYERS</small><h2 id="layerName">街道与首层</h2>
+<div class="row"><label><input type="checkbox" id="cap" checked> 据点范围</label><label><input type="checkbox" id="wood" checked> 易损材料</label><label><input type="checkbox" id="labels" checked> 地名</label></div><p id="layerInfo"></p></section>
+<section><small>03　/　SQUAD</small><h2>无线电 → 小队部署</h2><p>选择人机可安排垂直支援、破坏标记、提前转点或修补。你和每名 AI 各有 4 块木料，点击地面搭建，点击钢架修补，潜行点击自己的完好木障可收回。</p></section></aside></main>
+<section id="gear" hidden><p>九件近战装备均可带入对局。左侧为物品图标，右侧为对应设计图。数值来自本次行为包。</p><div id="gallery"></div></section>
+<footer>101 封锁街区　/　平面图按存档方块数据生成。图中标记展示全部阶段的目标位置。</footer>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),map=$('plan'),c=map.getContext('2d'),v=atob(data.voxels),S=16;
+const names=['地下停车场','街道与首层','连廊与二层'];
+const info=['四处楼梯通向中央街道。地下不计入地面据点人数。','两端的基地大厅与出生庭院分开。中央便利店可以穿行，街边药店、餐厅、公交车和候车亭均可进入。','两条空中连廊分别连接南北两侧的主楼。橙色斜线区破坏后保留钢架，脚下仍能通行。'];
+let floor=1,focus='';
+const voxel=(x,h,z)=>data.names[v.charCodeAt((x*30+h+8)*80+z)];
+const C={stone:'#a7b7b7',wood:'#e5a456',glass:'#5ad8e7',deck:'#b9834b',void:'#101f26',road:'#33434b',room:'#54656a',step:'#b3dcab'};
+const zone=id=>id[0]==='C'?'#ffd28c':id[0]==='A'?'#ff8078':'#70baff';
+function label(x,z,txt,color='#ecf2f2',size=24){
+ c.font='bold '+size+'px Microsoft Yahei,sans-serif';c.textAlign='center';c.textBaseline='middle';
+ const w=c.measureText(txt).width+20;c.fillStyle='#101a20e8';c.fillRect(x*S-w/2,z*S-size*.78,w,size*1.55);
+ c.fillStyle=color;c.fillText(txt,x*S,z*S);
+}
+function draw(){
+ const h=(floor-1)*6;c.fillStyle=C.void;c.fillRect(0,0,map.width,map.height);
+ $('layerName').textContent=names[floor];$('layerInfo').textContent=info[floor];
+ $('floor').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===floor));
+ for(const b of document.querySelectorAll('.sides button'))b.classList.toggle('chosen',b.dataset.id===focus);
+ for(let x=0;x<96;x++)for(let z=0;z<80;z++){
+  const a=voxel(x,h-1,z),b=voxel(x,h,z),d=voxel(x,h+1,z),f=floor===2;
+  if(floor===0&&(x<28||x>67||z<30||z>49))continue;
+  if(f&&a==='air'&&b==='air'&&d==='air')continue;
+  const mark=$('wood').checked,deck=a==='sapi:front_panel'&&mark;
+  const stairs=(floor>0&&b==='air'&&a==='air'&&voxel(x,h-2,z)!=='outside')||(b==='smooth_stone'&&d==='air');
+  let color=deck?C.deck:a==='gray_concrete'?C.road:a==='air'?C.void:C.room;
+  if(b!=='air'||d!=='air'){
+   const mat=d==='air'?b:d;
+   color=(mat.includes('glass')&&mark)?C.glass:(mat==='spruce_planks'&&mark)?C.wood:
+    mat==='red_concrete'?'#a56059':mat==='blue_concrete'?'#4d7596':mat==='yellow_concrete'?'#d8b060':mat==='polished_deepslate'?'#828e95':d==='air'?'#7f9192':C.stone;
+  }
+  if(stairs)color=C.step;
+  c.fillStyle=color;c.fillRect(x*S,z*S,S,S);
+  if(deck&&b==='air'||stairs){
+   c.beginPath();c.strokeStyle=stairs?'#386250':'#f4c883';c.lineWidth=2;
+   c.moveTo(x*S,(z+1)*S-1);c.lineTo((x+1)*S,z*S+(stairs?S-1:0));c.stroke();
+  }
+ }
+ c.lineWidth=1;c.strokeStyle='#d1edf017';
+ for(let x=0;x<96;x+=4)for(let z=0;z<80;z+=4)c.strokeRect(x*S,z*S,S*4,S*4);
+ if($('cap').checked)for(const [x,y,z,id,name] of data.goals){
+  if(y!==h)continue;
+  c.beginPath();c.arc((x+.5)*S,(z+.5)*S,4*S,0,Math.PI*2);c.strokeStyle=zone(id);c.fillStyle=zone(id)+(focus===id?'72':'33');c.lineWidth=focus===id?9:4;c.fill();c.stroke();label(x+.5,z+.5,id,zone(id),32);
+ }
+ if($('labels').checked){
+  const rooms=floor===1?[[17,10,'旧医院'],[78,12,'研究楼'],[17,67,'居民公寓'],[78,69,'商业中心'],[48,3,'红方出生'],[48,77,'蓝方出生'],[10,39,'药店'],[22,39,'公交车'],[48,40,'便利店'],[73,39,'候车亭'],[86,39,'餐厅']]:floor===2?[[17,20,'旧医院'],[78,10,'研究楼'],[17,70,'居民公寓'],[78,60,'商业中心'],[48,40,'便利店'],[48,17,'北连廊'],[48,63,'南连廊']]:[[48,40,'地下停车区'],[46,33,'北口'],[49,47,'南口'],[32,38,'西口'],[63,41,'东口']];
+  for(const [x,z,name]of rooms)label(x,z,name);
+ }
+}
+for(const [x,y,z,id,name] of data.goals){
+ const button=document.createElement('button');button.dataset.id=id;button.innerHTML='<b>'+id+'</b>'+name;
+ button.onclick=()=>{floor=y/6+1;focus=id;$('cap').checked=true;draw()};$(id==='C1'?'A':id==='C2'?'B':id[0]).append(button);
+}
+$('floor').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{floor=i;focus='';draw()});
+for(const k of ['labels','cap','wood'])$(k).onchange=draw;
+map.onpointermove=e=>{
+ const r=map.getBoundingClientRect(),zoom=Math.min(r.width/96,r.height/80);
+ const x=Math.floor((e.clientX-r.left-r.width/2)/zoom+48),z=Math.floor((e.clientY-r.top-r.height/2)/zoom+40);
+ $('hint').textContent=x<0||z<0||x>=96||z>=80?'北 ↑　96 × 80 格':'X '+(6304+x)+'   Y '+(282+6*floor)+'   Z '+(6336+z);
+};
+for(const row of data.items){
+ const card=document.createElement('div');card.className='card';
+ card.innerHTML='<div class="art"><img alt="'+row.name+'" src="'+row.icon+'">'+(row.blueprint?'<img alt="设计图" src="'+row.blueprint+'">':'<span>无需设计图</span>')+'</div><small style="color:'+['#c7d2df','#72dfa3','#6cdcff','#d7a6ff','#ffba64'][row.tier]+'">'+['普通','精良','稀有','史诗','传说'][row.tier]+'</small><h2>'+row.name+'</h2><p>耐久 '+row.dur+'　建筑伤害 '+row.block+'</p>';
+ $('gallery').append(card);
+}
+function page(gear){$('gear').hidden=!gear;$('view').hidden=gear;$('mapBtn').classList.toggle('on',!gear);$('gearBtn').classList.toggle('on',gear)}
+$('mapBtn').onclick=()=>page(false);$('gearBtn').onclick=()=>page(true);draw();
+</script></html>

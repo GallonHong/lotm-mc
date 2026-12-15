@@ -3,6 +3,16 @@ import { DEFAULT_WEEKLY_SLOTS, getMapSlot, getMapTiles, mapFingerprint, getMapIn
 export { WEEKLY_MAPS, DEFAULT_WEEKLY_SLOTS, getMapSlot, getMapInstallConfirmation } from "./mapsConfig.js";
 
 export const MAP_STATE_KEY = "daily:weekly_maps_v1";
+// Only these verified coordinates are shipped in the integrated world. A relocated
+// room or a new revision still requires an explicit administrative installation.
+const suppliedMaps=new Map([["sirok|minecraft:overworld|5920,240,3552|160,32,160|r2",9],["mogathul|minecraft:overworld|6176,240,3552|128,32,128|r2",4]]);
+function roomRecord(id,slot){
+ const saved=readState()[id];
+ if(saved)return saved;
+ const fingerprint=mapFingerprint(slot);
+ const count=suppliedMaps.get(fingerprint);
+ return count?{fingerprint,status:"ready",installedBy:"世界预置",completedTiles:count,totalTiles:count}:null;
+}
 export const MAP_WORK_AREA = "daily_weekly_work";
 export const MAP_LOAD_TIMEOUT_TICKS = 1200;
 const POLL_TICKS = 10;
@@ -55,12 +65,12 @@ function assertAccess(id, slot, options, install) {
 export function isWeeklyMapBusy(id) { return busyMaps.has(id); }
 export function isWeeklyMapInstalled(id, slots = DEFAULT_WEEKLY_SLOTS) {
  try {
-  const slot = getMapSlot(id, slots), record = readState()[id];
+  const slot = getMapSlot(id, slots), record = roomRecord(id,slot);
   return record?.status === "ready" && record.fingerprint === mapFingerprint(slot);
  } catch { return false; }
 }
 export function inspectWeeklyMap(id, slots = DEFAULT_WEEKLY_SLOTS) {
- const slot = getMapSlot(id, slots), record = readState()[id] || null;
+ const slot = getMapSlot(id, slots), record = roomRecord(id,slot);
  return { ...slot, installed: isWeeklyMapInstalled(id, slots), busy: isWeeklyMapBusy(id), record,
   confirmation: getMapInstallConfirmation(id, slots),
   warning: `安装会把 ${slot.dimension} 的 ${slot.bounds.minX},${slot.bounds.minY},${slot.bounds.minZ} 至 ${slot.bounds.maxX},${slot.bounds.maxY},${slot.bounds.maxZ} 全部替换，包括空气、地形与原建筑。此区域此后专用于周常地图，每次重置均覆盖，请先备份世界。` };
@@ -147,7 +157,7 @@ function enqueue(id, operation) {
 async function loadMap(id, options, install) {
  const slots = options.slots || DEFAULT_WEEKLY_SLOTS, slot = getMapSlot(id, slots);
  assertAccess(id, slot, options, install);
- const fingerprint = mapFingerprint(slot), previous = readState()[id];
+ const fingerprint = mapFingerprint(slot), previous = roomRecord(id,slot);
  if (install && options.confirmation !== getMapInstallConfirmation(id, slots)) failure("CONFIRMATION_REQUIRED", "需要确认完整坐标范围与覆盖警告后，提交当前安装确认码。");
  if (!install && (previous?.status !== "ready" || previous.fingerprint !== fingerprint)) failure("NOT_INSTALLED", "此坐标/版本尚未完成管理员安装，不会自动生成地图。请先由管理员安装。");
  const dimension = world.getDimension(slot.dimension), tiles = getMapTiles(slot);

@@ -1,4 +1,5 @@
 import {system,world} from "@minecraft/server";
+import {forPlayersOnLoad} from "../runtime/online.js";
 import {ManualControlSession} from "../drones/ManualControlSession.js";
 import {canPlayerAct,canDamage,locked} from "../pvp/PvpLifePolicy.js";
 import {loadVehicleMagazine,traceVehicleShot,traceVehicleSegment,resolveVehicleShot} from "./ArmoredVehicles.js";
@@ -188,4 +189,4 @@ world.afterEvents.itemReleaseUse.subscribe(stop);
 world.afterEvents.playerHotbarSelectedSlotChange?.subscribe(({player})=>stop({source:player}));
 world.afterEvents.playerLeave.subscribe(({playerId})=>pilots.delete(playerId));
 world.afterEvents.playerSpawn.subscribe(({player})=>{pilots.delete(player.id);PilotControl.recover(player);});
-system.run(()=>{for(const p of world.getAllPlayers())PilotControl.recover(p);});
+forPlayersOnLoad(player=>PilotControl.recover(player));

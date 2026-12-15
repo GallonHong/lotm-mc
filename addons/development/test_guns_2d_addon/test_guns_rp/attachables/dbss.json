@@ -5,19 +5,21 @@
       "identifier": "test_gun:dbss",
       "materials": {
         "default": "entity_alphatest",
-        "enchanted": "entity_alphatest_glint"
+        "enchanted": "entity_alphatest_glint",
+        "pact_lit": "entity_emissive_alpha",
+        "pact_ghost": "entity_alphablend",
+        "pact_jewel": "entity_emissive"
       },
       "textures": {
-        "default": "textures/entity/tg3d/smooth/dbss_default",
+        "default": "textures/entity/showcase/dbss_relic",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.tg3d.dbss"
+        "default": "geometry.tg3d.showcase_dbss"
       },
       "animations": {
         "view_pose": "animation.tg3d.first_person.pose_standard",
-        "view_recoil": "animation.tg3d.first_person.fire_heavy",
-        "view_reload": "animation.tg3d.first_person.reload_tube",
+        "view_recoil": "animation.tg3d.response.dbss_view",
         "hold_first": "animation.tg3d.hold_first",
         "hold_third": "animation.tg3d.hold_third",
         "idle": "animation.tg3d.idle",
@@ -27,15 +29,33 @@
         "weapon_action": "animation.tg3d.weapon_action",
         "tg3d_pose_direct": "animation.tg3d.pose_direct",
         "tg3d_muzzle_direct": "animation.tg3d.muzzle_direct",
-        "tg3d_muzzle_second": "animation.tg3d.muzzle_second"
+        "tg3d_muzzle_second": "animation.tg3d.muzzle_second",
+        "stride_held": "animation.tg3d.dbss.shoulder",
+        "dbss_draw": "animation.tg3d.dbss.draw",
+        "dbss_receive": "animation.tg3d.dbss.receive",
+        "dbss_pledge": "animation.tg3d.dbss.pledge",
+        "dbss_offer": "animation.tg3d.dbss.offer",
+        "dbss_offer_self": "animation.tg3d.dbss.offer_self",
+        "dbss_gold_left": "animation.tg3d.dbss.gold_left",
+        "dbss_gold_right": "animation.tg3d.dbss.gold_right",
+        "dbss_red_left": "animation.tg3d.dbss.red_left",
+        "dbss_red_right": "animation.tg3d.dbss.red_right",
+        "dbss_inspect": "animation.tg3d.dbss.inspect",
+        "dbss_salute": "animation.tg3d.dbss.salute",
+        "dbss_ascend": "animation.tg3d.dbss.ascend",
+        "dbss_collector": "animation.tg3d.dbss.collector",
+        "dbss_shoot": "animation.tg3d.dbss.shoot",
+        "dbss_pendant": "animation.tg3d.dbss.pendant",
+        "dbss_reliquary": "animation.tg3d.dbss.reliquary",
+        "dbss_gaze": "animation.tg3d.dbss.gaze"
       },
       "scripts": {
         "animate": [
           {
-            "tg3d_muzzle_direct": "variable.tg3d_fire_pulse && math.mod(variable.tg3d_shot, 2) == 0"
+            "tg3d_muzzle_direct": "variable.tg3d_fire_pulse && math.mod(variable.tg3d_shot, 2) == 0 && (!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported))"
           },
           {
-            "tg3d_muzzle_second": "variable.tg3d_fire_pulse && math.mod(variable.tg3d_shot, 2) == 1"
+            "tg3d_muzzle_second": "variable.tg3d_fire_pulse && math.mod(variable.tg3d_shot, 2) == 1 && (!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported))"
           },
           {
             "hold_first": "context.is_first_person"
@@ -54,16 +74,61 @@
             "view_recoil": "context.is_first_person && !variable.tg3d_reloading"
           },
           {
-            "view_reload": "context.is_first_person && variable.tg3d_reloading"
+            "aim_third": "!context.is_first_person && variable.tg3d_aim"
           },
           {
-            "aim_third": "!context.is_first_person && variable.tg3d_aim"
-          }
+            "stride_held": "c.is_first_person && !v.tg3d_valid && !v.tg3d_sneaking && !v.tg3d_using ? v.tg3d_pose_run : 0"
+          },
+          {
+            "dbss_draw": "c.is_first_person && v.dbss_drawing"
+          },
+          {
+            "dbss_receive": "c.is_first_person && v.dbss_prey"
+          },
+          {
+            "dbss_pledge": "c.is_first_person && v.dbss_self"
+          },
+          {
+            "dbss_offer": "c.is_first_person && v.dbss_prey"
+          },
+          {
+            "dbss_offer_self": "c.is_first_person && v.dbss_self"
+          },
+          {
+            "dbss_gold_left": "c.is_first_person && v.dbss_prey"
+          },
+          {
+            "dbss_gold_right": "c.is_first_person && v.dbss_right_gold"
+          },
+          {
+            "dbss_red_left": "c.is_first_person && v.dbss_self"
+          },
+          {
+            "dbss_red_right": "c.is_first_person && v.dbss_right_red"
+          },
+          {
+            "dbss_inspect": "c.is_first_person && v.dbss_inspecting"
+          },
+          {
+            "dbss_salute": "v.dbss_inspecting && !v.dbss_debt"
+          },
+          {
+            "dbss_ascend": "v.dbss_full_inspect"
+          },
+          {
+            "dbss_collector": "v.dbss_debt"
+          },
+          {
+            "dbss_shoot": "c.is_first_person && v.tg3d_valid && v.tg3d_owner_kind == 1 ? (1 - 0.65 * v.tg3d_aim) : 0"
+          },
+          "dbss_pendant",
+          "dbss_reliquary",
+          "dbss_gaze"
         ],
         "pre_animation": [
-          "variable.tg3d_view_aim_y = 2.41;",
+          "variable.tg3d_view_aim_y = 1.5;",
           "variable.tg3d_view_aim_x = 5.0;",
-          "variable.tg3d_view_aim_z = 0.608;",
+          "variable.tg3d_view_aim_z = -1.2;",
           "variable.tg3d_sneaking = ((c.owning_entity -> q.is_sneaking) || ((c.owning_entity -> q.has_property('test_gun:ads_active')) ? (c.owning_entity -> q.property('test_gun:ads_active')) : 0));",
           "variable.tg3d_sprinting = (context.owning_entity -> query.is_sprinting);",
           "variable.tg3d_using = (context.owning_entity -> query.is_using_item);",
@@ -72,26 +137,52 @@
           "variable.tg3d_started = variable.tg3d_packet != (variable.tg3d_last_packet ?? -1) ? variable.tg3d_owner_age : (variable.tg3d_started ?? 0);",
           "variable.tg3d_last_packet = variable.tg3d_packet;",
           "variable.tg3d_elapsed = math.max(0, variable.tg3d_owner_age - variable.tg3d_started);",
-          "variable.tg3d_duration = math.mod(math.floor(variable.tg3d_packet / 512), 256) * 0.05;",
+          "variable.tg3d_duration = math.mod(math.floor(v.tg3d_packet / 512), 256) * (math.mod(math.floor(v.tg3d_packet / 64), 8) == 5 ? 0.1 : 0.05);",
           "variable.tg3d_shot = math.floor(variable.tg3d_packet / 131072);",
           "variable.tg3d_owner_gun = math.mod(variable.tg3d_packet, 64);",
           "variable.tg3d_owner_kind = variable.tg3d_elapsed < variable.tg3d_duration ? math.mod(math.floor(variable.tg3d_packet / 64), 8) : 0;",
           "variable.tg3d_progress = math.clamp(variable.tg3d_elapsed / math.max(0.05, variable.tg3d_duration), 0, 1);",
           "variable.tg3d_valid = context.item_slot == 'main_hand' && variable.tg3d_owner_gun == 24 && variable.tg3d_owner_kind > 0;",
           "variable.tg3d_reloading = variable.tg3d_valid && variable.tg3d_owner_kind == 2;",
+          "v.dbss_first = c.is_first_person;",
+          "v.dbss_inspecting = v.tg3d_valid && v.tg3d_owner_kind == 5;",
+          "v.dbss_demon = (c.owning_entity -> q.has_property('test_gun:dbss_demon')) ? (c.owning_entity -> q.property('test_gun:dbss_demon')) : 0;",
+          "v.dbss_rite = (c.owning_entity -> q.has_property('test_gun:dbss_rite')) ? (c.owning_entity -> q.property('test_gun:dbss_rite')) : 0;",
+          "v.dbss_drawing = v.tg3d_valid && v.tg3d_owner_kind == 7;",
+          "v.dbss_busy = v.tg3d_reloading || v.dbss_inspecting || v.dbss_drawing || (v.tg3d_valid && v.tg3d_owner_kind == 6);",
+          "v.dbss_debt = v.dbss_inspecting && v.dbss_rite == 2;",
+          "v.dbss_full_inspect = v.dbss_inspecting && !v.dbss_debt && v.tg3d_duration > 7.5;",
+          "v.dbss_prey = v.tg3d_reloading && (v.dbss_rite == 1 || v.dbss_rite == 3);",
+          "v.dbss_self = v.tg3d_reloading && !v.dbss_prey;",
+          "v.dbss_empty = (c.owning_entity -> q.has_property('test_gun:scroll_empty')) ? (c.owning_entity -> q.property('test_gun:scroll_empty')) : 0;",
+          "v.dbss_right_red = v.dbss_empty && (v.dbss_self || (v.tg3d_reloading && v.dbss_rite == 3));",
+          "v.dbss_right_gold = v.dbss_empty && v.dbss_prey && v.dbss_rite == 1;",
+          "v.dbss_level = (c.owning_entity -> q.has_property('test_gun:blood_pact')) ? (c.owning_entity -> q.property('test_gun:blood_pact')) : 0;",
+          "v.dbss_awake = v.dbss_level >= 12 && !v.dbss_debt && ((c.owning_entity -> q.has_property('test_gun:dbss_awakened')) ? (c.owning_entity -> q.property('test_gun:dbss_awakened')) : 0);",
+          "v.dbss_residue = v.dbss_awake ? 1 : v.dbss_debt ? 0 : math.max(0,(v.dbss_residue ?? 0) - q.delta_time * 3);",
+          "v.dbss_iris = v.dbss_full_inspect ? math.clamp((v.tg3d_progress - .154)*24,0,1) * math.clamp(math.min((v.tg3d_progress - .184)*7,(1-v.tg3d_progress)*9) + 1,1,1.8) : v.dbss_residue;",
+          "v.dbss_blink = v.dbss_full_inspect ? math.clamp(math.abs(v.tg3d_progress - .552)*31,0,1) : math.clamp(math.abs(math.mod(v.tg3d_owner_age,4.8) - 4.61)*12,.04,1);",
+          "v.dbss_fade = v.tg3d_reloading ? math.clamp(math.sin(v.tg3d_progress * 180) * 2.5, 0, 1) : 0;",
           "v.tg3d_ads_now = (c.owning_entity -> q.life_time);",
           "v.tg3d_ads_step = math.clamp(v.tg3d_ads_now - (v.tg3d_ads_last_time ?? v.tg3d_ads_now), 0, 0.2) * 5;",
           "v.tg3d_ads_last_time = v.tg3d_ads_now;",
-          "v.tg3d_ads_linear = math.clamp((v.tg3d_ads_linear ?? 0) + ((!v.tg3d_reloading && v.tg3d_sneaking) ? v.tg3d_ads_step : -v.tg3d_ads_step), 0, 1);",
+          "v.tg3d_ads_linear = math.clamp((v.tg3d_ads_linear ?? 0) + ((!v.dbss_busy && v.tg3d_sneaking) ? v.tg3d_ads_step : -v.tg3d_ads_step), 0, 1);",
           "variable.tg3d_aim = v.tg3d_ads_linear * v.tg3d_ads_linear * (3 - 2 * v.tg3d_ads_linear);",
           "variable.tg3d_kick = variable.tg3d_valid && variable.tg3d_owner_kind == 1 ? math.clamp(math.min(variable.tg3d_progress / 0.2, (1 - variable.tg3d_progress) / 0.8), 0, 1) : 0;",
           "variable.tg3d_reload_shape = variable.tg3d_reloading ? math.sin(variable.tg3d_progress * 180) : 0;",
-          "variable.tg3d_pose_run = variable.tg3d_pose_run + ((!variable.tg3d_reloading && !variable.tg3d_sneaking && variable.tg3d_sprinting && !variable.tg3d_using ? 1 : 0) - variable.tg3d_pose_run) * math.clamp(query.delta_time * 12, 0, 1);",
+          "variable.tg3d_pose_run = v.dbss_busy ? 0 : v.tg3d_pose_run + ((!v.tg3d_sneaking && v.tg3d_sprinting && !v.tg3d_using ? 1 : 0) - v.tg3d_pose_run) * math.clamp(q.delta_time * 12, 0, 1);",
           "variable.tg3d_pose_idle = !variable.tg3d_reloading && !variable.tg3d_sneaking ? 1 - variable.tg3d_pose_run : 0;",
           "variable.tg3d_fire_pulse = variable.tg3d_valid && variable.tg3d_owner_kind == 1 && variable.tg3d_shot != variable.tg3d_seen_shot;",
           "variable.tg3d_recoil_impulse = variable.tg3d_reloading ? 0 : (variable.tg3d_fire_pulse ? math.min(variable.tg3d_recoil_impulse + 1, 1.35) : variable.tg3d_recoil_impulse * math.pow(0.5, query.delta_time * 17));",
-          "variable.tg3d_recoil_motion = math.lerp(variable.tg3d_recoil_motion, variable.tg3d_recoil_impulse, 1 - math.pow(0.5, query.delta_time * 34));",
-          "variable.tg3d_seen_shot = variable.tg3d_valid && variable.tg3d_owner_kind == 1 ? variable.tg3d_shot : variable.tg3d_seen_shot;"
+          "variable.tg3d_recoil_motion = math.lerp(variable.tg3d_recoil_motion, variable.tg3d_recoil_impulse, 1 - math.pow(0.5, query.delta_time * 38));",
+          "variable.tg3d_seen_shot = variable.tg3d_valid && variable.tg3d_owner_kind == 1 ? variable.tg3d_shot : variable.tg3d_seen_shot;",
+          "v.dbss_beat = math.pow(.5 + .5 * math.sin(v.tg3d_owner_age * 285), 4) * v.dbss_level / 12;",
+          "v.dbss_ritual = v.dbss_inspecting ? math.sin(v.tg3d_progress * 180) : v.tg3d_reload_shape;",
+          "v.dbss_turn = v.dbss_full_inspect ? 180 * math.clamp((v.tg3d_progress - .58) * 28,0,1) : v.dbss_demon ? 180 + 6 * math.sin(v.tg3d_owner_age * 210) : v.dbss_debt ? 180 * math.clamp(math.min((v.tg3d_progress - .19) / .14, (.83 - v.tg3d_progress) / .13), 0, 1) : 180 * (v.dbss_residue ?? 0) + (v.dbss_self ? 180 : 360) * v.tg3d_reload_shape;",
+          "v.dbss_ritual = v.dbss_ritual * (v.dbss_full_inspect ? 1.35 + .55 * math.sin(v.tg3d_progress * 900) : 1);",
+          "v.dbss_lift = .12 * v.dbss_demon + .36 * v.tg3d_kick + .28 * v.dbss_ritual + .11 * v.dbss_beat;",
+          "v.dbss_star = math.min(1.4, .001 + .43 * v.dbss_level / 12 + .57 * v.dbss_beat + 1.24 * v.tg3d_kick + v.dbss_ritual);",
+          "v.dbss_open = 1.45 * v.tg3d_kick + v.dbss_ritual + .4 * v.dbss_beat;"
         ],
         "initialize": [
           "variable.tg3d_last_packet = -1;",
@@ -109,10 +200,15 @@
         ]
       },
       "render_controllers": [
-        "controller.render.tg3d.original"
+        {
+          "controller.render.tg3d.dbss": "!v.tg3d_reloading && !(v.tg3d_valid && v.tg3d_owner_kind == 6 && !c.is_first_person) && (!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported))"
+        },
+        {
+          "controller.render.tg3d.dbss_shadow": "c.is_first_person && v.tg3d_reloading && (!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported))"
+        }
       ],
       "particle_effects": {
-        "muzzle_flash": "test_gun:muzzle_flash_heavy"
+        "muzzle_flash": "test_gun:dbss_corona"
       }
     }
   }

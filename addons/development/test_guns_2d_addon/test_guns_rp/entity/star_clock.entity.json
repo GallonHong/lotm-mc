@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "test_gun:star_clock",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/star_clock"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.star_clock"
+      },
+      "animations": {
+        "orbits": "animation.tg3d.star_clock"
+      },
+      "scripts": {
+        "animate": [
+          "orbits"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.tg3d.star_clock"
+      ]
+    }
+  }
+}

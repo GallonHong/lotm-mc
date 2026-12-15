@@ -20,6 +20,7 @@
 				"crosshair": "geometry.makercamp_dr.crosshair"
 			},
 			"animations": {
+				"companion_motion": "animation.apoc_life.companion_motion",
 				"ac.shoot": "controller.animation.makercamp_dr.tnt_launcher_drone.shoot",
 				"ac.fly": "controller.animation.makercamp_dr.drone.fly",
 
@@ -32,6 +33,7 @@
 				"crosshair": "animation.makercamp_dr.crosshair"
 			},
 			"scripts": {
+				"initialize": ["v.apoc_phase = math.random(0,360); v.apoc_bank = 0; v.apoc_last_flight = -1;"],
 				"pre_animation": [
 					"v.active_state = q.property('makercamp_dr:state') == 'active';",
 					"v.is_controlled_by_player = q.property('makercamp_dr:controlled_by_player');",
@@ -48,7 +50,9 @@
 					"v.delta_y = v.delta_y - (math.floor((v.delta_y + 180) / 360) * 360);",
 					"v.current_rot_y = (v.current_rot_y ?? v.controlled_rot_y) + (v.delta_y * v.controlled_laser_delay);"
 				],
-				"animate": ["crosshair", "ac.shoot", "ac.fly"]
+				"animate": [
+					{"companion_motion": "!v.is_controlled_by_player && q.distance_from_camera < 28"},
+					"crosshair", "ac.shoot", "ac.fly"]
 			},
 			"spawn_egg": {
 				"texture": "makercamp_dr:tnt_launcher_drone"

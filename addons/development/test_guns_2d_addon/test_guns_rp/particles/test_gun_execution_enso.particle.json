@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:execution_enso",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/execution_enso"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.015
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.67
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          ".64 + 1.61 * (1 - (1 - (v.particle_age / v.particle_lifetime)) * (1 - (v.particle_age / v.particle_lifetime)))",
+          ".64 + 1.61 * (1 - (1 - (v.particle_age / v.particle_lifetime)) * (1 - (v.particle_age / v.particle_lifetime)))"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 128,
+          "texture_height": 128,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            128,
+            128
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          "math.min(1,2 * (1 - (v.particle_age / v.particle_lifetime)))"
+        ]
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_initial_spin": {
+        "rotation": 0,
+        "rotation_rate": 110
+      }
+    }
+  }
+}

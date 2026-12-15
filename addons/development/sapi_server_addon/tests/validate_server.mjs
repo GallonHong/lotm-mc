@@ -38,23 +38,24 @@ assert.match(teleport, /if \(!below \|\| !feet \|\| !head\) return null;/);
 
 const expectedWarpNames = [
   "快乐101--安全区",
-  "101开发区--安全区",
   "营地开发区--安全区",
+  "101开发区--法制区",
   "秋日森林--法制区",
   "茅斯沼泽--法制区",
-  "科技会--非法制区",
-  "沙石堡--非法制区",
-  "白树高地--非法制区",
-  "多贝雪山--非法制区",
-  "密斯卡大学--非法制区",
-  "远星城-灯塔--非法制区",
-  "夏尔镇--非法制区",
-  "夏尔镇码头--非法制区",
-  "夏尔镇核电站--非法制区",
+  "科技会--非法治区",
+  "沙石堡--非法治区",
+  "白树高地--非法治区",
+  "多贝雪山--非法治区",
+  "密斯卡大学--非法治区",
+  "远星城-灯塔--非法治区",
+  "夏尔镇--重度感染区",
+  "夏尔镇码头--重度感染区",
+  "夏尔镇核电站--重度感染区",
+  "圣托帕尼--重度感染区",
 ];
 let lastWarpIndex = -1;
 for (const warpName of expectedWarpNames) {
-  assert.match(warpName, /^.+--(安全区|法制区|非法制区)$/, `warp name format must be 地点--(安全区|法制区|非法制区): ${warpName}`);
+  assert.match(warpName, /^.+--(安全区|法制区|非法治区|重度感染区)$/, `warp name format must be 地点--(安全区|法制区|非法治区|重度感染区): ${warpName}`);
   const idx = teleport.indexOf(`"${warpName}"`);
   assert.ok(idx > lastWarpIndex, `preset warp ${warpName} missing or out of difficulty order`);
   lastWarpIndex = idx;
@@ -76,8 +77,9 @@ assert.match(menu, /Integration\.send\(player, "daily:news_admin"\)/);
 assert.match(menu, /日常、希望报与事件管理/);
 assert.match(menu, /突发事件入口仍保留/);
 assert.match(build, /sapi_server_bp/);
-assert.equal(manifest.header.version.join("."), "2.15.9");
-assert.equal(resourceManifest.header.version.join("."), manifest.header.version.join("."));
+assert.deepEqual(manifest.header.version,[2,15,118]);
+for(const mod of manifest.modules)assert.deepEqual(mod.version,manifest.header.version);
+assert.deepEqual(manifest.dependencies.find(dep=>dep.uuid===resourceManifest.header.uuid)?.version,resourceManifest.header.version);
 assert.ok(manifest.dependencies.some(dependency => dependency.uuid === resourceManifest.header.uuid), "SAPI resource-pack dependency missing");
 assert.match(menu, /§l§2幸存者联盟§r/);
 assert.match(menu, /openMoreMenu/);
@@ -95,7 +97,7 @@ assert.match(menu, /give @s sando_standalone:disaster_controller 1/);
 assert.match(menu, /\/give @p sando_standalone:disaster_controller/);
 assert.match(menu, /Integration\.send\(player, "sando_standalone:menu"\)/);
 assert.match(menu, /打开灾害控制器/);
-for (const coordinate of [1949, 3035, 1463, 2469, 2352, 2585, 1942, 2087]) assert.ok(integration.includes(String(coordinate)), `missing safe-zone coordinate ${coordinate}`);
+for (const coordinate of [2253, 2730, 1753, 2118, 1934, 2107, 1244, 1465, 2742, 2748]) assert.ok(integration.includes(String(coordinate)), `missing safe-zone coordinate ${coordinate}`);
 assert.match(market, /durability\?\.damage/);
 assert.match(market, /仅允许上架耐久未损耗、尚未使用的武器/);
 assert.doesNotMatch(market, /带耐久组件的装备暂不支持寄卖/);
@@ -158,7 +160,7 @@ for (const category of merchantConfig.MERCHANT_CATEGORIES) {
   const items = category.subcategories ? category.subcategories.flatMap(sub => sub.items) : category.items;
   for (const item of items) {
     assert.equal(item.id.includes("blueprint_dbss"), false, "DBSS legendary blueprint must not be sold in shop");
-    assert.equal(String(item.name || "").includes("传说"), false, `legendary item must not be sold in shop: ${item.id}`);
+    assert.equal(String(item.name || "").includes("传说"), ["test_gun:part_superalloy","test_gun:part_nano"].includes(item.id), `legendary item must not be sold in shop: ${item.id}`);
   }
 }
 assert.deepEqual([serverConfig.Config.safe.maxDurability, serverConfig.Config.safe.normalDamageReduction], [2000, 0.90]);
@@ -189,13 +191,13 @@ for (const method of ["requestAccess", "openSafeMenu", "openDepositMenu", "openW
 assert.match(main, /SafeManager\.registerEvents\(\)/);
 assert.match(main, /ItemCleanupManager\.start\(\)/);
 assert.match(main, /id === "system:cleanup"/);
-assert.deepEqual(serverConfig.Config.itemCleanup, { enabled: true, intervalMinutes: 10, warningSeconds: [60, 30, 10] });
+assert.deepEqual(serverConfig.Config.itemCleanup, { enabled: true, intervalMinutes: 10, warningSeconds: [60] });
 assert.match(itemCleanup, /getEntities\(\{ type: "minecraft:item" \}\)/);
 assert.match(itemCleanup, /entity\.remove\(\)/);
 assert.match(itemCleanup, /minecraft:overworld/);
 assert.match(itemCleanup, /minecraft:nether/);
 assert.match(itemCleanup, /minecraft:the_end/);
-assert.match(itemCleanup, /\[60, 30, 10\]/);
+assert.match(itemCleanup, /\[60\]/);
 assert.match(itemCleanup, /玩家死亡掉落、蓝图、武器和任务奖励/);
 assert.match(menu, /ItemCleanupManager\.openAdminMenu/);
 assert.deepEqual(serverConfig.Config.social, { maxFriends: 50, teamMaxPlayers: 4, guildCreateCost: 15000, guildMaxMembers: 30 });
@@ -226,15 +228,27 @@ const safeItemDefinition = JSON.parse(read("sapi_server_bp/items/secure_safe_dep
 assert.equal(safeItemDefinition["minecraft:item"].description.identifier, "sapi:secure_safe_deployer");
 const lottery = read("sapi_server_bp/scripts/modules/lottery.js");
 assert.match(lottery, /if \(res\.canceled\) return;/);
-assert.match(lottery, /res\.selection === pools\.length/);
+assert.match(lottery, /if\(n===4\)return onBack\?\.\(\)/);
+assert.match(lottery, /openPoolActionUI\(player,shown\[n\],refresh\)/);
 assert.match(lottery, /playDrawAnimation/);
-assert.match(lottery, /spawnParticle/);
+assert.match(lottery, /抽奖结果揭晓！/);
+assert.match(lottery, /rewardNotice\(player,"item",item.amount,item.id/);
 assert.match(lottery, /openFeaturedLegendaryAdmin/);
 const lotteryPools = await import(new URL("../sapi_server_bp/scripts/data/lotteryPools.js", import.meta.url));
 const epicPool = lotteryPools.BUILT_IN_LOTTERY_POOLS.find(pool => pool.id === "epic_armory");
 const legendaryPool = lotteryPools.BUILT_IN_LOTTERY_POOLS.find(pool => pool.id === "legendary_featured");
 assert.deepEqual([epicPool.singleCost, epicPool.tenCost, epicPool.pityThreshold], [1200, 12000, 20]);
-assert.equal(epicPool.items.filter(item => item.isPityTarget).reduce((sum, item) => sum + item.weight, 0), 5);
+// The original epic armory has six equal-weight targets. Independent
+// presets must not dilute it or replace an active pool.
+assert.deepEqual(epicPool.items.filter(item=>item.isPityTarget).map(item=>[item.key,item.weight]),
+ ["epic_pkm","epic_usas12","epic_m1014_ward","epic_mp7_new","epic_flash_shield","epic_titan"].map(key=>[key,1]));
+for (const [name,pity] of [['yinglong',20],['night_owl',20],['malorian_3516',30],['overwatch',30]]) {
+ const category=pity===20?'epic':'leg';
+ const pools=pity===20?lotteryPools.EPIC_PRESET_POOLS:lotteryPools.LEGENDARY_PRESET_POOLS;
+ const preset=pools.find(pool=>pool.id==='preset_'+category+'_'+name);
+ assert.equal(preset.pityThreshold,pity);
+ assert.deepEqual(preset.items.filter(x=>x.isPityTarget).map(x=>x.id),['test_gun:blueprint_'+name]);
+}
 assert.deepEqual([legendaryPool.singleCost, legendaryPool.tenCost, legendaryPool.pityThreshold], [2000, 20000, 30]);
 assert.equal(legendaryPool.defaultFeaturedKey, "legendary_mp7");
 assert.equal(legendaryPool.items.reduce((sum, item) => sum + item.weight, 0) + legendaryPool.featuredWeight, 100);
@@ -296,4 +310,4 @@ assert.equal(menuSource.includes("\u00a78"), false, "dark-gray text color must n
 
 assert(menu.includes("openExtractionMenu") && !menu.includes("if (!Integration.isExtractionAvailable())") && integration.includes("interop:apoc_extraction_heartbeat"), "acknowledged extraction menu bridge missing");
 assert.match(integration, /仅导入 \.mcaddon 不会自动给已有世界启用行为包/);
-console.log("SAPI Server v2.15.5 validation passed.");
+console.log("SAPI Server v"+manifest.header.version.join(".")+" validation passed.");

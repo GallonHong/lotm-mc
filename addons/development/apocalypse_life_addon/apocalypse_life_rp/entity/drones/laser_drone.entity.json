@@ -17,6 +17,7 @@
 				"controlled": "geometry.makercamp_dr.laser_drone_controlled"
 			},
 			"animations": {
+				"companion_motion": "animation.apoc_life.companion_motion",
 				"ac.fly": "controller.animation.makercamp_dr.drone.fly",
 				"ac.shoot": "controller.animation.makercamp_dr.laser_drone.shoot",
 				"ac.aim": "controller.animation.makercamp_dr.laser_drone.aim",
@@ -38,6 +39,7 @@
 				"sound.beam.start.controlled": "animation.makercamp_dr.laser_drone.sound.beam.start.controlled"
 			},
 			"scripts": {
+				"initialize": ["v.apoc_phase = math.random(0,360); v.apoc_bank = 0; v.apoc_last_flight = -1;"],
 				"should_update_bones_and_effects_offscreen": true,
 				"pre_animation": [
 					"v.active_state = q.property('makercamp_dr:state') == 'active';",
@@ -57,6 +59,7 @@
 					"v.current_rot_y = (v.current_rot_y ?? v.controlled_rot_y) + (v.delta_y * v.controlled_laser_delay);"
 				],
 				"animate": [
+					{"companion_motion": "!v.is_controlled_by_player && q.distance_from_camera < 28"},
 					{
 						"ac.fly": "!v.is_controlled_by_player"
 					},

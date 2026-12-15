@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "apoc_life:field_wisp",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/field/wind_wisp"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": "variable.br_count"
+      },
+      "minecraft:particle_appearance_lighting": {},
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "variable.br_t"
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "variable.br_dx * (variable.particle_random_1 * variable.br_len + variable.br_loop * variable.br_loopr * math.sin((360 * math.clamp((variable.particle_random_1 - 0.46) / 0.2, 0, 1))) + variable.br_drift * variable.particle_age) - variable.br_dz * (variable.br_amp * math.sin(360 * variable.br_freq * variable.particle_random_1 + variable.br_phase))",
+          "(variable.br_rise * variable.particle_random_1 + variable.br_amp * 0.45 * math.sin(252 * variable.br_freq * variable.particle_random_1 + variable.br_phase * 1.3) + variable.br_loop * variable.br_loopr * (1 - math.cos((360 * math.clamp((variable.particle_random_1 - 0.46) / 0.2, 0, 1)))))",
+          "variable.br_dz * (variable.particle_random_1 * variable.br_len + variable.br_loop * variable.br_loopr * math.sin((360 * math.clamp((variable.particle_random_1 - 0.46) / 0.2, 0, 1))) + variable.br_drift * variable.particle_age) + variable.br_dx * (variable.br_amp * math.sin(360 * variable.br_freq * variable.particle_random_1 + variable.br_phase))"
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "variable.br_size * (math.clamp(((((variable.particle_age / variable.particle_lifetime) * (1 + variable.br_trail)) - variable.particle_random_1) / variable.br_trail) * 6, 0, 1) * math.pow(1 - math.clamp(((((variable.particle_age / variable.particle_lifetime) * (1 + variable.br_trail)) - variable.particle_random_1) / variable.br_trail), 0, 1), 1.3)) * math.sqrt(math.max(0,math.sin(180 * variable.particle_random_1)))",
+          "variable.br_size * (math.clamp(((((variable.particle_age / variable.particle_lifetime) * (1 + variable.br_trail)) - variable.particle_random_1) / variable.br_trail) * 6, 0, 1) * math.pow(1 - math.clamp(((((variable.particle_age / variable.particle_lifetime) * (1 + variable.br_trail)) - variable.particle_random_1) / variable.br_trail), 0, 1), 1.3)) * math.sqrt(math.max(0,math.sin(180 * variable.particle_random_1)))"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 8,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          "0.82*(variable.br_alpha)"
+        ]
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      }
+    }
+  }
+}

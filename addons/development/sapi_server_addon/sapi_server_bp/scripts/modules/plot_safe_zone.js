@@ -1,3 +1,4 @@
+import { onlinePlayers } from "../runtime/online.js";
 import { world, system } from "@minecraft/server";
 
 // Block columns of the 16x16 claim, expanded by 30 on each horizontal side.
@@ -36,33 +37,49 @@ export class PlotSafeZone {
  }
 
  static playerCache = new Map();
+ static revision = 0;
+
+ static invalidate() {
+  // Called synchronously by every plot write, including guild claim boundaries.
+  this.revision++;
+ }
 
  static publish(player) {
   const dim = String(player.dimension.id);
-  const cx = Math.floor(player.location.x / 16);
-  const cz = Math.floor(player.location.z / 16);
+  const location = player.location;
+  const x = Math.floor(location.x), z = Math.floor(location.z);
+  // A 30-block margin can start/end inside a chunk. Cache the exact window
+  // of possible claim keys instead of the player's chunk.
+  const left = Math.ceil((x - 45) / 16), right = Math.floor((x + 30) / 16);
+  const top = Math.ceil((z - 45) / 16), bottom = Math.floor((z + 30) / 16);
   const cached = this.playerCache.get(player.id);
   let bounds;
-  if (cached && cached.dim === dim && cached.cx === cx && cached.cz === cz) {
+  if (cached && cached.revision === this.revision && cached.dim === dim &&
+      cached.left === left && cached.right === right && cached.top === top && cached.bottom === bottom) {
    bounds = cached.bounds;
-   if (!bounds && !cached.hasTag) return;
+   if (!bounds) return;
   } else {
-   bounds = this.find(dim, player.location);
+   bounds = this.find(dim, location);
   }
-  // Tags are visible across behavior packs; dynamic properties are pack-scoped.
-  for (const tag of player.getTags()) if (tag.startsWith(PLOT_SAFE_TAG_PREFIX)) player.removeTag(tag);
-  if (bounds) player.addTag(PLOT_SAFE_TAG_PREFIX + JSON.stringify({ ...bounds, expires: Date.now() + 5000 }));
-  this.playerCache.set(player.id, { dim, cx, cz, bounds, hasTag: !!bounds });
+  // The expiring tag is visible to other packs. Only enumerate existing tags
+  // on boot/respawn; subsequent refreshes know the exact tag to retire.
+  if (!cached) {
+   for (const tag of player.getTags()) if (tag.startsWith(PLOT_SAFE_TAG_PREFIX)) player.removeTag(tag);
+  } else if (cached.tag) player.removeTag(cached.tag);
+  const tag = bounds ? PLOT_SAFE_TAG_PREFIX + JSON.stringify({ ...bounds, expires: Date.now() + 5000 }) : null;
+  if (tag) player.addTag(tag);
+  this.playerCache.set(player.id, { dim, left, right, top, bottom, bounds, tag, revision: this.revision });
  }
 
  static start() {
   try {
+   world.afterEvents?.playerSpawn?.subscribe(({ player }) => this.playerCache.delete(player.id));
    world.afterEvents?.playerLeave?.subscribe(ev => {
     if (ev?.playerId) this.playerCache.delete(ev.playerId);
    });
   } catch {}
   system.runInterval(() => {
-   for (const player of world.getAllPlayers()) {
+   for (const player of onlinePlayers()) {
     try { this.publish(player); } catch { /* Player may disconnect mid-tick. */ }
    }
   }, 40);

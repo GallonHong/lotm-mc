@@ -1,0 +1,58 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "test_gun:gunship",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "gunship",
+          "vehicle"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 6,
+        "height": 2.5
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:transient": {},
+      "minecraft:timer": {
+        "looping": false,
+        "time": 32,
+        "time_down_event": {
+          "event": "test_gun:expire",
+          "target": "self"
+        }
+      },
+      "minecraft:health": {
+        "value": 420,
+        "max": 420
+      }
+    },
+    "component_groups": {
+      "gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "test_gun:expire": {
+        "add": {
+          "component_groups": [
+            "gone"
+          ]
+        }
+      }
+    }
+  }
+}

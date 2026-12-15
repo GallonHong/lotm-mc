@@ -2,7 +2,7 @@
 // addons must never acquire melee input/animation behaviour accidentally.
 export const ADDON_MELEE = Object.freeze([
  'test_gun:salvage_cleaver', 'test_gun:breach_hammer', 'test_gun:pulse_spear',
- 'test_gun:combat_knife', 'test_gun:tactical_shovel', 'test_gun:tactical_axe',
+ 'test_gun:chainsaw', 'test_gun:combat_knife', 'test_gun:tactical_shovel', 'test_gun:tactical_axe',
  'test_gun:kukri_machete', 'test_gun:katana'
 ]);
 export const SHIELDS = Object.freeze(['minecraft:shield','test_gun:riot_shield','test_gun:flash_shield']);

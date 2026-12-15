@@ -712,7 +712,7 @@
       }
     },
     "controller.render.tg3d.trio.ak47_commander": {
-      "geometry": "Geometry.first_person",
+      "geometry": "Array.star_models[(v.star_finish ?? 0) > 0 ? 1 : 0]",
       "materials": [
         {
           "*": "Material.default"
@@ -734,7 +734,7 @@
         }
       ],
       "textures": [
-        "Texture.default"
+        "Array.star_finishes[v.star_finish ?? 0]"
       ],
       "part_visibility": [
         {
@@ -756,9 +756,46 @@
           "constellation_grip_hand*": "!v.star_fallback_skin"
         },
         {
-          "constellation_support_hand*": "!v.star_fallback_skin && (c.owning_entity -> q.get_equipped_item_name('off_hand')) == ''"
+          "constellation_support_hand*": "!v.star_fallback_skin && ((c.owning_entity -> v.tg3d_two_hand_fp) || (c.owning_entity -> q.get_equipped_item_name('off_hand')) == '')"
+        },
+        {
+          "flash": false
+        },
+        {
+          "flash_mesh0": false
         }
-      ]
+      ],
+      "arrays": {
+        "geometries": {
+          "Array.star_models": [
+            "Geometry.first_person",
+            "Geometry.star_sweep"
+          ]
+        },
+        "textures": {
+          "Array.star_finishes": [
+            "Texture.default",
+            "Texture.star_phase_1",
+            "Texture.star_phase_2",
+            "Texture.star_phase_3",
+            "Texture.star_phase_4",
+            "Texture.star_phase_5",
+            "Texture.star_phase_6",
+            "Texture.star_phase_7",
+            "Texture.star_phase_8",
+            "Texture.star_phase_9",
+            "Texture.star_phase_10",
+            "Texture.star_phase_11",
+            "Texture.star_phase_12",
+            "Texture.star_phase_13",
+            "Texture.star_phase_14",
+            "Texture.star_phase_15",
+            "Texture.star_phase_16",
+            "Texture.star_phase_17",
+            "Texture.star_phase_18"
+          ]
+        }
+      }
     },
     "controller.render.tg3d.kc17.web_burst": {
       "geometry": "Geometry.web_burst",

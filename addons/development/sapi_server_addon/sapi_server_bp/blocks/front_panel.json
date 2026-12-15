@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sapi:front_panel",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.sapi.front_panel",
+      "minecraft:material_instances": {
+        "rim": {
+          "texture": "front_rim",
+          "render_method": "opaque"
+        },
+        "steel": {
+          "texture": "front_steel",
+          "render_method": "opaque"
+        },
+        "wood": {
+          "texture": "front_wood",
+          "render_method": "opaque"
+        },
+        "*": {
+          "texture": "front_wood",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_dampening": 15,
+      "minecraft:loot": "loot_tables/empty.json"
+    }
+  }
+}

@@ -1,9 +1,10 @@
 import { isWeeklyArea } from "./weeklyIsolation.js";
+import { forActive } from "./actorIndex.js";
 import { infectedPose } from "./infectedPose.js";
 import { bossSkillTargets } from "./bossSkillTargets.js";
 import { isCombatExcluded } from "./downedTarget.js";
 import { isPvpPlayer, isPvpArea } from "./pvpIsolation.js";
-import { world, system, EntityDamageCause } from "@minecraft/server";
+import { system, EntityDamageCause } from "@minecraft/server";
 import { CONFIG, ZONE_DIFFICULTY } from "./config.js";
 import { ZoneRegistry } from "./zones.js";
 import { SpawnDirector } from "./spawnDirector.js";
@@ -17,6 +18,7 @@ function setState(entity, state) { states.set(entity.id, state); }
 function zoneType(entity) {
  try {
   if (entity.hasTag("apoc_zone_extraction")) return "extraction";
+  if (entity.hasTag("apoc_zone_severe")) return "severe";
   if (entity.hasTag("apoc_zone_outlaw")) return "outlaw";
  } catch {}
  return "law";
@@ -56,8 +58,15 @@ function tickShrieker(entity, now) {
  if (state.phase !== "scream") {
   try { entity.playAnimation("animation.apoc.infected_skill.shriek", { controller: "apoc_infected_skill", stopExpression: "query.all_animations_finished" }); } catch {}
   warn(entity, "mob.warden.roar");
-  try { target.sendMessage("§c尖啸者正在长声蓄力呼叫尸群——尽快集火打断！"); } catch {}
   return setState(entity, { phase: "scream", nextTick: now + 70 });
+ }
+
+ if (entity.dimension.id === CONFIG.extractionDimension) {
+  if (!entity.hasTag("apoc_city_shriek_used")) {
+   entity.addTag("apoc_city_shriek_used");
+   entity.addTag("apoc_city_reinforcement_requested");
+  }
+  return setState(entity, { phase: "cooldown", nextTick: now + 720 });
  }
 
  // 附近丧尸数量上限防护：若 16 格内已有 5 只以上感染者，不再继续暴兵
@@ -97,7 +106,6 @@ function tickCharger(entity, now) {
  if (state.phase !== "windup") {
   face(entity, target.location); warn(entity, "mob.ravager.roar");
   infectedPose(entity, "charge_ready");
-  try { target.sendMessage("§6冲锋者俯身蓄力——离开它的直线！"); } catch {}
   return setState(entity, { phase: "windup", targetId: target.id, nextTick: now + 24 });
  }
  const direction = vector(entity.location, target.location);
@@ -113,7 +121,6 @@ function tickHunter(entity, now) {
  if (state.phase !== "windup") {
   face(entity, target.location); warn(entity, "mob.cat.hiss");
   infectedPose(entity, "pounce_ready");
-  try { target.sendMessage("§e猎手正在蓄力扑击！"); } catch {}
   return setState(entity, { phase: "windup", targetId: target.id, nextTick: now + 18 });
  }
  const direction = vector(entity.location, target.location);
@@ -130,11 +137,12 @@ function tickHunter(entity, now) {
 function skillTarget(entity, radius) {
  const player = findTarget(entity, radius);
  if (player) return player;
- return entity.dimension.getEntities({location: entity.location, maxDistance: radius, type: "apoc:imperial_patrol"})
+ return entity.dimension.getEntities({location: entity.location, maxDistance: radius, type: "apoc:imperial_patrol", excludeTags: ["apoc_convoy"]})
   .find(target => !isCombatExcluded(target));
 }
 
 function tickTyrant(entity, now) {
+ if (entity.hasTag("daily_valley_infected")) return;
  const state = stateOf(entity);
  if (now < state.nextTick) return;
  const target = skillTarget(entity, 14);
@@ -158,7 +166,6 @@ function tickBroodmother(entity, now) {
  if (state.phase !== "summon") {
   infectedPose(entity, "summon_ready");
   warn(entity, "mob.enderdragon.growl");
-  try { target.sendMessage("§4召唤母体正在孕育尸潮——立即集火！"); } catch {}
   return setState(entity, { phase: "summon", nextTick: now + 50 });
  }
  infectedPose(entity, "summon");
@@ -206,47 +213,34 @@ function tryBuild(entity, now) {
  }
 }
 
-export class SpecialInfectedAI {
- static nextBuildCheck = 0;
- static nextCleanup = 600;
- static tick() {
-  const now = system.currentTick;
-  const players = world.getAllPlayers();
-  if (!players.length) return;
-  const handlers = {
+const handlers = {
    "apoc:infected_shrieker": tickShrieker,
    "apoc:infected_charger": tickCharger,
    "apoc:infected_hunter": tickHunter,
    "apoc:infected_tyrant": tickTyrant,
    "apoc:infected_broodmother": tickBroodmother
-  };
-  const seen = new Set();
-  const seenBuild = new Set();
-  const doBuild = now >= this.nextBuildCheck;
-  if (doBuild) this.nextBuildCheck = now + CONFIG.builderCheckInterval;
-  for (const player of players) {
-   let dim, loc;
-   try { dim = player.dimension; loc = player.location; } catch { continue; }
-   for (const [typeId, handler] of Object.entries(handlers)) {
-    for (const entity of dim.getEntities({ location: loc, maxDistance: 48, type: typeId })) {
-     if (seen.has(entity.id) || !valid(entity)) continue;
-     seen.add(entity.id);
-     if (isFlashDisabled(entity)) {
-      const phase = states.get(entity.id)?.phase;
-      if (["windup", "charge", "slam", "summon", "scream"].includes(phase)) infectedPose(entity, "release");
-      setState(entity, { phase: "stunned", nextTick: now + 12 });
-      continue;
-     }
-     handler(entity, now);
-    }
+};
+
+export class SpecialInfectedAI {
+ static nextBuildCheck = 0;
+ static nextCleanup = 600;
+ static tick() {
+  const now = system.currentTick;
+  forActive("special",null,entity=>{
+   if (isFlashDisabled(entity)) {
+    const phase = states.get(entity.id)?.phase;
+    if (["windup", "charge", "slam", "summon", "scream"].includes(phase)) infectedPose(entity, "release");
+    setState(entity, { phase: "stunned", nextTick: now + 12 });
+    return;
    }
-   if (doBuild && dim.id === CONFIG.overworld) {
-    for (const entity of dim.getEntities({ location: loc, maxDistance: 48, tags: ["apoc_hostile"] })) {
-     if (seenBuild.has(entity.id)) continue;
-     seenBuild.add(entity.id);
-     try { tryBuild(entity, now); } catch {}
-    }
-   }
+   handlers[entity.typeId](entity,now);
+  });
+  if (now >= this.nextBuildCheck) {
+   this.nextBuildCheck = now + CONFIG.builderCheckInterval;
+   forActive("infected",null,entity=>{
+    if(entity.dimension.id!==CONFIG.overworld||!entity.hasTag("apoc_hostile"))return;
+    try { tryBuild(entity, now); } catch {}
+   });
   }
   if (now >= this.nextCleanup) {
    this.nextCleanup = now + 600;

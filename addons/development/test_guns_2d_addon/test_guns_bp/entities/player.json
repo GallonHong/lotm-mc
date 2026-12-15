@@ -7,9 +7,13 @@
       "is_spawnable": false,
       "spawn_category": "creature",
       "properties": {
+        "test_gun:bz_mounted": { "type": "bool", "default": false, "client_sync": true },
         "test_gun:kc17_ammo": {
           "type": "int",
-          "range": [0, 45],
+          "range": [
+            0,
+            45
+          ],
           "default": 45,
           "client_sync": true
         },
@@ -20,13 +24,19 @@
         },
         "test_gun:creation_chips": {
           "type": "int",
-          "range": [0, 4],
+          "range": [
+            0,
+            4
+          ],
           "default": 0,
           "client_sync": true
         },
         "test_gun:ads_phase": {
           "type": "int",
-          "range": [0, 12],
+          "range": [
+            0,
+            12
+          ],
           "default": 0,
           "client_sync": true
         },
@@ -37,7 +47,10 @@
         },
         "test_gun:visual_action": {
           "type": "int",
-          "range": [0, 16777215],
+          "range": [
+            0,
+            16777215
+          ],
           "default": 0,
           "client_sync": true
         },
@@ -59,24 +72,7 @@
           "default": 0.0,
           "client_sync": true
         },
-        "octo:w0": {
-          "type": "float",
-          "range": [
-            0.0,
-            3.0
-          ],
-          "default": 0.0,
-          "client_sync": true
-        },
-        "octo:r0": {
-          "type": "int",
-          "range": [
-            0,
-            1
-          ],
-          "default": 0,
-          "client_sync": true
-        },
+        "octo:arm_modes": {"type": "int", "range": [0, 1048575], "default": 0, "client_sync": true},
         "octo:x0": {
           "type": "float",
           "range": [
@@ -102,24 +98,6 @@
             30000000.0
           ],
           "default": 0.0,
-          "client_sync": true
-        },
-        "octo:w1": {
-          "type": "float",
-          "range": [
-            0.0,
-            3.0
-          ],
-          "default": 0.0,
-          "client_sync": true
-        },
-        "octo:r1": {
-          "type": "int",
-          "range": [
-            0,
-            1
-          ],
-          "default": 0,
           "client_sync": true
         },
         "octo:x1": {
@@ -149,24 +127,6 @@
           "default": 0.0,
           "client_sync": true
         },
-        "octo:w2": {
-          "type": "float",
-          "range": [
-            0.0,
-            3.0
-          ],
-          "default": 0.0,
-          "client_sync": true
-        },
-        "octo:r2": {
-          "type": "int",
-          "range": [
-            0,
-            1
-          ],
-          "default": 0,
-          "client_sync": true
-        },
         "octo:x2": {
           "type": "float",
           "range": [
@@ -194,24 +154,6 @@
           "default": 0.0,
           "client_sync": true
         },
-        "octo:w3": {
-          "type": "float",
-          "range": [
-            0.0,
-            3.0
-          ],
-          "default": 0.0,
-          "client_sync": true
-        },
-        "octo:r3": {
-          "type": "int",
-          "range": [
-            0,
-            1
-          ],
-          "default": 0,
-          "client_sync": true
-        },
         "octo:x3": {
           "type": "float",
           "range": [
@@ -237,6 +179,55 @@
             30000000.0
           ],
           "default": 0.0,
+          "client_sync": true
+        },
+        "test_gun:cyber_light": {
+          "type": "int",
+          "range": [0, 6],
+          "default": 0,
+          "client_sync": true
+        },
+        "test_gun:guts_fill": {"type":"int","range":[1,6],"default":1,"client_sync":true},
+        "test_gun:dbss_awakened": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "test_gun:dbss_demon": {
+          "type": "int",
+          "range": [0, 2],
+          "default": 0,
+          "client_sync": true
+        },
+        "test_gun:dbss_rite": {
+          "type": "int",
+          "range": [0, 3],
+          "default": 0,
+          "client_sync": true
+        },
+        "test_gun:blood_pact": {
+          "type": "int",
+          "range": [0, 12],
+          "default": 0,
+          "client_sync": true
+        },
+        "test_gun:scroll_empty": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "test_gun:saint_active": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "test_gun:forge_stage": {
+          "type": "int",
+          "range": [
+            0,
+            5
+          ],
+          "default": 0,
           "client_sync": true
         }
       }
@@ -605,6 +596,17 @@
           "has_gravity": true,
           "push_towards_closest_space": true
         }
+      },
+      "test_gun:dbss_immune": {
+        "minecraft:knockback_resistance": { "value": 1 }
+      },
+      "test_gun:arena_resist": {
+        "minecraft:knockback_resistance": { "value": 0.9 }
+      },
+      "test_gun:baizhan_braced": {
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
       }
     },
     "events": {
@@ -662,6 +664,24 @@
         "remove": {
           "component_groups": [
             "octo:sem_gravidade"
+          ]
+        }
+      },
+      "test_gun:dbss_enter": { "add": { "component_groups": ["test_gun:dbss_immune"] } },
+      "test_gun:dbss_release": { "remove": { "component_groups": ["test_gun:dbss_immune"] } },
+      "test_gun:arena_enter": { "add": { "component_groups": ["test_gun:arena_resist"] } },
+      "test_gun:arena_leave": { "remove": { "component_groups": ["test_gun:arena_resist"] } },
+      "test_gun:baizhan_brace": {
+        "add": {
+          "component_groups": [
+            "test_gun:baizhan_braced"
+          ]
+        }
+      },
+      "test_gun:baizhan_unbrace": {
+        "remove": {
+          "component_groups": [
+            "test_gun:baizhan_braced"
           ]
         }
       }

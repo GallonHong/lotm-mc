@@ -1,0 +1,67 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "apoc:pvp_bot",
+      "enable_attachables": true,
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/imperial/faction_soldier",
+        "red": "textures/blocks/concrete_red",
+        "blue": "textures/blocks/concrete_blue"
+      },
+      "geometry": {
+        "default": "geometry.apoc.pvp_bot",
+        "bands": "geometry.apoc.pvp_bands"
+      },
+      "animations": {
+        "move": "animation.apoc.imperial_move",
+        "hold": "animation.apoc.imperial_hold",
+        "look": "animation.humanoid.look_at_target.default",
+        "action": "controller.animation.apoc.pvp_action",
+        "fire": "animation.apoc.pvp_fire",
+        "reload": "animation.apoc.pvp_reload",
+        "down": "animation.apoc.pvp_down",
+        "shield": "animation.apoc.pvp_shield",
+        "stance": "animation.apoc.pvp_stance"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.bot_down = q.property('apoc:bot_down');",
+          "v.bot_crouch = v.bot_down ? 0 : math.lerp(v.bot_crouch, q.property('apoc:bot_crouch'), math.min(1, q.delta_time * 16));",
+          "v.bot_aim = v.bot_down ? 0 : math.lerp(v.bot_aim, (q.property('apoc:bot_aim') || q.property('apoc:bot_crouch')) && !q.property('apoc:bot_reloading'), math.min(1, q.delta_time * 19));",
+          "v.tcos0 = q.property('apoc:bot_moving') ? math.lerp(math.cos(q.life_time * 770) * 31, math.cos(q.life_time * 525) * 7, v.bot_crouch) : 0;"
+        ],
+        "animate": [
+          {
+            "move": "!v.bot_down"
+          },
+          {
+            "look": "!v.bot_down"
+          },
+          {
+            "hold": "!v.bot_down"
+          },
+          {
+            "stance": "!v.bot_down"
+          },
+          {
+            "shield": "!v.bot_down && q.is_item_name_any('slot.weapon.offhand', 0, 'test_gun:riot_shield', 'test_gun:flash_shield')"
+          },
+          "action"
+        ],
+        "initialize": [
+          "v.last_shot = 0;",
+          "v.bot_crouch = 0;",
+          "v.bot_aim = 0;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default",
+        "controller.render.apoc.pvp_bands"
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { freeHopePlay, endHopePlay, guestPayout, isTrial } from "../story/ChapterOne.js";
 // ---- i18n runtime (auto-generated) ----
 const __i18n = (() => {
   const g = globalThis, K = "__ADDON_I18N_hsqb0e";
@@ -397,6 +398,8 @@ import { ActionFormData as ArcadeActionForm } from "@minecraft/server-ui";
 
 // scripts/core/utils.ts
 import { system as system2, world as world2 } from "@minecraft/server";
+import { ActiveMap } from "../runtime/ActiveMap.js";
+import { forPlayersOnLoad } from "../runtime/online.js";
 var _overworld;
 function overworld() {
   return _overworld ??= world2.getDimension("overworld");
@@ -433,18 +436,87 @@ function safe(fn) {
     return void 0;
   }
 }
+
+// Persist only the controls an arcade session actually changed. A late
+// cabinet cleanup must not reset another add-on's camera or unseat players.
+const ARCADE_CONTROLS = "vol_arcade:controls_v1";
+function controlState(player) {
+  const raw = safe(() => player.getDynamicProperty(ARCADE_CONTROLS));
+  if (!raw) return {};
+  const parsed = safe(() => JSON.parse(raw));
+  return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+}
+function saveControls(player, state) {
+  return safe(() => {
+    player.setDynamicProperty(ARCADE_CONTROLS, Object.keys(state).length ? JSON.stringify(state) : void 0);
+    return true;
+  });
+}
+function wasEnabled(player, category) {
+  return safe(() => player.inputPermissions.isPermissionCategoryEnabled(category)) !== false;
+}
+function changePermission(player, category, value) {
+  safe(() => player.inputPermissions.setPermissionCategory(category, value));
+}
+function arcadeSeat(player, owner, locked) {
+  const state = controlState(player);
+  const { LateralMovement, Jump } = InputPermissionCategory;
+  if (locked) {
+    if (state.seat?.owner === owner) return;
+    const saved = state.seat || { move:wasEnabled(player,LateralMovement), jump:wasEnabled(player,Jump) };
+    state.seat = { ...saved, owner };
+    if (!saveControls(player, state)) return;
+    changePermission(player, LateralMovement, false);
+    changePermission(player, Jump, false);
+  } else if (state.seat?.owner === owner) {
+    changePermission(player, LateralMovement, state.seat.move);
+    changePermission(player, Jump, state.seat.jump);
+    delete state.seat;
+    saveControls(player, state);
+  }
+}
+function finishDanceAudio(player) {
+  const state = controlState(player);
+  if (!state.music) return;
+  safe(() => player.stopMusic());
+  delete state.music;
+  saveControls(player,state);
+}
+function finishDanceView(player) {
+  const state = controlState(player);
+  if (!state.view) return;
+  safe(() => player.camera.clear());
+  delete state.view;
+  saveControls(player,state);
+}
+function recoverArcadeControls(player) {
+  const state = controlState(player);
+  if (!state.seat && !state.music && !state.view) return;
+  if (state.seat) {
+    const {owner} = state.seat;
+    const games = owner === "memory" ? sessions8 : owner === "claw" ? sessions7 : sessions4;
+    let seated = false;
+    for (const s of games.values()) if (s.playerId === player.id) { seated = true; break; }
+    if (!seated) {
+      arcadeSeat(player, owner, false);
+      if (owner === "claw") safe(() => player.camera.setFov());
+    }
+  }
+  if (sessionOf(player.id)) return;
+  if (state.view && !pendingCamClear.has(player.id)) {
+    setLook(player, state.view.enabled);
+    safe(() => player.camera.setFov());
+    finishDanceView(player);
+  }
+  if (state.music) finishDanceAudio(player);
+}
 function setProp(entity, name, value) {
   safe(() => entity.setProperty(name, value));
 }
 function removeEntitiesOfTypes(types) {
-  const wanted = new Set(types);
-  for (const e of overworld().getEntities()) {
-    if (e.typeId === "minecraft:player") continue;
-    if (!wanted.has(e.typeId)) continue;
-    try {
-      e.remove();
-    } catch {
-    }
+  for (const type of types) {
+    if (type === "minecraft:player") continue;
+    for (const e of overworld().getEntities({type})) safe(() => e.remove());
   }
 }
 function posKey(x, y, z) {
@@ -482,15 +554,8 @@ function raw(...parts) {
 
 // scripts/core/clock.ts
 import { system as system5 } from "@minecraft/server";
-var cached = system5.currentTick;
 function currentTick() {
-  return cached;
-}
-function initClock() {
-  cached = system5.currentTick;
-  system5.runInterval(() => {
-    cached = system5.currentTick;
-  }, 1);
+  return system5.currentTick;
 }
 
 // scripts/core/layout.ts
@@ -587,9 +652,7 @@ function cabinetYaw(facing, bakedFrontYaw) {
   return normYaw(cardinalToYaw(facing) + bakedFrontYaw);
 }
 
-// 街机排行榜已按需移除（保留无副作用空桩避免破坏游戏结算调用链）
-function ensureLeaderboard() {}
-function syncHighscore() {}
+// 排行榜已移除。保留各机台的结算接口，不再为它们遍历玩家或订阅出生事件。
 function getHighscore() { return 0; }
 function addToLeaderboard() { return 0; }
 function commitHighscore() { return false; }
@@ -695,20 +758,9 @@ var PLACERS = {
   "vol_arcade:dance_placer": { cabinet: "vol_arcade:dance_main", cart: "vol_arcade:cartridge_dance" },
   "vol_arcade:bonk_placer": { cabinet: "vol_arcade:bonk_main", cart: "vol_arcade:cartridge_bonk" }
 };
-function nearestPlayer(loc, maxDist) {
-  let best;
-  let bestSq = maxDist * maxDist;
-  for (const p of world4.getAllPlayers()) {
-    const dx = p.location.x - loc.x;
-    const dy = p.location.y - loc.y;
-    const dz = p.location.z - loc.z;
-    const sq = dx * dx + dy * dy + dz * dz;
-    if (sq <= bestSq) {
-      bestSq = sq;
-      best = p;
-    }
-  }
-  return best;
+function nearestPlayer(dim, loc, maxDist) {
+  // Game cabinets can be placed in two dimensions with overlapping coordinates.
+  return safe(() => dim.getPlayers({ location: loc, maxDistance: maxDist, closest: 1 })[0]);
 }
 function puff(cell, dim = overworld()) {
   const c = { x: Math.floor(cell.x) + 0.5, y: Math.floor(cell.y) + 0.5, z: Math.floor(cell.z) + 0.5 };
@@ -720,7 +772,7 @@ function buildSound(cell, id) {
 function finalizePlacer(placer, info) {
   const loc = safe(() => ({ x: placer.location.x, y: placer.location.y, z: placer.location.z }));
   if (!loc) return;
-  const player = nearestPlayer(loc, 8);
+  const player = nearestPlayer(safe(() => placer.dimension), loc, 8);
   if (!isMachineDim(safe(() => placer.dimension.id))) {
     safe(() => placer.remove());
     safe(() => player?.onScreenDisplay.setActionBar(__i18n.M(tr("vol_arcade.build.wrong_dim"))));
@@ -772,57 +824,43 @@ function getPlayerTicketBalance(player) {
   }
 }
 
-function addPlayerTickets(player, amount) {
-  const add = Math.floor(amount);
-  if (add <= 0) return getPlayerTicketBalance(player);
-  const obj = getTicketObjective();
-  if (!obj) return 0;
-  const next = getPlayerTicketBalance(player) + add;
-  try {
-    obj.setScore(player, next);
-  } catch {}
-  return next;
-}
-
 function renderHoldBar(progress) {
   const slots = 8;
   const filled = Math.min(slots, Math.max(0, Math.round(progress * slots)));
   return "§d" + "█".repeat(filled) + "§7" + "░".repeat(slots - filled);
 }
 
-const ticketHoldSessions = new Map();
+const ticketHoldSessions = new ActiveMap(2,tickTicketHolds);
 
 function depositTicketsFromPlayer(player, depositAllInBag) {
-  const c = inv(player);
-  if (!c) return 0;
-  const main = safe(() => player.selectedSlotIndex) ?? 0;
-  let deposited = 0;
-
-  if (depositAllInBag) {
-    for (let i = 0; i < c.size; i++) {
-      const it = c.getItem(i);
-      if (it?.typeId === TICKET_ITEM) {
-        deposited += it.amount;
-        c.setItem(i, undefined);
-      }
+  const c=inv(player),obj=getTicketObjective();
+  if(!c||!obj)return 0;
+  const main=player.selectedSlotIndex,items=[];
+  let deposited=0,prior,newTotal;
+  try{
+    if(c.getItem(main)?.typeId!==TICKET_ITEM)return 0;
+    for(let i=depositAllInBag?0:main;i<(depositAllInBag?c.size:main+1);i++){
+      const it=c.getItem(i);
+      if(it?.typeId!==TICKET_ITEM)continue;
+      items.push([i,it]);
+      deposited+=it.amount;
     }
-  } else {
-    const held = c.getItem(main);
-    if (held?.typeId === TICKET_ITEM) {
-      deposited = held.amount;
-      c.setItem(main, undefined);
-    }
+    if(!deposited)return 0;
+    prior=obj.getScore(player)??0;
+    newTotal=prior+deposited;
+    if(!Number.isSafeInteger(newTotal)||newTotal>2147483647)throw Error("ticket balance limit");
+    for(const [i] of items)c.setItem(i,undefined);
+    obj.setScore(player,newTotal);
+    if(obj.getScore(player)!==newTotal)throw Error("ticket receipt");
+  }catch{
+    for(const [i,it] of items)safe(()=>c.setItem(i,it));
+    if(prior!==undefined)safe(()=>obj.setScore(player,prior));
+    safe(()=>player.onScreenDisplay.setActionBar("§e存券失败，请稍后再试。"));
+    return 0;
   }
-
-  if (deposited <= 0) return 0;
-  const newTotal = addPlayerTickets(player, deposited);
-  const bagRemaining = getBalance(player);
-  safe(() => player.playSound("random.levelup", { pitch: 1.4, volume: 0.9 }));
-  safe(() => player.onScreenDisplay?.setActionBar?.(`§a[游戏券] 已存入 §e+${deposited} §a张 | 账户余额: §d${newTotal} 张`));
-  const extraHint = !depositAllInBag && bagRemaining > 0
-    ? ` §7（背包内还有 §e${bagRemaining} §7张，潜行长按可一键全存）`
-    : "";
-  safe(() => player.sendMessage(`§d[游戏券账户] §a已成功存入 §e${deposited} §a张游戏券，当前账户余额: §d${newTotal} 张${extraHint}`));
+  safe(() => player.playSound("random.pop", {pitch:1.4,volume:.8}));
+  safe(() => player.onScreenDisplay?.setActionBar?.(`§d游戏券 +${deposited}  §f余额 ${newTotal}`));
+  if(player.hasTag("hope_orientation"))safe(()=>player.runCommand("scriptevent hope:lesson deposit"));
   return deposited;
 }
 
@@ -850,8 +888,9 @@ function initTicketDeposit() {
     if (ev?.playerId) ticketHoldSessions.delete(ev.playerId);
   });
 
-  system6.runInterval(() => {
-    if (ticketHoldSessions.size === 0) return;
+}
+
+function tickTicketHolds() {
     const now = system6.currentTick;
     for (const [playerId, sess] of [...ticketHoldSessions.entries()]) {
       const player = sess.player;
@@ -879,7 +918,6 @@ function initTicketDeposit() {
         safe(() => player.onScreenDisplay?.setActionBar?.(`§d[游戏券·${modeTag}] [${renderHoldBar(pct)}§d]`));
       }
     }
-  }, 2);
 }
 
 function getPlayerMoney(player) {
@@ -906,7 +944,7 @@ function trySpendMoney(player, amount, gameName) {
   }
   try {
     obj.setScore(player, bal - amount);
-    safe(() => player.sendMessage(`§a[街机厅] 已扣除 §e${amount} §a金币，开始【${gameName}】§7（剩余: §e${bal - amount} §7金币）`));
+    safe(() => player.onScreenDisplay.setActionBar(`§6-${amount} 金币`));
     safe(() => player.runCommand("scriptevent daily:arcade_play"));
     return true;
   } catch {
@@ -927,7 +965,7 @@ function trySpendTickets(player, amount, gameName) {
   }
   try {
     obj.setScore(player, bal - amount);
-    safe(() => player.sendMessage(`§a[街机厅] 已消耗 §d${amount} §a张账户游戏券，开始【${gameName}】§7（剩余: §d${bal - amount} §7张）`));
+    safe(() => player.onScreenDisplay.setActionBar(`§d-${amount} 游戏券`));
     safe(() => player.runCommand("scriptevent daily:arcade_play"));
     return true;
   } catch {
@@ -1103,7 +1141,8 @@ function placeCartridgeDirect(player, block, cartId) {
 function recoverMachines() {
   anchorToCabinet.clear();
   const cabTypes = new Set([...recipes.values()].map((r) => r.cabinet));
-  for (const e of findEntities({})) {
+  for (const e of anchorEntities.values()) {
+    if (!safe(() => e.isValid)) continue;
     if (!cabTypes.has(e.typeId)) continue;
     for (const c of machineCells(e)) anchorToCabinet.set(posKey(c.x, c.y, c.z), e.id);
   }
@@ -1225,7 +1264,6 @@ var NO_WATCH = "vol_arcade:no_anchor";
 var OWNER = "vol_arcade:owner";
 var CHECK_TICKS = 60;
 var EPS2 = 0.05 * 0.05;
-var PRUNE_SWEEPS = 30;
 var SMOKE2 = "vol_arcade:build_smoke";
 var EXCLUDE = /* @__PURE__ */ new Set([
   "vol_arcade:bowling_roller",
@@ -1242,7 +1280,29 @@ var EXCLUDE = /* @__PURE__ */ new Set([
   // idle-only big-hitbox start target; spawned/removed with the idle state
 ]);
 var cache = /* @__PURE__ */ new Map();
-var sweep = 0;
+// Only arcade machines use the inv family in this world. Track their
+// native lifetimes, including chunk reloads, instead of walking dimensions.
+const anchorEntities = new ActiveMap(CHECK_TICKS, checkAnchors);
+function rememberMachine({entity}) {
+  try {
+    const type = entity.typeId;
+    if (!type.startsWith("vol_arcade:") || EXCLUDE.has(type) || !isMachineDim(entity.dimension.id)) return;
+    anchorEntities.set(entity.id,entity);
+    if (type === CABINET4) {
+      if (!clawCabinets.size) lastMaintainTick = currentTick();
+      clawCabinets.set(entity.id,entity);
+      fieldsDirty = true;
+    }
+  } catch {}
+}
+function forgetMachine(id) {
+  anchorEntities.delete(id);
+  cache.delete(id);
+  if(clawCabinets.delete(id)){
+    fields.delete(id);
+    fieldsDirty = true;
+  }
+}
 function reanchorDimension(dim) {
   let cleared = 0;
   for (const e of safe(() => dim.getEntities({ families: ["inv"] })) ?? []) {
@@ -1278,14 +1338,17 @@ function initAnchorWatch() {
     },
     { namespaces: ["vol_arcade"] }
   );
-  system7.runInterval(() => {
+  world5.afterEvents.entitySpawn.subscribe(rememberMachine);
+  world5.afterEvents.entityLoad.subscribe(rememberMachine);
+  world5.afterEvents.entityRemove.subscribe(({removedEntityId:id}) => {
+    if(anchorEntities.has(id)) forgetMachine(id);
+  });
+  for(const entity of findEntities({families:["inv"]})) rememberMachine({entity});
+}
+function checkAnchors() {
     const cabinets = machineCabinetTypes();
-    const entities = findEntities({ families: ["inv"] });
-    const seen = ++sweep % PRUNE_SWEEPS === 0 ? /* @__PURE__ */ new Set() : void 0;
-    for (const e of entities) {
-      const id = safe(() => e.id);
-      if (!id) continue;
-      seen?.add(id);
+    for (const [id,e] of anchorEntities) {
+      if(!safe(() => e.isValid)){forgetMachine(id);continue;}
       let info = cache.get(id);
       if (!info) {
         const typeId = safe(() => e.typeId) ?? "";
@@ -1323,10 +1386,6 @@ function initAnchorWatch() {
       removeWithPuff(e);
       if (owner) safe(() => destroyMachine(owner));
     }
-    if (seen) {
-      for (const id of cache.keys()) if (!seen.has(id)) cache.delete(id);
-    }
-  }, CHECK_TICKS);
 }
 function removeWithPuff(e) {
   const loc = safe(() => e.location);
@@ -1425,6 +1484,7 @@ var BURST_SPEED = 0.2;
 var BURST_UP = 0.1;
 var LINGER_TICKS = 10;
 var active = [];
+var ticketRun;
 function locatorToWorld(cab, mx, my, mz) {
   const yaw = (safe(() => cab.getRotation().y) ?? 0) * (Math.PI / 180);
   const cos = Math.cos(yaw);
@@ -1455,6 +1515,7 @@ function dispenseTickets(cab, locator, count, delayTicks = 0) {
     const yr = yaw * Math.PI / 180;
     const dim = cab.dimension;
     const entity = safe(() => dim.spawnEntity(DISPENSER, entPos, { initialRotation: yaw }));
+    if(ticketRun === undefined) ticketRun = system12.runInterval(tick,1);
     active.push({
       entity,
       dim,
@@ -1470,7 +1531,6 @@ function dispenseTickets(cab, locator, count, delayTicks = 0) {
   else run();
 }
 function tick() {
-  if (active.length === 0) return;
   const now = currentTick();
   for (let i = active.length - 1; i >= 0; i--) {
     const a = active[i];
@@ -1485,6 +1545,10 @@ function tick() {
       active.splice(i, 1);
     }
   }
+  if (!active.length && ticketRun !== undefined) {
+    system12.clearRun(ticketRun);
+    ticketRun = undefined;
+  }
 }
 function initTicketDispenser() {
   removeEntitiesOfTypes([DISPENSER]);
@@ -1493,7 +1557,6 @@ function initTicketDispenser() {
     if (active.some((a) => a.entity?.id === e.entity.id)) return;
     safe(() => e.entity.remove());
   });
-  system12.runInterval(tick, 1);
 }
 var anchors = /* @__PURE__ */ new Map();
 function registerTicketAnchor(cabinetType, locator) {
@@ -1565,8 +1628,8 @@ var OBJ_SPRITE = {
   heart_down: { type: 3, lane: 0 },
   heart_up: { type: 3, lane: 1 }
 };
-var sessions2 = /* @__PURE__ */ new Map();
-var gameOverUntil = /* @__PURE__ */ new Map();
+var sessions2 = new ActiveMap(TICK2, gameTick);
+var gameOverUntil = new ActiveMap(10, lockReapTick);
 var busyNotice = /* @__PURE__ */ new Map();
 function dist2(a, b) {
   const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
@@ -1607,7 +1670,7 @@ function onDinoInteract(machine, player) {
   if (!session) {
     const lockedUntil = gameOverUntil.get(machine.id);
     if (lockedUntil !== void 0 && currentTick() < lockedUntil) return;
-    if (!trySpendMoney(player, PLAY_COST, "慢跑比利")) return;
+    if (!freeHopePlay(player, machine) && !trySpendMoney(player, PLAY_COST, "慢跑比利")) return;
     const s = {
       machine,
       playerId: player.id,
@@ -1676,7 +1739,7 @@ function endGame(session, player, silent = false) {
   if (player) {
     commitHighscore(GAME_ID, player, session.score);
     if (!silent) {
-      const reward = scaleTickets(session.score, SCORE_PER_16);
+      const reward = guestPayout(player,session.machine)?0:scaleTickets(session.score, SCORE_PER_16);
       if (reward > 0) dispenseTickets(session.machine, TICKET_LOC, reward, GAME_OVER_TICKS - 20);
       safe(
         () => player.onScreenDisplay.setActionBar(
@@ -1863,18 +1926,15 @@ function gameTick() {
     session.objects = keep;
     if (debugEnabled) drawCollisionDebug(session, player, now);
     if (session.hearts <= 0 || session.score >= MAX_SCORE) {
+      endHopePlay(player,session.machine);
       endGame(session, player);
     }
   }
 }
 function initDino() {
-  ensureLeaderboard(GAME_ID, "\xA7eDino High Scores");
   registerTicketAnchor(MAIN, TICKET_LOC);
   cleanupDinoState();
   system13.runTimeout(cleanupDinoState, 60);
-  for (const p of world10.getAllPlayers()) syncHighscore(GAME_ID, p);
-  system13.runInterval(gameTick, TICK2);
-  system13.runInterval(lockReapTick, 10);
   world10.beforeEvents.playerInteractWithEntity.subscribe((event) => {
     if (event.target?.typeId !== MAIN) return;
     const machine = event.target;
@@ -1888,9 +1948,6 @@ function initDino() {
     const player = event.damagingEntity;
     if (!(player instanceof Player10)) return;
     onDinoInteract(event.hitEntity, player);
-  });
-  world10.afterEvents.playerSpawn.subscribe((event) => {
-    syncHighscore(GAME_ID, event.player);
   });
 }
 // scripts/machines/dance/index.ts
@@ -1984,8 +2041,8 @@ var CAM_LOOK_Y = 1.75;
 var CAM_EASE_IN = 1;
 var CAM_EASE_OUT = 0.3;
 var CAM_FOV = 80;
-var sessions3 = /* @__PURE__ */ new Map();
-var gameOverUntil2 = /* @__PURE__ */ new Map();
+var sessions3 = new ActiveMap(TICK3, danceTick);
+var gameOverUntil2 = new ActiveMap(LOCK_TICK, lockReapTick2);
 var cachedMachines = [];
 var pendingCamClear = /* @__PURE__ */ new Map();
 function dist22(a, b) {
@@ -2048,7 +2105,7 @@ function enterBirdseye(session, player) {
   const rx = -fz, rz = fx;
   const camPos = {
     x: loc.x + fx * CAM_DIST + rx * CAM_RIGHT,
-    y: loc.y + CAM_HEIGHT,
+    y: loc.y + (m.getDynamicProperty("vol_arcade:hope101")?2.58:CAM_HEIGHT),
     z: loc.z + fz * CAM_DIST + rz * CAM_RIGHT
   };
   const ok = safe(() => {
@@ -2060,6 +2117,12 @@ function enterBirdseye(session, player) {
     return true;
   });
   if (!ok) return;
+  const state = controlState(player);
+  state.view = {enabled:wasEnabled(player, InputPermissionCategory.Camera)};
+  if (!saveControls(player,state)) {
+    safe(() => player.camera.clear());
+    return;
+  }
   session.birdseye = true;
   safe(
     () => player.camera.setFov({ fov: CAM_FOV, easeOptions: { easeTime: CAM_EASE_IN, easeType: EasingType2.InOutSine } })
@@ -2074,7 +2137,7 @@ function enterBirdseye(session, player) {
 function exitBirdseye(session, player) {
   if (!session.birdseye) return;
   session.birdseye = false;
-  setLook(player, true);
+  setLook(player, controlState(player).view?.enabled ?? true);
   safe(() => player.camera.setFov());
   const eye = safe(() => player.getHeadLocation());
   const vd = safe(() => player.getViewDirection());
@@ -2089,13 +2152,13 @@ function exitBirdseye(session, player) {
     const handle = system14.runTimeout(
       () => {
         pendingCamClear.delete(player.id);
-        safe(() => player.camera.clear());
+        finishDanceView(player);
       },
       Math.ceil(CAM_EASE_OUT * 20) + 2
     );
     pendingCamClear.set(player.id, handle);
   } else {
-    safe(() => player.camera.clear());
+    finishDanceView(player);
   }
 }
 function showDanceIntro(player, cab) {
@@ -2109,7 +2172,7 @@ function showDanceIntro(player, cab) {
       safe(() => player.setDynamicProperty(SEEN_INTRO, true));
       system14.run(() => {
         if (safe(() => cab.isValid) === true && !sessionOf(player.id)) {
-          if (trySpendMoney(player, PLAY_COST, "节拍冲刺")) startSession2(cab, player);
+          if (freeHopePlay(player,cab) || trySpendMoney(player, PLAY_COST, "节拍冲刺")) startSession2(cab, player);
         }
       });
     }).catch(() => {})
@@ -2138,7 +2201,8 @@ function startSession2(machine, player) {
   setProp(machine, P_ACTIVE_DIR, DIR_NONE);
   setProp(machine, P_STRIKES, 0);
   setScoreDisplay2(machine, 0);
-  safe(() => player.playMusic(MUSIC_TRACK, { loop: true, fade: MUSIC_FADE_IN, volume: MUSIC_VOLUME }));
+  if (saveControls(player,{...controlState(player),music:true}))
+    safe(() => player.playMusic(MUSIC_TRACK, { loop: true, fade: MUSIC_FADE_IN, volume: MUSIC_VOLUME }));
   if (useBirdseye(player)) enterBirdseye(s, player);
   return s;
 }
@@ -2149,12 +2213,12 @@ function stopMusicOnBeat(playerId, musicStartTick) {
   system14.runTimeout(
     () => {
       if (sessionOf(playerId)) return;
-      const p = world11.getAllPlayers().find((pl) => pl.id === playerId);
-      if (!p) return;
+      const p = safe(() => world11.getEntity(playerId));
+      if (!p || !controlState(p).music) return;
       safe(() => p.playMusic(MUSIC_SILENCE, { loop: false, fade: MUSIC_FADE_OUT, volume: MUSIC_VOLUME }));
       system14.runTimeout(
         () => {
-          if (!sessionOf(playerId)) safe(() => p.stopMusic());
+          if (!sessionOf(playerId)) finishDanceAudio(p);
         },
         Math.ceil(MUSIC_FADE_OUT * 20) + 4
       );
@@ -2248,7 +2312,7 @@ function onPadStepOn(event) {
         system14.run(() => showDanceIntro(player, cab));
         return;
       }
-      if (!trySpendMoney(player, PLAY_COST, "节拍冲刺")) return;
+      if (!freeHopePlay(player,cab) && !trySpendMoney(player, PLAY_COST, "节拍冲刺")) return;
       session = startSession2(cab, player);
     }
   }
@@ -2281,7 +2345,7 @@ function endGame2(session, player, silent = false) {
   if (player) {
     commitHighscore(GAME_ID2, player, session.score);
     if (!silent) {
-      const reward = scaleTickets(session.score, SCORE_PER_162);
+      const reward = guestPayout(player,session.machine)?0:scaleTickets(session.score, SCORE_PER_162);
       if (reward > 0) dispenseTickets(session.machine, TICKET_LOC2, reward, GAME_OVER_TICKS2 - 20);
       safe(
         () => player.onScreenDisplay.setActionBar(
@@ -2335,7 +2399,7 @@ function danceTick() {
       keep.push(a);
     }
     session.arrows = keep;
-    if (session.strikes >= MAX_STRIKES || session.score >= MAX_SCORE2) endGame2(session, player);
+    if (session.strikes >= MAX_STRIKES || session.score >= MAX_SCORE2) { endHopePlay(player,session.machine);endGame2(session, player); }
   }
 }
 function lockReapTick2() {
@@ -2358,13 +2422,6 @@ function cleanupDanceState() {
     for (const e of findEntities({ type: ARROW })) if (!liveArrows.has(e.id)) e.remove();
     for (const m of findEntities({ type: MAIN2 })) if (!sessions3.has(m.id)) resetMachineToIdle2(m);
   });
-  for (const p of world11.getAllPlayers()) {
-    if (sessionOf(p.id)) continue;
-    safe(() => p.camera.clear());
-    safe(() => p.camera.setFov());
-    setLook(p, true);
-    safe(() => p.stopMusic());
-  }
 }
 system14.beforeEvents.startup.subscribe((e) => {
   e.blockComponentRegistry.registerCustomComponent("vol_arcade:dance_pad", {
@@ -2373,13 +2430,9 @@ system14.beforeEvents.startup.subscribe((e) => {
   });
 });
 function initDance() {
-  ensureLeaderboard(GAME_ID2, "\xA7dBeat Rush High Scores");
   registerTicketAnchor(MAIN2, TICKET_LOC2);
   cleanupDanceState();
   system14.runTimeout(cleanupDanceState, 60);
-  for (const p of world11.getAllPlayers()) syncHighscore(GAME_ID2, p);
-  system14.runInterval(danceTick, TICK3);
-  system14.runInterval(lockReapTick2, LOCK_TICK);
   world11.afterEvents.entitySpawn.subscribe((e) => {
     if (e.entity.typeId === MAIN2) cachedMachines = [];
   });
@@ -2398,21 +2451,12 @@ function initDance() {
     if (!(player instanceof Player11)) return;
     onDanceInteract(event.hitEntity, player);
   });
-  world11.afterEvents.playerSpawn.subscribe((event) => {
-    syncHighscore(GAME_ID2, event.player);
-    if (!sessionOf(event.player.id)) {
-      setLook(event.player, true);
-      safe(() => event.player.camera.clear());
-      safe(() => event.player.camera.setFov());
-    }
-  });
 }
 // scripts/machines/bonk/index.ts
 import {
   world as world12,
   system as system15,
   Player as Player12,
-  InputPermissionCategory as InputPermissionCategory2,
   InputButton,
   ButtonState
 } from "@minecraft/server";
@@ -2471,8 +2515,8 @@ var HOLE_OFFSETS = [
   { x: 0.195, z: -0.18 },
   { x: -0.195, z: -0.18 }
 ];
-var sessions4 = /* @__PURE__ */ new Map();
-var gameOverUntil3 = /* @__PURE__ */ new Map();
+var sessions4 = new ActiveMap(TICK4, gameTick2);
+var gameOverUntil3 = new ActiveMap(LOCK_TICK2, lockReapTick3);
 var busyNotice2 = /* @__PURE__ */ new Map();
 var debug = false;
 function dist23(a, b) {
@@ -2507,12 +2551,10 @@ function seatPlayer(machine, player) {
   const seat = localToWorld(machine, SEAT_LOCAL.x, SEAT_LOCAL.y, SEAT_LOCAL.z);
   const seatYaw = yawToward(seat, machine.location);
   safe(() => player.teleport(seat, { rotation: { x: SEAT_PITCH, y: seatYaw } }));
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory2.LateralMovement, false));
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory2.Jump, false));
+  arcadeSeat(player, "bonk", true);
 }
 function unseatPlayer(player) {
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory2.LateralMovement, true));
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory2.Jump, true));
+  arcadeSeat(player, "bonk", false);
 }
 function pickType2(table) {
   let total = 0;
@@ -2556,7 +2598,7 @@ function onBonkInteract(machine, player) {
   }
   const lock = gameOverUntil3.get(machine.id);
   if (lock !== void 0 && currentTick() < lock) return;
-  if (!trySpendMoney(player, PLAY_COST, "敲地鼠")) return;
+  if (!freeHopePlay(player, machine) && !trySpendMoney(player, PLAY_COST, "敲地鼠")) return;
   const now = currentTick();
   seatPlayer(machine, player);
   sessions4.set(machine.id, {
@@ -2586,7 +2628,7 @@ function onMoleBonk(mole, player) {
   setScoreDisplay3(session.machine, session.score);
   setProp(m.entity, P_STATE, 2);
   m.removeTick = now + BONK_POP;
-  if (session.score >= MAX_SCORE3) endRound(session, player);
+  if (session.score >= MAX_SCORE3) {endHopePlay(player,session.machine);endRound(session, player);}
 }
 function spawnWave(session) {
   const score2 = session.score;
@@ -2649,7 +2691,7 @@ function endRound(session, player, silent = false) {
   if (player) {
     commitHighscore(GAME_ID3, player, session.score);
     if (!silent) {
-      const reward = scaleTickets(session.score, SCORE_PER_163);
+      const reward = guestPayout(player,session.machine)?0:scaleTickets(session.score, SCORE_PER_163);
       if (reward > 0) dispenseTickets(session.machine, TICKET_LOC3, reward, END_SCREEN_TICKS - 20);
       const title = session.score >= MAX_SCORE3 ? "Max score!" : "Time!";
       safe(
@@ -2678,6 +2720,7 @@ function gameTick2() {
       continue;
     }
     if (now >= session.roundEndTick) {
+      endHopePlay(player,session.machine);
       endRound(session, player);
       continue;
     }
@@ -2728,24 +2771,17 @@ function lockReapTick3() {
 }
 function cleanupBonkState() {
   const liveMoles = /* @__PURE__ */ new Set();
-  const seated = /* @__PURE__ */ new Set();
   for (const s of sessions4.values()) {
-    seated.add(s.playerId);
     for (const m of s.moles) liveMoles.add(m.entity.id);
   }
   for (const t of MOLE_TYPES)
     for (const e of findEntities({ type: t })) if (!liveMoles.has(e.id)) safe(() => e.remove());
   for (const m of findEntities({ type: MAIN3 })) if (!sessions4.has(m.id)) safe(() => resetMachineToIdle3(m));
-  for (const p of world12.getAllPlayers()) if (!seated.has(p.id)) unseatPlayer(p);
 }
 function initBonk() {
-  ensureLeaderboard(GAME_ID3, "\xA7eBonk-a-Mole High Scores");
   registerTicketAnchor(MAIN3, TICKET_LOC3);
   cleanupBonkState();
   system15.runTimeout(cleanupBonkState, 60);
-  for (const p of world12.getAllPlayers()) syncHighscore(GAME_ID3, p);
-  system15.runInterval(gameTick2, TICK4);
-  system15.runInterval(lockReapTick3, LOCK_TICK2);
   world12.beforeEvents.playerInteractWithEntity.subscribe((event) => {
     const target = event.target;
     if (!target) return;
@@ -2776,11 +2812,6 @@ function initBonk() {
         break;
       }
     }
-  });
-  world12.afterEvents.playerSpawn.subscribe((event) => {
-    syncHighscore(GAME_ID3, event.player);
-    if (!event.initialSpawn) return;
-    if (![...sessions4.values()].some((s) => s.playerId === event.player.id)) unseatPlayer(event.player);
   });
 }
 // scripts/machines/balldrop/index.ts
@@ -2817,7 +2848,7 @@ var MAX_BUCKETS = 3;
 var SPIN_MIN_S = 0.75;
 var SPIN_MAX_S = 2.5;
 var BUCKET_GAP = 0.34;
-var sessions6 = /* @__PURE__ */ new Map();
+var sessions6 = new ActiveMap(TICK6, gameTick3);
 var gameOverSeq = /* @__PURE__ */ new Map();
 var gameOverUntil4 = /* @__PURE__ */ new Map();
 var busyNotice3 = /* @__PURE__ */ new Map();
@@ -3003,7 +3034,7 @@ function endGame5(s) {
   const cabId = s.cabinetId;
   const cab = getCab2(s);
   if (player) {
-    const reward = scaleTickets(s.score, SCORE_PER_165);
+    const reward = guestPayout(player,cab)?0:scaleTickets(s.score, SCORE_PER_165);
     if (reward > 0 && cab) dispenseTickets(cab, TICKET_LOC6, reward, GAME_OVER_FLASH_TICKS2 - 20);
     commitHighscore(GAME_ID5, player, s.score);
   }
@@ -3015,6 +3046,8 @@ function endGame5(s) {
     gameOverSeq.set(cabId, seq);
     system18.runTimeout(() => {
       if (gameOverSeq.get(cabId) !== seq) return;
+      gameOverUntil4.delete(cabId);
+      gameOverSeq.delete(cabId);
       if (sessions6.has(cabId)) return;
       const c = safe(() => world15.getEntity(cabId));
       if (!c) return;
@@ -3048,6 +3081,7 @@ function gameTick3() {
       continue;
     }
     if (now >= s.endTick || s.ballsLeft <= 0 && now >= s.lastDropTick + END_GRACE_TICKS) {
+      endHopePlay(player,cab);
       endGame5(s);
       continue;
     }
@@ -3065,7 +3099,7 @@ function onInteract(cab, player) {
   let s = sessions6.get(cab.id);
   if (!s) {
     if (currentTick() < (gameOverUntil4.get(cab.id) ?? 0)) return;
-    if (!trySpendMoney(player, PLAY_COST, "落球")) return;
+    if (!freeHopePlay(player, cab) && !trySpendMoney(player, PLAY_COST, "落球")) return;
     startSession3(cab, player);
     return;
   }
@@ -3102,14 +3136,9 @@ function cleanup() {
   });
 }
 function initBallDrop() {
-  ensureLeaderboard(GAME_ID5, "\xA7eBall Drop High Scores");
   registerTicketAnchor(CABINET3, TICKET_LOC6);
-  for (const p of world15.getAllPlayers()) syncHighscore(GAME_ID5, p);
   cleanup();
   system18.runTimeout(cleanup, 60);
-  system18.runInterval(() => {
-    if (sessions6.size > 0) gameTick3();
-  }, TICK6);
   world15.beforeEvents.playerInteractWithEntity.subscribe((e) => {
     if (e.target?.typeId !== CABINET3) return;
     const cab = e.target;
@@ -3122,7 +3151,6 @@ function initBallDrop() {
     if (e.hitEntity.typeId !== CABINET3 || !(e.damagingEntity instanceof Player15)) return;
     onInteract(e.hitEntity, e.damagingEntity);
   });
-  world15.afterEvents.playerSpawn.subscribe((e) => syncHighscore(GAME_ID5, e.player));
 }
 // scripts/machines/claw/index.ts
 import {
@@ -3130,7 +3158,6 @@ import {
   system as system19,
   Player as Player16,
   ItemStack as ItemStack6,
-  InputPermissionCategory as InputPermissionCategory5,
   InputButton as InputButton3,
   ButtonState as ButtonState3,
   EasingType as EasingType4,
@@ -3324,7 +3351,7 @@ var RESTOCK_TICKS = 12e3;
 var FIELD_TICK = 100;
 var CLAW_COST = 32;
 var TICKET_DRAIN_PER_TICK = 4;
-var sessions7 = /* @__PURE__ */ new Map();
+var sessions7 = new ActiveMap(TICK7, gameTick4);
 var fields = /* @__PURE__ */ new Map();
 var busyNotice4 = /* @__PURE__ */ new Map();
 var lastMaintainTick = 0;
@@ -3393,8 +3420,7 @@ function setJoystick(cab, jx, jz) {
   setProp(cab, "vol_arcade:joy_z", jz);
 }
 function lockInput(player, locked) {
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory5.LateralMovement, !locked));
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory5.Jump, !locked));
+  arcadeSeat(player, "claw", locked);
 }
 function snapToFront(cab, player) {
   const pos = localToWorld2(cab, 0, 0, STAND_Z);
@@ -3765,7 +3791,7 @@ function gameTick4() {
         s.grip = dt < DOWN_TICKS;
         if (s.hookSustain) s.hookDy = dt < DOWN_TICKS ? s.hookTarget * smooth(1 - dt / DOWN_TICKS) : 0;
         if (dt >= DOWN_TICKS && !s.acted) {
-          dispensePrize(s, cab);
+          if(s.paid || !cab.getDynamicProperty("vol_arcade:hope101"))dispensePrize(s, cab);
           clawSound(cab, "vol_arcade.claw.unclasp");
           s.acted = true;
         }
@@ -3774,6 +3800,11 @@ function gameTick4() {
           s.resulted = true;
         }
         if (dt >= DOWN_TICKS + DROP_HOLD + UP_TICKS) {
+          if(inRange){
+            const completed=endHopePlay(player,cab);
+            // A free round can win a real prize once its lesson has committed.
+            if(completed&&!s.paid&&!isTrial(player))dispensePrize(s,cab);
+          }
           endSession(s);
           continue;
         }
@@ -3853,13 +3884,15 @@ function readFieldPlushie(e) {
 }
 var fieldsDirty = true;
 var cabCache = [];
+const clawCabinets = new ActiveMap(FIELD_TICK, maintainFields);
 function maintainFields() {
   const now = currentTick();
   const delta = Math.max(0, Math.min(now - lastMaintainTick, FIELD_TICK * 2));
   lastMaintainTick = now;
   if (fieldsDirty || cabCache.some((c) => !isLive3(c))) {
     fieldsDirty = false;
-    cabCache = findEntities({ type: CABINET4 });
+    for (const [id,cab] of clawCabinets) if (!isLive3(cab)) forgetMachine(id);
+    cabCache = Array.from(clawCabinets.values());
     if (cabCache.length === 0) return;
     const owned2 = /* @__PURE__ */ new Map();
     for (const e of findEntities({ type: PLUSHIE })) {
@@ -3937,8 +3970,9 @@ function onInteract2(cab, player) {
   if (player.isSneaking && handleSneakModify(cab, player)) return;
   let s = sessions7.get(cab.id);
   if (!s) {
-    if (!trySpendTickets(player, CLAW_COST, "抓娃娃机")) return;
-    startSession4(cab, player, CLAW_COST);
+    const guest=freeHopePlay(player,cab);
+    if (!guest && !trySpendTickets(player, CLAW_COST, "抓娃娃机")) return;
+    startSession4(cab, player, guest?0:CLAW_COST);
     return;
   }
   if (s.playerId !== player.id) {
@@ -4194,15 +4228,9 @@ function cleanup2() {
   fields.clear();
 }
 function initClaw() {
-  ensureLeaderboard(GAME_ID6, "\xA7dClaw Machine \u2014 Plushies Won");
-  for (const p of world16.getAllPlayers()) syncHighscore(GAME_ID6, p);
   cleanup2();
   lastMaintainTick = currentTick();
   system19.runTimeout(maintainFields, 40);
-  system19.runInterval(() => {
-    if (sessions7.size > 0) gameTick4();
-  }, TICK7);
-  system19.runInterval(maintainFields, FIELD_TICK);
   world16.beforeEvents.playerInteractWithEntity.subscribe((e) => {
     if (e.target?.typeId !== CABINET4) return;
     const cab = e.target;
@@ -4211,11 +4239,6 @@ function initClaw() {
   });
   world16.afterEvents.playerButtonInput.subscribe((e) => {
     if (e.button === InputButton3.Sneak && e.newButtonState === ButtonState3.Pressed) onSneak(e.player);
-  });
-  world16.afterEvents.playerSpawn.subscribe((e) => {
-    lockInput(e.player, false);
-    safe(() => e.player.camera.setFov());
-    syncHighscore(GAME_ID6, e.player);
   });
   world16.afterEvents.entityLoad.subscribe((e) => {
     const t = safe(() => e.entity.typeId);
@@ -4227,7 +4250,6 @@ import {
   world as world17,
   system as system20,
   Player as Player17,
-  InputPermissionCategory as InputPermissionCategory6,
   InputButton as InputButton4,
   ButtonState as ButtonState4
 } from "@minecraft/server";
@@ -4279,7 +4301,7 @@ function flashOnTicks(level) {
 function flashGapTicks(level) {
   return Math.max(3, 6 - level);
 }
-var sessions8 = /* @__PURE__ */ new Map();
+var sessions8 = new ActiveMap(MAINT_TICK, maintain);
 var busyNotice5 = /* @__PURE__ */ new Map();
 function isLive4(e) {
   return !!e && (safe(() => e.isValid) ?? false);
@@ -4302,8 +4324,8 @@ function removeStarter(cab) {
     if (safe(() => e.getDynamicProperty(OWNER5)) === cab.id) safe(() => e.remove());
   }
 }
-function spawnStarter(cab) {
-  removeStarter(cab);
+function spawnStarter(cab, alreadyCleared = false) {
+  if (!alreadyCleared) removeStarter(cab);
   const yaw = safe(() => cab.getRotation().y) ?? 0;
   const e = safe(() => cab.dimension.spawnEntity(STARTER, cab.location, { initialRotation: yaw }));
   if (e) safe(() => e.setDynamicProperty(OWNER5, cab.id));
@@ -4346,12 +4368,10 @@ function seatPlayer2(cab, player) {
   if (!seat || !loc) return;
   const yaw = Math.atan2(-(loc.x - seat.x), loc.z - seat.z) * (180 / Math.PI);
   safe(() => player.teleport(seat, { rotation: { x: SEAT_PITCH2, y: yaw } }));
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory6.LateralMovement, false));
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory6.Jump, false));
+  arcadeSeat(player, "memory", true);
 }
 function unseatPlayer2(player) {
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory6.LateralMovement, true));
-  safe(() => player.inputPermissions.setPermissionCategory(InputPermissionCategory6.Jump, true));
+  arcadeSeat(player, "memory", false);
 }
 function pulse(cab, prop, value, ticks) {
   setProp(cab, prop, value);
@@ -4524,6 +4544,7 @@ function levelComplete(s, cab, player) {
   }, LEVEL_PAUSE);
 }
 function gameOver(s, cab, player) {
+  endHopePlay(player,cab);
   s.over = true;
   s.accepting = false;
   removeButtons(s);
@@ -4534,7 +4555,7 @@ function gameOver(s, cab, player) {
   setProp(cab, P_FLASH2, 0);
   safe(() => cab.dimension.playSound("vol_arcade.memory.break", cab.location));
   commitHighscore(GAME_ID7, player, reached);
-  const reward = scaleTickets(reached, 5);
+  const reward = guestPayout(player,cab)?0:scaleTickets(reached, 5);
   if (reward > 0) dispenseTickets(cab, TICKET_LOC7, reward, GAME_OVER_TICKS3 - 20);
   safe(() => player.onScreenDisplay.setActionBar(__i18n.M(tr("vol_arcade.memory.over", reached, reward))));
   system20.runTimeout(() => {
@@ -4555,7 +4576,7 @@ function onCabinetInteract2(cab, player) {
     return;
   }
   if (player.isSneaking && handleSneakModify(cab, player)) return;
-  if (!trySpendMoney(player, PLAY_COST, "记忆")) return;
+  if (!freeHopePlay(player, cab) && !trySpendMoney(player, PLAY_COST, "记忆")) return;
   startSession5(cab, player);
 }
 function maintain() {
@@ -4570,23 +4591,23 @@ function maintain() {
   }
 }
 function cleanup3() {
-  sessions8.clear();
-  for (const type of [BUTTON, BUTTON_FRONT, STARTER]) for (const e of findEntities({ type })) safe(() => e.remove());
+  // A player can already be playing when the delayed boot pass runs. Preserve
+  // live machines and their buttons. Scan each entity type just once per pass.
+  for (const type of [BUTTON, BUTTON_FRONT, STARTER]) for (const e of findEntities({ type })) {
+    if (!sessions8.has(safe(() => e.getDynamicProperty(OWNER5)))) safe(() => e.remove());
+  }
   for (const cab of findEntities({ type: CABINET5 })) {
+    if (sessions8.has(cab.id)) continue;
     setProp(cab, P_STATE2, 0);
     setProp(cab, P_RAISED, 0);
     for (let color = 0; color < COLORS; color++) setProp(cab, P_SLOT[color], color);
-    spawnStarter(cab);
+    spawnStarter(cab, true);
   }
-  for (const p of world17.getAllPlayers()) unseatPlayer2(p);
 }
 function initMemory() {
-  ensureLeaderboard(GAME_ID7, "\xA7dMemory \u2014 Longest Sequence");
   registerTicketAnchor(CABINET5, TICKET_LOC7);
-  for (const p of world17.getAllPlayers()) syncHighscore(GAME_ID7, p);
   cleanup3();
   system20.runTimeout(cleanup3, 40);
-  system20.runInterval(maintain, MAINT_TICK);
   world17.beforeEvents.playerInteractWithEntity.subscribe((e) => {
     const t = e.target;
     if (!t) return;
@@ -4619,16 +4640,13 @@ function initMemory() {
       }
     }
   });
-  world17.afterEvents.playerSpawn.subscribe((e) => {
-    unseatPlayer2(e.player);
-    syncHighscore(GAME_ID7, e.player);
-  });
 }
 
 
 export function initArcadeSystem() {
+  forPlayersOnLoad(recoverArcadeControls);
+  world2.afterEvents.playerSpawn.subscribe(({player}) => recoverArcadeControls(player));
   system6.run(() => {
-    initClock();
     initAnchorWatch();
     initTicketDispenser();
     initDino();
@@ -4832,4 +4850,68 @@ export function initArcadeSystem() {
     initTicketDeposit();
     console.warn("[ApocalypseLife] Arcade 6-machine system initialized (888 coins/play, ticket deposit active).");
   });
+}
+
+// Public cabinets use the same fill anchors, facing and protection as a
+// machine built with an admin cartridge. Do not touch unrelated blocks.
+const townMachines=new Map();
+// Each direction points from the player towards the rear of the cabinet.
+// The 3x2 claw cage extends towards +Z. Its console projects back to the aisle.
+const townLayout=[
+ ["dino",2533,2005,"east"],["bonk",2533,2008,"east"],
+ ["balldrop",2533,2011,"east"],["memory",2533,2014,"east"],
+ ["dance",2526,2013,"south"],["claw",2530,2016,"south"]
+];
+function alignTown(cab,yaw){
+  const current=cab.getRotation().y;
+  if(Math.abs(normYaw(current-yaw+180)-180)>.5)cab.setRotation({x:0,y:yaw});
+}
+export function ensureHopeArcade(dim){
+ for(const [game,x,z,facing] of townLayout){
+  const cart="vol_arcade:cartridge_"+game+"_admin",recipe=recipes.get(cart);
+  if(!recipe)continue;
+  const yaw=normYaw(cabinetYaw(facing,recipe.bakedFrontYaw??0)+180)-180;
+  const tracked=townMachines.get(game);
+  if(tracked?.isValid){alignTown(tracked,yaw);continue;}
+  const coreLoc={x,y:17,z},base=worldCell(coreLoc,facing,recipe.cabinetOffset);
+  const location={x:base.x+.5,y:base.y,z:base.z+.5};
+  if(!dim.getBlock(coreLoc))continue;
+  const known=dim.getEntities({type:recipe.cabinet,location,maxDistance:.8})[0];
+  if(known){
+   if(known.getDynamicProperty("vol_arcade:hope101")){
+    known.setDynamicProperty("vol_arcade:m_facing",facing);
+    alignTown(known,yaw);
+    for(const c of machineCells(known))anchorToCabinet.set(posKey(c.x,c.y,c.z),known.id);
+    townMachines.set(game,known);
+    if(game==="memory" && !sessions8.has(known.id))reprovisionCabinet(known);
+   }
+   continue;
+  }
+  const cells=recipe.fill.map(f=>({...worldCell(coreLoc,facing,f),block:f.block}));
+  const blocks=cells.map(c=>dim.getBlock(c));
+  if(blocks.some((b,i)=>!b || (!b.isAir && b.typeId!==cells[i].block)))continue;
+  if(dim.getPlayers({location,maxDistance:game==="claw"?2.5:1.1}).length)continue;
+  const cabinet=dim.spawnEntity(recipe.cabinet,location,{initialRotation:yaw});
+  const changed=[];
+  try{
+   cabinet.setDynamicProperty("vol_arcade:hope101",true);
+   cabinet.setDynamicProperty("vol_arcade:m_facing",facing);
+   cabinet.setRotation({x:0,y:yaw});
+   for(const [i,block] of blocks.entries())if(block.isAir){
+    const c=cells[i];
+    if(c.block==="minecraft:barrier")block.setType(c.block);
+    else if(!placeCellInDim(dim,c,c.block,offsetFacing(facing,recipe.fill[i].facingOffset)))
+     throw Error("Cannot install pad "+c.block);
+    changed.push(block);
+   }
+   registerBuiltMachine(cabinet,cart,cells,false);
+   recipe.onBuilt?.({cabinet,coreLoc,facing});
+   townMachines.set(game,cabinet);
+   system6.run(()=>{if(cabinet.isValid)alignTown(cabinet,yaw);});
+  }catch(e){
+   for(const block of changed)safe(()=>block.setType("minecraft:air"));
+   safe(()=>cabinet.remove());
+   throw e;
+  }
+ }
 }

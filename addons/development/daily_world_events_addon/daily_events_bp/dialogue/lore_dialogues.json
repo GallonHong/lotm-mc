@@ -1,129 +1,475 @@
 {
- "format_version": "1.17",
- "minecraft:npc_dialogue": {
-  "scenes": [
-   {
-    "scene_tag": "lore_101_main",
-    "npc_name": "快乐101 · 档案线人",
-    "text": "别站在风口发呆，幸存者。快乐 101 每天都有新消息传进来——想打听点什么？",
-    "buttons": [
-     { "name": "关于快乐 101", "commands": ["/dialogue open @s @initiator lore_101_city"] },
-     { "name": "关于都市传说", "commands": ["/dialogue open @s @initiator lore_101_backrooms"] },
-     { "name": "自动贩卖机的商品", "commands": ["/dialogue open @s @initiator lore_101_vending"] },
-     { "name": "关于街机城", "commands": ["/dialogue open @s @initiator lore_101_arcade"] }
+  "format_version": "1.17",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "lore_101_main",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "别站在风口发呆，幸存者。快乐 101 每天都有新消息传进来——想打听点什么？",
+        "buttons": [
+          {
+            "name": "关于快乐 101",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_city"
+            ]
+          },
+          {
+            "name": "关于都市传说",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_backrooms"
+            ]
+          },
+          {
+            "name": "自动贩卖机的商品",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_vending"
+            ]
+          },
+          {
+            "name": "关于街机城",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_arcade"
+            ]
+          },
+          {
+            "name": "曙光谷的搜救队",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_valley"
+            ]
+          },
+          {
+            "name": "旧时光的榜首",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_record"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_city",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "这片营地是几支幸存商队联合清出来的安全区。周围有重重防线和禁武令，没有自然灾害，也没人敢在这儿动枪。\n\n想在废土活得久，记得先把这儿当成你的大本营，补给、修枪、寄卖都能在这儿解决。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_backrooms",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "在市政府三楼，总有人听见奇怪的声音，然后再也没回来……\n\n值夜班的都说那栋楼半夜闹鬼。过了十二点，走廊尽头那盏坏了半年的灯就会亮。等它再熄下去，墙上就多了一扇门。",
+        "buttons": [
+          {
+            "name": "继续追问细节",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_backrooms_detail"
+            ]
+          },
+          {
+            "name": "谁在那里失踪了？",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_missing"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_backrooms_detail",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "逃出来的人语无伦次，只说墙面会变成潮湿发黄的旧壁纸，空气里有股甜腻的杏仁水味。\n\n真要撞进那个鬼地方，记得带上光谱面罩、杏仁水和闪光盾；遇到没有脸的家伙别掉以轻心，用枪清理掉细菌和笑魇还能捡到街机游戏券。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_missing",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "陈默，收旧电器的。那晚他去给三楼换灯管。零点十七分，他呼叫门卫，说自己绕了七圈，每一扇门都通往同一间办公室。\n\n门卫让他在门上画个记号。他刚画了一笔，整条走廊的门上都多了一笔。",
+        "buttons": [
+          {
+            "name": "后来有人找到他吗？",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_ferry"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_ferry",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "人没找到。倒是茅斯沼泽的黑沼摆渡人，托商队捎回来一张泡烂的工单。领料人是陈默，领了两根灯管。\n\n他还捎了句话，‘你们三楼的水，怎么流到我这儿来了？’",
+        "buttons": [
+          {
+            "name": "再看失踪记录",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_missing"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_valley",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "你打听陆远啊？翻翻这叠出勤照。下雨戴墨镜，起雾也戴。左边镜腿断过，他拿白胶布缠了一圈。\n\n我说给他领副新的，他偏不肯。说要是哪天给人抬回来，脸上全是泥，咱们也好一眼认出他。",
+        "buttons": [
+          {
+            "name": "他常去哪里？",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_table"
+            ]
+          },
+          {
+            "name": "再说说曙光谷",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_glasses"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_table",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "他每次带新人进城，都先去吃碗热面。靠窗，座位朝着城门。说要是外头又来人，自己一抬眼就能瞧见。\n\n上次出发前他跟老板说，下回多备一副筷子。老板还给他留着呢。",
+        "buttons": [
+          {
+            "name": "再看看出勤照",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_valley"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_glasses",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "曙光谷北口那段路，一到清晨，太阳就贴着山脊照过来。陆远说，新人走到那儿总爱拿手遮眼睛。\n\n他后来在搜救队的领用单上添了一行字，‘偏光墨镜，给头一回见到谷口日出的人。’",
+        "buttons": [
+          {
+            "name": "再看看出勤照",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_valley"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_vending",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "广场旁边的自动贩卖机你试过没？别看外壳锈得厉害，里面卖的日用补给和基础弹药都是商队压过利润的，性价比比外头黑市高多了。\n\n赶着出门摸金或者跑图前，顺手投几个币比自己现搓划算得多。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_arcade",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "说起来也邪门，没人知道街机城那批机子最早是从哪搞来的——有人说是灾变前地下仓库翻出来的，也有人发誓看见它们从一面贴着黄壁纸的墙里冒出来。\n\n反正只要玩小游戏能吐出游戏券，能在商城里换到史诗危险品防护服和光谱面罩，管它什么来头呢。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_forest_main",
+        "npc_name": "秋日森林 · 老守林人",
+        "text": "林子里的雾又重了，外乡人。别在树影里走太深，有事就直说。",
+        "buttons": [
+          {
+            "name": "主线与区域委托",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:board forest"
+            ]
+          },
+          {
+            "name": "关于秋日森林",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_lore"
+            ]
+          },
+          {
+            "name": "如果我有一块地就好了",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_land"
+            ]
+          },
+          {
+            "name": "林中异常与四季",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_seasons"
+            ]
+          },
+          {
+            "name": "多出来的树屋",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_cabin"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_forest_cabin",
+        "npc_name": "秋日森林 · 老守林人",
+        "text": "老伐木队在林子里搭过六间树屋，门上都烙了号。每回起雾，我从瞭望塔上一数，总有七盏灯。\n\n有回我壮着胆子摸过去，最远那间门上烙着一个零。",
+        "buttons": [
+          {
+            "name": "第零号树屋里有什么？",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_tower"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_forest_tower",
+        "npc_name": "秋日森林 · 老守林人",
+        "text": "炉子上温着壶茶，桌上摆着本巡林日志。翻到今天那页，墨水还没干。\n\n上面写着，‘傍晚，雾大。老守林人来过，没喝茶。’我当时偏要喝上一口。你猜怎么着？那行字就剩下‘老守林人来过’了。",
+        "buttons": [
+          {
+            "name": "那间树屋在哪儿？",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_cabin"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_forest_lore",
+        "npc_name": "秋日森林 · 老守林人",
+        "text": "灾变前这片林区是城里人周末露营的地方。后来第一波感染顺着公路蔓延进来，伐木队和游客没能全撤出去，林子里至今还留着抛锚的废车和旧营地。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_forest_land",
+        "npc_name": "秋日森林 · 老守林人",
+        "text": "总睡在荒郊野外可不行，夜里雨一淋、冷风一吹，命都要掉半条。\n\n想安稳落脚，打开背包里的指南针，进「地皮 / 家园」系统就能圈一块属于自己的地。圈好后既能防外人乱拆乱拿，还能在指南针里设好 Home 传送点，随时传回家休整。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_forest_seasons",
+        "npc_name": "秋日森林 · 老守林人",
+        "text": "别只防着树后的感染者——这片林子会跟着四季变天。赶上极寒夜或者酸雨天，没穿防寒防护装备千万别在外面硬扛。\n\n另外要是听见天上有动静，多半是突发事件或空投落林子里了，想去抢物资记得先看清周围有多少突变体。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_forest_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_swamp_main",
+        "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+        "text": "踩稳木板再迈步，沼泽底下的黑泥可不会把人吐出来。找我打听什么？",
+        "buttons": [
+          {
+            "name": "主线与区域委托",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:board swamp"
+            ]
+          },
+          {
+            "name": "关于茅斯沼泽",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_lore"
+            ]
+          },
+          {
+            "name": "沼泽里的怪物",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_combat"
+            ]
+          },
+          {
+            "name": "毒雾、水下与退路",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_survival"
+            ]
+          },
+          {
+            "name": "捞到过一张工单？",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_ticket"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_swamp_ticket",
+        "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+        "text": "那晚泵站的水倒着流，把一截黄地毯冲到了船头。我一捞，里头卷着两根灯管，夹着张快乐101市政府的维修单。陈默签的字。\n\n我把单子送回去了。可那两根灯管，我没敢留。",
+        "buttons": [
+          {
+            "name": "灯管怎么了？",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_lamps"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_swamp_lamps",
+        "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+        "text": "搁在船底，没接电，它们自己亮了。紧接着，船底有人敲了三下。\n\n我冲水里喊，‘陈默？’底下传来一声，‘三楼到了。’你要查那座沉没泵站，先去快乐101打听打听三楼出了什么事。",
+        "buttons": [
+          {
+            "name": "谁签的维修单？",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_ticket"
+            ]
+          },
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_swamp_lore",
+        "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+        "text": "灾变前这儿是一片排水系统塌掉的工业湿地，化工厂和旧医院全沉在黑泥底下。毒水渗进地下水之后，树林烂透了，连虫子和感染者都泡出了怪病，空气里永远带着一股腐臭。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_swamp_combat",
+        "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+        "text": "越往沼泽深处走，突变体的皮越厚。被一群怪围住别慌，先拿 G52 闪光盾右键定住它们几秒，再拉开距离点射。\n\n要是听见水底下有重物翻腾，八成是高危精英，弹药和护甲没凑齐前千万别硬闯。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_swamp_survival",
+        "npc_name": "茅斯沼泽 · 黑沼摆渡人",
+        "text": "沼泽常年湿冷，真想潜进积水废墟或河道摸物资，最好凑齐一套史诗深海潜水服——水下呼吸、夜视、加速全都有。\n\n包里常备几瓶杏仁水，中毒、反胃或虚弱时喝一口就能净化回血。真在泥里迷了路，趁没被战斗锁死，赶紧掏指南针传回快乐 101 保命。",
+        "buttons": [
+          {
+            "name": "返回话题列表",
+            "commands": [
+              "/dialogue open @s @initiator lore_swamp_main"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "lore_101_record",
+        "npc_name": "快乐101 · 档案线人",
+        "text": "你也注意到榜首了？陆远那天根本没排班。他拿自己的车票换了一个孩子的位置。值班簿还留着呢。",
+        "buttons": [
+          {
+            "name": "看看出勤照",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_valley"
+            ]
+          },
+          {
+            "name": "打听其他情报",
+            "commands": [
+              "/dialogue open @s @initiator lore_101_main"
+            ]
+          }
+        ]
+      }
     ]
-   },
-   {
-    "scene_tag": "lore_101_city",
-    "npc_name": "快乐101 · 档案线人",
-    "text": "这片营地是几支幸存商队联合清出来的安全区。周围有重重防线和禁武令，没有自然灾害，也没人敢在这儿动枪。\n\n想在废土活得久，记得先把这儿当成你的大本营，补给、修枪、寄卖都能在这儿解决。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_101_backrooms",
-    "npc_name": "快乐101 · 档案线人",
-    "text": "在市政府三楼，总有人听见奇怪的声音，然后再也没回来……",
-    "buttons": [
-     { "name": "继续追问细节", "commands": ["/dialogue open @s @initiator lore_101_backrooms_detail"] },
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_101_backrooms_detail",
-    "npc_name": "快乐101 · 档案线人",
-    "text": "逃出来的人语无伦次，只说墙面会变成潮湿发黄的旧壁纸，空气里有股甜腻的杏仁水味。\n\n真要撞进那个鬼地方，记得带上光谱面罩、杏仁水和闪光盾；遇到没有脸的家伙别掉以轻心，用枪清理掉细菌和笑魇还能捡到街机游戏券。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_101_vending",
-    "npc_name": "快乐101 · 档案线人",
-    "text": "广场旁边的自动贩卖机你试过没？别看外壳锈得厉害，里面卖的日用补给和基础弹药都是商队压过利润的，性价比比外头黑市高多了。\n\n赶着出门摸金或者跑图前，顺手投几个币比自己现搓划算得多。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_101_arcade",
-    "npc_name": "快乐101 · 档案线人",
-    "text": "说起来也邪门，没人知道街机城那批机子最早是从哪搞来的——有人说是灾变前地下仓库翻出来的，也有人发誓看见它们像后室的墙一样凭空冒出来。\n\n反正只要玩小游戏能吐出游戏券，能在商城里换到史诗危险品防护服和光谱面罩，管它什么来头呢。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_101_main"] }
-    ]
-   },
-
-   {
-    "scene_tag": "lore_forest_main",
-    "npc_name": "秋日森林 · 老守林人",
-    "text": "林子里的雾又重了，外乡人。别在树影里走太深，有事就直说。",
-    "buttons": [
-     { "name": "关于秋日森林", "commands": ["/dialogue open @s @initiator lore_forest_lore"] },
-     { "name": "如果我有一块地就好了", "commands": ["/dialogue open @s @initiator lore_forest_land"] },
-     { "name": "林中异常与四季", "commands": ["/dialogue open @s @initiator lore_forest_seasons"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_forest_lore",
-    "npc_name": "秋日森林 · 老守林人",
-    "text": "灾变前这片林区是城里人周末露营的地方。后来第一波感染顺着公路蔓延进来，伐木队和游客没能全撤出去，林子里至今还留着抛锚的废车和旧营地。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_forest_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_forest_land",
-    "npc_name": "秋日森林 · 老守林人",
-    "text": "总睡在荒郊野外可不行，夜里雨一淋、冷风一吹，命都要掉半条。\n\n想安稳落脚，打开背包里的指南针，进「地皮 / 家园」系统就能圈一块属于自己的地。圈好后既能防外人乱拆乱拿，还能在指南针里设好 Home 传送点，随时传回家休整。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_forest_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_forest_seasons",
-    "npc_name": "秋日森林 · 老守林人",
-    "text": "别只防着树后的感染者——这片林子会跟着四季变天。赶上极寒夜或者酸雨天，没穿防寒防护装备千万别在外面硬扛。\n\n另外要是听见天上有动静，多半是突发事件或空投落林子里了，想去抢物资记得先看清周围有多少突变体。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_forest_main"] }
-    ]
-   },
-
-   {
-    "scene_tag": "lore_swamp_main",
-    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
-    "text": "踩稳木板再迈步，沼泽底下的黑泥可不会把人吐出来。找我打听什么？",
-    "buttons": [
-     { "name": "关于茅斯沼泽", "commands": ["/dialogue open @s @initiator lore_swamp_lore"] },
-     { "name": "沼泽里的怪物", "commands": ["/dialogue open @s @initiator lore_swamp_combat"] },
-     { "name": "毒雾、水下与退路", "commands": ["/dialogue open @s @initiator lore_swamp_survival"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_swamp_lore",
-    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
-    "text": "灾变前这儿是一片排水系统塌掉的工业湿地，化工厂和旧医院全沉在黑泥底下。毒水渗进地下水之后，树林烂透了，连虫子和感染者都泡出了怪病，空气里永远带着一股腐臭。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_swamp_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_swamp_combat",
-    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
-    "text": "越往沼泽深处走，突变体的皮越厚。被一群怪围住别慌，先拿 G52 闪光盾右键定住它们几秒，再拉开距离点射。\n\n要是听见水底下有重物翻腾，八成是高危精英，弹药和护甲没凑齐前千万别硬闯。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_swamp_main"] }
-    ]
-   },
-   {
-    "scene_tag": "lore_swamp_survival",
-    "npc_name": "茅斯沼泽 · 黑沼摆渡人",
-    "text": "沼泽常年湿冷，真想潜进积水废墟或河道摸物资，最好凑齐一套史诗深海潜水服——水下呼吸、夜视、加速全都有。\n\n包里常备几瓶杏仁水，中毒、反胃或虚弱时喝一口就能净化回血。真在泥里迷了路，趁没被战斗锁死，赶紧掏指南针传回快乐 101 保命。",
-    "buttons": [
-     { "name": "返回话题列表", "commands": ["/dialogue open @s @initiator lore_swamp_main"] }
-    ]
-   }
-  ]
- }
+  }
 }

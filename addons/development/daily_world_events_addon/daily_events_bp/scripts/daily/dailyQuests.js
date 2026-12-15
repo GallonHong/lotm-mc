@@ -1,4 +1,5 @@
 export const DAILY_QUEST_REGISTRY = Object.freeze({
+ make_parts: {type:"craft_group",title:"制作半成品 ×3",targetId:"parts",required:3,activity:25,rewardId:"daily_comprehensive"},
  collect_logs_32: { type: "inventory", title: "收集木材 ×32", targetId: "logs", required: 32, activity: 25, rewardId: "daily_collect" },
  collect_logs_48: { type: "inventory", title: "收集木材 ×48", targetId: "logs", required: 48, activity: 25, rewardId: "daily_collect" },
  collect_rotten: { type: "inventory", title: "收集腐肉 ×24", targetId: "rotten", required: 24, activity: 25, rewardId: "daily_collect" },

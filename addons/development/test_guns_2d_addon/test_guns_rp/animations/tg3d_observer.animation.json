@@ -1,0 +1,39 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.observer.right": {
+      "loop": true,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "(v.is_holding_pistol ? 16 : (v.ob_heavy ? 8 : 11))*v.ob_low + 27*v.ob_run + 4*v.ob_step + 13*v.ob_service - 9*v.ob_check",
+            "15*v.ob_run + 8*v.ob_service - 14*v.ob_check + 6*v.ob_turn",
+            "-13*v.ob_run - 23*v.ob_service + 22*v.ob_turn"
+          ],
+          "position": [
+            "1.05*v.ob_ready - 0.45*v.tg3d_tp_aim + 0.9*v.ob_service + 1.1*v.ob_check",
+            "0.7*v.ob_ready - 0.6*v.ob_low - 0.8*v.ob_run + 0.18*v.ob_kick + 0.55*v.ob_check",
+            "0.92*v.ob_kick + 0.75*v.ob_service + 0.4*v.ob_check"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.observer.left": {
+      "loop": true,
+      "bones": {
+        "leftArm": {
+          "rotation": [
+            "(v.is_holding_pistol ? 16 : (v.ob_heavy ? 8 : 11))*v.ob_low + 27*v.ob_run + 4*v.ob_step + 13*v.ob_service - 9*v.ob_check + 27*v.ob_reach + 7*v.ob_turn",
+            "15*v.ob_run + 8*v.ob_service - 14*v.ob_check + 6*v.ob_turn - 13*v.ob_reach",
+            "-13*v.ob_run - 23*v.ob_service + 22*v.ob_turn + 16*v.ob_reach"
+          ],
+          "position": [
+            "-0.65*v.ob_ready + 1.2*v.ob_reach - 0.8*v.ob_turn",
+            "0.7*v.ob_ready - 0.6*v.ob_low - 0.8*v.ob_run + 0.18*v.ob_kick + 0.55*v.ob_check - 1.2*v.ob_reach",
+            "0.92*v.ob_kick + 0.75*v.ob_service + 0.4*v.ob_check + 2.15*v.ob_reach"
+          ]
+        }
+      }
+    }
+  }
+}

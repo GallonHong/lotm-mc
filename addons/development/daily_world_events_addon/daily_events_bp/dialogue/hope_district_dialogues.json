@@ -1,0 +1,211 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "hope_lin_departure",
+        "npc_name": "林岚",
+        "text": "开发区刚来了封电报。八十七天了，101-073 还没到站。小满问，跟她一块儿上车的人都去哪儿了。\n\n坐公共班车去101开发区，接待站的周建国在等你。",
+        "buttons": [
+          {
+            "name": "第二章 · 未抵达的末班车",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk depart"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_lin_departure_wait",
+        "npc_name": "林岚",
+        "text": "小满让我捎句话，她已经学会存分了。\n\n开发区来了封电报。八十七天了，101-073 还没到站。坐公共班车去101开发区，找接待站的周建国。",
+        "buttons": [
+          {
+            "name": "第二章 · 未抵达的末班车",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk depart"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_zhou_idle",
+        "npc_name": "周建国",
+        "text": "房子没盖完，门牌倒先挂好了。人到了要能找到家。\n\n来办接驳登记的，先找快乐101西门的林岚。",
+        "buttons": [
+          {
+            "name": "查看主线",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_zhou_step23",
+        "npc_name": "周建国",
+        "text": "十七个人，三间房，钥匙一把都没人来领。\n\n接待站挂着安置图。帮我挨家看看，兴许有人留了口信。",
+        "buttons": [
+          {
+            "name": "接过登记簿",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step23"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_zhou_step36",
+        "npc_name": "周建国",
+        "text": "我在候车室坐到天亮，车没来，第二天却收到了签收回执。\n\n拿上钥匙，去客运站终端右边的柜子里找。",
+        "buttons": [
+          {
+            "name": "接过钥匙",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step36"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_zhou_after",
+        "npc_name": "周建国",
+        "text": "别急着拆那几张床。医院的回执多了一个名字，我们得把这个人也找回来。",
+        "buttons": [
+          {
+            "name": "查看记录",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_xu_idle",
+        "npc_name": "许念",
+        "text": "别碰灭着的那盏小灯。302 的孩子答应过我，她到了会亲手把它拉亮。",
+        "buttons": [
+          {
+            "name": "查看主线",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_xu_step30",
+        "npc_name": "许念",
+        "text": "总算来电了。路边还有个伤员，先帮我补三卷绷带吧。\n\n这瓶水和这卷绷带留给他。肾上腺素你带着，倒下时能用得上。",
+        "buttons": [
+          {
+            "name": "收下急救物资",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step30"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_xu_step35",
+        "npc_name": "许念",
+        "text": "她上车了？还攥着那张票吗？\n\n我等了八十七天，总算知道她走出了那栋楼。周师傅收着当晚的回执，去找他吧。",
+        "buttons": [
+          {
+            "name": "交给她登车记录",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step35"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_xu_after",
+        "npc_name": "许念",
+        "text": "今天早上我去给302换了灯泡。这样不管她什么时候回来，一拉就会亮。",
+        "buttons": [
+          {
+            "name": "查看记录",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_zhou_handover",
+        "npc_name": "周建国",
+        "text": "屋顶还在漏雨。帮我凑 32 根原木、24 块圆石、8 块铁锭和 3 个机械零件。木头混着用也行。",
+        "buttons": [
+          {
+            "name": "上交重建物资",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk handover"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_xu_handover",
+        "npc_name": "许念",
+        "text": "给我 3 卷绷带，背包里现成的就行。不够的话，白羊毛和纸各一份能做 2 卷。再留 1 卷和 1 瓶水给担架上的伤员。",
+        "buttons": [
+          {
+            "name": "制作或交付绷带",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk handover"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      }
+    ]
+  }
+}

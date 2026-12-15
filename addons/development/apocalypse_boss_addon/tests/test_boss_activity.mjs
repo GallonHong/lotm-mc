@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {isWeeklyBoss,isLiveEntity,weeklyRoom} from '../apocalypse_boss_bp/scripts/weeklyRaid.js';
+const js=readFileSync(new URL('../apocalypse_boss_bp/scripts/bossActivity.js',import.meta.url),'utf8').replace(/^import .*$/gm,'').replace('export function','function');
+let calls=0,scans=0,driver=null;
+const signal=()=>({subscribe(fn){this.send=fn;}});
+const afterEvents={entitySpawn:signal(),entityLoad:signal(),entityRemove:signal(),playerSpawn:signal(),playerDimensionChange:signal()};
+const dimension={id:'minecraft:overworld',getEntities(){scans++;return [];}};
+const make=(id,x,typeId='minecraft:player',room=null)=>{
+ const tags=room?['weekly:room:'+room,typeId==='minecraft:player'?'weekly:participant':'weekly:boss']:[];
+ return {id,typeId,location:{x,y:64,z:0},dimension,isValid(){return !this.invalid;},getTags:()=>tags,hasTag:t=>tags.includes(t)};
+};
+const ordinary=make('a',0),weekly=make('b',0,'minecraft:player','sirok');
+const players=[ordinary,make('c',0),weekly,make('d',0,'minecraft:player','sirok')];
+const world={afterEvents,getAllPlayers(){calls++;return players;}};
+const system={run:fn=>fn(),runInterval(fn,ticks){assert.equal(driver,null);assert.equal(ticks,10);driver=fn;return 1;},clearRun:()=>driver=null};
+const install=Function('world','system','isWeeklyBoss','isLiveEntity','weeklyRoom','isCombatExcluded',js+';return installBossActivity;')(world,system,isWeeklyBoss,isLiveEntity,weeklyRoom,p=>p.downed);
+const seen=[],removed=[];
+install(new Set(['apoc_boss:sandworm']),e=>seen.push(e.id),(e,p)=>seen.push(e.id+'-'+p.id),id=>removed.push(id));
+assert.equal(calls,1);assert.equal(scans,1);assert.equal(driver,null);
+const boss=make('normal',48,'apoc_boss:mutant_drowned');
+const room=make('raid',72,'apoc_boss:sandworm','sirok');
+const other=make('other',1,'apoc_boss:sandworm','mogathul');
+for(const entity of [boss,room,other]){afterEvents.entitySpawn.send({entity});afterEvents.entityLoad.send({entity});}
+driver();assert.deepEqual(seen,['normal','raid-b']);assert.equal(calls,2);
+seen.length=0;boss.location.x=48.01;weekly.downed=true;
+driver();assert.deepEqual(seen,['raid-d']);
+seen.length=0;room.location.y=65;
+driver();assert.deepEqual(seen,[]);
+room.invalid=true;afterEvents.entityRemove.send({removedEntityId:'other'});boss.invalid=true;
+driver();assert.equal(driver,null);assert.equal(removed.length,3);assert.equal(scans,1);
+boss.invalid=false;boss.location.x=10;afterEvents.entityLoad.send({entity:boss});driver();
+assert.deepEqual(seen,['normal']);
+console.log('Boss activity: idle stop, reload, 48/72 boundaries, downed exclusion and room isolation passed');

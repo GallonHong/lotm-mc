@@ -1,4 +1,4 @@
-import { world, system, EquipmentSlot } from '@minecraft/server';
+import { system, EquipmentSlot } from '@minecraft/server';
 import { updateActionBar } from './ui.js';
 import { pvpCanOperate } from './utils/pvpRules.js';
 import { JETPACK_TUNING } from '../data/jetpack.js';
@@ -14,58 +14,39 @@ export class JetpackEngine {
   } catch { return false; }
  }
 
- static onTick() {
-  const currentTick = system.currentTick;
-  const allPlayers = world.getAllPlayers();
-
-  for (const player of allPlayers) {
-   if (!player || !player.isValid) continue;
-   if (!pvpCanOperate(player)) { this.playerJumpStates.delete(player.id); continue; }
-
-   let isJetpackEquipped = false;
-
-   try {
-    const equippable = player.getComponent('minecraft:equippable');
-    if (equippable) {
-     const chest = equippable.getEquipment(EquipmentSlot.Chest);
-     if (chest && (chest.typeId === 'test_gun:jetpack' || chest.typeId === 'apex:jetpack')) {
-      isJetpackEquipped = true;
-     }
-    }
-   } catch {}
-
-   if (!isJetpackEquipped || !this.isAlive(player)) {
-    this.playerJumpStates.delete(player.id);
-    continue;
-   }
-
-   let state = this.playerJumpStates.get(player.id);
-   if (!state) {
-    state = { wasJumping: false, lastJumpTick: 0, nextReadyTick: 0 };
-    this.playerJumpStates.set(player.id, state);
-   }
-
-   const isJumpingNow = player.isJumping;
-   const justPressedJump = isJumpingNow && !state.wasJumping;
-
-   if (justPressedJump) {
-    const timeSinceLastJump = currentTick - state.lastJumpTick;
-    const isAirborne = player.isFalling || timeSinceLastJump <= JETPACK_TUNING.doubleJumpWindowTicks;
-
-    if (isAirborne) {
-     if (currentTick >= state.nextReadyTick) {
-      this.activateJetThrust(player, currentTick, state);
-     } else {
-      const remainSec = Math.max(0, (state.nextReadyTick - currentTick) / 20).toFixed(1);
-      updateActionBar(player, `§c喷气推进器充能中 (剩余 ${remainSec}s)!`);
-     }
-    }
-    state.lastJumpTick = currentTick;
-   }
-
-   state.wasJumping = isJumpingNow;
-   try { updateJetpackThrustVisuals(player, state, currentTick); } catch { delete state.jetpackVisual; }
+ static tickPlayer(player, chestId) {
+  if (!player?.isValid) return;
+  if ((chestId !== 'test_gun:jetpack' && chestId !== 'apex:jetpack') || !pvpCanOperate(player) || !this.isAlive(player)) {
+   this.playerJumpStates.delete(player.id);
+   return;
   }
+  const currentTick = system.currentTick;
+  let state = this.playerJumpStates.get(player.id);
+  if (!state) {
+   state = { wasJumping: false, lastJumpTick: 0, nextReadyTick: 0 };
+   this.playerJumpStates.set(player.id, state);
+  }
+
+  const isJumpingNow = player.isJumping;
+  const justPressedJump = isJumpingNow && !state.wasJumping;
+
+  if (justPressedJump) {
+   const timeSinceLastJump = currentTick - state.lastJumpTick;
+   const isAirborne = player.isFalling || timeSinceLastJump <= JETPACK_TUNING.doubleJumpWindowTicks;
+
+   if (isAirborne) {
+    if (currentTick >= state.nextReadyTick) {
+     this.activateJetThrust(player, currentTick, state);
+    } else {
+     const remainSec = Math.max(0, (state.nextReadyTick - currentTick) / 20).toFixed(1);
+     updateActionBar(player, `§c喷气推进器充能中 (剩余 ${remainSec}s)!`);
+    }
+   }
+   state.lastJumpTick = currentTick;
+  }
+
+  state.wasJumping = isJumpingNow;
+  try { updateJetpackThrustVisuals(player, state, currentTick); } catch { delete state.jetpackVisual; }
  }
 
  static activateJetThrust(player, currentTick, state) {

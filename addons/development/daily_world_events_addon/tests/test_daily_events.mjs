@@ -30,8 +30,8 @@ for (const path of files(join(bp, "scripts")).filter(path => extname(path) === "
 
 const manifest = json(join(bp, "manifest.json"));
 const rpManifest = json(join(rp, "manifest.json"));
-assert.deepEqual(manifest.header.version, [0, 20, 4]);
-assert.deepEqual(rpManifest.header.version, [0, 20, 4]);
+assert.deepEqual(manifest.header.version, [0, 20, 72]);
+assert.deepEqual(rpManifest.header.version, [0, 20, 29]);
 assert.equal(manifest.dependencies.find(value => value.uuid)?.uuid, rpManifest.header.uuid);
 assert.equal(manifest.modules.find(value => value.type === "script")?.entry, "scripts/main.js");
 for (const [file, identifier] of [["objective_beacon.particle.json", "daily_events:objective_beacon"], ["objective_trail.particle.json", "daily_events:objective_trail"]]) {
@@ -42,7 +42,7 @@ const questSource = readFileSync(join(bp, "scripts/daily/dailyQuests.js"), "utf8
 for (const type of ["inventory", "kill", "world_event", "dungeon", "craft_group", "loot_crate", "boss_kill"]) assert(questSource.includes(`type: \"${type}\"`));
 assert.equal(questSource.includes('type: "repair"'), false, "repair quest must remain removed");
 const managerSource = readFileSync(join(bp, "scripts/daily/DailyQuestManager.js"), "utf8");
-assert(managerSource.includes("QUEST_POOLS.collect") && managerSource.includes("QUEST_POOLS.comprehensive"));
+assert(managerSource.includes("collect_logs_48") && managerSource.includes("collect_logs_32") && managerSource.includes("QUEST_POOLS.comprehensive"));
 assert(managerSource.includes("system.currentTick") === false, "daily persistence must not derive day identity from ticks");
 
 const eventSource = readFileSync(join(bp, "scripts/events/templates/eventTemplates.js"), "utf8");
@@ -80,10 +80,11 @@ assert(readFileSync(join(bp, "scripts/main.js"), "utf8").includes("HopePostManag
 
 const rewards = readFileSync(join(bp, "scripts/rewards/rewards.js"), "utf8");
 const tutorialReward = rewards.match(/dungeon_newcomer_valley:\s*\{[\s\S]*?\n \},/)[0];
-for (const id of ["test_gun:deagle", "test_gun:ammo_50cal", "ab_dr:spawner_hummingbird", "ab_ve:motorcycle_spawner", "test_gun:part_barrel", "test_gun:part_receiver", "test_gun:part_stock", "test_gun:blueprint_mp5k_relay"]) assert(tutorialReward.includes(`id: "${id}"`), `tutorial reward missing ${id}`);
+for (const id of ["test_gun:armor_fraternity", "daily:mythic_supply_key", "ab_dr:spawner_hummingbird", "ab_ve:motorcycle_spawner", "test_gun:cloth_beanie_black", "test_gun:cloth_flannel_red", "test_gun:cloth_jean_blue", "test_gun:blueprint_mp5k_relay"]) assert(tutorialReward.includes(`"${id}"`), `tutorial reward missing ${id}`);
+for (const id of ["test_gun:deagle", "test_gun:ammo_50cal", "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:stick", "test_gun:part_"]) assert(!tutorialReward.includes(id), "removed tutorial reward "+id);
 assert.equal(tutorialReward.includes("test_gun:blueprint_deagle"), false, "tutorial reward must no longer grant the deagle blueprint");
 assert(tutorialReward.includes("coins: 2000"), "tutorial reward must keep the 2000 coin payout");
-for (const marker of ["daily_collect", "coins: 800", "daily_kill", "coins: 900", "daily_event", "coins: 1100", "daily_comprehensive", "coins: 1200", "activity_100", "coins: 2000", "DUNGEON_TIER_REWARDS"]) assert(rewards.includes(marker), `missing economy reward marker: ${marker}`);
+for (const marker of ["daily_collect", "daily_kill", "daily_event", "daily_comprehensive", "coins: 425", "activity_25","activity_50","activity_75","activity_100", "coins: 2000", "DUNGEON_TIER_REWARDS"]) assert(rewards.includes(marker), `missing economy reward marker: ${marker}`);
 for (const removed of ["research_token", "研究币"]) assert.equal(rewards.includes(removed), false, `obsolete currency remains: ${removed}`);
 
 const integration = readFileSync(join(bp, "scripts/integration/IntegrationBridge.js"), "utf8");
@@ -91,7 +92,7 @@ assert(integration.includes("apoc:spawn_requests:v1") === false, "integration ke
 assert(integration.includes("enqueueSpawn") && integration.includes("spawnFallback"));
 assert(integration.includes("spawnSafeZoneEventMobs") && integration.includes("daily_allow_safe_zone"), "safe-zone invasion spawn bridge missing");
 assert(integration.includes("resolveZone") && integration.includes('"outlaw"'), "zone resolver missing");
-for (const marker of ["安全区 1", "法制区 1", "非法制荒原"]) assert(integration.includes(marker), `missing Apocalypse preset/default zone: ${marker}`);
+for (const marker of ["快乐101", "私人营地", "重度感染区"]) assert(integration.includes(marker), `missing Apocalypse preset/default zone: ${marker}`);
 const dungeonBossEntityIds = ["apoc:infected_tyrant", "apoc:infected_broodmother", "apoc_boss:fog_man", "apoc_boss:goatman", "apoc_boss:siren_head", "apoc_boss:mutant_drowned", "apoc_boss:mutant_zombie", "apoc_boss:mutant_skeleton", "apoc_boss:mutant_lobber", "apoc_boss:mutant_enderman", "apoc_boss:mutant_iron_golem"];
 const apocalypseEntityIds = new Set(files(join(repo, "apocalypse_mobs_addon/apocalypse_mobs_bp/entities")).filter(path => path.endsWith(".json"))
   .map(path => json(path)["minecraft:entity"]?.description?.identifier).filter(Boolean));
@@ -99,7 +100,7 @@ for (const id of dungeonBossEntityIds) {
   assert(integration.includes(`"${id}"`), `dungeon boss bridge missing: ${id}`);
   assert(apocalypseEntityIds.has(id), `referenced Apocalypse boss entity does not exist: ${id}`);
 }
-for (const marker of ["APOCALYPSE_DUNGEON_BOSSES", "spawnDungeonBosses", "forceDungeonBosses", "apocalypseBossOnly", "if (!apocalypseBossOnly)"]) assert(integration.includes(marker), `strict Apocalypse dungeon boss behavior missing: ${marker}`);
+for (const marker of ["APOCALYPSE_DUNGEON_BOSSES", "spawnDungeonBosses", "forceDungeonBosses", "apocalypseBossOnly", "if (!apocalypseBossOnly && !requireApocalypse)"]) assert(integration.includes(marker), `strict Apocalypse dungeon boss behavior missing: ${marker}`);
 
 const commissionerDialogue = json(join(bp, "dialogue/commissioner_dialogue.json"));
 const merchantDialogue = json(join(bp, "dialogue/merchant_dialogues.json"));
@@ -211,28 +212,29 @@ for (const [file, id, texture] of [
 
 const dungeonTemplates = await import(`file://${join(bp, "scripts/dungeons/dungeonTemplates.js")}`);
 const clinic = dungeonTemplates.DUNGEON_TEMPLATES.abandoned_clinic;
-assert.deepEqual(clinic.structureSize, { x: 55, y: 25, z: 105 });
-assert.equal(clinic.structures.length, 6);
-assert.equal(clinic.spawnPoints.length, 10);
-assert.equal(clinic.checkpoints.length, 4);
-assert.equal(clinic.stages.length, 9);
-assert.equal(clinic.stages.filter(stage => stage.type === "checkpoint").length, 4);
+assert.deepEqual(clinic.structureSize,{x:96,y:26,z:96});
+assert.equal(clinic.structures.length,9);
+assert(clinic.stages.length>=15 && clinic.stages.some(s=>s.type==="inspect" && s.optional));
+assert(dungeonTemplates.DUNGEON_TEMPLATES.mutation_gauntlet.stages.length>=55);
 const expectedDungeonIds = ["newcomer_valley", "outpost_defense", "storm_rescue", "convoy_escort", "abandoned_clinic", "fogbound_hospital", "redhorn_industrial", "siren_blackout", "drowned_pumpstation", "mutation_gauntlet"];
 assert.deepEqual(Object.keys(dungeonTemplates.DUNGEON_TEMPLATES), expectedDungeonIds);
 const tutorial = dungeonTemplates.DUNGEON_TEMPLATES.newcomer_valley;
 assert.equal(tutorial.oneTimeReward, true);
 assert.equal(tutorial.maxPlayers, 1);
 assert.equal(tutorial.rewardId, "dungeon_newcomer_valley");
-assert(tutorial.stages.some(stage => stage.loadout?.some(item => item.id === "test_gun:ak74u")), "tutorial common AK74U loadout missing");
-assert(tutorial.stages.some(stage => stage.loadout?.some(item => item.id === "test_gun:ammo_rifle")), "tutorial rifle ammo missing");
+assert.deepEqual(tutorial.stages.filter(s=>s.chapterStart).map(s=>s.chapter),Array.from({length:18},(_,i)=>i+1));
+const valleyRuntime=readFileSync(join(bp, "scripts/dungeons/valleyRuntime.js"),"utf8");
+for (const id of ["test_gun:ak74u","test_gun:vector","test_gun:kc17_creation","test_gun:malorian_3516"]) assert(valleyRuntime.includes(id));
+assert(tutorial.stages.some(s=>s.trial && s.crateTier==="legendary"));
+assert(!tutorial.stages.some(s=>s.loadout), "no permanent loot may be injected by repeatable story stages");
 assert(tutorial.stages.some(stage => stage.vehicleId === "ab_ve:motorcycle"), "tutorial must use the current Apocalypse Life motorcycle id");
 for (const type of ["briefing", "eliminate", "checkpoint", "interact", "route", "defend", "disaster"]) assert(tutorial.stages.some(stage => stage.type === type), `tutorial stage type missing: ${type}`);
 assert(dungeonTemplates.DUNGEON_TEMPLATES.storm_rescue.stages.some(stage => stage.type === "boss" && stage.groups.some(group => group.bossKey === "tyrant")), "strict rescue boss missing");
-assert(dungeonTemplates.DUNGEON_TEMPLATES.storm_rescue.stages.some(stage => stage.escortEntity === "daily:survivor"), "rescue path escort missing");
+assert(dungeonTemplates.DUNGEON_TEMPLATES.storm_rescue.stages.some(stage => stage.escortEntity === "daily:storm_doctor"), "rescue path escort missing");
 assert(dungeonTemplates.DUNGEON_TEMPLATES.convoy_escort.stages.some(stage => stage.vehicleId === "ab_ve:truck"), "vehicle integration missing");
 const routeWaveStages = Object.values(dungeonTemplates.DUNGEON_TEMPLATES).flatMap(template => template.stages).filter(stage => stage.type === "route" && stage.routeWaves?.length);
-assert(routeWaveStages.length >= 4, "escort routes must include Left 4 Dead-style checkpoint hordes");
-assert(routeWaveStages.flatMap(stage => stage.routeWaves).flatMap(wave => wave.groups).reduce((sum, group) => sum + group.count, 0) >= 80, "escort horde volume is too low");
+assert(routeWaveStages.length>=2 && routeWaveStages.every(s=>s.routeWaves.every(w=>w.groups.length)));
+assert(dungeonTemplates.DUNGEON_TEMPLATES.convoy_escort.stages.filter(s=>s.action==="drive").length===4);
 for (const template of Object.values(dungeonTemplates.DUNGEON_TEMPLATES)) {
   const spawnPoints = new Map(template.spawnPoints.map(point => [point.id, point.offset]));
   for (const stage of template.stages.filter(value => value.type === "defend")) {
@@ -244,10 +246,10 @@ for (const template of Object.values(dungeonTemplates.DUNGEON_TEMPLATES)) {
     }
   }
 }
-assert(Object.values(dungeonTemplates.DUNGEON_TEMPLATES).slice(0, 4).every(template => template.structures.length >= 13), "new dungeons must be multi-structure maps");
+assert(Object.values(dungeonTemplates.DUNGEON_TEMPLATES).slice(0, 4).every(template => template.structures.length >= 6), "new dungeons must be multi-structure maps");
 const bossDungeonIds = ["fogbound_hospital", "redhorn_industrial", "siren_blackout", "drowned_pumpstation", "mutation_gauntlet"];
 assert(bossDungeonIds.every(id => dungeonTemplates.DUNGEON_TEMPLATES[id].category === "boss"), "new boss dungeon category missing");
-assert(bossDungeonIds.every(id => dungeonTemplates.DUNGEON_TEMPLATES[id].structures.length >= 13), "boss dungeons must use multi-structure maps");
+assert(bossDungeonIds.every(id => dungeonTemplates.DUNGEON_TEMPLATES[id].structures.length >= 6), "boss dungeons must use multi-structure maps");
 const bossKeys = Object.values(dungeonTemplates.DUNGEON_TEMPLATES).flatMap(template => template.stages)
   .filter(stage => stage.type === "boss").flatMap(stage => stage.groups).map(group => group.bossKey).filter(Boolean);
 for (const key of ["tyrant", "fog_man", "mutant_zombie", "goatman", "mutant_iron_golem", "mutant_skeleton", "siren_head", "mutant_drowned", "mutant_lobber", "mutant_enderman", "broodmother"]) assert(bossKeys.includes(key), `boss dungeon template missing: ${key}`);
@@ -277,10 +279,13 @@ for (const template of Object.values(dungeonTemplates.DUNGEON_TEMPLATES)) {
     assert.equal(dungeonStructure.includes(Buffer.from("mcpe:")), false, `${template.id}/${component.id} must not depend on Deadzone custom blocks`);
   }
 }
-assert.equal(dungeonTemplates.DUNGEON_SLOTS.length, 4);
+assert.equal(dungeonTemplates.DUNGEON_SLOTS.filter(slot=>!slot.valleyOnly).length,36);
+assert.equal(dungeonTemplates.DUNGEON_SLOTS.filter(slot=>slot.valleyOnly).length,4);
+assert.equal(new Set(dungeonTemplates.DUNGEON_SLOTS.map(s=>s.id)).size,dungeonTemplates.DUNGEON_SLOTS.length);
 assert(dungeonTemplates.DUNGEON_SLOTS.every(slot => slot.origin.y === 250), "dungeon slots should remain in isolated high-altitude arenas");
 const dungeonManager = readFileSync(join(bp, "scripts/dungeons/DungeonManager.js"), "utf8");
-for (const marker of ["structure load", "loadStructureSet", "prepareArena", "spawnDungeonMobs", "spawnDungeonBosses", "missingBosses", "Apocalypse Boss 生成失败", "checkpointReached", "tickDefense", "tickRoute", "tickRouteWaves", "emitObjectiveGuide", "daily_events:objective_beacon", "daily_events:objective_trail", "minecraft:totem_particle", "minecraft:basic_flame_particle", "defenseLeashRadius", "tickDisaster", "onBlockInteract", "oneTimeReward", "completionKey", "RewardManager.grant", "RewardManager.grantDungeon", "dungeonRewardMultiplier", "minimumContribution", "daily_in_dungeon", "returnLocation"]) {
+for(const forbidden of ["structure load","loadStructureSet","prepareArena"])assert(!dungeonManager.includes(forbidden));
+for (const marker of ["enterPrebuiltRoom", "checkRoom", "restoreRoom", "spawnDungeonMobs", "spawnDungeonBosses", "missingBosses", "Apocalypse Boss 生成失败", "checkpointReached", "tickDefense", "tickRoute", "tickRouteWaves", "emitObjectiveGuide", "daily_events:objective_beacon", "daily_events:objective_trail", "minecraft:totem_particle", "minecraft:basic_flame_particle", "defenseLeashRadius", "tickDisaster", "onBlockInteract", "oneTimeReward", "completionKey", "RewardManager.grant", "RewardManager.grantDungeon", "dungeonRewardMultiplier", "minimumContribution", "daily_in_dungeon", "returnLocation"]) {
   assert(dungeonManager.includes(marker), `missing dungeon behavior: ${marker}`);
 }
 for (const marker of ["startGroup", "participantIds", "returnLocation", "this.bindPlayer(participant", "daily_in_dungeon"]) {

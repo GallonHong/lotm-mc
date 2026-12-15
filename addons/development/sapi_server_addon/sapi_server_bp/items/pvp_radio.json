@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": { "identifier": "sapi:pvp_radio" },
+    "components": {
+      "minecraft:display_name": { "value": "§r§b战术无线电 §7· 使用发令" },
+      "minecraft:icon": { "textures": { "default": "sapi_pvp_radio" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:use_modifiers": { "use_duration": 32, "movement_modifier": 1.0 },
+      "minecraft:custom_components": ["sapi:pvp_radio_use"]
+    }
+  }
+}

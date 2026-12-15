@@ -1,3 +1,4 @@
+import { playerById } from "../runtime/online.js";
 import {cyclePilotWeapon} from "./Ka52Control.js";
 import { armorVehicles } from "./ArmoredVehicles.js";
 import { locked } from "../pvp/PvpLifePolicy.js";
@@ -900,7 +901,7 @@ export class VehicleGarageManager {
  static onVehicleDestroyed(ownerId, typeId, entityId) {
   if (!ownerId || !typeId) return;
 
-  const owner = world.getAllPlayers().find(p => p.id === ownerId);
+  const owner = playerById(ownerId);
   if (!owner && (armorVehicles[typeId] || typeId === "ab_ve:ka52") && entityId) world.setDynamicProperty("ab_ve:wreck_" + entityId,true);
   if (owner) {
    const garage = this.getPlayerGarage(owner);
@@ -929,7 +930,7 @@ export class VehicleGarageManager {
   */
  static onVehicleDamaged(ownerId, typeId, currentHp, maxHp) {
   if (!ownerId || !typeId || maxHp <= 0) return;
-  const owner = world.getAllPlayers().find(p => p.id === ownerId);
+  const owner = playerById(ownerId);
   if (owner) {
    const garage = this.getPlayerGarage(owner);
    if (garage[typeId]) {

@@ -3,7 +3,7 @@ import { FireMode } from './types.js';
 // Single-shot balance, not DPS: common pistol 4.5, SMG 6.75, rifle/LMG 9.
 // Conventional class tiers: common x1, rare x1.5, epic x2, legendary x3.
 // Shotgun damage is PER PELLET (8 pellets): common 3, rare 4.5, epic 6, legendary 9.
-// DBSS has a further x1.5 per-pellet boost; arc has a further x2 base boost.
+// Arc has a further x2 base boost.
 // Heavy pistol, sniper, rocket and charged rail retain their distinct baselines.
 // MGL uses x3 of the lowest existing grenade launcher (M79, a rare weapon).
 // See docs/gun_balance.md for the complete values, exceptions and crafting audit.
@@ -12,7 +12,7 @@ export const GUNS = [
  {
   id: 'test_gun:ak47',
   name: 'AK-47',
-  tier: 'common',
+  tier: 'uncommon',
   type: 'rifle',
   mode: FireMode.AUTO,
   maxAmmo: 30,
@@ -29,11 +29,11 @@ export const GUNS = [
  {
   id: 'test_gun:ak74u',
   name: 'AK-74',
-  tier: 'common',
+  tier: 'uncommon',
   type: 'rifle',
   mode: FireMode.AUTO,
   maxAmmo: 30,
-  fireRate: 3,
+  fireRate: 1,
   shootPower: 11.5,
   recoil: 0.18,
   reloadTime: 40,
@@ -41,20 +41,20 @@ export const GUNS = [
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: false,
-  stats: { damage: 9, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 65, knockback: { x: 0.35, y: 0.15 } }
+  stats: { damage: 5, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 65, knockback: { x: 0.35, y: 0.15 } }
  },
  {
   id: 'test_gun:shotgun',
-  name: 'Remington M870',
+  name: '温彻斯特 M1887',
   tier: 'common',
   type: 'shotgun',
   mode: FireMode.SHOTGUN,
   maxAmmo: 8,
-  fireRate: 16,
+  fireRate: 14,
   shootPower: 9.0,
   recoil: 0.55,
-  reloadTime: 60,
-  shootSound: 'test_gun.m870_shoot',
+  reloadTime: 84, emptyReloadTime: 170, fireAnimTicks: 15, hxRig: true,
+  shootSound: 'test_gun.hx_m1887',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
   hasSkill: false,
@@ -63,14 +63,14 @@ export const GUNS = [
  {
   id: 'test_gun:m1897',
   name: 'Winchester M1897',
-  tier: 'common',
+  tier: 'uncommon',
   type: 'shotgun',
   mode: FireMode.SHOTGUN,
   maxAmmo: 6,
-  fireRate: 14,
+  fireRate: 13,
   shootPower: 9.5,
   recoil: 0.50,
-  reloadTime: 55,
+  reloadTime: 136, tubeClock: [28, 40, 16],
   shootSound: 'test_gun.m1897_shoot',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
@@ -80,7 +80,7 @@ export const GUNS = [
  {
   id: 'test_gun:bizon',
   name: 'TMP',
-  tier: 'common',
+  tier: 'uncommon',
   type: 'smg',
   mode: FireMode.AUTO,
   maxAmmo: 64,
@@ -123,7 +123,7 @@ export const GUNS = [
   fireRate: 4,
   shootPower: 13.5,
   recoil: 0.32,
-  reloadTime: 45,
+  reloadTime: 58, emptyReloadTime: 66,
   shootSound: 'test_gun.scarh_shoot',
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
@@ -166,20 +166,20 @@ export const GUNS = [
  },
  {
   id: 'test_gun:deagle',
-  name: 'Desert Eagle',
+  name: '韦伯利 MK.VI',
   tier: 'rare',
   type: 'pistol',
   mode: FireMode.SEMI,
-  maxAmmo: 7,
-  fireRate: 6,
+  maxAmmo: 6,
+  fireRate: 5,
   shootPower: 12.0,
   recoil: 0.45,
-  reloadTime: 35,
-  shootSound: 'test_gun.deagle_shoot',
+  reloadTime: 84, emptyReloadTime: 170, fireAnimTicks: 6, hxRig: true,
+  shootSound: 'test_gun.hx_webley',
   ammoTypeId: 'test_gun:ammo_50cal',
   projectileTypeId: 'test_gun:bullet_heavy',
   hasSkill: false,
-  stats: { damage: 25.0, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.03, maxRange: 45, knockback: { x: 0.5, y: 0.25 } }
+  stats: { damage: 32.0, headshotMultiplier: 1.8, armorPenetration: 0.35, damageDropOff: 0.03, maxRange: 45, knockback: { x: 0.5, y: 0.25 } }
  },
  {
   id: 'test_gun:svd',
@@ -188,7 +188,7 @@ export const GUNS = [
   type: 'sniper',
   mode: FireMode.SEMI,
   maxAmmo: 10,
-  fireRate: 10,
+  fireRate: 9,
   shootPower: 16.0,
   recoil: 0.65,
   reloadTime: 50,
@@ -200,16 +200,16 @@ export const GUNS = [
  },
  {
   id: 'test_gun:m1014',
-  name: 'Benelli M1014',
+  name: '勃朗宁 AUTO-5',
   tier: 'rare',
   type: 'shotgun',
   mode: FireMode.SHOTGUN,
   maxAmmo: 8,
-  fireRate: 8,
+  fireRate: 7,
   shootPower: 9.5,
   recoil: 0.50,
-  reloadTime: 55,
-  shootSound: 'test_gun.m1014_shoot',
+  reloadTime: 58, emptyReloadTime: 78, fireAnimTicks: 8, hxRig: true,
+  shootSound: 'test_gun.hx_auto5',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
   hasSkill: false,
@@ -222,10 +222,10 @@ export const GUNS = [
   type: 'rifle',
   mode: FireMode.AUTO,
   maxAmmo: 45,
-  fireRate: 3,
+  fireRate: 1,
   shootPower: 13.0,
   recoil: 0.20,
-  reloadTime: 46,
+  reloadTime: 126,
   shootSound: 'test_gun.rpk_shoot',
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
@@ -239,17 +239,17 @@ export const GUNS = [
   type: 'special',
   mode: FireMode.SEMI,
   maxAmmo: 1,
-  fireRate: 12,
+  fireRate: 11,
   shootPower: 1.35,
   recoil: 0.65,
-  reloadTime: 23, // Half of 45 ticks, rounded up to the next whole game tick.
+  reloadTime: 46,
   shootSound: 'test_gun.m79_shoot',
   ammoTypeId: 'test_gun:ammo_40mm',
   projectileTypeId: 'test_gun:bullet_grenade',
   isGrenadeLauncher: true,
   misfireChance: 0.10,
   hasSkill: false,
-  stats: { damage: 28.0, heSplashDamage: 30.0, heRadius: 4.2, armorPenetration: 0.35, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
+  stats: { damage: 60.0, heSplashDamage: 62.5, heRadius: 4.2, armorPenetration: 0.35, maxRange: 55, knockback: { x: 0.9, y: 0.45 } }
  },
 
  // Epic Quality
@@ -273,15 +273,15 @@ export const GUNS = [
  },
  {
   id: 'test_gun:m1014_ward',
-  name: 'M1014 泰坦壁垒',
+  name: 'RS1-MA「铁幕」',
   tier: 'epic',
   type: 'shotgun',
   mode: FireMode.SHOTGUN,
   maxAmmo: 8,
-  fireRate: 7,
+  fireRate: 6,
   shootPower: 10.0,
   recoil: 0.45,
-  reloadTime: 50,
+  reloadTime: 98, tubeClock: [18, 18, 10],
   shootSound: 'test_gun.m1014_shoot',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
@@ -316,10 +316,10 @@ export const GUNS = [
   type: 'special',
   mode: FireMode.SEMI,
   maxAmmo: 1,
-  fireRate: 20,
+  fireRate: 18,
   shootPower: 2.2,
   recoil: 0.90,
-  reloadTime: 80,
+  reloadTime: 74,
   shootSound: 'test_gun.rpg_shoot',
   ammoTypeId: 'test_gun:ammo_rocket',
   projectileTypeId: 'test_gun:bullet_heavy',
@@ -336,7 +336,7 @@ export const GUNS = [
   type: 'sniper',
   mode: FireMode.SEMI,
   maxAmmo: 5,
-  fireRate: 25,
+  fireRate: 23,
   shootPower: 18.0,
   recoil: 0.85,
   reloadTime: 65,
@@ -363,7 +363,7 @@ export const GUNS = [
   ammoTypeId: 'test_gun:ammo_rifle',
   projectileTypeId: 'test_gun:bullet_rifle',
   hasSkill: true,
-  skillName: '战术火炮空袭',
+  skillName: '星陨时刻',
   skillCooldownSec: 30,
   stats: { damage: 27, headshotMultiplier: 1.5, armorPenetration: 0.35, damageDropOff: 0.015, maxRange: 75, knockback: { x: 0.2, y: 0.1 } }
  },
@@ -394,7 +394,7 @@ export const GUNS = [
   type: 'special',
   mode: FireMode.SEMI,
   maxAmmo: 6,
-  fireRate: 10,
+  fireRate: 9,
   shootPower: 1.45,
   recoil: 0.75,
   reloadTime: 35,
@@ -415,7 +415,7 @@ export const GUNS = [
   type: 'energy',
   mode: FireMode.SEMI,
   maxAmmo: 20,
-  fireRate: 8,
+  fireRate: 7,
   shootPower: 10.0,
   recoil: 0.15,
   reloadTime: 45,
@@ -433,27 +433,26 @@ export const GUNS = [
  {
   id: 'test_gun:dbss',
   name: 'DBSS 裁决者',
-  tier: 'legendary',
+  tier: 'mythic',
   type: 'shotgun',
   mode: FireMode.SHOTGUN,
   maxAmmo: 2,
-  fireRate: 8,
+  fireRate: 7,
+  fireAnimTicks: 6,
   shootPower: 11.0,
   recoil: 0.65,
-  reloadTime: 36,
-  shootSound: 'test_gun.dbss_shoot',
+  reloadTime: 30,
+  emptyReloadTime: 38,
+  shootSound: 'test_gun.dbss_long_shoot',
   ammoTypeId: 'test_gun:ammo_shotgun',
   projectileTypeId: 'test_gun:bullet_shotgun',
-  hasSkill: true,
-  skillName: '红莲龙息·锁敌',
-  skillConeDamage: 52.5, // 35 x 1.5; smart-aim already uses pellet damage.
-  skillCooldownSec: 90,
-  skillDurationSec: 30.0,
-  stats: { damage: 13.5, headshotMultiplier: 1.6, armorPenetration: 0.40, damageDropOff: 0.03, maxRange: 100, knockback: { x: 0.9, y: 0.4 } }
+  hasSkill: false,
+  bloodPact: true,
+  stats: { damage: 3, headshotMultiplier: 1.5, armorPenetration: 0.15, damageDropOff: 0.04, maxRange: 40, knockback: { x: 0.7, y: 0.3 } }
  }
  ,{
   id: 'test_gun:liegui', name: '裂轨', tier: 'legendary', type: 'energy',
-  mode: FireMode.SEMI, maxAmmo: 4, fireRate: 12, shootPower: 10,
+  mode: FireMode.SEMI, maxAmmo: 4, fireRate: 11, shootPower: 10,
   recoil: 0.08, reloadTime: 52, shootSound: 'test_gun.m82_shoot',
   ammoTypeId: 'test_gun:ammo_battery', projectileTypeId: 'test_gun:liegui_slug',
   isRailCannon: true, hasSkill: true, skillName: '裂空音波', skillCooldownSec: 30,
@@ -471,7 +470,7 @@ export const GUNS = [
  {
   id: 'test_gun:scarh_stripper', visualIndex: 27, name: 'SCAR-H「剥甲者」', tier: 'epic', type: 'rifle',
   mode: FireMode.AUTO, maxAmmo: 20, fireRate: 4, shootPower: 13.5,
-  recoil: 0.32, reloadTime: 48, shootSound: 'test_gun.scarh_shoot',
+  recoil: 0.32, reloadTime: 83, emptyReloadTime: 100, shootSound: 'test_gun.scarh_shoot',
   ammoTypeId: 'test_gun:ammo_rifle', projectileTypeId: 'test_gun:bullet_rifle', hasSkill: false,
   stats: { damage: 20, headshotMultiplier: 1.85, armorPenetration: 0.45, damageDropOff: 0.012, maxRange: 90, knockback: { x: 0.55, y: 0.25 } }
  },
@@ -483,19 +482,26 @@ export const GUNS = [
   stats: { damage: 13.5, headshotMultiplier: 1.5, armorPenetration: 0.25, damageDropOff: 0.028, maxRange: 50, knockback: { x: 0.18, y: 0.1 } }
  },
  {
-  id: 'test_gun:python_finale', visualIndex: 29, name: 'Python「谢幕」', tier: 'epic', type: 'pistol',
-  mode: FireMode.SEMI, maxAmmo: 6, fireRate: 8, shootPower: 11.5,
-  recoil: 0.38, reloadTime: 52, shootSound: 'test_gun.deagle_shoot',
+  id: 'test_gun:python_finale', visualIndex: 29, name: '双持自动手枪「谢幕」', tier: 'epic', type: 'pistol',
+  mode: FireMode.AUTO, maxAmmo: 30, fireRate: 1, fireAnimTicks: 2, dualAuto: true, shootPower: 11.5,
+  recoil: 0.16, reloadTime: 52, shootSound: 'test_gun.native_glock_shoot',
   ammoTypeId: 'test_gun:ammo_45acp', projectileTypeId: 'test_gun:bullet_heavy', hasSkill: false,
-  stats: { damage: 36, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 55, knockback: { x: 0.4, y: 0.2 } }
+  stats: { damage: 12.5, headshotMultiplier: 1.75, armorPenetration: 0.30, damageDropOff: 0.02, maxRange: 55, knockback: { x: 0.4, y: 0.2 } }
  },
  {
   id:'test_gun:flamethrower', visualIndex:30, name:'喷火器「热蚀」', tier:'epic', type:'special',
   mode:FireMode.AUTO, maxAmmo:60, initialAmmo:0, fireRate:4,
-  shootPower:0, recoil:0, reloadTime:60, shootSound:'test_gun.flamethrower_spray',
+  shootPower:0, recoil:0, reloadTime: 98, shootSound:'test_gun.flamethrower_spray',
   ammoTypeId:'test_gun:high_pressure_fuel', isFlamethrower:true, hasSkill:false,
   disableCritical:false, disableHeadshot:true, fixedArmorPenetration:0.15,
   stats:{damage:10,headshotMultiplier:1,armorPenetration:0.15,damageDropOff:0,maxRange:10}
+ }
+ ,{
+  id:'test_gun:m4a1_holo',name:'M4A1「破阵者」',tier:'epic',type:'rifle',visualIndex:53,poseIndex:8,
+  mode:FireMode.AUTO,maxAmmo:30,fireRate:1,shootPower:12,recoil:.21,reloadTime:48,
+  shootSound:'test_gun.native_arx_shoot',ammoTypeId:'test_gun:ammo_rifle',projectileTypeId:'test_gun:bullet_rifle',
+  hasSkill:false,underbarrel:true,skillCooldownSec:25,
+  stats:{damage:15,headshotMultiplier:1.8,armorPenetration:.35,damageDropOff:.015,maxRange:80,knockback:{x:.22,y:.1}}
  }
 ];
 

@@ -13,11 +13,11 @@
       "minecraft:hand_equipped": true,
       "minecraft:icon": "test_gun_breach_hammer",
       "minecraft:display_name": {
-        "value": "§5破城·液压重锤 [史诗]§r\n§e右键重击连段 19/25｜Shift+右键 液压震荡 38 (8秒)\n§7重击65%穿甲并减速；暴击/增伤继承护甲。\n§8左键原版基础19（不含右键穿甲/连击）；右键连击，潜行+右键重击。"
+        "value": "§5破城·液压重锤 [史诗]§r\n§7震荡减速 · 对砖石和金属建筑增伤50%\n§f连段 26 / 36  §e重击 58 · 10秒\n§7穿甲 60% · 建筑 180"
       },
-      "minecraft:damage": 18,
+      "minecraft:damage": 0,
       "minecraft:durability": {
-        "max_durability": 1700
+        "max_durability": 2100
       },
       "minecraft:enchantable": {
         "value": 12,
@@ -27,9 +27,9 @@
         "repair_items": [
           {
             "items": [
-              "minecraft:iron_ingot"
+              "test_gun:part_mechanical"
             ],
-            "repair_amount": 340
+            "repair_amount": 420
           }
         ]
       },

@@ -1,0 +1,244 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.tg3d.heat30_arms",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 6,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "heat30_wrapper",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "heat30_root",
+          "pivot": [
+            0,
+            5,
+            2
+          ],
+          "parent": "heat30_wrapper"
+        },
+        {
+          "name": "heat30_gun",
+          "parent": "heat30_root",
+          "pivot": [
+            0,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "heat30_mal",
+          "parent": "heat30_gun",
+          "pivot": [
+            0,
+            1.3796,
+            -2.665
+          ]
+        },
+        {
+          "name": "heat30_left",
+          "parent": "heat30_mal",
+          "pivot": [
+            -6,
+            11,
+            0
+          ]
+        },
+        {
+          "name": "heat30_lefthand_pos",
+          "parent": "heat30_left",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    32,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    36,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    40,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    44,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    40,
+                    52
+                  ],
+                  "uv_size": [
+                    4,
+                    -4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    36,
+                    52
+                  ],
+                  "uv_size": [
+                    4,
+                    -4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "heat30_right",
+          "parent": "heat30_root",
+          "pivot": [
+            6,
+            11,
+            0
+          ]
+        },
+        {
+          "name": "heat30_righthand_pos",
+          "parent": "heat30_right",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                0,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    40,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    44,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    20
+                  ],
+                  "uv_size": [
+                    4,
+                    -4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    44,
+                    20
+                  ],
+                  "uv_size": [
+                    4,
+                    -4
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

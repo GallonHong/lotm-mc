@@ -1,0 +1,226 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sapi.hx51_arms",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 9,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "hx51_wrapper",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "hx51_root",
+          "pivot": [
+            0,
+            11.5,
+            10.5
+          ],
+          "parent": "hx51_wrapper"
+        },
+        {
+          "name": "hx51_lefthand",
+          "parent": "hx51_root",
+          "pivot": [
+            -6,
+            18.94774,
+            8.03679
+          ]
+        },
+        {
+          "name": "hx51_lefthand_pos",
+          "parent": "hx51_lefthand",
+          "pivot": [
+            0,
+            7.94774,
+            8.03679
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                6.44774,
+                6.03679
+              ],
+              "size": [
+                3,
+                13.5,
+                4
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    40,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    44,
+                    32
+                  ],
+                  "uv_size": [
+                    3,
+                    -12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    32
+                  ],
+                  "uv_size": [
+                    3,
+                    -12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    -12
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    20
+                  ],
+                  "uv_size": [
+                    2,
+                    -4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    44,
+                    20
+                  ],
+                  "uv_size": [
+                    3,
+                    -4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "hx51_righthand",
+          "parent": "hx51_root",
+          "pivot": [
+            6,
+            18.94774,
+            8.03679
+          ]
+        },
+        {
+          "name": "hx51_righthand_pos",
+          "parent": "hx51_righthand",
+          "pivot": [
+            0,
+            7.94774,
+            8.03679
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                7.94774,
+                6.03679
+              ],
+              "size": [
+                3,
+                12,
+                4
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    40,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -12
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    44,
+                    32
+                  ],
+                  "uv_size": [
+                    3,
+                    -12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    32
+                  ],
+                  "uv_size": [
+                    3,
+                    -12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    -12
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    20
+                  ],
+                  "uv_size": [
+                    2,
+                    -4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    44,
+                    20
+                  ],
+                  "uv_size": [
+                    3,
+                    -4
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

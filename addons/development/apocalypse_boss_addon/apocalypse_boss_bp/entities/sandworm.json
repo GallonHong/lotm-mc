@@ -38,6 +38,7 @@
     },
     "apoc_boss:weekly_instance": {
      "type": "bool",
+     "client_sync": true,
      "default": false
     }
    }
@@ -76,7 +77,7 @@
    "minecraft:jump.static": {},
    "minecraft:can_climb": {},
    "minecraft:attack": {
-    "damage": 24
+    "damage": 72
    },
    "minecraft:damage_sensor": {
     "triggers": [

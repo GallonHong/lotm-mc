@@ -1,31 +1,35 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_armor_killa_6b13"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      " B ",
-      "PCP",
-      " D "
-    ],
-    "key": {
-      "B": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_armor_killa_6b13"
       },
-      "P": {
+      {
         "item": "test_gun:part_armor_plate"
       },
-      "C": {
+      {
         "item": "test_gun:part_ceramic_plate"
       },
-      "D": {
-        "item": "minecraft:diamond"
+      {
+        "item": "test_gun:part_exo_core"
+      },
+      {
+        "item": "test_gun:part_tech_data"
+      },
+      {
+        "item": "test_gun:part_superalloy"
+      },
+      {
+        "item": "test_gun:part_biofiber"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:armor_killa_6b13",
       "count": 1

@@ -1,6 +1,9 @@
-import { participant, weeklyParticipant, canOperateDrone, canControlDrone, canPlayerAct, canDamage, canIgniteTarget, hasLineOfSight, lifeState, saveLifeState } from "../pvp/PvpLifePolicy.js";
+import { updateFlight } from "./CompanionFlight.js";
+import { droneTargets } from "./DroneTargetCache.js";
+import { participant, weeklyParticipant, canOperateDrone, canControlDrone, canPlayerAct, canDamage, canIgniteTarget, lifeState, saveLifeState } from "../pvp/PvpLifePolicy.js";
 import { world, system, EntityComponentTypes, InputButton, ButtonState, EasingType } from "@minecraft/server";
 import { DroneEffects } from "./DroneEffects.js";
+import { forPlayersOnLoad } from "../runtime/online.js";
 import { ManualControlSession } from "./ManualControlSession.js";
 import { DRONE_REGISTRY } from "./DroneConstants.js";
 import { buildDroneBuffTag, clearDroneCombatBuffs } from "./droneCombatBuff.js";
@@ -13,7 +16,15 @@ import { DownedRescueManager } from "../rescue/DownedRescueManager.js";
  */
 export class DroneClass {
  static activeDrones = new Map(); // playerId -> DroneRuntimeData
+ static ownersByEntity = new Map();
+ static flightRun;
  static lastTick = 0;
+ static nextPhase = 0;
+
+ static resetFlight(drone) {
+  drone.flight = drone.targetCache = drone.flightTarget = undefined;
+  drone.supportUntil = 0;
+ }
 
  /**
   * 注册出战伴飞无人机
@@ -33,6 +44,8 @@ export class DroneClass {
    }
   } catch {}
 
+  // Script-managed flight replaces native standby navigation and gravity.
+  try { entity.triggerEvent("apoc:companion_flight"); } catch {}
   // 初始化实体客户端同步属性
   try {
    entity.setProperty("makercamp_dr:state", "passive");
@@ -40,6 +53,8 @@ export class DroneClass {
    entity.setProperty("makercamp_dr:is_shooting", false);
   } catch {}
 
+  const previous=this.activeDrones.get(player.id);
+  if(previous)this.ownersByEntity.delete(previous.entityId);
   this.activeDrones.set(player.id, {
    player,
    entity,
@@ -56,6 +71,7 @@ export class DroneClass {
    damageBonus,
    cdReduction,
    manualMode: false,
+   skillPhase: this.nextPhase++ % 5,
    lastFireTick: 0,
    lastManualFireTick: 0,
    lastFlightSoundTick: 0,
@@ -65,12 +81,18 @@ export class DroneClass {
    autoReviveCooldownTick: 0,
    accumulatedDamage: 0
   });
+  this.ownersByEntity.set(entity.id,player.id);
+  if(this.flightRun===undefined)this.flightRun=system.runInterval(()=>this.updateAllDrones(),1);
  }
 
  static unregisterActiveDrone(playerId) {
   const drone = this.activeDrones.get(playerId);
   if (drone?.manualMode) this.exitManualControl(drone.player);
+  if(drone)this.ownersByEntity.delete(drone.entityId);
   this.activeDrones.delete(playerId);
+  if(!this.activeDrones.size&&this.flightRun!==undefined){
+   system.clearRun(this.flightRun);this.flightRun=undefined;
+  }
  }
 
  static getActiveDrone(playerId) {
@@ -118,6 +140,7 @@ export class DroneClass {
    player.sendMessage(`§c[战术遥控] ${error.message}`);
    return;
   }
+  this.resetFlight(drone);
   drone.manualMode = true;
   drone.manualFiring = false;
   drone.controllingPlayer = player;
@@ -172,6 +195,7 @@ export class DroneClass {
   const drone = this.getActiveDrone(player.id);
   if (!drone) return;
 
+  this.resetFlight(drone);
   drone.manualMode = false;
   drone.sneakHoldTicks = 0;
 
@@ -363,6 +387,7 @@ export class DroneClass {
    DroneGarageManager.restoreCargoDrone(player, false);
   });
   world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+   ManualControlSession.cancelRetry(playerId);
    const drone = this.getActiveDrone(playerId);
    try {
     if (drone?.pvpMatchId && drone.entity?.getComponent(EntityComponentTypes.Health)?.currentValue <= 0) {
@@ -376,8 +401,9 @@ export class DroneClass {
    } else try { if (drone?.entity?.isValid) drone.entity.remove(); } catch {}
    this.unregisterActiveDrone(playerId);
   });
-  system.run(() => {
-   for (const player of world.getAllPlayers()) { ManualControlSession.recover(player); DroneGarageManager.restoreCargoDrone(player, false); }
+  forPlayersOnLoad(function restoreDrone(player) {
+   ManualControlSession.recover(player);
+   DroneGarageManager.restoreCargoDrone(player, false);
   });
 
   const interact = world.beforeEvents?.playerInteractWithEntity;
@@ -391,11 +417,6 @@ export class DroneClass {
    }
   });
 
-  // 20 TPS 伴飞与火控主循环
-  system.runInterval(() => {
-   this.updateAllDrones();
-  }, 1);
-
   // Native death must be observed separately: a lethal entityHurt can expose an
   // already-invalid entity, and damage sensors must not swallow the fatal hit.
   world.afterEvents.entityHurt.subscribe(event => this.handleDroneHurt(event));
@@ -406,10 +427,9 @@ export class DroneClass {
   let id;
   try { id = entity?.id; } catch { return null; }
   if (!id) return null;
-  for (const [ownerId, drone] of this.activeDrones) {
-   if ((drone.entityId || drone.entity?.id) === id) return { ownerId, drone };
-  }
-  return null;
+  const ownerId=this.ownersByEntity.get(id);
+  const drone=ownerId!==undefined?this.activeDrones.get(ownerId):undefined;
+  return drone?.entityId===id?{ownerId,drone}:null;
  }
 
  static handleDroneHurt(event) {
@@ -461,12 +481,6 @@ export class DroneClass {
   */
  static updateAllDrones() {
   const currentTick = system.currentTick;
-  if (currentTick % 20 === 0) {
-   for (const player of world.getAllPlayers()) {
-    if (!this.isPlayerInManualControl(player)) ManualControlSession.recover(player);
-   }
-  }
-
   for (const [ownerId, drone] of this.activeDrones) {
    let player = drone.player;
    const entity = drone.entity;
@@ -475,7 +489,8 @@ export class DroneClass {
    // explicit playerLeave handler still cleans up disconnects; do not turn this
    // short window into a final drone recall before the core resolves downed.
    if (!player?.isValid && drone.pvpMatchId && entity?.isValid) {
-    const current = world.getAllPlayers().find(p => p.id === ownerId);
+    let current;
+    try{current=world.getEntity(ownerId);}catch{continue;}
     if (!current?.isValid) continue;
     drone.player = player = current;
    }
@@ -493,7 +508,9 @@ export class DroneClass {
    }
 
    // During prepare, restore or spawn grace no Life combat/FPV action is allowed.
-   if (participant(player) && !canOperateDrone(player, drone)) {
+   const inArena = participant(player);
+   if (inArena && !canOperateDrone(player, drone)) {
+    if (drone.flight || drone.targetCache) this.resetFlight(drone);
     if (drone.manualMode) this.exitManualControl(player);
     continue;
    }
@@ -501,7 +518,7 @@ export class DroneClass {
    if (DroneCargoGuard.isCargo(entity) && currentTick % 100 === 0) {
     try { DroneCargoGuard.save(ownerId, drone); } catch (error) { console.warn(`[DroneCargo] Checkpoint pending: ${error}`); }
    }
-   drone.lastKnownLocation = { ...entity.location };
+   drone.lastKnownLocation = entity.location;
    drone.lastKnownDimension = entity.dimension;
 
    // Lost or delayed script events cannot keep a downed player in FPV. Continue
@@ -659,22 +676,21 @@ export class DroneClass {
     // B. 自主伴飞模式分支
    // 2. 维度检测与超远距离传送
    if (entity.dimension.id !== player.dimension.id) {
+    this.resetFlight(drone);
     entity.teleport(player.location, { dimension: player.dimension });
     continue;
    }
 
    const pLoc = player.location;
-   const eLoc = entity.location;
+   const eLoc = drone.lastKnownLocation;
    const distSq = (pLoc.x - eLoc.x) ** 2 + (pLoc.y - eLoc.y) ** 2 + (pLoc.z - eLoc.z) ** 2;
 
    if (distSq > 36 * 36) {
+    this.resetFlight(drone);
     // 距离超过 36 格，瞬间跃迁召回身边
     entity.teleport({ x: pLoc.x, y: pLoc.y + 2.0, z: pLoc.z });
     continue;
    }
-
-   // 3. 伴飞物理位移、状态同步与飞行声效
-   this.handleFollowingFlight(drone, player, entity, pLoc, eLoc, currentTick);
 
    // 4. 电量燃油消耗计算 (每 600 tick 消耗 1%)
    if (currentTick % 600 === 0) {
@@ -683,10 +699,12 @@ export class DroneClass {
    }
 
    // 5. 倒地自动救援协议 (高级与典藏机型，5秒急救倒计时)
-   if (drone.config.autoRevive && !participant(player)) {
+   if (drone.config.autoRevive && !inArena) {
     if (DownedRescueManager.isPlayerDowned(player)) {
      if (currentTick >= drone.autoReviveCooldownTick && !drone.isRescuing) {
+      this.resetFlight(drone);
       drone.isRescuing = true;
+      try { entity.setProperty("makercamp_dr:state", "active"); } catch {}
       drone.durability = Math.max(0, drone.durability - 2);
       drone.autoReviveCooldownTick = currentTick + 60 * 20; // 60s CD
       DownedRescueManager.startDroneRescue(player, entity, drone.config);
@@ -702,95 +720,46 @@ export class DroneClass {
        }, {
         rotation: { x: 35, y: player.getRotation().y }
        });
-       entity.setProperty("makercamp_dr:state", "active");
       } catch {}
 
       // 抢救期间专注于急救除颤，不分心开火
       continue;
      }
-    } else {
+    } else if (drone.isRescuing) {
+     this.resetFlight(drone);
      drone.isRescuing = false;
     }
    }
 
-   // 6. 技能自动研判与触发
+   // Only one movement owner per tick. Reuse the arena admission check above.
+   this.handleFollowingFlight(drone, player, entity, pLoc, eLoc, currentTick);
+   if (!inArena && !canOperateDrone(player, drone)) continue;
    this.handleSkillTriggers(drone, player, entity, currentTick);
-
-   // 7. 自瞄与火控射击 (仅在非手动模式下自动射击)
-   if (!drone.manualMode) {
-    this.handleAutoCombat(drone, player, entity, currentTick);
-   }
+   this.handleAutoCombat(drone, player, entity, currentTick);
   }
  }
 
- /**
-  * 伴飞平滑物理悬浮、动态姿态与电机音效
-  */
  static handleFollowingFlight(drone, player, entity, pLoc, eLoc, currentTick) {
-  let targetX, targetY, targetZ;
-
-  if (drone.manualMode) {
-   const viewDir = player.getViewDirection();
-   targetX = pLoc.x + viewDir.x * 2.0;
-   targetY = pLoc.y + 1.8 + viewDir.y * 0.5;
-   targetZ = pLoc.z + viewDir.z * 2.0;
-  } else {
-   // 伴飞悬停在玩家右后侧 (右偏 1.25 格，后退 1.35 格，高 1.95 格)，避免遮挡准星视线
-   const rad = (player.getRotation().y * Math.PI) / 180;
-   const rearDist = 1.35;
-   const rightDist = 1.25;
-   targetX = pLoc.x + Math.sin(rad) * rearDist - Math.cos(rad) * rightDist;
-   targetY = pLoc.y + 1.95;
-   targetZ = pLoc.z - Math.cos(rad) * rearDist - Math.sin(rad) * rightDist;
-  }
-
-  const vx = (targetX - eLoc.x) * 0.18;
-  const vy = (targetY - eLoc.y) * 0.18;
-  const vz = (targetZ - eLoc.z) * 0.18;
-
-  const distMoved = Math.hypot(vx, vy, vz);
-  const isMoving = distMoved > 0.04;
-
-  // 动态同步实体动画状态 (active: 倾斜向前冲刺飞行; passive: 平稳悬停漂浮)
-  const animState = isMoving ? "active" : "passive";
-  try {
-   entity.setProperty("makercamp_dr:state", animState);
-   entity.setProperty("makercamp_dr:controlled_by_player", Boolean(drone.manualMode));
-  } catch {}
-
+  const isMoving = updateFlight(drone, player, entity, pLoc, eLoc, currentTick).moving;
   // 飞行/悬停电机轰鸣音效循环 (每 14 tick / 28 tick 播放一次 3D 引擎声)
   const soundInterval = isMoving ? 14 : 28;
   if (currentTick - (drone.lastFlightSoundTick || 0) >= soundInterval) {
    drone.lastFlightSoundTick = currentTick;
    try {
-    if (isMoving) {
-     entity.runCommand("playsound makercamp_dr.drone.active.fly @a ~~~ 0.35 1.1");
-    } else {
-     entity.runCommand("playsound makercamp_dr.drone.passive.fly @a ~~~ 0.20 0.95");
-    }
+    entity.dimension.playSound(isMoving ? "makercamp_dr.drone.active.fly" : "makercamp_dr.drone.passive.fly",
+     eLoc, { volume: isMoving ? 0.35 : 0.20, pitch: isMoving ? 1.1 : 0.95 });
    } catch {}
   }
-
-  try {
-   entity.teleport({
-    x: eLoc.x + vx,
-    y: eLoc.y + vy,
-    z: eLoc.z + vz
-   }, {
-    rotation: player.getRotation()
-   });
-  } catch {}
  }
 
  /**
   * 自动伴飞交火射击
   */
  static handleAutoCombat(drone, player, entity, currentTick) {
-  if (!canOperateDrone(player, drone)) return;
   if (currentTick - drone.lastFireTick < drone.config.fireIntervalTicks) return;
 
   // 扫描周围 20 格内的敌对怪物
-  const nearbyMonsters = this.combatTargets(player, entity, 20);
+  const nearbyMonsters = droneTargets(drone, player, entity, currentTick, 20);
 
   if (nearbyMonsters.length === 0) return;
 
@@ -801,7 +770,10 @@ export class DroneClass {
 
   // 转向目标
   const rot = this.getRotationTowards(entity.location, target.location);
-  try { entity.setRotation(rot); } catch {}
+  try {
+   entity.setRotation(rot);
+   if (drone.flight) { drone.flight.yaw = rot.y; drone.flight.pitch = rot.x; }
+  } catch {}
 
   const muzzleLoc = DroneEffects.muzzle(entity);
 
@@ -821,7 +793,7 @@ export class DroneClass {
 
   for (let i = 0; i < pellets; i++) {
    try {
-    if (!canDamage(player, target) || (participant(player) && !hasLineOfSight(entity, target))) break;
+    if (!canDamage(player, target)) break;
     target.applyDamage(baseDamage, { damagingEntity: participant(player) ? entity : player, cause: "entityAttack" });
    } catch {}
 
@@ -849,10 +821,11 @@ export class DroneClass {
   * 战术技能自动研判与触发
   */
  static handleSkillTriggers(drone, player, entity, currentTick) {
-  if (!canOperateDrone(player, drone)) return;
   for (const skill of drone.config.skills) {
    const readyTick = drone.skillCooldowns.get(skill.id) || 0;
    if (currentTick < readyTick) continue;
+   // Stagger combat decisions only. Medical responses remain immediate.
+   if (skill.trigger !== "owner_low_hp" && currentTick % 5 !== (drone.skillPhase ?? 0)) continue;
 
    let shouldTrigger = false;
 
@@ -860,13 +833,15 @@ export class DroneClass {
    if (skill.trigger === "owner_low_hp") {
     if (!canPlayerAct(player)) continue; // Healing never substitutes for PvP revive.
     const hpComp = player.getComponent(EntityComponentTypes.Health);
-    if (hpComp && hpComp.currentValue / hpComp.effectiveMax <= (skill.threshold || 0.3)) {
+    if (hpComp && hpComp.currentValue > 0 && hpComp.currentValue / hpComp.effectiveMax <= (skill.threshold || 0.3)) {
      shouldTrigger = true;
+     drone.supportUntil = currentTick + 36;
      // 执行治疗
-     const healAmount = skill.id === "high_aid" || skill.id === "abyssal_heal" ? 10 : 6;
+     const healAmount = skill.id === "abyssal_heal" ? 30 + hpComp.effectiveMax * .35 :
+      skill.id === "high_aid" ? 20 + hpComp.effectiveMax * .25 : 10 + hpComp.effectiveMax * .15;
      hpComp.setCurrentValue(Math.min(hpComp.effectiveMax, hpComp.currentValue + healAmount));
      player.addEffect("regeneration", 120, { amplifier: skill.id === "high_aid" ? 1 : 0, showParticles: false });
-     player.sendMessage(`§a[机载急救] ${drone.config.name} §a紧急注射医疗针！生命瞬间回复 §e+${healAmount}§a。`);
+     player.sendMessage(`§a[机载急救] ${drone.config.name} §a紧急注射医疗针！生命瞬间回复 §e+${Math.round(healAmount * 10) / 10}§a。`);
      try { entity.runCommand("playsound random.levelup @s ~~~ 0.8 1.4"); } catch {}
     }
    }
@@ -874,9 +849,9 @@ export class DroneClass {
    // 触发器 B：战术交火增益 (combat_buff / combat_active)
    else if (skill.trigger === "combat_buff" || skill.trigger === "combat_active") {
     if (!canPlayerAct(player)) continue;
-    const mobs = this.combatTargets(player, entity, 16);
     // PvP 对局与周常团本中 1 个敌对目标即可触发；其他 PvE 保持 2 个以上交火目标。
     const requiredTargets = participant(player) || weeklyParticipant(player) ? 1 : 2;
+    const mobs = droneTargets(drone, player, entity, currentTick, 16, requiredTargets);
     if (mobs.length >= requiredTargets) {
      shouldTrigger = true;
      if (skill.id === "adrenaline_shot") {
@@ -898,12 +873,12 @@ export class DroneClass {
 
    // 触发器 C：单体高爆/榴弹 (combat_target)
    else if (skill.trigger === "combat_target") {
-    const mobs = this.combatTargets(player, entity, 18);
+    const mobs = droneTargets(drone, player, entity, currentTick, 18);
     if (mobs.length > 0) {
      shouldTrigger = true;
      const t = mobs[0];
      try {
-      if (!canDamage(player, t) || (participant(player) && !hasLineOfSight(entity, t))) continue;
+      if (!canDamage(player, t)) continue;
       t.applyDamage(skill.burstDamage || 35, { damagingEntity: participant(player) ? entity : player, cause: "entityAttack" });
       this.triggerDroneShootingAnimation(entity);
       const muzzleLoc = DroneEffects.muzzle(entity);
@@ -956,15 +931,6 @@ export class DroneClass {
   }, ticks);
  }
 
- static combatTargets(player, entity, radius) {
-  const query = { location: entity.location, maxDistance: radius };
-  if (!participant(player)) query.families = ["monster"];
-  return entity.dimension.getEntities(query)
-   .filter(target => target.id !== entity.id && target.id !== player.id && canDamage(player, target) && (!participant(player) || hasLineOfSight(entity, target)))
-   .sort((a, b) => Math.hypot(a.location.x-entity.location.x,a.location.y-entity.location.y,a.location.z-entity.location.z) -
-    Math.hypot(b.location.x-entity.location.x,b.location.y-entity.location.y,b.location.z-entity.location.z));
- }
-
  static getRotationTowards(from, to) {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
@@ -977,6 +943,4 @@ export class DroneClass {
 }
 
 // 世界重载后清理上次会话残留的战术增益 tag（增益本身只持续 8–10 秒）。
-system.run(() => {
- for (const player of world.getAllPlayers()) clearDroneCombatBuffs(player);
-});
+forPlayersOnLoad(clearDroneCombatBuffs);

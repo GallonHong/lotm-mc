@@ -17,6 +17,7 @@
 				"controlled": "geometry.makercamp_dr.empty"
 			},
 			"animations": {
+				"companion_motion": "animation.apoc_life.companion_motion",
 				"is_controlled_by_player": "animation.makercamp_dr.drone.is_controlled_by_player",
 				"ac.fly": "controller.animation.makercamp_dr.drone.fly",
 				"ac.shoot": "controller.animation.makercamp_dr.healing_drone.shoot",
@@ -27,11 +28,14 @@
 				"shoot": "animation.makercamp_dr.healing_drone.healing"
 			},
 			"scripts": {
+				"initialize": ["v.apoc_phase = math.random(0,360); v.apoc_bank = 0; v.apoc_last_flight = -1;"],
 				"pre_animation": [
 					"v.is_shooting = q.property('makercamp_dr:is_shooting');",
 					"v.is_controlled_by_player = q.property('makercamp_dr:controlled_by_player');"
 				],
-				"animate": ["ac.shoot", "ac.fly", "is_controlled_by_player"]
+				"animate": [
+					{"companion_motion": "!v.is_controlled_by_player && q.distance_from_camera < 28"},
+					"ac.shoot", "ac.fly", "is_controlled_by_player"]
 			},
 			"spawn_egg": {
 				"texture": "makercamp_dr:healing_drone"

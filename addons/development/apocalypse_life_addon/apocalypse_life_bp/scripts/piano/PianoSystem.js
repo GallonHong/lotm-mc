@@ -6,6 +6,7 @@ import {
 } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { midis } from "./songs/index.js";
+import { ActiveMap } from "../runtime/ActiveMap.js";
 
 const PIANO_ITEM = "xypiano:piano_item";
 const PIANO_LEFT = "xypiano:piano_left";
@@ -33,7 +34,7 @@ const FACE_OFFSETS = Object.freeze({
 });
 
 const playerSettings = new Map();
-const pianoPlayers = new Map();
+const pianoPlayers = new ActiveMap(1,tickPlayers);
 
 function offsetBlock(block, offset) {
  return block?.offset(offset);
@@ -399,6 +400,7 @@ function subscribeAfterEvent(name, handler) {
 
 function tickPlayers() {
  for (const [key, playback] of pianoPlayers) {
+  if((playback.status!=="playing"||playback.loading)&&system.currentTick%20!==0)continue;
   let block;
   try { block = playback.dimension.getBlock(playback.location); } catch {}
   if (!block || block.typeId !== PIANO_LEFT) {
@@ -481,7 +483,6 @@ export class PianoSystem {
   });
 
   subscribeAfterEvent("playerLeave", (event) => playerSettings.delete(event.playerId));
-  system.runInterval(tickPlayers, 1);
   console.warn("[ApocalypseLife] Piano system initialized (stable UI, 88-key samples, 6 MIDI songs).");
  }
 }

@@ -1,0 +1,206 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.scroll": {
+      "geometry": "Geometry.scroll",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.scroll"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "pa_righthand": false
+        },
+        {
+          "pa_righthand_pos": false
+        },
+        {
+          "pa_lefthand": false
+        },
+        {
+          "pa_lefthand_pos": false
+        },
+        {
+          "pa_camera": false
+        },
+        {
+          "pa_view": false
+        },
+        {
+          "pa_positioning": false
+        },
+        {
+          "pa_constraint": false
+        },
+        {
+          "pa_additional_magazine": "v.trio_action == 2"
+        },
+        {
+          "pa_bullet_in_mag": false
+        },
+        {
+          "pa_muzzle_flash": false
+        },
+        {
+          "pa_muzzle_pos": false
+        },
+        {
+          "pa_shell": false
+        },
+        {
+          "pa_grip_pos": false
+        },
+        {
+          "pa_scope_pos": false
+        },
+        {
+          "pa_laser_pos": false
+        },
+        {
+          "pa_bullet": false
+        }
+      ]
+    },
+    "controller.render.tg3d.scroll_arm": {
+      "geometry": "Geometry.scroll_arm",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "pa_righthand_pos": true
+        },
+        {
+          "pa_lefthand_pos": true
+        }
+      ]
+    },
+    "controller.render.tg3d.scroll_tp": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "pa_righthand": false
+        },
+        {
+          "pa_righthand_pos": false
+        },
+        {
+          "pa_lefthand": false
+        },
+        {
+          "pa_lefthand_pos": false
+        },
+        {
+          "pa_camera": false
+        },
+        {
+          "pa_view": false
+        },
+        {
+          "pa_positioning": false
+        },
+        {
+          "pa_constraint": false
+        },
+        {
+          "pa_additional_magazine": false
+        },
+        {
+          "pa_bullet_in_mag": false
+        },
+        {
+          "pa_muzzle_flash": false
+        },
+        {
+          "pa_muzzle_pos": false
+        },
+        {
+          "pa_shell": false
+        },
+        {
+          "pa_grip_pos": false
+        },
+        {
+          "pa_scope_pos": false
+        },
+        {
+          "pa_laser_pos": false
+        },
+        {
+          "pa_bullet": false
+        }
+      ]
+    },
+    "controller.render.tg3d.orbit": {
+      "geometry": "Geometry.tg_orbit",
+      "textures": [
+        "Texture.tg_orbit"
+      ],
+      "materials": [
+        {
+          "*": "Material.kc17fp_default"
+        },
+        {
+          "tg_orbit_0_lights": "Material.kc17fp_emissive"
+        },
+        {
+          "tg_orbit_1_lights": "Material.kc17fp_emissive"
+        },
+        {
+          "tg_orbit_2_lights": "Material.kc17fp_emissive"
+        },
+        {
+          "tg_orbit_3_lights": "Material.kc17fp_emissive"
+        }
+      ]
+    },
+    "controller.render.tg3d.scroll_jade": {
+      "geometry": "Geometry.scroll_jade",
+      "materials": [
+        {
+          "*": "Material.scroll_jade"
+        }
+      ],
+      "textures": [
+        "Texture.scroll_jade"
+      ]
+    },
+    "controller.render.tg3d.scroll_tp_jade": {
+      "geometry": "Geometry.scroll_jade",
+      "materials": [
+        {
+          "*": "Material.scroll_jade"
+        }
+      ],
+      "textures": [
+        "Texture.scroll_jade"
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
+import {regionalItem} from "./regionalSupply.js";
+import {ZoneRegistry} from "./zones.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "./pvpIsolation.js";
-import { world, ItemStack } from "@minecraft/server";
+import { world, system, ItemStack } from "@minecraft/server";
 import { CONFIG, MOB_PROFILES } from "./config.js";
 
 const PROFILE_BY_TYPE = new Map(Object.values(MOB_PROFILES).map(profile => [profile.typeId, profile]));
@@ -25,15 +27,30 @@ function sameDimension(a, b) {
  return String(a || "").replace("minecraft:", "") === String(b || "").replace("minecraft:", "");
 }
 
+function lootNotice(player,rows) {
+ try { system.sendScriptEvent("sapi:reward_toast",JSON.stringify([player.id,rows])); } catch {}
+}
 function give(player, typeId, amount) {
  if (isPvpExcluded(player)) return false;
+ let delivered=0;
  try {
   const item = new ItemStack(typeId, Math.max(1, Math.floor(amount)));
   const inventory = player.getComponent("minecraft:inventory")?.container;
-  const leftover = inventory?.addItem(item);
-  if (leftover) player.dimension.spawnItem(leftover, player.location);
-  return true;
- } catch { return false; }
+  if (!inventory) return false;
+  const count=item.amount;
+  const leftover=inventory.addItem(item);
+  delivered=count-(leftover?.amount||0);
+  const rows=[];
+  if(delivered)rows.push(["item",delivered,typeId]);
+  if(leftover){
+   try{
+    player.dimension.spawnItem(leftover,player.location);
+    rows.push(["item",leftover.amount,typeId,"","",true]);
+   }catch{player.sendMessage("§c[补给箱] 背包已满，部分物资未能掉落。");}
+  }
+  if(rows.length)lootNotice(player,rows);
+  return rows.length>0;
+ } catch { return delivered>0; }
 }
 
 function random(values) { return values[Math.floor(Math.random() * values.length)]; }
@@ -52,25 +69,28 @@ export class LootManager {
   if (!profile || dead.hasTag?.("apoc_no_rewards")) return false;
   const tier = Math.max(1, Number(profile.tier || 1));
 
+  const mark=dead.getTags?.().find(t=>t.startsWith("apoc:surface_level_"));
+  const level=mark ? Number(mark.slice(-1)) : 0;
+  const material=()=>level ? regionalItem(level) : random(BASIC_PARTS);
   if (dead.typeId === "apoc:raider_rifleman") {
    spawn(dead, "minecraft:gunpowder", 2 + Math.floor(Math.random() * 4));
    if (Math.random() < 0.2 && !spawn(dead, "test_gun:ammo_rifle", 8 + Math.floor(Math.random() * 9))) spawn(dead, "minecraft:iron_ingot", 2);
   } else if (tier === 1) {
    if (Math.random() < 0.70) spawn(dead, random(["minecraft:rotten_flesh", "minecraft:bone", "minecraft:string"]), 1 + Math.floor(Math.random() * 3));
    if (Math.random() < 0.20) spawn(dead, random(["minecraft:gunpowder", "minecraft:oak_log"]), 1);
-   if (Math.random() < 0.065) spawn(dead, random(BASIC_PARTS), 1);
+   if (Math.random() < 0.065) spawn(dead, material(), 1);
   } else if (tier === 2) {
    spawn(dead, random(["minecraft:rotten_flesh", "minecraft:gunpowder"]), 1 + Math.floor(Math.random() * 3));
    if (Math.random() < 0.45) spawn(dead, random(["minecraft:iron_nugget", "minecraft:copper_ingot"]), 1 + Math.floor(Math.random() * 2));
-   if (Math.random() < 0.125) spawn(dead, random(BASIC_PARTS), 1);
+   if (Math.random() < 0.125) spawn(dead, material(), 1);
   } else if (tier === 3) {
    spawn(dead, random(["minecraft:iron_ingot", "minecraft:redstone", "minecraft:gunpowder", "minecraft:emerald"]), 1 + Math.floor(Math.random() * 3));
-   if (Math.random() < 0.225) spawn(dead, random(BASIC_PARTS), 1);
-   if (Math.random() < 0.0004) spawn(dead, random(EPIC_BLUEPRINTS), 1);
+   if (Math.random() < 0.225) spawn(dead, material(), 1);
+   if (Math.random() < 0.0004) spawn(dead, level ? regionalItem(level,"",true) : random(EPIC_BLUEPRINTS), 1);
   } else {
    spawn(dead, random(["minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:redstone", "minecraft:diamond"]), tier >= 5 ? 3 + Math.floor(Math.random() * 4) : 2 + Math.floor(Math.random() * 3));
-   spawn(dead, random(ADVANCED_PARTS), tier >= 5 ? 2 : 1);
-   if (Math.random() < (tier >= 5 ? 0.01 : 0.0015)) spawn(dead, random(EPIC_BLUEPRINTS), 1);
+   spawn(dead, level ? regionalItem(level) : random(ADVANCED_PARTS), tier >= 5 ? 2 : 1);
+   if (Math.random() < (tier >= 5 ? 0.01 : 0.0015)) spawn(dead, level ? regionalItem(level,"",true) : random(EPIC_BLUEPRINTS), 1);
   }
   return true;
  }
@@ -135,40 +155,41 @@ export class LootManager {
   if (block.typeId !== "apoc:loot_crate") return false;
   const node = this.findNode(player.dimension.id, block.location);
   if (!node) {
-   player.sendMessage("§c[补给箱] 此箱未登记，请联系管理员重新建立 LootNode。");
+   player.sendMessage("§c[补给箱] 这只补给箱暂未开放。");
    return true;
   }
   const readyAt = Number(node.lastLooted || 0) + node.respawnMinutes * 60000;
   const remaining = readyAt - Date.now();
   if (remaining > 0) {
-   player.sendMessage(`§7[补给箱] 物资正在刷新，剩余约 §e${Math.ceil(remaining / 60000)}§7分钟。`);
+   player.onScreenDisplay?.setActionBar(`§7补给箱 · 还需 §e${Math.ceil(remaining / 60000)}§7分钟。`);
    return true;
   }
-  this.rollLoot(player, node.type);
+  this.rollLoot(player, node.type, ZoneRegistry.resolve(player.dimension.id,block.location).level);
   const nodes = this.getNodes();
   const current = nodes.find(entry => entry.id === node.id);
   if (current) current.lastLooted = Date.now();
   this.saveNodes(nodes);
-  player.sendMessage(`§a[补给箱] 搜刮完成。此节点约 ${node.respawnMinutes} 分钟后刷新。`);
   return true;
  }
 
- static rollLoot(player, type) {
+ static rollLoot(player, type, level=0) {
+  const part = level && Math.random()<0.18 ? regionalItem(level) : null;
   if (type === "medical") {
-   give(player, "minecraft:bread", 2 + Math.floor(Math.random() * 3));
-   give(player, "minecraft:honey_bottle", 1);
-   if (Math.random() < 0.35) give(player, "minecraft:golden_apple", 1);
+   give(player,"minecraft:bread",1+Math.floor(Math.random()*2));
+   give(player,part || (Math.random()<.35 ? "minecraft:golden_apple":"minecraft:honey_bottle"),1);
    return;
   }
   if (type === "military") {
-   give(player, "minecraft:iron_ingot", 2 + Math.floor(Math.random() * 4));
-   give(player, "minecraft:gunpowder", 3 + Math.floor(Math.random() * 5));
-   if (!give(player, "test_gun:ammo_rifle", 12 + Math.floor(Math.random() * 13))) give(player, "minecraft:arrow", 8);
+   if (!give(player,"test_gun:ammo_rifle",7+Math.floor(Math.random()*8)))give(player,"minecraft:arrow",4);
+   if(part)give(player,part,1);
+   else if(Math.random()<.5)give(player,"minecraft:iron_ingot",1+Math.floor(Math.random()*2));
+   else give(player,"minecraft:gunpowder",2+Math.floor(Math.random()*3));
    return;
   }
-  give(player, "minecraft:iron_nugget", 4 + Math.floor(Math.random() * 8));
-  give(player, "minecraft:string", 2 + Math.floor(Math.random() * 4));
-  if (Math.random() < 0.5) give(player, "minecraft:redstone", 2);
+  give(player,"minecraft:iron_nugget",2+Math.floor(Math.random()*5));
+  if(part)give(player,part,1);
+  else if(Math.random()<.5)give(player,"minecraft:redstone",1);
+  else give(player,"minecraft:string",1+Math.floor(Math.random()*2));
  }
 
 	static rewardCurrency(player, amount) {
@@ -188,20 +209,20 @@ export class LootManager {
 
 			try {
 				obj.setScore(player, current + value);
-				player.sendMessage(`§6[事件奖励] +${value} 金币`);
+				lootNotice(player,[["coin",value]]);
 				return true;
 			} catch {
 				if (player.scoreboardIdentity) {
 					obj.setScore(player.scoreboardIdentity, current + value);
-					player.sendMessage(`§6[事件奖励] +${value} 金币`);
+					lootNotice(player,[["coin",value]]);
 					return true;
 				}
 			}
 		} catch {}
 
 		try {
-			player.runCommand(`scoreboard players add @s money ${value}`);
-			player.sendMessage(`§6[事件奖励] +${value} 金币`);
+			if(!player.runCommand(`scoreboard players add @s money ${value}`)?.successCount)return false;
+			lootNotice(player,[["coin",value]]);
 			return true;
 		} catch {}
   return false;

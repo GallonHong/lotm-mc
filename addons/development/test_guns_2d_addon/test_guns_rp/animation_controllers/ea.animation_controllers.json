@@ -1,0 +1,95 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.tg3d.ea": {
+      "initial_state": "active",
+      "states": {
+        "active": {
+          "animations": [
+            {
+              "ea7_space": "v.ea_slot == 7 && (1)"
+            },
+            {
+              "ea7_hold": "v.ea_slot == 7 && (!(v.ea_action == 0 && v.ea_age < 1) && v.ea_action != 5)"
+            },
+            {
+              "ea7_draw": "v.ea_slot == 7 && (v.ea_action == 0 && v.ea_age < 1)"
+            },
+            {
+              "ea7_shoot_left_1": "v.ea_slot == 7 && (v.ea_action == 1 && math.mod(v.tg3d_shot,2) == 0)"
+            },
+            {
+              "ea7_shoot_right_1": "v.ea_slot == 7 && (v.ea_action == 1 && math.mod(v.tg3d_shot,2) == 1)"
+            },
+            {
+              "ea7_reload_all": "v.ea_slot == 7 && (v.ea_action == 2)"
+            },
+            {
+              "ea7_inspect_left": "v.ea_slot == 7 && (v.ea_action == 5)"
+            },
+            {
+              "ea7_inspect_right": "v.ea_slot == 7 && (v.ea_action == 5)"
+            },
+            {
+              "ea_dual_tpp": "v.ea_dual"
+            },
+            {
+              "ea7_stride": "v.ea_slot == 7 && (q.is_sprinting && v.ea_age >= 1 && v.ea_action == 0 && !v.tg3d_ads_requested)"
+            },
+            {
+              "ea8_space": "v.ea_slot == 8 && (1)"
+            },
+            {
+              "ea8_hold": "v.ea_slot == 8 && (!(v.ea_action == 0 && v.ea_age < 1) && v.ea_action != 2 && v.ea_action != 5)"
+            },
+            {
+              "ea8_draw": "v.ea_slot == 8 && (v.ea_action == 0 && v.ea_age < 1)"
+            },
+            {
+              "ea8_shoot_upper": "v.ea_slot == 8 && (v.ea_action == 1 && math.mod(v.tg3d_shot,2) == 0)"
+            },
+            {
+              "ea8_shoot_lower": "v.ea_slot == 8 && (v.ea_action == 1 && math.mod(v.tg3d_shot,2) == 1)"
+            },
+            {
+              "ea8_reload": "v.ea_slot == 8 && (v.ea_action == 2)"
+            },
+            {
+              "ea8_inspect": "v.ea_slot == 8 && (v.ea_action == 5)"
+            },
+            {
+              "ea8_stride": "v.ea_slot == 8 && (q.is_sprinting && v.ea_age >= 1 && v.ea_action == 0 && !v.tg3d_ads_requested)"
+            },
+            {
+              "ea9_space": "v.ea_slot == 9 && (1)"
+            },
+            {
+              "ea9_hold": "v.ea_slot == 9 && (!(v.ea_action == 0 && v.ea_age < 0.5))"
+            },
+            {
+              "ea9_draw": "v.ea_slot == 9 && (v.ea_action == 0 && v.ea_age < 0.5)"
+            },
+            {
+              "ea9_pull_in": "v.ea_slot == 9 && v.ea_action == 3 && v.tg3d_elapsed < 0.85"
+            },
+            {
+              "ea9_full_draw": "v.ea_slot == 9 && v.ea_action == 3 && v.tg3d_elapsed >= 0.85"
+            },
+            {
+              "ea9_shoot": "v.ea_slot == 9 && (v.ea_action == 1)"
+            },
+            {
+              "ea9_return": "v.ea_slot == 9 && (v.ea_action == 1)"
+            },
+            {
+              "ea9_inspect": "v.ea_slot == 9 && (v.ea_action == 5)"
+            },
+            {
+              "ea9_stride": "v.ea_slot == 9 && (q.is_sprinting && v.ea_age >= 0.5 && v.ea_action == 0 && !v.tg3d_ads_requested)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

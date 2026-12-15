@@ -1,6 +1,9 @@
 import { world, EquipmentSlot, ItemStack } from '@minecraft/server';
 import { PVP_CONFIG, marker } from './rules.js';
 import { PVP_GUN_IDS } from './guns.generated.js';
+import { SURVIVAL_MELEE } from '../../data/survivalMelee.js';
+import { timberItem } from './cover.js';
+import { RADIO } from './radio.js';
 const EQUIPMENT = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet, EquipmentSlot.Offhand];
 const INDEX_KEY = 'pvp:vault_index_v1';
 const TX_KEY = 'pvp:transaction_v1';
@@ -80,7 +83,7 @@ function matchCopy(item, matchId) {
  const copy=item.clone(); copy.setLore([...(copy.getLore() || []).slice(0,19),marker(matchId)]); return copy;
 }
 function isGun(item) { return !!item && PVP_GUN_IDS.has(item.typeId); }
-function isShield(item) { return !!item && item.typeId === 'minecraft:shield'; }
+function isShield(item) { return !!item && ['minecraft:shield','test_gun:flash_shield','test_gun:riot_shield'].includes(item.typeId); }
 export const PVP_FALLBACK_GUN = 'test_gun:ak47';
 export function issueMatchEquipment(player, tx) {
  // Admission-only grant. A repeated callback or a respawn must never refill a
@@ -94,32 +97,91 @@ export function issueMatchEquipment(player, tx) {
  // Search all 36 accessible inventory slots, not only the selected hand. An
  // offhand gun is also usable; move its temporary copy into a normal match slot.
  const ownedGuns=[];
- const ownedShields=[];
- for(let i=0;i<36;i++) { const item=getSaved(boxes,i); if(isGun(item)) ownedGuns.push({slot:i,item}); else if(isShield(item)) ownedShields.push({slot:i,item}); }
+ const carried=[];
+ for(let i=0;i<36;i++) { const item=getSaved(boxes,i); if(isGun(item)) ownedGuns.push({slot:i,item}); else if(isShield(item)||SURVIVAL_MELEE[item?.typeId]) carried.push({slot:i,item}); }
  const off=getSaved(boxes,40);
  const needsFallback=ownedGuns.length===0&&!isGun(off);
  tx.phase='ISSUING';tx.fallbackGunIssued=needsFallback;writeTransaction(player,tx);
  clearPlayer(player);
  for(const {slot,item} of ownedGuns) inv.setItem(slot,matchCopy(item,tx.matchId));
- // Shields are allowed in PvP: keep inventory shields (hotbar/backpack) and put each
+ // Keep shields and the nine melee items. Always equip a match copy of each
  // back in its original slot, or the first free slot if that slot is occupied.
- for(const {slot,item} of ownedShields) {
+ for(const {slot,item} of carried) {
   const copy=matchCopy(item,tx.matchId);
   if(!inv.getItem(slot)) inv.setItem(slot,copy);
   else { for(let i=0;i<36;i++) if(!inv.getItem(i)) { inv.setItem(i,copy); break; } }
  }
- for(let i=0;i<4;i++) eq.setEquipment(EQUIPMENT[i],matchCopy(getSaved(boxes,36+i),tx.matchId));
- if(off?.typeId==='minecraft:shield') eq.setEquipment(EquipmentSlot.Offhand,matchCopy(off,tx.matchId));
+ // Repair only the four temporary armor copies at admission. Never touch escrow or shields.
+ for(let i=0;i<4;i++) {
+  const copy=matchCopy(getSaved(boxes,36+i),tx.matchId);
+  const durability=copy?.getComponent?.('minecraft:durability');
+  if(durability && durability.damage>0)durability.damage=0;
+  eq.setEquipment(EQUIPMENT[i],copy);
+ }
+ if(isShield(off)) eq.setEquipment(EquipmentSlot.Offhand,matchCopy(off,tx.matchId));
  let selected=tx.selectedSlot;
- if(isGun(off)) {
+ if(isGun(off)||SURVIVAL_MELEE[off?.typeId]) {
   for(let i=0;i<36;i++) if(!inv.getItem(i)) { inv.setItem(i,matchCopy(off,tx.matchId)); if(!ownedGuns.length)selected=i; break; }
  }
  if(needsFallback) {
   selected=Number.isInteger(tx.selectedSlot)&&tx.selectedSlot>=0&&tx.selectedSlot<36?tx.selectedSlot:0;
+  if(inv.getItem(selected)){
+   const free=Array.from({length:36},(_,i)=>i).find(i=>!inv.getItem(i));
+   if(free===undefined)throw new Error('背包已满，无法安全发放保底武器');
+   if(free<9)selected=free;
+   else {inv.setItem(free,inv.getItem(selected));inv.setItem(selected,undefined);}
+  }
   const fallback=matchCopy(new ItemStack(PVP_FALLBACK_GUN,1),tx.matchId);
   fallback.setLore([...fallback.getLore(),'§7比赛保底武器 · 可转交 · 赛后回收']);
   inv.setItem(selected,fallback);
  }
+ // The ordinary navigation item stays in escrow. Reserve slot 8 before the radio
+ // and medical supplies are issued. Only temporary copies can be moved here.
+ const navSlot=7, displaced=inv.getItem(navSlot);
+ if(displaced){
+  let free=0;
+  while(free<inv.size&&inv.getItem(free))free++;
+  if(free===inv.size)throw new Error('背包已满，请留出一格放置赛场指南针。');
+  inv.setItem(free,displaced);
+  if(selected===navSlot)selected=free<9?free:0;
+ }
+ const compass=matchCopy(new ItemStack('sapi:menu_compass',1),tx.matchId);
+ compass.nameTag='§r§6赛场指南针 §f· 右键使用';
+ compass.lockMode='slot';compass.keepOnDeath=true;
+ inv.setItem(navSlot,compass);
+ const pinned=inv.getItem(navSlot);
+ if(pinned?.typeId!==compass.typeId||pinned.lockMode!=='slot'||!pinned.keepOnDeath)throw new Error('未能固定赛场指南针。');
+ // Prefer the rightmost free hotbar slot. Never displace equipment or reject
+ // a full inventory; the in-match menu can also open the same radio.
+ let slot=8;
+ while(slot>=0&&inv.getItem(slot))slot--;
+ if(slot<0){slot=9;while(slot<inv.size&&inv.getItem(slot))slot++;}
+ if(slot<inv.size){
+  const radio=matchCopy(new ItemStack(RADIO,1),tx.matchId);
+  radio.lockMode='inventory';
+  radio.keepOnDeath=true;
+  inv.setItem(slot,radio);
+ }
+ // Prefer slot seven, but preserve the original placement of the copied loadout.
+ let woodSlot=6;
+ if(inv.getItem(woodSlot)){
+  woodSlot=0;
+  while(woodSlot<inv.size&&inv.getItem(woodSlot))woodSlot++;
+ }
+ if(woodSlot>=inv.size)throw new Error('请给布防木料留出一格。');
+ inv.setItem(woodSlot,timberItem(tx.matchId,PVP_CONFIG.timber));
+ // The hook is a movable match copy. Never evict an original or a reserved slot.
+ let hookSlot=5;
+ if(inv.getItem(hookSlot)){
+  hookSlot=0;while(hookSlot<inv.size&&inv.getItem(hookSlot))hookSlot++;
+ }
+ if(hookSlot<inv.size){
+  const hook=matchCopy(new ItemStack('sapi:pvp_hook',1),tx.matchId);
+  hook.lockMode='inventory';hook.keepOnDeath=true;
+  hook.setLore(['§7对准外墙使用 · 前后升降 · 左右横移','§7跳跃翻窗 · 潜行松绳 · 可切换装备',marker(tx.matchId)]);
+  inv.setItem(hookSlot,hook);
+ }else player.sendMessage?.('§e背包已满，未发放战术钩锁。');
+ if(!issueThrowable(player,tx.matchId))player.sendMessage?.('§e背包已满，未发放投掷物。');
  player.selectedSlotIndex=selected;
  tx.phase='ACTIVE';writeTransaction(player,tx);
  return true;
@@ -132,4 +194,25 @@ export function restoreOriginals(player, tx) {
  for(let i=0;i<36;i++) inv.setItem(i,getSaved(boxes,i));
  EQUIPMENT.forEach((slot,i)=>eq.setEquipment(slot,getSaved(boxes,36+i)));
  player.selectedSlotIndex=tx.selectedSlot;
+}
+
+export const throwables=['sapi:pvp_frag','sapi:pvp_flash','sapi:pvp_smoke'];
+export function issueThrowable(p,id,replace=false,choice=null){
+ if(choice!==null&&(!replace||!throwables.includes(choice)))return false;
+ const inv=inventory(p);
+ let free=-1;
+ for(let i=0;i<inv.size;i++){
+  const stack=inv.getItem(i);
+  if(choice===null&&!stack&&(free<0||i===4))free=i;
+  if(throwables.includes(stack?.typeId)&&stack.getLore().includes(marker(id))){
+   if(!replace)return false;
+   free=i;break;
+  }
+ }
+ if(free<0)return false;
+ const index=choice===null?Math.floor(Math.random()*throwables.length):throwables.indexOf(choice);
+ const item=new ItemStack(throwables[index],1);
+ item.lockMode='inventory';item.keepOnDeath=true;
+ item.setLore(['§7使用投掷 · '+['破坏掩体，不伤人','短暂致盲附近敌人','遮挡视线 8 秒'][index],marker(id)]);
+ inv.setItem(free,item);return true;
 }

@@ -1,0 +1,67 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:dbss_comet",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/dbss_vow"
+      }
+    },
+    "components": {
+      "minecraft:emitter_shape_point": {},
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 5
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.035
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": ".085 + .055*v.particle_random_1"
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "(.018+.031*v.db_heat)*(.5+.5*(1-(v.particle_age/v.particle_lifetime)))",
+          "(.018+.031*v.db_heat)*(.5+.5*(1-(v.particle_age/v.particle_lifetime)))"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 128,
+          "texture_height": 64,
+          "uv": [
+            94,
+            25
+          ],
+          "uv_size": [
+            4,
+            4
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          ".14+.65*v.particle_random_2",
+          ".025+.16*v.db_heat",
+          "math.min(1,3*(1-(v.particle_age/v.particle_lifetime)))"
+        ]
+      },
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": true
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "v.db_ray.x*(v.particle_age/v.particle_lifetime)*(.68+.32*v.particle_random_3)",
+          "v.db_ray.y*(v.particle_age/v.particle_lifetime)*(.68+.32*v.particle_random_3)",
+          "v.db_ray.z*(v.particle_age/v.particle_lifetime)*(.68+.32*v.particle_random_3)"
+        ]
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": 45,
+        "rotation_rate": 210
+      }
+    }
+  }
+}

@@ -121,7 +121,10 @@ def bake_attach(chain, point, pose, hold, phase, variables):
         point = transform(point,b,channels,channels,0,variables)
     # Hand-bound first-person rigs share a neutral slot. Zero of the sight is
     # 5.55 units to the side; the per-model ADS pose and locator supply the rest.
-    return [5.55-point[0],point[1]+20.393715-27.41,6.886207-point[2]]
+    lift,reach=0,0
+    if variables.get("dbss_camera"):
+        lift,reach=2.25*(1-phase),4*(1-phase)
+    return [5.55-point[0],point[1]+20.393715+lift-27.41,6.886207+reach-point[2]]
 
 
 def generate():
@@ -149,7 +152,8 @@ def generate():
             result[gun] = positions
 
     native_rule = next(s for s in player["scripts"]["pre_animation"] if s.startswith("variable.tg3d_native_fp ="))
-    force_native = set(re.findall(r"'test_gun:(\w+)'", native_rule.split("variable.tg3d_free_offhand ||")[1].split(")")[0]))
+    # All models in the first-person list keep their camera pose with either offhand state.
+    force_native = set(re.findall(r"'test_gun:(\w+)'", native_rule))
     occupied = {}
     geo_by_id = {}
     for p in (RP/"models/entity").rglob("*.geo.json"):
@@ -168,6 +172,7 @@ def generate():
         animations = a["animations"]
         pose = clips[animations.get("view_pose") or animations["aim_first"]]
         variables = {"tg3d_view_aim_"+axis:param(a,player,axis,gun) for axis in "xyz"}
+        if gun=="dbss":variables["dbss_camera"]=True
         bucket = occupied if gun in result else result
         bucket[gun] = [bake_attach(chain,point,pose,clips[animations["hold_first"]],f,variables) for f in samples]
     # Camera geometry is authored in sixteenths and inherits the player render scale.

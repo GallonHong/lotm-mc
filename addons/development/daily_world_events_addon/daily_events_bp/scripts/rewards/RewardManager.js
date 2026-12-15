@@ -1,3 +1,5 @@
+import {regionalItem} from "../regionalSupply.js";
+import { notice } from "./toast.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "../pvpIsolation.js";
 import { world, ItemStack } from "@minecraft/server";
 import { CONFIG } from "../config.js";
@@ -33,6 +35,18 @@ export class RewardManager {
 		}
 	}
 
+	static recordCityCoins(player, amount) {
+		try {
+			if (player.dimension.id !== "apoc_extract:city" || !player.hasTag("apoc_extraction_active")) return;
+			const ledger = world.scoreboard.getObjective("apoc_city_coins") ??
+				world.scoreboard.addObjective("apoc_city_coins", "都市所得金币");
+			const identity = player.scoreboardIdentity ?? player;
+			ledger.setScore(identity, (ledger.getScore(identity) ?? 0) + amount);
+		} catch (error) {
+			console.warn(`[RewardManager] 都市金币记账失败: ${error}`);
+		}
+	}
+
 	static addCoins(player, amount) {
 		const value = Math.max(0, Math.floor(Number(amount) || 0));
 		if (!value) return { sapi: true, amount: 0 };
@@ -52,10 +66,14 @@ export class RewardManager {
 
 				try {
 					obj.setScore(player, current + value);
+					this.recordCityCoins(player, value);
+     notice(player,value);
 					return { sapi: true, amount: value };
 				} catch {
 					if (player.scoreboardIdentity) {
 						obj.setScore(player.scoreboardIdentity, current + value);
+						this.recordCityCoins(player, value);
+     notice(player,value);
 						return { sapi: true, amount: value };
 					}
 				}
@@ -66,11 +84,13 @@ export class RewardManager {
 
 		// 原版指令兜底：无论任何情况直接将金币加到玩家计分板账户，绝不折算成绿宝石虚假物资！
 		try {
-			player.runCommand(`scoreboard players add @s money ${value}`);
+			if (!player.runCommand(`scoreboard players add @s money ${value}`)?.successCount) throw new Error("scoreboard rejected");
+			this.recordCityCoins(player, value);
+     notice(player,value);
 			return { sapi: true, amount: value };
 		} catch {}
 
-		return { sapi: true, amount: value };
+		return { sapi: false, amount: 0 };
 	}
 
  static makeStack(entry) {
@@ -79,12 +99,15 @@ export class RewardManager {
   return stack;
  }
 
- static giveOrQueue(player, entry) {
+ static giveOrQueue(player, entry, tier = "") {
   if (isPvpPlayer(player)) { this.queue(player, entry); return false; }
   try {
    const container = player.getComponent("minecraft:inventory")?.container;
    if (!container) throw new Error("inventory unavailable");
-   const leftover = container.addItem(this.makeStack(entry));
+   const stack=this.makeStack(entry);
+   const count=stack.amount;
+   const leftover = container.addItem(stack);
+   notice(player,count-(leftover?.amount||0),entry,false,tier);
    if (!leftover) return true;
    this.queue(player, { id: leftover.typeId, amount: leftover.amount, name: leftover.nameTag || entry.name || "" });
    return false;
@@ -109,7 +132,10 @@ export class RewardManager {
   for (const entry of pending) {
    try {
     const container = player.getComponent("minecraft:inventory")?.container;
-    const leftover = container?.addItem(this.makeStack(entry));
+    const stack=this.makeStack(entry);
+    const count=stack.amount;
+    const leftover = container?.addItem(stack);
+    if(container)notice(player,count-(leftover?.amount||0),entry);
     if (!container) remaining.push(entry);
     else if (leftover) remaining.push({ id: leftover.typeId, amount: leftover.amount, name: leftover.nameTag || entry.name || "", queuedAt: entry.queuedAt });
     else delivered++;
@@ -119,13 +145,15 @@ export class RewardManager {
   return delivered;
  }
 
- static grant(player, rewardId, uniqueId, source = "unknown") {
-  const reward = REWARD_REGISTRY[rewardId];
-  if (!reward || !this.reserve(player, uniqueId)) return false;
+ static grant(player, rewardId, uniqueId, source = "unknown", level=0) {
+  const base = REWARD_REGISTRY[rewardId];
+  if (!base || !this.reserve(player, uniqueId)) return false;
+  const reward=level?{...base,coins:Math.round((base.coins||0)*[1,.65,.85,1,1.15,1.35,1.6][level]),
+    items:[...(base.items||[]),{id:regionalItem(level),amount:1}]}:base;
   const coinResult = this.addCoins(player, reward.coins || 0);
   for (const item of reward.items || []) this.giveOrQueue(player, item);
   this.log(player, uniqueId, rewardId, source, coinResult);
-  player.sendMessage(`§6[奖励] 已领取 ${reward.coins || 0} 金币与 ${reward.items?.length || 0} 类物资。`);
+  if(coinResult?.sapi===false)player.sendMessage("§c金币入账失败，请联系管理员。");
   return true;
  }
 
@@ -134,30 +162,37 @@ export class RewardManager {
   const coins = Math.max(0, Math.floor(Number(bundle.coins) || 0));
   const items = Array.isArray(bundle.items) ? bundle.items : [];
   const coinResult = this.addCoins(player, coins);
-  for (const item of items) this.giveOrQueue(player, item);
+  for (const item of items) this.giveOrQueue(player, item,source.split(":")[1]||"");
   this.log(player, uniqueId, bundle.id || "custom_bundle", source, coinResult);
-  player.sendMessage(`§6[物资箱] 获得 ${coins} 金币与 ${items.length} 类物资。`);
+  if(coinResult?.sapi===false)player.sendMessage("§c金币入账失败，请联系管理员。");
   return true;
  }
 
- static grantDungeon(player, rewardId, uniqueId, tier = "normal", firstClear = false, multiplier = 1) {
+ static grantDungeon(player, rewardId, uniqueId, tier = "normal", firstClear = false, multiplier = 1, receipt = null) {
   const reward = REWARD_REGISTRY[rewardId];
   const rule = DUNGEON_TIER_REWARDS[tier] || DUNGEON_TIER_REWARDS.normal;
   if (!reward || !this.reserve(player, uniqueId)) return false;
-  const baseCoins = firstClear ? rule.firstCoins : rule.repeatCoins;
-  const coins = Math.max(0, Math.floor(baseCoins * Math.max(0, Number(multiplier) || 0)));
   const rewardMultiplier = Math.max(0, Number(multiplier) || 0);
+  const baseCoins = firstClear ? (reward.firstCoins ?? rule.firstCoins) : (reward.coins ?? rule.repeatCoins);
+  const coins = Math.min(15000, Math.max(1200, Math.floor(baseCoins * (firstClear ? 1 : rewardMultiplier))));
   const items = (reward.items || []).map(item => ({
    ...item,
    amount: Math.max(1, Math.floor(Math.max(1, Number(item.amount) || 1) * rewardMultiplier))
   }));
+  // Bonus slots are independent from original blueprint entitlements.
+  if(rewardMultiplier>0 && tier==="hard")items.push({id:regionalItem(4),amount:1});
+  if(rewardMultiplier>0 && tier==="nightmare"){
+   items.push({id:regionalItem(5),amount:1});
+   if(Math.random()<0.04*rewardMultiplier)items.push({id:"test_gun:part_mutation",amount:1});
+  }
   if (Math.random() < Number(rule.epicBlueprintChance || 0) * rewardMultiplier) {
    items.push(DUNGEON_EPIC_BLUEPRINTS[Math.floor(Math.random() * DUNGEON_EPIC_BLUEPRINTS.length)]);
   }
   const coinResult = this.addCoins(player, coins);
   for (const item of items) this.giveOrQueue(player, item);
+  if(receipt)Object.assign(receipt,{coins:coinResult?.amount??coins,items:items.length,firstClear});
   this.log(player, uniqueId, `${rewardId}:${tier}`, "dungeon", coinResult);
-  player.sendMessage(`§6[副本奖励] ${firstClear ? "首次" : "重复"}通关获得 ${coins} 金币与 ${items.length} 类物资（本日收益倍率 ${Math.round(multiplier * 100)}%）。`);
+  if(coinResult?.sapi===false)player.sendMessage("§c金币入账失败，请联系管理员。");
   return true;
  }
 

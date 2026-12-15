@@ -512,7 +512,7 @@
                     "value": false
                   },
                   {
-                    "test": "has_open_container",
+                    "test": "has_container_open",
                     "subject": "other",
                     "operator": "==",
                     "value": true
@@ -544,335 +544,6 @@
                 ]
               },
               "max_dist": 200
-            },
-            {
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "has_tag",
-                    "subject": "other",
-                    "operator": "!=",
-                    "value": "wool_shoe"
-                  },
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "mob"
-                  },
-                  {
-                    "test": "is_moving",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_croaking",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_breathing",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_sniffing",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_silent",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": false
-                  },
-                  {
-                    "test": "is_eating",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_sneezing",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_roaring",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_digging",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_celebrating",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_celebrating_special",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_emerging",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_resting",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": false
-                  },
-                  {
-                    "test": "is_jumping",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "in_water_or_rain",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": false
-                  },
-                  {
-                    "none_of": [
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "apoc:downed"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "apoc:downed_pending"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "pvp:downed"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "pvp:downed_waiting"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "max_dist": 1000
-            },
-            {
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "has_tag",
-                    "subject": "other",
-                    "operator": "!=",
-                    "value": "wool_shoe"
-                  },
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "tnt"
-                  },
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "creeper"
-                  },
-                  {
-                    "test": "is_ignited",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_silent",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": false
-                  },
-                  {
-                    "test": "in_water_or_rain",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": false
-                  },
-                  {
-                    "none_of": [
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "apoc:downed"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "apoc:downed_pending"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "pvp:downed"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "pvp:downed_waiting"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "max_dist": 2000
-            },
-            {
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "has_tag",
-                    "subject": "other",
-                    "operator": "!=",
-                    "value": "wool_shoe"
-                  },
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "monster"
-                  },
-                  {
-                    "test": "is_moving",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_ignited",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_sniffing",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_silent",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": false
-                  },
-                  {
-                    "test": "is_roaring",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_breathing",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_eating",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_digging",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_celebrating",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_celebrating_special",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_emerging",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_casting",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_sonic_boom",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "is_jumping",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": true
-                  },
-                  {
-                    "test": "in_water_or_rain",
-                    "subject": "other",
-                    "operator": "==",
-                    "value": false
-                  },
-                  {
-                    "none_of": [
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "apoc:downed"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "apoc:downed_pending"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "pvp:downed"
-                      },
-                      {
-                        "test": "has_tag",
-                        "subject": "other",
-                        "value": "pvp:downed_waiting"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "max_dist": 1000
             }
           ]
         }
@@ -2104,6 +1775,54 @@
             "zombie_head"
           ]
         }
+      },
+      "apoc:archive_7000": {
+        "minecraft:health": {
+          "value": 7000,
+          "max": 7000
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_8400": {
+        "minecraft:health": {
+          "value": 8400,
+          "max": 8400
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_9800": {
+        "minecraft:health": {
+          "value": 9800,
+          "max": 9800
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_11200": {
+        "minecraft:health": {
+          "value": 11200,
+          "max": 11200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
       }
     },
     "components": {
@@ -2126,15 +1845,15 @@
         "target": "self"
       },
       "minecraft:attack": {
-        "damage": 16
+        "damage": 64
       },
       "minecraft:behavior.random_stroll": {
         "priority": 6,
         "xz_dist": 15,
         "y_dist": 4,
-        "probability_per_tick": 1.0,
+        "probability_per_tick": 1,
         "must_reach": false,
-        "speed_multiplier": 1.0
+        "speed_multiplier": 1
       },
       "minecraft:breathable": {
         "suffocate_time": 0,
@@ -2280,8 +1999,8 @@
         },
         "queue_command": {
           "command": [
-            "particle gojidraw:blood_splatter",
-            "particle goji:blood_splat",
+            "particle apoc_boss:mutant_hit ~ ~1 ~",
+            "particle apoc_boss:mutant_hit ~ ~ ~",
             "function death_angel_xp"
           ]
         }
@@ -2484,6 +2203,34 @@
             }
           }
         ]
+      },
+      "apoc:archive_7000": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_7000"
+          ]
+        }
+      },
+      "apoc:archive_8400": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_8400"
+          ]
+        }
+      },
+      "apoc:archive_9800": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_9800"
+          ]
+        }
+      },
+      "apoc:archive_11200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_11200"
+          ]
+        }
       }
     }
   }

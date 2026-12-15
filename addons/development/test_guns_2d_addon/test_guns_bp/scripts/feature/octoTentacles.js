@@ -253,6 +253,13 @@ function heldId(player) {
   }
 }
 
+// One five-bit digit per arm. 0 idle, 1..6 planted faces, 7 grab, 8 strike.
+// Bit 4 selects relative coordinates. All 20 bits are exact in Molang.
+function armDigit(t, planted, fixed) {
+  const pose = t.strikeTimer > 0.5 ? 8 : planted ? 1 + t.anchorFace : t.grabTimer > 0.5 ? 7 : 0;
+  return (pose | (fixed ? 0 : 16)) << (5 * t.i);
+}
+
 let propWarned = false;
 function setProp(player, st, key, val) {
   const old = st.last[key];
@@ -327,7 +334,26 @@ function varreMundo() {
     } catch {}
   }
 }
-system.runInterval(varreMundo, 40);
+// Seed pre-existing visuals once after a script reload. Native load/spawn
+// callbacks may fire before mundoTick has stored its newly created handle.
+function queueOrphanCheck({ entity }) {
+  if (entity?.typeId !== MUNDO) return;
+  system.run(() => {
+    try {
+      if (!entity.isValid) return;
+      for (const state of STATE.values()) if (state.mundo?.id === entity.id) return;
+      entity.remove();
+    } catch {}
+  });
+}
+try {
+  world.afterEvents.entityLoad.subscribe(queueOrphanCheck, { entityTypes: [MUNDO] });
+  world.afterEvents.entitySpawn.subscribe(queueOrphanCheck, { entityTypes: [MUNDO] });
+  system.run(varreMundo);
+} catch {
+  // Older builds without both signals retain the compatibility sweep.
+  system.runInterval(varreMundo, 40);
+}
 
 const sound = (dim, id, at, volume = 0.5, pitch = 1) => {
   try {
@@ -415,7 +441,7 @@ function onImpact(player, t, hit) {
     const e = hit.entity;
     if (!isProtectedTeammate(player, e) && pvpCanAttack(player)) {
       if (type === 4) {
-        if (!CFG.noGrab.includes(e.typeId) && e.typeId !== "minecraft:player") {
+        if (!CFG.noGrab.includes(e.typeId) && e.typeId !== "minecraft:player" && !e.hasTag?.("daily:boss_steady")) {
           t.hooked = e;
         }
       } else {
@@ -541,14 +567,15 @@ function cancelPendingStrike(st) {
   st.chargeReady = false;
 }
 
-function tickPlayer(player) {
+function tickPlayer(player, equipped) {
   const st = stateOf(player);
+  if (!equipped && st.gravInit && !st.active && !st.mundo && !st.lifting) return;
   if (!st.gravInit) {
     st.gravInit = true;
     st.grav = undefined;
     setGravity(player, st, true);
   }
-  if (!wearing(player)) {
+  if (!equipped) {
     stopLift(player, st);
     mundoTick(player, st, false);
     if (st.active) {
@@ -794,13 +821,11 @@ function tickPlayer(player) {
   try {
     setProp(player, st, "yaw", Math.round(player.getRotation().y * 10) / 10);
   } catch {}
+  let modes = 0;
   for (const t of st.t) {
     const planted = st.lift && t.anchor && t.anchorCd === 0 && isAvailable(t);
-    const w =
-      t.strikeTimer > 0.5 ? 3 : planted ? 0.1 + t.anchorFace * 0.05 : t.grabTimer > 0.5 ? 2 : 0;
-    setProp(player, st, `w${t.i}`, w);
     const fixed = planted || t.hooked || (t.jab & 3) === 2;
-    setProp(player, st, `r${t.i}`, fixed ? 0 : 1);
+    modes |= armDigit(t, planted, fixed);
     if (fixed) {
       setProp(player, st, `x${t.i}`, t.pos.x);
       setProp(player, st, `y${t.i}`, t.pos.y);
@@ -811,17 +836,13 @@ function tickPlayer(player) {
       setProp(player, st, `z${t.i}`, t.pos.z - L.z);
     }
   }
+  setProp(player, st, "arm_modes", modes);
 }
 
-system.runInterval(() => {
-  for (const player of world.getAllPlayers()) {
-    try {
-      tickPlayer(player);
-    } catch (e) {
-      console.warn(`[octo] ${e}`);
-    }
-  }
-}, 1);
+export function tickOctoPlayer(player, chestId) {
+  try { tickPlayer(player, chestId === ITEM); }
+  catch (error) { console.warn(`[octo] ${error}`); }
+}
 
 // 空手左键：蓄力完成->重击；潜行->抓取/释放；普通->快刺
 world.afterEvents.playerSwingStart?.subscribe((ev) => {

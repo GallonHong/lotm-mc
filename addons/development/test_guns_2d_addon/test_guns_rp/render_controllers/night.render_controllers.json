@@ -1,0 +1,159 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.night.cyber_malorian_3516": {
+      "geometry": "Geometry.night_cyber_malorian_3516",
+      "materials": [
+        {
+          "*": "Material.night_light"
+        }
+      ],
+      "textures": [
+        "Texture.night_cyber_malorian_3516"
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "offset": [
+          0,
+          "((q.has_property('test_gun:cyber_light') ? q.property('test_gun:cyber_light') : 0) == 6 ? 1 + math.mod(math.floor(q.life_time * 12),7) : 0) / 8"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "controller.render.night.cyber_malorian_3516_tp": {
+      "geometry": "Geometry.night_cyber_malorian_3516_tp",
+      "materials": [
+        {
+          "*": "Material.night_light"
+        }
+      ],
+      "textures": [
+        "Texture.night_cyber_malorian_3516_tp"
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "offset": [
+          0,
+          "(((c.owning_entity -> q.has_property('test_gun:cyber_light')) ? (c.owning_entity -> q.property('test_gun:cyber_light')) : 0) == 6 ? 1 + math.mod(math.floor(q.life_time * 12),7) : 0) / 8"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "controller.render.night.cyber_overwatch": {
+      "geometry": "Geometry.night_cyber_overwatch",
+      "materials": [
+        {
+          "*": "Material.night_light"
+        }
+      ],
+      "textures": [
+        "Texture.night_cyber_overwatch"
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "offset": [
+          0,
+          "(math.mod((q.has_property('test_gun:cyber_light') ? q.property('test_gun:cyber_light') : 0),6)) / 8"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "controller.render.night.cyber_overwatch_tp": {
+      "geometry": "Geometry.night_cyber_overwatch_tp",
+      "materials": [
+        {
+          "*": "Material.night_light"
+        }
+      ],
+      "textures": [
+        "Texture.night_cyber_overwatch_tp"
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "offset": [
+          0,
+          "(math.mod(((c.owning_entity -> q.has_property('test_gun:cyber_light')) ? (c.owning_entity -> q.property('test_gun:cyber_light')) : 0),6)) / 8"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "controller.render.night.octo_arreio": {
+      "geometry": "Geometry.night_octo_arreio",
+      "materials": [
+        {
+          "*": "Material.night_light"
+        }
+      ],
+      "textures": [
+        "Texture.night_octo_arreio"
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "offset": [
+          0,
+          "(math.clamp(math.floor(3.99 + 3.99 * math.sin(q.life_time * 135)),0,7)) / 8"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "controller.render.night.octo_fp": {
+      "geometry": "Geometry.night_octo_fp",
+      "materials": [
+        {
+          "*": "Material.night_light"
+        }
+      ],
+      "textures": [
+        "Texture.night_octo_fp"
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "offset": [
+          0,
+          "(math.clamp(math.floor(3.99 + 3.99 * math.sin(q.life_time * 135)),0,7)) / 8"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "controller.render.night.octo_mundo": {
+      "geometry": "Geometry.night_octo_mundo",
+      "materials": [
+        {
+          "*": "Material.night_light"
+        }
+      ],
+      "textures": [
+        "Texture.night_octo_mundo"
+      ],
+      "ignore_lighting": true,
+      "uv_anim": {
+        "offset": [
+          0,
+          "(math.clamp(math.floor(3.99 + 3.99 * math.sin(q.life_time * 135)),0,7)) / 8"
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

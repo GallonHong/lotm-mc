@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.tg3d.guts": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            {
+              "cyber_guts_space": "(v.trio_camera && v.tg3d_trio_held == 43)"
+            },
+            {
+              "cyber_guts_hold": "(v.trio_camera && v.tg3d_trio_held == 43) && (!v.cyber_draw && v.trio_action != 2 && v.trio_action != 5) && !(v.trio_action == 1 && v.tg3d_progress >= 0.2)"
+            },
+            {
+              "cyber_guts_draw": "(v.trio_camera && v.tg3d_trio_held == 43) && (v.cyber_draw)"
+            },
+            {
+              "cyber_guts_shoot": "(v.trio_camera && v.tg3d_trio_held == 43) && (v.trio_action == 1)"
+            },
+            {
+              "cyber_guts_inspect": "(v.trio_camera && v.tg3d_trio_held == 43) && (v.trio_action == 5 && !v.cyber_empty)"
+            },
+            {
+              "cyber_guts_inspect_empty": "(v.trio_camera && v.tg3d_trio_held == 43) && (v.trio_action == 5 && v.cyber_empty)"
+            },
+            {
+              "cyber_guts_bolt": "(v.trio_camera && v.tg3d_trio_held == 43) && (v.trio_action == 1 && v.tg3d_progress >= 0.2)"
+            },
+            {
+              "cyber_guts_reload_intro": "v.trio_action == 2 && !v.cyber_empty && v.guts_time < v.guts_intro"
+            },
+            {
+              "cyber_guts_reload_intro_empty": "v.trio_action == 2 && v.cyber_empty && v.guts_time < v.guts_intro"
+            },
+            {
+              "cyber_guts_reload_loop": "v.trio_action == 2 && v.guts_time >= v.guts_intro && v.guts_time < v.guts_out"
+            },
+            {
+              "cyber_guts_reload_end": "v.trio_action == 2 && v.guts_time >= v.guts_out"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

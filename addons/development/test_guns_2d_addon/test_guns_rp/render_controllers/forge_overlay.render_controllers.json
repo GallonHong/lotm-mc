@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.forge": {
+      "geometry": "Geometry.forge",
+      "textures": [
+        "Texture.forge"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "heat_1": "v.forge_stage == 1"
+        },
+        {
+          "heat_2": "v.forge_stage == 2"
+        },
+        {
+          "heat_3": "v.forge_stage == 3"
+        },
+        {
+          "heat_4": "v.forge_stage == 4"
+        },
+        {
+          "heat_5": "v.forge_stage == 5"
+        }
+      ]
+    }
+  }
+}

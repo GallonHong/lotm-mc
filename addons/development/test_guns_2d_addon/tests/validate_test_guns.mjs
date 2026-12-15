@@ -11,8 +11,8 @@ function files(directory) { return readdirSync(directory).flatMap(name => { cons
 for (const path of [...files(bp), ...files(rp)].filter(path => path.endsWith(".json"))) assert.doesNotThrow(() => json(path), `invalid JSON: ${path}`);
 const bpManifest = json(join(bp, "manifest.json"));
 const rpManifest = json(join(rp, "manifest.json"));
-assert.deepEqual(bpManifest.header.version, [3, 16, 52]);
-assert.deepEqual(rpManifest.header.version, bpManifest.header.version);
+assert.deepEqual(bpManifest.header.version, [3, 16, 205]);
+assert.deepEqual(rpManifest.header.version, [3, 16, 187]);
 assert.deepEqual(bpManifest.dependencies.find(value => value.uuid === rpManifest.header.uuid)?.version, rpManifest.header.version);
 assert.equal(json(join(bp, "items/blueprint_usas12.json"))["minecraft:item"].description.identifier, "test_gun:blueprint_usas12");
 assert(readFileSync(join(bp, "recipes/recipe_usas12.json"), "utf8").includes("test_gun:blueprint_usas12"));
@@ -65,6 +65,12 @@ assert(teamRules.includes("sapi_team_") && teamRules.includes("isProtectedTeamma
 for (const file of ["damageHandler.js", "rocketEngine.js", "grenadeEngine.js", "arcEngine.js", "artilleryEngine.js", "meleeEngine.js", "skillManager.js", "shieldEngine.js"]) {
   assert(readFileSync(join(bp, "scripts/feature", file), "utf8").includes("isProtectedTeammate"), `friendly-fire guard missing: ${file}`);
 }
+for(const color of ["black","red"]){
+ const recipe=JSON.parse(readFileSync(join(bp,"recipes","recipe_armor_goggles_"+color+".json"),"utf8"))["minecraft:recipe_shaped"];
+ assert.deepEqual(recipe.pattern,["GSG"," F "]);
+ assert.equal(recipe.key.G.item,"minecraft:"+color+"_stained_glass_pane");
+ assert(!recipe.key.B);
+}
 const newArmorIds = [
   "armor_mob_chest", "armor_mob_pants", "armor_mob_mask",
   "armor_night_vision", "armor_wasp_rig", "armor_wasp_pants", "armor_wasp_boots", "armor_wasp_mask",
@@ -77,7 +83,8 @@ for (const armorId of newArmorIds) {
   assert(existsSync(join(bp, "items", `blueprint_${armorId}.json`)), `missing blueprint item: blueprint_${armorId}`);
   assert(existsSync(join(bp, "recipes", `recipe_${armorId}.json`)), `missing armor recipe: recipe_${armorId}`);
   const armorRecipe = readFileSync(join(bp, "recipes", `recipe_${armorId}.json`), "utf8");
-  assert(armorRecipe.includes(`test_gun:blueprint_${armorId}`), `armor recipe ${armorId} must require blueprint`);
+  const green=armorId==="armor_analyzer";
+  assert.equal(armorRecipe.includes(`test_gun:blueprint_${armorId}`),!green,`armor blueprint tier mismatch: ${armorId}`);
   assert(damageHandlerCode.includes(`${armorId}:`), `ARMOR_PIECE_VALUES missing ${armorId}`);
 }
 assert(existsSync(join(bp, "items/part_tech_data.json")), "missing part_tech_data");

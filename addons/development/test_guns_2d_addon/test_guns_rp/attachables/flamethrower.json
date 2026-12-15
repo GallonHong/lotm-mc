@@ -8,16 +8,15 @@
         "enchanted": "entity_alphatest_glint"
       },
       "textures": {
-        "default": "textures/entity/flamethrower",
+        "default": "textures/entity/sg_refresh/heat",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.flamethrower"
+        "default": "geometry.tg3d.ea_heat"
       },
       "animations": {
         "view_pose": "animation.tg3d.first_person.pose_standard",
         "view_recoil": "animation.tg3d.first_person.fire_stream",
-        "view_reload": "animation.tg3d.first_person.reload_heavy",
         "hold_first": "animation.tg3d.hold_first",
         "hold_third": "animation.tg3d.hold_third",
         "idle": "animation.tg3d.idle",
@@ -28,7 +27,8 @@
         "tg3d_pose_direct": "animation.tg3d.pose_direct",
         "tg3d_muzzle_direct": "animation.tg3d.muzzle_direct",
         "tg3d_muzzle_second": "animation.tg3d.muzzle_second",
-        "flame_parts": "animation.flamethrower.parts"
+        "flame_parts": "animation.flamethrower.parts",
+        "stride_held": "animation.tg3d.stride.held_heavy"
       },
       "scripts": {
         "animate": [
@@ -54,12 +54,12 @@
           {
             "view_recoil": "context.is_first_person && !variable.tg3d_reloading"
           },
-          {
-            "view_reload": "context.is_first_person && variable.tg3d_reloading"
-          },
           "flame_parts",
           {
             "aim_third": "!context.is_first_person && variable.tg3d_aim"
+          },
+          {
+            "stride_held": "c.is_first_person && !v.tg3d_valid && !v.tg3d_sneaking && !v.tg3d_using ? v.tg3d_pose_run : 0"
           }
         ],
         "pre_animation": [
@@ -113,7 +113,9 @@
         ]
       },
       "render_controllers": [
-        "controller.render.tg3d.original"
+        {
+          "controller.render.tg3d.original": "!context.is_first_person || !(v.tg3d_owner_gun == 30 && (v.tg3d_owner_kind == 2 || v.tg3d_owner_kind == 5))"
+        }
       ],
       "particle_effects": {
         "muzzle_flash": "test_gun:flamethrower_flame"

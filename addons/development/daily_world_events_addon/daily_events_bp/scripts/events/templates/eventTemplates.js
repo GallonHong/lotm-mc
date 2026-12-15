@@ -1,6 +1,6 @@
 export const EVENT_TEMPLATES = Object.freeze({
  infected_attack: {
-  name: "感染者围攻", rewardId: "event_infected_attack", outlawRewardId: "event_infected_attack_outlaw", weight: 28, mode: "waves",
+  name: "感染者围攻", rewardId: "event_infected_attack", outlawRewardId: "event_infected_attack_outlaw", weight: 14, mode: "waves",
   waves: [[{ mobKey: "basic", count: 6 }], [{ mobKey: "basic", count: 6 }, { mobKey: "runner", count: 3 }], [{ mobKey: "mutant", count: 2 }]],
   outlawWaves: [[{ mobKey: "runner", count: 6 }, { mobKey: "shrieker", count: 1 }], [{ mobKey: "spitter", count: 3 }, { mobKey: "charger", count: 2 }, { mobKey: "hunter", count: 2 }], [{ mobKey: "mutant", count: 3 }, { mobKey: "heavy", count: 1 }, { mobKey: "tyrant", count: 1 }]]
  },
@@ -66,10 +66,28 @@ export const EVENT_TEMPLATES = Object.freeze({
 
 const LEGACY_ALL = ["infected_attack", "survivor_rescue", "raider_ambush", "crashed_convoy"];
 
-export function chooseTemplate(allowedIds, zoneType = "law") {
+const pools=[null,
+ ["survivor_rescue","roadblock_clearance","infected_attack"],
+ ["raider_ambush","crashed_convoy","infected_attack","survivor_rescue"],
+ ["toxic_outbreak","raider_ambush","roadblock_clearance","crashed_convoy"],
+ ["mutant_nest","mercenary_blockade","fog_man_hunt","toxic_outbreak"],
+ ["mutant_nest","goatman_hunt","infected_attack","mercenary_blockade"],
+ ["siren_head_hunt","mutant_nest","mercenary_blockade"]
+];
+export function chooseTemplate(allowedIds, zoneType = "law",level=0,recent=[]) {
  const requested = !allowedIds || LEGACY_ALL.every(id => allowedIds.includes(id)) ? Object.keys(EVENT_TEMPLATES) : allowedIds;
- const entries = requested.map(id => [id, EVENT_TEMPLATES[id]])
+ // Explicit single-template nodes and scheduled stories keep their authored choice.
+ let ids=requested;
+ if(pools[level] && requested.length>1){
+  const local=requested.filter(id=>pools[level].includes(id));
+  if(local.length)ids=local;
+ }
+ let entries = ids.map(id => [id, EVENT_TEMPLATES[id]])
   .filter(([, value]) => value && (zoneType !== "safe" || value.allowSafeZone === true) && (!value.zones || value.zones.includes(zoneType)));
+ for(let i=0;i<recent.length && entries.length>1;i++){
+  const fresh=entries.filter(([id])=>!recent.slice(i).includes(id));
+  if(fresh.length){entries=fresh;break;}
+ }
  const total = entries.reduce((sum, [, value]) => sum + Number(value.weight || 1), 0);
  if (total <= 0) return null;
  let roll = Math.random() * total;

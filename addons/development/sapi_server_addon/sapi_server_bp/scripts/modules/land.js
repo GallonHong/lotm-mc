@@ -1,3 +1,6 @@
+import { reserved, propertyAt } from "./propertyRegistry.js";
+import { showEstates, estateEvents } from "./propertyMarket.js";
+import { PlotSafeZone } from "./plot_safe_zone.js";
 import { allowOrdinaryAction, isMatchLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
@@ -41,6 +44,8 @@ export class LandManager {
  static savePlot(plot) {
   const key = Utils.getPlotKey(plot.dimension, plot.chunkX, plot.chunkZ);
   world.setDynamicProperty(key, JSON.stringify(plot));
+  this.manors?.indexPlot(key,plot);
+  PlotSafeZone.invalidate();
  }
 
  /**
@@ -52,6 +57,8 @@ export class LandManager {
  static deletePlot(dimensionId, chunkX, chunkZ) {
   const key = Utils.getPlotKey(dimensionId, chunkX, chunkZ);
   world.setDynamicProperty(key, undefined);
+  this.manors?.indexPlot(key,null);
+  PlotSafeZone.invalidate();
  }
 
  /**
@@ -143,7 +150,7 @@ export class LandManager {
     if (existing) {
      return { ok: false, reason: `区块 [${cx}, ${cz}] 已被 ${existing.ownerName} 占领，请选择空旷荒原！` };
     }
-    if (!RegionManager.isLandClaimAllowed(dimensionId, cx, cz)) {
+    if (reserved(dimensionId,cx,cz)||!RegionManager.isLandClaimAllowed(dimensionId, cx, cz)) {
      return { ok: false, reason: `区块 [${cx}, ${cz}] 与管理员保护区重叠！` };
     }
     if (Integration.isApocalypseSafeChunk(dimensionId, cx, cz)) {
@@ -249,7 +256,7 @@ export class LandManager {
     if (existing) {
      return { ok: false, reason: `扩张区块 [${cx}, ${cz}] 已被 ${existing.ownerName} 占领。` };
     }
-    if (!RegionManager.isLandClaimAllowed(dimId, cx, cz)) {
+    if (reserved(dimId,cx,cz)||!RegionManager.isLandClaimAllowed(dimId, cx, cz)) {
      return { ok: false, reason: `扩张区块 [${cx}, ${cz}] 与管理员保护区重叠。` };
     }
     if (Integration.isApocalypseSafeChunk(dimId, cx, cz)) {
@@ -348,100 +355,108 @@ export class LandManager {
   * 购买当前所在区块的地皮
   * @param {import("@minecraft/server").Player} player 
   */
- static claimCurrentChunk(player) {
-  if (!allowOrdinaryAction(player)) return false;
-  const loc = player.location;
-  const { chunkX, chunkZ } = Utils.getChunkCoords(loc);
-  const dimensionId = player.dimension.id;
-
-  const existingPlot = this.getPlot(dimensionId, chunkX, chunkZ);
-  if (existingPlot) {
-   Utils.tell(player, `§c此区块已被玩家 §e${existingPlot.ownerName} §c认领，无法重复购买！`);
-   Utils.sound.fail(player);
-   return;
+ static personal(player){
+  const result=[];
+  for(const id of new Set(this.getPlayerPlots(player))){
+   const raw=world.getDynamicProperty(id);
+   if(!raw)continue;
+   const p=JSON.parse(raw);
+   if(p.id===id&&p.ownerId===player.id&&!p.isGuildPlot)result.push(p);
   }
-
-  if (!RegionManager.isLandClaimAllowed(dimensionId, chunkX, chunkZ)) {
-   Utils.tell(player, "§c该区块与管理员保护区重叠，无法认领为玩家地皮。");
-   Utils.sound.fail(player);
-   return;
+  return result;
+ }
+ static adjacent(a,b){
+  return a.dimension===b.dimension&&Math.abs(a.chunkX-b.chunkX)+Math.abs(a.chunkZ-b.chunkZ)===1;
+ }
+ static connected(plots){
+  if(!plots.length)return true;
+  const seen=new Set([plots[0]]);
+  for(const p of seen)for(const q of plots)if(this.adjacent(p,q))seen.add(q);
+  return seen.size===plots.length;
+ }
+ static quote(player){
+  const plots=this.personal(player),{chunkX,chunkZ}=Utils.getChunkCoords(player.location);
+  const dimension=player.dimension.id;
+  const id=Utils.getPlotKey(dimension,chunkX,chunkZ);
+  const used=new Set(plots.map(p=>p.slot).filter(Number.isInteger));
+  for(const p of plots)if(!Number.isInteger(p.slot))used.add(Config.land.prices.findIndex((_,i)=>!used.has(i)));
+  const slot=Config.land.prices.findIndex((_,i)=>!used.has(i));
+  const price=Config.land.prices[slot],row={id,dimension,chunkX,chunkZ,slot,price,plots};
+  if(dimension!=="minecraft:overworld"||player.hasTag("daily_in_dungeon"))row.error="只能在主世界野外认领。";
+  else if(world.getDynamicProperty(id))row.error="区块已有归属。";
+  else if(reserved(dimension,chunkX,chunkZ))row.error="这里是房产预留区，请从房产中心签约。";
+  else if(!RegionManager.isLandClaimAllowed(dimension,chunkX,chunkZ)||Integration.isApocalypseSafeChunk(dimension,chunkX,chunkZ))row.error="安全区或管理员保护区内不能认领。";
+  else if(slot<0||plots.length>=Config.land.maxPlotsPerPlayer)row.error="已达四个区块的持有上限。";
+  else if(plots.length&&!plots.some(q=>this.adjacent(q,row)))row.error="扩建须和已有地皮共用一条边。";
+  return row;
+ }
+ static confirmChunk(player,view){
+  const q=this.quote(player);
+  if(q.error||view.id!==q.id||view.price!==q.price)return Utils.tell(player,"§e"+(q.error||"位置或价格已变，请重新打开。"));
+  const form=new MessageFormData().title("确认认领野外地皮")
+   .body("区块 ["+q.chunkX+", "+q.chunkZ+"]  ·  16 × 16\n实付 "+q.price+" 金币 · 退地返还 60%\n相邻扩建，最多 4 块，共享等级。\n§e新营地免战 72 小时，到期后离线可被入侵。")
+   .button1("确认购买").button2("取消");
+  Utils.showForm(player,form,r=>{if(!r.canceled&&r.selection===0)this.claimCurrentChunk(player,q)});
+ }
+ static claimCurrentChunk(player,expected){
+  if(!allowOrdinaryAction(player))return false;
+  if(this.manors?.inRaid(player.id))return false;
+  const q=this.quote(player);
+  if(q.error||!expected||q.id!==expected.id||q.slot!==expected.slot||q.price!==expected.price){
+   Utils.tell(player,"§e"+(q.error||"选中的地皮已变更，未扣款。"));return false;
   }
-
-  if (Integration.isApocalypseSafeChunk(dimensionId, chunkX, chunkZ)) {
-   Utils.tell(player, "§c该区块与安全区重叠，安全区内不能创建玩家地皮。");
-   Utils.sound.fail(player);
-   return;
+  const {id,dimension,chunkX,chunkZ,slot,price,plots}=q;
+  const before=EconomyManager.getBalance(player);
+  if(before<price){Utils.tell(player,"§c金币不足，本次需要 "+price+" 金币。");return false;}
+  const manorSince=plots.length?Math.min(...plots.map(a=>a.manorSince??a.claimTime)):Date.now();
+  const plot={id,dimension,chunkX,chunkZ,slot,manorSince,paid:price,ownerId:player.id,ownerName:player.name,
+   name:player.name+"的地皮 #"+(slot+1),claimTime:Date.now(),members:[],flags:{...Config.land.defaultFlags}};
+  const keys=plots.map(p=>p.id);
+  try{
+   if(!EconomyManager.removeBalance(player,price))return false;
+   this.savePlot(plot);
+   this.setPlayerPlots(player,[...keys,id]);
+  }catch(err){
+   this.deletePlot(dimension,chunkX,chunkZ);
+   EconomyManager.setBalance(player,before);
+   console.warn("[Land] rollback purchase "+err);Utils.tell(player,"§c认领失败，已撤销交易。");return false;
   }
-
-  const playerPlots = this.getPlayerPlots(player);
-  const maxPlots = Utils.isAdmin(player) ? Config.land.maxPlotsForAdmin : Config.land.maxPlotsPerPlayer;
-
-  if (playerPlots.length >= maxPlots) {
-   Utils.tell(player, `§c你拥有的地皮数量已达上限 (§e${playerPlots.length}/${maxPlots}§c)！`);
-   Utils.sound.fail(player);
-   return;
-  }
-
-  const price = Config.land.pricePerChunk;
-  if (!EconomyManager.hasBalance(player, price)) {
-   Utils.tell(player, `§c购买地皮需要 ${Utils.formatCurrency(price)}，你的金币不足！`);
-   Utils.sound.fail(player);
-   return;
-  }
-
-  // 扣款并创建地皮
-  EconomyManager.removeBalance(player, price);
-
-  const plotKey = Utils.getPlotKey(dimensionId, chunkX, chunkZ);
-  const newPlot = {
-   id: plotKey,
-   dimension: dimensionId,
-   chunkX: chunkX,
-   chunkZ: chunkZ,
-   ownerId: player.id,
-   ownerName: player.name,
-   name: `${player.name}的地皮 #${playerPlots.length + 1}`,
-   claimTime: Date.now(),
-   members: [],
-   flags: { ...Config.land.defaultFlags }
-  };
-
-  this.savePlot(newPlot);
-  playerPlots.push(plotKey);
-  this.setPlayerPlots(player, playerPlots);
-
-  Utils.tell(player, `§a恭喜！成功购买区块领地 [${chunkX}, ${chunkZ}]！花费 ${Utils.formatCurrency(price)}。`);
-  AuditManager.log("land_claim", player, `[${chunkX},${chunkZ}]`, `${dimensionId} price=${price}`);
+  Utils.tell(player,"§a认领成功，花费 "+price+" 金币。");
+  AuditManager.log("land_claim",player,id,"price="+price);
   Utils.sound.rareWin(player);
-  this.showPlotBoundary(player, chunkX, chunkZ);
+  this.showPlotBoundary(player,chunkX,chunkZ);
+  return true;
  }
-
- /**
-  * 出售并注销地皮
-  * @param {import("@minecraft/server").Player} player 
-  * @param {object} plot 
-  */
- static sellPlot(player, plot) {
-  if (!allowOrdinaryAction(player)) return false;
-  if (!plot || (plot.ownerId !== player.id && !Utils.isAdmin(player))) {
-   Utils.tell(player, "§c你不是该地皮的主人，无法出售！");
-   return;
+ static refund(plot){return Math.floor((plot.paid??3000)*Config.land.sellRefundRate);}
+ static sameClaim(old){
+  const fresh=this.getPlot(old.dimension,old.chunkX,old.chunkZ);
+  return !!fresh&&fresh.id===old.id&&fresh.ownerId===old.ownerId&&fresh.claimTime===old.claimTime&&!fresh.isGuildPlot;
+ }
+ static sellPlot(player,plot){
+  if(this.manors?.inRaid(player.id)){Utils.tell(player,"§e攻防期间暂停退地。");return false;}
+  if(!allowOrdinaryAction(player)||!plot||plot.ownerId!==player.id||!this.sameClaim(plot)){
+   Utils.tell(player,"§e仅当前地皮主人可出售自己的野外地皮。");return false;
   }
-
-  const refund = Math.floor(Config.land.pricePerChunk * Config.land.sellRefundRate);
-  EconomyManager.addBalance(player, refund);
-  this.deletePlot(plot.dimension, plot.chunkX, plot.chunkZ);
-
-  // 更新玩家列表
-  const playerPlots = this.getPlayerPlots(player).filter(k => k !== plot.id);
-  this.setPlayerPlots(player, playerPlots);
-
-  Utils.tell(player, `§a已成功出售地皮 [${plot.name}]，返还 ${Utils.formatCurrency(refund)}！`);
-  AuditManager.log("land_sell", player, plot.name, `${plot.dimension} [${plot.chunkX},${plot.chunkZ}] refund=${refund}`);
-  Utils.sound.success(player);
+  const current=this.getPlot(plot.dimension,plot.chunkX,plot.chunkZ);
+  const plots=this.personal(player),rest=plots.filter(p=>p.id!==current.id);
+  if(plots.length===rest.length||!this.connected(rest)){
+   Utils.tell(player,"§e请先出售边缘地皮，剩余地块须保持相连。");return false;
+  }
+  const refund=this.refund(current),before=EconomyManager.getBalance(player);
+  try{
+   this.deletePlot(current.dimension,current.chunkX,current.chunkZ);
+   this.setPlayerPlots(player,rest.map(p=>p.id));
+   EconomyManager.addBalance(player,refund);
+  }catch(err){
+   this.savePlot(current);this.setPlayerPlots(player,plots.map(p=>p.id));
+   EconomyManager.setBalance(player,before);throw err;
+  }
+  Utils.tell(player,"§a已出售 "+current.name+"，返还 "+refund+" 金币。");
+  AuditManager.log("land_sell",player,current.id,"refund="+refund);
+  return true;
  }
-
  static continuousBorders = new Map();
+ static flashes=new Map();
 
  static spawnBoundsFrame(dimension, bounds, baseY, kind = "personal") {
   const edgeParticle = kind === "guild" ? "minecraft:flame" : Config.land.particleBorderType;
@@ -449,7 +464,7 @@ export class LandManager {
   const maxX = bounds.maxX + 1;
   const maxZ = bounds.maxZ + 1;
   const perimeter = (maxX - bounds.minX) + (maxZ - bounds.minZ);
-  const step = perimeter > 160 ? 2 : 1;
+  const step = Math.max(3,Math.ceil(perimeter/26));
   const heights = [baseY + 0.5, baseY + 2.0, baseY + 3.5];
 
   for (const y of heights) {
@@ -486,19 +501,16 @@ export class LandManager {
   const kind = options.kind || "personal";
   const dimension = player.dimension;
   const baseY = Math.floor(player.location.y);
-  let ticks = 0;
-  const maxTicks = (Config.land.borderParticleSeconds || 15) * 20;
-
-  this.spawnBoundsFrame(dimension, bounds, baseY, kind);
-  const runId = system.runInterval(() => {
-   ticks += 10;
-   if (ticks > maxTicks || !Utils.isValid(player)) {
-    system.clearRun(runId);
-    return;
-   }
-   this.spawnBoundsFrame(dimension, bounds, Math.floor(player.location.y), kind);
-  }, 10);
-
+  const id=player.id,stop=system.currentTick+(Config.land.borderParticleSeconds||15)*20;
+  const prev=this.flashes.get(id);
+  if(prev!==undefined)system.clearRun(prev);
+  const pulse=()=>{
+   this.flashes.delete(id);
+   if(!Utils.isValid(player)||player.dimension.id!==dimension.id||system.currentTick>=stop||this.continuousBorders.has(id))return;
+   this.spawnBoundsFrame(dimension,bounds,Math.floor(player.location.y),kind);
+   this.flashes.set(id,system.runTimeout(pulse,30));
+  };
+  pulse();
   Utils.actionbar(player, kind === "guild" ? "§6[公会领地] 已高亮显示公会领地三层边界与四角光柱！" : "§a[领地] 已高亮显示三层边界与四角光柱！");
  }
 
@@ -518,7 +530,7 @@ export class LandManager {
     return;
    }
    this.spawnBoundsFrame(player.dimension, bounds, Math.floor(player.location.y), kind);
-  }, 12);
+  }, 30);
   this.continuousBorders.set(player.id, { runId });
   this.spawnBoundsFrame(player.dimension, bounds, Math.floor(player.location.y), kind);
   Utils.tell(player, "§a[领地] 已开启持续边界粒子显示（再次点击可关闭）。");
@@ -545,80 +557,74 @@ export class LandManager {
   * @param {import("@minecraft/server").Player} player 
   * @param {Function} [onBack] 
   */
- static openPlotMainUI(player, onBack = null) {
+ static openPlotMainUI(player,onBack=null){
+  return showEstates(player,back=>this.openChunkUI(player,back),onBack,this.manors);
+ }
+ static openChunkUI(player, onBack = null) {
   if (!allowOrdinaryAction(player)) return false;
   const loc = player.location;
   const { chunkX, chunkZ } = Utils.getChunkCoords(loc);
   const currentPlot = this.getPlot(player.dimension.id, chunkX, chunkZ);
-  const playerPlots = this.getPlayerPlots(player);
+  const quote=this.quote(player),playerPlots=quote.plots;
 
-  let statusText = "";
-  if (!currentPlot) {
-   statusText = `§8当前位置: §e[${chunkX}, ${chunkZ}] §a(未认领荒地)\n§e认领价格: ${Utils.formatCurrency(Config.land.pricePerChunk)}`;
-  } else {
-   const isOwner = currentPlot.ownerId === player.id || currentPlot.ownerName === player.name;
-   const isMember = currentPlot.members && currentPlot.members.includes(player.name);
-   const role = isOwner ? "§6[主人]" : isMember ? "§a[信任成员]" : "§8[访客]";
-   statusText = `§8当前领地: §e${currentPlot.name}\n§8领地主人: §b${currentPlot.ownerName} ${role}`;
-  }
-
+  const admin = Utils.isAdmin(player);
+  const owner = currentPlot?.ownerId === player.id;
+  const manage = !!currentPlot && !currentPlot.isGuildPlot && (owner || admin);
+  const role = owner ? "我的领地" : admin ? "管理模式" : currentPlot?.members?.includes(player.name) ? "信任成员" : "访客";
+  const limit = Config.land.maxPlotsPerPlayer;
+  const caption = currentPlot
+   ? `§f${currentPlot.name}\n§7领主  §b${currentPlot.ownerName}\n§e${role}`
+   : `§f未认领荒地\n§7地块  §f16 × 16\n§6${quote.error||Utils.formatCurrency(quote.price)}`;
   const form = new ActionFormData()
-   .title("§l§2地皮领地系统")
-   .body(
-    `§8═════════════════════════\n` +
-    `${statusText}\n` +
-    `§e已占领地: §e${playerPlots.length} §8/ §e${Utils.isAdmin(player) ? Config.land.maxPlotsForAdmin : Config.land.maxPlotsPerPlayer}\n` +
-    `§8═════════════════════════`
-   );
+   .title(!currentPlot ? "§l§2领地认领" : manage ? "§l§2地皮领地系统" : "§l§2领地访问")
+   .body(`${caption}\n§7区块  §f${chunkX}, ${chunkZ}\n§7持有  §f${playerPlots.length} / ${limit}`);
 
   if (!currentPlot) {
-   form.button("§l§2购买当前区块\n§r§8认领脚下的 16x16 区域", "textures/ui/village_hero_effect");
-  } else if (currentPlot.ownerId === player.id || Utils.isAdmin(player)) {
-   form.button("§l§3当前领地设置\n§r§8修改权限与领地名称", "textures/ui/gear");
-   form.button("§l§9信任成员管理\n§r§8添加或移除好友共建", "textures/ui/FriendsIcon");
-   form.button(`§l§6设置访客出生点\n§r§8${currentPlot.visitorPoint ? "覆盖现有观光传送点" : "好友观光只传送，不授予权限"}`, "textures/ui/map_icon");
-   form.button("§l§c出售当前领地\n§r§8按 70% 比例返还金币", "textures/ui/trade_icon");
+   form.button("§l§a购买当前区块\n§r§7认领脚下的 16x16 区域", "textures/ui/village_hero_effect");
+  } else if (manage) {
+   form.button("§l§b当前领地设置\n§r§7修改权限与领地名称", "textures/ui/gear");
+   form.button("§l§b信任成员管理\n§r§7添加或移除好友共建", "textures/ui/FriendsIcon");
+   form.button(`§l§6设置访客出生点\n§r§7${currentPlot.visitorPoint ? "覆盖现有观光传送点" : "好友观光只传送，不授予权限"}`, "textures/ui/map_icon");
+   form.button("§l§c出售当前领地\n§r§7按 60% 比例返还金币", "textures/ui/trade_icon");
   }
 
-  form.button("§l§e我的领地列表\n§r§8查看并快速传送", "textures/items/compass_item");
-  form.button("§l§b显示领地边界 (15秒)\n§r§8三层高亮围栏 + 四角光柱", "textures/items/blaze_powder");
-  form.button("§l§e持续边界显示开关\n§r§8开启或关闭常驻边框粒子", "textures/items/glowstone_dust");
+  form.button("§l§e我的领地列表\n§r§7查看并快速传送", "textures/items/compass_item");
+  form.button("§l§b显示领地边界 (15秒)\n§r§7三层高亮围栏 + 四角光柱", "textures/items/blaze_powder");
+  form.button("§l§e持续边界显示开关\n§r§7开启或关闭常驻边框粒子", "textures/items/glowstone_dust");
 
-  if (onBack) {
-   form.button("§l§c返回上级\n§r§8返回主菜单", "textures/items/oak_door");
-  }
+  form.button(onBack ? "返回首页" : "关闭", "textures/ui/undo");
 
   Utils.showForm(player, form, (res) => {
-   if (!allowOrdinaryAction(player)) return;
+   if (res.canceled || !allowOrdinaryAction(player)) return;
 
    let btnIndex = 0;
    if (!currentPlot) {
     if (res.selection === btnIndex++) {
-     this.claimCurrentChunk(player);
+     this.confirmChunk(player,quote);
      return;
     }
-   } else if (currentPlot.ownerId === player.id || Utils.isAdmin(player)) {
+   } else if (manage) {
     if (res.selection === btnIndex++) {
-     this.openPlotSettingsUI(player, currentPlot, () => this.openPlotMainUI(player, onBack));
+     this.openPlotSettingsUI(player, currentPlot, () => this.openChunkUI(player, onBack));
      return;
     }
     if (res.selection === btnIndex++) {
-     this.openPlotMembersUI(player, currentPlot, () => this.openPlotMainUI(player, onBack));
+     this.openPlotMembersUI(player, currentPlot, () => this.openChunkUI(player, onBack));
      return;
     }
     if (res.selection === btnIndex++) {
      this.setVisitorPoint(player, currentPlot);
-     this.openPlotMainUI(player, onBack);
+     this.openChunkUI(player, onBack);
      return;
     }
     if (res.selection === btnIndex++) {
-     this.openSellConfirmUI(player, currentPlot, () => this.openPlotMainUI(player, onBack));
+     this.openSellConfirmUI(player, currentPlot, () => this.openChunkUI(player, onBack));
      return;
     }
    }
 
    if (res.selection === btnIndex++) {
-    this.openMyPlotsListUI(player, () => this.openPlotMainUI(player, onBack));
+    this.openMyPlotsListUI(player, () => this.openChunkUI(player, onBack));
     return;
    }
    if (res.selection === btnIndex++) {
@@ -651,7 +657,8 @@ export class LandManager {
    y: Number(player.location.y),
    z: Number(player.location.z),
   };
-  this.savePlot(plot);
+  if(!this.sameClaim(plot))return Utils.tell(player,"§e地皮状态已变化。");
+   this.savePlot(plot);
   AuditManager.log("land_visitor_point", player, plot.name, `${plot.dimension} ${Math.floor(plot.visitorPoint.x)},${Math.floor(plot.visitorPoint.y)},${Math.floor(plot.visitorPoint.z)}`);
   Utils.tell(player, "§a领地访客出生点已设置。好友接受观光邀请后会传送到这里，但不会获得建造或容器权限。");
   Utils.sound.success(player);
@@ -665,7 +672,7 @@ export class LandManager {
   */
  static openMyPlotsListUI(player, onBack = null) {
   if (!allowOrdinaryAction(player)) return false;
-  const plotKeys = this.getPlayerPlots(player);
+  const plotKeys = this.personal(player).map(q=>q.id);
   const form = new ActionFormData()
    .title("§l§e我的领地列表")
    .body(`§8你当前一共拥有 §e${plotKeys.length} §8块地皮：\n§8点击对应地皮即可直接传送！`);
@@ -747,6 +754,7 @@ export class LandManager {
     allowAttackEntity: !!allowAttackEntity,
    };
 
+   if(!this.sameClaim(plot))return Utils.tell(player,"§e地皮状态已变化。");
    this.savePlot(plot);
    Utils.tell(player, `§a领地 §e${plot.name} §a的权限设置已更新！`);
    Utils.sound.success(player);
@@ -797,7 +805,8 @@ export class LandManager {
      if (selectedPlayer) {
       if (!plot.members) plot.members = [];
       plot.members.push(selectedPlayer.name);
-      this.savePlot(plot);
+      if(!this.sameClaim(plot))return Utils.tell(player,"§e地皮状态已变化。");
+   this.savePlot(plot);
       Utils.tell(player, `§a已成功将 §e${selectedPlayer.name} §a加入地皮信任成员！`);
       Utils.tell(selectedPlayer, `§a玩家 §e${player.name} §a已将你添加为其领地 [${plot.name}] 的信任成员！`);
       Utils.sound.success(player);
@@ -824,7 +833,8 @@ export class LandManager {
      }
      const targetName = members[remRes.formValues[0]];
      plot.members = members.filter(m => m !== targetName);
-     this.savePlot(plot);
+     if(!this.sameClaim(plot))return Utils.tell(player,"§e地皮状态已变化。");
+   this.savePlot(plot);
      Utils.tell(player, `§a已移除信任成员: §e${targetName}`);
      Utils.sound.success(player);
      if (onBack) onBack();
@@ -843,10 +853,10 @@ export class LandManager {
   */
  static openSellConfirmUI(player, plot, onBack = null) {
   if (!allowOrdinaryAction(player)) return false;
-  const refund = Math.floor(Config.land.pricePerChunk * Config.land.sellRefundRate);
+  const refund = this.refund(plot);
   const form = new MessageFormData()
    .title("§l§c确认出售地皮？")
-   .body(`§e确定要出售领地 §e${plot.name} §e吗？\n\n§8出售后将返还 §e${Utils.formatCurrency(refund)}§8，该领地保护将立刻失效！`)
+   .body(`§e${plot.name}  ·  返还 ${Utils.formatCurrency(refund)}\n§f退地后保护立即失效。退掉最后一块地将清空营地等级和保险。`)
    .button1("§l§c确认出售")
    .button2("§l§a取消返回");
 
@@ -864,6 +874,7 @@ export class LandManager {
   * 注册领地保护相关的核心事件拦截器
   */
  static registerProtectionEvents() {
+  estateEvents(player=>this.openPlotMainUI(player),this.manors);
   // 1. 破坏方块保护
   world.beforeEvents.playerBreakBlock.subscribe((event) => {
    const { player, block, dimension } = event;
@@ -872,6 +883,7 @@ export class LandManager {
 
    if (!plot) return;
 
+   if(this.manors?.affected(dimension.id,block.location)){event.cancel=true;return;}
    // 拥有权限、领地开启允许破坏、或处于公会宣战相互掠夺期
    if (this.hasPermission(player, plot) || plot.flags?.allowBreak || this.canRaid(player, plot)) return;
 
@@ -887,13 +899,12 @@ export class LandManager {
    const { chunkX, chunkZ } = Utils.getChunkCoords(block.location);
    const plot = this.getPlot(dimension.id, chunkX, chunkZ);
 
-   if (!plot) return;
-
-   if (this.hasPermission(player, plot) || plot.flags?.allowPlace || this.canRaid(player, plot)) return;
+   const locked=this.manors?.affected(dimension.id,block.location);
+   if(!locked&&(!plot||this.hasPermission(player,plot)||plot.flags?.allowPlace||this.canRaid(player,plot)))return;
 
    if (canCancel) {
     event.cancel = true;
-    Utils.actionbar(player, `§c[领地保护] 此区域属于 §e${plot.ownerName}§c，禁止放置！`);
+    Utils.actionbar(player, locked?"§e攻防期间暂停建造。":`§c[领地保护] 此区域属于 §e${plot.ownerName}§c，禁止放置！`);
     Utils.sound.warn(player);
     return;
    }
@@ -901,6 +912,7 @@ export class LandManager {
    const placedTypeId = block.typeId;
    system.run(() => {
     try {
+     if(block.typeId!==placedTypeId)return; // Another region guard already handled this placement.
      block.setType("minecraft:air");
 
      // 生存/冒险模式已经消耗了方块，回滚后返还一个；创造模式不返还。
@@ -910,7 +922,7 @@ export class LandManager {
      } catch {}
      if (!isCreative) Utils.giveItem(player, placedTypeId, 1);
 
-     Utils.actionbar(player, `§c[领地保护] 此区域属于 §e${plot.ownerName}§c，禁止放置！已撤销操作。`);
+     Utils.actionbar(player, `§c[领地保护] 此区域属于 §e${plot?.ownerName||"攻防保护区"}§c，禁止放置！已撤销操作。`);
      Utils.sound.warn(player);
     } catch (error) {
      console.warn(`[Land] Failed to roll back ${placedTypeId} placed by ${player.name}: ${error}`);
@@ -966,12 +978,18 @@ export class LandManager {
 
   // 4. 爆炸防护 (苦力怕/TNT/末影水晶等)
   world.beforeEvents.explosion.subscribe((event) => {
+   // Normal and charged creepers use the same entity type. Keep entity damage.
+   if (event.source?.typeId === "minecraft:creeper") {
+    event.setImpactedBlocks([]);
+    return;
+   }
    const dimension = event.dimension;
    const impactedBlocks = event.getImpactedBlocks();
    if (!impactedBlocks || impactedBlocks.length === 0) return;
 
    const safeBlocks = [];
    for (const block of impactedBlocks) {
+    if(this.manors?.affected(dimension.id,block.location)||propertyAt(dimension.id,block.location))continue;
     const { chunkX, chunkZ } = Utils.getChunkCoords(block.location);
     const plot = this.getPlot(dimension.id, chunkX, chunkZ);
     const warExplosionAllowed = plot?.isGuildPlot && GuildWarManager.isGuildInActiveWar(plot.guildId);

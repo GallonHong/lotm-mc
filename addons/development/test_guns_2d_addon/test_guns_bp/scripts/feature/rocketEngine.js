@@ -1,3 +1,5 @@
+import { manorImpact } from './utils/manorImpact.js';
+import { playerById } from './utils/playerFrame.js';
 import { PASSABLE_PLANTS } from '../data/baizhan.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { pvpCanAttack, isPvpParticipant } from './utils/pvpRules.js';
@@ -36,6 +38,7 @@ export class RocketEngine {
     z: vz * speed
    };
 
+   if(gun?.id==='test_gun:rpg'&&player.hasTag?.('sapi_manor_raider'))gun={...gun,manorRound:true};
    const muzzle = getMuzzle(player, gun);
    const startPos = muzzle.location;
    if (muzzle.blocked) {
@@ -101,7 +104,8 @@ export class RocketEngine {
      if (r.homingTargetId) {
      try {
       const targetEnt = world.getEntity(r.homingTargetId);
-      if (SkillManager.isJavelinJammed(targetEnt)) {
+      if (!targetEnt?.isValid || SkillManager.isJavelinJammed(targetEnt) ||
+          (targetEnt.typeId==='apoc:pvp_bot'&&!SkillManager.canTrackBot(world.getEntity(r.shooterId),targetEnt))) {
        r.homingTargetId = null;
        r.gravity = 0.015;
       } else if (targetEnt?.isValid) {
@@ -132,7 +136,7 @@ export class RocketEngine {
 
     let hasCollided = false;
     let impactLoc = null;
-    let directHitEntity = null;
+    let directHitEntity = null, manorCell;
 
     // 1. 实体碰撞检测
     try {
@@ -166,6 +170,7 @@ export class RocketEngine {
       });
 
       if (blockHit && blockHit.block) {
+       manorCell=blockHit.block.location;
        hasCollided = true;
        impactLoc = {
         x: curPos.x + normDir.x * (moveDist * 0.85),
@@ -182,6 +187,7 @@ export class RocketEngine {
       const checkBlock = dim.getBlock(nextPos);
       if (checkBlock && !checkBlock.isAir && !checkBlock.isLiquid &&
           !(r.gun?.isJavelin && PASSABLE_PLANTS.has(checkBlock.typeId))) {
+       manorCell=checkBlock.location;
        hasCollided = true;
        impactLoc = {
         x: curPos.x,
@@ -193,7 +199,7 @@ export class RocketEngine {
     }
 
     if (hasCollided && impactLoc) {
-     this.explode(dim, impactLoc, r.shooterId, r.gun, directHitEntity);
+     this.explode(dim, impactLoc, r.shooterId, r.gun, directHitEntity, manorCell);
      continue;
     }
 
@@ -206,7 +212,8 @@ export class RocketEngine {
     if (r.homingTargetId) {
      try {
       const targetEnt = world.getEntity(r.homingTargetId);
-      if (SkillManager.isJavelinJammed(targetEnt)) {
+      if (!targetEnt?.isValid || SkillManager.isJavelinJammed(targetEnt) ||
+          (targetEnt.typeId==='apoc:pvp_bot'&&!SkillManager.canTrackBot(world.getEntity(r.shooterId),targetEnt))) {
        r.homingTargetId = null;
        r.gravity = 0.015;
       } else if (targetEnt?.isValid) {
@@ -238,14 +245,13 @@ export class RocketEngine {
   this.activeRockets = remaining;
  }
 
- static explode(dim, loc, shooterId, gun, directHitEntity) {
+ static explode(dim, loc, shooterId, gun, directHitEntity, manorCell) {
   if (!dim || !loc) return;
   if (!Number.isFinite(loc.x) || !Number.isFinite(loc.y) || !Number.isFinite(loc.z)) return;
 
   let shooter = null;
   try {
-   const all = world.getAllPlayers();
-   shooter = all.find(p => p.id === shooterId) || null;
+   shooter = playerById(shooterId) || null;
   } catch {}
 
   const validLoc = {
@@ -271,12 +277,22 @@ export class RocketEngine {
    dim.playSound('ambient.weather.thunder', validLoc, { volume: 2.5, pitch: 1.2 });
   } catch {}
 
-  // 3. 破坏方块 (Block Destruction) - Javelin 标记不破坏地形
+  // Arena cover uses the reversible journal, even for noBlockBreak projectiles.
+  if((gun?.id==='test_gun:rpg'||gun?.id==='test_gun:javelin')&&
+     shooter?.hasTag?.('pvp:active')&&shooter.dimension.id===dim.id&&pvpCanAttack(shooter)){
+   const q=manorCell??loc,x=Math.floor(q.x),y=Math.floor(q.y),z=Math.floor(q.z);
+   const values=[x,y,z,100];
+   for(const s of [-1,1])values.push(x+s,y,z,60,x,y+s,z,60,x,y,z+s,60);
+   try{shooter.runCommand('scriptevent sapi:arena_hit '+values.join(' '));}catch{}
+  }
+  // Only the estate journal can remove blocks during a raid.
+  const siege=gun?.id==='test_gun:rpg'&&(gun.manorRound||shooter?.hasTag?.('sapi_manor_raider'));
+  if(siege&&shooter?.dimension?.id===dim.id)manorImpact(shooter,manorCell??loc,'siege',stats,!!manorCell);
   if (!gun?.noBlockBreak) {
    try {
     if (!isPvpParticipant(shooter) && !dim.getEntities({ location: validLoc, maxDistance: 16 }).some(isPvpParticipant)) dim.createExplosion(validLoc, 3.2, {
-     breaksBlocks: true,
-     causesFire: true,
+     breaksBlocks: !siege,
+     causesFire: !siege,
      source: (shooter && shooter.isValid) ? shooter : undefined
     });
    } catch (err) {

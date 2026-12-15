@@ -1,8 +1,14 @@
 import { system, world } from "@minecraft/server";
+import { ActiveMap } from "../runtime/ActiveMap.js";
 
 const TARGET_ID = "ab_ve:training_target";
 const WINDOW_TICKS = 100;
-const samples = new Map();
+const samples = new ActiveMap(200,()=>{
+ const now=system.currentTick;
+ for(const [key,recent] of samples){
+  if(!recent.length||now-recent[recent.length-1].tick>WINDOW_TICKS*2)samples.delete(key);
+ }
+});
 
 function attackerPlayer(damageSource) {
  const direct = damageSource?.damagingEntity;
@@ -30,12 +36,6 @@ export class TrainingTarget {
   if (!signal || typeof signal.subscribe !== "function") return;
   try { signal.subscribe(event => this.handleHurt(event)); }
   catch (error) { console.warn(`[ApocalypseLife] training target listener failed: ${error}`); }
-  system.runInterval(() => {
-   const now = system.currentTick;
-   for (const [key, recent] of samples) {
-    if (!recent.length || now - recent[recent.length - 1].tick > WINDOW_TICKS * 2) samples.delete(key);
-   }
-  }, 200);
  }
 
  static handleHurt(event) {

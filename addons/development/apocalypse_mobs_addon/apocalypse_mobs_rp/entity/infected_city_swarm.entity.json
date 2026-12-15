@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "apoc:infected_city_swarm",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "appearance_0": "textures/entity/deadzone_variants/infected_0",
+        "appearance_1": "textures/entity/deadzone_variants/infected_1",
+        "appearance_2": "textures/entity/deadzone_variants/infected_2",
+        "appearance_3": "textures/entity/deadzone_variants/infected_3",
+        "appearance_4": "textures/entity/deadzone_variants/infected_4",
+        "appearance_5": "textures/entity/deadzone_variants/infected_5",
+        "appearance_6": "textures/entity/deadzone_variants/infected_6",
+        "appearance_7": "textures/entity/deadzone_variants/infected_7"
+      },
+      "geometry": {
+        "default": "geometry.apoc.infected_locomotion"
+      },
+      "animations": {
+        "look": "animation.humanoid.look_at_target.default",
+        "walk": "animation.apoc.ranzie_infected.walking",
+        "rush": "animation.apoc.ranzie_infected.running",
+        "swing": "animation.apoc.ranzie_infected.attack_time2",
+        "attack_steps": "animation.apoc.ranzie_infected.attack_walk",
+        "locomotion": "controller.animation.apoc.infected_locomotion",
+        "death": "animation.apoc.ranzie_infected.death"
+      },
+      "scripts": {
+        "animate": [
+          "locomotion",
+          {
+            "look": "query.is_alive"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.apoc.infected_variants"
+      ],
+      "enable_attachables": false
+    }
+  }
+}

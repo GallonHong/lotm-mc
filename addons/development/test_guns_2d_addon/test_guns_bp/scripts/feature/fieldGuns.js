@@ -1,8 +1,9 @@
+import { drawBaizhanTracer } from './baizhanFeedback.js';
 import { ButtonState, InputButton, ItemStack, system, world } from '@minecraft/server';
 import { consumeAmmoFromInventory, countAmmoInInventory } from './utils/inventoryUtils.js';
 import { pvpCanAttack, isPvpParticipant } from './utils/pvpRules.js';
 import { isProtectedTeammate } from './utils/teamRules.js';
-import { resolveBlockRaycastHit } from './utils/raycastUtils.js';
+import { bulletBlockFilter, resolveBlockRaycastHit } from './utils/raycastUtils.js';
 import { DamageHandler } from './damageHandler.js';
 import { GrenadeEngine } from './grenadeEngine.js';
 
@@ -21,8 +22,8 @@ function inReach(player,location) {
 
 // Overworld footprints reserved by the dungeon, PvP, weekly and Backrooms packs.
 const reservedGround = [
- [99950,101100,99950,100350], [100096,100319,100096,100383],
- [120000,120159,120000,120159], [120256,120383,120000,120127],
+ [5904,6831,976,3439], [6240,6463,6240,6527],
+ [5920,6079,3552,3711], [6176,6303,3552,3679],
  [25001,32499,25001,32499], [-131072,-24962,-131071,-24962]
 ];
 const activityTags = ['daily_in_dungeon','weekly:admission','weekly:participant','pvp:admission','pvp:participant',
@@ -110,7 +111,7 @@ function fireZu(player,gun,now,rounds) {
  gun.setDynamicProperty(readyKey,now+3);
  const dim=gun.dimension, eye=player.getHeadLocation(), dir=player.getViewDirection();
  const point=d=>({x:eye.x+dir.x*d,y:eye.y+dir.y*d,z:eye.z+dir.z*d});
- const block=dim.getBlockFromRay(eye,dir,{maxDistance:64,includePassableBlocks:false,includeLiquidBlocks:false});
+ const block=dim.getBlockFromRay(eye,dir,{...bulletBlockFilter,maxDistance:64,includePassableBlocks:false,includeLiquidBlocks:false});
  const surface=resolveBlockRaycastHit(block,dir)?.surface;
  let stop=surface ? Math.hypot(surface.x-eye.x,surface.y-eye.y,surface.z-eye.z) : 64;
  let target;
@@ -134,11 +135,7 @@ function fireZu(player,gun,now,rounds) {
  muzzle.x+=dir.z*side;muzzle.z-=dir.x*side;
  dim.playSound(zu.sound,muzzle);
  dim.spawnParticle('test_gun:muzzle_flash_heavy',muzzle);
- const steps=Math.min(16,Math.ceil(stop/0.75));
- for (let i=1;i<=steps;i++) {
-  const t=i/steps;
-  dim.spawnParticle('test_gun:heavy_tracer',{x:muzzle.x+(end.x-muzzle.x)*t,y:muzzle.y+(end.y-muzzle.y)*t,z:muzzle.z+(end.z-muzzle.z)*t});
- }
+ drawBaizhanTracer(dim,muzzle,end,'normal');
  if (surface && !target) dim.spawnParticle('test_gun:bullet_hit_spark',point(Math.max(0,stop-0.03)));
 }
 
@@ -147,25 +144,33 @@ function fireShell(player,gun,now) {
  if (countAmmoInInventory(player,howitzer.ammo)<3 || consumeAmmoFromInventory(player,howitzer.ammo,3)!==3) return '需要 3 枚 40mm 榴弹';
  const eye=player.getHeadLocation();
  const point=d=>({x:eye.x+dir.x*d,y:eye.y+dir.y*d,z:eye.z+dir.z*d});
- const hit=dim.getBlockFromRay(eye,dir,{maxDistance:64,includePassableBlocks:false,includeLiquidBlocks:false});
- const loc=resolveBlockRaycastHit(hit,dir)?.visual ?? point(64);
- const range=Math.hypot(loc.x-eye.x,loc.y-eye.y,loc.z-eye.z);
- const muzzle=point(Math.min(1,range));
  gun.setDynamicProperty(readyKey,now+120);
- const shooterId=player.id;
- system.runTimeout(()=>{
+ const shooterId=player.id, mountId=gun.id;
+ // One scheduled segment at a time, stopping at the first occupied cell or living target.
+ function fly(step){
   const owner=world.getEntity(shooterId);
   if (!owner?.isValid || owner.dimension.id!==dim.id || !pvpCanAttack(owner) || isPvpParticipant(owner)) return;
-  GrenadeEngine.explode(dim,loc,shooterId,shell,null,null,{owner,pveOnly:true});
- },30);
- dim.playSound(howitzer.sound,gun.location);
- dim.spawnParticle('test_gun:muzzle_flash_heavy',muzzle);
- dim.spawnParticle('minecraft:basic_smoke_particle',muzzle);
- for (let step=1;step<=5;step++) {
-  system.runTimeout(()=>{
-   try { dim.spawnParticle('test_gun:he_tracer',point(range*step/6)); } catch { /* Chunk unloaded during flight. */ }
-  },step*5);
+  const offset=step*64/6, start=point(offset), length=64/6;
+  const wall=dim.getBlockFromRay(start,dir,{maxDistance:length,includePassableBlocks:false,includeLiquidBlocks:false});
+  const surface=resolveBlockRaycastHit(wall,dir)?.surface;
+  let stop=surface?Math.min(length,Math.hypot(surface.x-start.x,surface.y-start.y,surface.z-start.z)):length;
+  let contact=false;
+  if(stop>0)for(const hit of dim.getEntitiesFromRay(start,dir,{maxDistance:stop,ignoreBlockCollision:true})){
+   const e=hit.entity;
+   if(e.id===shooterId || e.id===mountId || hit.distance>stop || !allowedTarget(owner,e))continue;
+   stop=hit.distance;contact=true;
+  }
+  const loc=point(offset+stop);
+  drawBaizhanTracer(dim,step?start:point(Math.min(1,stop)),loc,'splash');
+  if(contact || wall || step===5){
+   // Existing PvE splash handles the contact target once, preserving friendly-fire rules.
+   GrenadeEngine.explode(dim,loc,shooterId,shell,null,null,{owner,pveOnly:true},contact?undefined:wall?.block?.location);
+  }else system.runTimeout(()=>fly(step+1),5);
  }
+ system.runTimeout(()=>fly(0),5);
+ dim.playSound(howitzer.sound,gun.location);
+ dim.spawnParticle('test_gun:muzzle_flash_heavy',point(1));
+ dim.spawnParticle('minecraft:basic_smoke_particle',point(1));
  return '已发射';
 }
 

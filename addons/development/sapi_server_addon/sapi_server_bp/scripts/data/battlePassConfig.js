@@ -21,14 +21,20 @@ export const BATTLE_PASS_CONFIG = {
     {
       id: "test_gun:blueprint_arc",
       name: "特斯拉电弧发射器蓝图",
-      icon: "textures/items/arc_emitter",
+      icon: "textures/items/redraw/blueprint_arc",
       desc: "链式电弧群伤武器蓝图",
     },
     {
       id: "test_gun:blueprint_mgl",
       name: "M32 MGL 榴弹发射器蓝图",
-      icon: "textures/items/blueprint_liegui",
+      icon: "textures/items/redraw/blueprint_mgl",
       desc: "高爆连发榴弹发射器蓝图",
+    },
+    {
+      id: "test_gun:blueprint_guts",
+      name: "铁胆蓝图",
+      icon: "textures/items/redraw/blueprint_guts",
+      desc: "传说霰弹枪蓝图",
     },
   ],
   /** 满级后每 1000 EXP 溢出补给 */
@@ -36,20 +42,22 @@ export const BATTLE_PASS_CONFIG = {
     name: "满级溢出补给",
     currency: 1500,
     items: [
-      { id: "minecraft:diamond", amount: 3 },
+      { id: "test_gun:part_circuit", amount: 1 },
       { id: "minecraft:golden_apple", amount: 2 },
       { id: "vol_arcade:core_ticket", amount: 5 },
     ],
   },
   /** 任务定义：日常联动（零重复）+ 公会/社交 + 周常 + 赛季里程碑 */
   tasks: [
+    {id:"bp_field_100",category:"weekly",event:"wild_kill",title:"净化废土",desc:"在秋日森林或茅斯沼泽击败 100 名感染者",target:100,exp:500},
+    {id:"bp_area_6",category:"weekly",event:"area_clear",title:"山林与渡口",desc:"完成 6 次区域委托",target:6,exp:500},
     // === 每日任务（零重复，联动 daily_events 与社交/公会） ===
     {
       id: "bp_daily_quest_link",
       category: "daily",
       event: "daily_quest_complete",
       title: "日常委托联动",
-      desc: "完成任意日常委托（自动同步，无需重复刷）",
+      desc: "完成任意 3 项委托，每项即时入账",
       target: 3,
       expPerStep: 300,
       expBonus: 0,
@@ -227,6 +235,12 @@ export const BATTLE_PASS_CONFIG = {
 /**
  * 构建 1~40 级单轨奖励表（绝不包含载具或高级以上无人机）
  */
+const seasonParts=[
+  ["mechanical","plastic","fabric_rag","receiver","barrel","stock","tape","nylon","sewing_kit","electronics"],
+  ["drum_mag","shield_frame","electronics","coating","kevlar_sheet","ceramic_plate","heavy_barrel","armor_plate","tungsten_bolt","circuit"],
+  ["military_fcu","coating","circuit","tech_data","exo_core","mech_chip","iit","ion_thruster","deflection_generator","plasma_core"],
+  ["iit","mech_chip","tech_data","plasma_core","nano","exo_core","ion_thruster","deflection_generator","superalloy","dark_crystal"]
+].flat();
 export const BATTLE_PASS_LEVELS = (() => {
   const levels = [];
   for (let lv = 1; lv <= 40; lv++) {
@@ -248,7 +262,7 @@ export const BATTLE_PASS_LEVELS = (() => {
         currency: 2500,
         items: [
           { id: "vol_arcade:core_ticket", amount: 10 },
-          { id: "test_gun:part_barrel", amount: 2 },
+
         ],
       };
     } else if (lv === 10) {
@@ -258,8 +272,9 @@ export const BATTLE_PASS_LEVELS = (() => {
         currency: 3500,
         items: [
           { id: "minecraft:diamond", amount: 4 },
-          { id: "test_gun:part_receiver", amount: 2 },
-          { id: "test_gun:part_stock", amount: 2 },
+
+
+
         ],
       };
     } else if (lv === 15) {
@@ -268,7 +283,6 @@ export const BATTLE_PASS_LEVELS = (() => {
         icon: "textures/ui/strength_effect",
         currency: 4000,
         items: [
-          { id: "test_gun:part_kevlar_sheet", amount: 4 },
           { id: "test_gun:ammo_rifle", amount: 64 },
           { id: "vol_arcade:core_ticket", amount: 10 },
         ],
@@ -287,8 +301,7 @@ export const BATTLE_PASS_LEVELS = (() => {
         icon: "textures/items/gold_ingot",
         currency: 6000,
         items: [
-          { id: "test_gun:part_ceramic_plate", amount: 4 },
-          { id: "test_gun:part_heavy_barrel", amount: 2 },
+
           { id: "test_gun:ammo_50cal", amount: 32 },
         ],
       };
@@ -300,7 +313,7 @@ export const BATTLE_PASS_LEVELS = (() => {
         items: [
           { id: "minecraft:diamond", amount: 6 },
           { id: "vol_arcade:core_ticket", amount: 15 },
-          { id: "test_gun:part_military_fcu", amount: 2 },
+
         ],
       };
     } else if (lv === 35) {
@@ -309,15 +322,14 @@ export const BATTLE_PASS_LEVELS = (() => {
         icon: "textures/items/gold_ingot",
         currency: 10000,
         items: [
-          { id: "test_gun:part_tungsten_bolt", amount: 2 },
           { id: "test_gun:ammo_40mm", amount: 12 },
           { id: "test_gun:ammo_battery", amount: 8 },
         ],
       };
     } else if (lv === 40) {
       reward = {
-        name: "终极武器蓝图二选一 (特斯拉 / M32 MGL)",
-        icon: "textures/items/arc_emitter",
+        name: "终极蓝图三选一 · 特斯拉 / MGL / 铁胆",
+        icon: "textures/items/redraw/blueprint_arc",
         currency: 15000,
         finalBlueprintChoice: true,
         items: [
@@ -331,8 +343,6 @@ export const BATTLE_PASS_LEVELS = (() => {
         icon: "textures/items/iron_ingot",
         currency: 2000,
         items: [
-          { id: "test_gun:part_barrel", amount: 1 },
-          { id: "test_gun:part_kevlar_sheet", amount: 2 },
           { id: "vol_arcade:core_ticket", amount: 4 },
         ],
       };
@@ -358,6 +368,9 @@ export const BATTLE_PASS_LEVELS = (() => {
         ],
       };
     }
+    const material = seasonParts[lv-1];
+    const amount = lv <= 6 ? 4 : lv <= 13 ? 3 : lv <= 23 ? 2 : 1;
+    reward.items.push({ id: "test_gun:part_"+material, amount });
     levels.push({ level: lv, ...reward });
   }
   return levels;

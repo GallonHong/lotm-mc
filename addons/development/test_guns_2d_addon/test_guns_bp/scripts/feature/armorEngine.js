@@ -119,11 +119,17 @@ export class ArmorEngine {
 	 * @param {Entity} entity 
 	 * @returns {number} 0.0 到 1.0 之间的抗击退系数
 	 */
+	static hasRegionalKnockbackImmunity(entity) {
+		return entity.typeId !== "minecraft:player" && entity.hasTag("apoc:regional_knockback_immune");
+	}
+
 	static getKnockbackResistance(entity) {
 		if (!entity || !isEntityValid(entity)) return 0;
 		try {
+			if (this.hasRegionalKnockbackImmunity(entity)) return 1;
 			const equ = entity.getComponent('minecraft:equippable');
-			if (!equ) return 0;
+			const cityResistance = entity.hasTag("pvp:active") && (entity.typeId==="minecraft:player" || entity.typeId==="apoc:pvp_bot") ? 0.9 : entity.typeId !== "minecraft:player" && entity.hasTag("apoc_city_high_knockback") ? 0.8 : 0;
+			if (!equ) return cityResistance;
 
 			let total = 0;
 			const slots = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
@@ -146,7 +152,7 @@ export class ArmorEngine {
 					total += val;
 				}
 			}
-			return Math.min(1.0, Math.max(0, total));
+			return Math.min(1.0, Math.max(cityResistance, total));
 		} catch {
 			return 0;
 		}
@@ -431,8 +437,9 @@ export class ArmorEngine {
 			const isMonster = attacker && isEntityValid(attacker) && attacker.typeId !== 'minecraft:player';
 			const isBoss = isMonster && (attackerType.includes('boss') || attackerType.includes('mutant') || attackerType.includes('titan') || attackerType.includes('warden') || attackerType.includes('wither') || attackerType.includes('ravager') || attackerType.includes('siren') || attackerType.includes('golem'));
 
-			// 0. 【核心抗击退机制】根据品质削减击退，高品质重甲 100% 击退免疫 (无击退效果)
-			const kbResistance = this.getKnockbackResistance(player);
+			// Scripted PvP damage owns its own impulses. Clearing all velocity here also cancels strafing.
+			const arenaHit = cause === EntityDamageCause.override && player.hasTag('pvp:active') && attacker?.hasTag?.('pvp:active');
+			const kbResistance = arenaHit ? 0 : this.getKnockbackResistance(player);
 			if (kbResistance >= 1.0) {
 				if (isBoss) {
 					// 面对世界Boss/突变巨兽，重甲保留70%抗性，允许30%冲击位移
@@ -464,7 +471,7 @@ export class ArmorEngine {
 						z: player.location.z
 					});
 				} catch {}
-			} else if (kbResistance > 0) {
+			} else if (kbResistance > 0 && !player.hasTag("pvp:active")) {
 				// 部分击退抗性：按比例缩减击退动量
 				try {
 					const vel = player.getVelocity();

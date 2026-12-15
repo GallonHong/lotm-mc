@@ -58,7 +58,7 @@
         "components": {
             //  Attributes and Statistics //
             "minecraft:body_rotation_axis_aligned": {},
-            "minecraft:collision_box": { "height": 0, "width": 0 },
+            "minecraft:collision_box": { "height": 1.9, "width": 0.85 },
             "minecraft:attack": { "damage": 0 },
             "minecraft:health": { "value": 500, "max": 500 },
             "minecraft:type_family": {
@@ -86,7 +86,7 @@
             },
             "minecraft:conditional_bandwidth_optimization": {},
             "minecraft:physics": {},
-            "minecraft:pushable": {},
+            "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
             "minecraft:persistent": {}
         },
 

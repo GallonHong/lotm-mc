@@ -9,7 +9,7 @@ export function traceFlameCover(dimension, start, direction, maxDistance) {
 export const FLAMETHROWER = Object.freeze({
  id:'test_gun:flamethrower', ammoId:'test_gun:high_pressure_fuel', visualIndex:30,
  capacity:60, intervalTicks:4, range:10, coneDegrees:50, damage:10, armorPenetration:0.15,
- reloadTicks:60, maxHoldTicks:240, guardTicks:12, maxPending:256,
+ reloadTicks:98, maxHoldTicks:240, guardTicks:12, maxPending:256,
  heatThreshold:5, heatResetTicks:30, burnTicks:80, burnIntervalTicks:10, burnDamage:1,
 });
 export function flameContext(entity) {

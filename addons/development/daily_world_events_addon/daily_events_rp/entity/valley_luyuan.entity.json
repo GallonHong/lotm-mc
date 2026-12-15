@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:valley_luyuan",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/valley_luyuan_64"
+      },
+      "geometry": {
+        "default": "geometry.daily.luyuan"
+      },
+      "animations": {
+        "move": "animation.apoc.imperial_move",
+        "hold": "animation.apoc.imperial_hold",
+        "look": "animation.humanoid.look_at_target.default",
+        "rest": "animation.daily.valley.rest",
+        "lead": "animation.daily.valley.lead"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "move": "!q.property('daily:acting') && !q.property('daily:leading')"
+          },
+          {
+            "look": "!q.property('daily:acting')"
+          },
+          {
+            "rest": "!q.property('daily:acting') && q.modified_move_speed < 0.05"
+          },
+          {
+            "hold": "q.is_item_name_any('slot.weapon.mainhand',0,'test_gun:qbz95')"
+          },
+          {
+            "lead": "q.property('daily:leading')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.daily.luyuan"
+      ],
+      "enable_attachables": true
+    }
+  }
+}

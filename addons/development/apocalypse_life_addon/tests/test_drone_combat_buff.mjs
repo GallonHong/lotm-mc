@@ -74,7 +74,7 @@ assert.match(droneClass, /import \{ buildDroneBuffTag, clearDroneCombatBuffs \} 
 assert.match(droneClass, /if \(skill\.combatBuff\) this\.applyDroneCombatBuff\(player, skill\.combatBuff, skill\.durationTicks \|\| 160\);/);
 assert.match(droneClass, /const requiredTargets = participant\(player\) \|\| weeklyParticipant\(player\) \? 1 : 2;/, "PvP and weekly raids must trigger with a single hostile target");
 assert.match(droneClass, /weeklyParticipant/, "weekly raid participants must be recognised by the buff trigger");
-assert.match(droneClass, /for \(const player of world\.getAllPlayers\(\)\) clearDroneCombatBuffs\(player\);/, "stale buff tags must be cleared on world load");
+assert.match(droneClass, /forPlayersOnLoad\(clearDroneCombatBuffs\);/, "stale buff tags must be cleared on world load");
 assert.match(droneClass, /player\.addTag\(tag\);\s*\n\s*applied\.push\(tag\);/);
 assert.match(droneClass, /system\.runTimeout\(\(\) => \{[\s\S]*?player\.removeTag\(tag\);/, "buff tags must expire with the producer timer");
 

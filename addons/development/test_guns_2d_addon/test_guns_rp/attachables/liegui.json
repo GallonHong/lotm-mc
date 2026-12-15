@@ -47,7 +47,8 @@
         "tg3d_muzzle_direct": "animation.tg3d.muzzle_direct",
         "tg3d_muzzle_second": "animation.tg3d.muzzle_second",
         "liegui_charge_fx": "animation.liegui.charge_fx",
-        "liegui_vent_fx": "animation.liegui.vent_fx"
+        "liegui_vent_fx": "animation.liegui.vent_fx",
+        "stride_held": "animation.tg3d.stride.held_heavy"
       },
       "scripts": {
         "animate": [
@@ -86,6 +87,9 @@
           },
           {
             "aim_third": "!context.is_first_person && variable.tg3d_aim"
+          },
+          {
+            "stride_held": "c.is_first_person && !v.tg3d_valid && !v.tg3d_sneaking && !v.tg3d_using ? v.tg3d_pose_run : 0"
           }
         ],
         "pre_animation": [

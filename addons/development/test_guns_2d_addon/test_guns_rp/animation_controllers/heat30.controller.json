@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.tg3d.heat30": {
+      "initial_state": "active",
+      "states": {
+        "active": {
+          "animations": [
+            {
+              "heat30_reload": "v.heat_action == 2"
+            },
+            {
+              "heat30_inspect": "v.heat_action == 5"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,46 +1,35 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_vector"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "PBF",
-      "RDT",
-      "SNM"
-    ],
-    "key": {
-      "P": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_mp7"
       },
-      "B": {
-        "item": "test_gun:part_barrel"
-      },
-      "F": {
+      {
         "item": "test_gun:part_military_fcu"
       },
-      "R": {
-        "item": "test_gun:part_receiver"
+      {
+        "item": "test_gun:part_circuit"
       },
-      "D": {
-        "item": "test_gun:part_drum_mag"
-      },
-      "T": {
+      {
         "item": "test_gun:part_ion_thruster"
       },
-      "S": {
-        "item": "test_gun:part_stock"
+      {
+        "item": "test_gun:part_mech_chip"
       },
-      "N": {
-        "item": "minecraft:netherite_ingot"
+      {
+        "item": "test_gun:part_nano"
       },
-      "M": {
-        "item": "test_gun:ammo_45acp"
+      {
+        "item": "test_gun:part_quantum"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:vector",
       "count": 1

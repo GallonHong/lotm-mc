@@ -185,6 +185,11 @@
       }
     },
     "component_groups": {
+      "apoc:regional_extraction": {
+        "minecraft:attack": {
+          "damage": 250
+        }
+      },
       "apoc:extraction_breacher": {
         "minecraft:annotation.break_door": {},
         "minecraft:behavior.break_door": {
@@ -227,13 +232,525 @@
             "minecraft:birch_fence"
           ]
         }
+      },
+      "apoc:regional_law": {
+        "minecraft:health": {
+          "value": 84,
+          "max": 84
+        },
+        "minecraft:attack": {
+          "damage": 18
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "player"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "imperial"
+                      }
+                    ]
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed_pending"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed_waiting"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 12,
+              "reevaluate_description": true
+            }
+          ],
+          "persist_time": 0,
+          "reselect_targets": true
+        }
+      },
+      "apoc:regional_outlaw": {
+        "minecraft:health": {
+          "value": 108,
+          "max": 108
+        },
+        "minecraft:attack": {
+          "damage": 72
+        }
+      },
+      "apoc:regional_severe": {
+        "minecraft:health": {
+          "value": 132,
+          "max": 132
+        },
+        "minecraft:attack": {
+          "damage": 220
+        }
+      },
+      "apoc:regional_knockback_immune": {
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:city_high_knockback": {
+        "minecraft:knockback_resistance": {
+          "value": 0.8
+        }
+      },
+      "apoc:valley_tutorial": {
+        "minecraft:health": {
+          "value": 42,
+          "max": 42
+        },
+        "minecraft:attack": {
+          "damage": 0.5
+        }
+      },
+      "apoc:valley_gate": {
+        "minecraft:health": {
+          "value": 168,
+          "max": 168
+        },
+        "minecraft:attack": {
+          "damage": 0.5
+        }
+      },
+      "apoc:archive_104": {
+        "minecraft:health": {
+          "value": 104,
+          "max": 104
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_115": {
+        "minecraft:health": {
+          "value": 115,
+          "max": 115
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_125": {
+        "minecraft:health": {
+          "value": 125,
+          "max": 125
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_136": {
+        "minecraft:health": {
+          "value": 136,
+          "max": 136
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_576": {
+        "minecraft:health": {
+          "value": 576,
+          "max": 576
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_634": {
+        "minecraft:health": {
+          "value": 634,
+          "max": 634
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_691": {
+        "minecraft:health": {
+          "value": 691,
+          "max": 691
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:archive_749": {
+        "minecraft:health": {
+          "value": 749,
+          "max": 749
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        }
+      },
+      "apoc:surface_1": {
+        "minecraft:health": {
+          "value": 70,
+          "max": 70
+        },
+        "minecraft:attack": {
+          "damage": 15
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "player"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "imperial"
+                      }
+                    ]
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed_pending"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed_waiting"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 8,
+              "reevaluate_description": true
+            }
+          ],
+          "persist_time": 0,
+          "reselect_targets": true
+        }
+      },
+      "apoc:surface_2": {
+        "minecraft:health": {
+          "value": 84,
+          "max": 84
+        },
+        "minecraft:attack": {
+          "damage": 23
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "player"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "imperial"
+                      }
+                    ]
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "apoc:downed_pending"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed"
+                      },
+                      {
+                        "test": "has_tag",
+                        "subject": "other",
+                        "value": "pvp:downed_waiting"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 12,
+              "reevaluate_description": true
+            }
+          ],
+          "persist_time": 0,
+          "reselect_targets": true
+        }
+      },
+      "apoc:surface_3": {
+        "minecraft:health": {
+          "value": 140,
+          "max": 140
+        },
+        "minecraft:attack": {
+          "damage": 55
+        }
+      },
+      "apoc:surface_4": {
+        "minecraft:health": {
+          "value": 200,
+          "max": 200
+        },
+        "minecraft:attack": {
+          "damage": 88
+        }
+      },
+      "apoc:surface_5": {
+        "minecraft:health": {
+          "value": 280,
+          "max": 280
+        },
+        "minecraft:attack": {
+          "damage": 182
+        }
+      },
+      "apoc:surface_6": {
+        "minecraft:health": {
+          "value": 400,
+          "max": 400
+        },
+        "minecraft:attack": {
+          "damage": 260
+        }
       }
     },
     "events": {
+      "apoc:regional_extraction": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_extraction"
+          ]
+        }
+      },
       "apoc:enable_extraction_breach": {
         "add": {
           "component_groups": [
             "apoc:extraction_breacher"
+          ]
+        }
+      },
+      "apoc:regional_law": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_law"
+          ]
+        }
+      },
+      "apoc:regional_outlaw": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_outlaw"
+          ]
+        }
+      },
+      "apoc:regional_severe": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_severe"
+          ]
+        }
+      },
+      "apoc:regional_knockback_immune": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_knockback_immune"
+          ]
+        }
+      },
+      "apoc:city_high_knockback": {
+        "add": {
+          "component_groups": [
+            "apoc:city_high_knockback"
+          ]
+        }
+      },
+      "apoc:valley_tutorial": {
+        "remove": {
+          "component_groups": [
+            "apoc:regional_law",
+            "apoc:regional_outlaw",
+            "apoc:regional_severe"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "apoc:valley_tutorial"
+          ]
+        }
+      },
+      "apoc:valley_gate": {
+        "remove": {
+          "component_groups": [
+            "apoc:regional_law",
+            "apoc:regional_outlaw",
+            "apoc:regional_severe",
+            "apoc:valley_tutorial"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "apoc:valley_gate"
+          ]
+        }
+      },
+      "apoc:archive_104": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_104"
+          ]
+        }
+      },
+      "apoc:archive_115": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_115"
+          ]
+        }
+      },
+      "apoc:archive_125": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_125"
+          ]
+        }
+      },
+      "apoc:archive_136": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_136"
+          ]
+        }
+      },
+      "apoc:archive_576": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_576"
+          ]
+        }
+      },
+      "apoc:archive_634": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_634"
+          ]
+        }
+      },
+      "apoc:archive_691": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_691"
+          ]
+        }
+      },
+      "apoc:archive_749": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_749"
+          ]
+        }
+      },
+      "apoc:surface_1": {
+        "add": {
+          "component_groups": [
+            "apoc:surface_1"
+          ]
+        }
+      },
+      "apoc:surface_2": {
+        "add": {
+          "component_groups": [
+            "apoc:surface_2"
+          ]
+        }
+      },
+      "apoc:surface_3": {
+        "add": {
+          "component_groups": [
+            "apoc:surface_3"
+          ]
+        }
+      },
+      "apoc:surface_4": {
+        "add": {
+          "component_groups": [
+            "apoc:surface_4"
+          ]
+        }
+      },
+      "apoc:surface_5": {
+        "add": {
+          "component_groups": [
+            "apoc:surface_5"
+          ]
+        }
+      },
+      "apoc:surface_6": {
+        "add": {
+          "component_groups": [
+            "apoc:surface_6"
           ]
         }
       }

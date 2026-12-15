@@ -1,0 +1,57 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "daily:evac_horde",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "decoration",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:transient": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:timer": {
+        "time": 12,
+        "looping": false,
+        "time_down_event": {
+          "event": "daily:expire",
+          "target": "self"
+        }
+      }
+    },
+    "component_groups": {
+      "gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "daily:expire": {
+        "add": {
+          "component_groups": [
+            "gone"
+          ]
+        }
+      }
+    }
+  }
+}

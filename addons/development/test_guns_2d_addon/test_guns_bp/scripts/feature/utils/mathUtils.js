@@ -39,7 +39,7 @@ export function isEntityValid(entity) {
  * Applies horizontal + vertical knockback compatible with both @minecraft/server 1.x and 2.x.
  */
 export function applyKnockback2D(entity, dx, dz, horizontalStrength, verticalStrength) {
- if (!isEntityValid(entity)) return;
+ if (!isEntityValid(entity) || entity.hasTag?.("daily:boss_steady")) return;
  const len = Math.hypot(dx, dz);
  const ux = len > 1e-6 ? dx / len : 0;
  const uz = len > 1e-6 ? dz / len : 0;

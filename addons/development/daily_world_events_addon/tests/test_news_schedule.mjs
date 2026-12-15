@@ -26,7 +26,7 @@ const context = vm.createContext({
  world,system,console,Date:class extends Date {static now(){return now;}},
  CONFIG:{timezoneOffsetHours:8,eventJoinRadius:80,eventTimeoutTicks:3600,newsArrivalGraceTicks:2400},
  newsPreset:id=>({id,eventTemplateId:"hunt"}),EVENT_TEMPLATES:{hunt:{mode:"boss",newsArmor:10,bossEntityId:"test:boss"}},
- IntegrationBridge:{resolveZone:()=>({type:"law"})},isPvpArea:()=>false,isWeeklyArea:()=>false,isWeeklyExcluded:()=>false,isPvpExcluded:()=>false,
+ notifyRegion(){},occupied:()=>false,notifyRegion(){},occupied:()=>false,IntegrationBridge:{resolveZone:()=>({type:"law"})},isPvpArea:()=>false,isWeeklyArea:()=>false,isWeeklyExcluded:()=>false,isPvpExcluded:()=>false,
  DailyNewsManager:{publishEventStart:i=>starts.push(i),publishEventResult:(i,t,ok)=>results.push(ok)}
 });
 vm.runInContext(script("WorldEventManager"),context);

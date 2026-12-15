@@ -1,6 +1,200 @@
-export const VANILLA_DAILY_SELL_CAP = 3000;
+export const VANILLA_DAILY_SELL_CAP = 8000;
 
 export const MERCHANT_CATEGORIES = Object.freeze([
+ {
+  "id": "industry",
+  "name": "§b工业物资商",
+  "description": "白绿常备 · 蓝紫每日限购 · 金红与游戏券共享周限额",
+  "icon": "textures/items/industry/mechanical",
+  "items": [
+    {
+      "id": "test_gun:part_barrel",
+      "name": "§f标准精密枪管 §r§f[普通]§r",
+      "icon": "textures/parts/part_barrel",
+      "buyPrice": 180,
+      "sellPrice": 18,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_receiver",
+      "name": "§f冲压击发机匣 §r§f[普通]§r",
+      "icon": "textures/parts/part_receiver",
+      "buyPrice": 220,
+      "sellPrice": 22,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_stock",
+      "name": "§f战术聚合物枪托 §r§f[普通]§r",
+      "icon": "textures/parts/part_stock",
+      "buyPrice": 140,
+      "sellPrice": 7,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_fabric_rag",
+      "name": "§f粗制纤维布匹 §r§f[普通]§r",
+      "icon": "textures/parts/part_fabric_rag",
+      "buyPrice": 80,
+      "sellPrice": 2,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_mechanical",
+      "name": "§f机械零件 §r§f[普通]§r",
+      "icon": "textures/items/industry/mechanical",
+      "buyPrice": 120,
+      "sellPrice": 24,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_plastic",
+      "name": "§f塑料 §r§f[普通]§r",
+      "icon": "textures/items/industry/plastic",
+      "buyPrice": 100,
+      "sellPrice": 14,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_sewing_kit",
+      "name": "§a战术针线包 §r§a[优良]§r",
+      "icon": "textures/parts/part_sewing_kit",
+      "buyPrice": 70,
+      "sellPrice": 8,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_drum_mag",
+      "name": "§a高容量扩容弹筒 §r§a[优良]§r",
+      "icon": "textures/parts/drum_mag_inventory_generated",
+      "buyPrice": 260,
+      "sellPrice": 32,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_shield_frame",
+      "name": "§a钛合金防暴骨架 §r§a[优良]§r",
+      "icon": "textures/parts/part_shield_frame",
+      "buyPrice": 780,
+      "sellPrice": 90,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_nylon",
+      "name": "§a尼龙布 §r§a[优良]§r",
+      "icon": "textures/items/industry/nylon",
+      "buyPrice": 350,
+      "sellPrice": 20,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_tape",
+      "name": "§a工业胶带 §r§a[优良]§r",
+      "icon": "textures/items/industry/tape",
+      "buyPrice": 300,
+      "sellPrice": 35,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_electronics",
+      "name": "§a电子元件 §r§a[优良]§r",
+      "icon": "textures/items/industry/electronics",
+      "buyPrice": 280,
+      "sellPrice": 28,
+      "sellGroup": "industry"
+    },
+    {
+      "id": "test_gun:part_ceramic_plate",
+      "name": "§9复合陶瓷防弹插板 §r§9[稀有]§r",
+      "icon": "textures/parts/part_ceramic_plate",
+      "buyPrice": 1200,
+      "sellPrice": 20,
+      "sellGroup": "industry",
+      "dailyLimit": 5
+    },
+    {
+      "id": "test_gun:part_kevlar_sheet",
+      "name": "§9军规凯夫拉防弹纤维 §r§9[稀有]§r",
+      "icon": "textures/parts/part_kevlar_sheet",
+      "buyPrice": 1000,
+      "sellPrice": 10,
+      "sellGroup": "industry",
+      "dailyLimit": 5
+    },
+    {
+      "id": "test_gun:part_heavy_barrel",
+      "name": "§9重型加固合金枪管 §r§9[稀有]§r",
+      "icon": "textures/parts/part_heavy_barrel",
+      "buyPrice": 1500,
+      "sellPrice": 160,
+      "sellGroup": "industry",
+      "dailyLimit": 3
+    },
+    {
+      "id": "test_gun:part_circuit",
+      "name": "§9精密电路板 §r§9[稀有]§r",
+      "icon": "textures/items/industry/circuit",
+      "buyPrice": 1200,
+      "sellPrice": 95,
+      "sellGroup": "industry",
+      "dailyLimit": 5
+    },
+    {
+      "id": "test_gun:part_coating",
+      "name": "§9高分子涂层 §r§9[稀有]§r",
+      "icon": "textures/items/industry/coating",
+      "buyPrice": 1500,
+      "sellPrice": 100,
+      "sellGroup": "industry",
+      "dailyLimit": 5
+    },
+    {
+      "id": "test_gun:part_tech_data",
+      "name": "§d电子科技资料 §r§d[史诗]§r",
+      "icon": "textures/items/part_tech_data",
+      "buyPrice": 4500,
+      "sellPrice": 15,
+      "sellGroup": "industry",
+      "dailyLimit": 2
+    },
+    {
+      "id": "test_gun:part_mech_chip",
+      "name": "§d机械数据芯片 §r§d[史诗]§r",
+      "icon": "textures/items/part_mech_chip",
+      "buyPrice": 5000,
+      "sellPrice": 250,
+      "sellGroup": "industry",
+      "dailyLimit": 2
+    },
+    {
+      "id": "test_gun:part_nano",
+      "name": "§6纳米复合材料 §r§6[传说]§r",
+      "icon": "textures/items/industry/nano",
+      "buyPrice": 12800,
+      "limitType": "weekly",
+      "limit": 3,
+      "key": "industry_nano"
+    },
+    {
+      "id": "test_gun:part_superalloy",
+      "name": "§6超导合金 §r§6[传说]§r",
+      "icon": "textures/items/industry/superalloy",
+      "buyPrice": 16800,
+      "limitType": "weekly",
+      "limit": 3,
+      "key": "industry_superalloy"
+    },
+    {
+      "id": "test_gun:part_dark_crystal",
+      "name": "§c暗物质结晶 §r§c[神话]§r",
+      "icon": "textures/items/industry/dark_crystal",
+      "buyPrice": 58888,
+      "limitType": "weekly",
+      "limit": 1,
+      "key": "industry_dark_crystal"
+    }
+  ]
+},
  {
   id: "supplies", name: "§a杂货商", icon: "textures/items/apple", description: "按用途购买合成材料、食物、医疗品并回收原版物资。",
   subcategories: [
@@ -120,7 +314,7 @@ export const MERCHANT_CATEGORIES = Object.freeze([
   ],
  },
  {
-  id: "armory", name: "§c军火商", icon: "textures/items/iron_sword", description: "弹药、常规半成品和普通/Rare 蓝图。",
+  id: "armory", name: "§c军火商", icon: "textures/items/iron_sword", description: "弹药和稀有蓝图，半成品请前往工业物资商。",
   items: [
    { id: "test_gun:ammo_45acp", name: "手枪/冲锋枪弹 ×50", buyPrice: 180, bundleAmount: 50 },
    { id: "test_gun:ammo_rifle", name: "步枪弹 ×30", buyPrice: 180, bundleAmount: 30 },
@@ -130,28 +324,27 @@ export const MERCHANT_CATEGORIES = Object.freeze([
    { id: "test_gun:ammo_battery", name: "电池 ×20", buyPrice: 350, bundleAmount: 20 },
    { id: "test_gun:ammo_40mm", name: "40mm ×4", buyPrice: 1200, bundleAmount: 4 },
    { id: "test_gun:ammo_rocket", name: "火箭 ×1", buyPrice: 800, bundleAmount: 1 },
-   { id: "test_gun:part_barrel", name: "枪管", buyPrice: 180, sellPrice: 80, sellGroup: "controlled" },
-   { id: "test_gun:part_receiver", name: "机匣", buyPrice: 220, sellPrice: 100, sellGroup: "controlled" },
-   { id: "test_gun:part_stock", name: "枪托", buyPrice: 140, sellPrice: 60, sellGroup: "controlled" },
-   { id: "test_gun:part_drum_mag", name: "弹鼓", buyPrice: 260, sellPrice: 120, sellGroup: "controlled" },
-   { id: "test_gun:blueprint_ak47", name: "AK-47 普通蓝图", buyPrice: 3500 },
-   { id: "test_gun:blueprint_scarh", name: "M7 哨戒突击步枪蓝图", buyPrice: 9000 },
-   { id: "test_gun:blueprint_svd", name: "Mk 14 EBR Rare 蓝图", buyPrice: 10000 },
-   { id: "test_gun:blueprint_p90", name: "P90 Rare 蓝图", buyPrice: 8500 },
+
+
+
+
+   { id: "test_gun:blueprint_scarh", name: "M7 哨戒突击步枪蓝图", buyPrice: 1200 },
+   { id: "test_gun:blueprint_svd", name: "Mk 14 EBR Rare 蓝图", buyPrice: 1800 },
+   { id: "test_gun:blueprint_p90", name: "P90 Rare 蓝图", buyPrice: 1000 },
   ],
  },
  {
-  id: "advanced_armory", name: "§5高级军备商", icon: "textures/items/nether_star", description: "限定 G52 战术闪光盾蓝图与高级防暴半成品；抽奖从主菜单进入。",
+  id: "advanced_armory", name: "§5高级军备商", icon: "textures/items/nether_star", description: "限定装备蓝图，半成品请前往工业物资商。",
   items: [
-   { id: "test_gun:zu23", name: "ZU-23-2 双管机炮 · 成品", icon: "textures/items/field_guns/zu23", buyPrice: 120000, sellPrice: 0 },
-   { id: "test_gun:m777", name: "M777 榴弹炮 · 成品", icon: "textures/items/field_guns/m777", buyPrice: 160000, sellPrice: 0 },
+   { id: "test_gun:zu23", name: "ZU-23-2 双管机炮 · 成品", icon: "textures/items/redraw/zu23", buyPrice: 120000, sellPrice: 0 },
+   { id: "test_gun:m777", name: "M777 榴弹炮 · 成品", icon: "textures/items/redraw/m777", buyPrice: 160000, sellPrice: 0 },
    { id: "test_gun:blueprint_flash_shield", name: "G52 闪光盾蓝图", buyPrice: 26000, dailyLimit: 1 },
    { id: "test_gun:blueprint_wa2000", name: "WA2000「精密连狙」蓝图", buyPrice: 28000, dailyLimit: 1 },
-   { id: "test_gun:part_heavy_barrel", name: "重型加固合金枪管", buyPrice: 1200, sellPrice: 500, sellGroup: "controlled" },
-   { id: "test_gun:part_ceramic_plate", name: "复合陶瓷插板", buyPrice: 1000, sellPrice: 450, sellGroup: "controlled" },
-   { id: "test_gun:part_kevlar_sheet", name: "军规凯夫拉", buyPrice: 900, sellPrice: 400, sellGroup: "controlled" },
-   { id: "test_gun:part_plasma_core", name: "特殊等离子核心", buyPrice: 4000, sellPrice: 1600, sellGroup: "controlled" },
-   { id: "test_gun:part_exo_core", name: "外骨骼伺服核心", buyPrice: 4500, sellPrice: 1800, sellGroup: "controlled" },
+
+
+
+
+
   ],
  },
  {
@@ -184,12 +377,12 @@ export const MERCHANT_CATEGORIES = Object.freeze([
   icon: "textures/drones/items/laser_drone",
   description: "战术无人机图纸、控制元件与高能电池",
   items: [
-   { id: "ab_dr:battery", name: "无人机高能锂电池", buyPrice: 600, sellPrice: 200 },
-   { id: "ab_dr:frame", name: "无人机机架", buyPrice: 800, sellPrice: 280 },
-   { id: "ab_dr:rotor_motor", name: "高转速旋翼电机", buyPrice: 500, sellPrice: 160 },
-   { id: "ab_dr:chip_t1", name: "T1 基础火控芯片", buyPrice: 1200, sellPrice: 400 },
-   { id: "ab_dr:chip_t2", name: "T2 高级火控芯片", buyPrice: 3500, sellPrice: 1200 },
-   { id: "ab_dr:chip_t3", name: "T3 典藏矩阵芯片", buyPrice: 9000, sellPrice: 3000 },
+   { id: "ab_dr:battery", name: "无人机高能锂电池", buyPrice: 600, sellPrice: 28, sellGroup: "industry" },
+   { id: "ab_dr:frame", name: "无人机机架", buyPrice: 800, sellPrice: 40, sellGroup: "industry" },
+   { id: "ab_dr:rotor_motor", name: "高转速旋翼电机", buyPrice: 500, sellPrice: 30, sellGroup: "industry" },
+   { id: "ab_dr:chip_t1", name: "T1 基础火控芯片", buyPrice: 1200, sellPrice: 70, sellGroup: "industry" },
+   { id: "ab_dr:chip_t2", name: "T2 高级火控芯片", buyPrice: 3500, sellPrice: 180, sellGroup: "industry" },
+   { id: "ab_dr:chip_t3", name: "T3 典藏矩阵芯片", buyPrice: 9000, sellPrice: 480, sellGroup: "industry" },
    { id: "ab_dr:blueprint_lifeline", name: "「生命线」急救机蓝图", buyPrice: 8000, dailyLimit: 1 },
    { id: "ab_dr:blueprint_punisher", name: "「惩戒者」突击机蓝图", buyPrice: 8000, dailyLimit: 1 },
    { id: "ab_dr:blueprint_specter", name: "「幽灵」激光机蓝图", buyPrice: 8000, dailyLimit: 1 },

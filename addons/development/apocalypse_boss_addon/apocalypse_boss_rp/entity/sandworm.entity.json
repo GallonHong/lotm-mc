@@ -39,7 +39,22 @@
     "death": "animation.bf_bossesrise_sandworm_death",
     "chase_charge": "animation.bf_bossesrise_sandworm_chase_charge",
     "chase_start": "animation.bf_bossesrise_sandworm_chase_start",
-    "chase_stop": "animation.bf_bossesrise_sandworm_chase_stop"
+    "chase_stop": "animation.bf_bossesrise_sandworm_chase_stop",
+    "weekly_underground": "animation.apoc.weekly_sirok.underground",
+    "weekly_emerge": "animation.apoc.weekly_sirok.emerge",
+    "weekly_roar": "animation.apoc.weekly_sirok.roar",
+    "weekly_dive_start_fast": "animation.apoc.weekly_sirok.dive_start_fast",
+    "weekly_dive_end": "animation.apoc.weekly_sirok.dive_end",
+    "weekly_dive_start": "animation.apoc.weekly_sirok.dive_start",
+    "weekly_knocked_down": "animation.apoc.weekly_sirok.knocked_down",
+    "weekly_screech": "animation.apoc.weekly_sirok.screech",
+    "weekly_bite": "animation.apoc.weekly_sirok.bite",
+    "weekly_poison_spit": "animation.apoc.weekly_sirok.poison_spit",
+    "weekly_earthquake_start": "animation.apoc.weekly_sirok.earthquake_start",
+    "weekly_earthquake": "animation.apoc.weekly_sirok.earthquake",
+    "weekly_earthquake_end": "animation.apoc.weekly_sirok.earthquake_end",
+    "weekly_death": "animation.apoc.weekly_sirok.death",
+    "weekly_controller": "controller.animation.apoc.weekly_sirok"
    },
    "scripts": {
     "should_update_bones_and_effects_offscreen": true,
@@ -79,7 +94,12 @@
      "v.delay16 = 320;"
     ],
     "animate": [
-     "ac_sandworm"
+     {
+      "ac_sandworm": "!q.property('apoc_boss:weekly_instance')"
+     },
+     {
+      "weekly_controller": "q.property('apoc_boss:weekly_instance')"
+     }
     ]
    },
    "sound_effects": {

@@ -1,8 +1,9 @@
+import { recordImpact } from './utils/manorImpact.js';
 import {placeFlashLight} from './utils/flashLight.js';
 import { world, system, EquipmentSlot, MolangVariableMap, ScriptEventSource } from '@minecraft/server';
 import { FLAMETHROWER as F, flameContext, traceFlameCover } from '../data/flamethrower.js';
 import { getHeldGun, getCurrentAmmo, setCurrentAmmo } from './utils/gunUtils.js';
-import { pvpCanAttack, hasInfinitePvpReserve, pvpWeaponAllowed } from './utils/pvpRules.js';
+import { pvpCanAttack, isPvpParticipant, takeReserve, pvpWeaponAllowed } from './utils/pvpRules.js';
 import { countAmmoInInventory, isCreativePlayer } from './utils/inventoryUtils.js';
 import { GunVisuals } from './gunVisuals.js';
 import { point, unit } from '../data/baizhan.js';
@@ -106,7 +107,7 @@ export class FlamethrowerEngine {
   if(getCurrentAmmo(player,gun)>=F.capacity)return false;
   if(countAmmoInInventory(player,F.ammoId)<=0){message(player,'背包没有高压燃料');return false;}
   s.reloadUntil=system.currentTick+F.reloadTicks;GunVisuals.reload(player,gun,F.reloadTicks);
-  try{player.dimension.playSound('test_gun.flamethrower_reload',player.location,{volume:0.8});}catch{}
+  // The first-person clip plays its own timed handling sounds.
   return true;
  }
  static completeReload(s){
@@ -114,7 +115,8 @@ export class FlamethrowerEngine {
   const p=s.player,old=getCurrentAmmo(p,s.gun),need=F.capacity-old;
   s.reloadUntil=0;
   if(need<=0){GunVisuals.reset(p);return;}
-  if(isCreativePlayer(p)||hasInfinitePvpReserve(p)){setCurrentAmmo(p,s.gun,F.capacity);GunVisuals.reset(p);return;}
+  if(isPvpParticipant(p)){setCurrentAmmo(p,s.gun,old+takeReserve(p,s.gun,need));GunVisuals.reset(p);return;}
+  if(isCreativePlayer(p)){setCurrentAmmo(p,s.gun,F.capacity);GunVisuals.reset(p);return;}
   // Plan all inventory writes, debit first, credit the persistent tank last.
   // A storage failure can never mint fuel; do not retry an uncertain write.
   let container,planned=[];
@@ -153,15 +155,19 @@ export class FlamethrowerEngine {
   s.nextPulse=now+F.intervalTicks;
   if(s.mode==='local')FlamethrowerLocal.pulse(s,state=>this.same(state));
   else if(!this.send(s,'tg:flamethrower_pulse',packet,'pulse')){this.stop(s.player);s.ready=false;return;}
-  this.visual(s,origin,direction);GunVisuals.fire(s.player,s.gun);
+  const trace=traceFlameCover(s.player.dimension,origin,direction,F.range);
+  if(trace.hitBlock && trace.blockCell && (s.player.hasTag('sapi_manor_raider')||s.player.hasTag('pvp:active'))){
+   recordImpact(s.player,trace.blockCell,{damage:F.damage,damageDropOff:0},0);
+  }
+  this.visual(s,origin,direction,trace);GunVisuals.fire(s.player,s.gun);
   if(FlamethrowerWear.isBroken(s.player,s.token))this.stop(s.player);
  }
- static visual(s,origin,forward){
+ static visual(s,origin,forward,trace){
   const dim=s.player.dimension,now=system.currentTick;
-  const trace = traceFlameCover(dim, origin, forward, F.range);
+
   if (now >= (s.nextLight ?? 0) && trace.distance > 0.25) {
    s.nextLight = now + 10;
-   try { placeFlashLight(dim, point(origin, forward, Math.min(4, trace.distance - 0.1))); } catch {}
+   try { placeFlashLight(dim, point(origin, forward, Math.min(4, trace.distance - 0.1)), 'flame'); } catch {}
   }
   // Widen and space the overlapping flame puffs along the same sight line.
   for (const distance of [0.85, 1.4, 2.15, 3.1, 4.3, 5.75, 7.45, 9.25]) {
@@ -189,9 +195,10 @@ export class FlamethrowerEngine {
   else if(data.accepted===false){s.ready=false;this.stop(s.player);warning(s.player,'喷射已停止：玩家状态、队伍或比赛保护不允许本次攻击');}
   if(!s.trigger)this.settleWear(s);
  }
- static tick(){
+ static tick(players){
   FlamethrowerLocal.tick(s=>this.same(s));
-  const present=new Set(world.getAllPlayers().map(p=>p.id));
+  if (!this.players.size && !this.pending.size) return;
+  const present=this.players.size ? new Set((players ?? world.getAllPlayers()).map(p=>p.id)) : null;
   for(const[id,s]of this.players)if(!present.has(id)||!this.same(s))this.clear(s.player);
   for(const[n,req]of this.pending)if(system.currentTick-req.issuedTick>F.guardTicks){
    this.pending.delete(n);const s=req.state;if(!this.same(s))continue;s.ready=false;s.handshake=null;this.stop(s.player);warning(s.player,'安全服务未响应，请确认启用配套 SAPI 并查看脚本日志');}

@@ -1,7 +1,9 @@
+import { rewardNotice } from "./rewardToast.js";
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { BATTLE_PASS_CONFIG, BATTLE_PASS_LEVELS } from "../data/battlePassConfig.js";
 import { EconomyManager } from "./economy.js";
+import { SocialStore } from "../data/socialStore.js";
 import { Config } from "../config.js";
 
 const BP_PLAYER_KEY = "sapi_bp_v1";
@@ -24,6 +26,33 @@ function formatDayCountdown(ms) {
   const hours = Math.floor((ms % DAY_MS) / 3600000);
   return `${days}天${hours}小时`;
 }
+
+// Resolve simultaneous quest, chapter and level notifications to one audible cue.
+const notices=new Map();
+const cues=["task","region","chapter","level"];
+function cue(p,priority){
+ const id=p.id,prev=notices.get(id);
+ if(prev){
+  if(priority>prev.priority)prev.priority=priority;
+  return;
+ }
+ const row={priority};
+ notices.set(id,row);
+ system.runTimeout(()=>{
+  try{p.playSound("sapi.quest."+cues[row.priority],{volume:.62});}catch{}
+  const heard=row.priority;
+  system.runTimeout(()=>{
+   notices.delete(id);
+   if(row.priority>heard)cue(p,row.priority);
+  },55);
+ },5);
+}
+const unlocks={
+ purchase:[100,"第一次采购"],street:[200,"第四个位置"],
+ valley:[500,"曙光谷"],chapter1:[800,"空着的座位"],chapter2:[1200,"未抵达的末班车"],chapter3:[1500,"第十八个人"],
+ forest:[200,"初访秋日森林"],swamp:[200,"初访茅斯沼泽"],armor:[300,"第一件绿色防具"],
+ blue:[500,"首次制造蓝色装备"],harbor:[500,"灰港防线"],records:[500,"收录五份档案"],area:[200,"首次完成区域委托"]
+};
 
 export class BattlePassManager {
   static _seasonCache = null;
@@ -88,6 +117,7 @@ export class BattlePassManager {
 
     if (state.dayStamp !== today) {
       state.dayStamp = today;
+      state.linkedDaily = 0;
       state.dailyProgress = {};
       state.dailyDone = {};
     }
@@ -131,8 +161,12 @@ export class BattlePassManager {
             if (leftover) {
               player.dimension.spawnItem(leftover, player.location);
             }
+            const delivered=stackSize-(leftover?.amount||0);
+            if(delivered>0)rewardNotice(player,"item",delivered,entry.id,entry.name);
+            if(leftover)rewardNotice(player,"item",leftover.amount,entry.id,entry.name,"",true);
           } else {
             player.dimension.spawnItem(item, player.location);
+            rewardNotice(player,"item",stackSize,entry.id,entry.name,"",true);
           }
         } catch (err) {
           console.warn(`[BattlePass] Invalid reward item '${entry.id}': ${err}`);
@@ -151,22 +185,69 @@ export class BattlePassManager {
     const newLevel = this.getLevel(state.exp);
     this.savePlayerState(player, state);
 
-    player.sendMessage(
-      `§6[通行证] §f+${amount} 经验${reason ? ` §f(${reason})` : ""} §f| §eLv.${newLevel}`
-    );
-    if (newLevel > oldLevel) {
-      player.sendMessage(
-        `§6[通行证升级] §a恭喜升至 §eLv.${newLevel}§a！输入 §b!bp §a或前往更多菜单领取补给`
-      );
-      try {
-        player.playSound("random.levelup");
-      } catch {}
-    }
+    rewardNotice(player, "xp", amount);
+    if (newLevel > oldLevel) { rewardNotice(player, "level", newLevel, oldLevel); cue(player,3); }
   }
 
   /**
    * 统一记录战令任务事件（日常联动 / 公会 / 社交 / PVE / 撤离 / 街机）
    */
+  static questSignal(player,raw){
+    const [action,value,stamp]=String(raw??"").split("|");
+    if(action==="bonus" && ["side","pages","title"].includes(value)){
+      const key="sapi:quest_bonus_"+value;
+      if(player.getDynamicProperty(key))return;
+      if(value==="side")EconomyManager.addBalance(player,500);
+      if(value==="pages")EconomyManager.addTicketBalance(player,30);
+      if(value==="title"){
+        const profile=SocialStore.getProfile(player.name,true);
+        profile.title="废土记录者";
+        if(!SocialStore.saveProfile(profile))return player.sendMessage("§e称号保存失败，请重新领取。");
+      }
+      player.setDynamicProperty(key,true);
+      player.sendMessage("§6"+({side:"金币 +500",pages:"游戏券 +30",title:"获得称号 · 废土记录者"})[value]);
+      cue(player,1);return;
+    }
+    if(action==="sound"){
+      if(["task","region","chapter"].includes(value))cue(player,cues.indexOf(value));
+      return;
+    }
+    if(action==="tickets" && stamp===String(getLocalDayStamp()) && value==="10"){
+      if(player.getDynamicProperty("sapi:active_tickets_day")===stamp)return;
+      EconomyManager.addTicketBalance(player,10);
+      player.setDynamicProperty("sapi:active_tickets_day",stamp);
+      player.sendMessage("§6游戏券 +10");return;
+    }
+    if(action==="daily"){
+      const total=Number(value);
+      if(stamp!==String(getLocalDayStamp()) || !Number.isInteger(total) || total<1 || total>4)return;
+      const state=this.getPlayerState(player);
+      // Credit the absolute number, including claims made before this update.
+      const before=Math.max(state.dailyProgress.bp_daily_quest_link||0,state.linkedDaily||0);
+      if(total>before){
+        state.linkedDaily=total;
+        this.recordEvent(player,"daily_quest_complete",total-before);
+        if(total===4)this.recordEvent(player,"daily_activity_100");
+        if(total===4)cue(player,0);
+      }
+      return;
+    }
+    if(action==="field" && ["area_clear","wild_kill"].includes(value)){
+      this.recordEvent(player,value);
+      return;
+    }
+    if(action!=="first" || !Object.prototype.hasOwnProperty.call(unlocks,value))return;
+    if(value==="street"&&(!player.hasTag("hope_pvp_intro")||player.hasTag("hope_trial_active")||!player.hasTag("pvp:active")))return;
+    const prop="sapi:quest_first_v1";
+    const earned=JSON.parse(player.getDynamicProperty(prop)||"{}");
+    if(earned[value])return;
+    const [amount,label]=unlocks[value];
+    earned[value]=true;
+    player.setDynamicProperty(prop,JSON.stringify(earned));
+    this.addExp(player,amount,label);
+    if(value.startsWith("chapter"))cue(player,2);
+  }
+
   static recordEvent(player, eventKey, amount = 1) {
     if (!player || !eventKey || amount <= 0) return 0;
     const state = this.getPlayerState(player);
@@ -263,6 +344,7 @@ export class BattlePassManager {
   static grantLevelReward(player, state, reward, chosenFinalId = null) {
     if (reward.currency) {
       EconomyManager.addBalance(player, reward.currency);
+      rewardNotice(player,"coin",reward.currency);
     }
     if (reward.items && reward.items.length > 0) {
       this.giveItems(player, reward.items);
@@ -270,15 +352,13 @@ export class BattlePassManager {
     if (reward.randomLowDroneBlueprint) {
       const pool = BATTLE_PASS_CONFIG.lowTierDroneBlueprints;
       const picked = pool[Math.floor(Math.random() * pool.length)];
-      this.giveItems(player, [{ id: picked.id, amount: 1 }]);
-      player.sendMessage(`§d[战令] §f获得随机低阶无人机蓝图: §b${picked.name}`);
+      this.giveItems(player, [{ id: picked.id, name:picked.name, amount: 1 }]);
     }
     if (reward.finalBlueprintChoice) {
       const picked =
         BATTLE_PASS_CONFIG.finalChoiceBlueprints.find((b) => b.id === chosenFinalId) ||
         BATTLE_PASS_CONFIG.finalChoiceBlueprints[0];
-      this.giveItems(player, [{ id: picked.id, amount: 1 }]);
-      player.sendMessage(`§6[战令终极大奖] §e已领取: §b${picked.name} §f(可重复获取)`);
+      this.giveItems(player, [{ id: picked.id, name:picked.name, amount: 1 }]);
     }
 
     if (!state.claimedLevels.includes(reward.level)) {
@@ -306,9 +386,6 @@ export class BattlePassManager {
     const picked = BATTLE_PASS_CONFIG.finalChoiceBlueprints[res.selection];
     this.grantLevelReward(player, state, reward, picked.id);
     this.savePlayerState(player, state);
-    try {
-      player.playSound("random.levelup");
-    } catch {}
     return true;
   }
 
@@ -333,6 +410,7 @@ export class BattlePassManager {
     if (overflowCount > 0) {
       const ov = BATTLE_PASS_CONFIG.overflowReward;
       EconomyManager.addBalance(player, ov.currency * overflowCount);
+      rewardNotice(player,"coin",ov.currency * overflowCount);
       for (let i = 0; i < overflowCount; i++) {
         this.giveItems(player, ov.items);
       }
@@ -342,12 +420,6 @@ export class BattlePassManager {
 
     this.savePlayerState(player, state);
 
-    if (count > 0) {
-      player.sendMessage(`§d[战令] §a成功一键领取 §e${count} §a项战令奖励！`);
-      try {
-        player.playSound("random.orb");
-      } catch {}
-    }
 
     if (needsFinalChoice) {
       await this.claimFinalChoice(player, state, needsFinalChoice);
@@ -393,9 +465,13 @@ export class BattlePassManager {
       currentPage = Math.max(0, Math.min(totalPages - 1, currentPage));
     }
 
+    const tasks = isRewards ? [] : BATTLE_PASS_CONFIG.tasks.filter(t =>
+      tab === "tasks" ? ["daily", "weekly"].includes(t.category) : t.category === "season");
+    const pages = Math.max(1, Math.ceil(tasks.length / 4));
+    const taskPage = Math.min(pages-1, Math.max(0, page ?? 0));
     const form = new ActionFormData()
       .title(isRewards ? BATTLE_PASS_CONFIG.uiTitle : "§l§6幸存者通行证 · 任务§r")
-      .body(header);
+      .body(isRewards ? header : `§fLv.${curLevel}   §7剩余 §e${timeLeft}   §f${taskPage+1} / ${pages}`);
 
     const actions = [];
     const addBtn = (label, icon, fn) => {
@@ -409,13 +485,13 @@ export class BattlePassManager {
       "textures/items/emerald",
       async () => {
         await this.claimAll(player);
-        await this.openMenu(player, tab, currentPage);
+        await this.openMenu(player, tab, isRewards ? currentPage : taskPage);
       }
     );
     addBtn(
       isRewards ? "§l§e[通行证奖励]" : "§f通行证奖励",
       "textures/ui/gift_square",
-      () => this.openMenu(player, "rewards", currentPage)
+      () => this.openMenu(player, "rewards", isRewards ? currentPage : null)
     );
     addBtn(
       tab === "tasks" ? "§l§b[每日/每周任务]" : "§f每日/每周任务",
@@ -450,10 +526,6 @@ export class BattlePassManager {
             } else {
               this.grantLevelReward(player, state, reward);
               this.savePlayerState(player, state);
-              player.sendMessage(`§6[通行证] §a已领取 Lv.${reward.level} ${reward.name}`);
-              try {
-                player.playSound("random.orb");
-              } catch {}
             }
             await this.openMenu(player, "rewards", currentPage);
           }
@@ -482,9 +554,7 @@ export class BattlePassManager {
         );
       }
     } else {
-      const targetCats = tab === "tasks" ? ["daily", "weekly"] : ["season"];
-      const filtered = BATTLE_PASS_CONFIG.tasks.filter((t) => targetCats.includes(t.category));
-      for (const task of filtered) {
+      for (const task of tasks.slice(taskPage*4, taskPage*4+4)) {
         const progMap =
           task.category === "daily"
             ? state.dailyProgress
@@ -512,11 +582,15 @@ export class BattlePassManager {
         const status = done ? "§a已完成" : `§f${prog}/${task.target}`;
 
         addBtn(
-          `${catTag} §f${task.title} §f(${status})\n§f${task.desc} §f| §e${expStr}`,
+          `${catTag} §f${task.title}  ${status}\n§7${task.desc}\n§e${expStr}`,
           done ? "textures/items/emerald" : "textures/items/paper",
-          () => this.openMenu(player, tab)
+          () => this.openMenu(player, tab, taskPage)
         );
       }
+      while (actions.length < 8) addBtn("§8—", "textures/ui/apocalypse/highlight", () => this.openMenu(player, tab, taskPage));
+      addBtn(taskPage ? "上一页" : "§7已是首页", "textures/ui/undo", () => this.openMenu(player, tab, taskPage-1));
+      addBtn(taskPage+1 < pages ? "下一页" : "§7已是末页", "textures/items/paper", () => this.openMenu(player, tab, taskPage+1));
+      addBtn("关闭", "textures/ui/cancel", () => {});
     }
 
     const res = await form.show(player);
@@ -531,8 +605,5 @@ export class BattlePassManager {
     state.exp = Math.max(state.exp, maxCapExp);
     this.savePlayerState(player, state);
     player.sendMessage(`§6[通行证] §a管理员已将你的通行证直接设为满级 §eLv.${BATTLE_PASS_CONFIG.maxLevel}§a！`);
-    try {
-      player.playSound("random.levelup");
-    } catch {}
   }
 }

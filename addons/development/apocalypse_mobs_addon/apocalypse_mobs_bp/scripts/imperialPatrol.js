@@ -45,11 +45,22 @@ function equip(entity, role, city, captain, natural) {
  entity.nameTag=role.name;
  entity.setProperty("apoc:skin",role.skin ?? Math.floor(Math.random()*9));
  entity.triggerEvent(captain?"apoc:leader":"apoc:escort");
- entity.triggerEvent("apoc:hp_"+(captain ? [240,320][tier] : role.hp[tier]));
+ const normalHP=captain ? [240,320][tier] : role.hp[tier];
+ const hp=entity.hasTag("daily_valley_patrol") ? Math.round(normalHP*(captain ? .7 : .5)) : normalHP;
+ entity.triggerEvent("apoc:hp_"+hp);
  entity.triggerEvent("apoc:"+role.gun);
  equipPatrolGun(entity,role.gun);
  entity.setDynamicProperty("apoc:patrol_gun",role.gun);
  if (captain) entity.addTag("apoc_patrol_captain");
+}
+
+// The convoy is transactional. Never let a guard create a second squad.
+export function equipConvoyGuard(e,index){
+ const role=index===0 ? captains[Math.floor(Math.random()*captains.length)] :
+  [null,rifle,assault,guard,rifle,heavy,heavy][index];
+ equip(e,role,false,index===0,true);
+ e.addTag("apoc_no_rewards");
+ e.triggerEvent(index===0?"apoc:convoy_officer":"apoc:convoy_guard");
 }
 
 export function assemblePatrol(leader, standingSpot, maxMembers = 6) {
@@ -64,7 +75,7 @@ export function assemblePatrol(leader, standingSpot, maxMembers = 6) {
  const dim=leader.dimension, center=leader.location, city=dim.id===CONFIG.extractionDimension;
  const natural=leader.hasTag("apoc_director");
  const allowed=p=> !isPvpArea(dim.id,p) && !isWeeklyArea(dim.id,p) &&
-  (!natural || city || ZoneRegistry.resolve(dim.id,p).type==="outlaw");
+  (!natural || (dim.id === CONFIG.overworld && ZoneRegistry.resolve(dim.id,p).type === "outlaw"));
  if (!allowed(center)) {leader.remove();return;}
  const roles=[rifle,rifle,assault,guard];
  roles.length = Math.min(roles.length, maxMembers - 1);

@@ -1,3 +1,5 @@
+import { playerById } from './utils/playerFrame.js';
+import { ArmorEngine } from './armorEngine.js';
 import {RIOT_REFLECT} from './utils/shieldRules.js';
 import { EquipmentWear } from './equipmentWear.js';
 import { pvpCanAttack, isPvpParticipant, isPvpDowned } from './utils/pvpRules.js';
@@ -30,7 +32,7 @@ export class ShieldEngine {
  static stunTarget(target, ticks) {
   const active = this.blindedMobs.get(target.id);
   if (active && active.remainingTicks >= ticks) return;
-  target.addEffect('slowness', ticks, { amplifier: 255, showParticles: false });
+  try { target.addEffect('slowness', ticks, { amplifier: 255, showParticles: false }); } catch {}
   try { target.runCommand('event entity @s minecraft:stop_aggro'); } catch {}
   target.addTag('tg_flash_stunned');
   this.blindedMobs.set(target.id, { entity: target, remainingTicks: ticks });
@@ -41,6 +43,32 @@ export class ShieldEngine {
   * @param {Player} player 
   * @param {ItemStack} item 
   */
+ static applyFlash(target,arenaFlash){
+      // 检查目标是否佩戴【堡垒重装防暴面罩】(免疫闪光致盲与定身)
+      const targetEqu = target.typeId==='apoc:pvp_bot' ? undefined : target.getComponent?.('minecraft:equippable');
+      const targetHead = targetEqu?.getEquipment(EquipmentSlot.Head);
+      if (targetHead && targetHead.typeId.includes('armor_mob_mask')) {
+       if (target.typeId === 'minecraft:player') {
+        target.onScreenDisplay?.setActionBar?.('§6【堡垒防暴面罩】遮光滤镜完全阻断强光致盲！§r');
+       }
+       return false;
+      }
+
+      // 1. 原版视觉效果 (对玩家有效)
+      if(arenaFlash){
+       this.stunTarget(target,10);
+       if(target.typeId==='minecraft:player'){
+        try{target.camera.fade({fadeColor:{red:1,green:1,blue:1},fadeTime:{fadeInTime:.05,holdTime:.16,fadeOutTime:.54}});}catch{}
+       }
+      }else if (target.typeId === 'apoc:pvp_bot') this.stunTarget(target, 70);
+      target.addEffect('blindness', arenaFlash?30:70, { amplifier: 0, showParticles: false });
+      target.addEffect('darkness', arenaFlash?30:70, { amplifier: 0, showParticles: false });
+
+      if (!arenaFlash && target.typeId !== 'apoc:pvp_bot') this.stunTarget(target, 70);
+      target.addEffect('weakness', arenaFlash?10:80, { amplifier: 255, showParticles: false });
+      try { if (target.typeId === 'xp_backrooms:smiler') target.triggerEvent('xp_backrooms:fade'); } catch {}
+  return true;
+ }
  static triggerFlash(player, item) {
   if (!pvpCanAttack(player)) return;
   if (!player || !player.isValid) return false;
@@ -87,10 +115,10 @@ export class ShieldEngine {
 
   // 2. 强光粒子爆发与屏幕剧烈震颤
   try {
-   dim.spawnParticle('test_gun:flash_particle_white', flashPos);
+   if(dim.id!=='apoc_backrooms:liminal') dim.spawnParticle('test_gun:flash_particle_white', flashPos);
    dim.spawnParticle('minecraft:sonic_explosion', flashPos);
    dim.spawnParticle('minecraft:basic_flame_particle', flashPos);
-   player.runCommand('camerashake add @s 0.20 0.25 rotational');
+   if(player.typeId==='minecraft:player')player.runCommand('camerashake add @s 0.20 0.25 rotational');
   } catch {}
 
   player.onScreenDisplay?.setActionBar?.('§5【G52 战术超能闪光】§e强光致盲已释放!§r');
@@ -105,7 +133,7 @@ export class ShieldEngine {
 
    for (const target of nearby) {
     if (!target || !target.isValid || target.id === player.id) continue;
-    if (isProtectedTeammate(player, target)) continue;
+    if (target.hasTag?.('tg:dbss_possessed') || isProtectedTeammate(player, target)) continue;
     if (target.typeId === 'minecraft:item' || target.typeId === 'minecraft:xp_orb') continue;
 
     const tLoc = target.location;
@@ -121,33 +149,25 @@ export class ShieldEngine {
     const toTargetZ = dz / dist;
     const dot = toTargetX * viewDir.x + toTargetY * viewDir.y + toTargetZ * viewDir.z;
 
+    const arenaFlash=isPvpParticipant(player);
+    if(arenaFlash){
+     if(dot<.574 || isPvpDowned(target))continue;
+     const eye=target.getHeadLocation(),len=Math.hypot(eye.x-headLoc.x,eye.y-headLoc.y,eye.z-headLoc.z);
+     if(len>.05&&dim.getBlockFromRay(headLoc,{x:(eye.x-headLoc.x)/len,y:(eye.y-headLoc.y)/len,z:(eye.z-headLoc.z)/len},
+       {maxDistance:len,includeLiquidBlocks:false,includePassableBlocks:false}))continue;
+    }
     if (dot >= 0.25) {
      // 命中正面扇形！
      try {
-      // 检查目标是否佩戴【堡垒重装防暴面罩】(免疫闪光致盲与定身)
-      const targetEqu = target.getComponent?.('minecraft:equippable');
-      const targetHead = targetEqu?.getEquipment(EquipmentSlot.Head);
-      if (targetHead && targetHead.typeId.includes('armor_mob_mask')) {
-       if (target.typeId === 'minecraft:player') {
-        target.onScreenDisplay?.setActionBar?.('§6【堡垒防暴面罩】遮光滤镜完全阻断强光致盲！§r');
-       }
-       continue;
-      }
-
-      // 1. 原版视觉效果 (对玩家有效)
-      target.addEffect('blindness', 70, { amplifier: 0, showParticles: false });
-      target.addEffect('darkness', 70, { amplifier: 0, showParticles: false });
-
-      this.stunTarget(target, 70);
-      target.addEffect('weakness', 80, { amplifier: 255, showParticles: false });
-      try { if (target.typeId === 'xp_backrooms:smiler') target.triggerEvent('xp_backrooms:fade'); } catch {}
+      if(!this.applyFlash(target,arenaFlash))continue;
      } catch {}
 
      // 物理击退与致盲火花
      try {
       dim.spawnParticle('minecraft:critical_hit_emitter', tLoc);
       const kl = Math.hypot(toTargetX, toTargetZ);
-      if (kl > 1e-6) target.applyKnockback({ x: (toTargetX / kl) * 0.5, z: (toTargetZ / kl) * 0.5 }, 0.1);
+      const factor = target.hasTag('pvp:active') ? 0.1 : 1;
+      if (kl > 1e-6 && !ArmorEngine.hasRegionalKnockbackImmunity(target)) target.applyKnockback({ x: (toTargetX / kl) * 0.5 * factor, z: (toTargetZ / kl) * 0.5 * factor }, 0.1 * factor);
      } catch {}
 
      // 如果是玩家目标，给予震屏与提示
@@ -172,7 +192,7 @@ export class ShieldEngine {
    if (cd <= 1) {
     this.flashCooldowns.delete(pId);
     try {
-     const p = world.getAllPlayers().find(x => x.id === pId);
+     const p = playerById(pId);
      if (p && p.isValid) {
       p.onScreenDisplay?.setActionBar?.('§a【G52 战术闪盾】高压电容充能完毕!§r');
      }

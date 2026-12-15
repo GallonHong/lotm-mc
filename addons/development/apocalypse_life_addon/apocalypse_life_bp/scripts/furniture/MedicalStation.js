@@ -1,4 +1,4 @@
-import { participant } from "../pvp/PvpLifePolicy.js";
+import { participant, canPlayerAct } from "../pvp/PvpLifePolicy.js";
 import { system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 
@@ -43,7 +43,7 @@ function heal(player, amount, cleanse = false) {
 }
 
 function treat(player, station, typeId, amount, cleanse, label) {
- if (participant(player)) return;
+ if (participant(player) || !canPlayerAct(player)) return;
  if (!station?.isValid || distance(player.location, station.location) > 2.5) {
   player.sendMessage("§c请靠近医疗站后再进行治疗。");
   return;
@@ -59,8 +59,10 @@ function treat(player, station, typeId, amount, cleanse, label) {
   player.sendMessage("§e当前生命值已满，未消耗医疗品。");
   return;
  }
+ if (!health || !(health.currentValue > 0)) return;
+ amount = cleanse ? maximum : Math.min(maximum - health.currentValue, amount + maximum * .15);
  if (!consumeItem(container, typeId) || !heal(player, amount, cleanse)) return;
- player.sendMessage(`§a[医疗站] 已使用${label}${cleanse ? "，完成全面救治与异常状态清除" : `，恢复 ${amount} 点生命`}。`);
+ player.sendMessage(`§a[医疗站] 已使用${label}${cleanse ? "，完成全面救治与异常状态清除" : `，恢复 ${Math.round(amount * 10) / 10} 点生命`}。`);
 }
 
 export class MedicalStation {
@@ -79,7 +81,7 @@ export class MedicalStation {
   const maximum = Math.ceil(Number(health?.effectiveMax ?? health?.defaultValue ?? 20));
   const form = new ActionFormData().title("§l§a联盟医疗站")
    .body(`§7生命：§c${current}§7/ §a${maximum}\n§7医疗物资：绷带 ${bandages} · 急救包 ${kits}\n\n§8医疗站不会免费生成药品。`)
-   .button("§f包扎治疗\n§8消耗绷带 ×1 · 恢复 8 点", "textures/items/medic/bandage")
+   .button("§f包扎治疗\n§8消耗绷带 ×1 · 恢复 8 点 + 最大生命的15%", "textures/items/medic/bandage")
    .button("§a全面救治\n§8消耗急救包 ×1 · 回满并解毒", "textures/items/medic/first_aid")
    .button("§8离开");
   system.run(() => form.show(player).then(result => {

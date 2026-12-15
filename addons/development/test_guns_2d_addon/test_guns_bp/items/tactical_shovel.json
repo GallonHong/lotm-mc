@@ -1,66 +1,45 @@
 {
- "format_version": "1.20.50",
- "minecraft:item": {
-  "description": {
-   "identifier": "test_gun:tactical_shovel",
-   "menu_category": {
-    "category": "equipment",
-    "group": "itemGroup.name.shovel"
-   }
-  },
-  "components": {
-   "minecraft:max_stack_size": {
-    "value": 1
-   },
-   "minecraft:hand_equipped": {
-    "value": true
-   },
-   "minecraft:icon": "test_gun_tactical_shovel",
-   "minecraft:display_name": {
-    "value": "§9工兵战术破拆铲 [优良]§r\n§7被动: 【破盾钝击】8点近战伤害，产生击退钝击与强力破盾效果§r\n§8§o“白昼掘土构筑单兵掩体，黑夜在壕沟里与扑脸的感染者进行血腥肉搏。”§r"
-   },
-   "minecraft:damage": {
-    "value": 8
-   },
-   "minecraft:durability": {
-    "max_durability": 600
-   },
-   "minecraft:enchantable": {
-    "value": 15,
-    "slot": "sword"
-   },
-   "minecraft:repairable": {
-    "repair_items": [
-     {
-      "items": [
-       "minecraft:iron_ingot",
-       "test_gun:part_barrel"
-      ],
-      "repair_amount": 210
-     }
-    ]
-   },
-   "minecraft:digger": {
-    "use_efficiency": true,
-    "destroy_speeds": [
-     {
-      "block": "minecraft:dirt",
-      "speed": 8
-     },
-     {
-      "block": "minecraft:grass_block",
-      "speed": 8
-     },
-     {
-      "block": "minecraft:sand",
-      "speed": 8
-     },
-     {
-      "block": "minecraft:gravel",
-      "speed": 8
-     }
-    ]
-   }
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "test_gun:tactical_shovel",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:icon": "test_gun_tactical_shovel",
+      "minecraft:display_name": {
+        "value": "§f暴徒·碎骨棍 [普通]§r\n§7第三击减速 · 重砸控制\n§f连段 9 / 11 / 14  §e重击 20 · 5秒\n§7穿甲 10% · 建筑 25"
+      },
+      "minecraft:damage": 0,
+      "minecraft:durability": {
+        "max_durability": 800
+      },
+      "minecraft:enchantable": {
+        "value": 12,
+        "slot": "sword"
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": 160
+          }
+        ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 3200,
+        "movement_modifier": 0.75
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      }
+    }
   }
- }
 }

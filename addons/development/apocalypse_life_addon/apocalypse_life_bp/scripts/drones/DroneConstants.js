@@ -70,7 +70,7 @@ export const DRONE_REGISTRY = {
     trigger: "owner_low_hp",
     threshold: 0.30,
     cooldownTicks: 60 * 20, // 60s
-    desc: "主人生命低于30%时触发：瞬间恢复6点生命，并获得再生I(5秒)"
+    desc: "主人生命低于30%时触发：恢复10点 + 最大生命15%，再生I(6秒)"
    }
   ]
  },
@@ -94,7 +94,7 @@ export const DRONE_REGISTRY = {
     trigger: "owner_low_hp",
     threshold: 0.35,
     cooldownTicks: 40 * 20, // 40s
-    desc: "主人生命低于35%时触发：瞬间恢复10点生命，并获得再生II(8秒)"
+    desc: "主人生命低于35%时触发：恢复20点 + 最大生命25%，再生II(6秒)"
    },
    {
     id: "adrenaline_shot",
@@ -378,7 +378,7 @@ export const DRONE_REGISTRY = {
     trigger: "owner_low_hp",
     threshold: 0.30,
     cooldownTicks: 60 * 20,
-    desc: "主人残血时触发：高级瞬间恢复10点生命+强效持续治疗"
+    desc: "主人残血时触发：恢复30点 + 最大生命35%，再生I(6秒)"
    }
   ]
  }

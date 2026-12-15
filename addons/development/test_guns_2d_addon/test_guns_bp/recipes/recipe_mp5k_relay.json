@@ -1,43 +1,29 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_mp5k_relay"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "PBC",
-      "RMI",
-      "SG "
-    ],
-    "key": {
-      "P": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_mp5k_relay"
       },
-      "B": {
-        "item": "test_gun:part_barrel"
+      {
+        "item": "test_gun:part_military_fcu"
       },
-      "C": {
-        "item": "minecraft:copper_ingot"
+      {
+        "item": "test_gun:part_circuit"
       },
-      "R": {
-        "item": "test_gun:part_receiver"
+      {
+        "item": "test_gun:part_coating"
       },
-      "M": {
-        "item": "test_gun:part_receiver"
-      },
-      "I": {
-        "item": "minecraft:iron_ingot"
-      },
-      "S": {
-        "item": "minecraft:redstone"
-      },
-      "G": {
-        "item": "test_gun:part_stock"
+      {
+        "item": "test_gun:part_tech_data"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:mp5k_relay",
       "count": 1

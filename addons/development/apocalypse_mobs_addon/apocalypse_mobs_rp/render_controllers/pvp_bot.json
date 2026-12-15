@@ -1,0 +1,16 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.apoc.pvp_bands": {
+      "geometry": "Geometry.bands",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "q.property('apoc:bot_red') ? Texture.red : Texture.blue"
+      ]
+    }
+  }
+}

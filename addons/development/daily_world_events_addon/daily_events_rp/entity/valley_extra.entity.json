@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:valley_extra",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/deadzone_variants/infected_0"
+      },
+      "geometry": {
+        "default": "geometry.apoc.infected_locomotion"
+      },
+      "animations": {
+        "walk": "animation.apoc.ranzie_infected.walking"
+      },
+      "scripts": {
+        "animate": [
+          "walk"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

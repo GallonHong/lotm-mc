@@ -1,0 +1,40 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "test_gun:recipe_chainsaw"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TTM",
+      "MPC",
+      "SBS"
+    ],
+    "key": {
+      "B": {
+        "item": "test_gun:blueprint_chainsaw"
+      },
+      "C": {
+        "item": "test_gun:part_circuit"
+      },
+      "M": {
+        "item": "test_gun:part_mechanical"
+      },
+      "P": {
+        "item": "test_gun:part_mech_chip"
+      },
+      "S": {
+        "item": "test_gun:part_electronics"
+      },
+      "T": {
+        "item": "test_gun:part_superalloy"
+      }
+    },
+    "result": {
+      "item": "test_gun:chainsaw",
+      "count": 1
+    }
+  }
+}

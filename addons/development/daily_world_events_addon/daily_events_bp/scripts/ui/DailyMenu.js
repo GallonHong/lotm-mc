@@ -57,7 +57,7 @@ export class DailyMenu {
   const { state, complete, pending } = DailyQuestManager.summary(player);
   const claimable = state.quests.filter(quest => quest.completed && !quest.claimed).length;
   const form = new ActionFormData().title("§l§6生存联盟 · 今日委托")
-   .body(`§f日期：§e${state.dayKey}\n§f今日完成度：§a${complete} / 4\n§f活跃度：§6${state.activity} / 100\n§f可领取任务：§e${claimable}\n§f待发物资：§e${pending}`)
+   .body(`§f日期：§e${state.dayKey}\n§f今日六选四：§a${Math.min(4,complete)} / 4\n§f活跃度：§6${state.activity} / 100\n§f可领取任务：§e${claimable}\n§f待发物资：§e${pending}`)
    .button("§l§6幸存者通行证", "textures/items/nether_star")
    .button("§l§e查看今日任务", "textures/ui/achievements")
    .button("§l§a领取全部已完成奖励", "textures/ui/gift_square")
@@ -66,14 +66,14 @@ export class DailyMenu {
    .button("§l§4每日突发事件", "textures/ui/infobulb")
    .button("§l§c进入副本行动", "textures/ui/warning_alex")
    .button("§l§a领取待发物资", "textures/ui/inventory_icon")
-   .button("§l§7任务说明", "textures/ui/infobulb");
+   .button("§l§6任务中心 · 联盟档案馆", "textures/ui/infobulb");
   show(player, form, result => {
    if (result.selection === 0) {
     try { player.runCommand("scriptevent sapi:bp"); } catch {}
    } else if (result.selection === 1) this.openQuests(player);
    else if (result.selection === 2) {
     const count = DailyQuestManager.claimCompleted(player);
-    player.sendMessage(count ? `§a已领取 ${count} 项任务奖励。` : "§7没有可领取的任务奖励。完成任务后再来看看。\n");
+    if (!count) player.sendMessage("§7没有可领取的任务奖励。完成任务后再来看看。\n");
     this.open(player);
    } else if (result.selection === 3) this.openActivity(player);
    else if (result.selection === 4) HopePostManager.open(player, () => this.open(player), isAdmin(player));
@@ -81,9 +81,9 @@ export class DailyMenu {
    else if (result.selection === 6) DungeonMenu.open(player, () => this.open(player));
    else if (result.selection === 7) {
     const count = RewardManager.claimPending(player);
-    player.sendMessage(count ? `§a已补发 ${count} 项物资。` : "§7暂无可补发物资，或背包空间仍不足。");
+    if (!count) player.sendMessage("§7暂无可补发物资，或背包空间仍不足。");
     this.open(player);
-   } else this.openHelp(player);
+   } else player.runCommand("scriptevent hope:hub");
   });
  }
 
@@ -108,14 +108,18 @@ export class DailyMenu {
  static openQuests(player) {
   if (isPvpPlayer(player)) return;
   const state = DailyQuestManager.ensureState(player);
-  const lines = state.quests.map((quest, index) => {
-   const status = quest.claimed ? "§8已领取" : quest.completed ? "§a已完成·待领取" : `§e${quest.progress}/${quest.required}`;
-   return `§6${index + 1}. ${quest.title}\n§7${targetText(quest)}：${status} §8| +${quest.activity} 活跃`;
-  }).join("\n\n");
-  const form = new MessageFormData().title("§l今日 4 项委托").body(lines).button1("§a领取奖励").button2("§7返回");
-  show(player, form, result => {
-   if (result.selection === 0) DailyQuestManager.claimCompleted(player);
-   this.open(player);
+  const form=new ActionFormData().title("§6每日委托 · 六选四")
+   .body("任意四项即可满活跃。前四项各 425 金币，战令进度在完成时同步。\n点击未完成的任务可追踪。");
+  for(const q of state.quests){
+   const status=q.bonusOnly?"额外完成":q.claimed?"已领取":q.completed?"待领取":q.progress+"/"+q.required;
+   form.button((state.pin===q.id&&!q.completed?"§6◆ ":"")+q.title+"\n§7"+status);
+  }
+  form.button("领取全部已完成奖励").button("返回");
+  show(player,form,({selection:i})=>{
+   if(i===7)return this.open(player);
+   if(i===6 || state.quests[i]?.completed)DailyQuestManager.claimCompleted(player);
+   else if(state.quests[i]){DailyQuestManager.track(player,state.quests[i].id);player.sendMessage("§a已追踪 "+state.quests[i].title);return;}
+   this.openQuests(player);
   });
  }
 
@@ -124,13 +128,17 @@ export class DailyMenu {
   const state = DailyQuestManager.ensureState(player);
   if (!Array.isArray(state.activityClaims)) state.activityClaims = [];
   const actions = [];
-  const form = new ActionFormData().title("§l§6每日活跃度").body(`§f当前：§e${state.activity}/100\n§7达到档位后可各领取一次。`);
+  const form = new ActionFormData().title("§l§6每日活跃度").body(`§f当前：§e${state.activity}/100\n§7每档一次，100 活跃可累计领取 4300 金币。`);
   for (const milestone of ACTIVITY_MILESTONES) {
    const claimed = state.activityClaims.includes(milestone.value);
    const ready = state.activity >= milestone.value;
-   form.button(`${claimed ? "§8" : ready ? "§a领取" : "§7未达成"} ${milestone.value} 活跃`, ready ? "textures/ui/gift_square" : "textures/ui/lock_color");
+   form.button(`${claimed ? "§8" : ready ? "§a领取" : "§7未达成"} ${milestone.value} 活跃\n§7${({25:"500 金币 · 食物",50:"800 金币 · 绷带",75:"1000 金币 · 绿色半成品自选",100:"2000 金币 · 10 游戏券"})[milestone.value]}`, ready ? "textures/ui/gift_square" : "textures/ui/lock_color");
    actions.push(() => {
-    player.sendMessage(DailyQuestManager.claimActivity(player, milestone.value) ? `§a已领取 ${milestone.value} 活跃奖励。` : "§7该档位尚未达成或已领取。");
+    if(milestone.value===75 && ready && !claimed){
+     const pick=new ActionFormData().title("§a绿色半成品 · 三选一").button("尼龙布").button("工业胶带").button("电子元件");
+     return show(player,pick,r=>{DailyQuestManager.claimActivity(player,75,r.selection);this.openActivity(player);});
+    }
+    if(!DailyQuestManager.claimActivity(player,milestone.value))player.sendMessage("§7该档位尚未达成或已领取。");
     this.openActivity(player);
    });
   }
@@ -141,9 +149,12 @@ export class DailyMenu {
 
  static openHelp(player) {
   if (isPvpPlayer(player)) return;
-  const body = "§f每天固定生成：\n§a1 个采集任务\n§c1 个击杀任务\n§d1 个动态事件任务\n§61 个综合任务\n\n§7采集只统计接取任务后背包中新获得的数量，旧库存不能刷进度。制造任务由制造事件自动记录；击杀与事件奖励只计算实际参与者。\n\n§e完成四项委托共得 4000 金币，100 活跃度额外领取 2000 金币。";
-  const form = new MessageFormData().title("§l任务说明").body(body).button1("§a知道了").button2("§7返回");
-  show(player, form, () => this.open(player));
+  const body="每天 6 项委托，前 4 项各得 25 活跃。战令按完成进度同步，委托金币另领。\n主线物资可用库存上交，采集委托只算新增物品。";
+  const form = new MessageFormData().title("§l任务说明").body(body).button1("§6主线 · 当前目标").button2("§7返回");
+  show(player, form, result => {
+   if(result.selection===0)player.runCommand("scriptevent hope:journal");
+   else this.open(player);
+  });
  }
 }
 
@@ -157,6 +168,9 @@ export class DailyAdminMenu {
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
   add("§l§4发布每日突发事件\n§r§8分类发布 · 每日排期", "textures/ui/infobulb", () => this.startNewsEvent(player));
   add("§l§6编辑希望报\n§r§8发布次日服务器公告", "textures/ui/icon_book_writable", () => HopePostManager.open(player, () => this.open(player), true));
+  add("§6主线 · 剧情试跑\n§r§8跳关传送 / 恢复正式进度", "textures/ui/achievements", () => {
+   if(isAdmin(player))player.runCommand("scriptevent hope:trial menu");
+  });
   add("§a放置委托专员", "textures/ui/FriendsIcon", () => this.spawnCommissioner(player));
   add("§6放置商人 NPC", "textures/ui/MCStore_Gold_large", () => this.openMerchantSpawner(player));
   add("§6创建/手填事件节点", "textures/ui/World", () => this.createNode(player));
@@ -232,7 +246,7 @@ export class DailyAdminMenu {
    const dimensionId = EVENT_DIMENSIONS[Number(dimensionIndex) || 0];
    const node = EventNodeRegistry.addAt(player, name, dimensionId, { x: Number(x), y: Number(y), z: Number(z) }, selected ? [selected] : Object.keys(EVENT_TEMPLATES), radius, cooldown);
    const zone = node ? IntegrationBridge.resolveZone(node.dimension, node.location) : null;
-   const zoneLabel = zone?.type === "outlaw" ? "§4非法制区·高危" : zone?.type === "safe" ? "§a安全区" : "§e法制区·常规";
+   const zoneLabel = zone?.type === "severe" ? "§4重度感染区" : zone?.type === "outlaw" ? "§4非法制区·高危" : zone?.type === "safe" ? "§a安全区" : "§e法制区·常规";
    player.sendMessage(node ? `§a已创建节点 ${node.name}。§7当前区域：${zoneLabel}` : "§c创建节点失败。");
    this.open(player);
   });

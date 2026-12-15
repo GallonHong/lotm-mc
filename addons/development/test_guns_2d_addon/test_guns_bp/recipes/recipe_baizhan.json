@@ -1,46 +1,35 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_baizhan"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "PBW",
-      "RDF",
-      "SNA"
-    ],
-    "key": {
-      "P": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_baizhan"
       },
-      "B": {
-        "item": "test_gun:part_heavy_barrel"
+      {
+        "item": "test_gun:part_exo_core"
       },
-      "W": {
-        "item": "test_gun:part_tungsten_bolt"
+      {
+        "item": "test_gun:part_mech_chip"
       },
-      "R": {
-        "item": "test_gun:part_receiver"
+      {
+        "item": "test_gun:part_superalloy"
       },
-      "D": {
-        "item": "test_gun:part_drum_mag"
+      {
+        "item": "test_gun:part_quantum"
       },
-      "F": {
-        "item": "test_gun:part_military_fcu"
+      {
+        "item": "test_gun:part_dark_crystal"
       },
-      "S": {
-        "item": "test_gun:part_stock"
-      },
-      "N": {
-        "item": "minecraft:netherite_ingot"
-      },
-      "A": {
-        "item": "test_gun:ammo_belt_100"
+      {
+        "item": "test_gun:part_titan_core"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:baizhan",
       "count": 1

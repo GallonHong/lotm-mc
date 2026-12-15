@@ -1,3 +1,5 @@
+import { statusSnapshot } from "./player_status.js";
+import { onlinePlayers } from "../runtime/online.js";
 import { PvPManager } from "./pvp.js";
 import { allowOrdinaryAction, isBackroomsLocked, isExtractionLocked, isMatchLocked, isWeeklyLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
@@ -7,6 +9,7 @@ import { Utils } from "../utils.js";
 import { EconomyManager } from "./economy.js";
 import { ShopManager } from "./shop.js";
 import { LandManager } from "./land.js";
+import { Manors } from "./manor.js";
 import { LotteryManager } from "./lottery.js";
 import { MarketManager } from "./market.js";
 import { Integration } from "./integration.js";
@@ -78,7 +81,6 @@ export class ServerMenuManager {
   const preparing = isMatchLocked(player);
   if (!preparing) EconomyManager.redeemLegacyCoinItems(player);
   const balance = EconomyManager.getBalance(player);
-  const { chunkX, chunkZ } = Utils.getChunkCoords(player.location);
   const currentZone = Integration.resolveCurrentZone(player.dimension.id, player.location);
   let zoneDisplay = "";
   if (currentZone.type === "safe") {
@@ -97,16 +99,8 @@ export class ServerMenuManager {
 
   const form = new ActionFormData()
    .title("§l§2幸存者联盟§r")
-   .body(
-    (preparing ? "§e正在准备入场，完成前暂不能传送、交易或进入其他玩法。\n" : "") +
-    `§e${player.name} §6│ §6${Utils.formatCurrency(balance)}\n` +
-    `${zoneDisplay} §6│ 时令: ${seasonDisplay}\n` +
-    `§6──────────────────────────────\n` +
-    `§e当前区域: ${zoneDisplay}\n` +
-    `§e时令气象: ${seasonDisplay}\n` +
-    `§e区块坐标: §f[${chunkX}, ${chunkZ}] §e维度: §f${player.dimension.id.replace("minecraft:", "")}\n` +
-    `§6──────────────────────────────`
-   );
+   .body("§f" + player.name + "   §6" + Utils.formatCurrency(balance) +
+    "\n" + (preparing ? "§e正在准备入场，部分功能暂停" : zoneDisplay + "  §7/  §f" + seasonDisplay));
 
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
   add("§l§b公共传送点\n§r§f前往主城与公共区域（免费）", "textures/ui/World", () => TeleportManager.openWarpMenu(player, () => this.openMainMenu(player)));
@@ -117,16 +111,52 @@ export class ServerMenuManager {
   add("§l§4战斗玩法\n§r§f城市摸金 · 废土争夺战 · 突变体周本", "textures/ui/warning_alex", () => this.openBattleMenu(player));
   add("§l§6个人银行\n§r§f资产查询与玩家转账", "textures/items/gold_ingot", () => EconomyManager.openBankUI(player, () => this.openMainMenu(player)));
   add("§l§a全球商店\n§r§f物资买卖与一键物品回收", "textures/items/emerald", () => ShopManager.openShopCategoryUI(player, () => this.openMainMenu(player)));
-  add("§l§2地皮领地\n§r§f购买与管理保护区块", "textures/ui/village_hero_effect", () => LandManager.openPlotMainUI(player, () => this.openMainMenu(player)));
+  add("§l§2地皮领地\n§r§f快乐101住宅、营地与离岛庄园、野外地皮", "textures/ui/village_hero_effect", () => LandManager.openPlotMainUI(player, () => this.openMainMenu(player)));
   add("§l§d幸运抽奖\n§r§f按已安装内容动态生成奖池", "textures/ui/gift_square", () => LotteryManager.openLotteryMainUI(player, () => this.openMainMenu(player)));
   add("§l§6玩家寄卖行\n§r§f自由定价交易，成交收取10%费率", "textures/items/gold_ingot", () => MarketManager.openMainUI(player, () => this.openMainMenu(player)));
   add("§l§b社交\n§r§f好友、在线玩家、队伍与公会", "textures/ui/FriendsIcon", () => SocialManager.openSocialMenu(player, () => this.openMainMenu(player)));
-  // The optional tile UI binds these stable collection indexes.
+  // Keep the original 0–12 indexes for older resource packs.
   add("§l§6便携终端\n§r§f末日载具、潜能强化与管理", "textures/ui/settings_glyph_color_2x", () => this.openMoreMenu(player));
+
+  add("§l§6幸存者战令\n§r§f赛季挑战与等级奖励", "textures/items/nether_star", () => BattlePassManager.openMenu(player));
+  add("§l§b玩家状态\n§r§f护甲、暴击与当前增益", "textures/ui/strength_effect", () => this.openPlayerStatus(player));
+  add("§f关闭", "textures/ui/cancel", () => {});
+  const book=(player.getTags?.()||[]).find(t=>/^hope_book_[123]_\d+_\d+$/.test(t));
+  const [chapter,done,total]=book?book.split("_").slice(2).map(Number):[1,0,28];
+  const chapterName=["","空着的座位","未抵达的末班车","第十八个人"][chapter];
+  const caption=chapter===3&&done===total?"主线已完成":"第"+["","一","二","三"][chapter]+"章  "+done+"/"+total;
+  add("§l"+chapterName+"\n§r§f"+caption,"textures/ui/apocalypse/"+(chapter===2?"extraction":"world_event"),()=>{
+   if(player.hasTag("daily_in_dungeon")||player.hasTag("weekly:participant")||player.hasTag("pvp:participant")||player.dimension.id!=="minecraft:overworld")
+    return player.sendMessage("§e回到主世界后再打开幸存者手记。");
+   player.runCommand("scriptevent hope:book open");
+  });
 
   Utils.showForm(player, form, (res) => {
    if (!res.canceled) system.run(() => { if (isCurrent() && allowOrdinaryAction(player)) actions[res.selection]?.(); });
   }, 5, isCurrent);
+ }
+
+ static openPlayerStatus(player, preferredId) {
+  if (!Utils.isValid(player) || !allowOrdinaryAction(player)) return;
+  const current = this.menuGuard(player, () => this.openMainMenu(player));
+  const info = statusSnapshot(player, preferredId);
+  const form = new ActionFormData().title("§l§b玩家状态§r")
+   .body("§f参考  §e"+info.name+"§r  §7· 基础暴击 5%  · 不含临时技能");
+  for (const line of info.rows) form.button(line);
+  form.button(info.next ? "切换参考武器" : "重读快捷栏");
+  form.button("刷新状态");
+  form.button("战斗潜能");
+  form.button("返回首页");
+  Utils.showForm(player, form, res => {
+   if (res.canceled) return;
+   system.run(() => {
+    if (!current() || !allowOrdinaryAction(player)) return;
+    const action = res.selection - info.rows.length;
+    if (action === 3) return this.openMainMenu(player);
+    if (action === 2) return CombatAttributesManager.openMenu(player, () => this.openPlayerStatus(player,info.id));
+    this.openPlayerStatus(player,action === 0 ? info.next : info.id);
+   });
+  }, 5, current);
  }
 
  static openBackroomsMenu(player) {
@@ -134,7 +164,7 @@ export class ServerMenuManager {
   const isCurrent = this.menuGuard(player, () => this.openBackroomsMenu(player));
   const form = new ActionFormData()
    .title("§l§e后室 · 空间信标")
-   .body("§c后室内禁止使用指南针传送、回家或外部服务。\n§f如需撤离，请启动空间信标并在原地坚守 §e10 秒§f（或寻找死亡层级跑酷出口）。")
+   .body("§d理智 §f消耗至零时进入死亡层级。杏仁水恢复25点，组队同行、整套防化服可降低消耗。\n§6噪音 §f奔跑、开柜和射击会引来实体。遵守异常广播可获得游戏券。\n§7这里禁止玩家互伤和外部传送。\n§f如需撤离，请启动空间信标并在原地坚守 §e10 秒§f（或寻找死亡层级跑酷出口）。")
    .button("§b启动空间信标撤离（10秒）", "textures/ui/portal")
    .button("§7关闭", "textures/ui/cancel");
   Utils.showForm(player, form, res => {
@@ -169,24 +199,26 @@ export class ServerMenuManager {
   const brUnlocked = player.hasTag("apoc_backrooms:unlocked") || Boolean(player.getDynamicProperty("apoc_backrooms:unlocked"));
   const brInside = player.hasTag("apoc_backrooms:in_backrooms");
   const brLabel = !brUnlocked
-   ? "§8？？？\n§r§7未知空间频段 · 尚未解锁"
+   ? "§7？？？\n§r§7未知频段 · 尚未解锁"
    : brInside
     ? "§b启动空间信标撤离\n§r§7原地读条 10 秒返回主世界"
-    : "§e后室探险（已解锁 · Level 0）\n§r§7点击切入黄色迷宫";
-  const brIcon = !brUnlocked ? "textures/ui/lock_color" : "textures/ui/portal";
+    : "§e后室探险 · Level 0\n§r§7合作探索 · 异常广播";
+  const brIcon = !brUnlocked ? "textures/ui/lock_color" : "textures/ui/apocalypse/battle_corridor";
   const form = new ActionFormData().title("§l§4战斗玩法")
-   .body("§f城市摸金：搜集物资并撤离。\n§f废土争夺战：系统补给，死亡保留本局装备。\n§e突变体周本：两位顶级 Boss，1–8 人独立候场，全员准备后开战。")
-   .button("§6城市摸金", "textures/ui/World")
-   .button("§c废土争夺战", "textures/ui/warning_alex")
-   .button("§5围剿顶级突变体 · 周本", "textures/ui/icon_multiplayer")
+   .body("§f城市摸金：搜集物资并撤离。\n§f废土争夺战：系统补给，死亡保留本局装备。\n§e突变体周本：两位顶级 Boss，1–8 人独立候场，全员准备后开战。\n§6动荡之城 · 庄园攻防与渡口哨所挑战。")
+   .button("§6城市摸金", "textures/ui/apocalypse/battle_extract")
+   .button("§c废土争夺战", "textures/ui/apocalypse/battle_duel")
+   .button("§5围剿顶级突变体 · 周本", "textures/ui/apocalypse/battle_mutant")
    .button(brLabel, brIcon)
+   .button("§6动荡之城", "textures/ui/apocalypse/battle_outpost")
    .button("§2返回", "textures/ui/undo");
   Utils.showForm(player, form, res => {
    if (res.canceled) return;
    system.run(() => {
     if (!isCurrent()) return;
-    if (res.selection === 4) return this.openMainMenu(player);
+    if (res.selection === 5) return this.openMainMenu(player);
     if (!allowOrdinaryAction(player)) return;
+    if (res.selection === 4) return Manors.open(player, () => this.openBattleMenu(player));
     if (res.selection === 1) return PvPManager.openMenu(player, () => this.openBattleMenu(player));
     if (res.selection === 0) Integration.openExtractionMenu(player);
     if (res.selection === 2) SocialManager.openWeeklyRaid(player);
@@ -209,9 +241,9 @@ export class ServerMenuManager {
   const actions = [];
   const seasonDisplay = this.seasonDisplay;
 
-  const form = new ActionFormData()
-   .title("§l§6便捷终端与更多")
-   .body(`§e当前时令: ${seasonDisplay}\n§f服务器扩展功能、个人载具终端与管理入口`);
+  const admin = Utils.isAdmin(player);
+  const title = admin ? "§l§6便携终端 · 管理" : "§l§6便携终端";
+  const form = new ActionFormData().title(title).body(`§f${seasonDisplay}   §7/   通缉值 §e${WantedManager.points(player)}`);
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
 
   add("§l§6末日载具\n§r§f召唤、召回、改装、加油与维修", "textures/items/blueprints/blueprint_truck", () => {
@@ -224,15 +256,12 @@ export class ServerMenuManager {
    CombatAttributesManager.openMenu(player, () => this.openMoreMenu(player));
   });
   add("§l§e财富排行\n§r§f查看服务器富豪排行榜", "textures/ui/achievements", () => EconomyManager.openLeaderboardUI(player, () => this.openMoreMenu(player)));
-  add(`§l§c通缉与保释\n§r§f当前通缉值: §e${WantedManager.points(player)}`, "textures/ui/warning_alex", () => WantedManager.openPlayerMenu(player, () => this.openMoreMenu(player)));
-  if (Integration.isLotmAvailable()) {
-   add("§l§5诡秘非凡秘典\n§r§f查看途径、序列与能力", "textures/items/potion_seer", () => Integration.send(player, "lotm:open"));
+  add("§l§c通缉与保释", "textures/ui/warning_alex", () => WantedManager.openPlayerMenu(player, () => this.openMoreMenu(player)));
+  if (admin) {
+   add("§c管理员控制台", "textures/ui/op", () => this.openAdminPanel(player, () => this.openMoreMenu(player)));
   }
-  if (Utils.isAdmin(player)) {
-   add("§l§c管理员控制台\n§r§f服务器与联动管理", "textures/ui/op", () => this.openAdminPanel(player, () => this.openMoreMenu(player)));
-  }
-  add("§l§2返回主菜单", "textures/ui/undo", () => this.openMainMenu(player));
-  add("§l§c关闭菜单", "textures/ui/cancel", () => {});
+  add("§f返回首页", "textures/ui/undo", () => this.openMainMenu(player));
+  add("§7关闭", "textures/ui/cancel", () => {});
   Utils.showForm(player, form, (res) => actions[res.selection]?.());
  }
 
@@ -242,7 +271,7 @@ export class ServerMenuManager {
   const actions = [];
   const form = new ActionFormData()
    .title("§l§c服务器管理员控制台")
-   .body(`§e在线玩家: §e${world.getAllPlayers().length}\n§fLOTM 联动: ${Integration.isLotmAvailable() ? "§a已连接" : "§c未连接"}\n§f日常事件联动: ${dailyEventsReady ? "§a已连接" : "§c未连接（突发事件入口仍保留）"}`);
+   .body(`§e在线玩家: §e${onlinePlayers().length}\n§fLOTM 联动: ${Integration.isLotmAvailable() ? "§a已连接" : "§c未连接"}\n§f日常事件联动: ${dailyEventsReady ? "§a已连接" : "§c未连接（突发事件入口仍保留）"}`);
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
   add(`§l§6发布每日突发事件\n§r§f${dailyEventsReady ? "分类发布 · 每日排期" : "需要启用 Daily Events BP"}`, "textures/ui/infobulb", () => {
    if (!Integration.isDailyEventsAvailable()) return Utils.tell(player, "§cDaily Events 未连接。请启用最新 Survival Daily & World Events BP，并退出世界后重新进入。");
@@ -295,7 +324,7 @@ export class ServerMenuManager {
  }
 
  static openPlayerMoneyAdmin(player, onBack = null) {
-  const players = world.getAllPlayers();
+  const players = onlinePlayers();
   const form = new ModalFormData()
    .title("§l§6玩家金币调控")
    .dropdown("§e选择玩家", players.map(p => p.name))
@@ -357,9 +386,9 @@ export class ServerMenuManager {
    if (!allowOrdinaryAction(player)) return;
    const amount = Math.floor(Number(res.formValues?.[0]));
    if (Number.isFinite(amount) && amount > 0) {
-    for (const target of world.getAllPlayers()) EconomyManager.addBalance(target, amount);
+    for (const target of onlinePlayers()) EconomyManager.addBalance(target, amount);
     Utils.broadcast(`§a管理员发放了每人 ${Utils.formatCurrency(amount)} 的福利。`);
-    AuditManager.log("admin_gift", player, "all", `每人 ${amount}，在线 ${world.getAllPlayers().length} 人`);
+    AuditManager.log("admin_gift", player, "all", `每人 ${amount}，在线 ${onlinePlayers().length} 人`);
    }
    onBack?.();
   });

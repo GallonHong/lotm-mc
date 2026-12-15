@@ -1,0 +1,169 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.tg3d.dbss": {
+      "geometry": "geometry.default",
+      "textures": [
+        "texture.default"
+      ],
+      "part_visibility": [
+        {
+          "wood_stock": "!v.dbss_first"
+        },
+        {
+          "stock_pad": "!v.dbss_first"
+        },
+        {
+          "pact_stock": "!v.dbss_first"
+        },
+        {
+          "pact_grip": "!v.dbss_first"
+        },
+        {
+          "debt_eye": "v.dbss_debt || v.dbss_demon > 0"
+        },
+        {
+          "orb_red_left": "v.dbss_self"
+        },
+        {
+          "orb_red_right": "v.dbss_right_red"
+        },
+        {
+          "orb_gold_left": "v.dbss_prey"
+        },
+        {
+          "orb_gold_right": "v.dbss_right_gold"
+        },
+        {
+          "bullet_1": "!(v.dbss_inspecting && v.dbss_empty)"
+        },
+        {
+          "bullet_2": "!(v.dbss_inspecting && v.dbss_empty)"
+        },
+        {
+          "pact_gaze_*": "v.dbss_full_inspect || v.dbss_residue > 0"
+        },
+        {
+          "pact_ember": "v.dbss_level >= 1"
+        },
+        {
+          "pact_veins": "v.dbss_level >= 6"
+        },
+        {
+          "pact_blaze": "v.dbss_level >= 12"
+        }
+      ],
+      "materials": [
+        {
+          "*": "variable.is_enchanted ? material.enchanted : material.default"
+        },
+        {
+          "halo_*": "material.pact_lit"
+        },
+        {
+          "debt_eye": "material.pact_lit"
+        },
+        {
+          "vow_light": "material.pact_lit"
+        },
+        {
+          "pact_ruby*": "material.pact_jewel"
+        },
+        {
+          "pact_gaze_*": "material.pact_jewel"
+        },
+        {
+          "orb_*": "material.pact_jewel"
+        },
+        {
+          "pact_ember": "material.pact_lit"
+        },
+        {
+          "pact_veins": "material.pact_lit"
+        },
+        {
+          "pact_blaze": "material.pact_lit"
+        }
+      ]
+    },
+    "controller.render.tg3d.dbss_shadow": {
+      "geometry": "geometry.default",
+      "textures": [
+        "texture.default"
+      ],
+      "part_visibility": [
+        {
+          "wood_stock": "!v.dbss_first"
+        },
+        {
+          "stock_pad": "!v.dbss_first"
+        },
+        {
+          "pact_stock": "!v.dbss_first"
+        },
+        {
+          "pact_grip": "!v.dbss_first"
+        },
+        {
+          "debt_eye": "v.dbss_debt || v.dbss_demon > 0"
+        },
+        {
+          "orb_red_left": "v.dbss_self"
+        },
+        {
+          "orb_red_right": "v.dbss_right_red"
+        },
+        {
+          "orb_gold_left": "v.dbss_prey"
+        },
+        {
+          "orb_gold_right": "v.dbss_right_gold"
+        },
+        {
+          "bullet_1": "!(v.dbss_inspecting && v.dbss_empty)"
+        },
+        {
+          "bullet_2": "!(v.dbss_inspecting && v.dbss_empty)"
+        },
+        {
+          "pact_gaze_*": "v.dbss_full_inspect || v.dbss_residue > 0"
+        },
+        {
+          "pact_ember": "v.dbss_level >= 1"
+        },
+        {
+          "pact_veins": "v.dbss_level >= 6"
+        },
+        {
+          "pact_blaze": "v.dbss_level >= 12"
+        }
+      ],
+      "materials": [
+        {
+          "*": "material.pact_ghost"
+        },
+        {
+          "pact_ruby*": "material.pact_jewel"
+        },
+        {
+          "pact_gaze_*": "material.pact_jewel"
+        },
+        {
+          "orb_*": "material.pact_jewel"
+        },
+        {
+          "vow_*": "material.pact_lit"
+        },
+        {
+          "halo_*": "material.pact_lit"
+        }
+      ],
+      "color": {
+        "r": 1,
+        "g": "1 - (v.dbss_self ? .56 : .17) * v.dbss_fade",
+        "b": "1 - .54 * v.dbss_fade",
+        "a": "1 - 0.59 * v.dbss_fade"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.tg3d.bp24_body": {
+      "geometry": "Geometry.bp24_body",
+      "textures": [
+        "Texture.bp24_body"
+      ],
+      "part_visibility": [
+        {
+          "bp24_wood_stock": "!v.bp24_dbss_first || v.bp24_cinema || (v.bp24_cast && v.tg3d_progress > .15 && v.tg3d_progress < .916)"
+        },
+        {
+          "bp24_stock_pad": "!v.bp24_dbss_first || v.bp24_cinema || (v.bp24_cast && v.tg3d_progress > .15 && v.tg3d_progress < .916)"
+        },
+        {
+          "bp24_pact_stock": "!v.bp24_dbss_first || v.bp24_cinema || (v.bp24_cast && v.tg3d_progress > .15 && v.tg3d_progress < .916)"
+        },
+        {
+          "bp24_debt_eye": "v.bp24_dbss_debt || v.bp24_dbss_demon > 0"
+        },
+        {
+          "bp24_orb_red_left": "v.bp24_dbss_self"
+        },
+        {
+          "bp24_orb_red_right": "v.bp24_dbss_right_red"
+        },
+        {
+          "bp24_orb_gold_left": "v.bp24_dbss_prey"
+        },
+        {
+          "bp24_orb_gold_right": "v.bp24_dbss_right_gold"
+        },
+        {
+          "bp24_bullet_1": "!(v.bp24_dbss_inspecting && v.bp24_dbss_empty)"
+        },
+        {
+          "bp24_bullet_2": "!(v.bp24_dbss_inspecting && v.bp24_dbss_empty)"
+        },
+        {
+          "bp24_pact_gaze_*": "v.bp24_dbss_full_inspect || v.bp24_dbss_residue > 0"
+        },
+        {
+          "bp24_pact_ember": "v.bp24_dbss_level >= 1"
+        },
+        {
+          "bp24_pact_veins": "v.bp24_dbss_level >= 6"
+        },
+        {
+          "bp24_pact_blaze": "v.bp24_dbss_level >= 12"
+        },
+        {
+          "bp24_fx_*": "v.bp24_cinema && !v.bp24_finale"
+        },
+        {
+          "bp24_brand_*": "v.bp24_cast"
+        }
+      ],
+      "materials": [
+        {
+          "*": "material.octo"
+        },
+        {
+          "bp24_halo_*": "material.cyber_lit"
+        },
+        {
+          "bp24_debt_eye": "material.cyber_lit"
+        },
+        {
+          "bp24_vow_light": "material.cyber_lit"
+        },
+        {
+          "bp24_pact_ruby*": "material.bp24_jewel"
+        },
+        {
+          "bp24_pact_gaze_*": "material.bp24_jewel"
+        },
+        {
+          "bp24_orb_*": "material.bp24_jewel"
+        },
+        {
+          "bp24_pact_ember": "material.cyber_lit"
+        },
+        {
+          "bp24_pact_veins": "material.cyber_lit"
+        },
+        {
+          "bp24_pact_blaze": "material.cyber_lit"
+        },
+        {
+          "bp24_fx_*": "material.cyber_lit"
+        },
+        {
+          "bp24_brand_*": "material.cyber_lit"
+        }
+      ],
+      "color": {
+        "r": 1,
+        "g": "(1 - .24 * v.bp24_dbss_demon - (.18 + .34 * v.bp24_dbss_self) * v.bp24_dbss_fade) * (1 - .81 * v.bp24_crimson)",
+        "b": "(1 - .22 * v.bp24_dbss_demon - .43 * v.bp24_dbss_fade) * (1 - .81 * v.bp24_crimson)",
+        "a": 1
+      }
+    },
+    "controller.render.tg3d.bp24_arms": {
+      "geometry": "Geometry.bp24_arms",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "bp24_pact_hand_left": "!v.bp24_display && v.tg3d_free_offhand"
+        },
+        {
+          "bp24_pact_sleeve_left": "!v.bp24_display && v.tg3d_free_offhand"
+        },
+        {
+          "bp24_pact_hand_right": "!v.bp24_display"
+        },
+        {
+          "bp24_pact_sleeve_right": "!v.bp24_display"
+        }
+      ],
+      "color": {
+        "r": 1,
+        "g": "(1 - .24 * v.bp24_dbss_demon - (.18 + .34 * v.bp24_dbss_self) * v.bp24_dbss_fade) * (1 - .81 * v.bp24_crimson)",
+        "b": "(1 - .22 * v.bp24_dbss_demon - .43 * v.bp24_dbss_fade) * (1 - .81 * v.bp24_crimson)",
+        "a": 1
+      }
+    }
+  }
+}

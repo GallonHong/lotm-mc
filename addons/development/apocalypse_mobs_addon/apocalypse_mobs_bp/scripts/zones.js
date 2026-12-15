@@ -1,4 +1,6 @@
+import { classify } from "./regionLevels.js";
 import { world } from "@minecraft/server";
+import { tickPlayers } from "./actorIndex.js";
 import { CONFIG } from "./config.js";
 
 function parseArray(raw) {
@@ -16,101 +18,107 @@ function dimensionMatches(a, b) {
 
 function contains(region, dimensionId, location) {
  return dimensionMatches(region.dimension, dimensionId) &&
-  location.x >= region.min.x && location.x <= region.max.x &&
+  location.x >= region.min.x && (region.id?.startsWith("apoc_zone_plan_") ? Math.floor(location.x) : location.x) <= region.max.x &&
   location.y >= region.min.y && location.y <= region.max.y &&
-  location.z >= region.min.z && location.z <= region.max.z;
+  location.z >= region.min.z && (region.id?.startsWith("apoc_zone_plan_") ? Math.floor(location.z) : location.z) <= region.max.z;
 }
 
 export const PRESET_ZONES = Object.freeze([
- {
-  id: "apoc_zone_safe_1",
-  name: "安全区 1",
-  type: "safe",
-  dimension: "minecraft:overworld",
-  min: { x: 1949, y: -64, z: 1463 },
-  max: { x: 3035, y: 320, z: 2469 },
-  priority: 500
- },
- {
-  id: "apoc_zone_safe_2",
-  name: "安全区 2",
-  type: "safe",
-  dimension: "minecraft:overworld",
-  min: { x: 2352, y: -64, z: 1165 },
-  max: { x: 2585, y: 320, z: 1303 },
-  priority: 500
- },
- {
-  id: "apoc_zone_safe_3",
-  name: "安全区 3",
-  type: "safe",
-  dimension: "minecraft:overworld",
-  min: { x: 1942, y: -64, z: 1273 },
-  max: { x: 2087, y: 320, z: 1465 },
-  priority: 500
- },
- {
-  id: "apoc_zone_law_1",
-  name: "法制区 1",
-  type: "law",
-  dimension: "minecraft:overworld",
-  min: { x: 3450, y: -64, z: 2033 },
-  max: { x: 3869, y: 320, z: 2478 },
-  priority: 300
- },
- {
-  id: "apoc_zone_law_2",
-  name: "法制区 2",
-  type: "law",
-  dimension: "minecraft:overworld",
-  min: { x: 1687, y: -64, z: 2509 },
-  max: { x: 2250, y: 320, z: 3127 },
-  priority: 300
- },
+ // Derived from 地图规划/主世界地域分布草案.json.
+ { id: "apoc_zone_plan_1", name: "快乐101", type: "safe", dimension: "minecraft:overworld", min: { x: 2253, y: -64, z: 1753 }, max: { x: 2730, y: 320, z: 2118 }, priority: 500 },
+ { id: "apoc_zone_plan_2", name: "营地", type: "safe", dimension: "minecraft:overworld", min: { x: 1934, y: -64, z: 1244 }, max: { x: 2107, y: 320, z: 1465 }, priority: 500 },
+ { id: "apoc_zone_plan_3", name: "离岛", type: "law", dimension: "minecraft:overworld", min: { x: 1537, y: -64, z: 248 }, max: { x: 2535, y: 320, z: 1010 }, priority: 300 },
+ { id: "apoc_zone_plan_4", name: "私人营地", type: "law", dimension: "minecraft:overworld", min: { x: 1515, y: -64, z: 906 }, max: { x: 2741, y: 320, z: 2132 }, priority: 300 },
+ { id: "apoc_zone_plan_5", name: "私人营地", type: "law", dimension: "minecraft:overworld", min: { x: 2749, y: -64, z: 1048 }, max: { x: 3055, y: 320, z: 1820 }, priority: 300 },
+ { id: "apoc_zone_plan_6", name: "茅斯沼泽", type: "law", dimension: "minecraft:overworld", min: { x: 1664, y: -64, z: 2127 }, max: { x: 2756, y: 320, z: 3319 }, priority: 300 },
+ { id: "apoc_zone_plan_7", name: "秋日森林", type: "law", dimension: "minecraft:overworld", min: { x: 2751, y: -64, z: 1857 }, max: { x: 3871, y: 320, z: 3313 }, priority: 300 },
+ { id: "apoc_zone_plan_8", name: "密斯卡大学", type: "outlaw", dimension: "minecraft:overworld", min: { x: 2267, y: -64, z: 3333 }, max: { x: 2739, y: 320, z: 3881 }, priority: 200 },
+ { id: "apoc_zone_plan_9", name: "远星城", type: "outlaw", dimension: "minecraft:overworld", min: { x: 2757, y: -64, z: 3316 }, max: { x: 4251, y: 320, z: 4698 }, priority: 200 },
+ { id: "apoc_zone_plan_10", name: "沙石堡", type: "outlaw", dimension: "minecraft:overworld", min: { x: 4, y: -64, z: 502 }, max: { x: 1524, y: 320, z: 2150 }, priority: 200 },
+ { id: "apoc_zone_plan_11", name: "茅斯沼泽深腹", type: "outlaw", dimension: "minecraft:overworld", min: { x: 20, y: -64, z: 2146 }, max: { x: 1672, y: 320, z: 3354 }, priority: 200 },
+ { id: "apoc_zone_plan_12", name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", min: { x: 3072, y: -64, z: 1034 }, max: { x: 4460, y: 320, z: 1862 }, priority: 200 },
+ { id: "apoc_zone_plan_13", name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", min: { x: 3880, y: -64, z: 1858 }, max: { x: 4324, y: 320, z: 2894 }, priority: 200 },
+ { id: "apoc_zone_plan_14", name: "白树高地", type: "outlaw", dimension: "minecraft:overworld", min: { x: 2552, y: -64, z: -2 }, max: { x: 4476, y: 320, z: 1022 }, priority: 200 },
+ { id: "apoc_zone_plan_15", name: "快乐101", type: "safe", dimension: "minecraft:overworld", min: { x: 2253, y: -64, z: 2119 }, max: { x: 2730, y: 320, z: 2122 }, priority: 150 },
+ { id: "apoc_zone_plan_16", name: "离岛", type: "law", dimension: "minecraft:overworld", min: { x: 2536, y: -64, z: 248 }, max: { x: 2543, y: 320, z: 1010 }, priority: 150 },
+ { id: "apoc_zone_plan_17", name: "私人营地", type: "law", dimension: "minecraft:overworld", min: { x: 2742, y: -64, z: 1048 }, max: { x: 2745, y: 320, z: 1820 }, priority: 150 },
+ { id: "apoc_zone_plan_18", name: "私人营地", type: "law", dimension: "minecraft:overworld", min: { x: 2746, y: -64, z: 1048 }, max: { x: 2748, y: 320, z: 1820 }, priority: 150 },
+ { id: "apoc_zone_plan_19", name: "私人营地", type: "law", dimension: "minecraft:overworld", min: { x: 2742, y: -64, z: 1857 }, max: { x: 2746, y: 320, z: 2132 }, priority: 150 },
+ { id: "apoc_zone_plan_20", name: "秋日森林", type: "law", dimension: "minecraft:overworld", min: { x: 2747, y: -64, z: 1857 }, max: { x: 2750, y: 320, z: 2132 }, priority: 150 },
+ { id: "apoc_zone_plan_21", name: "私人营地", type: "law", dimension: "minecraft:overworld", min: { x: 3056, y: -64, z: 1048 }, max: { x: 3063, y: 320, z: 1820 }, priority: 150 },
+ { id: "apoc_zone_plan_22", name: "秋日森林", type: "law", dimension: "minecraft:overworld", min: { x: 3872, y: -64, z: 1858 }, max: { x: 3875, y: 320, z: 2894 }, priority: 150 },
+ { id: "apoc_zone_plan_23", name: "离岛", type: "law", dimension: "minecraft:overworld", min: { x: 1531, y: -64, z: 502 }, max: { x: 1536, y: 320, z: 1010 }, priority: 150 },
+ { id: "apoc_zone_plan_24", name: "茅斯沼泽", type: "law", dimension: "minecraft:overworld", min: { x: 2253, y: -64, z: 2123 }, max: { x: 2730, y: 320, z: 2126 }, priority: 150 },
+ { id: "apoc_zone_plan_25", name: "私人营地", type: "law", dimension: "minecraft:overworld", min: { x: 1515, y: -64, z: 2133 }, max: { x: 1672, y: 320, z: 2139 }, priority: 150 },
+ { id: "apoc_zone_plan_26", name: "茅斯沼泽", type: "law", dimension: "minecraft:overworld", min: { x: 2267, y: -64, z: 3320 }, max: { x: 2739, y: 320, z: 3326 }, priority: 150 },
+ { id: "apoc_zone_plan_27", name: "秋日森林", type: "law", dimension: "minecraft:overworld", min: { x: 2757, y: -64, z: 3314 }, max: { x: 3871, y: 320, z: 3314 }, priority: 150 },
+ { id: "apoc_zone_plan_28", name: "白树高地", type: "outlaw", dimension: "minecraft:overworld", min: { x: 2544, y: -64, z: 248 }, max: { x: 2551, y: 320, z: 1010 }, priority: 50 },
+ { id: "apoc_zone_plan_29", name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", min: { x: 3064, y: -64, z: 1048 }, max: { x: 3071, y: 320, z: 1820 }, priority: 50 },
+ { id: "apoc_zone_plan_30", name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", min: { x: 3876, y: -64, z: 1858 }, max: { x: 3879, y: 320, z: 2894 }, priority: 50 },
+ { id: "apoc_zone_plan_31", name: "沙石堡", type: "outlaw", dimension: "minecraft:overworld", min: { x: 1525, y: -64, z: 502 }, max: { x: 1530, y: 320, z: 1010 }, priority: 50 },
+ { id: "apoc_zone_plan_32", name: "茅斯沼泽深腹", type: "outlaw", dimension: "minecraft:overworld", min: { x: 1515, y: -64, z: 2140 }, max: { x: 1672, y: 320, z: 2145 }, priority: 50 },
+ { id: "apoc_zone_plan_33", name: "密斯卡大学", type: "outlaw", dimension: "minecraft:overworld", min: { x: 2267, y: -64, z: 3327 }, max: { x: 2739, y: 320, z: 3332 }, priority: 50 },
+ { id: "apoc_zone_plan_34", name: "远星城", type: "outlaw", dimension: "minecraft:overworld", min: { x: 2757, y: -64, z: 3315 }, max: { x: 3871, y: 320, z: 3315 }, priority: 50 },
+ { id: "apoc_zone_plan_35", name: "白树高地", type: "outlaw", dimension: "minecraft:overworld", min: { x: 3072, y: -64, z: 1023 }, max: { x: 4460, y: 320, z: 1028 }, priority: 50 },
+ { id: "apoc_zone_plan_36", name: "多贝雪山", type: "outlaw", dimension: "minecraft:overworld", min: { x: 3072, y: -64, z: 1029 }, max: { x: 4460, y: 320, z: 1033 }, priority: 50 },
  {
   id: "apoc_zone_dungeon_slots",
   name: "副本隔离区",
   type: "safe",
   dimension: "minecraft:overworld",
-  min: { x: 99950, y: -64, z: 99950 },
-  max: { x: 101100, y: 320, z: 100350 },
+  min: { x: 5904, y: 240, z: 976 },
+  max: { x: 6831, y: 320, z: 3439 },
   priority: 500
  }
 ]);
 
 const PLOT_SAFE_TAG_PREFIX = "sapi_plot_safe:";
+let plotRoster;
+let plots=[];
 
 function containsPlotSafeTag(dimensionId, location) {
- const now = Date.now();
- for (const player of world.getAllPlayers()) {
-  try {
-   for (const tag of player.getTags()) {
-    if (!tag.startsWith(PLOT_SAFE_TAG_PREFIX)) continue;
-    const b = JSON.parse(tag.slice(PLOT_SAFE_TAG_PREFIX.length));
-    if (!b || (b.expires && now > b.expires)) continue;
-    if (dimensionMatches(b.dimension, dimensionId) &&
-        location.x >= b.minX && location.x <= b.maxX &&
-        location.z >= b.minZ && location.z <= b.maxZ) {
-     return true;
+ const roster=tickPlayers();
+ if(plotRoster!==roster){
+  plotRoster=roster;plots=[];
+  for(const player of roster){
+   try{
+    for(const tag of player.getTags()){
+     if(!tag.startsWith(PLOT_SAFE_TAG_PREFIX))continue;
+     try{const bounds=JSON.parse(tag.slice(PLOT_SAFE_TAG_PREFIX.length));if(bounds)plots.push(bounds);}catch{}
     }
-   }
-  } catch {}
+   }catch{}
+  }
  }
+ const now=Date.now();
+ for(const b of plots)if((!b.expires||now<=b.expires)&&dimensionMatches(b.dimension,dimensionId)&&
+   location.x>=b.minX&&location.x<=b.maxX&&location.z>=b.minZ&&location.z<=b.maxZ)return true;
  return false;
+}
+
+// Dynamic region edits must take effect even within a spawn batch. Key the
+// sorted view by the original serialized value; keep menu insertion order.
+const regionCache=new Map();
+function regions(key,presets=[]){
+ const raw=world.getDynamicProperty(key);
+ const cached=regionCache.get(key);
+ if(cached&&cached.raw===raw)return cached;
+ const list=presets.concat(parseArray(raw).filter(r=>r?.id&&r?.min&&r?.max));
+ const result={raw,list,priority:list.slice().sort((a,b)=>(b.priority||0)-(a.priority||0))};
+ regionCache.set(key,result);
+ return result;
 }
 
 export class ZoneRegistry {
  static selections = new Map();
 
  static getLocalZones() {
-  const dynamicZones = parseArray(world.getDynamicProperty(CONFIG.zonesKey)).filter(zone => zone?.id && zone?.min && zone?.max);
-  return [...PRESET_ZONES, ...dynamicZones];
+  return regions(CONFIG.zonesKey,PRESET_ZONES).list.slice();
  }
 
  static saveLocalZones(zones) {
   try {
    // 过滤掉静态内置区域，仅持久化动态创建的区域
-   const dynamicOnly = zones.filter(z => !z.id.startsWith("apoc_zone_safe_") && !z.id.startsWith("apoc_zone_law_"));
+   const dynamicOnly = zones.filter(z => !PRESET_ZONES.some(preset => preset.id === z.id) && !/^apoc_zone_(safe|law)_\d+$/.test(z.id));
    world.setDynamicProperty(CONFIG.zonesKey, JSON.stringify(dynamicOnly.slice(0, 100)));
    return true;
   } catch (error) {
@@ -120,7 +128,7 @@ export class ZoneRegistry {
  }
 
  static getSapiRegions() {
-  return parseArray(world.getDynamicProperty(CONFIG.sapiRegionsKey)).filter(region => region?.id && region?.min && region?.max);
+  return regions(CONFIG.sapiRegionsKey).list.slice();
  }
 
  static getSpawnCenter() {
@@ -136,21 +144,22 @@ export class ZoneRegistry {
  }
 
  static resolve(dimensionId, location) {
+  const zone = this.rawZone(dimensionId,location);
+  return dimensionId==="minecraft:overworld" || dimensionId==="overworld" ? classify(zone,location) : zone;
+ }
+
+ static rawZone(dimensionId, location) {
   if (containsPlotSafeTag(dimensionId, location)) {
    return { type: "safe", name: "领地安全区", source: "plot", data: null };
   }
 
-  const local = this.getLocalZones()
-   .filter(zone => contains(zone, dimensionId, location))
-   .sort((a, b) => (b.priority || 0) - (a.priority || 0))[0];
-  if (local) return { type: local.type || "outlaw", name: local.name, source: "apoc", data: local };
-
-  const sapi = this.getSapiRegions()
-   .filter(region => contains(region, dimensionId, location))
-   .sort((a, b) => (b.priority || 0) - (a.priority || 0))[0];
+  const sapi=regions(CONFIG.sapiRegionsKey).priority.find(region=>contains(region,dimensionId,location));
   if (sapi && sapi.flags?.allowHostileSpawn !== true) {
    return { type: "safe", name: sapi.name || "SAPI 保护区", source: "sapi", data: sapi };
   }
+
+  const local=regions(CONFIG.zonesKey,PRESET_ZONES).priority.find(zone=>contains(zone,dimensionId,location));
+  if (local) return { type: local.type || "outlaw", name: local.name, source: "apoc", data: local };
 
   const spawn = this.getSpawnCenter();
   if (dimensionMatches(spawn.dimension, dimensionId)) {
@@ -160,7 +169,7 @@ export class ZoneRegistry {
     return { type: "safe", name: "主城出生点", source: spawn.source, data: spawn };
    }
   }
-  // 其余未指定区域全部默认为【非法制区 (outlaw)】
+  if (dimensionMatches(dimensionId, CONFIG.overworld)) return { type: "severe", name: "重度感染区", source: "default", data: null };
   return { type: "outlaw", name: "非法制荒原", source: "default", data: null };
  }
 
@@ -189,7 +198,7 @@ export class ZoneRegistry {
   const zone = {
    id: `apoc_zone_${Date.now().toString(36)}`,
    name: String(name || "新区域").replace(/[\n\r§]/g, "").slice(0, 24),
-   type: ["safe", "law", "outlaw"].includes(type) ? type : "law",
+   type: ["safe", "law", "outlaw", "severe"].includes(type) ? type : "law",
    dimension: selection.a.dimension,
    min, max,
    priority: Math.max(0, Math.min(1000, Number(priority) || 200)),

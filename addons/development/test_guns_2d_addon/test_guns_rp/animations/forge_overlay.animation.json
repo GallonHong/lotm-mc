@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.forge": {
+      "loop": true,
+      "bones": {
+        "plate_left": {
+          "rotation": [
+            0,
+            "15*v.forge_open",
+            "18*v.forge_open"
+          ],
+          "position": [
+            "-0.37*v.forge_open",
+            0,
+            0
+          ],
+          "scale": "v.forge_open"
+        },
+        "plate_right": {
+          "rotation": [
+            0,
+            "-15*v.forge_open",
+            "-18*v.forge_open"
+          ],
+          "position": [
+            "0.37*v.forge_open",
+            0,
+            0
+          ],
+          "scale": "v.forge_open"
+        }
+      }
+    }
+  }
+}

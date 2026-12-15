@@ -136,10 +136,13 @@ export class RailCannon {
    return equipment.setEquipment(EquipmentSlot.Mainhand,next >= durability.maxDurability ? undefined : item) !== false;
   } catch { return false; }
  }
+ static remainingSkillSeconds(p){
+  try{return cooldownRemaining(p.getDynamicProperty(CD_KEY));}catch{return 0;}
+ }
  static skill(p,g){
   const authority=combatAuthority();if(authority==='blocked'||!pvpCanAttack(p)||ReloadManager.isReloading(p))return;
   let until;try{until=p.getDynamicProperty(CD_KEY);}catch{return;}
-  const remain=cooldownRemaining(until);if(remain){if((this.ended.get(p.id)??-99)<system.currentTick-2)tell(p,`裂空音波冷却 ${remain} 秒。`);this.ended.set(p.id,system.currentTick);return;}
+  const remain=cooldownRemaining(until);if(remain){if((this.ended.get(p.id)??-99)<system.currentTick-2)showAmmoHUD(p,g,getCurrentAmmo(p,g));this.ended.set(p.id,system.currentTick);return;}
   const m=getMuzzle(p,g);
   if(m.reason==='unavailable'||m.blocked)return;
   try{p.setDynamicProperty(CD_KEY,Date.now()+RAIL.skillCooldownMs);}catch{return;}

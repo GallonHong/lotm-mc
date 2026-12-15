@@ -5,8 +5,8 @@
  * Do not change terrain/pets below the elevated arenas.
  */
 export const WEEKLY_AREAS = Object.freeze([
- { id: "sirok", minX: 120000, maxX: 120160, minZ: 120000, maxZ: 120160, minY: 240, maxY: 320 },
- { id: "mogathul", minX: 120256, maxX: 120384, minZ: 120000, maxZ: 120128, minY: 240, maxY: 320 }
+ { id: "sirok", minX: 5920, maxX: 6080, minZ: 3552, maxZ: 3712, minY: 240, maxY: 320 },
+ { id: "mogathul", minX: 6176, maxX: 6304, minZ: 3552, maxZ: 3680, minY: 240, maxY: 320 }
 ]);
 export function isWeeklyArea(dimensionId, location) {
  if (String(dimensionId || "").replace("minecraft:", "") !== "overworld" || !location) return false;

@@ -1,0 +1,95 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.tg3d.dbss_camera": {
+      "initial_state": "held",
+      "states": {
+        "held": {
+          "animations": [
+            {
+              "bp24_tg3d_muzzle_direct": "v.bp24_on ? (v.bp24_fire_pulse && math.mod(v.bp24_shot, 2) == 0) : 0"
+            },
+            {
+              "bp24_tg3d_muzzle_second": "v.bp24_on ? (v.bp24_fire_pulse && math.mod(v.bp24_shot, 2) == 1) : 0"
+            },
+            {
+              "bp24_hold_first": "v.bp24_on ? (v.bp24_on) : 0"
+            },
+            {
+              "bp24_tg3d_pose_direct": "v.bp24_on ? (1) : 0"
+            },
+            {
+              "bp24_view_pose": "v.bp24_on ? (v.bp24_on) : 0"
+            },
+            {
+              "bp24_view_recoil": "v.bp24_on ? (v.bp24_on && !v.bp24_reloading) : 0"
+            },
+            {
+              "bp24_stride_held": "v.bp24_on ? (v.bp24_on && !v.bp24_valid && !v.bp24_sneaking && !v.bp24_using ? v.bp24_pose_run : 0) : 0"
+            },
+            {
+              "bp24_dbss_draw": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_drawing) : 0"
+            },
+            {
+              "bp24_dbss_receive": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_prey) : 0"
+            },
+            {
+              "bp24_dbss_pledge": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_self) : 0"
+            },
+            {
+              "bp24_dbss_offer": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_prey) : 0"
+            },
+            {
+              "bp24_dbss_offer_self": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_self) : 0"
+            },
+            {
+              "bp24_dbss_gold_left": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_prey) : 0"
+            },
+            {
+              "bp24_dbss_gold_right": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_right_gold) : 0"
+            },
+            {
+              "bp24_dbss_red_left": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_self) : 0"
+            },
+            {
+              "bp24_dbss_red_right": "v.bp24_on ? (v.bp24_on && v.bp24_dbss_right_red) : 0"
+            },
+            {
+              "bp24_dbss_inspect": "!v.bp24_cinema ? (v.bp24_on ? (v.bp24_on && v.bp24_dbss_inspecting) : 0) : 0"
+            },
+            {
+              "bp24_dbss_salute": "!v.bp24_cinema ? (v.bp24_on ? (v.bp24_dbss_inspecting && !v.bp24_dbss_debt) : 0) : 0"
+            },
+            {
+              "bp24_dbss_ascend": "!v.bp24_cinema ? (v.bp24_on ? (v.bp24_dbss_full_inspect) : 0) : 0"
+            },
+            {
+              "bp24_dbss_collector": "v.bp24_on ? (v.bp24_dbss_debt) : 0"
+            },
+            {
+              "bp24_dbss_shoot": "v.bp24_on ? (v.bp24_on && v.bp24_valid && v.bp24_owner_kind == 1 ? (1 - 0.65 * v.bp24_aim) : 0) : 0"
+            },
+            {
+              "bp24_dbss_pendant": "!v.bp24_cinema ? (v.bp24_on ? (1) : 0) : 0"
+            },
+            {
+              "bp24_dbss_reliquary": "!v.bp24_cinema ? (v.bp24_on ? (1) : 0) : 0"
+            },
+            {
+              "bp24_dbss_gaze": "v.bp24_on ? (1) : 0"
+            },
+            {
+              "bp24_cinema": "v.bp24_cinema && !v.bp24_finale"
+            },
+            {
+              "bp24_judgement": "v.bp24_finale"
+            },
+            {
+              "bp24_plant_fp": "v.bp24_on && v.bp24_cast"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sapi:depot_01",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.sapi.depot_01",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sapi_depot",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_dampening": 15,
+      "minecraft:loot": "loot_tables/empty.json"
+    }
+  }
+}

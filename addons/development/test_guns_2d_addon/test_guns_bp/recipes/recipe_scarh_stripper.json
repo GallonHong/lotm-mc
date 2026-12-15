@@ -1,40 +1,29 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_scarh_stripper"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "PBI",
-      "RMT",
-      "SS "
-    ],
-    "key": {
-      "P": {
+    "ingredients": [
+      {
         "item": "test_gun:blueprint_scarh_stripper"
       },
-      "B": {
+      {
         "item": "test_gun:part_heavy_barrel"
       },
-      "I": {
-        "item": "minecraft:iron_block"
+      {
+        "item": "test_gun:part_military_fcu"
       },
-      "R": {
-        "item": "test_gun:part_receiver"
+      {
+        "item": "test_gun:part_circuit"
       },
-      "M": {
-        "item": "test_gun:part_receiver"
-      },
-      "T": {
-        "item": "test_gun:part_tungsten_bolt"
-      },
-      "S": {
-        "item": "test_gun:part_stock"
+      {
+        "item": "test_gun:part_mech_chip"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:scarh_stripper",
       "count": 1

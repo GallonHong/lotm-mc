@@ -1,0 +1,34 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sapi:front_grate",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.sapi.front_grate",
+      "minecraft:material_instances": {
+        "rim": {
+          "texture": "front_rim",
+          "render_method": "opaque"
+        },
+        "steel": {
+          "texture": "front_steel",
+          "render_method": "opaque"
+        },
+        "*": {
+          "texture": "front_steel",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/empty.json"
+    }
+  }
+}

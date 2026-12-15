@@ -17,6 +17,7 @@
 				"controlled": "geometry.makercamp_dr.empty"
 			},
 			"animations": {
+				"companion_motion": "animation.apoc_life.companion_motion",
 				"is_controlled_by_player": "animation.makercamp_dr.drone.is_controlled_by_player",
 				"ac.fly": "controller.animation.makercamp_dr.drone.fly",
 				"ac.inventory": "controller.animation.makercamp_dr.inventory_drone.inventory",
@@ -28,11 +29,14 @@
 				"close": "animation.makercamp_dr.inventory_drone.close"
 			},
 			"scripts": {
+				"initialize": ["v.apoc_phase = math.random(0,360); v.apoc_bank = 0; v.apoc_last_flight = -1;"],
 				"pre_animation": [
 					"v.inventory_open = q.property('makercamp_dr:inventory_open');",
 					"v.is_controlled_by_player = q.property('makercamp_dr:controlled_by_player');"
 				],
-				"animate": ["ac.inventory", "ac.fly", "is_controlled_by_player"]
+				"animate": [
+					{"companion_motion": "!v.is_controlled_by_player && q.distance_from_camera < 28"},
+					"ac.inventory", "ac.fly", "is_controlled_by_player"]
 			},
 			"sound_effects": {
 				"open": "makercamp_dr.drone.chest_open",

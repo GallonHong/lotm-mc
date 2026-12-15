@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:imperial_supply",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/convoy_locked",
+        "open": "textures/entity/convoy_open"
+      },
+      "geometry": {
+        "default": "geometry.daily.imperial_supply"
+      },
+      "render_controllers": [
+        "controller.render.daily.imperial_supply"
+      ]
+    }
+  }
+}

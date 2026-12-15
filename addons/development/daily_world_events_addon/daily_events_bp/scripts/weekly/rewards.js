@@ -1,3 +1,4 @@
+import { notice } from "../rewards/toast.js";
 import { world, ItemStack } from "@minecraft/server";
 import { isPvpExcluded } from "../pvpIsolation.js";
 import { WEEKLY_BOSSES, WEEKLY_CONFIG, WEEKLY_TIERS, WEEK_MS, weekKey } from "./config.js";
@@ -52,6 +53,10 @@ export function previewReward(bossId, tier, previous = null, rolls = [1, 1]) {
  if (!Array.isArray(rolls) || rolls.length !== 2 || rolls.some(value => !Number.isFinite(value) || value < 0 || value > 1)) throw new Error("Invalid weekly blueprint rolls");
  const targetItems = {};
  for (const material of boss.materials) targetItems[material.id] = material.amount * rule.multiplier;
+ // Entitlements are cumulative per boss-week, so a later difficulty upgrade cannot double-pay.
+ if(rule.rank>=1)targetItems["test_gun:part_nano"]=1;
+ if(rule.rank>=2)targetItems["test_gun:part_dark_crystal"]=1;
+ if(rule.rank>=3)targetItems["test_gun:part_titan_core"]=1;
  const blueprints = [...(previous?.blueprints || [])];
  boss.blueprints.forEach((blueprint, index) => {
   if (rolls[index] < rule.blueprintChances[index] && !blueprints.includes(blueprint.id)) blueprints.push(blueprint.id);
@@ -217,6 +222,7 @@ export function createWeeklyRewards({ world: gameWorld, ItemStack: Stack, isPvpE
       const amount = record.gold - record.deliveredGold;
       if (objective && Number.isSafeInteger(current) && current + amount <= 2147483647) {
        transact(identity, ledger, record, { kind: "gold", amount, balanceBefore: current }, () => objective.setScore(target, current + amount), () => { record.deliveredGold += amount; });
+       notice(player,amount);
        delivered++;
       }
      }
@@ -239,7 +245,7 @@ export function createWeeklyRewards({ world: gameWorld, ItemStack: Stack, isPvpE
         inserted = amount - leftoverAmount;
         record.deliveredItems[id] = Number(record.deliveredItems[id] || 0) + inserted;
        });
-       if (inserted) delivered++;
+       if (inserted) { delivered++; notice(player,inserted,{id}); }
        remaining -= inserted;
        if (inserted < amount) break;
       }

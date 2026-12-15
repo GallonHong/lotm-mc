@@ -1,0 +1,284 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.tg3d.hx": {
+      "initial_state": "active",
+      "states": {
+        "active": {
+          "animations": [
+            {
+              "hx3_space": "v.hx_slot == 3 && (1)"
+            },
+            {
+              "hx3_grip": "v.hx_slot == 3 && (v.hx_act == 1 || (v.hx_act == 0 && v.hx_age >= 0.7917))"
+            },
+            {
+              "hx3_static_idle": "v.hx_slot == 3 && (v.hx_act == 0 && v.hx_age >= 0.7917)"
+            },
+            {
+              "hx3_draw": "v.hx_slot == 3 && (v.hx_act == 0 && v.hx_age < 0.7917)"
+            },
+            {
+              "hx3_shoot": "v.hx_slot == 3 && (v.hx_act == 1 && v.tg3d_progress < 0.23)"
+            },
+            {
+              "hx3_bolt": "v.hx_slot == 3 && (v.hx_act == 1 && v.tg3d_progress >= 0.23)"
+            },
+            {
+              "hx3_reload_empty": "v.hx_slot == 3 && (v.hx_act == 2 && v.hx_empty)"
+            },
+            {
+              "hx3_reload_tactical": "v.hx_slot == 3 && (v.hx_act == 2 && !v.hx_empty)"
+            },
+            {
+              "hx3_inspect": "v.hx_slot == 3 && (v.hx_act == 5 && !v.hx_empty)"
+            },
+            {
+              "hx3_inspect_empty": "v.hx_slot == 3 && (v.hx_act == 5 && v.hx_empty)"
+            },
+            {
+              "hx3_stride": "v.hx_slot == 3 && (v.hx_act == 0 && v.hx_age >= 0.7917 && q.is_sprinting && !v.tg3d_ads_requested)"
+            },
+            {
+              "hx12_space": "v.hx_slot == 12 && (1)"
+            },
+            {
+              "hx12_static_idle": "v.hx_slot == 12 && (v.hx_act == 0 && v.hx_age >= 0.875)"
+            },
+            {
+              "hx12_draw": "v.hx_slot == 12 && (v.hx_act == 0 && v.hx_age < 0.875)"
+            },
+            {
+              "hx12_shoot": "v.hx_slot == 12 && (v.hx_act == 1)"
+            },
+            {
+              "hx12_reload_empty": "v.hx_slot == 12 && (v.hx_act == 2 && v.hx_empty)"
+            },
+            {
+              "hx12_reload_intro": "v.hx_slot == 12 && (v.hx_act == 2 && !v.hx_empty && v.tg3d_progress >= 0 && v.tg3d_progress < 0.34)"
+            },
+            {
+              "hx12_reload_loop": "v.hx_slot == 12 && (v.hx_act == 2 && !v.hx_empty && v.tg3d_progress >= 0.34 && v.tg3d_progress < 0.71)"
+            },
+            {
+              "hx12_reload_end": "v.hx_slot == 12 && (v.hx_act == 2 && !v.hx_empty && v.tg3d_progress >= 0.71 && v.tg3d_progress < 1.01)"
+            },
+            {
+              "hx12_inspect": "v.hx_slot == 12 && (v.hx_act == 5 && !v.hx_empty)"
+            },
+            {
+              "hx12_inspect_empty": "v.hx_slot == 12 && (v.hx_act == 5 && v.hx_empty)"
+            },
+            {
+              "hx12_stride": "v.hx_slot == 12 && (v.hx_act == 0 && v.hx_age >= 0.875 && q.is_sprinting && !v.tg3d_ads_requested)"
+            },
+            {
+              "hx10_space": "v.hx_slot == 10 && (1)"
+            },
+            {
+              "hx10_static_idle": "v.hx_slot == 10 && (v.hx_act == 0 && v.hx_age >= 0.8125)"
+            },
+            {
+              "hx10_draw": "v.hx_slot == 10 && (v.hx_act == 0 && v.hx_age < 0.8125)"
+            },
+            {
+              "hx10_shoot": "v.hx_slot == 10 && (v.hx_act == 1)"
+            },
+            {
+              "hx10_reload_empty": "v.hx_slot == 10 && (v.hx_act == 2 && v.hx_empty)"
+            },
+            {
+              "hx10_reload_tactical": "v.hx_slot == 10 && (v.hx_act == 2 && !v.hx_empty)"
+            },
+            {
+              "hx10_inspect": "v.hx_slot == 10 && (v.hx_act == 5 && !v.hx_empty)"
+            },
+            {
+              "hx10_inspect_empty": "v.hx_slot == 10 && (v.hx_act == 5 && v.hx_empty)"
+            },
+            {
+              "hx10_stride": "v.hx_slot == 10 && (v.hx_act == 0 && v.hx_age >= 0.8125 && q.is_sprinting && !v.tg3d_ads_requested)"
+            },
+            {
+              "hx51_space": "v.hx_slot == 51 && (1)"
+            },
+            {
+              "hx51_static_idle": "v.hx_slot == 51 && (v.hx_act == 0 && v.hx_age >= 1)"
+            },
+            {
+              "hx51_draw": "v.hx_slot == 51 && (v.hx_act == 0 && v.hx_age < 1)"
+            },
+            {
+              "hx51_shoot": "v.hx_slot == 51 && (v.hx_act == 1)"
+            },
+            {
+              "hx51_reload_empty": "v.hx_slot == 51 && (v.hx_act == 2)"
+            },
+            {
+              "hx51_inspect": "v.hx_slot == 51 && (v.hx_act == 5 && !v.hx_empty)"
+            },
+            {
+              "hx51_inspect_empty": "v.hx_slot == 51 && (v.hx_act == 5 && v.hx_empty)"
+            },
+            {
+              "hx51_stride": "v.hx_slot == 51 && (v.hx_act == 0 && v.hx_age >= 1 && q.is_sprinting && !v.tg3d_ads_requested)"
+            },
+            {
+              "hx52_space": "v.hx_slot == 52 && (1)"
+            },
+            {
+              "hx52_static_idle": "v.hx_slot == 52 && (v.hx_act == 0 && v.hx_age >= 1.125)"
+            },
+            {
+              "hx52_draw": "v.hx_slot == 52 && (v.hx_act == 0 && v.hx_age < 1.125)"
+            },
+            {
+              "hx52_shoot": "v.hx_slot == 52 && (v.hx_act == 1)"
+            },
+            {
+              "hx52_reload_empty": "v.hx_slot == 52 && (v.hx_act == 2)"
+            },
+            {
+              "hx52_inspect": "v.hx_slot == 52 && (v.hx_act == 5 && !v.hx_empty)"
+            },
+            {
+              "hx52_inspect_empty": "v.hx_slot == 52 && (v.hx_act == 5 && v.hx_empty)"
+            },
+            {
+              "hx52_stride": "v.hx_slot == 52 && (v.hx_act == 0 && v.hx_age >= 1.125 && q.is_sprinting && !v.tg3d_ads_requested)"
+            },
+            {
+              "rx13_space": "v.rx_slot == 13 && (1)"
+            },
+            {
+              "rx13_static_idle": "v.rx_slot == 13 && (v.rx_act != 2 && v.rx_act != 5 && v.rx_act != 1)"
+            },
+            {
+              "rx13_shoot": "v.rx_slot == 13 && (v.rx_act == 1)"
+            },
+            {
+              "rx13_reload_tactical": "v.rx_slot == 13 && (v.rx_act == 2 && !v.rx_empty)"
+            },
+            {
+              "rx13_reload_empty": "v.rx_slot == 13 && (v.rx_act == 2 && v.rx_empty)"
+            },
+            {
+              "rx13_inspect": "v.rx_slot == 13 && (v.rx_act == 5 && !v.rx_empty)"
+            },
+            {
+              "rx13_inspect_empty": "v.rx_slot == 13 && (v.rx_act == 5 && v.rx_empty)"
+            },
+            {
+              "rx31_space": "v.rx_slot == 31 && (1)"
+            },
+            {
+              "rx31_static_idle": "v.rx_slot == 31 && (v.rx_act != 2 && v.rx_act != 5 && v.rx_act != 1)"
+            },
+            {
+              "rx31_shoot": "v.rx_slot == 31 && (v.rx_act == 1)"
+            },
+            {
+              "rx31_reload_tactical": "v.rx_slot == 31 && (v.rx_act == 2 && !v.rx_empty)"
+            },
+            {
+              "rx31_reload_empty": "v.rx_slot == 31 && (v.rx_act == 2 && v.rx_empty)"
+            },
+            {
+              "rx31_inspect": "v.rx_slot == 31 && (v.rx_act == 5 && !v.rx_empty)"
+            },
+            {
+              "rx31_inspect_empty": "v.rx_slot == 31 && (v.rx_act == 5 && v.rx_empty)"
+            },
+            {
+              "rx14_space": "v.rx_slot == 14 && (1)"
+            },
+            {
+              "rx14_static_idle": "v.rx_slot == 14 && (v.rx_act != 2 && v.rx_act != 5 && v.rx_act != 1)"
+            },
+            {
+              "rx14_shoot": "v.rx_slot == 14 && (v.rx_act == 1)"
+            },
+            {
+              "rx14_reload_tactical": "v.rx_slot == 14 && (v.rx_act == 2 && !v.rx_empty)"
+            },
+            {
+              "rx14_reload_empty": "v.rx_slot == 14 && (v.rx_act == 2 && v.rx_empty)"
+            },
+            {
+              "rx14_inspect": "v.rx_slot == 14 && (v.rx_act == 5 && !v.rx_empty)"
+            },
+            {
+              "rx14_inspect_empty": "v.rx_slot == 14 && (v.rx_act == 5 && v.rx_empty)"
+            },
+            {
+              "rx14_stride": "v.rx_slot == 14 && v.rx_act == 0 && !v.tg3d_ads_requested && q.is_sprinting"
+            },
+            {
+              "hx4_space": "v.hx_slot == 4 && (1)"
+            },
+            {
+              "hx4_static_idle": "v.hx_slot == 4 && (v.hx_act == 0)"
+            },
+            {
+              "hx4_shoot": "v.hx_slot == 4 && (v.hx_act == 1 && v.tg3d_progress < 0.23)"
+            },
+            {
+              "hx4_bolt": "v.hx_slot == 4 && (v.hx_act == 1 && v.tg3d_progress >= 0.23)"
+            },
+            {
+              "hx4_inspect": "v.hx_slot == 4 && (v.hx_act == 5 && !v.hx_empty)"
+            },
+            {
+              "hx4_reload_intro": "v.hx_slot == 4 && (v.hx_act == 2 && !v.hx_empty && v.hx4_time < v.hx4_entry)"
+            },
+            {
+              "hx4_inspect_empty": "v.hx_slot == 4 && (v.hx_act == 5 && v.hx_empty)"
+            },
+            {
+              "hx4_reload_intro_empty": "v.hx_slot == 4 && (v.hx_act == 2 && v.hx_empty && v.hx4_time < v.hx4_entry)"
+            },
+            {
+              "hx4_insert0": "v.hx_slot == 4 && (v.hx_act == 2 && v.hx4_time >= v.hx4_entry && v.hx4_time < v.hx4_exit && math.mod(math.floor(v.hx4_cycle),2) == 0)"
+            },
+            {
+              "hx4_insert1": "v.hx_slot == 4 && (v.hx_act == 2 && v.hx4_time >= v.hx4_entry && v.hx4_time < v.hx4_exit && math.mod(math.floor(v.hx4_cycle),2) == 1)"
+            },
+            {
+              "hx4_reload_end": "v.hx_slot == 4 && (v.hx_act == 2 && v.hx4_time >= v.hx4_exit)"
+            },
+            {
+              "hx4_stride": "v.hx_slot == 4 && (v.hx_act == 0 && q.is_sprinting && !v.tg3d_ads_requested)"
+            },
+            {
+              "hx23_space": "v.hx_slot == 23 && (1)"
+            },
+            {
+              "hx23_static_idle": "v.hx_slot == 23 && (v.hx_act == 0)"
+            },
+            {
+              "hx23_shoot": "v.hx_slot == 23 && (v.hx_act == 1)"
+            },
+            {
+              "hx23_reload": "v.hx_slot == 23 && (v.hx_act == 2)"
+            },
+            {
+              "hx23_inspect": "v.hx_slot == 23 && (v.hx_act == 5)"
+            },
+            {
+              "hx23_stride": "v.hx_slot == 23 && (v.hx_act == 0 && q.is_sprinting && !v.tg3d_ads_requested && v.tg3d_kind != 4)"
+            },
+            {
+              "hx23_electric": "v.hx_slot == 23 && ((v.hx_act == 1 || (v.tg3d_gun == 23 && (v.tg3d_kind == 3 || v.tg3d_kind == 4))))"
+            },
+            {
+              "hx23_quiet": "v.hx_slot == 23 && (!(v.hx_act == 1 || (v.tg3d_gun == 23 && (v.tg3d_kind == 3 || v.tg3d_kind == 4))))"
+            },
+            {
+              "hx23_pulse": "v.hx_slot == 23 && (v.tg3d_gun == 23 && v.tg3d_kind == 4)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

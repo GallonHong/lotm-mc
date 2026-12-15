@@ -16,16 +16,38 @@
           "*": false
         },
         {
-          "rightArm": "variable.is_holding_gun || variable.tg3d_shield_main"
+          "rightArm": "v.bz_fp || (variable.is_holding_gun && !v.bp24_on) || variable.tg3d_shield_main"
         },
         {
-          "rightSleeve": "variable.is_holding_gun || variable.tg3d_shield_main"
+          "rightSleeve": "v.bz_fp || (variable.is_holding_gun && !v.bp24_on) || variable.tg3d_shield_main"
         },
         {
-          "leftArm": "(variable.is_holding_gun && variable.tg3d_free_offhand) || variable.tg3d_shield_off"
+          "leftArm": "(v.bz_fp && v.tg3d_free_offhand) || ((variable.is_holding_gun && !v.bp24_on && !v.de_one_hand) && variable.tg3d_free_offhand) || variable.tg3d_shield_off"
         },
         {
-          "leftSleeve": "(variable.is_holding_gun && variable.tg3d_free_offhand) || variable.tg3d_shield_off"
+          "leftSleeve": "(v.bz_fp && v.tg3d_free_offhand) || ((variable.is_holding_gun && !v.bp24_on && !v.de_one_hand) && variable.tg3d_free_offhand) || variable.tg3d_shield_off"
+        }
+      ]
+    },
+    "controller.render.tg3d.shield_arm": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "leftArm": true
+        },
+        {
+          "leftSleeve": true
         }
       ]
     }

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:valley_drop",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/blocks/daily_crate_common"
+      },
+      "geometry": {
+        "default": "geometry.daily.valley_drop"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "chute": "animation.daily.valley_drop"
+      },
+      "scripts": {
+        "animate": [
+          "chute"
+        ]
+      }
+    }
+  }
+}

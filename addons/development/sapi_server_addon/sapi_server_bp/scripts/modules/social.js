@@ -1,3 +1,4 @@
+import { onlinePlayers, playerNamed } from "../runtime/online.js";
 import { allowOrdinaryAction, isMatchLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData, ModalFormData } from "@minecraft/server-ui";
@@ -15,8 +16,7 @@ const TEAM_TAG_PREFIX = "sapi_team_";
 const TEAM_LEADER_TAG_PREFIX = "sapi_party_leader:";
 
 function onlinePlayer(name) {
- const normalized = normalizePlayerName(name);
- return world.getAllPlayers().find(player => normalizePlayerName(player.name) === normalized) || null;
+ return playerNamed(name);
 }
 
 function cleanText(value, maxLength) {
@@ -77,21 +77,16 @@ export class SocialManager {
   const team = this.teamOf(player.name);
   const guild = SocialStore.guildForPlayer(player.name);
   const actions = [];
-  const form = new ActionFormData().title("§l§b社交").body(
-   `§e好友：§e${onlineFriends}/${friends.length} 在线 §8| 上限 ${this.settings.maxFriends || 50}\n` +
-   `§e在线玩家：§e${world.getAllPlayers().length}\n` +
-   `§e队伍：§e${team ? `${team.members.length}/${this.settings.teamMaxPlayers || 4}` : "未加入"}\n` +
-   `§e公会：§e${guild ? `[${guild.tag}] ${guild.name}` : "未加入"}`
-  );
+  const form = new ActionFormData().title("§l§b社交")
+   .body("§7好友在线  §e"+onlineFriends+" / "+friends.length+"   §7上限 "+(this.settings.maxFriends||50)+"\n§7公会  §f"+(guild ? "["+guild.tag+"] "+guild.name : "未加入"));
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add(`§l§c我的好友\n§r§8${onlineFriends}/${friends.length} 在线`, "textures/items/name_tag", () => this.openFriends(player, () => this.openSocialMenu(player, onBack)));
-  add(`§l§b在线玩家\n§r§8当前 ${world.getAllPlayers().length} 人在线`, "textures/ui/World", () => this.openOnlinePlayers(player, () => this.openSocialMenu(player, onBack)));
-  add(`§l§a我的队伍\n§r§8${team ? `${team.members.length}/${this.settings.teamMaxPlayers || 4} 人` : "尚未加入队伍"}`, "textures/items/iron_sword", () => this.openTeam(player, () => this.openSocialMenu(player, onBack)));
-  add(`§l§6公会\n§r§8${guild ? `[${guild.tag}] ${guild.name}` : "创建或申请加入公会"}`, "textures/items/iron_helmet", () => this.openGuild(player, () => this.openSocialMenu(player, onBack)));
-  if (profile.friendRequests?.length) {
-   add(`§l§e好友申请\n§r§8${profile.friendRequests.length} 条待处理`, "textures/items/paper", () => this.openFriendRequests(player, () => this.openSocialMenu(player, onBack)));
-  }
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+  const back=()=>this.openSocialMenu(player,onBack);
+  add("§e我的好友\n§f"+onlineFriends+" 人在线", "textures/items/name_tag", () => this.openFriends(player,back));
+  add("§e在线玩家\n§f当前 "+onlinePlayers().length+" 人", "textures/ui/World", () => this.openOnlinePlayers(player,back));
+  add("§e我的队伍\n§f"+(team ? team.members.length+"/"+(this.settings.teamMaxPlayers||4)+" 人" : "尚未组队"), "textures/items/iron_sword", () => this.openTeam(player,back));
+  add("§e公会\n§f"+(guild ? "我的公会" : "创建或加入"), "textures/items/iron_helmet", () => this.openGuild(player,back));
+  add("§e好友申请\n§f"+(profile.friendRequests?.length||0)+" 条待处理", "textures/items/paper", () => this.openFriendRequests(player,back));
+  add(onBack ? "§f返回首页" : "§f关闭", "textures/ui/undo", () => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 
@@ -153,7 +148,7 @@ export class SocialManager {
 
  static openOnlinePlayers(player, onBack = null) {
   if (!allowOrdinaryAction(player)) return false;
-  const players = [...world.getAllPlayers()].sort((a, b) => a.name.localeCompare(b.name));
+  const players = [...onlinePlayers()].sort((a, b) => a.name.localeCompare(b.name));
   const actions = [];
   const form = new ActionFormData().title("§l§b在线玩家").body(`§e当前在线：§e${players.length}`);
   for (const target of players) {
@@ -204,8 +199,8 @@ export class SocialManager {
    const message = cleanText(response.formValues?.[0], 200);
    const target = onlinePlayer(targetName);
    if (!response.canceled && message && target) {
-    target.sendMessage(`§d[私聊] §e${sender.name}§e：${message}`);
-    sender.sendMessage(`§d[私聊给 ${target.name}] §e${message}`);
+    target.sendMessage(`§d[私聊] §f${sender.name}§e：${message}`);
+    sender.sendMessage(`§d[私聊给 ${target.name}] §f${message}`);
     if (SocialStore.areFriends(sender.name, target.name)) BattlePassManager.recordEvent(sender, "friend_interact", 1);
    } else if (!response.canceled && message) Utils.tell(sender, "§c对方已经离线，消息未发送。");
    onBack?.();
@@ -317,7 +312,7 @@ export class SocialManager {
  static broadcastTeam(team, message) {
   for (const name of team.members) {
    const member = onlinePlayer(name);
-   if (member) member.sendMessage(`§a[队伍] §e${message}`);
+   if (member) member.sendMessage(`§b[队伍] §f${message}`);
   }
  }
 
@@ -407,7 +402,7 @@ export class SocialManager {
 
  static openTeamInviteList(player, team, onBack) {
   if (!allowOrdinaryAction(player)) return false;
-  const candidates = world.getAllPlayers().filter(target => target.name !== player.name && !this.teamOf(target.name));
+  const candidates = onlinePlayers().filter(target => target.name !== player.name && !this.teamOf(target.name));
   const actions = [];
   const form = new ActionFormData().title("§l邀请组队").body(candidates.length ? "§e选择在线玩家。" : "§8没有可邀请的在线玩家。");
   for (const target of candidates) {
@@ -490,14 +485,16 @@ export class SocialManager {
   }));
  }
 
- static openDungeon(player) {
+ static openDungeon(player, district = "") {
   if (!allowOrdinaryAction(player)) return false;
   const team = this.teamOf(player.name);
+  if (!team && district)return Utils.tell(player,"§e请先创建队伍或选择单人进入。");
   if (!team) return Integration.send(player, "daily:dungeon");
   if (team.leaderName !== player.name) return Utils.tell(player, `§c只有队长 ${team.leaderName} 可以发起队伍副本。`);
+  if(district && (team.members.length<2 || team.members.length>4))return Utils.tell(player,"§e灰港组队限 2–4 人。");
   const offline = team.members.filter(name => !onlinePlayer(name));
   if (offline.length) return Utils.tell(player, `§c以下队员不在线：${offline.join("、")}`);
-  Integration.send(player, "daily:dungeon_team", JSON.stringify({ teamId: team.id, leader: player.name, members: [...team.members] }));
+  Integration.send(player, "daily:dungeon_team", JSON.stringify({ teamId: team.id, leader: player.name, members: [...team.members], district }));
  }
 
  static openGuild(player, onBack = null) {
@@ -1197,7 +1194,7 @@ export class SocialManager {
 
  static openGuildInviteList(player, guild, onBack) {
   if (!allowOrdinaryAction(player)) return false;
-  const candidates = world.getAllPlayers().filter(target => target.name !== player.name && !SocialStore.guildForPlayer(target.name));
+  const candidates = onlinePlayers().filter(target => target.name !== player.name && !SocialStore.guildForPlayer(target.name));
   const actions = [];
   const form = new ActionFormData().title("§l邀请加入公会").body(candidates.length ? "§e选择在线玩家。" : "§8没有可邀请的在线玩家。");
   for (const target of candidates) {

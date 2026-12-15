@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.tg3d.scroll_drift": {
+      "geometry": "Geometry.scroll_drift",
+      "textures": [
+        "Texture.scroll_drift"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "ink_heart_*": "Material.scroll_ember"
+        }
+      ]
+    },
+    "controller.render.tg3d.scroll_drift_tp": {
+      "geometry": "Geometry.scroll_drift",
+      "textures": [
+        "Texture.scroll_drift"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "ink_heart_*": "Material.scroll_ember"
+        }
+      ]
+    }
+  }
+}

@@ -6,8 +6,8 @@ export function isPvpPlayer(player) {
 }
 export function isPvpArea(dimensionId, location, padding = 0) {
  if (String(dimensionId || "").replace("minecraft:", "") !== "overworld" || !location) return false;
- return location.x >= 100096 - padding && location.x < 100320 + padding &&
-  location.z >= 100096 - padding && location.z < 100384 + padding;
+ return location.x >= 6240 - padding && location.x < 6464 + padding &&
+  location.z >= 6240 - padding && location.z < 6528 + padding;
 }
 export function isPvpExcluded(player) {
  try { return isPvpPlayer(player) || isPvpArea(player.dimension?.id, player.location); }

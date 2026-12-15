@@ -195,6 +195,18 @@ export const ARMOR_PIECE_VALUES = {
  cloth_trackpants_black: 1
 };
 
+// Mob equipment is not exposed by every Bedrock equippable implementation.
+function combatGear(entity) {
+ if(entity?.typeId!=='apoc:pvp_bot')return entity?.getComponent?.('minecraft:equippable');
+ const tags=entity.getTags();
+ return {getEquipment(slot){
+  const key=slot===EquipmentSlot.Chest?'armor':slot===EquipmentSlot.Offhand?'shield':slot===EquipmentSlot.Mainhand?'gun':'';
+  if(!key)return;
+  const prefix='pvp:'+key+':';
+  const typeId=tags.find(t=>t.startsWith(prefix))?.slice(prefix.length);
+  return typeId?{typeId}:undefined;
+ }};
+}
 export class DamageHandler {
 	/**
 	 * 获取实体当前装甲的总抗击退比例 (0.0 ~ 1.0, 1.0 为 100% 击退免疫 / 无击退效果)
@@ -217,7 +229,7 @@ export class DamageHandler {
   // Assigned spawn armor is the total rating, not added to cosmetic random gear.
   if (innateArmor !== null) return innateArmor;
   try {
-   const equippable = entity.getComponent('minecraft:equippable');
+   const equippable = combatGear(entity);
    if (!equippable) return 0;
 
    let points = 0;
@@ -291,8 +303,8 @@ export class DamageHandler {
   if (armorPoints <= 0) return allowFractional ? baseDamage : Math.max(1.0, Math.round(baseDamage * 10) / 10);
   const effectivePiercing = Math.max(0, Math.min(1.0, armorPiercing !== undefined ? armorPiercing : 0.25));
   const effectiveArmor = Math.max(0, armorPoints * (1.0 - effectivePiercing));
-  // 强化护甲曲线：分母 16 -> 12，上限 70% -> 80%；保留各武器穿甲与动能保底。
-  const reductionRatio = Math.min(0.80, effectiveArmor / (effectiveArmor + 12.0));
+  // Shared PvE/PvP curve. Only the attack's own damage floor limits mitigation.
+  const reductionRatio = effectiveArmor / (effectiveArmor + 12.0);
   const reducedDamage = baseDamage * (1.0 - reductionRatio);
   const floorDamage = baseDamage * (floorRatio !== undefined ? floorRatio : 0.20);
   const finalDamage = Math.max(floorDamage, reducedDamage);
@@ -323,13 +335,13 @@ export class DamageHandler {
   if (!(Number.isFinite(incoming) && incoming > 0) || gun.damageOverTime || gun.techniqueShieldResolved || isCombatDowned(target) || isProtectedTeammate(shooter, target)) return result;
   try {
    if (['creative', 'spectator'].includes(String(target.getGameMode?.()).toLowerCase())) return result;
-   const eq = target.getComponent?.('minecraft:equippable');
+   const eq = combatGear(target);
    const off = eq?.getEquipment(EquipmentSlot.Offhand), main = eq?.getEquipment(EquipmentSlot.Mainhand);
    const item = SHIELD_IDS.includes(off?.typeId) ? off : SHIELD_IDS.includes(main?.typeId) ? main : null;
    if (!item || !isFrontalShieldHit(target, shooter)) return result;
    const dur = item.getComponent?.('minecraft:durability');
    if (dur && dur.damage >= dur.maxDurability) return result;
-   const block = calculateShieldBlock(incoming, item.typeId, !!target.isSneaking);
+   const block = calculateShieldBlock(incoming, item.typeId, target.typeId==='apoc:pvp_bot'?!!target.getProperty?.('apoc:bot_crouch'):!!target.isSneaking);
    if (gun.techniqueParried && CUSTOM_SHIELDS.includes(item.typeId)) { block.damage = 0; block.blockedDamage = incoming; }
    result.damage = block.damage; result.blockedDamage = block.blockedDamage;
    result.slot = EquipmentWear.isShield(item) ? (item === off ? EquipmentSlot.Offhand : EquipmentSlot.Mainhand) : undefined;
@@ -528,7 +540,7 @@ export class DamageHandler {
   }
 
   // 2. 目标防具减免被动检测 (Tactical Armor Passives)
-  const targetEquip = target.getComponent?.('minecraft:equippable');
+  const targetEquip = combatGear(target);
   const chestItem = targetEquip?.getEquipment(EquipmentSlot.Chest);
   const headItem = targetEquip?.getEquipment(EquipmentSlot.Head);
 
@@ -564,7 +576,7 @@ export class DamageHandler {
   }
 
   // Resolve offense completely, then shield, then defender armor/passives.
-  // 3.1 M1014 泰坦壁垒：【重装过载 / Armor-Scale Dynamic Damage】(自身护甲越厚伤害越高)
+  // 3.1 RS1-MA「铁幕」：【重装过载 / Armor-Scale Dynamic Damage】(自身护甲越厚伤害越高)
   if (gun.id === 'test_gun:m1014_ward' || gun.isArmorScaled) {
    const shooterArmor = (shooter && isEntityValid(shooter)) ? this.estimateArmorPoints(shooter) : 0;
    // 每点自身护甲增伤 3.0% (满护甲 20点增伤 60%，泰坦套24点增伤 72%)
@@ -596,7 +608,7 @@ export class DamageHandler {
   }
 
   // 幸存者战术防卫免伤 (Target Gene Damage Reduction)
-  if (target && target.typeId === 'minecraft:player') {
+  if (target && ['minecraft:player','apoc:pvp_bot'].includes(target.typeId)) {
    const targetGene = readGeneCombatAttributes(target);
    const geneReduction = Math.max(0, Math.min(0.5, targetGene.damageReduction));
    if (geneReduction > 0) currentDamage *= 1 - geneReduction;
@@ -674,7 +686,10 @@ export class DamageHandler {
 
   // 5. 施加无敌帧穿透伤害 (EntityDamageCause.override)
   const isFlame = !!(gun.isFlamethrower || gun.id === 'test_gun:flamethrower');
-  const kbResistance = ArmorEngine.getKnockbackResistance(target);
+  let kbResistance = ArmorEngine.getKnockbackResistance(target);
+  if (isShotgun && target.typeId !== "minecraft:player" && target.hasTag("apoc_city_high_knockback")) {
+   kbResistance = Math.min(kbResistance, 0.45);
+  }
   try {
    const damageOptions = {
     cause: EntityDamageCause.override,
@@ -687,7 +702,7 @@ export class DamageHandler {
    const explosive = gun.isRocketLauncher || /grenade|rocket|missile|bomb/.test(gun.projectileTypeId ?? "");
    const bulletMultiplier = typeof hullFactor === "number" && !isFlame && !explosive ? hullFactor : 1;
    const impactDamage = finalDamage * bulletMultiplier;
-   const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, impactDamage, damageOptions, currentDamage * bulletMultiplier, activeShieldSlot, blockedDamage));
+   const applied = EpicGunPassives.applyHit(epicHit, () => EquipmentWear.apply(target, impactDamage, damageOptions, currentDamage * bulletMultiplier, activeShieldSlot, blockedDamage, !isMelee));
    if (applied !== true) return false;
    if (isFlame) {
     try {

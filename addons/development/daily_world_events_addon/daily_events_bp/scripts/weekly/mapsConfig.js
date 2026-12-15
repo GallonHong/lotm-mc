@@ -1,6 +1,6 @@
 // Original vanilla-block arenas. Only this file configures their world slots.
 // Changing a slot invalidates its installation record and requires explicit admin installation.
-export const MAP_REVISION = 1;
+export const MAP_REVISION = 2;
 export const WEEKLY_MAPS = Object.freeze({
  sirok: Object.freeze({ id: "sirok", name: "斯洛克·沉沙采掘场", size: { x: 160, y: 32, z: 160 }, tileWidth: 64,
   spawnOffset: { x: 80.5, y: 4, z: 128.5 }, bossOffset: { x: 80, y: 4, z: 64 },
@@ -10,13 +10,14 @@ export const WEEKLY_MAPS = Object.freeze({
   combat: { minX: 16, maxX: 111, minY: 4, maxY: 31, minZ: 16, maxZ: 111 } })
 });
 export const DEFAULT_WEEKLY_SLOTS = Object.freeze({
- sirok: Object.freeze({ dimension: "minecraft:overworld", origin: { x: 120000, y: 240, z: 120000 } }),
- mogathul: Object.freeze({ dimension: "minecraft:overworld", origin: { x: 120256, y: 240, z: 120000 } })
+ sirok: Object.freeze({ dimension: "minecraft:overworld", origin: { x: 5920, y: 240, z: 3552 } }),
+ mogathul: Object.freeze({ dimension: "minecraft:overworld", origin: { x: 6176, y: 240, z: 3552 } })
 });
 // Keep a conservative gap from existing Daily town slots, PVP map/vault, and documented server zones.
 // Administrators moving those systems should update these exclusions together.
 export const WEEKLY_PROTECTED_REGIONS = Object.freeze([
- { dimension: "minecraft:overworld", minX: 99968, maxX: 101024, minZ: 99968, maxZ: 100512, name: "Daily/PVP" },
+ { dimension: "minecraft:overworld", minX: 5904, maxX: 6831, minZ: 976, maxZ: 3439, name: "Daily" },
+ { dimension: "minecraft:overworld", minX: 6208, maxX: 6528, minZ: 6208, maxZ: 6560, name: "PVP" },
  { dimension: "minecraft:overworld", minX: 1600, maxX: 4000, minZ: 1100, maxZ: 3200, name: "server zones" }
 ]);
 

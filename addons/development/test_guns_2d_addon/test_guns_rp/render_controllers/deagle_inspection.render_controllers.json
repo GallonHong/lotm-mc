@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.tg3d.de10_body": {
+      "geometry": "Geometry.de10_body",
+      "textures": [
+        "Texture.de10_body"
+      ],
+      "materials": [
+        {
+          "*": "Material.octo"
+        }
+      ]
+    },
+    "controller.render.tg3d.de10_arms": {
+      "geometry": "Geometry.de10_arms",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "de10_left_*": "v.tg3d_free_offhand"
+        }
+      ]
+    }
+  }
+}

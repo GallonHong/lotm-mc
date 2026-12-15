@@ -10,11 +10,15 @@
       },
       "textures": {
         "default": "textures/entity/tg3d_trio/dualblade_saint",
-        "saint_vent_fire": "textures/entity/tg3d_trio/saint_vent_fire"
+        "saint_vent_fire": "textures/entity/tg3d_trio/saint_vent_fire",
+        "saint_running_lights": "textures/entity/tg3d_trio/saint_running_lights",
+        "saint_phase": "textures/entity/tg3d_trio/saint_inspect_phase"
       },
       "geometry": {
         "default": "geometry.tg3d.trio.dualblade_saint",
-        "saint_vent_fire": "geometry.tg3d.trio.dualblade_saint.vent_fire"
+        "saint_vent_fire": "geometry.tg3d.trio.dualblade_saint.vent_fire",
+        "saint_running_lights": "geometry.tg3d.trio.dualblade_saint.running_lights",
+        "saint_phase": "geometry.tg3d.saint.phase_trio"
       },
       "render_controllers": [
         {
@@ -22,6 +26,12 @@
         },
         {
           "controller.render.tg3d.saint.vent_fire": "!v.trio_camera_owns && v.trio_kind == 1 && v.saint_fire_age < 0.16"
+        },
+        {
+          "controller.render.tg3d.saint_running_lights": "!v.trio_camera_owns"
+        },
+        {
+          "controller.render.tg3d.saint.phase_trio": "c.is_first_person && !v.trio_camera_owns && v.trio_kind == 5"
         }
       ],
       "animations": {
@@ -42,7 +52,7 @@
         "aim_track": "animation.tg3d.trio.dualblade_saint.aim_track",
         "flash_even": "animation.tg3d.trio.dualblade_saint.flash_even",
         "flash_odd": "animation.tg3d.trio.dualblade_saint.flash_odd",
-        "sprint_first": "animation.tg3d.trio.dualblade_saint.sprint"
+        "sprint_first": "animation.tg3d.stride.dualblade_saint_held"
       },
       "scripts": {
         "initialize": [
@@ -72,7 +82,7 @@
           "v.tg3d_ads_last_time = v.tg3d_ads_now;",
           "v.tg3d_ads_linear = math.clamp((v.tg3d_ads_linear ?? 0) + ((v.trio_kind != 2 && v.trio_kind != 5 && v.art_crouch) ? v.tg3d_ads_step : -v.tg3d_ads_step), 0, 1);",
           "v.art_aim_phase = v.tg3d_ads_linear * v.tg3d_ads_linear * (3 - 2 * v.tg3d_ads_linear);",
-          "v.trio_run = c.is_first_person && v.trio_kind == 0 && !v.art_crouch ? math.lerp(v.trio_run, (c.owning_entity -> q.is_sprinting), math.clamp(q.delta_time * 14,0,1)) : 0;",
+          "v.trio_run = c.is_first_person && v.art_item_age >= 0.38 && v.art_aim_phase < 0.01 && v.trio_kind == 0 && !v.art_crouch ? math.lerp(v.trio_run, (c.owning_entity -> q.is_sprinting), math.clamp(q.delta_time * 14,0,1)) : 0;",
           "v.saint_fire_age = v.trio_elapsed;"
         ],
         "animate": [
@@ -109,13 +119,7 @@
             "reload": "c.is_first_person && v.trio_kind == 2"
           },
           {
-            "inspect": "c.is_first_person && v.trio_kind == 5 && (v.trio_duration < 9.9)"
-          },
-          {
-            "inspect_original": "c.is_first_person && v.trio_kind == 5 && (v.trio_duration >= 9.9 && v.trio_duration < 11)"
-          },
-          {
-            "inspect_crimson": "c.is_first_person && v.trio_kind == 5 && (v.trio_duration >= 11)"
+            "inspect_crimson": "c.is_first_person && v.trio_kind == 5"
           },
           {
             "flash_even": "!v.trio_camera_owns && (v.trio_kind == 1 && math.mod(v.trio_shot,2) == 0)"

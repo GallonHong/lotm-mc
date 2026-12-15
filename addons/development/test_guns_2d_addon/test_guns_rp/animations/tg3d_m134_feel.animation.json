@@ -1,0 +1,34 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.m134.cradle": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "position": [
+            "0.013*v.m134_ripple*(1-v.tg3d_aim)",
+            "(-0.088*v.m134_push+0.012*v.m134_ripple)*(1-0.86*v.tg3d_aim)",
+            "(0.35*v.m134_push+0.036*v.m134_ripple)*(1-0.46*v.tg3d_aim)"
+          ],
+          "rotation": [
+            "(-0.84*v.m134_push-0.08*v.m134_ripple)*(1-0.81*v.tg3d_aim)",
+            0,
+            "(-0.22*v.m134_lag+0.09*v.m134_ripple)*(1-0.95*v.tg3d_aim)"
+          ]
+        }
+      }
+    },
+    "animation.tg3d.m134.flywheel": {
+      "loop": true,
+      "bones": {
+        "spinny": {
+          "rotation": [
+            0,
+            0,
+            "v.m134_angle"
+          ]
+        }
+      }
+    }
+  }
+}

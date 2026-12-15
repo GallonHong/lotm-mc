@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.apoc.pvp_action": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "on_entry": [
+            "v.last_shot = q.property('apoc:bot_shot');"
+          ],
+          "transitions": [
+            {
+              "down": "v.bot_down"
+            },
+            {
+              "fire_a": "q.property('apoc:bot_shot') != v.last_shot"
+            },
+            {
+              "reload": "q.property('apoc:bot_reloading')"
+            }
+          ]
+        },
+        "down": {
+          "animations": [
+            "down"
+          ],
+          "transitions": [
+            {
+              "default": "!v.bot_down"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "reload": {
+          "animations": [
+            "reload"
+          ],
+          "transitions": [
+            {
+              "down": "v.bot_down"
+            },
+            {
+              "fire_a": "q.property('apoc:bot_shot') != v.last_shot"
+            },
+            {
+              "default": "!q.property('apoc:bot_reloading')"
+            }
+          ],
+          "blend_transition": 0.06
+        },
+        "fire_a": {
+          "on_entry": [
+            "v.last_shot = q.property('apoc:bot_shot');"
+          ],
+          "animations": [
+            "fire"
+          ],
+          "transitions": [
+            {
+              "down": "v.bot_down"
+            },
+            {
+              "fire_b": "q.property('apoc:bot_shot') != v.last_shot"
+            },
+            {
+              "reload": "q.property('apoc:bot_reloading') && q.all_animations_finished"
+            },
+            {
+              "default": "q.all_animations_finished"
+            }
+          ]
+        },
+        "fire_b": {
+          "on_entry": [
+            "v.last_shot = q.property('apoc:bot_shot');"
+          ],
+          "animations": [
+            "fire"
+          ],
+          "transitions": [
+            {
+              "down": "v.bot_down"
+            },
+            {
+              "fire_a": "q.property('apoc:bot_shot') != v.last_shot"
+            },
+            {
+              "reload": "q.property('apoc:bot_reloading') && q.all_animations_finished"
+            },
+            {
+              "default": "q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

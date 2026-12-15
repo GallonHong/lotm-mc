@@ -1,5 +1,6 @@
-import { ButtonState, InputButton, InputPermissionCategory, system, world } from "@minecraft/server";
+import { MolangVariableMap, ButtonState, InputButton, InputPermissionCategory, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import { forPlayersOnLoad } from "../runtime/online.js";
 import { FuelManager } from "./FuelManager.js";
 import { specialUpgrades } from "./VehicleConstants.js";
 import { canDamage, canPlayerAct, locked } from "../pvp/PvpLifePolicy.js";
@@ -56,7 +57,11 @@ async function tryAddRider(vehicle, rider, attempts = 3) {
  for (let i = 0; i < attempts; i++) {
   if (!vehicle.isValid || !nearby(rider, vehicle)) return false;
   if (rider.getComponent("riding")?.entityRidingOn?.id === vehicle.id) return true;
-  if (vehicle.getComponent("rideable")?.addRider(rider)) return true;
+  const seats=vehicle.getComponent("rideable");
+  if (seats?.addRider(rider)){
+   await system.waitTicks(1);
+   if(vehicle.isValid && rider.isValid && (!seats.getRiders || vehicle.getComponent("rideable").getRiders().some(r=>r.id===rider.id)))return true;
+  }
   if (i + 1 < attempts) await system.waitTicks(1);
  }
  return false;
@@ -90,19 +95,31 @@ async function arrangeSeats(vehicle, driver, gunner, passengers, artillery) {
 
   if (sameFront) {
    for (const rider of passengers.filter(Boolean)) {
-    if (!await tryAddRider(vehicle, rider)) continue;
+    if (!await tryAddRider(vehicle, rider)) return false;
     applySeatState(vehicle, rider, driver, gunner, artillery);
    }
    return true;
   }
 
   const mount = vehicle.getComponent("rideable");
-  mount.ejectRiders();
+  // Existing occupants stay seated when the new layout appends a free seat.
+  const desired=[driver,gunner,artillery,...passengers].filter(Boolean);
+  const previous=mount.getRiders?.()??[];
+  const append=previous.length>0 && previous.length<desired.length &&
+   previous.every((r,i)=>r.id===desired[i].id);
+  if(!append)mount.ejectRiders();
   vehicle.getComponent("movement").setCurrentValue(0);
   vehicle.triggerEvent("ab_ve:layout_" + layout);
   await system.waitTicks(2);
   if (!vehicle.isValid) return false;
 
+  if(append){
+   const kept=vehicle.getComponent("rideable").getRiders();
+   if(!kept.every((r,i)=>r.id===desired[i].id)){
+    vehicle.getComponent("rideable").ejectRiders();
+    await system.waitTicks(2);
+   }
+  }
   for (const role of ["driver", "gunner", "artillery"]) vehicle.setDynamicProperty("ab_ve:" + role, undefined);
   let actualDriver, actualGunner, actualArtillery;
   let failedFront = false;
@@ -125,7 +142,8 @@ async function arrangeSeats(vehicle, driver, gunner, passengers, artillery) {
    vehicle.triggerEvent("ab_ve:layout_" + actualLayout);
   }
   if (vehicle.isValid) vehicle.setDynamicProperty("ab_ve:layout", actualLayout);
-  return !failedFront;
+  const seated=vehicle.getComponent("rideable")?.getRiders?.();
+  return !failedFront && (!seated || desired.every(r=>seated.some(q=>q.id===r.id)));
  } finally { seating.delete(id); }
 }
 
@@ -200,7 +218,7 @@ export function installArmoredSeats() {
  });
  world.afterEvents.playerLeave.subscribe(({playerId}) => jumpTaps.delete(playerId));
  world.afterEvents.playerSpawn.subscribe(({player}) => restoreDismount(player));
- system.run(() => { for (const player of world.getAllPlayers()) restoreDismount(player); });
+ forPlayersOnLoad(restoreDismount);
  world.beforeEvents.playerInteractWithEntity.subscribe(ev => {
   if (!armorVehicles[ev.target.typeId]) return;
   const player = ev.player, vehicle = ev.target;
@@ -330,9 +348,18 @@ export function resolveVehicleShot(vehicle,gunner,riders,shot,{damage,penetratio
  if (!sound) return;
  dimension.playSound(sound,muzzle,{volume,pitch:1});
  dimension.spawnParticle(flash,muzzle);
- // Sample only this shot. Cap particle calls for sustained vehicle fire.
- const steps = Math.min(16,Math.ceil((end-start)/0.75));
- for (let i=1;i<=steps;i++) dimension.spawnParticle(isCannon ? "test_gun:heavy_tracer" : "test_gun:pkm_burn",alongRay(start+(end-start)*i/steps));
+ try {
+  const tip=alongRay(end),dx=tip.x-muzzle.x,dy=tip.y-muzzle.y,dz=tip.z-muzzle.z;
+  const length=Math.hypot(dx,dy,dz);
+  if(length>.1){
+   const vars=new MolangVariableMap();
+   vars.setVector3("variable.tracer_dir",{x:dx/length,y:dy/length,z:dz/length});
+   vars.setFloat("variable.half_length",length/2);
+   vars.setFloat("variable.half_width",isCannon ? .047:.035);
+   vars.setColorRGB("variable.tracer_color",{red:1,green:isCannon ? .66:.94,blue:isCannon ? .1:.74});
+   dimension.spawnParticle("test_gun:directional_tracer",alongRay((start+end)/2),vars);
+  }
+ }catch{}
  if (cover && !nearest) {
   const impact = alongRay(end);
   dimension.spawnParticle("test_gun:bullet_hit_spark",impact);

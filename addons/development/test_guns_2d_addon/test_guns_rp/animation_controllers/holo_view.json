@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.tg3d.holo_view": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            {
+              "tg3d_native_g36c_hip": "(variable.tg3d_native_fp && query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:arx','test_gun:m4a1_holo') && !(variable.tg3d_kind == 2 && variable.tg3d_gun == 8)) ? (1 - variable.tg3d_native_aim) : 0"
+            },
+            {
+              "tg3d_native_g36c_aim": "(variable.tg3d_native_fp && query.is_item_name_any('slot.weapon.mainhand', 0, 'test_gun:arx','test_gun:m4a1_holo') && !(variable.tg3d_kind == 2 && variable.tg3d_gun == 8)) ? variable.tg3d_native_aim : 0"
+            },
+            {
+              "holo_align": "v.holo_view && v.tg3d_native_aim"
+            },
+            {
+              "holo_inspect": "v.holo_check > 0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

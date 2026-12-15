@@ -1,8 +1,11 @@
 export const REWARD_REGISTRY = Object.freeze({
- daily_collect: { coins: 800, items: [] },
- daily_kill: { coins: 900, items: [] },
- daily_event: { coins: 1100, items: [] },
- daily_comprehensive: { coins: 1200, items: [] },
+ activity_25:{coins:500,items:[{id:"ab_ve:canned_beef_stew",amount:1}]},
+ activity_50:{coins:800,items:[{id:"ab_ve:bandage",amount:2}]},
+ activity_75:{coins:1000,items:[]},
+ daily_collect: { coins: 425, items: [] },
+ daily_kill: { coins: 425, items: [] },
+ daily_event: { coins: 425, items: [] },
+ daily_comprehensive: { coins: 425, items: [] },
  activity_100: { coins: 2000, items: [] },
  event_infected_attack: { coins: 700, items: [{ id: "minecraft:rotten_flesh", amount: 4 }, { id: "minecraft:iron_nugget", amount: 6 }] },
  event_infected_attack_outlaw: { coins: 900, items: [{ id: "minecraft:iron_ingot", amount: 4 }, { id: "minecraft:redstone", amount: 4 }] },
@@ -26,7 +29,7 @@ export const REWARD_REGISTRY = Object.freeze({
  news_siren_head: { coins: 4000, items: [{ id: "test_gun:part_ion_thruster", amount: 2 }, { id: "minecraft:diamond", amount: 2 }] },
  event_rebel_invasion: { coins: 1000, items: [{ id: "minecraft:iron_block", amount: 1, name: "主城防卫物资" }, { id: "test_gun:ammo_rifle", amount: 32, name: "回收弹药" }] },
  dungeon_abandoned_clinic: {
-  coins: 1200,
+  firstCoins: 3000, coins: 1800,
   items: [
    { id: "minecraft:golden_apple", amount: 1, name: "医院急救物资（MVP）" },
    { id: "test_gun:part_stock", amount: 1, name: "枪托" },
@@ -36,25 +39,25 @@ export const REWARD_REGISTRY = Object.freeze({
  dungeon_newcomer_valley: {
   coins: 2000,
   items: [
-   { id: "test_gun:deagle", amount: 1, name: "§9沙漠之鹰 .50 战术手枪 [优良]§r" },
-   { id: "test_gun:ammo_50cal", amount: 60, name: ".50 AE 手枪弹药" },
+   { id: "test_gun:armor_fraternity", amount: 1, name: "§6陆远的墨镜§r §7· 左镜腿上缠着白胶布" },
+   { id: "daily:mythic_supply_key", amount: 1, name: "§d神话补给密钥§r" },
    { id: "ab_dr:spawner_hummingbird", amount: 1, name: "基础无人机「蜂鸟-I」" },
    { id: "ab_ve:motorcycle_spawner", amount: 1, name: "越野摩托车" },
-   { id: "test_gun:part_barrel", amount: 1, name: "枪管（AK47 半成品）" },
-   { id: "test_gun:part_receiver", amount: 1, name: "机匣（AK47 半成品）" },
-   { id: "test_gun:part_stock", amount: 1, name: "枪托（AK47 半成品）" },
-   { id: "test_gun:blueprint_mp5k_relay", amount: 1, name: "§9MP5 接力者蓝图§r" }
+   {"id": "test_gun:cloth_beanie_black", "amount": 1},
+   {"id": "test_gun:cloth_flannel_red", "amount": 1},
+   {"id": "test_gun:cloth_jean_blue", "amount": 1},
+   { id: "test_gun:blueprint_mp5k_relay", amount: 1, name: "§9MP5K 接力者蓝图§r" }
   ]
  },
  dungeon_outpost_defense: {
-  coins: 1200,
+  firstCoins: 2000, coins: 1200,
   items: [
    { id: "test_gun:part_receiver", amount: 1, name: "机匣" },
    { id: "test_gun:ammo_rifle", amount: 30, name: "步枪弹药" }
   ]
  },
  dungeon_storm_rescue: {
-  coins: 2000,
+  firstCoins: 5000, coins: 3000,
   items: [
    { id: "minecraft:golden_apple", amount: 2, name: "黑雨医院医疗箱（MVP）" },
    { id: "test_gun:part_kevlar_sheet", amount: 2, name: "军规凯夫拉" },
@@ -62,42 +65,42 @@ export const REWARD_REGISTRY = Object.freeze({
   ]
  },
  dungeon_convoy_escort: {
-  coins: 1200,
+  firstCoins: 3500, coins: 2200,
   items: [
    { id: "survival_vehicle:scrap_metal", amount: 4, name: "载具金属零件" },
    { id: "survival_vehicle:vehicle_battery", amount: 1, name: "载具电池" }
   ]
  },
  dungeon_fogbound_hospital: {
-  coins: 2500,
+  firstCoins: 6500, coins: 4000,
   items: [
    { id: "test_gun:part_ceramic_plate", amount: 2, name: "复合陶瓷插板" },
    { id: "test_gun:ammo_50cal", amount: 20, name: ".50 弹药" }
   ]
  },
  dungeon_redhorn_industrial: {
-  coins: 2500,
+  firstCoins: 7500, coins: 4800,
   items: [
    { id: "test_gun:part_heavy_barrel", amount: 2, name: "重型加固合金枪管" },
    { id: "minecraft:iron_block", amount: 2, name: "工业区精炼铁块" }
   ]
  },
  dungeon_siren_blackout: {
-  coins: 2500,
+  firstCoins: 11000, coins: 7500,
   items: [
    { id: "test_gun:part_ion_thruster", amount: 1, name: "离子推进器" },
    { id: "test_gun:ammo_battery", amount: 32, name: "能量电池" }
   ]
  },
  dungeon_drowned_pumpstation: {
-  coins: 2500,
+  firstCoins: 8500, coins: 5500,
   items: [
    { id: "minecraft:heart_of_the_sea", amount: 1, name: "海洋之心" },
    { id: "test_gun:part_plasma_core", amount: 1, name: "特殊等离子核心" }
   ]
  },
  dungeon_mutation_gauntlet: {
-  coins: 2500,
+  firstCoins: 15000, coins: 10000,
   items: [
    { id: "test_gun:part_exo_core", amount: 1, name: "外骨骼伺服核心" },
    { id: "minecraft:diamond", amount: 3, name: "实验场高价值材料" },

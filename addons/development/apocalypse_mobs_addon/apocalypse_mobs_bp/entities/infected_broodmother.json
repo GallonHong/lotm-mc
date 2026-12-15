@@ -67,7 +67,7 @@
         "damage": 12
       },
       "minecraft:knockback_resistance": {
-        "value": 1.0
+        "value": 1
       },
       "minecraft:equippable": {
         "slots": [
@@ -199,6 +199,7 @@
       }
     },
     "component_groups": {
+      "apoc:regional_extraction": {"minecraft:attack": {"damage": 420}},
       "apoc:extraction_breacher": {
         "minecraft:annotation.break_door": {},
         "minecraft:behavior.break_door": {
@@ -237,13 +238,150 @@
             "minecraft:stained_glass_pane"
           ]
         }
+      },
+      "apoc:regional_law": {
+        "minecraft:health": {
+          "value": 500,
+          "max": 500
+        },
+        "minecraft:attack": {
+          "damage": 40
+        }
+      },
+      "apoc:regional_outlaw": {
+        "minecraft:health": {
+          "value": 600,
+          "max": 600
+        },
+        "minecraft:attack": {
+          "damage": 140
+        }
+      },
+      "apoc:regional_severe": {
+        "minecraft:health": {
+          "value": 700,
+          "max": 700
+        },
+        "minecraft:attack": {
+          "damage": 380
+        }
+      },
+      "apoc:regional_knockback_immune": {
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_22000": {
+        "minecraft:health": {
+          "value": 22000,
+          "max": 22000
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_26400": {
+        "minecraft:health": {
+          "value": 26400,
+          "max": 26400
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_30800": {
+        "minecraft:health": {
+          "value": 30800,
+          "max": 30800
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_35200": {
+        "minecraft:health": {
+          "value": 35200,
+          "max": 35200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
       }
     },
     "events": {
+      "apoc:regional_extraction": {"add": {"component_groups": ["apoc:regional_extraction"]}},
       "apoc:enable_extraction_breach": {
         "add": {
           "component_groups": [
             "apoc:extraction_breacher"
+          ]
+        }
+      },
+      "apoc:regional_law": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_law"
+          ]
+        }
+      },
+      "apoc:regional_outlaw": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_outlaw"
+          ]
+        }
+      },
+      "apoc:regional_severe": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_severe"
+          ]
+        }
+      },
+      "apoc:regional_knockback_immune": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_knockback_immune"
+          ]
+        }
+      },
+      "apoc:archive_22000": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_22000"
+          ]
+        }
+      },
+      "apoc:archive_26400": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_26400"
+          ]
+        }
+      },
+      "apoc:archive_30800": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_30800"
+          ]
+        }
+      },
+      "apoc:archive_35200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_35200"
           ]
         }
       }

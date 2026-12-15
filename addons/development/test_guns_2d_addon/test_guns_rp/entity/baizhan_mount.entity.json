@@ -4,29 +4,18 @@
     "description": {
       "identifier": "test_gun:baizhan_mount",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flux": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/baizhan",
-        "f1": "textures/entity/dynamic/baizhan_f1",
-        "f2": "textures/entity/dynamic/baizhan_f2",
-        "f3": "textures/entity/dynamic/baizhan_f3",
-        "f4": "textures/entity/dynamic/baizhan_f4",
-        "f5": "textures/entity/dynamic/baizhan_f5",
-        "f6": "textures/entity/dynamic/baizhan_f6",
-        "f7": "textures/entity/dynamic/baizhan_f7",
-        "f8": "textures/entity/dynamic/baizhan_f8"
+        "default": "textures/entity/baizhan_fort",
+        "flux": "textures/entity/night/flow",
+        "twin": "textures/entity/ea/baizhan"
       },
       "geometry": {
-        "default": "geometry.baizhan_mount",
-        "f1": "geometry.baizhan_mount_f1",
-        "f2": "geometry.baizhan_mount_f2",
-        "f3": "geometry.baizhan_mount_f3",
-        "f4": "geometry.baizhan_mount_f4",
-        "f5": "geometry.baizhan_mount_f5",
-        "f6": "geometry.baizhan_mount_f6",
-        "f7": "geometry.baizhan_mount_f7",
-        "f8": "geometry.baizhan_mount_f8"
+        "default": "geometry.tg3d.ea_fort_base",
+        "flux": "geometry.tg3d.ea_fort_flux",
+        "twin": "geometry.tg3d.ea_fort_twin"
       },
       "animations": {
         "aim": "animation.baizhan.mount_aim",
@@ -37,13 +26,23 @@
       "scripts": {
         "animate": [
           "aim"
+        ],
+        "pre_animation": [
+          "v.fort_open=math.clamp(q.life_time*1.28,0,1);",
+          "v.fort_phase=q.property('test_gun:barrier');",
+          "v.fort_field=math.clamp((q.life_time-0.78)*4.6,0,1);",
+          "v.fort_eye=q.distance_from_camera*math.abs(math.sin(q.rotation_to_camera(0)));",
+          "v.fort_local=v.fort_eye>1.0 && v.fort_eye<1.75 && q.distance_from_camera*math.cos(q.rotation_to_camera(0))<0.52;",
+          "v.fort_pitch=v.fort_local ? q.camera_rotation(0) : q.property('test_gun:aim_pitch');"
         ]
       },
       "particle_effects": {
         "muzzle_flash": "test_gun:muzzle_flash_circle"
       },
       "render_controllers": [
-        "controller.render.baizhan.mount"
+        "controller.render.baizhan.mount",
+        "controller.render.baizhan.mount_flux",
+        "controller.render.tg3d.ea_fort_twin"
       ]
     }
   }

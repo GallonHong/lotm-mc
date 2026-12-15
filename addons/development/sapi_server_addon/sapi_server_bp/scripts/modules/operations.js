@@ -282,16 +282,24 @@ export class OperationsManager {
 
  static openPlayerMenu(player, onBack = null) {
   if (!allowOrdinaryAction(player)) return false;
-  const { date, settings } = this.getDayInfo();
+  const { day, date, settings } = this.getDayInfo();
   const state = this.getDailyState(player);
   const pending = this.getPending(player);
+  const claimed=state.lastDay===day;
+  const chain=claimed || state.lastDay===day-1 ? state.streak : 0;
+  const today=this.getDailyReward(claimed ? chain : chain+1,settings);
+  const sign=settings.dailyEnabled ? (claimed ? "§a今日已签到" : "§e今日签到") : "§7签到已关闭";
   const actions = [];
-  const form = new ActionFormData().title("§l§e每日福利").body(`§e服务器日期: §e${date}\n§e连续签到: §a${state.streak} 天 §8| 累计 ${state.total} 天\n§e待领取奖励: §e${pending.length}`);
+  const form = new ActionFormData().title("§l§e每日福利")
+   .body("§f"+date+"   §7累计 §e"+state.total+" §7天\n§7连续签到  §e"+chain+" §7天    周期第 §e"+today.day+" §7天");
   const add = (label, icon, action) => { form.button(label, icon); actions.push(action); };
-  add(`§l§a今日签到\n§r§8${settings.dailyEnabled ? "领取七日循环奖励" : "管理员已关闭"}`, "textures/ui/gift_square", () => { this.claimDaily(player); this.openPlayerMenu(player, onBack); });
-  add(`§l§6输入兑换码\n§r§8${settings.redeemEnabled ? "领取服务器活动奖励" : "管理员已关闭"}`, "textures/ui/Trade2", () => this.openRedeemModal(player, onBack));
-  add(`§l§b待领取奖励\n§r§8当前 ${pending.length} 项`, "textures/ui/icon_recipe_nature", () => this.openPendingMenu(player, onBack));
-  add("§l§8返回", "textures/ui/undo", () => onBack?.());
+  add(sign+"\n§f"+(settings.dailyEnabled ? today.reward.money+" 金币"+(today.reward.items.length?" + 物资":"") : "暂不可用"),
+   "textures/ui/gift_square", () => { if(!claimed && settings.dailyEnabled)this.claimDaily(player); this.openPlayerMenu(player,onBack); });
+  add("§e输入兑换码\n§f"+(settings.redeemEnabled ? "领取活动奖励" : "管理员已关闭"),
+   "textures/ui/Trade2", () => this.openRedeemModal(player,onBack));
+  add("§e待领取奖励\n§f"+(pending.length ? "可领取 "+pending.length+" 项" : "暂无待领奖励"),
+   "textures/ui/icon_recipe_nature", () => this.openPendingMenu(player,onBack));
+  add(onBack ? "§f返回首页" : "§f关闭", "textures/ui/undo", () => onBack?.());
   Utils.showForm(player, form, response => actions[response.selection]?.());
  }
 

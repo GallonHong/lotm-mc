@@ -1,4 +1,8 @@
+import { Hydration } from "./Hydration.js";
+import { participant } from "../pvp/PvpLifePolicy.js";
 import { world, system } from "@minecraft/server";
+
+const NO_BUFFS = Object.freeze({ hasWarming: false, hasCooling: false, tempOffset: 0 });
 
 export class DietThermoregulation {
  // 玩家当前临时 Buff: warmingBuffTicks, coolingBuffTicks
@@ -15,7 +19,9 @@ export class DietThermoregulation {
     const { source: player, itemStack: item } = event;
     if (!player || player.typeId !== "minecraft:player" || !item) return;
 
+    if (participant(player) || item.getLore?.().some(line=>line.startsWith("PVP_MATCH:"))) return;
     this.handleConsumption(player, item.typeId);
+    Hydration.consume(player,item);
    });
   }
  }
@@ -100,30 +106,24 @@ export class DietThermoregulation {
   * 获取玩家体温调节增益数据
   */
  static getBuffData(player) {
-  if (!this.playerBuffs.has(player.id)) {
-   this.playerBuffs.set(player.id, {
-    warmingTicks: 0,
-    coolingTicks: 0,
-    tempOffset: 0
-   });
-  }
-  return this.playerBuffs.get(player.id);
+  return this.playerBuffs.get(player.id) ?? { warmingTicks: 0, coolingTicks: 0, tempOffset: 0 };
  }
 
  /**
   * 设置玩家体温调节增益数据
   */
  static setBuffData(player, data) {
-  this.playerBuffs.set(player.id, data);
+  if (data.warmingTicks || data.coolingTicks || data.tempOffset) this.playerBuffs.set(player.id, data);
+  else this.playerBuffs.delete(player.id);
  }
 
  /**
   * 每秒更新 Buff 衰减与体温偏移衰减
   */
  static updatePlayerBuffs(player) {
-  if (!player || !player.isValid) return { hasWarming: false, hasCooling: false, tempOffset: 0 };
-
-  const data = this.getBuffData(player);
+  if (!player?.isValid) return NO_BUFFS;
+  const data = this.playerBuffs.get(player.id);
+  if (!data) return NO_BUFFS;
 
   if (data.warmingTicks > 0) data.warmingTicks = Math.max(0, data.warmingTicks - 20);
   if (data.coolingTicks > 0) data.coolingTicks = Math.max(0, data.coolingTicks - 20);

@@ -1,32 +1,21 @@
+import { onlinePlayers } from "../runtime/online.js";
 import { world, system } from "@minecraft/server";
 import { SeasonManager, SEASONS } from "./SeasonManager.js";
 import { TemperatureManager } from "../temperature/TemperatureManager.js";
 
-/**
- * 原生轻量季节自然演变与环境氛围引擎 (高性能优化版)
- * - 针对性能进行深度裁剪与稀疏化调度：彻底剔除重型发射器粒子 (*_emitter)
- * - 凛冬：极轻量室外自然积雪 (snow_layer)、水面结冰 (ice)、低频稀疏雪花微粒
- * - 初春：冰雪自然消融归还大地与水源、零环境粒子负载
- * - 盛夏：烈日艳阳、积雪彻底融净、零环境粒子负载
- * - 金秋：仅在处于树冠下方时极低频飘落单颗落叶粒子
- * - 性能保证：每 4 秒 (80 Ticks) 仅采样 2 个点位，无持续粒子发射器，确保多人联机与低配设备满帧运行
- */
+import { LivingSeasons } from "./LivingSeasons.js";
+
+// Terrain keeps its own slower cadence and never runs for empty worlds.
+const MAX_CELLS = 6;
+let cursor = 0;
 export class SeasonalEnvironment {
  /**
   * 初始化环境演变循环
   */
- static init() {
-  console.warn("[SeasonalEnvironment] Seasonal Natural Environment System (Optimized) initializing...");
-
-  // 每 80 Ticks (4 秒) 执行一次极轻量自然演变与环境微效
-  system.runInterval(() => {
-   this.updateEnvironment();
-  }, 80);
-
-  // 每 1200 Ticks (60 秒) 检查并智能校准季节天气
-  system.runInterval(() => {
-   this.updateSeasonalWeather();
-  }, 1200);
+ static init(onSurface,onRoster) {
+  this.onRoster=onRoster;
+  this.onSurface=onSurface;
+  LivingSeasons.init(()=>this.updateEnvironment(),()=>this.updateSeasonalWeather());
  }
 
  /**
@@ -63,36 +52,44 @@ export class SeasonalEnvironment {
    const overworld = world.getDimension("overworld");
    if (!overworld) return;
 
-   if (seasonInfo.id === SEASONS.WINTER) {
-    // 凛冬时节：高概率维持降水 (在低温下表现为暴风雪)
-    if (Math.random() < 0.70) {
-     overworld.runCommand("weather rain 1200");
-    }
-   } else if (seasonInfo.id === SEASONS.SUMMER) {
-    // 盛夏酷暑：多维持艳阳晴空
-    if (Math.random() < 0.85) {
-     overworld.runCommand("weather clear 1200");
-    }
-   }
+   // Let existing weather expire naturally. Do not clear active events.
+   const chance={spring:.2,summer:.12,fall:.24,winter:.36}[seasonInfo.id];
+   if(Math.random()>=chance)return;
+   const storm=seasonInfo.id===SEASONS.SUMMER && Math.random()<.45;
+   overworld.runCommand("weather "+(storm?"thunder":"rain")+" "+(90+Math.floor(Math.random()*90)));
   } catch {}
  }
 
  /**
-  * 主环境演变更新逻辑 (每 4 秒运行一次，每个玩家仅采样 2 次)
+  * 主环境演变更新逻辑 (每 4 秒运行一次，同位置的玩家共享采样)
   */
  static updateEnvironment() {
   const seasonInfo = SeasonManager.getSeasonInfo();
   const seasonId = seasonInfo.id;
 
-  for (const player of world.getAllPlayers()) {
-   if (!player || !player.isValid) continue;
-
-   const dim = player.dimension;
-   if (dim.id !== "minecraft:overworld") continue;
-
-   const pLoc = player.location;
-   const zoneType = TemperatureManager.resolvePlayerZoneType(player);
-   const isSafeZone = (zoneType === "safe");
+  const roster=onlinePlayers();
+  if(!roster.length)return;
+  try{this.onRoster?.(roster);}catch(e){if(!this.chapterWarned){this.chapterWarned=true;console.warn("[Hope101] "+e);}}
+  const cells=new Set();
+  const start=cursor%roster.length;
+  for(let n=0;n<Math.min(roster.length,18) && cells.size<MAX_CELLS;n++){
+   const index=(start+n)%roster.length;
+   cursor=index+1;
+   const player=roster[index];
+   if(!player?.isValid || player.dimension.id!=="minecraft:overworld" ||
+      player.hasTag("pvp:participant") || player.hasTag("weekly:participant") ||
+      player.hasTag("pvp:admission") || player.hasTag("weekly:admission") ||
+      player.hasTag("daily_in_dungeon") || player.hasTag("daily_valley_camera") || player.isInWater)continue;
+   const dim=player.dimension, pLoc=player.location;
+   const key=Math.floor(pLoc.x/16)+","+Math.floor(pLoc.y/16)+","+Math.floor(pLoc.z/16);
+   if(cells.has(key))continue;
+   cells.add(key);
+   if(this.onSurface?.(dim,pLoc))this.onSurface=undefined;
+   const isSafeZone=seasonId===SEASONS.WINTER && TemperatureManager.resolvePlayerZoneType(player)==="safe";
+   let surface;
+   try{surface=dim.getTopmostBlock({x:Math.floor(pLoc.x),z:Math.floor(pLoc.z)});}catch{continue;}
+   if(!surface || (surface.y>pLoc.y+1.8 && !surface.typeId.includes("leaves")))continue;
+   if(isSafeZone)continue;
 
    // ==========================================
    // 1. 周边地面自然方块极轻量演变采样 (仅随机 2 个水平坐标)
@@ -140,80 +137,6 @@ export class SeasonalEnvironment {
     } catch {}
    }
 
-   // ==========================================
-   // 2. 沉浸式季节微氛围处理 (极轻量、零持续发射器)
-   // ==========================================
-   this.handleAtmosphericEffects(player, seasonId, isSafeZone);
   }
- }
-
- /**
-  * 极轻量季节特定氛围微粒子处理
-  */
- static handleAtmosphericEffects(player, seasonId, isSafeZone) {
-  const dim = player.dimension;
-  const pLoc = player.location;
-  if (dim.id !== "minecraft:overworld") return;
-
-  try {
-   const px = Math.floor(pLoc.x), py = Math.floor(pLoc.y), pz = Math.floor(pLoc.z);
-   const topBlock = dim.getTopmostBlock({ x: px, z: pz });
-   const isOutdoors = !topBlock || pLoc.y >= topBlock.y - 2;
-   const groundBlock = dim.getBlock({ x: px, y: py - 1, z: pz });
-   const gid = groundBlock?.typeId || "";
-   const isSnowGround = gid.includes("snow") || gid.includes("ice");
-   const isSandGround = gid.includes("sand");
-   const isSnowEnv = isSnowGround || (seasonId === SEASONS.WINTER && !isSafeZone);
-   const tod = world.getTimeOfDay();
-   const isDay = tod < 12500 || tod > 23000;
-   const isNight = tod >= 13000 && tod <= 22800;
-
-   const randOffset = (rangeX, minY, maxY) => ({
-    x: pLoc.x + (Math.random() - 0.5) * rangeX,
-    y: pLoc.y + minY + Math.random() * (maxY - minY),
-    z: pLoc.z + (Math.random() - 0.5) * rangeX
-   });
-
-   // ---------------- 1. 雪地 / 凛冬：吹雪微粒 + 人物呼吸白气 ----------------
-   if (isSnowEnv) {
-    if (isOutdoors && Math.random() < 0.55) {
-     dim.spawnParticle("faded_wasteland:snow_drift", randOffset(10, 0.4, 2.6));
-     if (Math.random() < 0.45) dim.spawnParticle("minecraft:snowflake_particle", randOffset(8, 1.2, 2.8));
-    }
-    if (Math.random() < 0.50) {
-     const view = player.getViewDirection?.() || { x: 0, y: 0, z: 1 };
-     dim.spawnParticle("faded_wasteland:cold_breath", {
-      x: pLoc.x + view.x * 0.42,
-      y: pLoc.y + 1.48 + view.y * 0.25,
-      z: pLoc.z + view.z * 0.42
-     });
-    }
-    if (isOutdoors && Math.random() < 0.05) {
-     player.runCommand("playsound ambient.weather.rain @s ~~~ 0.1 0.5");
-    }
-   }
-   // ---------------- 2. 沙漠：贴地扬沙 ----------------
-   else if (isOutdoors && isSandGround) {
-    if (Math.random() < 0.65) {
-     dim.spawnParticle("faded_wasteland:desert_sand", randOffset(10, 0.15, 1.1));
-    }
-   }
-   // ---------------- 3. 草地 / 林地：落叶微粒 ----------------
-   else if (isOutdoors) {
-    if (Math.random() < (seasonId === SEASONS.FALL ? 0.65 : 0.35)) {
-     dim.spawnParticle("faded_wasteland:wind_leaves", randOffset(10, 1.0, 3.2));
-    }
-   }
-
-   // ---------------- 4. 白天露天：丁达尔暖光浮尘 ----------------
-   if (isOutdoors && isDay && Math.random() < 0.55) {
-    dim.spawnParticle("faded_wasteland:sun_dust", randOffset(8, 0.6, 2.8));
-   }
-
-   // ---------------- 5. 夜晚草地/林间：萤火虫 ----------------
-   if (isOutdoors && isNight && !isSnowEnv && !isSandGround && Math.random() < 0.55) {
-    dim.spawnParticle("faded_wasteland:firefly", randOffset(10, 0.4, 2.2));
-   }
-  } catch {}
  }
 }

@@ -1,0 +1,67 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:dbss_veil",
+      "basic_render_parameters": {
+        "texture": "textures/particle/dbss_mote",
+        "material": "particles_blend"
+      }
+    },
+    "components": {
+      "minecraft:emitter_shape_point": {},
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 24
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.04
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": ".52+.42*v.particle_random_3"
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": true
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "(.28+.45*(v.particle_age/v.particle_lifetime))*math.cos(360*v.particle_random_1+140*(v.particle_age/v.particle_lifetime))",
+          "1.36*(v.particle_random_2-.5)+.76*(v.particle_age/v.particle_lifetime)",
+          "(.28+.45*(v.particle_age/v.particle_lifetime))*math.sin(360*v.particle_random_1+140*(v.particle_age/v.particle_lifetime))"
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          ".012+.043*v.particle_random_4*(1-(v.particle_age/v.particle_lifetime))",
+          ".012+.043*v.particle_random_4*(1-(v.particle_age/v.particle_lifetime))"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 4,
+          "texture_height": 4,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            4,
+            4
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          ".13+.14*v.particle_random_1",
+          ".1+.12*v.particle_random_1",
+          ".12+.1*v.particle_random_1",
+          ".84*(1-(v.particle_age/v.particle_lifetime))"
+        ]
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0,360)",
+        "rotation_rate": 170
+      }
+    }
+  }
+}

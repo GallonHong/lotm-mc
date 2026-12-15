@@ -1,3 +1,4 @@
+import { rewardNotice } from "./rewardToast.js";
 import { allowOrdinaryAction, isMatchLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
@@ -220,8 +221,7 @@ export class EconomyManager {
   Utils.tell(fromPlayer, `§a成功向玩家 §e${toPlayer.name} §a转账 ${Utils.formatCurrency(val)}`);
   Utils.sound.success(fromPlayer);
 
-  Utils.tell(toPlayer, `§e收到来自玩家 §a${fromPlayer.name} §e的转账：${Utils.formatCurrency(val)}`);
-  Utils.sound.buy(toPlayer);
+  rewardNotice(toPlayer,"coin",val);
 
   return { success: true, message: "转账成功！" };
  }
@@ -236,19 +236,10 @@ export class EconomyManager {
   const balance = this.getBalance(player);
   const form = new ActionFormData()
    .title("§l§6个人银行与资产")
-   .body(
-    `§8═════════════════════════\n` +
-    `§e玩家姓名: §e${player.name}\n` +
-    `§e当前资产: ${Utils.formatCurrency(balance)}\n` +
-    `§8═════════════════════════\n` +
-    `§8请选择你要进行的资金操作：`
-   )
-   .button("§l§2玩家转账\n§r§8向在线玩家汇款", "textures/ui/Trade2")
-   .button("§l§e财富排行榜\n§r§8查看全服富豪榜单", "textures/ui/achievements");
-
-  if (onBack) {
-   form.button("§l§c返回上级\n§r§8返回主菜单", "textures/ui/cancel");
-  }
+   .body("§f"+player.name+"\n§7可用余额  §6"+Utils.formatCurrency(balance))
+   .button("§e玩家转账\n§f向在线玩家汇款", "textures/ui/Trade2")
+   .button("§e财富排行\n§f查看服务器排名", "textures/ui/achievements")
+   .button(onBack ? "§f返回首页" : "§f关闭", "textures/ui/cancel");
 
   Utils.showForm(player, form, (res) => {
    if (!allowOrdinaryAction(player)) return;

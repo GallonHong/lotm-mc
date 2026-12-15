@@ -1,0 +1,69 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "test_gun:ink_splash",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/spark"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 7
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.46
+      },
+      "minecraft:particle_initial_speed": 1.35,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          0.125,
+          0.14
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 8,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          0.05,
+          0.48,
+          0.43,
+          "math.clamp((1-v.particle_age/v.particle_lifetime)*2,0,1)"
+        ]
+      },
+      "minecraft:emitter_shape_disc": {
+        "radius": 0.18,
+        "plane_normal": [
+          0,
+          1,
+          0
+        ],
+        "surface_only": true,
+        "direction": "outwards"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          1.4,
+          0
+        ],
+        "linear_drag_coefficient": 0.8
+      }
+    }
+  }
+}

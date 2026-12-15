@@ -1,0 +1,53 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "xp_backrooms:heat_flash",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/xp/backrooms/particle/glow_square"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.31
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_motion_dynamic": {},
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "1.14 * (0.48 + 0.52 * math.min(1, variable.particle_age / 0.055))",
+          "1.14 * (0.48 + 0.52 * math.min(1, variable.particle_age / 0.055))"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 20,
+          "texture_height": 20,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            20,
+            20
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          0.46,
+          0.09,
+          "math.max(0, 1 - variable.particle_age / variable.particle_lifetime)"
+        ]
+      }
+    }
+  }
+}

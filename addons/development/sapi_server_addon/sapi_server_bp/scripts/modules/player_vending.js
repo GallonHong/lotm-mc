@@ -1,3 +1,5 @@
+import { isNavigation } from "./navigationItem.js";
+import { rewardNotice } from "./rewardToast.js";
 import { allowOrdinaryAction, isMatchLocked } from "./match_access.js";
 import { world, system, BlockPermutation, ItemStack } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
@@ -5,6 +7,7 @@ import { Config } from "../config.js";
 import { Utils } from "../utils.js";
 import { EconomyManager } from "./economy.js";
 import { Integration } from "./integration.js";
+import { rule,propertyAt,book } from "./propertyRegistry.js";
 import { RegionManager } from "./region.js";
 import { LandManager } from "./land.js";
 import { MarketManager } from "./market.js";
@@ -161,13 +164,17 @@ export class PlayerVendingManager {
   if (!WantedManager.requireOfficialTrade(player)) return;
   const lower = clickedBlock.above();
   const upper = lower?.above();
+  if(lower&&LandManager.manors?.affected(lower.dimension.id,lower.location))return Utils.tell(player,"§e攻防期间暂停部署。");
   if (!isAir(lower) || !isAir(upper)) return Utils.tell(player, "§c贩卖机需要连续两格空闲空间。");
   if (this.ownerCount(player.name) >= Number(this.settings().maxMachinesPerPlayer || 2)) return Utils.tell(player, "§c你拥有的玩家贩卖机已经达到上限。");
+  if([lower,upper].some(b=>rule(player,b.location,"allowPlace")===false))return Utils.tell(player,"§e该房产未授予部署权限。");
   const plot = LandManager.getPlot(lower.dimension.id, Utils.getChunkCoords(lower.location).chunkX, Utils.getChunkCoords(lower.location).chunkZ);
   if (plot && !LandManager.hasPermission(player, plot)) return Utils.tell(player, "§c不能在其他玩家的领地部署贩卖机。");
   const zone = Integration.resolveCurrentZone(lower.dimension.id, lower.location);
   if ((zone.type !== "safe" || zone.source === "plot") && !RegionManager.isAllowed(player, lower.location, "allowPlace")) return Utils.tell(player, "§c此管理员保护区禁止部署玩家贩卖机。");
-  const cityFee = zone.type === "safe" ? Number(this.settings().cityPlacementFee || 5000) : 0;
+  const room=propertyAt(lower.dimension.id,lower.location),head=propertyAt(upper.dimension.id,upper.location);
+  const waived=room?.part==="room"&&head?.part==="room"&&room.p===head.p&&room.p.kind==="city"&&book(room.p).owner===player.id;
+  const cityFee = !waived&&zone.type === "safe" ? Number(this.settings().cityPlacementFee || 5000) : 0;
   if (!EconomyManager.hasBalance(player, cityFee)) return Utils.tell(player, `§c在主城经营需要 ${Utils.formatCurrency(cityFee)} 许可费。`);
   const id = this.coordinateId(lower.dimension.id, lower.location);
   if (this.get(id)) return Utils.tell(player, "§c这个位置已经登记了另一台贩卖机。");
@@ -271,7 +278,7 @@ export class PlayerVendingManager {
   const entries = [];
   for (let slot = 0; slot < (container?.size || 0); slot++) {
    const item = container.getItem(slot);
-   if (item && item.typeId !== ITEM_ID) entries.push({ slot, item });
+   if (item && !isNavigation(item) && item.typeId !== ITEM_ID) entries.push({ slot, item });
   }
   if (!entries.length) return Utils.tell(player, "§f背包里没有可以上架的商品。");
   const form = new ModalFormData().title("§l上架贩卖机商品")
@@ -364,7 +371,7 @@ export class PlayerVendingManager {
    if (latest && !this.requirePhysicalAccess(player, latest)) return;
    const selected = latest?.listings.find(value => value.id === listingId);
    const amount = Math.max(1, Math.min(Number(selected?.amount || 0), Math.floor(Number(response.formValues?.[0]) || 1)));
-   if (!latest || !selected || amount < 1) return Utils.tell(player, "§c商品已经售完。");
+   if (!latest || !selected || isNavigation(selected) || amount < 1) return Utils.tell(player, "§c商品已经售完。");
    const total = selected.unitPrice * amount;
    if (!EconomyManager.removeBalance(player, total)) return Utils.tell(player, `§c购买需要 ${Utils.formatCurrency(total)}。`);
    if (!MarketManager.giveListingItem(player, selected, amount)) {
@@ -376,10 +383,10 @@ export class PlayerVendingManager {
    latest.pendingCoins = Math.max(0, Number(latest.pendingCoins || 0)) + total;
    this.save(latest);
    Integration.recordDailySale(latest.ownerName, total);
-   try { player.runCommand("scriptevent daily:vending_buy"); } catch {}
+   if (total > 0) try { player.runCommand("scriptevent daily:vending_buy"); } catch {}
    BattlePassManager.recordEvent(player, "player_trade", 1);
    AuditManager.log("vending_sale", player, latest.id, `${selected.typeId} x${amount} total=${total} seller=${latest.ownerName}`);
-   Utils.tell(player, `§a购买成功，共支付 ${Utils.formatCurrency(total)}。`);
+   rewardNotice(player,"item",amount,selected.typeId,MarketManager.getDisplayName(selected),"",false,total);
    Utils.sound.buy(player);
   });
  }
@@ -394,8 +401,7 @@ export class PlayerVendingManager {
   this.save(current);
   EconomyManager.addBalance(player, amount);
   AuditManager.log("vending_collect", player, current.id, `amount=${amount}`);
-  Utils.tell(player, `§a已领取 ${Utils.formatCurrency(amount)}。`);
-  Utils.sound.success(player);
+  rewardNotice(player,"coin",amount);
  }
 
  static openRename(player, state, initial = false) {

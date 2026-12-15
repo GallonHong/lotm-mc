@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.tg3d.ar7": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            {
+              "ar7_reload_tactical": "v.ar7_action && v.tg3d_kind == 2 && !v.ar7_empty"
+            },
+            {
+              "ar7_reload_empty": "v.ar7_action && v.tg3d_kind == 2 && v.ar7_empty"
+            },
+            {
+              "ar7_inspect": "v.ar7_action && v.tg3d_kind == 5 && !v.ar7_empty"
+            },
+            {
+              "ar7_inspect_empty": "v.ar7_action && v.tg3d_kind == 5 && v.ar7_empty"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

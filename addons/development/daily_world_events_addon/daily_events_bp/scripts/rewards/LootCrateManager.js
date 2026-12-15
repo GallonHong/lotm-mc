@@ -1,3 +1,9 @@
+import {ordinaryLoot} from "./lootCratePools.js";
+import {trimCrate} from "./crateYield.js";
+import {citySupply} from "./citySupply.js";
+import {scaleLoot} from "../regionalSupply.js";
+import {IntegrationBridge} from "../integration/IntegrationBridge.js";
+import { Deadlines } from "../runtime/deadlines.js";
 import { isPvpPlayer, isPvpArea } from "../pvpIsolation.js";
 import { world, system } from "@minecraft/server";
 import { CONFIG } from "../config.js";
@@ -42,6 +48,9 @@ function rollCoins(coins) {
 
 export class LootCrateManager {
  static states = new Map();
+ static deadlines = new Deadlines();
+ static wakeTick = Infinity;
+ static wakeId;
  static interactionTicks = new Map();
 
  static coordinateKey(block) {
@@ -59,10 +68,33 @@ export class LootCrateManager {
     if (!key.startsWith(CONFIG.lootCrateStatePrefix)) continue;
     try {
      const state = JSON.parse(world.getDynamicProperty(key));
-     if (state?.coordinateKey && Number.isFinite(Number(state.readyAt))) this.states.set(state.coordinateKey, { ...state, propertyKey: key });
+     if (state?.coordinateKey && Number.isFinite(Number(state.readyAt))) {
+      state.propertyKey = key;
+      this.states.set(state.coordinateKey, state);
+      this.deadlines.add(Number(state.readyAt), state);
+     }
     } catch {}
    }
   } catch {}
+  this.schedule();
+ }
+
+ static schedule() {
+  const at = this.deadlines.first();
+  if (!Number.isFinite(at)) return;
+  // Recheck the wall clock within the original reset window after server lag.
+  const delay = Math.max(1, Math.min(CONFIG.lootCrateResetScanTicks, Math.ceil((at - Date.now()) / 50)));
+  const tick = system.currentTick + delay;
+  if (tick >= this.wakeTick) return;
+  if (this.wakeId !== undefined) system.clearRun(this.wakeId);
+  this.wakeTick = tick;
+  this.wakeId = system.runTimeout(() => {
+   this.wakeId = undefined;
+   this.wakeTick = Infinity;
+   try { this.tick(); }
+   catch (error) { console.warn(`[DailyEvents] loot crate reset failed: ${error}`); }
+   finally { this.schedule(); }
+  }, delay);
  }
 
  static bundle(tier) {
@@ -70,7 +102,7 @@ export class LootCrateManager {
   const items = [];
   const rolls = Array.isArray(pool.rolls) ? randomInt(pool.rolls[0], pool.rolls[1]) : Math.max(0, Number(pool.rolls) || 0);
   for (let roll = 0; roll < rolls; roll++) {
-   const entry = chooseWeighted(pool.entries);
+   const entry = ordinaryLoot(tier,pool.entries,chooseWeighted);
    if (!entry) continue;
    const amount = randomInt(entry.min, entry.max);
    const existing = items.find(item => item.id === entry.id && String(item.name || "") === String(entry.name || ""));
@@ -161,24 +193,32 @@ export class LootCrateManager {
   const next = { coordinateKey, propertyKey, dimension: block.dimension.id, location: { ...block.location }, tier, readyAt };
   if (!this.setOpened(block, true)) return true;
   this.states.set(coordinateKey, next);
+  this.deadlines.add(readyAt, next);
+  this.schedule();
   try { world.setDynamicProperty(propertyKey, JSON.stringify(next)); } catch {}
   const bundle = this.bundle(tier);
-  if (block.dimension.id === "apoc_extract:city" && bundle.coins > 0) {
-   bundle.coins = Math.floor(bundle.coins * 0.5);
+  if(block.dimension.id==="minecraft:overworld" && !pool.requiredKey && tier!=="mythic" && !player.hasTag?.("daily_in_dungeon") && !player.hasTag?.("weekly:participant")){
+   const zone=IntegrationBridge.resolveZone(block.dimension.id,block.location);
+   scaleLoot(bundle,zone.level,zone.name,({common:1,rare:1,epic:1,legendary:2,scavenger:1})[tier]||1);
   }
-  RewardManager.grantBundle(player, bundle, `crate:${coordinateKey}:${readyAt}`, `loot_crate:${tier}`);
-  DailyQuestManager.onLootCrateOpened(player, tier);
+  if (block.dimension.id === "apoc_extract:city") citySupply(bundle,tier);
+  trimCrate(bundle, block.dimension.id === "apoc_extract:city");
+  if(!RewardManager.grantBundle(player, bundle, `crate:${coordinateKey}:${readyAt}`, `loot_crate:${tier}`))return true;
+  DailyQuestManager.onLootCrateOpened(player, tier,block.location);
   HopePostManager.record(player, "crates", 1);
   return true;
  }
 
  static tick() {
   const now = Date.now();
-  for (const [coordinateKey, state] of this.states) {
-   if (state.readyAt > now) continue;
+  // Bound large simultaneous expirations and unloaded chunk probes per tick.
+  for (let n = 0; n < 16 && this.deadlines.first() <= now; n++) {
+   const state = this.deadlines.pop();
+   const coordinateKey = state.coordinateKey;
+   if (this.states.get(coordinateKey) !== state) continue;
    let dimension;
-   try { dimension = world.getDimension(state.dimension); } catch { continue; }
    try {
+    dimension=world.getDimension(state.dimension);
     const block = dimension.getBlock(state.location);
     // 未加载区块可能返回 undefined；保留持久状态，等区块重新加载后再复原。
     if (!block) continue;
@@ -188,7 +228,11 @@ export class LootCrateManager {
     }
     if (!this.setOpened(block, false)) continue;
     this.clearCooldown(coordinateKey, state);
-   } catch {}
+   } catch {} finally {
+    if (this.states.get(coordinateKey) === state) {
+     this.deadlines.add(now + CONFIG.lootCrateResetScanTicks * 50, state);
+    }
+   }
   }
  }
 }

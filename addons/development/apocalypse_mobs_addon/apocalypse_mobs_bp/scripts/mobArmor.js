@@ -20,14 +20,15 @@ export function readMobArmor(entity) {
  return null;
 }
 
-export function assignMobArmor(entity, source, maximum, random = Math.random) {
+export function assignMobArmor(entity, source, maximum, random = Math.random, minimum = 0) {
  const existing = readMobArmor(entity);
  if (existing !== null) return existing;
  if (!entity || entity.typeId === "minecraft:player" || entity.typeId === "apoc:shelter_guard") return null;
  const max = Math.max(0, Math.min(MOB_ARMOR_MAX, Math.floor(Number(maximum) || 0)));
+ const min = Math.max(0, Math.min(max, Math.floor(Number(minimum) || 0)));
  const sample = Number(random());
  const bounded = Number.isFinite(sample) ? Math.max(0, Math.min(0.9999999999999999, sample)) : 0;
- const value = Math.min(max, Math.floor(bounded * (max + 1)));
+ const value = Math.min(max, min + Math.floor(bounded * (max - min + 1)));
  try {
   const tag = MOB_ARMOR_PREFIX + value;
   entity.addTag(tag);

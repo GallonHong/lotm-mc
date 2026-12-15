@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {getGunById} from '../test_guns_bp/scripts/data/guns.js';
+import {traceFlameCover,FLAMETHROWER as F} from '../test_guns_bp/scripts/data/flamethrower.js';
+import {recordImpact} from '../test_guns_bp/scripts/feature/utils/manorImpact.js';
+const read=name=>readFileSync(new URL('../test_guns_bp/scripts/feature/'+name+'.js',import.meta.url),'utf8');
+const src=read('shoot');
+const method=(text,start,end,env)=>Function(...Object.keys(env),'return class {'+text.slice(text.indexOf(start),text.indexOf(end,text.indexOf(start)))+'}')( ...Object.values(env));
+const wear=method(src,' static deductDurability',' static tick(',{EquipmentSlot:{Mainhand:0}});
+wear.playerShotCounts=new Map([['p',4]]);
+const dur={damage:0,maxDurability:150};
+let item={typeId:'test_gun:rpg',getComponent:()=>dur};
+const p={id:'p',isValid:true,getComponent:()=>({getEquipment:()=>item,setEquipment:(_,v)=>item=v}),dimension:{playSound(){}}};
+wear.deductDurability(p,getGunById(item.typeId));assert.equal(dur.damage,1);assert.equal(wear.playerShotCounts.get('p'),4);
+dur.damage=149;wear.deductDurability(p,getGunById(item.typeId));assert.equal(item,undefined);
+const gun=getGunById('test_gun:arc_emitter');
+let arcs=0,ammo=20;
+const system={currentTick:0};
+const manager=method(src,' static tick(player, gun)', '\n}',{system,pvpCanAttack:()=>true,ReloadManager:{isReloading:()=>false},SkillManager:{isOverdriveActive:()=>false},getCurrentAmmo:()=>ammo,setCurrentAmmo:(_,g,n)=>ammo=n,ArcEngine:{fireArc(){arcs++;}},GunVisuals:{fire(){}},showAmmoHUD(){},FireMode:{SEMI:'semi'},startUseSkillWeapons:new Set(),playWeaponAudio:()=>true});
+Object.assign(manager,{playerShooting:new Map([['p',true]]),lastFireUpdateTick:new Map(),playerCooldowns:new Map(),isTriggerDown:()=>true,deductDurability(){},refreshTriggerHeartbeat(){}});
+manager.tick(p,gun);assert.equal(arcs,1);assert.equal(ammo,19);
+for(let t=1;t<=8;t++){system.currentTick=t;manager.tick(p,gun);manager.tick(p,gun);}
+assert.equal(arcs,2);assert.equal(ammo,18);
+let fuel=2,events=[];
+const flame=method(read('flamethrowerEngine'),' static fire(s){',' static visual(',{system,F,unit:v=>v,traceFlameCover,recordImpact,FlamethrowerLocal:{pulse(){}},GunVisuals:{fire(){}},FlamethrowerWear:{reserve:()=>true,isBroken:()=>false},getCurrentAmmo:()=>fuel,setCurrentAmmo:(_,g,n)=>fuel=n});
+Object.assign(flame,{same:()=>true,visual(){}});
+Object.assign(p,{hasTag:k=>k==="sapi_manor_raider",getHeadLocation:()=>({x:.5,y:.5,z:.5}),getViewDirection:()=>({x:0,y:0,z:1}),dimension:{id:'minecraft:overworld',getBlock:pos=>({typeId:pos.z===3?'minecraft:stone':'minecraft:air'})},runCommand:c=>events.push(c)});
+const state={player:p,trigger:true,ready:true,holdUntil:100,nextPulse:0,mode:'local'};
+flame.fire(state);flame.fire(state);assert.equal(fuel,1);
+assert.deepEqual(events,['scriptevent sapi:manor_hit round 0 0 3 10']);
+
+const arcsDrawn=[];
+const arc=method(read('arcEngine'),' static drawLightningBeam','\n}',{tracerStyle:(...c)=>c,drawTracerSegment:(_,a,b,style)=>arcsDrawn.push({a,b,style})});
+const from={x:0,y:0,z:0},to={x:15,y:1,z:0};
+arc.drawLightningBeam({},from,to);
+const core=arcsDrawn.filter(q=>q.style[3]===.032);
+assert.equal(core[0].a,from);assert.equal(core.at(-1).b,to);
+assert(arcsDrawn.some(q=>q.style[3]===.018));assert(arcsDrawn.length<=27);

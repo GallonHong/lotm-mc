@@ -1,0 +1,128 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.nano_hive": {
+      "loop": true,
+      "bones": {
+        "hub": {
+          "rotation": [
+            0,
+            "q.life_time*94",
+            0
+          ],
+          "position": [
+            0,
+            "3+math.sin(q.life_time*230)*1.3",
+            0
+          ],
+          "scale": "math.clamp(0.25+q.life_time*3,0.25,1)"
+        },
+        "panel0": {
+          "rotation": [
+            "64*math.clamp(q.life_time*2.6,0,1)",
+            0,
+            0
+          ]
+        },
+        "drone0": {
+          "position": [
+            0,
+            "2*math.sin(q.life_time*380+0)",
+            "3*math.sin(q.life_time*190+0)"
+          ]
+        },
+        "drone0left": {
+          "rotation": [
+            0,
+            0,
+            "-44*math.sin(q.life_time*1950)"
+          ]
+        },
+        "drone0right": {
+          "rotation": [
+            0,
+            0,
+            "44*math.sin(q.life_time*1950)"
+          ]
+        },
+        "panel1": {
+          "rotation": [
+            "64*math.clamp(q.life_time*2.6,0,1)",
+            0,
+            0
+          ]
+        },
+        "panel2": {
+          "rotation": [
+            "64*math.clamp(q.life_time*2.6,0,1)",
+            0,
+            0
+          ]
+        },
+        "drone2": {
+          "position": [
+            0,
+            "2*math.sin(q.life_time*380+120)",
+            "3*math.sin(q.life_time*190+120)"
+          ]
+        },
+        "drone2left": {
+          "rotation": [
+            0,
+            0,
+            "-44*math.sin(q.life_time*1950)"
+          ]
+        },
+        "drone2right": {
+          "rotation": [
+            0,
+            0,
+            "44*math.sin(q.life_time*1950)"
+          ]
+        },
+        "panel3": {
+          "rotation": [
+            "64*math.clamp(q.life_time*2.6,0,1)",
+            0,
+            0
+          ]
+        },
+        "panel4": {
+          "rotation": [
+            "64*math.clamp(q.life_time*2.6,0,1)",
+            0,
+            0
+          ]
+        },
+        "drone4": {
+          "position": [
+            0,
+            "2*math.sin(q.life_time*380+240)",
+            "3*math.sin(q.life_time*190+240)"
+          ]
+        },
+        "drone4left": {
+          "rotation": [
+            0,
+            0,
+            "-44*math.sin(q.life_time*1950)"
+          ]
+        },
+        "drone4right": {
+          "rotation": [
+            0,
+            0,
+            "44*math.sin(q.life_time*1950)"
+          ]
+        },
+        "panel5": {
+          "rotation": [
+            "64*math.clamp(q.life_time*2.6,0,1)",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

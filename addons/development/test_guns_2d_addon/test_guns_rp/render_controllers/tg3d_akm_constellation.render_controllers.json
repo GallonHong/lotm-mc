@@ -45,7 +45,10 @@
           "inspectionOptic_glass_mesh0": "!v.tg3d_ads_requested && variable.tg3d_native_aim < 0.15"
         },
         {
-          "flash_mesh0": "variable.tg3d_gun == 20 && variable.tg3d_kind == 1 && variable.tg3d_progress < 0.2"
+          "flash": false
+        },
+        {
+          "flash_mesh0": false
         }
       ]
     },
@@ -77,6 +80,9 @@
         },
         {
           "galleryOptic_glass_mesh0": false
+        },
+        {
+          "flash": false
         },
         {
           "flash_mesh0": false

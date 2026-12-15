@@ -117,6 +117,7 @@ for (const [id,spec] of Object.entries(runtime.armorVehicles)) {
 // Exercise native layout selection and the script's boarding order, including a gunner boarding first.
 const arrangeSeats = vm.runInContext("arrangeSeats",context);
 context.VC = vm.runInContext("({vehicles,maxSpeedUpgrades,accelerationUpgrades})",context);
+vm.runInContext(read("../apocalypse_life_bp/scripts/runtime/ActiveMap.js").replace(/^import .*;$/gm,"").replace(/^export /gm,""),context);
 vm.runInContext(read("../apocalypse_life_bp/scripts/vehicles/VehicleClass.js").replace(/^import .*;$/gm,"").replace(/^export /gm,""),context);
 const VehicleClass = vm.runInContext("VehicleClass",context);
 context.InputPermissionCategory = {Dismount:8};
@@ -127,17 +128,28 @@ for (const id of Object.keys(runtime.armorVehicles)) {
  const properties = new Map();
  const movement = {currentValue:0,setCurrentValue(value){this.currentValue=value;}};
  const riders = [];
- const mount = {ejectRiders(){riders.length=0;},addRider(r){riders.push(r);return true;}};
+ let exits=0;const mount = {getRiders:()=>[...riders],ejectRiders(){exits++;riders.length=0;},addRider(r){riders.push(r);return true;}};
  const base = {isValid:true,dimension:{id:"overworld"},location:{x:0,y:0,z:0}};
- const vehicle = {...base,typeId:id,id:"vehicle",getProperty:()=>0,getVelocity:()=>({x:0,z:0}),
+ const vehicle = {...base,typeId:id,id:"vehicle",getProperty:()=>0,getDynamicProperty:key=>properties.get(key),getVelocity:()=>({x:0,z:0}),
   getComponent:key=>key==="movement"?movement:mount,triggerEvent(key){assert.ok(def.events[key]);},
   setDynamicProperty:(key,value)=>properties.set(key,value)};
  function player(id) {
   const props=new Map();
-  return {...base,id,getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v),
+  return {...base,id,getComponent:k=>k==="riding"&&riders.some(r=>r.id===id)?{entityRidingOn:vehicle}:undefined,
+   getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v),
    inputPermissions:{enabled:true,isPermissionCategoryEnabled(){return this.enabled;},setPermissionCategory(k,v){this.enabled=v;}}};
  }
  const driver=player("driver"),gunner=player("gunner"),passenger=player("passenger");
+ assert.equal(await arrangeSeats(vehicle,driver,null,[]),true);
+ const beforeJoin=exits;
+ assert.equal(await arrangeSeats(vehicle,driver,gunner,[]),true);
+ assert.deepEqual(riders,[driver,gunner]);assert.equal(exits,beforeJoin);
+ assert.equal(await arrangeSeats(vehicle,driver,gunner,[passenger]),true);
+ assert.deepEqual(riders,[driver,gunner,passenger]);assert.equal(exits,beforeJoin);
+ for(const group of [def.components,...Object.values(def.component_groups)]){
+  const ride=group["minecraft:rideable"];if(!ride)continue;
+  assert(ride.seats.every(s=>s.position[1]<def.components["minecraft:collision_box"].height));
+ }
  for (const [d,g,p,mode] of [[null,gunner,[],"gunner"],[driver,gunner,[passenger],"crew"],[driver,null,[gunner],"driver"],[null,null,[passenger],"passengers"]]) {
   assert.equal(await arrangeSeats(vehicle,d,g,p),true);
   assert.deepEqual(riders,[d,g,...p].filter(Boolean));

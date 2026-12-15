@@ -27,6 +27,13 @@ BASE_DIR = os.path.join(REPO_DIR, "addons", "development")
 
 # key -> (embedded folder name, source directory relative to addons/development)
 PACKS = {
+    "backrooms_dimension": {
+        "bp": ("backrooms_dimension_bp", "backrooms_addon/backrooms_dimension_bp"),
+    },
+    "backrooms": {
+        "bp": ("backrooms_bp", "backrooms_addon/backrooms_bp"),
+        "rp": ("backrooms_rp", "backrooms_addon/backrooms_rp"),
+    },
     "sapi_server": {
         "bp": ("sapi_server_bp", "sapi_server_addon/sapi_server_bp"),
         "rp": ("sapi_server_rp", "sapi_server_addon/sapi_server_rp"),
@@ -99,6 +106,8 @@ def main():
 
     world = os.path.abspath(args.world)
     selected = [name.strip() for name in args.packs.split(",") if name.strip()]
+    if "backrooms" in selected and "backrooms_dimension" not in selected:
+        selected.insert(selected.index("backrooms"), "backrooms_dimension")
     unknown = [name for name in selected if name not in PACKS]
     if unknown:
         sys.exit(f"[!] unknown packs: {', '.join(unknown)}\n    known: {', '.join(PACKS)}")

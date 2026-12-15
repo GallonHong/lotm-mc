@@ -1,34 +1,40 @@
 {
- "format_version": "1.12.0",
- "minecraft:recipe_shaped": {
- "description": {
-  "identifier": "ab_dr:craft_spawner_kamikaze"
- },
- "tags": [
-  "crafting_table"
- ],
- "pattern": [
-  "M M",
-  "PCB",
-  "M M"
- ],
- "key": {
-  "M": {
-  "item": "ab_dr:rotor_motor"
-  },
-  "P": {
-  "item": "ab_dr:blueprint_kamikaze"
-  },
-  "C": {
-  "item": "ab_dr:chip_t1"
-  },
-  "B": {
-  "item": "ab_dr:battery"
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ab_dr:craft_spawner_kamikaze"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MXM",
+      "PCB",
+      "MYM"
+    ],
+    "key": {
+      "M": {
+        "item": "ab_dr:rotor_motor"
+      },
+      "P": {
+        "item": "ab_dr:blueprint_kamikaze"
+      },
+      "C": {
+        "item": "ab_dr:chip_t1"
+      },
+      "B": {
+        "item": "ab_dr:battery"
+      },
+      "X": {
+        "item": "test_gun:part_tape"
+      },
+      "Y": {
+        "item": "test_gun:part_circuit"
+      }
+    },
+    "result": {
+      "item": "ab_dr:spawner_kamikaze",
+      "count": 1
+    }
   }
- },
- "result": {
-  "item": "ab_dr:spawner_kamikaze",
-  "count": 1
- }
- }
 }

@@ -180,7 +180,7 @@
       },
       "minecraft:behavior.melee_attack": {
         "priority": 3,
-        "speed_multiplier": 1.0,
+        "speed_multiplier": 1,
         "track_target": true
       },
       "minecraft:behavior.random_stroll": {
@@ -198,6 +198,11 @@
       }
     },
     "component_groups": {
+      "apoc:regional_extraction": {
+        "minecraft:attack": {
+          "damage": 360
+        }
+      },
       "apoc:extraction_breacher": {
         "minecraft:annotation.break_door": {},
         "minecraft:behavior.break_door": {
@@ -240,13 +245,334 @@
             "minecraft:birch_fence"
           ]
         }
+      },
+      "apoc:regional_law": {
+        "minecraft:health": {
+          "value": 220,
+          "max": 220
+        },
+        "minecraft:attack": {
+          "damage": 32
+        }
+      },
+      "apoc:regional_outlaw": {
+        "minecraft:health": {
+          "value": 280,
+          "max": 280
+        },
+        "minecraft:attack": {
+          "damage": 110
+        }
+      },
+      "apoc:regional_severe": {
+        "minecraft:health": {
+          "value": 360,
+          "max": 360
+        },
+        "minecraft:attack": {
+          "damage": 320
+        }
+      },
+      "apoc:regional_knockback_immune": {
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:valley_tutorial": {
+        "minecraft:health": {
+          "value": 1000,
+          "max": 1000
+        },
+        "minecraft:movement": {
+          "value": 0.1
+        },
+        "minecraft:attack": {
+          "damage": 0.4
+        }
+      },
+      "apoc:archive_750": {
+        "minecraft:health": {
+          "value": 750,
+          "max": 750
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_900": {
+        "minecraft:health": {
+          "value": 900,
+          "max": 900
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_1050": {
+        "minecraft:health": {
+          "value": 1050,
+          "max": 1050
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_1200": {
+        "minecraft:health": {
+          "value": 1200,
+          "max": 1200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_2100": {
+        "minecraft:health": {
+          "value": 2100,
+          "max": 2100
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_2520": {
+        "minecraft:health": {
+          "value": 2520,
+          "max": 2520
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_2940": {
+        "minecraft:health": {
+          "value": 2940,
+          "max": 2940
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_3360": {
+        "minecraft:health": {
+          "value": 3360,
+          "max": 3360
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_380": {
+        "minecraft:health": {
+          "value": 380,
+          "max": 380
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_456": {
+        "minecraft:health": {
+          "value": 456,
+          "max": 456
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_532": {
+        "minecraft:health": {
+          "value": 532,
+          "max": 532
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_608": {
+        "minecraft:health": {
+          "value": 608,
+          "max": 608
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
       }
     },
     "events": {
+      "apoc:regional_extraction": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_extraction"
+          ]
+        }
+      },
       "apoc:enable_extraction_breach": {
         "add": {
           "component_groups": [
             "apoc:extraction_breacher"
+          ]
+        }
+      },
+      "apoc:regional_law": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_law"
+          ]
+        }
+      },
+      "apoc:regional_outlaw": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_outlaw"
+          ]
+        }
+      },
+      "apoc:regional_severe": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_severe"
+          ]
+        }
+      },
+      "apoc:regional_knockback_immune": {
+        "add": {
+          "component_groups": [
+            "apoc:regional_knockback_immune"
+          ]
+        }
+      },
+      "apoc:valley_tutorial": {
+        "remove": {
+          "component_groups": [
+            "apoc:regional_law",
+            "apoc:regional_outlaw",
+            "apoc:regional_severe"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "apoc:valley_tutorial"
+          ]
+        }
+      },
+      "apoc:archive_750": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_750"
+          ]
+        }
+      },
+      "apoc:archive_900": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_900"
+          ]
+        }
+      },
+      "apoc:archive_1050": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1050"
+          ]
+        }
+      },
+      "apoc:archive_1200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1200"
+          ]
+        }
+      },
+      "apoc:archive_2100": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_2100"
+          ]
+        }
+      },
+      "apoc:archive_2520": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_2520"
+          ]
+        }
+      },
+      "apoc:archive_2940": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_2940"
+          ]
+        }
+      },
+      "apoc:archive_3360": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_3360"
+          ]
+        }
+      },
+      "apoc:archive_380": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_380"
+          ]
+        }
+      },
+      "apoc:archive_456": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_456"
+          ]
+        }
+      },
+      "apoc:archive_532": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_532"
+          ]
+        }
+      },
+      "apoc:archive_608": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_608"
           ]
         }
       }

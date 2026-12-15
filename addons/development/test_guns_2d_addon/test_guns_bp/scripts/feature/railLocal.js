@@ -19,7 +19,7 @@ export function localRailDamage(w,t,amount,impact,{splash=false,stun=false}={}){
  // head is behind an overhang. Still check the body-height segment for walls.
  const center=stun?body(t):railBlastPoint(t,impact);
  if(!center||(!stun&&clipSegment(w.shooter.dimension,impact,center).blocked))return false;
- const gun={id:RAIL.id,name:'裂轨',tier:'legendary',type:'energy',isRailCannon:true,noHealthFallback:true,disableCritical:true,disableHeadshot:true,...(stun?{fixedArmorPenetration:.5}:{}),stats:{damage:amount,armorPenetration:.35,damageDropOff:0,headshotMultiplier:1,maxRange:RAIL.projectileRange}};
+ const gun={id:RAIL.id,name:'裂轨',tier:'legendary',type:'energy',isRailCannon:true,skipArenaBarrier:splash||stun,noHealthFallback:true,disableCritical:true,disableHeadshot:true,...(stun?{fixedArmorPenetration:.5}:{}),stats:{damage:amount,armorPenetration:.35,damageDropOff:0,headshotMultiplier:1,maxRange:RAIL.projectileRange}};
  try{const applied=DamageHandler.handleHit(null,w.shooter,t,gun,body(t))===true;
   if(applied&&combatAuthority()==='local'&&localRailEligible(w.shooter,t)){
    if(stun)applyRailStun(t);else applyRailSlow(t,w.profile);

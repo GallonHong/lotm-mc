@@ -1,0 +1,98 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.rx13_weapon": {
+      "geometry": "Geometry.rx13_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.tg3d_native_rpk"
+      ]
+    },
+    "controller.render.tg3d.rx13_arms": {
+      "part_visibility": [
+        {
+          "rx13_lefthand_pos": "v.tg3d_free_offhand"
+        }
+      ],
+      "geometry": "Geometry.rx13_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.rx13_optic": {
+      "geometry": "Geometry.rx13_optic",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.field_reflex"
+      ]
+    },
+    "controller.render.tg3d.rx31_weapon": {
+      "geometry": "Geometry.rx31_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.rx31_csg"
+      ]
+    },
+    "controller.render.tg3d.rx31_arms": {
+      "geometry": "Geometry.rx31_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.rx31_optic": {
+      "geometry": "Geometry.rx31_optic",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.field_reflex"
+      ]
+    },
+    "controller.render.tg3d.rx14_weapon": {
+      "geometry": "Geometry.rx14_weapon",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.rm14"
+      ]
+    },
+    "controller.render.tg3d.rx14_arms": {
+      "geometry": "Geometry.rx14_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

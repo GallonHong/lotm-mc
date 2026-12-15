@@ -1,11 +1,12 @@
 import { participant } from "../pvp/PvpLifePolicy.js";
-import { InputPermissionCategory as Permission, ItemStack } from "@minecraft/server";
+import { InputPermissionCategory as Permission, ItemStack, system } from "@minecraft/server";
 
 // Only an EMPTY hotbar slot is ever written. Original ItemStacks never leave inventory.
 export class ManualControlSession {
  static key = "ab_dr:manual_session:v1";
  static tokenKey = "ab_dr:control_token";
  static itemId = "ab_dr:drone_fire_control";
+ static recoveryPending = new Map();
  static categories = [Permission.MoveForward, Permission.MoveBackward, Permission.MoveLeft, Permission.MoveRight, Permission.Jump];
 
  static read(player) {
@@ -15,6 +16,7 @@ export class ManualControlSession {
 
  static begin(player) {
   if (this.read(player) && !this.recover(player)) throw new Error("上次遥控尚未恢复，请重试");
+  this.cancelRetry(player.id);
   if (!player.inputInfo || !player.inputPermissions?.setPermissionCategory) throw new Error("需要 Bedrock 1.21.80+ / Script API 1.18.0");
   if (!player.inputPermissions.isPermissionCategoryEnabled(Permission.Camera)) throw new Error("当前视角输入被其他系统禁用");
   const inventory = player.getComponent("minecraft:inventory")?.container;
@@ -52,8 +54,29 @@ export class ManualControlSession {
   return player.selectedSlotIndex === session?.slot && this.matches(player.getComponent("minecraft:inventory")?.container?.getItem(session.slot), session);
  }
 
+ // Retry only a failed exit. A successful exit or a new session invalidates
+ // the older retry, so it can never clear somebody's new camera.
+ static cancelRetry(id) {
+  const run=this.recoveryPending.get(id);
+  if(run!==undefined){system.clearRun(run);this.recoveryPending.delete(id);}
+ }
+
+ static retry(player) {
+  if(!player?.isValid||this.recoveryPending.has(player.id))return false;
+  const id=player.id;
+  const run=system.runTimeout(()=>{
+   if(this.recoveryPending.get(id)!==run)return;
+   this.recoveryPending.delete(id);
+   if(player.isValid)this.recover(player);
+  },20);
+  this.recoveryPending.set(id,run);
+  return false;
+ }
+
  static recover(player) {
   try {
+   if(!player?.isValid)return false;
+   this.cancelRetry(player.id);
    const session = this.read(player);
    if (!session) return true;
    if (this.categories.length) player.camera.clear();
@@ -67,7 +90,7 @@ export class ManualControlSession {
     }
    }
    const inventory = player.getComponent("minecraft:inventory")?.container;
-   if (!inventory) return false;
+   if (!inventory) return this.retry(player);
    for (let i = 0; i < inventory.size; i++) {
     if (this.matches(inventory.getItem(i), session)) inventory.setItem(i, undefined);
    }
@@ -77,7 +100,7 @@ export class ManualControlSession {
    return true;
   } catch (error) {
    console.warn(`[DroneControl] Recovery pending: ${error}`);
-   return false;
+   return this.retry(player);
   }
  }
 }

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "test_gun:overwatch",
+      "materials": {
+        "default": "entity_alphatest",
+        "lit": "entity_emissive_alpha",
+        "night_light": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/tg3d_cyber/overwatch",
+        "scope": "textures/entity/tg3d_cyber/overwatch_scope",
+        "night_cyber_overwatch_tp": "textures/entity/night/ice"
+      },
+      "geometry": {
+        "default": "geometry.tg3d.cyber_overwatch_tp",
+        "scope": "geometry.tg3d.cyber_overwatch_scope_tp",
+        "night_cyber_overwatch_tp": "geometry.night.cyber_overwatch_tp"
+      },
+      "animations": {
+        "tp_hold": "animation.tg3d.cyber_overwatch.tp",
+        "fallback": "animation.tg3d.cyber_overwatch.tp"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "tp_hold": "!c.is_first_person"
+          },
+          {
+            "fallback": "c.is_first_person && !(c.owning_entity -> v.tg3d_camera_supported)"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.tg3d.cyber_overwatch_tp": "!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported)"
+        },
+        {
+          "controller.render.tg3d.cyber_overwatch_scope_tp": "!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported)"
+        },
+        {
+          "controller.render.night.cyber_overwatch_tp": "!c.is_first_person || !(c.owning_entity -> v.tg3d_camera_supported)"
+        }
+      ]
+    }
+  }
+}

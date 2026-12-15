@@ -1,3 +1,4 @@
+import { onlinePlayers } from "../runtime/online.js";
 import { world, system } from "@minecraft/server";
 import { SocialStore, normalizePlayerName } from "../data/socialStore.js";
 import { Config } from "../config.js";
@@ -25,6 +26,7 @@ function readWarState() {
 function saveWarState(state) {
 	try {
 		world.setDynamicProperty(WAR_STATE_KEY, JSON.stringify(state));
+		GuildWarManager.watch(state);
 		return true;
 	} catch (error) {
 		console.warn(`[GuildWar] Failed to save war state: ${error}`);
@@ -38,7 +40,7 @@ function pairKey(a, b) {
 
 function onlineMembers(guild) {
 	const set = new Set((guild?.members || []).map(m => normalizePlayerName(m.name)));
-	return world.getAllPlayers().filter(p => set.has(normalizePlayerName(p.name)));
+	return onlinePlayers().filter(p => set.has(normalizePlayerName(p.name)));
 }
 
 function broadcastGuild(guild, msg) {
@@ -51,7 +53,18 @@ export class GuildWarManager {
 	static killCooldowns = new Map();
 
 	static init() {
-		system.runInterval(() => {
+		this.watch(readWarState());
+	}
+
+	static watch(state) {
+		if (!state.wars.length && !state.requests.length) {
+			if (this.timer !== undefined) system.clearRun(this.timer);
+			this.timer = undefined;
+			this.killCooldowns.clear();
+			return;
+		}
+		if (this.timer !== undefined) return;
+		this.timer = system.runInterval(() => {
 			try { this.tickWars(); } catch (e) { console.warn(`[GuildWar] tick error: ${e}`); }
 		}, 100);
 	}
@@ -90,7 +103,7 @@ export class GuildWarManager {
 				war.status = "active";
 				dirty = true;
 				const msg = `§4[公会战争] §6[${gA.tag}] ${gA.name} §f与 §6[${gB.tag}] ${gB.name} §c备战结束，正式开战！（持续 2 小时，可相互掠夺公会地皮物资）`;
-				for (const p of world.getAllPlayers()) {
+				for (const p of onlinePlayers()) {
 					Utils.tell(p, msg);
 					Utils.sound.warn(p);
 				}
@@ -98,7 +111,7 @@ export class GuildWarManager {
 			if (now >= war.endsAt) {
 				dirty = true;
 				const endMsg = `§e[公会战争] §6[${gA.tag}] ${gA.name} §f与 §6[${gB.tag}] ${gB.name} §e的交战时间已结束，双方领地恢复和平保护！`;
-				for (const p of world.getAllPlayers()) Utils.tell(p, endMsg);
+				for (const p of onlinePlayers()) Utils.tell(p, endMsg);
 				AuditManager.log("guild_war_end", null, `${gA.name} vs ${gB.name}`, `kills=${war.kills?.[gA.id] || 0}:${war.kills?.[gB.id] || 0}`);
 				continue;
 			}
@@ -106,12 +119,12 @@ export class GuildWarManager {
 		}
 		if (remainingWars.length !== state.wars.length) state.wars = remainingWars;
 		if (dirty) saveWarState(state);
+		return state;
 	}
 
 	static getActiveWar(guildId) {
 		if (!guildId) return null;
-		this.tickWars();
-		const state = readWarState();
+		const state = this.tickWars();
 		return state.wars.find(w => w.attackerId === guildId || w.defenderId === guildId) || null;
 	}
 
@@ -219,7 +232,7 @@ export class GuildWarManager {
 		state.wars.push(war);
 		saveWarState(state);
 		const msg = `§4[公会宣战成立] §6[${fromGuild.tag}] ${fromGuild.name} §fVS §6[${targetGuild.tag}] ${targetGuild.name} §e！进入 §c5 分钟备战阶段§e，之后将开启 §c2 小时相互掠夺期§e（期间锁定释放地皮与解散公会）！`;
-		for (const p of world.getAllPlayers()) {
+		for (const p of onlinePlayers()) {
 			Utils.tell(p, msg);
 			Utils.sound.warn(p);
 		}
@@ -269,7 +282,7 @@ export class GuildWarManager {
 		state.wars.splice(idx, 1);
 		saveWarState(state);
 		const msg = `§a[公会停战] §6[${guild.tag}] ${guild.name} §f与 §6[${otherGuild?.tag || "?"}] ${otherGuild?.name || "对方"} §a已达成停战协议，双方领地恢复和平保护！`;
-		for (const p of world.getAllPlayers()) Utils.tell(p, msg);
+		for (const p of onlinePlayers()) Utils.tell(p, msg);
 		AuditManager.log("guild_war_peace", leaderPlayer, guild.name, otherGuild?.name || otherId);
 		return { ok: true, ended: true };
 	}

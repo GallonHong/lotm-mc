@@ -1,0 +1,325 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.apoc.weekly_sirok": {
+      "initial_state": "dormant",
+      "states": {
+        "dormant": {
+          "animations": [
+            "weekly_underground"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge": "!q.property('bf_bossesrise:is_dormant')"
+            }
+          ]
+        },
+        "emerge": {
+          "animations": [
+            "weekly_emerge"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge_idle": "(q.property('bf_bossesrise:state') == 'emerged' && q.all_animations_finished) || (q.property('bf_bossesrise:state') != 'intro')"
+            }
+          ]
+        },
+        "emerge_idle": {
+          "animations": [
+            "emerge_idle"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "roar": "q.property('bf_bossesrise:state') == 'roar'"
+            },
+            {
+              "dive_start": "q.property('bf_bossesrise:state') == 'dive'"
+            },
+            {
+              "chase_start": "q.property('bf_bossesrise:state') == 'chase'"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "screech": "q.property('bf_bossesrise:state') == 'screech'"
+            },
+            {
+              "bite": "q.is_delayed_attacking"
+            },
+            {
+              "poison_spit": "q.facing_target_to_range_attack"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            }
+          ]
+        },
+        "roar": {
+          "animations": [
+            "weekly_roar"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "earthquake_start": "q.property('bf_bossesrise:state') == 'earthquake'"
+            },
+            {
+              "dive_end": "q.property('bf_bossesrise:state') != 'roar'"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "dive_start": {
+          "animations": [
+            "weekly_dive_start_fast"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "dive_end": "q.property('bf_bossesrise:state') != 'dive'"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "dive_end": {
+          "animations": [
+            "weekly_dive_end"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge_idle": "(q.property('bf_bossesrise:state') != 'dive' && q.property('bf_bossesrise:state') != 'chase') && q.all_animations_finished"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "chase_start": {
+          "animations": [
+            "weekly_dive_start"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "dive_end": "q.property('bf_bossesrise:state') != 'chase'"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "knocked_down": {
+          "animations": [
+            "weekly_knocked_down"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge_idle": "q.property('bf_bossesrise:state') != 'knocked' && q.all_animations_finished"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "screech": {
+          "animations": [
+            "weekly_screech"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge_idle": "q.property('bf_bossesrise:state') != 'screech' && q.all_animations_finished"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "bite": {
+          "animations": [
+            "weekly_bite"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge_idle": "!q.is_delayed_attacking"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "poison_spit": {
+          "animations": [
+            "weekly_poison_spit"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge_idle": "!q.facing_target_to_range_attack"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "earthquake_start": {
+          "animations": [
+            "weekly_earthquake_start"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "earthquake": "q.property('bf_bossesrise:state') == 'earthquake' && q.all_animations_finished"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "earthquake": {
+          "animations": [
+            "weekly_earthquake"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "earthquake_end": "q.property('bf_bossesrise:state') != 'earthquake'"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "earthquake_end": {
+          "animations": [
+            "weekly_earthquake_end"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "dive_end": "q.property('bf_bossesrise:state') != 'earthquake' && q.all_animations_finished"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "underground": "q.property('bf_bossesrise:state') == 'sleep'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "underground": {
+          "animations": [
+            "weekly_underground"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "emerge": "q.property('bf_bossesrise:state') == 'intro'"
+            },
+            {
+              "knocked_down": "q.property('bf_bossesrise:state') == 'knocked'"
+            },
+            {
+              "death": "q.property('bf_bossesrise:state') == 'dead'"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "weekly_death"
+          ],
+          "blend_via_shortest_path": true
+        }
+      }
+    }
+  }
+}

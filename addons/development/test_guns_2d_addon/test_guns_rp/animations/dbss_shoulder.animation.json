@@ -1,0 +1,60 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.dbss.shoulder_third": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "-151 + math.sin(q.life_time*720)*2.5",
+            -8,
+            12
+          ],
+          "position": [
+            -0.25,
+            1.3,
+            1
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "math.sin(q.life_time*360)*36",
+            0,
+            -6
+          ]
+        }
+      }
+    },
+    "animation.tg3d.dbss.shoulder": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            "-87 + 1.55 * math.sin(q.life_time*720)",
+            "27 + 1.2 * math.cos(q.life_time*360)",
+            "31 + 1.75 * math.sin(q.life_time*360)"
+          ],
+          "position": [
+            "-3.25 + .27 * math.sin(q.life_time*360)",
+            "-.15 + .28 * math.cos(q.life_time*720)",
+            -0.65
+          ]
+        },
+        "pact_hand_left": {
+          "position": [
+            1,
+            -12,
+            4
+          ],
+          "rotation": [
+            48,
+            -12,
+            18
+          ],
+          "scale": 0.001
+        }
+      }
+    }
+  }
+}

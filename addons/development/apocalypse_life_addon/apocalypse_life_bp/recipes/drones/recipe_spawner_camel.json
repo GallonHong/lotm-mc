@@ -1,34 +1,37 @@
 {
- "format_version": "1.12.0",
- "minecraft:recipe_shaped": {
- "description": {
-  "identifier": "ab_dr:craft_spawner_camel"
- },
- "tags": [
-  "crafting_table"
- ],
- "pattern": [
-  "M M",
-  "FCX",
-  "M M"
- ],
- "key": {
-  "M": {
-  "item": "ab_dr:rotor_motor"
-  },
-  "F": {
-  "item": "ab_dr:frame"
-  },
-  "C": {
-  "item": "ab_dr:chip_t1"
-  },
-  "X": {
-  "item": "minecraft:chest"
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ab_dr:craft_spawner_camel"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MXM",
+      "FCX",
+      "MYM"
+    ],
+    "key": {
+      "M": {
+        "item": "ab_dr:rotor_motor"
+      },
+      "F": {
+        "item": "ab_dr:frame"
+      },
+      "C": {
+        "item": "ab_dr:chip_t1"
+      },
+      "X": {
+        "item": "test_gun:part_tape"
+      },
+      "Y": {
+        "item": "test_gun:part_coating"
+      }
+    },
+    "result": {
+      "item": "ab_dr:spawner_camel",
+      "count": 1
+    }
   }
- },
- "result": {
-  "item": "ab_dr:spawner_camel",
-  "count": 1
- }
- }
 }

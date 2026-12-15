@@ -1,3 +1,5 @@
+import { rule, authorized, propertyAt } from "./propertyRegistry.js";
+import { onlinePlayers } from "../runtime/online.js";
 import { isMatchLocked } from "./match_access.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
@@ -32,6 +34,7 @@ export class RegionManager {
    const trimmed = regions.slice(0, limit);
    world.setDynamicProperty(REGIONS_KEY, JSON.stringify(trimmed));
    this._regionsCache = trimmed.filter(region => region?.id && region?.dimension);
+   this.updateWatcher();
    return true;
   } catch (error) {
    console.warn(`[Regions] Failed to save regions: ${error}`);
@@ -47,12 +50,23 @@ export class RegionManager {
  }
 
  static getRegionAt(dimensionId, location) {
-  return this.getRegions()
-   .filter(region => this.contains(region, dimensionId, location))
-   .sort((a, b) => (b.priority || 0) - (a.priority || 0))[0] || null;
+  const current = this.getRegions();
+  if (this.indexedRegions !== current) {
+   this.indexedRegions = current;
+   this.byDimension = new Map();
+   for (const region of current) {
+    if (!this.byDimension.has(region.dimension)) this.byDimension.set(region.dimension, []);
+    this.byDimension.get(region.dimension).push(region);
+   }
+   for (const group of this.byDimension.values()) group.sort((a, b) => (b.priority || 0) - (a.priority || 0));
+  }
+  const group = this.byDimension.get(dimensionId);
+  return group?.find(region => this.contains(region, dimensionId, location)) ?? null;
  }
 
  static isAllowed(player, location, flag) {
+  const policy=rule(player,location,flag);
+  if(policy!==undefined)return policy;
   if (Utils.isAdmin(player)) return true;
   const region = this.getRegionAt(player.dimension.id, location);
   return !region || region.flags?.[flag] !== false;
@@ -84,7 +98,7 @@ export class RegionManager {
  static createRegion(player, name, priority) {
   const selection = this.selections.get(player.id);
   if (!selection?.a || !selection?.b || selection.a.dimension !== selection.b.dimension) return false;
-  const regions = this.getRegions();
+  const regions = [...this.getRegions()];
   if (regions.length >= (Config.regions?.maxRegions ?? 50)) return false;
   const min = {}, max = {};
   for (const axis of ["x", "y", "z"]) {
@@ -159,10 +173,24 @@ export class RegionManager {
    });
   }
   this.subscribe(before?.playerInteractWithBlock, "playerInteractWithBlock", event => {
-   if (!this.isAllowed(event.player, event.block.location, "allowBlockInteract")) event.cancel = true;
+   const {player,block}=event;
+   if(this.isAllowed(player,block.location,"allowBlockInteract"))return;
+   // A wall stays protected. A builder may still attach decor to its inner face.
+   const face=String(event.blockFace??"").toLowerCase();
+   const dir=({up:[0,1,0],down:[0,-1,0],east:[1,0,0],west:[-1,0,0],north:[0,0,-1],south:[0,0,1]})[face];
+   if(dir&&event.itemStack&&!/(chest|barrel|shulker|door|hopper|button|lever|sign|furnace|dispenser|dropper|brewing_stand|lectern|gate)/.test(block.typeId)){
+    const a=block.location;
+    if(rule(player,{x:a.x+dir[0],y:a.y+dir[1],z:a.z+dir[2]},"allowPlace")===true)return;
+   }
+   event.cancel=true;
   });
   this.subscribe(before?.playerInteractWithEntity, "playerInteractWithEntity", event => {
-   if (!this.isAllowed(event.player, event.target.location, "allowEntityInteract")) event.cancel = true;
+   const {player,target}=event;
+   if(/armor_stand|item_frame|minecart|boat|furniture/.test(target.typeId)){
+    const hit=propertyAt(player.dimension.id,target.location);
+    if(hit&&!Utils.isAdmin(player)){if(!authorized(player,hit.p))event.cancel=true;return;}
+   }
+   if (!this.isAllowed(player,target.location,"allowEntityInteract")) event.cancel = true;
   });
   this.subscribe(before?.explosion, "explosion", event => {
    if (typeof event.getImpactedBlocks !== "function" || typeof event.setImpactedBlocks !== "function") return;
@@ -175,9 +203,24 @@ export class RegionManager {
   // retains teammate/match protections; all block/claim/explosion guards above remain.
 
 
-  system.runInterval(() => {
-   if (!this.getRegions().length) return;
-   for (const player of world.getAllPlayers()) {
+  world.afterEvents?.playerLeave?.subscribe(({ playerId }) => {
+   this.playerRegions.delete(playerId);
+   this.selections.delete(playerId);
+  });
+  this.updateWatcher();
+  console.warn("[Regions] Administrator region protection initialized.");
+ }
+
+ static updateWatcher() {
+  if (!this.getRegions().length) {
+   if (this.watchId !== undefined) system.clearRun(this.watchId);
+   this.watchId = undefined;
+   this.playerRegions.clear();
+   return;
+  }
+  if (this.watchId !== undefined) return;
+  this.watchId = system.runInterval(() => {
+   for (const player of onlinePlayers()) {
     const region = this.getRegionAt(player.dimension.id, player.location);
     const previous = this.playerRegions.get(player.id) || null;
     const current = region?.id || null;
@@ -188,7 +231,6 @@ export class RegionManager {
     else this.playerRegions.delete(player.id);
    }
   }, 20);
-  console.warn("[Regions] Administrator region protection initialized.");
  }
 
  static openAdminMenu(player, onBack = null) {

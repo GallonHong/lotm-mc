@@ -1,3 +1,7 @@
+import {convoyLoaded,convoyDeath,maintainConvoys,forgetConvoyPlayer} from "./supplyConvoy.js";
+import { startPatrolTracer, finishPatrolTracer } from "./imperialTracers.js";
+import { installActorIndex, forActive, whileActors, tickPlayers } from "./actorIndex.js";
+import { applyRegionalKnockback, suppressRegionalKnockback } from "./regionalKnockback.js";
 import { bossSkillTargets } from "./bossSkillTargets.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "./pvpIsolation.js";
 import { world, system } from "@minecraft/server";
@@ -10,7 +14,7 @@ import { LootManager } from "./loot.js";
 import { WorldEventDirector } from "./events.js";
 import { AdminMenu, isAdmin } from "./admin.js";
 
-console.warn("[Apocalypse] Mobs & SpawnDirector v0.7.11 initializing...");
+console.warn("[Apocalypse] Mobs & SpawnDirector v0.7.44 initializing...");
 
 function subscribe(signal, label, handler) {
  if (!signal || typeof signal.subscribe !== "function") {
@@ -21,9 +25,15 @@ function subscribe(signal, label, handler) {
  catch (error) { console.warn(`[Apocalypse] ${label} subscribe failed: ${error}`); return false; }
 }
 
-SpawnDirector.registerVanillaSuppression();
+installActorIndex();
+
 SpawnDirector.registerSpawnConfiguration();
-subscribe(world.afterEvents?.entityLoad, "entityLoad", restorePatrolGun);
+subscribe(world.afterEvents?.entityLoad, "entityLoad", event => {
+ convoyLoaded(event.entity);
+ if (!event.entity.isValid) return;
+ restorePatrolGun(event);
+ applyRegionalKnockback(event.entity, null, true);
+});
 try { world.setDynamicProperty(CONFIG.heartbeatKey, Date.now()); } catch {}
 
 const lootAfterSubscribed = subscribe(world.afterEvents?.playerInteractWithBlock, "after playerInteractWithBlock", event => {
@@ -39,20 +49,33 @@ if (!lootAfterSubscribed) {
  });
 }
 
+subscribe(world.afterEvents?.entitySpawn, "patrol projectile", startPatrolTracer);
+subscribe(world.afterEvents?.projectileHitBlock, "patrol block impact", finishPatrolTracer);
+subscribe(world.afterEvents?.projectileHitEntity, "patrol entity impact", finishPatrolTracer);
+
 subscribe(world.afterEvents?.projectileHitEntity, "projectileHitEntity", event => {
  try {
   if (event.projectile?.typeId !== "apoc:toxic_spit") return;
   const target = event.getEntityHit()?.entity;
-  if (target && !isPvpExcluded(target)) target.addEffect("slowness", 60, { amplifier: 1, showParticles: true });
+  if (target && !isPvpExcluded(target)) {
+   target.addEffect("slowness", 60, { amplifier: 1, showParticles: true });
+   const source = event.source;
+   if (source?.typeId === "apoc:infected_spitter" && target.typeId === "minecraft:player") {
+    const tier = source.hasTag("apoc_zone_extraction") ? 3 : source.hasTag("apoc_zone_severe") ? 2 : source.hasTag("apoc_zone_outlaw") ? 1 : 0;
+    if (tier) target.addEffect("poison", 80, { amplifier: tier, showParticles: false });
+   }
+  }
  } catch {}
 });
 
 subscribe(world.afterEvents?.entityHurt, "entityHurt", event => {
+ suppressRegionalKnockback(event.hurtEntity);
  try { CombatAI.handleEntityHurt(event); } catch (err) { console.warn(`[Apocalypse][AI] entityHurt error: ${err}`); }
 });
 
 subscribe(world.afterEvents?.entityDie, "entityDie", event => {
  const dead = event.deadEntity;
+ if (dead) { convoyDeath(dead); WorldEventDirector.recordDeath(dead.id); }
  const killer = event.damageSource?.damagingEntity;
 
  // 击杀 JumpScare: 雾中人击杀玩家时触发专属处决特写与尖叫
@@ -70,9 +93,19 @@ subscribe(world.afterEvents?.entityDie, "entityDie", event => {
 });
 
 subscribe(system.afterEvents?.scriptEventReceive, "scriptEventReceive", event => {
+ const id = String(event.id || "").toLowerCase();
+ if (!id.startsWith("apoc:")) return;
+ if (id === "apoc:city_probe") {
+  // Private pack properties may be invisible to the city. Acknowledge
+  // only a bounded nonce. This event never enters the admin command path.
+  const nonce=String(event.message || "");
+  if (/^[a-z0-9]{6,18}_[a-z0-9]{1,10}$/.test(nonce)) {
+   try { world.getDimension("overworld").runCommand("scriptevent extract:mobs_ack " + nonce); } catch {}
+  }
+  return;
+ }
  const player = event.sourceEntity;
  if (!player || player.typeId !== "minecraft:player" || !isAdmin(player)) return;
- const id = String(event.id || "").toLowerCase();
  const message = String(event.message || "").trim().toLowerCase();
  if (id === "apoc:menu") AdminMenu.open(player);
  else if (id === "apoc:event") {
@@ -90,34 +123,32 @@ subscribe(world.beforeEvents?.chatSend, "chatSend", event => {
  system.run(() => AdminMenu.open(player));
 });
 
-system.runInterval(() => {
+whileActors(["combat"], CONFIG.aiInterval, () => {
  try { CombatAI.tick(); } catch (error) { console.warn(`[Apocalypse][AI] tick error: ${error}`); }
- try { SpawnDirector.processExternalRequests(); } catch (error) { console.warn(`[Apocalypse][SpawnBus] tick error: ${error}`); }
-}, CONFIG.aiInterval);
+});
 
+subscribe(world.afterEvents.playerLeave,"convoy leave",({playerId})=>forgetConvoyPlayer(playerId));
+
+// The optional legacy queue must also wake an otherwise empty dimension.
 system.runInterval(() => {
+ maintainConvoys(tickPlayers);
+ try { SpawnDirector.processExternalRequests(); } catch (error) { console.warn(`[Apocalypse][SpawnBus] tick error: ${error}`); }
+}, 20);
+
+whileActors(["special", "infected"], CONFIG.specialAIInterval, () => {
  try { SpecialInfectedAI.tick(); } catch (error) { console.warn(`[Apocalypse][SpecialAI] tick error: ${error}`); }
-}, CONFIG.specialAIInterval);
+});
 
 system.runInterval(() => {
  try { SpawnDirector.tick(); } catch (error) { console.warn(`[Apocalypse][Spawn] tick error: ${error}`); }
 }, CONFIG.spawnInterval);
 
 system.runInterval(() => {
- try { WorldEventDirector.tick(); } catch (error) { console.warn(`[Apocalypse][Event] tick error: ${error}`); }
-}, 40);
-
-system.runInterval(() => {
+ try { world.setDynamicProperty(CONFIG.heartbeatKey, Date.now()); } catch {}
  try { SpawnDirector.cleanupFarEntities(); } catch {}
 }, 200);
 
-system.runInterval(() => {
- try { WorldEventDirector.maybeTrigger(); } catch (error) { console.warn(`[Apocalypse][Event] trigger check error: ${error}`); }
-}, CONFIG.eventCheckInterval);
-
-system.runInterval(() => {
- try { world.setDynamicProperty(CONFIG.heartbeatKey, Date.now()); } catch {}
-}, 200);
+// Automatic surface encounters run in daily_events_bp; manual ambushes remain available.
 
 console.warn("[Apocalypse] SpawnDirector, ZoneRegistry, ranged AI, LootNode and world events initialized.");
 
@@ -130,21 +161,10 @@ class BossSkillEngine {
  static tick() {
   const currentTick = system.currentTick;
   
-  // 寻找大世界中的活跃 Boss
-  for (const player of world.getAllPlayers()) {
-   if (isPvpExcluded(player)) continue;
-   if (!player || !player.isValid()) continue;
-   const dim = player.dimension;
-   
-   const bosses = dim.getEntities({
-    families: ['apoc_boss'],
-    location: player.location,
-    maxDistance: 48
-   });
-
-   for (const boss of bosses) {
-    if (!boss || !boss.isValid()) continue;
-    
+  // The fog-man gaze interaction is per viewer, skills are per boss.
+  const checked=new Set();
+  forActive("boss",isPvpExcluded,(boss,player)=>{
+    const dim=player.dimension;
     const bId = boss.id;
     const bType = boss.typeId;
 
@@ -177,21 +197,28 @@ class BossSkillEngine {
      } catch {}
     }
 
+    if(checked.has(bId))return;
+    checked.add(bId);
     const info = this.bossCooldowns.get(bId) || { lastSkillTick: 0, skillIndex: 0 };
     
     // 每 6 秒 (120 ticks) 判定释放一次战斗技能
-    if (currentTick - info.lastSkillTick < 120) continue;
+    if (currentTick - info.lastSkillTick < 120) return;
     
     // 获取附近目标
     const targets = bossSkillTargets(dim, boss.location, 24).filter(player => !isPvpExcluded(player));
     
-    if (targets.length === 0) continue;
+    if (targets.length === 0) return;
     const target = targets[0]; // 锁定最近玩家
     
     info.lastSkillTick = currentTick;
     this.bossCooldowns.set(bId, info);
 
     this.executeBossSkill(boss, bType, target, dim);
+  },true);
+  if(currentTick%600===0){
+   for(const [id,state] of this.bossCooldowns){
+    const last=typeof state==="number"?state:state.lastSkillTick;
+    if(currentTick-last>300)this.bossCooldowns.delete(id);
    }
   }
  }
@@ -230,7 +257,7 @@ class BossSkillEngine {
      // 正面锥形水波冲击
      for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isPvpExcluded(p)) continue;
-      p.applyDamage(8, { cause: 'magic', damagingEntity: boss });
+      p.applyDamage(40, { cause: 'magic', damagingEntity: boss });
       p.applyKnockback((tLoc.x - bLoc.x) * 0.3, (tLoc.z - bLoc.z) * 0.3, 1.2, 0.4);
      }
     }, 20);
@@ -246,7 +273,7 @@ class BossSkillEngine {
 
     for (const p of bossSkillTargets(dim, bLoc, 12)) {
      if (isPvpExcluded(p)) continue;
-     p.applyDamage(10, { cause: 'entityAttack', damagingEntity: boss });
+     p.applyDamage(50, { cause: 'entityAttack', damagingEntity: boss });
      p.applyKnockback(0, 0, 0.2, 1.1); // 击飞至空中
      p.addEffect('slowness', 60, { amplifier: 2, showParticles: true });
      p.onScreenDisplay?.setActionBar?.('§c泰坦巨尸 发动【裂地重震】! 行动力受损!§r');
@@ -288,7 +315,7 @@ class BossSkillEngine {
      if (isPvpExcluded(p)) continue;
      p.addEffect('poison', 100, { amplifier: 1, showParticles: true });
      p.addEffect('weakness', 100, { amplifier: 1, showParticles: true });
-     p.applyDamage(6, { cause: 'magic', damagingEntity: boss });
+     p.applyDamage(30, { cause: 'magic', damagingEntity: boss });
      p.onScreenDisplay?.setActionBar?.('§2受到 恶疫憎恶 剧毒酸液腐蚀!§r');
     }
    } catch (e) {}
@@ -311,7 +338,7 @@ class BossSkillEngine {
     dim.playSound('mob.endermen.hit', behindPos, { volume: 2.0, pitch: 1.0 });
     dim.spawnParticle('minecraft:camera_shoot_explosion', behindPos);
 
-    target.applyDamage(12, { cause: 'entityAttack', damagingEntity: boss });
+    target.applyDamage(60, { cause: 'entityAttack', damagingEntity: boss });
     target.applyKnockback(dx * 0.2, dz * 0.2, 0.8, 0.3);
     target.onScreenDisplay?.setActionBar?.('§5虚空漫游者 发动了【虚空折跃背刺】!§r');
    } catch (e) {}
@@ -326,7 +353,7 @@ class BossSkillEngine {
 
     for (const p of bossSkillTargets(dim, bLoc, 10)) {
      if (isPvpExcluded(p)) continue;
-     p.applyDamage(14, { cause: 'contact', damagingEntity: boss });
+     p.applyDamage(70, { cause: 'contact', damagingEntity: boss });
      p.applyKnockback(0, 0, 0, 1.3);
      p.onScreenDisplay?.setActionBar?.('§6钢铁终结者 发动【合金地刺突刺】重击震飞!§r');
     }
@@ -343,7 +370,7 @@ class BossSkillEngine {
     for (const p of bossSkillTargets(dim, bLoc, 32)) {
      if (isPvpExcluded(p)) continue;
      p.addEffect('slowness', 80, { amplifier: 1, showParticles: true });
-     p.applyDamage(8, { cause: 'sonicBoom', damagingEntity: boss });
+     p.applyDamage(40, { cause: 'sonicBoom', damagingEntity: boss });
      try { p.runCommandAsync('camerashake add @s 0.25 0.40 rotational'); } catch {}
      p.onScreenDisplay?.setActionBar?.('§4警笛头 释放了【致命防空音爆】! 受到强力音波震慑!§r');
     }
@@ -383,7 +410,7 @@ class BossSkillEngine {
     };
     boss.teleport(rushPos);
 
-    target.applyDamage(6, { cause: 'entityAttack', damagingEntity: boss });
+    target.applyDamage(30, { cause: 'entityAttack', damagingEntity: boss });
     target.addEffect('weakness', 100, { amplifier: 1, showParticles: true });
     target.onScreenDisplay?.setActionBar?.('§c浓雾降临! 雾中人 发动了【暗影破防突袭】!§r');
    } catch (e) {}
@@ -398,7 +425,7 @@ class BossSkillEngine {
     // 强力野性践踏与击飞
     for (const p of bossSkillTargets(dim, bLoc, 8)) {
      if (isPvpExcluded(p)) continue;
-     p.applyDamage(7, { cause: 'entityAttack', damagingEntity: boss });
+     p.applyDamage(35, { cause: 'entityAttack', damagingEntity: boss });
      p.applyKnockback(dx * 0.4, dz * 0.4, 1.4, 0.5);
      p.addEffect('slowness', 60, { amplifier: 1, showParticles: true });
      p.onScreenDisplay?.setActionBar?.('§c山羊人 发动了【野性狂暴冲撞】! 强行击飞震退!§r');
@@ -409,8 +436,6 @@ class BossSkillEngine {
 }
 
 // 每 10 刻运行一次 Boss AI 技能轮询
-system.runInterval(() => {
- try {
-  BossSkillEngine.tick();
- } catch (e) {}
-}, 10);
+whileActors(["boss"], 10, () => {
+ try { BossSkillEngine.tick(); } catch {}
+});

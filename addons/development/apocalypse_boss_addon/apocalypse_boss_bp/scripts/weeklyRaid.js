@@ -57,12 +57,13 @@ export function enforceWeeklyArmor(entity) {
  const armor = weeklyBossArmor(entity);
  const wanted = `apoc:armor:${armor}`;
  try {
-  for (const tag of entity.getTags()) {
+  const tags = entity.getTags();
+  for (const tag of tags) {
    if ((tag.startsWith("apoc:armor:") && tag !== wanted) ||
        (tag.startsWith("apoc:armor_source:") && tag !== "apoc:armor_source:weekly")) entity.removeTag(tag);
   }
-  entity.addTag(wanted);
-  entity.addTag("apoc:armor_source:weekly");
+  if (!tags.includes(wanted)) entity.addTag(wanted);
+  if (!tags.includes("apoc:armor_source:weekly")) entity.addTag("apoc:armor_source:weekly");
   return entity.hasTag(wanted) ? armor : null;
  } catch { return null; }
 }

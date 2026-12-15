@@ -2,9 +2,9 @@
   "format_version": "1.8.0",
   "render_controllers": {
     "controller.render.tg3d.camera.ak47_commander": {
-      "geometry": "Geometry.starfp_model",
+      "geometry": "Array.star_models[(v.star_finish ?? 0) > 0 ? 1 : 0]",
       "textures": [
-        "Texture.starfp_atlas"
+        "Array.star_finishes[v.star_finish ?? 0]"
       ],
       "materials": [
         {
@@ -47,8 +47,45 @@
         },
         {
           "starfp_constellation_support_hand*": false
+        },
+        {
+          "starfp_flash": false
+        },
+        {
+          "starfp_flash_mesh0": false
         }
-      ]
+      ],
+      "arrays": {
+        "geometries": {
+          "Array.star_models": [
+            "Geometry.starfp_model",
+            "Geometry.star_sweep"
+          ]
+        },
+        "textures": {
+          "Array.star_finishes": [
+            "Texture.starfp_atlas",
+            "Texture.star_phase_1",
+            "Texture.star_phase_2",
+            "Texture.star_phase_3",
+            "Texture.star_phase_4",
+            "Texture.star_phase_5",
+            "Texture.star_phase_6",
+            "Texture.star_phase_7",
+            "Texture.star_phase_8",
+            "Texture.star_phase_9",
+            "Texture.star_phase_10",
+            "Texture.star_phase_11",
+            "Texture.star_phase_12",
+            "Texture.star_phase_13",
+            "Texture.star_phase_14",
+            "Texture.star_phase_15",
+            "Texture.star_phase_16",
+            "Texture.star_phase_17",
+            "Texture.star_phase_18"
+          ]
+        }
+      }
     },
     "controller.render.tg3d.camera.dualblade_saint": {
       "geometry": "Geometry.saintfp_model",

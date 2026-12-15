@@ -1,0 +1,195 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.tg3d.cyber_malorian_3516": {
+      "geometry": "Geometry.cyber_malorian_3516",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "cy40_iron_sight_illuminated": "Material.cyber_lit"
+        },
+        {
+          "cy40_rotate2_illuminated": "Material.cyber_lit"
+        }
+      ],
+      "textures": [
+        "Texture.cyber_malorian_3516"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "cy40_additional_magazine": "v.trio_action == 2"
+        }
+      ]
+    },
+    "controller.render.tg3d.cyber_malorian_3516_arms": {
+      "geometry": "Geometry.cyber_malorian_3516_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.cyber_malorian_3516_tp": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "cy40_iron_sight_illuminated": "Material.lit"
+        },
+        {
+          "cy40_rotate2_illuminated": "Material.lit"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.cyber_yinglong": {
+      "geometry": "Geometry.cyber_yinglong",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "cy41_hud_root": "Material.cyber_lit"
+        },
+        {
+          "cy41_hud_illuminated": "Material.cyber_lit"
+        },
+        {
+          "cy41_left_hud": "Material.cyber_lit"
+        },
+        {
+          "cy41_right_hud": "Material.cyber_lit"
+        }
+      ],
+      "textures": [
+        "Texture.cyber_yinglong"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "cy41_hud_root": "v.trio_ads > 0.85 && !v.cyber_draw"
+        },
+        {
+          "cy41_hud_illuminated": "v.trio_ads > 0.85 && !v.cyber_draw"
+        },
+        {
+          "cy41_left_hud": "v.trio_ads > 0.85 && !v.cyber_draw"
+        },
+        {
+          "cy41_right_hud": "v.trio_ads > 0.85 && !v.cyber_draw"
+        }
+      ]
+    },
+    "controller.render.tg3d.cyber_yinglong_arms": {
+      "geometry": "Geometry.cyber_yinglong_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.cyber_yinglong_tp": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.cyber_overwatch": {
+      "geometry": "Geometry.cyber_overwatch",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.cyber_overwatch"
+      ]
+    },
+    "controller.render.tg3d.cyber_overwatch_arms": {
+      "geometry": "Geometry.cyber_overwatch_arms",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.cyber_overwatch_scope": {
+      "geometry": "Geometry.cyber_overwatch_scope",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "cy42_division_illuminated": "Material.cyber_lit"
+        }
+      ],
+      "textures": [
+        "Texture.cyber_overwatch_scope"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "cy42_scope_body": "v.trio_ads <= 0.96"
+        },
+        {
+          "cy42_bone2": "v.trio_ads <= 0.96"
+        },
+        {
+          "cy42_ocular": "v.trio_ads <= 0.96"
+        },
+        {
+          "cy42_division_illuminated": "v.trio_ads > 0.96"
+        }
+      ]
+    },
+    "controller.render.tg3d.cyber_overwatch_tp": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.tg3d.cyber_overwatch_scope_tp": {
+      "geometry": "Geometry.scope",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.scope"
+      ]
+    }
+  }
+}

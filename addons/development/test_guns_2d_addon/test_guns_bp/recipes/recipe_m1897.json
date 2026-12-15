@@ -1,30 +1,26 @@
 {
   "format_version": "1.12.0",
-  "minecraft:recipe_shaped": {
+  "minecraft:recipe_shapeless": {
     "description": {
       "identifier": "test_gun:recipe_m1897"
     },
     "tags": [
       "crafting_table"
     ],
-    "pattern": [
-      "PB",
-      "RS"
-    ],
-    "key": {
-      "P": {
-        "item": "test_gun:blueprint_m1897"
-      },
-      "B": {
-        "item": "test_gun:part_barrel"
-      },
-      "R": {
+    "ingredients": [
+      {
         "item": "test_gun:part_receiver"
       },
-      "S": {
+      {
         "item": "test_gun:part_stock"
+      },
+      {
+        "item": "test_gun:part_barrel"
+      },
+      {
+        "item": "test_gun:part_tape"
       }
-    },
+    ],
     "result": {
       "item": "test_gun:m1897",
       "count": 1

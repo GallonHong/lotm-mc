@@ -1,0 +1,773 @@
+{
+  "format_version": "1.17",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "valley_luyuan",
+        "npc_name": "陆远 · 搜救队",
+        "text": "等我一下。……行，绑紧了。你要是跟不上就喊我，山里雾大，别光顾着看脚底下。",
+        "buttons": [
+          {
+            "name": "你在绑什么？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_tape"
+            ]
+          },
+          {
+            "name": "怎么认路？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_route"
+            ]
+          },
+          {
+            "name": "走吧",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_tape",
+        "npc_name": "陆远 · 搜救队",
+        "text": "这副墨镜，左边的腿儿断了。上回有个小姑娘问我，搜救队是不是都得戴这个。我告诉她，戴着它，风里的灰就进不了眼睛了。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_route",
+        "npc_name": "陆远 · 搜救队",
+        "text": "我会走在你前面，到了路口就停下等你。找不着我就看快捷栏上方的方向标，左边写着下一步要做什么。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_workshop",
+        "npc_name": "陆远 · 搜救队",
+        "text": "绿棚下那张台子还能用。把诊所里找的图纸和三件半成品都带上，打开工作台，搜 AK-74。做好了记得把成品拿出来。",
+        "buttons": [
+          {
+            "name": "东西没带齐呢？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_material"
+            ]
+          },
+          {
+            "name": "我去试试",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_material",
+        "npc_name": "陆远 · 搜救队",
+        "text": "先看看背包里有没有空位，再看看图纸和半成品有没有落下。等你忙完了，过来叫我一声。",
+        "buttons": [
+          {
+            "name": "工作台在哪儿？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_workshop"
+            ]
+          },
+          {
+            "name": "明白了",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_bridge",
+        "npc_name": "陆远 · 搜救队",
+        "text": "成了？比我头一回快多了。\n\n陆远把手搭在那把九五式上，拇指沿着一排深浅不一的刻痕，慢慢摸到尽头。",
+        "buttons": [
+          {
+            "name": "问起那些刻痕",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk luyuan bridge"
+            ]
+          },
+          {
+            "name": "再等等",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_camp",
+        "npc_name": "陆远 · 搜救队",
+        "text": "火还旺着，坐会儿吧。刚才小满攥着半截蜡笔，在你身后转了好几圈。\n\n待会儿咱俩去东区超市给大伙儿找点吃的。什么时候走，你来定。",
+        "buttons": [
+          {
+            "name": "你以前做什么的？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_past"
+            ]
+          },
+          {
+            "name": "怎么进的搜救队？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_rescue"
+            ]
+          },
+          {
+            "name": "营地里都有谁？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_watch"
+            ]
+          },
+          {
+            "name": "我们出发吧",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk luyuan depart"
+            ]
+          },
+          {
+            "name": "我再逛逛",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_watch",
+        "npc_name": "陆远 · 搜救队",
+        "text": "听见扳手响了吗？老周又在修车了。苏禾管医药，阿七熟悉超市的撤离路线。小满嘛……你去问问她画了什么。\n\n想跟谁说话就去吧。我在火边等你。",
+        "buttons": [
+          {
+            "name": "再聊聊",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_camp"
+            ]
+          },
+          {
+            "name": "我去看看",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_zhou",
+        "npc_name": "老周 · 机械师",
+        "text": "把手伸过来。看见这道黑印没？机油。河岸车库那辆越野摩托，我刚给它换过油。到了先看油量和耐久，别学陆远，骑到半道才想起推车。",
+        "buttons": [
+          {
+            "name": "车留给谁？",
+            "commands": [
+              "/dialogue open @s @initiator valley_zhou_more"
+            ]
+          },
+          {
+            "name": "桌上那对翅膀呢？",
+            "commands": [
+              "/dialogue open @s @initiator valley_zhou_drone"
+            ]
+          },
+          {
+            "name": "记下车库的位置",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk zhou garage"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_zhou_more",
+        "npc_name": "老周 · 机械师",
+        "text": "留给你。老陆说你走了很远的路，往后该让轮子替你走了。等平安出了谷，领到车，记得去车库看看。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_zhou"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_zhou_drone",
+        "npc_name": "老周 · 机械师",
+        "text": "蜂鸟。老陆送来的时候，一片叶子都不转了。昨晚试飞，一头撞进苏医生的晾衣绳。嘘，她还不知道是谁干的。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_zhou"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_suhe",
+        "npc_name": "苏禾 · 营地医生",
+        "text": "先吃点东西。肚子空着，光靠绷带可撑不到山那边。还有，遇到倒地的人，先走到他身边，照着救援提示扶他起来。",
+        "buttons": [
+          {
+            "name": "陆队长来过吗？",
+            "commands": [
+              "/dialogue open @s @initiator valley_suhe_more"
+            ]
+          },
+          {
+            "name": "门口那床白布呢？",
+            "commands": [
+              "/dialogue open @s @initiator valley_suhe_laundry"
+            ]
+          },
+          {
+            "name": "记下救援方法",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk suhe medical"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_suhe_more",
+        "npc_name": "苏禾 · 营地医生",
+        "text": "他来借白胶布，说是修眼镜。可他走的时候，左边袖口也裹了一圈。你替我留意他，行吗？",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_suhe"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_suhe_laundry",
+        "npc_name": "苏禾 · 营地医生",
+        "text": "挂在树梢上呢。那布上四个角，全是老周的黑手印。等撤出去，我得让他赔我一床新的。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_suhe"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_aqi",
+        "npc_name": "阿七 · 拾荒人",
+        "text": "营地里十几张嘴，就剩这半罐了。能帮我去东区超市捎点吃的吗？回来时得找西门的绿灯，站在撤离区等读条走完。上回我拎着两袋罐头，离西门还差十步，灯灭了。",
+        "buttons": [
+          {
+            "name": "没赶上怎么办？",
+            "commands": [
+              "/dialogue open @s @initiator valley_aqi_more"
+            ]
+          },
+          {
+            "name": "那两袋罐头呢？",
+            "commands": [
+              "/dialogue open @s @initiator valley_aqi_tins"
+            ]
+          },
+          {
+            "name": "我去找罐头",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk aqi market"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_aqi_more",
+        "npc_name": "阿七 · 拾荒人",
+        "text": "这次只是演练。真进了摸金都市，没能撤出去，没保险的东西就得留在那儿。进城先看撤离点，再想往包里装什么。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_aqi"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_aqi_tins",
+        "npc_name": "阿七 · 拾荒人",
+        "text": "我藏回货架底下了。有一罐凹了个坑，那是我的牙印。你要是见着，替我带回来……算了，饿了你就吃吧。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_aqi"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_xiaoman",
+        "npc_name": "小满",
+        "text": "如果你路过学校，能替我看看广播室外的长椅吗？我的画本落在那儿了，里面夹着一张给陆叔叔的画。",
+        "buttons": [
+          {
+            "name": "你画了什么？",
+            "commands": [
+              "/dialogue open @s @initiator valley_xiaoman_more"
+            ]
+          },
+          {
+            "name": "我替你找画本",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk xiaoman sketch"
+            ]
+          },
+          {
+            "name": "我再想想",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_xiaoman_more",
+        "npc_name": "小满",
+        "text": "太阳。陆叔叔说等太阳出来就带我去看河。可他每次都戴着墨镜，他看得见我涂的颜色吗？",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_xiaoman"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_father_hurt",
+        "npc_name": "小满的父亲",
+        "text": "腿……使不上劲。你靠过来点，扶我一下。\n\n关掉对话框，走到伤员身边，保持潜行 4 秒。",
+        "buttons": [
+          {
+            "name": "这就扶你起来",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_father",
+        "npc_name": "小满的父亲",
+        "text": "广播室早就断电了。刚才那句「请最后一位旅客上车」，你也听见了吧？",
+        "buttons": [
+          {
+            "name": "你能走吗？",
+            "commands": [
+              "/dialogue open @s @initiator valley_father_more"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_father_more",
+        "npc_name": "小满的父亲",
+        "text": "能。谢谢你，孩子。小满肯定等急了，临走前我答应她，天黑前就回来。",
+        "buttons": [
+          {
+            "name": "再问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_father"
+            ]
+          },
+          {
+            "name": "回头见",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_echo",
+        "npc_name": "陆远 · 搜救队",
+        "text": "先别开电台。刚才那声警报停下来的时候，我听见里面有人喊我的名字。\n\n你也听见了吗？",
+        "buttons": [
+          {
+            "name": "我只听见了警报",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_radio"
+            ]
+          },
+          {
+            "name": "到城里问谁？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_archive"
+            ]
+          },
+          {
+            "name": "走吧",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_radio",
+        "npc_name": "陆远 · 搜救队",
+        "text": "……那就好。估计是我听岔了。\n\n陆远把电台翻过来。电池还在他的另一只手里。",
+        "buttons": [
+          {
+            "name": "到城里问谁？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_archive"
+            ]
+          },
+          {
+            "name": "我跟着你",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_archive",
+        "npc_name": "陆远 · 搜救队",
+        "text": "去快乐101找档案线人。问他市政府三楼的事。有人说，值夜班的人从那头走过来，鞋底沾着湿地毯上的黄毛。可三楼铺的全是瓷砖。",
+        "buttons": [
+          {
+            "name": "再问问电台",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_echo"
+            ]
+          },
+          {
+            "name": "我记住了",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_cabin",
+        "npc_name": "陆远 · 搜救队",
+        "text": "把门带上，风大。……盯着我袖子看什么？",
+        "buttons": [
+          {
+            "name": "你手上怎么有血？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_wound"
+            ]
+          },
+          {
+            "name": "墨镜怎么缠着胶布？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_shades"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_shades",
+        "npc_name": "陆远 · 搜救队",
+        "text": "上次搜救，镜腿叫树枝挂断了。小满非说能修，拿着医用胶布给我缠了三圈。你看，还挺结实。",
+        "buttons": [
+          {
+            "name": "那你胳膊上的血呢？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_wound"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_wound",
+        "npc_name": "陆远 · 搜救队",
+        "text": "车门刮的，早就不疼了。倒是你，从后车下来就没吃过东西吧？",
+        "buttons": [
+          {
+            "name": "你也没吃啊。",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_noodles"
+            ]
+          },
+          {
+            "name": "到了城里吃什么？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_noodles"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_noodles",
+        "npc_name": "陆远 · 搜救队",
+        "text": "等到了快乐101，我带你去吃顿好的。老板还欠我几碗面。你要是饿得厉害，我那碗也分你一半。",
+        "buttons": [
+          {
+            "name": "说好了，我可记着呢。",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk luyuan cabin"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_warehouse",
+        "npc_name": "陆远 · 搜救队",
+        "text": "看门边的封条。北线，七号车。咱们在后车找人的时候，我也见过这个编号。",
+        "buttons": [
+          {
+            "name": "失联的车来过这儿？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_convoy"
+            ]
+          },
+          {
+            "name": "怎么查清楚？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_records"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_convoy",
+        "npc_name": "陆远 · 搜救队",
+        "text": "车我没见着。可货要是进了这道门，仓库就得留底。也许有人比我们更早知道车队会出事。",
+        "buttons": [
+          {
+            "name": "去哪儿找证据？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_records"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_records",
+        "npc_name": "陆远 · 搜救队",
+        "text": "先看封存的设备箱。里面应该有转运记录。你看签字，我对时间，别漏了最后一页。",
+        "buttons": [
+          {
+            "name": "我去找记录。",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk luyuan warehouse"
+            ]
+          },
+          {
+            "name": "再看一眼封条。",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_warehouse"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_street",
+        "npc_name": "陆远 · 搜救队",
+        "text": "嘘，刚才有个声音……又断了。这台电台的接头松了。我在这儿修，你可以去街上转转。\n\n想走就叫我，路上也能慢慢调。",
+        "buttons": [
+          {
+            "name": "附近有什么？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_street_places"
+            ]
+          },
+          {
+            "name": "听见谁了？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_street_call"
+            ]
+          },
+          {
+            "name": "继续出发",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk luyuan radio"
+            ]
+          },
+          {
+            "name": "我再转转",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_street_places",
+        "npc_name": "陆远 · 搜救队",
+        "text": "便利店和药房就在这条街上。还有那家带阁楼的民宅，屋主以前总把好东西藏在楼上。\n\n找不着也没关系。我就在工坊这边。",
+        "buttons": [
+          {
+            "name": "还想问一句",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_street"
+            ]
+          },
+          {
+            "name": "我去看看",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_street_call",
+        "npc_name": "陆远 · 搜救队",
+        "text": "三个短音，一停，又是三个短音。是旧营地的人在试机。每回轮到老周值班，他都舍不得多费一点电。\n\n……听，还在。",
+        "buttons": [
+          {
+            "name": "再听一会儿",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_street"
+            ]
+          },
+          {
+            "name": "我去街上看看",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_past",
+        "npc_name": "陆远 · 搜救队",
+        "text": "我以前开北线的末班车。碰上下雨，站台边总有个卖面的冲我招手。我多等他两分钟，他就给我捎碗热汤。\n\n你说怪不怪，过了这么久，我还记得他敲车窗的声音。",
+        "buttons": [
+          {
+            "name": "后来呢？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_rescue"
+            ]
+          },
+          {
+            "name": "再聊聊",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_camp"
+            ]
+          },
+          {
+            "name": "我去烤烤火",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_rescue",
+        "npc_name": "陆远 · 搜救队",
+        "text": "封路那天，调度让我们把空车开回去。我开到半路，后视镜里有个人追着车跑，怀里还抱着个孩子。\n\n我就掉了个头。后来搜救队问谁熟悉北线，我就举了手。",
+        "buttons": [
+          {
+            "name": "还开过末班车？",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_past"
+            ]
+          },
+          {
+            "name": "再聊聊",
+            "commands": [
+              "/dialogue open @s @initiator valley_luyuan_camp"
+            ]
+          },
+          {
+            "name": "我去看看大家",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_triage",
+        "npc_name": "陆远 · 搜救队",
+        "text": "后车那台电台还缺块电池。你去红十字前的白柜台查登记簿，再到东边的白床找电池。靠近金色箭头，按住潜行就能调查。\n\n回到路边，找金色箭头下的黑色刷怪笼。右键或轻触一下，它就会变成奖励箱。再点一次，拿上物资回来找我。",
+        "buttons": [
+          {
+            "name": "我去找找",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk luyuan triage"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_check",
+        "npc_name": "陆远 · 搜救队",
+        "text": "先去白柜台翻登记簿，再看旁边的白床。找金色箭头，贴近后按住潜行。两处都看过了，就回到路中间。",
+        "buttons": [
+          {
+            "name": "我再去看看",
+            "commands": [
+              "/dialogue close @initiator"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_box",
+        "npc_name": "陆远 · 搜救队",
+        "text": "看金色箭头下面。还是黑色刷怪笼，就右键或轻触一下。变成奖励箱后，背包留出四格，再点一次拿物资。",
+        "buttons": [
+          {
+            "name": "我去开箱",
+            "commands": [
+              "/dialogue close @initiator"
+            ]
+          }
+        ]
+      },
+      {
+        "scene_tag": "valley_luyuan_collected",
+        "npc_name": "陆远 · 搜救队",
+        "text": "电池给我，我试试能不能接通搜救中心。图纸和三件半成品你收好，前面绿棚下有张工作台。东西都带齐了？",
+        "buttons": [
+          {
+            "name": "我收集好了",
+            "commands": [
+              "/dialogue close @initiator",
+              "/execute as @initiator run scriptevent daily:valley_talk luyuan collected"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,11 @@
-import { isWeeklyArea, isWeeklyExcluded, touchesWeeklyProtection } from "./weeklyIsolation.js";
+import {surfaceZone} from "./surfaceMap.js";
+import {regions} from "./regionLevels.js";
+import {occupied,notifyRegion} from "./regionActivity.js";
+
+// 100% uses the server's configured baseline. Preserve the motion of existing meteors.
+function power(){return (activeAutoRegion?.weather?.[2] ?? 100)/100;}
+function pulse(base){return Math.ceil(base/power());}
+import { isInstanceArea, isInstanceExcluded, touchesInstanceProtection } from "./instanceIsolation.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "./pvpIsolation.js";
 import { world, system, BlockPermutation } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -20,7 +27,7 @@ const SETTINGS_KEY = "sando_standalone:settings:v6";
 const STATE_KEY = "sando_standalone:state:v2";
 const HEARTBEAT_KEY = "sando_standalone:heartbeat:v1";
 
-console.warn("[NaturalDisastersStandalone] v1.3.6 initializing; Extraction City automatic disasters enabled...");
+console.warn("[NaturalDisastersStandalone] v1.3.15 initializing; Extraction City automatic disasters enabled...");
 
 const DEFAULT_SETTINGS = Object.freeze({
  enabled: STANDALONE_CONFIG.enabled,
@@ -58,7 +65,15 @@ let remaining = CFG.warningSeconds;
 let disasterIndex = 0;
 let disasterLevel = 0;
 let disaster = DISASTERS[0];
-let tickCounter = 0;
+let phaseTimer;
+let autoTimer;
+let rosterTick = -1;
+let roster = [];
+let spawnTick = -1;
+let spawnThisTick = null;
+const fogOwners = new Map();
+let opening = null;
+const OPENING_BATCH = 4;
 let activeTick = 0;
 let activeDimensionId = "minecraft:overworld";
 let settings = { ...DEFAULT_SETTINGS, weights: { ...DEFAULT_SETTINGS.weights } };
@@ -71,13 +86,37 @@ let floodByPlayer = new Map();
 let floodRestoreQueue = [];
 let earthquakeQueue = [];
 let earthquakeQueuedKeys = new Set();
-let failedPlayers = new Set();
-let runParticipants = new Set();
-let deadParticipants = new Set();
+const runParticipants = new Map();
+const deadParticipants = new Set();
+const deathChecks = new Map();
+const protectedPlayers = [];
 let surfaceCache = new Map();
 let activeAutoRegion = null;
 let scheduledAutoRegion = null;
 let manualCenter = null;
+
+// Read-only, shared only within a tick. Death, cleanup and the next schedule
+// can all run synchronously in the same event.
+function onlinePlayers() {
+ if (rosterTick !== system.currentTick) {
+  roster = world.getAllPlayers();
+  rosterTick = system.currentTick;
+ }
+ return roster;
+}
+
+function clearFog(player) {
+ safeCmd(player, "fog @s remove sando_standalone_disaster");
+ fogOwners.delete(player.id);
+}
+
+function refreshFog() {
+ for (const [id, player] of fogOwners) {
+  try {
+   if (isPvpPlayer(player) || isInstanceExcluded(player) || isBackroomsExcluded(player)) clearFog(player);
+  } catch { fogOwners.delete(id); }
+ }
+}
 
 function clamp(value, min, max, fallback) {
  const numeric = Number(value);
@@ -98,7 +137,7 @@ function normalizeSettings(value) {
   extractionCityEnabled: source.extractionCityEnabled !== false,
   protectSafeZones: source.protectSafeZones !== false,
   blockDamage: source.blockDamage === true,
-  warningSeconds: Math.floor(clamp(source.warningSeconds, 0, 300, DEFAULT_SETTINGS.warningSeconds)),
+  warningSeconds: 0,
   disasterSeconds: Math.floor(clamp(source.disasterSeconds, 10, 600, DEFAULT_SETTINGS.disasterSeconds)),
   cooldownSeconds: Math.floor(clamp(source.cooldownSeconds, 10, 3600, DEFAULT_SETTINGS.cooldownSeconds)),
   difficulty: Math.floor(clamp(source.difficulty, 0, 10, DEFAULT_SETTINGS.difficulty)),
@@ -108,37 +147,126 @@ function normalizeSettings(value) {
 
 function loadSettings() {
  try {
-  settings = normalizeSettings(parseJson(world.getDynamicProperty(SETTINGS_KEY), DEFAULT_SETTINGS));
-  world.setDynamicProperty(SETTINGS_KEY, JSON.stringify(settings));
+  const raw = world.getDynamicProperty(SETTINGS_KEY);
+  settings = normalizeSettings(parseJson(raw, DEFAULT_SETTINGS));
+  const normalized = JSON.stringify(settings);
+  if (raw !== normalized) world.setDynamicProperty(SETTINGS_KEY, normalized);
  } catch (_) {
   settings = normalizeSettings(DEFAULT_SETTINGS);
  }
  return settings;
 }
 
-function scheduleNextAuto() {
- if (!settings.enabled || !settings.autoEnabled) {
+function armAuto(delay) {
+ if (autoTimer !== undefined) system.clearRun(autoTimer);
+ autoTimer = undefined;
+ nextAutoTick = Number.POSITIVE_INFINITY;
+ if (!Number.isFinite(delay) || gameStarted) return;
+ nextAutoTick = system.currentTick + delay;
+ autoTimer = system.runTimeout(() => {
+  autoTimer = undefined;
   nextAutoTick = Number.POSITIVE_INFINITY;
-  scheduledAutoRegion = null;
-  return;
- }
- scheduledAutoRegion = chooseOccupiedAutoRegion();
- if (!scheduledAutoRegion) return scheduleAutoRegionRetry();
- const interval = STANDALONE_CONFIG.intervalMinutes[scheduledAutoRegion.type] || STANDALONE_CONFIG.intervalMinutes.outlaw;
- const min = Math.max(1, Number(interval.min) || 1);
- const max = Math.max(min, Number(interval.max) || min);
- const minutes = min + Math.random() * (max - min);
- nextAutoTick = system.currentTick + Math.max(1200, Math.floor(minutes * 1200));
+  if (!gameStarted && settings.enabled && settings.autoEnabled) startGame(null);
+ }, delay);
 }
 
-function scheduleAutoRegionRetry() {
- scheduledAutoRegion = null;
- const minutes = Math.max(1, Number(STANDALONE_CONFIG.emptyRegionRetryMinutes) || 1);
- nextAutoTick = system.currentTick + Math.floor(minutes * 1200);
+// One normalized budget per explorer. A change of district changes only the
+// rate of earning progress. City and surface never spend one another's time.
+const exploration = new Map();
+const clockKey = "sando_standalone:exploration_v1";
+function clockState(player) {
+ let row=exploration.get(player.id);
+ if(row)return row;
+ row={last:system.currentTick,saveAt:system.currentTick+1200};
+ try {
+  const saved=JSON.parse(player.getDynamicProperty(clockKey)||"{}");
+  for(const key of ["surface","city"]){
+   const c=saved[key];
+   if(c && Number.isFinite(c.done) && Number.isFinite(c.roll)){
+    row[key]={done:Math.max(0,Math.min(1,c.done)),roll:Math.max(0,Math.min(1,c.roll)),first:key==="surface"&&c.first===true};
+   }
+  }
+ }catch{}
+ exploration.set(player.id,row);
+ return row;
+}
+function checkpoint(player,row) {
+ row.saveAt=system.currentTick+1200;
+ try{player.setDynamicProperty(clockKey,JSON.stringify({surface:row.surface,city:row.city}));}catch{}
+}
+function intervalTicks(region,c){
+ const bounds=c.first ? STANDALONE_CONFIG.firstSurfaceMinutes : region.weather;
+ const lo=bounds?.[0]??STANDALONE_CONFIG.intervalMinutes.city.min;
+ const hi=bounds?.[1]??STANDALONE_CONFIG.intervalMinutes.city.max;
+ return Math.round(1200*(lo+(hi-lo)*c.roll));
+}
+let autoRoster;
+function chooseOccupiedAutoRegion(reuse=false){
+ const tick=system.currentTick;
+ let best=null;
+ // Reuse one roster between native spawn/leave events. Revalidate at expiry.
+ if(!reuse || !autoRoster)autoRoster=onlinePlayers();
+ for(const player of autoRoster){
+  // Occupied districts can earn progress, but cannot start until the event ends.
+  const region=automaticRegionForPlayer(player,true);
+  const row=region ? clockState(player):exploration.get(player.id);
+  if(!row)continue;
+  if(row.active){
+   const c=row[row.active];
+   const elapsed=Math.min(100,Math.max(0,tick-row.last));
+   c.done=Math.min(1,c.done+elapsed/row.duration);
+   if(c.done>=1-1e-9){c.done=1;c.due??=tick;}
+  }
+  row.last=tick;
+  if(!region){
+   if(row.active)checkpoint(player,row);
+   row.active=null;
+   continue;
+  }
+  const key=region.type==="city"?"city":"surface";
+  const c=row[key] ??= {roll:Math.random(),first:key==="surface",done:0};
+  row.active=key;
+  row.duration=intervalTicks(region,c);
+  if(tick>=row.saveAt)checkpoint(player,row);
+  if(region.level && occupied(region.name))continue;
+  const delay=Math.max(0,Math.round(row.duration*(1-c.done)));
+  const due=c.due??(tick+delay);
+  if(!best || due<best.due)best={region,delay,due};
+ }
+ return best;
+}
+function recordAutomaticStart(players,region){
+ const key=region.type==="city"?"city":"surface";
+ for(const player of players){
+  const row=clockState(player);
+  row[key]={first:false,roll:Math.random(),done:0};
+  row.active=null;
+  checkpoint(player,row);
+ }
+}
+function scheduleNextAuto(reuse=false) {
+ if (!settings.enabled || !settings.autoEnabled) {
+  armAuto();
+  scheduledAutoRegion=null;
+  return;
+ }
+ const next=chooseOccupiedAutoRegion(reuse);
+ if(gameStarted)return;
+ if(!next)return scheduleAutoRegionRetry();
+ scheduledAutoRegion=next.region;
+ const delay=Math.max(1,next.delay);
+ if(autoTimer===undefined || Math.abs(nextAutoTick-system.currentTick-delay)>1)armAuto(delay);
+}
+function scheduleAutoRegionRetry(){
+ const waiting=!scheduledAutoRegion && autoTimer!==undefined;
+ scheduledAutoRegion=null;
+ if(!waiting)armAuto(Math.max(1,STANDALONE_CONFIG.emptyRegionRetryMinutes)*1200);
 }
 
 function weightedDisaster() {
- const weighted = DISASTERS.map(entry => ({ ...entry, weight: Math.max(0, Number(settings.weights?.[entry.id]) || 0) }));
+ const area=activeAutoRegion?.name;
+ const bias=area==="沙石堡"?"tornado":area==="秋日森林"||area==="茅斯沼泽"?"lightning":null;
+ const weighted = DISASTERS.map(entry => ({ ...entry, weight: (entry.id===bias?3:1)*Math.max(0, Number(settings.weights?.[entry.id]) || 0) }));
  const total = weighted.reduce((sum, entry) => sum + entry.weight, 0);
  if (total <= 0) return DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
  let roll = Math.random() * total;
@@ -172,11 +300,8 @@ function inBounds(entry, dimensionId, location) {
   location.z >= Number(min.z) && location.z <= Number(max.z);
 }
 
-function isBackroomsArea(dimensionId, location) {
- if (!location || dimensionId !== "minecraft:overworld") return false;
- const x = location.x, z = location.z;
- return (x > 25000 && x < 32500 && z > 25000 && z < 32500) ||
-  (x >= -131072 && x < -24961 && z > -131072 && z < -24961);
+function isBackroomsArea(dimensionId) {
+ return dimensionId === "apoc_backrooms:liminal";
 }
 
 function isBackroomsExcluded(player) {
@@ -187,8 +312,8 @@ function isBackroomsExcluded(player) {
  } catch { return false; }
 }
 
-function automaticRegionForPlayer(player) {
- if (isPvpExcluded(player) || isWeeklyExcluded(player) || isBackroomsExcluded(player)) return null;
+function automaticRegionForPlayer(player,includeBusy=false) {
+ if (isPvpExcluded(player) || isInstanceExcluded(player) || isBackroomsExcluded(player) || rescueLocked(player)) return null;
  try {
   if (player.dimension.id === "apoc_extract:city") {
    if (!settings.extractionCityEnabled) return null;
@@ -206,13 +331,13 @@ function automaticRegionForPlayer(player) {
   }
   if (player.dimension.id !== "minecraft:overworld" || !settings.overworldEnabled) return null;
   if (STANDALONE_CONFIG.safeRegions.some(region => inBounds(region, player.dimension.id, player.location))) return null;
-  const law = STANDALONE_CONFIG.autoRegions.find(region => inBounds(region, player.dimension.id, player.location));
-  if (law) return law;
+  const zone=surfaceZone(player.location);
+  const weather=regions[zone.level]?.weather;
+  if(!weather || (!includeBusy && occupied(zone.name)))return null;
   const radius = Math.max(16, Number(STANDALONE_CONFIG.automaticRadius) || 96);
   return {
-   id: `outlaw_${player.name}`,
-   name: `非法制区（${player.name}附近）`,
-   type: "outlaw",
+   id: "surface_"+zone.name,
+   name: zone.name, type:zone.type, level:zone.level, weather,
    dimension: player.dimension.id,
    minX: player.location.x - radius,
    maxX: player.location.x + radius,
@@ -222,21 +347,19 @@ function automaticRegionForPlayer(player) {
  } catch (_) { return null; }
 }
 
-function chooseOccupiedAutoRegion(preferredType = "") {
- const candidates = world.getAllPlayers().map(automaticRegionForPlayer).filter(region => region && (!preferredType || region.type === preferredType));
- const unique = [...new Map(candidates.map(region => [region.id, region])).values()];
- return unique.length ? unique[Math.floor(Math.random() * unique.length)] : null;
-}
-
 function isSafeArea(dimensionId, location) {
- if (isPvpArea(dimensionId, location) || isWeeklyArea(dimensionId, location) || isBackroomsArea(dimensionId, location)) return true;
+ if (isPvpArea(dimensionId, location) || isInstanceArea(dimensionId, location) || isBackroomsArea(dimensionId, location)) return true;
  // The controller is an explicit administrator override and can target any area.
  if (manualCenter) return false;
+ if (dimensionId==="minecraft:overworld" && activeAutoRegion?.level && (!inBounds(activeAutoRegion, dimensionId,location) || surfaceZone(location).name!==activeAutoRegion.name))return true;
  if (STANDALONE_CONFIG.safeRegions.some(region => inBounds(region, dimensionId, location))) return true;
  if (!settings.protectSafeZones) return false;
  if (dimensionId !== "minecraft:overworld") return false;
- let spawn = null;
- try { spawn = world.getDefaultSpawnLocation(); } catch (_) {}
+ if (spawnTick !== system.currentTick) {
+  try { spawnThisTick = world.getDefaultSpawnLocation(); } catch { spawnThisTick = null; }
+  spawnTick = system.currentTick;
+ }
+ const spawn = spawnThisTick;
  if (!spawn) return false;
  const dx = Number(location.x) - Number(spawn.x);
  const dz = Number(location.z) - Number(spawn.z);
@@ -244,16 +367,22 @@ function isSafeArea(dimensionId, location) {
 }
 
 function touchesSafeArea(dimensionId, location, radius) {
- if (isPvpArea(dimensionId, location, radius) || isWeeklyArea(dimensionId, location, radius)) return true;
- if (!settings.protectSafeZones) return false;
+ if (isPvpArea(dimensionId, location, radius) || isInstanceArea(dimensionId, location, radius)) return true;
+ if (!activeAutoRegion?.level && !settings.protectSafeZones) return false;
  const offsets = [[0, 0], [radius, 0], [-radius, 0], [0, radius], [0, -radius],
   [radius, radius], [radius, -radius], [-radius, radius], [-radius, -radius]];
  return offsets.some(([x, z]) => isSafeArea(dimensionId, { x: location.x + x, y: location.y, z: location.z + z }));
 }
 
-function participantsFor(dimensionId = activeDimensionId) {
- return world.getAllPlayers().filter(player => {
-  if (isPvpExcluded(player) || isWeeklyExcluded(player) || isBackroomsExcluded(player)) return false;
+function rescueLocked(player) {
+ try {
+  return player.hasTag("apoc:downed_pending") || player.hasTag("apoc:downed") ||
+   player.hasTag("apoc_downed") || player.hasTag("apoc:true_death");
+ } catch { return true; }
+}
+
+function inDisasterArea(player, dimensionId = activeDimensionId) {
+  if (isPvpExcluded(player) || isInstanceExcluded(player) || isBackroomsExcluded(player)) return false;
   try {
    if (player.dimension.id !== dimensionId) return false;
    if (manualCenter) {
@@ -263,11 +392,35 @@ function participantsFor(dimensionId = activeDimensionId) {
     return dx * dx + dz * dz <= STANDALONE_CONFIG.manualRadius * STANDALONE_CONFIG.manualRadius;
    }
    if (isSafeArea(dimensionId, player.location)) return false;
-   if (activeAutoRegion) return inBounds(activeAutoRegion, dimensionId, player.location);
+   if (activeAutoRegion) return inBounds(activeAutoRegion, dimensionId, player.location) &&
+    (!activeAutoRegion.level || surfaceZone(player.location).name===activeAutoRegion.name);
    return automaticRegionForPlayer(player) !== null;
   }
   catch (_) { return false; }
+}
+
+function participantsFor(dimensionId = activeDimensionId, dimension) {
+ const candidates = dimension && rosterTick !== system.currentTick ? dimension.getPlayers() : onlinePlayers();
+ protectedPlayers.length = 0;
+ return candidates.filter(player => {
+  if (deathChecks.has(player.id) || deadParticipants.has(player.id) || rescueLocked(player)) {
+   if (player.dimension.id === dimensionId) protectedPlayers.push(player);
+   return false;
+  }
+  if (!inDisasterArea(player, dimensionId)) return false;
+  runParticipants.set(player.id, player);
+  return true;
  });
+}
+
+// Native lightning and explosions cannot exclude individual victims. Reuse
+// this frame's existing dimension snapshot, including bystanders at the edge.
+function nearProtectedPlayer(location, radius) {
+ for (const p of protectedPlayers) {
+  const pos = p.location;
+  if (Math.hypot(pos.x-location.x, pos.y-location.y, pos.z-location.z) <= radius) return true;
+ }
+ return false;
 }
 
 function publishState() {
@@ -285,6 +438,7 @@ function publishState() {
    regionName: activeAutoRegion?.name || (manualCenter ? "管理员定点释放" : ""),
    regionType: activeAutoRegion?.type || (manualCenter ? "manual" : ""),
    scheduledRegionType: scheduledAutoRegion?.type || "",
+   scheduledRegionName: scheduledAutoRegion?.name || "",
    manualCenter,
    nextAutoSeconds: Number.isFinite(nextAutoTick) ? Math.max(0, Math.floor((nextAutoTick - system.currentTick) / 20)) : -1,
    updatedAt: Date.now()
@@ -293,7 +447,7 @@ function publishState() {
 }
 
 function safeCmd(target, command) {
- if (target?.typeId && isWeeklyExcluded(target) && !command.startsWith("fog @s remove")) return;
+ if (target?.typeId && !command.startsWith("fog @s remove") && isInstanceExcluded(target)) return;
  try { return target.runCommand(command); } catch (_) { return undefined; }
 }
 
@@ -376,17 +530,6 @@ function ensurePlayerScores(player) {
  } catch (_) {}
 }
 
-function bar(seconds, max) {
- const width = 14;
- const filled = Math.max(0, Math.min(width, Math.round((seconds / Math.max(1, max)) * width)));
- return "§a" + "■".repeat(filled) + "§8" + "■".repeat(width - filled);
-}
-
-function hud() {
- // 预警与剩余时长显示已根据需求关闭，保持 Action Bar 干净无遮挡
- if (phase !== "warning" && phase !== "active") return;
-}
-
 function centerForPlayer(p, radius = 20, minRadius = 7) {
  const a = Math.random() * Math.PI * 2;
  const r = minRadius + Math.random() * Math.max(1, radius - minRadius);
@@ -397,10 +540,22 @@ function surfaceY(dim, x, aroundY, z) {
  const ix = Math.floor(x), iz = Math.floor(z);
  const key = `${dim.id}|${ix}|${iz}|${Math.floor(aroundY / 8)}`;
  const cached = surfaceCache.get(key);
- if (cached && (tickCounter - cached.tick) <= 80) return cached.y;
+ if (cached && (system.currentTick - cached.tick) <= 80) return cached.y;
 
  let result = Math.floor(aroundY - 1);
- for (let y = Math.min(Math.floor(aroundY) + 12, 318); y >= Math.max(-60, Math.floor(aroundY) - 14); y--) {
+ const top=Math.min(Math.floor(aroundY)+12,318), bottom=Math.max(-60,Math.floor(aroundY)-14);
+ // One bounded engine query instead of up to 27 JS block lookups per column.
+ // Retain the old scan on older runtimes that lack the native query.
+ let scanned=false;
+ if (top >= bottom && typeof dim.getBlockFromRay==="function") {
+  try {
+   const hit=dim.getBlockFromRay({x:ix+.5,y:top+.99,z:iz+.5},{x:0,y:-1,z:0},
+    {maxDistance:top-bottom+.99,includePassableBlocks:true,includeLiquidBlocks:false});
+   if (hit?.block && hit.block.location.y >= bottom) result=hit.block.location.y;
+   scanned=true;
+  } catch {}
+ }
+ for (let y = top; !scanned && y >= bottom; y--) {
   try {
    const b = dim.getBlock({ x: ix, y, z: iz });
    if (b && !b.isAir && b.typeId !== "minecraft:water" && b.typeId !== "minecraft:lava") {
@@ -414,22 +569,22 @@ function surfaceY(dim, x, aroundY, z) {
   const first = surfaceCache.keys().next().value;
   if (first !== undefined) surfaceCache.delete(first);
  }
- surfaceCache.set(key, { y: result, tick: tickCounter });
+ surfaceCache.set(key, { y: result, tick: system.currentTick });
  return result;
 }
 
 function spawnParticleSafe(dim, id, loc) {
- if (isWeeklyArea(dim.id, loc)) return;
+ if (isInstanceArea(dim.id, loc)) return;
  try { dim.spawnParticle(id, loc); } catch (_) {}
 }
 
 function vanillaWaterParticle(dim, loc) {
- if (isWeeklyArea(dim.id, loc)) return;
+ if (isInstanceArea(dim.id, loc)) return;
  try { dim.spawnParticle("minecraft:water_splash_particle_manual", loc); } catch (_) {}
 }
 
 function vanillaCampfireSmoke(dim, loc) {
- if (isWeeklyArea(dim.id, loc)) return;
+ if (isInstanceArea(dim.id, loc)) return;
  try {
   dim.spawnParticle("minecraft:campfire_smoke_particle", loc);
  } catch (_) {
@@ -440,6 +595,7 @@ function vanillaCampfireSmoke(dim, loc) {
 function queueFloodRestore(key, oldType, dimensionId = activeDimensionId) {
  const [x, y, z] = key.split(",").map(Number);
  floodRestoreQueue.push({ x, y, z, oldType, dimensionId });
+ if (floodRestoreQueue.length === 1) system.run(processFloodRestoreQueue);
 }
 
 function processFloodRestoreQueue() {
@@ -454,6 +610,7 @@ function processFloodRestoreQueue() {
   } catch (_) {}
   count++;
  }
+ if (floodRestoreQueue.length) system.run(processFloodRestoreQueue);
 }
 
 function isProtectedBlock(typeId) {
@@ -471,43 +628,64 @@ function updateBest(player) {
  if (streak > globalScore("GLOBAL_BEST")) setGlobalScore("GLOBAL_BEST", streak);
 }
 
-function markPlayerFailed(name) {
- failedPlayers.add(name);
-}
-
 function resetCycleProgressAtNewCycle() {
- for (const p of world.getAllPlayers()) {
+ for (const p of onlinePlayers()) {
   ensurePlayerScores(p);
   setScore(p, "ds_cycle", 0);
  }
 }
 
-function startDisaster() {
- const players = participantsFor();
- if (!players.length) {
+function startDisaster(players = participantsFor()) {
+ if (!players.length && !runParticipants.size) {
   stopGame(null, "目标维度没有位于非安全区的玩家，灾害已取消。");
   return;
  }
- phase = "active";
- remaining = settings.disasterSeconds;
+ const seconds=activeAutoRegion?.weather?.[3] ?? settings.disasterSeconds;
+ setPhase("active", seconds);
+ if(activeAutoRegion?.level)notifyRegion(activeAutoRegion.name,seconds*20+20);
  activeTick = 0;
  tornado = null;
  meteors = [];
  floodBlocks.clear();
  earthquakeQueue = [];
  earthquakeQueuedKeys.clear();
- failedPlayers.clear();
 
- for (const p of players) {
-  ensurePlayerScores(p);
-  safeCmd(p, "fog @s push sando_standalone:apocalypse_fog sando_standalone_disaster");
-  safeCmd(p, "playsound ambient.weather.thunder @s ~ ~ ~ 0.8 0.8");
- }
+ // Boot and playerSpawn initialize scores. Do not reread every scoreboard
+ // while the event is starting. Reuse the active phase timer for this queue.
+ opening = players.length ? { players:players.map(p=>p.id), index:0, thunder:[] } : null;
  publishState();
 }
 
+function openingTick() {
+ const batch = opening;
+ if (!batch || activeTick < 2) return;
+ // Separate the fog change and sound even with just one participant.
+ if (batch.thunder.length) {
+  for (const id of batch.thunder) {
+   const p = fogOwners.get(id);
+   if (!p || !runParticipants.has(id) || !inDisasterArea(p) || rescueLocked(p)) continue;
+   try { p.playSound("ambient.weather.thunder",{volume:.8,pitch:.8}); }
+   catch { safeCmd(p, "playsound ambient.weather.thunder @s ~ ~ ~ 0.8 0.8"); }
+  }
+  batch.thunder.length = 0;
+ } else {
+  const end = Math.min(batch.index + OPENING_BATCH,batch.players.length);
+  for (;batch.index < end;batch.index++) {
+   const id = batch.players[batch.index];
+   const p = runParticipants.get(id);
+   if (!p || deadParticipants.has(id) || deathChecks.has(id) || !inDisasterArea(p) || rescueLocked(p)) continue;
+   safeCmd(p,"fog @s push sando_standalone:apocalypse_fog sando_standalone_disaster");
+   fogOwners.set(id,p);
+   batch.thunder.push(id);
+  }
+ }
+ if (batch.index >= batch.players.length && !batch.thunder.length) opening=null;
+}
+
 function cleanupWorld() {
- for (const p of world.getAllPlayers()) safeCmd(p, "fog @s remove sando_standalone_disaster");
+ opening = null;
+ for (const p of fogOwners.values()) try { clearFog(p); } catch {}
+ fogOwners.clear();
  try { tornado?.remove(); } catch (_) {}
  tornado = null;
  for (const m of meteors) try { m.entity?.remove(); } catch (_) {}
@@ -522,33 +700,32 @@ function cleanupWorld() {
 }
 
 function finishDisaster() {
+ if(activeAutoRegion?.level)notifyRegion(activeAutoRegion.name,0);
  cleanupWorld();
 
- for (const p of world.getAllPlayers().filter(player => !isPvpPlayer(player) && !isWeeklyExcluded(player) && !isBackroomsExcluded(player) && runParticipants.has(player.name))) {
+ for (const [id,p] of runParticipants) {
+  if (deadParticipants.has(id) || deathChecks.has(id) || rescueLocked(p) || !inDisasterArea(p)) continue;
   ensurePlayerScores(p);
-  const failed = failedPlayers.has(p.name);
-
-  if (!failed) {
-   addScore(p, "ds_streak", 1);
-   updateBest(p);
-   safeCmd(p, "playsound random.levelup @s ~ ~ ~ 0.8 1.2");
-  } else {
-   setScore(p, "ds_streak", 0);
-  }
+  addScore(p, "ds_streak", 1);
+  updateBest(p);
+  safeCmd(p, "playsound random.levelup @s ~ ~ ~ 0.8 1.2");
  }
-
- phase = "cooldown";
- remaining = settings.cooldownSeconds;
+ clearParticipants();
+ setPhase("cooldown", settings.cooldownSeconds);
  publishState();
+}
+
+function clearParticipants() {
+ runParticipants.clear();
+ deadParticipants.clear();
+ deathChecks.clear();
+ protectedPlayers.length = 0;
 }
 
 function advanceSequence() {
  gameStarted = false;
- phase = "idle";
- remaining = 0;
- runParticipants.clear();
- deadParticipants.clear();
- failedPlayers.clear();
+ setPhase("idle", 0);
+ clearParticipants();
  activeAutoRegion = null;
  manualCenter = null;
  scheduleNextAuto();
@@ -570,15 +747,19 @@ function tornadoProfile(level) {
 }
 
 function tornadoTick(dim, players) {
- players = players.filter(player => !isWeeklyExcluded(player));
  if (!players.length) return;
  const profile = tornadoProfile(disasterLevel);
+ const strength=power();
+ profile.pull*=strength;
+ profile.lift*=strength;
+ profile.swirl*=strength;
+ profile.heightLayers=Math.max(3,Math.round(profile.heightLayers*strength));
 
  if (!tornado || !tornado.isValid) {
   const p = players[Math.floor(Math.random() * players.length)];
   const c = centerForPlayer(p, 24, 10);
   c.y = surfaceY(dim, c.x, p.location.y, c.z) + 1;
-  if (isWeeklyArea(dim.id, c, profile.radius)) return;
+  if (isInstanceArea(dim.id, c, profile.radius)) return;
   try { tornado = dim.spawnEntity("sando_standalone:tornado_core", c); } catch (_) { tornado = null; }
  }
  if (!tornado?.isValid) return;
@@ -599,7 +780,7 @@ function tornadoTick(dim, players) {
  }
 
  const l = tornado.location;
- if (isWeeklyArea(dim.id, l, profile.radius)) {
+ if (isInstanceArea(dim.id, l, profile.radius)) {
   try { tornado.remove(); } catch (_) {}
   tornado = null;
   return;
@@ -624,10 +805,11 @@ function tornadoTick(dim, players) {
  }
 
  // Pull + giro tangencial + elevacion. A corta distancia expulsa en pulsos para simular el embudo.
- const ents = dim.getEntities({ location: l, maxDistance: profile.radius }).slice(0, CFG.maxEntitiesAffectedByTornado);
+ const ents = dim.getEntities({ location: l, maxDistance: profile.radius, closest: CFG.maxEntitiesAffectedByTornado });
  for (const e of ents) {
   if (e.id === tornado.id || e.typeId === "minecraft:lightning_bolt") continue;
-  try { if (isWeeklyExcluded(e) || isSafeArea(dim.id, e.location)) continue; } catch (_) { continue; }
+  if (e.typeId === "minecraft:player" && (deathChecks.has(e.id) || deadParticipants.has(e.id) || rescueLocked(e))) continue;
+  try { if (isInstanceExcluded(e) || isSafeArea(dim.id, e.location)) continue; } catch (_) { continue; }
   const ex = e.location.x - l.x, ez = e.location.z - l.z;
   const d = Math.max(0.8, Math.hypot(ex, ez));
   const nx = ex / d, nz = ez / d;
@@ -646,9 +828,9 @@ function tornadoTick(dim, players) {
 
   try {
    e.applyImpulse({
-    x: outwardBurst ? nx * (0.35 + disasterLevel * 0.03) : (-nx * inward + tx * profile.swirl),
+    x: outwardBurst ? nx * strength * (0.35 + disasterLevel * 0.03) : (-nx * inward + tx * profile.swirl),
     y: liftY,
-    z: outwardBurst ? nz * (0.35 + disasterLevel * 0.03) : (-nz * inward + tz * profile.swirl)
+    z: outwardBurst ? nz * strength * (0.35 + disasterLevel * 0.03) : (-nz * inward + tz * profile.swirl)
    });
   } catch (_) {}
  }
@@ -665,14 +847,14 @@ function tornadoTick(dim, players) {
     const b = dim.getBlock({ x, y, z });
     if (!b || b.isAir || isProtectedBlock(b.typeId)) continue;
     vanillaCampfireSmoke(dim, { x: x + 0.5, y: y + 0.6, z: z + 0.5 });
-    if (settings.blockDamage && !isSafeArea(dim.id, { x, y, z })) b.setPermutation(BlockPermutation.resolve("minecraft:air"));
+    if (settings.blockDamage && !nearProtectedPlayer({ x, y, z }, 3) && !isSafeArea(dim.id, { x, y, z })) b.setPermutation(BlockPermutation.resolve("minecraft:air"));
    } catch (_) {}
   }
  }
 }
 
 function spawnMeteor(dim, player) {
- if (isWeeklyExcluded(player)) return;
+ if (isInstanceExcluded(player)) return;
  const level = disasterLevel;
  const targetRadius = Math.min(30, 18 + level * 2);
  const target = centerForPlayer(player, targetRadius, 6);
@@ -691,7 +873,7 @@ function spawnMeteor(dim, player) {
   z: target.z + (Math.random() - 0.5) * 20
  };
 
- if (isWeeklyArea(dim.id, start, 2) || touchesWeeklyProtection(dim, target, 30)) return;
+ if (isInstanceArea(dim.id, start, 2) || touchesInstanceProtection(dim, target, 30)) return;
  try {
   const e = dim.spawnEntity("sando_standalone:meteor", start);
   if (giant) {
@@ -702,8 +884,7 @@ function spawnMeteor(dim, player) {
 }
 
 function meteorTick(dim, players) {
- players = players.filter(player => !isWeeklyExcluded(player));
- const interval = Math.max(10, 24 - disasterLevel * 2);
+ const interval = pulse(Math.max(10, 24 - disasterLevel * 2));
  const perPulse = Math.min(4, 1 + Math.floor(disasterLevel / 2));
 
  if (activeTick % interval === 0 && meteors.length < CFG.maxTrackedMeteors) {
@@ -718,7 +899,7 @@ function meteorTick(dim, players) {
   if (!m.entity?.isValid) continue;
   m.life++;
   const l = m.entity.location;
-  if (isWeeklyArea(dim.id, l, 2) || touchesWeeklyProtection(dim, m.target, 30)) {
+  if (isInstanceArea(dim.id, l, 2) || touchesInstanceProtection(dim, m.target, 30)) {
    try { m.entity.remove(); } catch (_) {}
    continue;
   }
@@ -735,7 +916,7 @@ function meteorTick(dim, players) {
    const radius = m.giant
     ? Math.min(7.5, 5.2 + disasterLevel * 0.22)
     : Math.min(4.8, 3.0 + disasterLevel * 0.16);
-   const safeBoundary = touchesSafeArea(dim.id, m.target, radius * 1.5) || touchesWeeklyProtection(dim, m.target, radius * 4);
+   const safeBoundary = nearProtectedPlayer(m.target, radius * 4) || touchesSafeArea(dim.id, m.target, radius * 1.5) || touchesInstanceProtection(dim, m.target, radius * 4);
    const allowDamage = settings.blockDamage && !safeBoundary;
    if (!safeBoundary) try { dim.createExplosion(m.target, radius, { breaksBlocks: allowDamage, causesFire: allowDamage }); } catch (_) {}
    spawnParticleSafe(dim, "minecraft:campfire_smoke_particle", m.target);
@@ -761,7 +942,6 @@ function meteorTick(dim, players) {
 }
 
 function floodTick(dim, players) {
- players = players.filter(player => !isWeeklyExcluded(player));
  const level = disasterLevel;
  const push = Math.min(0.15, 0.045 + level * 0.006);
  const downward = Math.min(0.19, 0.085 + level * 0.007);
@@ -815,7 +995,7 @@ function floodTick(dim, players) {
    for (let h = 0; h < 3; h++) {
     const pos = { x: baseX + ox, y: baseY + h, z: baseZ + oz };
     // Water can spread up to seven blocks beyond its source.
-    if (isSafeArea(dim.id, pos) || touchesWeeklyProtection(dim, pos, 8)) continue;
+    if (isSafeArea(dim.id, pos) || touchesInstanceProtection(dim, pos, 8)) continue;
     const key = `${pos.x},${pos.y},${pos.z}`;
     desired.add(key);
     if (floodBlocks.has(key) || floodBlocks.size >= CFG.maxFloodBlocks) continue;
@@ -839,9 +1019,8 @@ function floodTick(dim, players) {
 }
 
 function lightningTick(dim, players) {
- players = players.filter(player => !isWeeklyExcluded(player));
  const level = disasterLevel;
- const interval = Math.max(8, 28 - level * 2);
+ const interval = pulse(Math.max(8, 28 - level * 2));
  const boltsPerPulse = Math.min(6, 1 + Math.floor(level / 2));
  if (activeTick % interval !== 0) return;
 
@@ -850,7 +1029,7 @@ function lightningTick(dim, players) {
   if (!p) continue;
   const c = centerForPlayer(p, Math.min(28, 17 + level * 2), 5);
   c.y = surfaceY(dim, c.x, p.location.y, c.z) + 1;
-  if (!touchesSafeArea(dim.id, c, 3) && !touchesWeeklyProtection(dim, c, 8)) try { dim.spawnEntity("minecraft:lightning_bolt", c); } catch (_) {}
+  if (!nearProtectedPlayer(c, 8) && !touchesSafeArea(dim.id, c, 3) && !touchesInstanceProtection(dim, c, 8)) try { dim.spawnEntity("minecraft:lightning_bolt", c); } catch (_) {}
 
   // No custom particles. Nearby strikes create a lightweight camera shake.
   for (const viewer of players) {
@@ -865,7 +1044,7 @@ function lightningTick(dim, players) {
 }
 
 function queueEarthquakeCrack(dim, player) {
- if (isWeeklyExcluded(player)) return;
+ if (isInstanceExcluded(player)) return;
  if (earthquakeQueue.length >= CFG.maxEarthquakeQueue) return;
  const level = disasterLevel;
  const length = Math.min(24, 6 + Math.floor(level * 1.7));
@@ -906,7 +1085,7 @@ function processEarthquakeQueue(dim) {
  let processed = 0;
  for (let i = 0; i < earthquakeQueue.length && processed < 2; i++) {
   const q = earthquakeQueue[i];
-  if (isWeeklyArea(dim.id, q)) {
+  if (isInstanceArea(dim.id, q)) {
    earthquakeQueuedKeys.delete(q.key);
    earthquakeQueue.splice(i--, 1);
    continue;
@@ -946,7 +1125,6 @@ function processEarthquakeQueue(dim) {
 }
 
 function earthquakeTick(dim, players) {
- players = players.filter(player => !isWeeklyExcluded(player));
  const level = disasterLevel;
  const shakeInterval = Math.max(7, 17 - level);
  if (activeTick % shakeInterval === 0) {
@@ -971,9 +1149,13 @@ function earthquakeTick(dim, players) {
 }
 
 function disasterTick() {
+ // The only effects on an empty meteor frame or between lightning pulses were
+ // full participant queries. Retain native collision and protection checks on impact.
+ if (disaster.id === "lightning" && activeTick % pulse(Math.max(8, 28 - disasterLevel * 2))) return;
+ if (disaster.id === "meteors" && !meteors.length && activeTick % pulse(Math.max(10, 24 - disasterLevel * 2))) return;
  let dim;
  try { dim = world.getDimension(activeDimensionId); } catch (_) { return stopGame(null, "目标维度不可用，灾害已停止。"); }
- const players = participantsFor(activeDimensionId);
+ const players = participantsFor(activeDimensionId, dim);
  if (!players.length) {
   if (tornado || meteors.length || floodBlocks.size || earthquakeQueue.length) cleanupWorld();
   return;
@@ -986,90 +1168,107 @@ function disasterTick() {
  else if (disaster.id === "earthquake") earthquakeTick(dim, players);
 }
 
-function resetChallengeAfterAllDead() {
- cleanupWorld();
-
- for (const p of world.getAllPlayers()) {
-  ensurePlayerScores(p);
-  setScore(p, "ds_streak", 0);
-  setScore(p, "ds_cycle", 0);
+function checkParticipants(afterDeath = false) {
+ if (!gameStarted || phase === "cooldown") return;
+ let present = 0;
+ for (const [id,p] of runParticipants) {
+  if (deathChecks.has(id)) { present++; continue; }
+  if (deadParticipants.has(id)) continue;
+  if (inDisasterArea(p)) { present++; continue; }
+  runParticipants.delete(id);
+  if (fogOwners.has(id)) clearFog(p);
  }
-
- gameStarted = false;
- phase = "idle";
- remaining = 0;
- activeTick = 0;
- failedPlayers.clear();
- deadParticipants.clear();
- runParticipants.clear();
- scheduleNextAuto();
- publishState();
-
- try {
-  world.sendMessage("§c[自然灾害] §f当前参与者全部死亡，本次灾害事件已经结束。");
- } catch (_) {}
+ if (!present) {
+  stopGame(null, afterDeath ? "当前参与者全部死亡，本次灾害事件已经结束。" : "参与者已全部离场，本次灾害事件已经结束。");
+ }
 }
 
-function allCurrentParticipantsHaveDied() {
- const online = world.getAllPlayers().filter(p => !isPvpPlayer(p) && !isWeeklyExcluded(p) && !isBackroomsExcluded(p) && runParticipants.has(p.name));
- return online.length > 0 && online.every(p => deadParticipants.has(p.name));
+function deathReceipt(player) {
+ try { return player.getTags().find(tag => tag.startsWith("apoc:death_id:")); } catch { return undefined; }
 }
 
+// The first native death can precede Life's pending tag. A true death can
+// instead lose its tag on auto-respawn, leaving only the new receipt.
+function resolveDeath(id, check) {
+ if (deathChecks.get(id) !== check) return;
+ const p = runParticipants.get(id);
+ if (!p) return;
+ const receipt = deathReceipt(p);
+ if (!check.final && !p.hasTag("apoc:true_death") && !(receipt && receipt !== check.receipt)) {
+  if (check.spawning && !check.spawned) return;
+  if (check.claimed || rescueLocked(p)) {
+   // Leave the cross-dimension handoff alone until Life pulls the player back.
+   if (p.hasTag("apoc:downed_pending") && !inDisasterArea(p) && system.currentTick < check.until) return;
+   deathChecks.delete(id);
+   return;
+  }
+  if (!check.spawned && system.currentTick < check.until) {
+   try { if (p.getComponent?.("minecraft:health")?.currentValue <= 0) return; }
+   catch { return; } // The old entity handle can be unavailable until spawn.
+  }
+ }
+ deathChecks.delete(id);
+ deadParticipants.add(id);
+ if (fogOwners.has(id)) clearFog(p);
+ setScore(p, "ds_streak", 0);
+ setScore(p, "ds_cycle", 0);
+ checkParticipants(true);
+}
+
+world.afterEvents.playerLeave?.subscribe(({ playerId }) => {
+ exploration.delete(playerId);
+ rosterTick = -1;
+ autoRoster=undefined;
+ fogOwners.delete(playerId);
+ deathChecks.delete(playerId);
+ if (runParticipants.delete(playerId)) checkParticipants();
+});
 world.afterEvents.playerSpawn.subscribe(ev => {
+ rosterTick = -1;
+ autoRoster=undefined;
  const p = ev.player;
+ if (runParticipants.has(p.id)) runParticipants.set(p.id, p);
+ const check = deathChecks.get(p.id);
+ if (check) {
+  const id = p.id;
+  check.spawning = true;
+  check.claimed ||= rescueLocked(p) && !p.hasTag("apoc:true_death");
+  system.runTimeout(() => {
+   check.spawned = true;
+   resolveDeath(id, check);
+  }, 2);
+ }
  system.run(() => {
-  if (isPvpPlayer(p) || isWeeklyExcluded(p)) return;
-  // Scoreboard setup is allowed to retry, but never starts a disaster.
+  if (ev.initialSpawn && !fogOwners.has(p.id)) clearFog(p);
+  if (isPvpPlayer(p) || isInstanceExcluded(p)) return;
   if (!initialized) ensureObjectives();
   ensurePlayerScores(p);
-
-  if (gameStarted) {
-   ensurePlayerScores(p);
-   try {
-    if (p.dimension.id === activeDimensionId && !isSafeArea(activeDimensionId, p.location)) runParticipants.add(p.name);
-   } catch (_) {}
+  if (gameStarted && phase !== "cooldown" && !deadParticipants.has(p.id) && !rescueLocked(p) && inDisasterArea(p)) {
+   runParticipants.set(p.id, p);
   }
   if (ev.initialSpawn && isAdmin(p)) {
-   try { p.sendMessage("§a[独立自然灾害] v1.3.6 已加载。法制区/摸金都市 20～40 分钟、非法制区 10～20 分钟；资源包已声明灵动视效兼容。"); } catch (_) {}
+   try { p.sendMessage("§a[独立自然灾害] v1.3.15 已加载。主世界首次探索 2～4 分钟，后续按区域等级累计，摸金都市 20～40 分钟；资源包已声明灵动视效兼容。"); } catch (_) {}
   }
  });
 });
 
 world.afterEvents.entityDie.subscribe(ev => {
  const e = ev.deadEntity;
- if (!gameStarted || e.typeId !== "minecraft:player" || isPvpPlayer(e) || isWeeklyExcluded(e)) return;
- const name = e.name;
- system.run(() => {
-  if (!runParticipants.has(name)) return;
-  const current = world.getAllPlayers().find(player => player.name === name);
-  if (current && isWeeklyExcluded(current)) return;
-  failedPlayers.add(name);
-  deadParticipants.add(name);
-  runParticipants.add(name);
-
-  try {
-   const p = world.getAllPlayers().find(pl => pl.name === name);
-   if (p) {
-    setScore(p, "ds_streak", 0);
-    setScore(p, "ds_cycle", 0);
-   }
-  } catch (_) {}
-
-  if (allCurrentParticipantsHaveDied()) {
-   resetChallengeAfterAllDead();
-  } else {
-   try {
-    world.sendMessage(`§e[Natural Disasters] §f${name} died, but the challenge continues until all players have died.`);
-   } catch (_) {}
-  }
- });
+ if (!gameStarted || phase === "cooldown" || e.typeId !== "minecraft:player" ||
+     !runParticipants.has(e.id) || deadParticipants.has(e.id) || !inDisasterArea(e)) return;
+ const id = e.id, final = e.hasTag("apoc:true_death");
+ if (deathChecks.has(id) && !final) return;
+ const check = { final, claimed: !final && rescueLocked(e), receipt: deathReceipt(e), until: system.currentTick + 42 };
+ deathChecks.set(id, check);
+ if (final) resolveDeath(id, check);
+ else system.runTimeout(() => resolveDeath(id, check), 2);
 });
 
 function bootSystem(showMessage = false) {
  try {
   ensureObjectives();
   if (!initialized) return false;
-  for (const p of world.getAllPlayers()) ensurePlayerScores(p);
+  for (const p of onlinePlayers()) ensurePlayerScores(p);
   if (showMessage) {
    try { world.sendMessage("§a[Natural Disasters] §fSystem ready. Use the §cDisaster Controller §fto begin."); } catch (_) {}
   }
@@ -1083,8 +1282,8 @@ function bootSystem(showMessage = false) {
 function chooseTargetDimension(requestedDimensionId) {
  const allowed = allowedDimensionIds();
  if (!allowed.length) return null;
- const playersIn = id => world.getAllPlayers().some(player => {
-  try { return !isWeeklyExcluded(player) && player.dimension.id === id; } catch (_) { return false; }
+ const playersIn = id => onlinePlayers().some(player => {
+  try { return !isInstanceExcluded(player) && player.dimension.id === id; } catch (_) { return false; }
  });
  if (requestedDimensionId && allowed.includes(requestedDimensionId) && playersIn(requestedDimensionId)) return requestedDimensionId;
  const occupied = allowed.filter(id => {
@@ -1094,15 +1293,13 @@ function chooseTargetDimension(requestedDimensionId) {
 }
 
 function stopGame(source, reason = "管理员停止了当前灾害。") {
+ if(activeAutoRegion?.level)notifyRegion(activeAutoRegion.name,0);
  const wasRunning = gameStarted;
  cleanupWorld();
  gameStarted = false;
- phase = "idle";
- remaining = 0;
+ setPhase("idle", 0);
  activeTick = 0;
- runParticipants.clear();
- deadParticipants.clear();
- failedPlayers.clear();
+ clearParticipants();
  activeAutoRegion = null;
  manualCenter = null;
  scheduleNextAuto();
@@ -1117,8 +1314,8 @@ function stopGame(source, reason = "管理员停止了当前灾害。") {
 function startGame(source, requestedDisasterId = "", requestedDimensionId = "", requestedDifficulty = undefined) {
  try {
   loadSettings();
-  if (source?.typeId === "minecraft:player" && isWeeklyExcluded(source)) {
-   source.sendMessage("§e周本区域内不会启动自然灾害。");
+  if (source?.typeId === "minecraft:player" && isInstanceExcluded(source)) {
+   source.sendMessage("§e副本区域内不会启动自然灾害。");
    return;
   }
   if (source?.typeId === "minecraft:player" && !isAdmin(source)) {
@@ -1129,7 +1326,7 @@ function startGame(source, requestedDisasterId = "", requestedDimensionId = "", 
    try { source?.sendMessage("§c自然灾害总开关已关闭，请用独立灾害控制器重新启用。"); } catch (_) {}
    return;
   }
-  if (!bootSystem(false)) {
+  if (!initialized && !bootSystem(false)) {
    try { source?.sendMessage("§e[Natural Disasters] Preparing scoreboards... starting in a moment."); } catch (_) {}
    system.runTimeout(() => {
     if (bootSystem(false)) startGame(source, requestedDisasterId, requestedDimensionId, requestedDifficulty);
@@ -1158,14 +1355,11 @@ function startGame(source, requestedDisasterId = "", requestedDimensionId = "", 
    };
   } else {
    manualCenter = null;
-   const scheduledType = scheduledAutoRegion?.type || "";
-   scheduledAutoRegion = null;
-   activeAutoRegion = chooseOccupiedAutoRegion(scheduledType);
-   if (!activeAutoRegion) {
-    scheduleAutoRegionRetry();
-    publishState();
-    return;
-   }
+   const next=chooseOccupiedAutoRegion();
+   if(!next || next.delay>0){scheduleNextAuto();publishState();return;}
+   // Use current coordinates and level even if the old timer belonged to a different region.
+   activeAutoRegion=next.region;
+   scheduledAutoRegion=null;
   }
 
   const selected = DISASTERS.find(entry => entry.id === requestedDisasterId) || weightedDisaster();
@@ -1185,18 +1379,21 @@ function startGame(source, requestedDisasterId = "", requestedDimensionId = "", 
   disasterIndex = Math.max(0, DISASTERS.findIndex(entry => entry.id === selected.id));
   disasterLevel = Math.floor(clamp(requestedDifficulty, 0, 10, settings.difficulty));
   activeDimensionId = targetDimensionId;
-  runParticipants = new Set(participantsFor(targetDimensionId).map(p => p.name));
-  deadParticipants.clear();
+  clearParticipants();
+  const participants = participantsFor(targetDimensionId);
+  if(activeAutoRegion&&!participants.length){
+   gameStarted=false;activeAutoRegion=null;scheduleNextAuto();publishState();return;
+  }
+  if(activeAutoRegion)recordAutomaticStart(participants,activeAutoRegion);
   setGlobalScore("DISASTER_INDEX", disasterIndex);
   setGlobalScore("WORLD_LEVEL", disasterLevel);
-  nextAutoTick = Number.POSITIVE_INFINITY;
+  armAuto();
 
   if (settings.warningSeconds > 0) {
-   phase = "warning";
-   remaining = settings.warningSeconds;
+   setPhase("warning", settings.warningSeconds);
    publishState();
   } else {
-   startDisaster();
+   startDisaster(participants);
   }
  } catch (error) {
   console.error(`[NaturalDisasters] start failed: ${error?.stack || error}`);
@@ -1213,7 +1410,7 @@ function openControllerMenu(player) {
  const activeText = gameStarted ? `${disaster.name} §8· §f${phase} §8· §f${remaining}s` : "§a当前无灾害";
  const form = new ActionFormData()
   .title("§l§c独立自然灾害控制器")
-  .body(`§e本版本完全独立运行；摸金都市存在时可直接识别其维度。\n§e状态：${activeText}\n§e自动灾害：${settings.autoEnabled ? "§a开启" : "§c关闭"}\n§e法制区间隔：§e20～40 分钟\n§e非法制区间隔：§e10～20 分钟\n§e摸金都市间隔：§e20～40 分钟\n§e已排除：§a${STANDALONE_CONFIG.safeRegions.map(region => region.name).join("、")}\n§e下次目标：§e${scheduledAutoRegion?.type === "law" ? "法制区" : scheduledAutoRegion?.type === "outlaw" ? "非法制区" : scheduledAutoRegion?.type === "city" ? "摸金都市" : "等待区域玩家"}\n§e下次检查：§e${Number.isFinite(nextAutoTick) ? Math.max(0, Math.ceil((nextAutoTick - system.currentTick) / 20)) : "--"} 秒\n§e手动释放：以管理员当前位置为中心 ${STANDALONE_CONFIG.manualRadius} 格`)
+  .body(`§e主世界按区域等级调度，自动灾害避开动态事件。\n§e状态：${activeText}\n§e自动灾害：${settings.autoEnabled ? "§a开启" : "§c关闭"}\n§e安全区和一级区无自动灾害，首次野外探索 2～4 分钟\n§e二至六级依次为 10～15、8～12、6～10、5～8、4～6 分钟\n§e摸金都市间隔：§e20～40 分钟\n§e已排除：§a${STANDALONE_CONFIG.safeRegions.map(region => region.name).join("、")}\n§e下次目标：§e${scheduledAutoRegion?.name || "等待区域玩家"}\n§e下次检查：§e${Number.isFinite(nextAutoTick) ? Math.max(0, Math.ceil((nextAutoTick - system.currentTick) / 20)) : "--"} 秒\n§e手动释放：以管理员当前位置为中心 ${STANDALONE_CONFIG.manualRadius} 格`)
   .button("§6随机灾害")
   .button("§f龙卷风")
   .button("§c陨石雨")
@@ -1230,7 +1427,7 @@ function openControllerMenu(player) {
    saveSettings();
    if (settings.autoEnabled) scheduleNextAuto();
    else {
-    nextAutoTick = Number.POSITIVE_INFINITY;
+    armAuto();
     scheduledAutoRegion = null;
    }
    player.sendMessage(`§a自动灾害已${settings.autoEnabled ? "开启" : "关闭"}。`);
@@ -1263,7 +1460,7 @@ function resolveScriptEventPlayer(event, envelope) {
    : null;
  if (direct) return direct;
  if (!envelope.playerName) return null;
- return world.getAllPlayers().find(player => player.name === envelope.playerName) || null;
+ return onlinePlayers().find(player => player.name === envelope.playerName) || null;
 }
 
 // Register the controller as a real custom item component during startup.
@@ -1294,6 +1491,7 @@ try {
 // Optional native commands; these are handled entirely inside this pack.
 try {
  system.afterEvents.scriptEventReceive.subscribe(ev => {
+  if (!ev.id?.startsWith("sando_standalone:")) return;
   const envelope = decodeSapiEnvelope(ev.message);
   const source = resolveScriptEventPlayer(ev, envelope);
   if (!source || !isAdmin(source)) return;
@@ -1303,56 +1501,55 @@ try {
  });
 } catch (_) {}
 
-// Initialize and schedule automatic standalone disasters when enabled.
-system.runTimeout(() => {
- loadSettings();
- if (settings.autoEnabled) scheduleNextAuto();
- bootSystem(false);
- publishState();
-}, 20);
+function setPhase(next, seconds) {
+ if (phaseTimer !== undefined) system.clearRun(phaseTimer);
+ phaseTimer = undefined;
+ phase = next;
+ remaining = seconds;
+ if (next === "idle") return;
+ // No per-tick callback during warning, cooldown or time between events.
+ phaseTimer = system.runInterval(tickPhase, next === "active" ? 1 : 20);
+}
 
-system.runInterval(() => {
- tickCounter++;
- processFloodRestoreQueue();
- if (!initialized) {
-  if (tickCounter % 20 === 0) bootSystem(false);
-  return;
- }
-
- if (tickCounter % 100 === 0) {
-  const previousAuto = settings.autoEnabled;
-  loadSettings();
-  if (!settings.enabled && gameStarted) stopGame(null, "自然灾害总开关已关闭，当前事件终止。");
-  if (settings.autoEnabled && (!previousAuto || !Number.isFinite(nextAutoTick)) && !gameStarted) scheduleNextAuto();
-  if (!settings.autoEnabled && !gameStarted) nextAutoTick = Number.POSITIVE_INFINITY;
-  publishState();
- }
-
- if (!gameStarted) {
-  if (settings.enabled && settings.autoEnabled && system.currentTick >= nextAutoTick) startGame(null);
-  return;
- }
-
+function tickPhase() {
+ if (!gameStarted) return;
  if (phase === "active") {
   activeTick++;
+  if (opening) openingTick();
   disasterTick();
+  if (!gameStarted || activeTick % 20 !== 0) return;
+  refreshFog();
  }
-
- if (tickCounter % 20 === 0) {
-  hud();
-  remaining--;
-  if (remaining <= 0) {
-   if (phase === "warning") startDisaster();
-   else if (phase === "active") finishDisaster();
-   else advanceSequence();
-  }
+ if (phase !== "cooldown") {
+  for (const [id,check] of deathChecks) if (system.currentTick >= check.until) resolveDeath(id, check);
+  checkParticipants();
+  if (!gameStarted) return;
  }
-}, 1);
+ remaining--;
+ if (remaining > 0) return;
+ if (phase === "warning") startDisaster();
+ else if (phase === "active") finishDisaster();
+ else advanceSequence();
+}
 
-// A player can enter PvP or a weekly raid after a disaster started; discard only this pack's lingering fog.
+function initialize() {
+ loadSettings();
+ if (!bootSystem(false)) { system.runTimeout(initialize, 20); return; }
+ if (!gameStarted && settings.autoEnabled) scheduleNextAuto();
+ publishState();
+}
+system.runTimeout(initialize, 20);
+
+// Preserve the existing settings and inter-pack heartbeat cadence. The actual
+// event deadline is a one-shot timeout, independent of this notification.
 system.runInterval(() => {
- if (!gameStarted) return;
- for (const player of world.getAllPlayers()) {
-  if (isPvpPlayer(player) || isWeeklyExcluded(player)) safeCmd(player, "fog @s remove sando_standalone_disaster");
+ if (!initialized) return;
+ loadSettings();
+ if (!settings.enabled && gameStarted) stopGame(null, "自然灾害总开关已关闭，当前事件终止。");
+ if (gameStarted && phase==="cooldown" && settings.enabled && settings.autoEnabled) scheduleNextAuto(true);
+ if (!gameStarted) {
+  if (settings.enabled && settings.autoEnabled) scheduleNextAuto(true);
+  else if ((!settings.enabled || !settings.autoEnabled) && autoTimer !== undefined) armAuto();
  }
-}, 20);
+ publishState();
+}, 100);

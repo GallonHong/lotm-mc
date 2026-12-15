@@ -27,6 +27,32 @@
       }
     },
     "component_groups": {
+      "apoc:city_minor_boss": {
+        "minecraft:health": {
+          "value": 480,
+          "max": 480
+        },
+        "minecraft:boss": {
+          "name": "血肉缝合体",
+          "should_darken_sky": false,
+          "hud_range": 28
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/insured_guard_empty.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "0"
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 48,
+            "max_distance": 96
+          }
+        },
+        "minecraft:knockback_resistance": {
+          "value": 0.8
+        }
+      },
       "manalabs_zombie:despawn": {
         "minecraft:instant_despawn": {}
       },
@@ -154,6 +180,125 @@
             }
           ]
         }
+      },
+      "apoc:insured_crate_guard": {
+        "minecraft:health": {
+          "value": 640,
+          "max": 640
+        },
+        "minecraft:boss": {
+          "name": "物资守卫 · 血肉缝合体",
+          "should_darken_sky": false,
+          "hud_range": 32
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/insured_guard_empty.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "0"
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 48,
+            "max_distance": 96
+          }
+        }
+      },
+      "apoc:archive_1250": {
+        "minecraft:health": {
+          "value": 1250,
+          "max": 1250
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_1500": {
+        "minecraft:health": {
+          "value": 1500,
+          "max": 1500
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_1750": {
+        "minecraft:health": {
+          "value": 1750,
+          "max": 1750
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_2000": {
+        "minecraft:health": {
+          "value": 2000,
+          "max": 2000
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_3500": {
+        "minecraft:health": {
+          "value": 3500,
+          "max": 3500
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_4200": {
+        "minecraft:health": {
+          "value": 4200,
+          "max": 4200
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_4900": {
+        "minecraft:health": {
+          "value": 4900,
+          "max": 4900
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "apoc:archive_5600": {
+        "minecraft:health": {
+          "value": 5600,
+          "max": 5600
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/archives/empty.json"
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
       }
     },
     "components": {
@@ -186,7 +331,7 @@
         "has_gravity": true
       },
       "minecraft:knockback_resistance": {
-        "value": 1.0
+        "value": 1
       },
       "minecraft:movement.generic": {
         "max_turn": 10
@@ -315,7 +460,7 @@
         ]
       },
       "minecraft:attack": {
-        "damage": 16
+        "damage": 64
       },
       "minecraft:behavior.delayed_attack": {
         "priority": 1,
@@ -380,6 +525,13 @@
       }
     },
     "events": {
+      "apoc:city_minor_boss": {
+        "add": {
+          "component_groups": [
+            "apoc:city_minor_boss"
+          ]
+        }
+      },
       "minecraft:entity_spawned": {
         "sequence": [
           {
@@ -479,6 +631,69 @@
       "manalabs_zombie:last_dmg_not_player": {
         "set_property": {
           "manalabs_zombie:last_dmg_player": false
+        }
+      },
+      "apoc:insured_crate_guard": {
+        "add": {
+          "component_groups": [
+            "apoc:insured_crate_guard"
+          ]
+        }
+      },
+      "apoc:archive_1250": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1250"
+          ]
+        }
+      },
+      "apoc:archive_1500": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1500"
+          ]
+        }
+      },
+      "apoc:archive_1750": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_1750"
+          ]
+        }
+      },
+      "apoc:archive_2000": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_2000"
+          ]
+        }
+      },
+      "apoc:archive_3500": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_3500"
+          ]
+        }
+      },
+      "apoc:archive_4200": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_4200"
+          ]
+        }
+      },
+      "apoc:archive_4900": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_4900"
+          ]
+        }
+      },
+      "apoc:archive_5600": {
+        "add": {
+          "component_groups": [
+            "apoc:archive_5600"
+          ]
         }
       }
     }

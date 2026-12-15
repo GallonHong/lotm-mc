@@ -1,0 +1,906 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "hope_lin_start",
+        "npc_name": "林岚",
+        "text": "一路辛苦了，幸存者。我叫林岚，在西门值班。先换身干衣服，帐篷里的苏医生一直给新来的人留着热水。",
+        "buttons": [
+          {
+            "name": "登记入住",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk register"
+            ]
+          },
+          {
+            "name": "先问问城里的路",
+            "commands": [
+              "/dialogue open @s @initiator hope_lin_directions"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_lin_return",
+        "npc_name": "林岚",
+        "text": "这副墨镜……左边的胶布还是我替陆远缠的。\n\n欢迎回到快乐101，幸存者。先到帐篷里找苏医生，别让伤口沾了雨。",
+        "buttons": [
+          {
+            "name": "去见苏医生",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk register"
+            ]
+          },
+          {
+            "name": "先问问城里的路",
+            "commands": [
+              "/dialogue open @s @initiator hope_lin_directions"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_lin_directions",
+        "npc_name": "林岚",
+        "text": "过了喷泉就是旧时光街机厅。报刊架在我身后的南街，旁边有台补给机。你先逛逛，想登记了随时回来。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_lin_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_su_step1",
+        "npc_name": "苏医生",
+        "text": "先吃点东西，再喝口水。绷带收好，出了城能救命。路过售货机，记得给自己补点干粮。\n\n小满还在喷泉东边的街机厅。陪她坐会儿吧，她等了一整夜。",
+        "buttons": [
+          {
+            "name": "收下外勤补给",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step1"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_su_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_step2",
+        "npc_name": "小满",
+        "text": "你也认识陆叔叔？他说，只要还有人来打擂，他就得回来守着第一名。\n\n我就差一点儿了。你能陪我再玩一局吗？",
+        "buttons": [
+          {
+            "name": "好，我去找阿杰",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step2"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_man_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_jie_step3",
+        "npc_name": "阿杰",
+        "text": "小满给你留了个位置。六台机子，随便挑一台。这局算我的，玩到结算，送你 20 张游戏券。\n\n南墙那台黄色的断了电，先别碰。",
+        "buttons": [
+          {
+            "name": "第二幕 · 没有结束的游戏",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step3"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_jie_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chief_step7",
+        "npc_name": "巡逻队长",
+        "text": "西郊岗亭喊了三声救命就断了线。沿公路往西走，找到巡逻员，带他回来。",
+        "buttons": [
+          {
+            "name": "赶往西郊",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step7"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_chief_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_guard_step8",
+        "npc_name": "受伤巡逻员",
+        "text": "车厢门撞开了，南边还有感染者。先把它们清干净。车尾的救援箱里有急救包，麻烦你了。",
+        "buttons": [
+          {
+            "name": "我去看一眼",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step8"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_guard_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_guard_step11",
+        "npc_name": "受伤巡逻员",
+        "text": "……好多了。临出发时，我亲手锁了四个隔离舱。\n\n你去看一眼车尾的运单。最后一栏，有人改过。",
+        "buttons": [
+          {
+            "name": "核对运单",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step11"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_guard_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_lin_step13",
+        "npc_name": "林岚",
+        "text": "北桥的章是真的。可签收那会儿，车还没出发。\n\n这张车票，替我带给小满吧。录音里的话，该怎么跟她说，你比我清楚。",
+        "buttons": [
+          {
+            "name": "带车票回旧时光",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step13"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_lin_chat"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chen_kit",
+        "npc_name": "老陈",
+        "text": "先学会认料。铺子里、街口和广场各有一只旧货箱。铜块能换钱，剩下的料留着做零件。\n\n去旁边的工作台，做完了我教你装配。",
+        "buttons": [
+          {
+            "name": "去工作台备料",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk kit"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_chen_chat"
+            ]
+          },
+          {
+            "name": "战术投掷物 · 每件 1,000 金币",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk chen_store"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chen_check",
+        "npc_name": "老陈",
+        "text": "不错，手艺比我刚来101时好多了。检查一下补给，别空着背包出西门。",
+        "buttons": [
+          {
+            "name": "核验装备",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk check"
+            ]
+          },
+          {
+            "name": "战术投掷物 · 每件 1,000 金币",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk chen_store"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chen_bench",
+        "npc_name": "老陈",
+        "text": "旁边的工作台腾出来了。挑件普通装备试试手，卡住了再来找我。",
+        "buttons": [
+          {
+            "name": "查看目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_chen_chat"
+            ]
+          },
+          {
+            "name": "战术投掷物 · 每件 1,000 金币",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk chen_store"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_lin_after",
+        "npc_name": "林岚",
+        "text": "北桥那边还没回电。小满给你留了张凳子。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_lin_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_lin_idle",
+        "npc_name": "林岚",
+        "text": "先认认路。渴了就去报刊架旁的补给机。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_lin_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_lin_chat",
+        "npc_name": "林岚",
+        "text": "以前我按人数点票，后来按座位。人会走丢，空座位不会。你看最上面那张，我一直没舍得撕。",
+        "buttons": [
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_su_after",
+        "npc_name": "苏医生",
+        "text": "你包扎得很好，巡逻员已经回过电了。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_su_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_su_idle",
+        "npc_name": "苏医生",
+        "text": "先止血，再补水。出门前记得检查背包。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_su_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_su_chat",
+        "npc_name": "苏医生",
+        "text": "你瞧这只搪瓷杯，磕掉的瓷每一处我都认得。从北桥撤下来那天，十几个人轮着用它喝热水。",
+        "buttons": [
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_after",
+        "npc_name": "小满",
+        "text": "我记下你的分数啦。等陆叔叔回来，我们三个再比一次。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_man_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_board",
+        "npc_name": "小满",
+        "text": "第一名是陆叔叔！第二名是林岚姐姐。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_man_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_idle",
+        "npc_name": "小满",
+        "text": "别挡着屏幕，我快破纪录了！",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_man_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_chat",
+        "npc_name": "小满",
+        "text": "那台黄色的也有分数。半夜没人玩的时候，它自己会往上加。阿杰说，是老鼠踩了按钮。",
+        "buttons": [
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_jie_play",
+        "npc_name": "阿杰",
+        "text": "挑一台亮着的，玩到结算再走。赢来的游戏券拿在手上，长按使用就能存好。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_jie_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_jie_after",
+        "npc_name": "阿杰",
+        "text": "下次再来就按店里的规矩收费了。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_jie_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_jie_idle",
+        "npc_name": "阿杰",
+        "text": "小声点，小满正专心着呢。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_jie_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_jie_chat",
+        "npc_name": "阿杰",
+        "text": "我每晚打烊都在一号机留一枚币。第二天准没。小满说她睡得早，反正我信了。",
+        "buttons": [
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chen_after",
+        "npc_name": "老陈",
+        "text": "装备会磨损，回城记得检查耐久。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_chen_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "战术投掷物 · 每件 1,000 金币",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk chen_store"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chen_idle",
+        "npc_name": "老陈",
+        "text": "先去街机厅看看吧，阿杰刚还在找人。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_chen_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "战术投掷物 · 每件 1,000 金币",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk chen_store"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chen_chat",
+        "npc_name": "老陈",
+        "text": "那排摇杆是我拿旧车上的零件凑的。最左边那根往右偏一点，别告诉小满，她以为自己练出来了。",
+        "buttons": [
+          {
+            "name": "战术投掷物 · 每件 1,000 金币",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk chen_store"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chief_after",
+        "npc_name": "巡逻队长",
+        "text": "救护组已经出发了，多谢你。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_chief_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chief_idle",
+        "npc_name": "巡逻队长",
+        "text": "西边是出城的路，走之前先把装备备好。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_chief_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_chief_chat",
+        "npc_name": "巡逻队长",
+        "text": "直升机一落地，整条街都听得见。只有一个人不抬头。她一直朝着西边那条公路看。",
+        "buttons": [
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_guard_after",
+        "npc_name": "受伤巡逻员",
+        "text": "我没事了。那张运单别交给别人。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_guard_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_guard_danger",
+        "npc_name": "受伤巡逻员",
+        "text": "车南边还有动静，小心点。",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_guard_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_guard_idle",
+        "npc_name": "受伤巡逻员",
+        "text": "我的急救包在车尾……",
+        "buttons": [
+          {
+            "name": "随便聊聊",
+            "commands": [
+              "/dialogue open @s @initiator hope_guard_chat"
+            ]
+          },
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_guard_chat",
+        "npc_name": "受伤巡逻员",
+        "text": "这里以前是个小卖部。柜台换成了值班桌，抽屉里还有一把汽水瓶盖。",
+        "buttons": [
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_jie_step18",
+        "npc_name": "阿杰",
+        "text": "这胶布我认得。陆叔总把票塞在退币槽里，刚好是小满伸手够得着的地方。\n\n那晚他还借走了我的电台。你先去找老陈，出城前查查西门的出勤簿。",
+        "buttons": [
+          {
+            "name": "带票根去找老陈",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step18"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_archive_step16",
+        "npc_name": "档案线人",
+        "text": "101-073……陆远那晚没排班。倒是有辆样本车借了末班车的编号。\n\n刚才西郊有人呼救，报的也是这个号。去直升机站找巡逻队长。",
+        "buttons": [
+          {
+            "name": "记下车号",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step16"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_su_step21",
+        "npc_name": "苏医生",
+        "text": "蓝联是我的字。那天只剩一个座位，陆远塞给我一张自己的车票。\n\n我亲手抱小满上了车。可白联上为什么有人把她改成了第四份样本？这两张单子得交给林岚。",
+        "buttons": [
+          {
+            "name": "把原件交给林岚",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step21"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_step22",
+        "npc_name": "小满",
+        "text": "阿杰说，你听见陆叔叔的声音了。他有没有提到我？\n\n（小满把第二枚代币塞进你手里。你想起录音最后那句话。）",
+        "buttons": [
+          {
+            "name": "告诉她，陆远把座位留给了她",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk step22"
+            ]
+          },
+          {
+            "name": "先转告她那句关于存分的叮嘱",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk wait"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_remember",
+        "npc_name": "小满",
+        "text": "别把他的分数擦掉。以后有人问第一名是谁，我就把车票的故事讲给他听。",
+        "buttons": [
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      },
+      {
+        "scene_tag": "hope_man_waiting",
+        "npc_name": "小满",
+        "text": "这回我等到分数存好才拔的电源。等我破了纪录，你一定要帮我告诉他。",
+        "buttons": [
+          {
+            "name": "查看当前目标",
+            "commands": [
+              "/execute as @initiator run scriptevent hope:talk hint"
+            ]
+          },
+          {
+            "name": "离开",
+            "commands": []
+          }
+        ]
+      }
+    ]
+  }
+}

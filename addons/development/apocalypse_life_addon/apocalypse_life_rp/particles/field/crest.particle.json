@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "apoc_life:field_crest",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/field/waves_water"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": "variable.br_count > 0 ? variable.br_count : 1"
+      },
+      "minecraft:particle_appearance_lighting": {},
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "v.br_life"
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "v.br_nx*(-v.br_depth * (1 - (v.particle_age / v.particle_lifetime)) - 0.45*v.particle_random_2 - 0.19*math.sin(v.particle_random_1*340+v.br_phase))-v.br_nz*(v.br_width*(v.particle_random_1-0.5))",
+          "(0.045+v.br_height*math.sin((v.particle_age / v.particle_lifetime)*156)*(0.42+0.58*v.particle_random_2)*(0.86+0.14*math.sin(v.particle_random_1*340+v.br_phase)))",
+          "v.br_nz*(-v.br_depth * (1 - (v.particle_age / v.particle_lifetime)) - 0.45*v.particle_random_2 - 0.19*math.sin(v.particle_random_1*340+v.br_phase))+v.br_nx*(v.br_width*(v.particle_random_1-0.5))"
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.14 + 0.09*v.particle_random_3",
+          "0.07 + 0.07*v.particle_random_4"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 8,
+          "uv": [
+            "math.floor(variable.particle_random_4 * 2) * 8",
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "0.32+0.57*v.particle_random_2",
+          "0.64+0.33*v.particle_random_2",
+          "0.73+0.27*v.particle_random_2",
+          "0.85*math.min(1,(v.particle_age / v.particle_lifetime)*5)*math.min(1,(1-(v.particle_age / v.particle_lifetime))*8)"
+        ]
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      }
+    }
+  }
+}

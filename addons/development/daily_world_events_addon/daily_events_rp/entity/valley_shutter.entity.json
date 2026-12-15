@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "daily:valley_shutter",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/blocks/iron_block"
+      },
+      "geometry": {
+        "default": "geometry.daily.valley_shutter"
+      },
+      "animations": {
+        "drop": "animation.daily.valley.close_gate"
+      },
+      "scripts": {
+        "animate": [
+          "drop"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

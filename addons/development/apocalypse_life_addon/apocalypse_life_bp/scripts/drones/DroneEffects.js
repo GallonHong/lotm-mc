@@ -74,7 +74,7 @@ export class DroneEffects {
 
  static flights = [];
  static maxFlights = 16;
- static flightLoop = false;
+ static flightLoop;
 
  static budgetFor(drone) {
   this.resetBudget();
@@ -97,10 +97,7 @@ export class DroneEffects {
   if (!budget.muzzle) { this.emit(dimension, "ab_dr:muzzle_flash", start, budget); budget.muzzle = true; }
   try { dimension.playSound("makercamp_dr.drone.heavy_shoot", start, { volume: 0.45, pitch: skillId === "grenade_shot" ? 0.8 : 1.25 }); } catch {}
   this.flights.push({ dimension, start: { ...start }, end: { ...end }, previous: { ...start }, drone, skillId, frame: 0, createdTick: system.currentTick });
-  if (!this.flightLoop) {
-   this.flightLoop = true;
-   system.runInterval(() => this.updateFlights(), 1);
-  }
+  if (this.flightLoop===undefined) this.flightLoop=system.runInterval(() => this.updateFlights(), 1);
  }
 
  static updateFlights() {
@@ -158,6 +155,10 @@ export class DroneEffects {
    }
   }
   this.flights = remaining;
+  if (!remaining.length&&this.flightLoop!==undefined) {
+   system.clearRun(this.flightLoop);
+   this.flightLoop=undefined;
+  }
  }
 
  static trace(dimension, start, requestedEnd, drone) {

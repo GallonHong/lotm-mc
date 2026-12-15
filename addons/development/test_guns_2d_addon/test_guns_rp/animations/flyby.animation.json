@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tg3d.flyby": {
+      "loop": true,
+      "bones": {
+        "flyby_root": {
+          "rotation": [
+            "0.55 * math.sin(q.life_time * 102.0)",
+            0,
+            "1.9 * math.sin(q.life_time * 84.0)"
+          ],
+          "position": [
+            0,
+            "1.6 * math.sin(q.life_time * 154.0)",
+            0
+          ]
+        },
+        "strobe": {
+          "scale": "math.mod(q.life_time, 1.15) < 0.105 || (math.mod(q.life_time, 1.15) > 0.2 && math.mod(q.life_time, 1.15) < 0.28) ? 1.0 : 0.0"
+        }
+      },
+      "animation_length": 8,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "wake",
+            "locator": "wake_l"
+          },
+          {
+            "effect": "wake",
+            "locator": "wake_r"
+          }
+        ]
+      }
+    }
+  }
+}

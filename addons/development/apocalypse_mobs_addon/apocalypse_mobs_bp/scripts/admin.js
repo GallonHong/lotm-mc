@@ -119,14 +119,14 @@ export class AdminMenu {
  static openSpawn(player) {
   const keys = ["basic", "runner", "spitter", "mutant", "heavy", "raider"];
   const names = ["普通感染者 20HP", "疾行感染者 30HP", "毒液感染者 50HP", "变异感染者 100HP", "重型感染者 200HP", "掠夺者步枪手 50HP"];
-  const form = new ActionFormData().title("生成测试敌人").body("§c安全区内生成会被 SafeZoneMobGuard 清除。");
+  const form = new ActionFormData().title("生成测试敌人").body("§e允许在安全区手动生成测试敌人。");
   for (const name of names) form.button(name, "textures/ui/icon_recipe_nature");
   form.button("§7返回", "textures/ui/undo");
   show(player, form, result => {
    const key = keys[result.selection];
    if (!key) return this.open(player);
    const entity = SpawnDirector.spawnNearPlayer(player, key, ["apoc_admin_spawn"], 5, 8);
-   player.sendMessage(entity ? `§a已生成 ${names[result.selection]}。` : "§c生成失败，请离开安全区并站在开阔地面。");
+   player.sendMessage(entity ? `§a已生成 ${names[result.selection]}。` : "§c生成失败，请确认所在区域允许测试并站在开阔地面。");
    this.openSpawn(player);
   });
  }

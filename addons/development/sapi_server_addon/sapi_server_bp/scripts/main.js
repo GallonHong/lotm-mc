@@ -1,10 +1,14 @@
+import { pinNavigation } from "./modules/navigationItem.js";
+import { receiveRewards } from "./modules/rewardToast.js";
+import { onlinePlayers } from "./runtime/online.js";
 import { PvPManager } from './modules/pvp.js';
 import { allowOrdinaryAction, isExtractionLocked } from './modules/match_access.js';
-import { world, system, EquipmentSlot, ScriptEventSource } from "@minecraft/server";
+import { world, system, EquipmentSlot, ScriptEventSource, ItemStack } from "@minecraft/server";
 import { Config } from "./config.js";
 import { Utils } from "./utils.js";
 import { EconomyManager } from "./modules/economy.js";
 import { ShopManager } from "./modules/shop.js";
+import { Manors } from "./modules/manor.js";
 import { LandManager } from "./modules/land.js";
 import { LotteryManager } from "./modules/lottery.js";
 import { MarketManager } from "./modules/market.js";
@@ -48,6 +52,20 @@ PlayerVendingManager.registerEvents();
  });
 });
 // 注册专属快捷菜单罗盘自定义组件 (支持在空中右键瞬间无缝唤起)
+(system.beforeEvents?.startup ?? world.beforeEvents?.worldInitialize)?.subscribe(({itemComponentRegistry})=>{
+ itemComponentRegistry.registerCustomComponent('sapi:pvp_frag_use',{
+  onUse:({source})=>PvPManager.requestFrag(source)
+ });
+ itemComponentRegistry.registerCustomComponent('sapi:pvp_hook_use',{
+  onUse:({source})=>PvPManager.requestHook(source)
+ });
+ itemComponentRegistry.registerCustomComponent('sapi:pvp_timber_use',{
+  onUse:({source})=>PvPManager.placeTimber(source)
+ });
+ itemComponentRegistry.registerCustomComponent('sapi:pvp_radio_use',{
+  onUse:({source})=>PvPManager.requestRadio(source)
+ });
+});
 if (world.beforeEvents?.worldInitialize?.subscribe) {
 	world.beforeEvents.worldInitialize.subscribe(({ itemComponentRegistry }) => {
 		try {
@@ -77,34 +95,44 @@ function isCompass(itemStack, player = null) {
 }
 
 
+const pendingPin=new Set();
 function ensurePlayerCompass(player) {
-	if (!Config.system.giveMenuItemOnJoin || !Utils.isValid(player) || PvPManager.isParticipant(player)) return;
-	const hasCompass = Utils.countItem(player, "sapi:menu_compass") > 0 || Utils.countItem(player, "minecraft:compass") > 0;
-	if (hasCompass) return;
-	
-	const menuItemId = Config.system.menuItem || "minecraft:compass";
-	let given = false;
-	try {
-		given = Utils.giveItem(player, menuItemId, 1, Config.system.menuItemName, [
-			"§8右键使用可快速打开服务器综合菜单",
-			"§8包含：商店、银行、地皮、抽奖、传送等功能"
-		]);
-	} catch (err) {
-		console.warn(`[MenuCompass] Failed to give ${menuItemId}: ${err}`);
-	}
-	
-	if (!given && menuItemId !== "minecraft:compass") {
-		try {
-			Utils.giveItem(player, "minecraft:compass", 1, Config.system.menuItemName, [
-				"§8右键使用可快速打开服务器综合菜单",
-				"§8包含：商店、银行、地皮、抽奖、传送等功能"
-			]);
-		} catch {}
-	}
+ if(!Config.system.giveMenuItemOnJoin || !Utils.isValid(player) || PvPManager.isParticipant(player) ||
+    isExtractionLocked(player) || player.hasTag("daily_valley_loan") || player.hasTag("weekly:participant"))return false;
+ const id=player.id;
+ try{
+  const inv=player.getComponent("minecraft:inventory")?.container;
+  if(pinNavigation(inv,(type,n)=>new ItemStack(type,n),Config.system.menuItemName)){
+   pendingPin.delete(id);return true;
+  }
+  if(!pendingPin.has(id)){
+   pendingPin.add(id);
+   Utils.tell(player,"§e导航指南针等待空位。腾出一格后会自动固定到快捷栏第九格。");
+   const retry=()=>{
+    if(!pendingPin.has(id))return;
+    if(!Utils.isValid(player)){pendingPin.delete(id);return;}
+    if(!ensurePlayerCompass(player))system.runTimeout(retry,100);
+   };
+   system.runTimeout(retry,100);
+  }
+ }catch(err){console.warn("[MenuCompass] "+err);}
+ return false;
 }
-
+world.afterEvents.playerLeave.subscribe(({playerId})=>pendingPin.delete(playerId));
+world.afterEvents.playerDimensionChange?.subscribe(({player})=>system.run(()=>ensurePlayerCompass(player)));
 // Weapon damage and melee techniques are owned exclusively by Guns.
 // Do not import the retired SAPI weapon adapters: imports can activate vendor listeners.
+// Match the account name only. Display names may contain aliases and team prefixes.
+function ensureDefaultAdmin(player) {
+ const { defaultAdminNames, adminTag } = Config.system;
+ if (!defaultAdminNames.includes(player.name)) return;
+ try {
+  if (!player.hasTag(adminTag)) player.addTag(adminTag);
+ } catch (error) {
+  console.warn('[SAPI Server] Default admin tag failed: ' + error);
+ }
+}
+
 function initServerSystem() {
  PvPManager.init();
 	console.warn(`[SAPI Server] Initializing ${Config.system.serverName} Server Addon v${Config.system.version}...`);
@@ -114,16 +142,21 @@ function initServerSystem() {
 	// SafeZoneMobSuppression 已移除：允许玩家手动在安全区放置生物
 	RegionManager.registerProtectionEvents();
  PlotSafeZone.start();
-	LandManager.registerProtectionEvents();
+	LandManager.manors=Manors;
+ SafeManager.manors=Manors;
+ LandManager.registerProtectionEvents();
+ Manors.registerRaids();
+ for(const safe of SafeManager.loadedSafes.values())try{Manors.track(safe);}catch{}
 	TeleportManager.registerEvents();
 	GuildWarManager.init();
 	Integration.startServerHeartbeat();
 	ItemCleanupManager.start();
-	system.runInterval(() => WantedManager.tickDecay(), 200);
 
 	// 遍历当前已在游戏中的玩家（针对世界重载/重进情况）
-	for (const player of world.getAllPlayers()) {
+	for (const player of onlinePlayers()) {
+		ensureDefaultAdmin(player);
 		try {
+			WantedManager.track(player);
 			ensurePlayerCompass(player);
 			EconomyManager.redeemLegacyCoinItems(player);
 		} catch (e) {
@@ -137,9 +170,11 @@ system.run(initServerSystem);
 
 world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
 	if (!Utils.isValid(player)) return;
+ WantedManager.track(player);
+ if (initialSpawn) ensureDefaultAdmin(player);
+ Integration.queueDailyProbe(player);
  if (PvPManager.handleSpawn(player, initialSpawn)) return;
 	if (WantedManager.enforceBlacklist(player)) return;
-	system.runTimeout(() => Integration.probeDailyEvents(player), 20);
 	EconomyManager.getBalance(player);
 	SocialManager.initializePlayer(player);
 	MarketManager.claimPendingPayout(player, initialSpawn);
@@ -160,6 +195,13 @@ world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
 const playerDie = world.afterEvents?.entityDie;
 if (playerDie?.subscribe) playerDie.subscribe(event => {
 	if (event.deadEntity?.typeId === "minecraft:player" && !PvPManager.isParticipant(event.deadEntity)) {
+		if (isExtractionLocked(event.deadEntity)) {
+			// An earlier click must not reopen a menu during rescue or in the lobby.
+			const id = event.deadEntity.id;
+			compassMenuRequests.delete(id);
+			ServerMenuManager.clearPendingMenu(id);
+			Integration.pendingExtractionRequests.delete(id);
+		}
 		CombatManager.onPlayerDeath(event.deadEntity);
 		if (event.damageSource?.damagingEntity?.typeId === "minecraft:player") {
 			GuildWarManager.onPlayerKilled(event.deadEntity, event.damageSource.damagingEntity);
@@ -174,6 +216,7 @@ if (playerLeave && typeof playerLeave.subscribe === "function") {
 		compassMenuRequests.delete(playerId);
 		ServerMenuManager.clearPendingMenu(playerId);
 		WantedManager.onPlayerLeave(playerId);
+		Integration.playerLeft(playerId);
 		TeleportManager.cooldowns.delete(playerId);
 		if (playerName) SocialManager.onPlayerLeave(playerName);
 		for (const [id, request] of TeleportManager.requests) {
@@ -271,8 +314,8 @@ function handleChat(event) {
   "!caidan": () => ServerMenuManager.openMainMenu(player),
   "!菜单": () => ServerMenuManager.openMainMenu(player),
   "！菜单": () => ServerMenuManager.openMainMenu(player),
-  "!compass": () => { ensurePlayerCompass(player); Utils.tell(player, "§a已为您补发导航指南针！"); },
-  "!指南针": () => { ensurePlayerCompass(player); Utils.tell(player, "§a已为您补发导航指南针！"); },
+  "!compass": () => { if(ensurePlayerCompass(player)) Utils.tell(player, "§a指南针已固定在快捷栏第九格。"); },
+  "!指南针": () => { if(ensurePlayerCompass(player)) Utils.tell(player, "§a指南针已固定在快捷栏第九格。"); },
   "!shop": () => ShopManager.openShopCategoryUI(player),
   "!land": () => LandManager.openPlotMainUI(player),
   "!lottery": () => LotteryManager.openLotteryMainUI(player),
@@ -313,6 +356,10 @@ else if (afterChat?.subscribe) afterChat.subscribe(handleChat);
 const scriptEvents = system.afterEvents.scriptEventReceive;
 if (scriptEvents?.subscribe) {
  scriptEvents.subscribe(({ id, message, sourceEntity, sourceType }) => {
+  if (id === "sapi:reward_toast") {
+   if (sourceType === ScriptEventSource.Server) receiveRewards(message);
+   return;
+  }
   if (id === "sapi:season_display") {
    if (sourceType === ScriptEventSource.Server) ServerMenuManager.seasonDisplay = message;
    return;
@@ -321,6 +368,12 @@ if (scriptEvents?.subscribe) {
    Integration.receiveDailyPong(message);
    return;
   }
+  if(id==="sapi:extraction_ack"){
+   Integration.receiveExtractionAck(sourceEntity,message);
+   return;
+  }
+  if (!id.startsWith("sapi:") && !id.startsWith("system:") && !id.startsWith("gui:") &&
+      !id.endsWith(":open") && !id.endsWith(":admin") && id !== "spawn:teleport" && id !== "death:back") return;
   if (!sourceEntity || sourceEntity.typeId !== "minecraft:player") return;
   const player = sourceEntity;
   if (PvPManager.isParticipant(player) && !id.startsWith("pvp:")) return;
@@ -331,8 +384,12 @@ if (scriptEvents?.subscribe) {
   }
   // Share the same debounce as native compass events: Apocalypse Life also forwards sapi:open.
   if (["system:menu", "gui:menu", "menu:open", "sapi:open"].includes(id)) requestCompassMenu(player);
+  else if (id === "sapi:harbor_team") SocialManager.openDungeon(player,"outpost_defense");
+  else if (id === "sapi:raid_lesson" && player.hasTag("hope_l04_intro")) Manors.open(player);
+  else if (id === "sapi:arena") PvPManager.openMenu(player);
   else if (id === "sapi:battle") ServerMenuManager.openBattleMenu(player);
   else if (id === "sapi:bp") BattlePassManager.openMenu(player, message || "rewards");
+  else if (id === "sapi:quest") BattlePassManager.questSignal(player,message);
   else if (id === "sapi:bp_event") {
    const parts = String(message || "").split("|");
    const eventKey = parts[0]?.trim();
@@ -340,6 +397,7 @@ if (scriptEvents?.subscribe) {
    if (eventKey) BattlePassManager.recordEvent(player, eventKey, amt);
   }
   else if (["system:shop", "gui:shop", "shop:open"].includes(id)) ShopManager.openShopCategoryUI(player);
+  else if (id === "sapi:tickets") ShopManager.openTicketShopUI(player);
   else if (id === "sapi:shop") ShopManager.openCategoryById(player, message || "all");
   else if (["system:land", "gui:land", "land:open"].includes(id)) LandManager.openPlotMainUI(player);
   else if (["system:lottery", "gui:lottery", "lottery:open", "sapi:lottery"].includes(id)) {

@@ -1,0 +1,724 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.tg3d.saint.inspect_arms",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 9,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "saintfp_hand_slot",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "saintfp_view_root",
+          "parent": "saintfp_hand_slot",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "saintfp_inspection_grip_hand",
+          "parent": "saintfp_view_root",
+          "pivot": [
+            -0.89,
+            -1.65,
+            3.3
+          ]
+        },
+        {
+          "name": "saintfp_inspection_grip_hand_sleeve",
+          "parent": "saintfp_inspection_grip_hand",
+          "pivot": [
+            -0.89,
+            -2.45,
+            3.4
+          ],
+          "rotation": [
+            58,
+            -29,
+            -18
+          ]
+        },
+        {
+          "name": "saintfp_inspection_support_hand",
+          "parent": "saintfp_view_root",
+          "pivot": [
+            0.83,
+            -0.8,
+            -5
+          ]
+        },
+        {
+          "name": "saintfp_inspection_support_hand_sleeve",
+          "parent": "saintfp_inspection_support_hand",
+          "pivot": [
+            0.83,
+            -1.6,
+            -4.9
+          ],
+          "rotation": [
+            58,
+            29,
+            18
+          ]
+        },
+        {
+          "name": "saintfp_inspection_grip_hand_skin",
+          "parent": "saintfp_inspection_grip_hand",
+          "pivot": [
+            -0.89,
+            -1.65,
+            3.3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.54,
+                -2.7,
+                2.64
+              ],
+              "size": [
+                1.3,
+                1.65,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    44,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    40,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    16
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    44,
+                    16
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.54,
+                -2.7,
+                2.64
+              ],
+              "size": [
+                1.3,
+                1.65,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    44,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    40,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    44,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              },
+              "inflate": 0.04
+            }
+          ]
+        },
+        {
+          "name": "saintfp_inspection_grip_hand_sleeve_skin",
+          "parent": "saintfp_inspection_grip_hand_sleeve",
+          "pivot": [
+            -0.89,
+            -2.45,
+            3.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.6,
+                -14.05,
+                2.6
+              ],
+              "size": [
+                1.42,
+                11.9,
+                1.52
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    44,
+                    29
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    29
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    40,
+                    29
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    29
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    44,
+                    16
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    44,
+                    16
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.6,
+                -14.05,
+                2.6
+              ],
+              "size": [
+                1.42,
+                11.9,
+                1.52
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    44,
+                    45
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    45
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    40,
+                    45
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    45
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    44,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    44,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              },
+              "inflate": 0.04
+            }
+          ]
+        },
+        {
+          "name": "saintfp_inspection_support_hand_skin",
+          "parent": "saintfp_inspection_support_hand",
+          "pivot": [
+            0.83,
+            -0.8,
+            -5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.18,
+                -1.85,
+                -5.66
+              ],
+              "size": [
+                1.3,
+                1.65,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    36,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    44,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    40,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    40,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    36,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                0.18,
+                -1.85,
+                -5.66
+              ],
+              "size": [
+                1.3,
+                1.65,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    52,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    60,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    56,
+                    64
+                  ],
+                  "uv_size": [
+                    4,
+                    -3
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    56,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    52,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              },
+              "inflate": 0.04
+            }
+          ]
+        },
+        {
+          "name": "saintfp_inspection_support_hand_sleeve_skin",
+          "parent": "saintfp_inspection_support_hand_sleeve",
+          "pivot": [
+            0.83,
+            -1.6,
+            -4.9
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.12,
+                -13.2,
+                -5.7
+              ],
+              "size": [
+                1.42,
+                11.9,
+                1.52
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    36,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    44,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    40,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    36,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    36,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                0.12,
+                -13.2,
+                -5.7
+              ],
+              "size": [
+                1.42,
+                11.9,
+                1.52
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    52,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    60,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    56,
+                    61
+                  ],
+                  "uv_size": [
+                    4,
+                    -9
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    52,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    52,
+                    48
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              },
+              "inflate": 0.04
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

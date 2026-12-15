@@ -22,8 +22,8 @@ for (const path of [...files(bp), ...files(rp)].filter(path => path.endsWith(".j
 
 const bpManifest = json(join(bp, "manifest.json"));
 const rpManifest = json(join(rp, "manifest.json"));
-assert.deepEqual(bpManifest.header.version, [0, 7, 11]);
-assert.deepEqual(rpManifest.header.version, [0, 7, 11]);
+assert.deepEqual(bpManifest.header.version, [0, 7, 54]);
+assert.deepEqual(rpManifest.header.version, [0, 7, 15]);
 assert.equal(bpManifest.dependencies.find(value => value.uuid)?.uuid, rpManifest.header.uuid, "BP must depend on its RP");
 assert.equal(bpManifest.dependencies.some(value => value.uuid === "f47a1111-e222-4333-8444-555555550001"), false, "Test Guns must remain an optional integration");
 assert.equal(rpManifest.dependencies?.some(value => value.uuid === "f47a1111-e222-4333-8444-555555550003") ?? false, false, "Test Guns RP must not prevent Apocalypse Mobs from loading");
@@ -125,8 +125,8 @@ for (const name of ["infected_spitter", "infected_shrieker", "infected_charger",
 
 const zones = readFileSync(join(bp, "scripts/zones.js"), "utf8");
 assert(zones.includes("sapiRegionsKey") && zones.includes("allowHostileSpawn"), "SAPI safe-zone compatibility missing");
-for (const marker of ["apoc_zone_safe_1", "1949", "3035", "1463", "2469"]) assert(zones.includes(marker), `missing built-in safe-zone marker: ${marker}`);
-assert(zones.includes('type: "outlaw", name: "非法制荒原"'), "unassigned locations must default to outlaw");
+for (const marker of ["apoc_zone_plan_1", "2253", "2730", "1753", "2118", "2742", "2748"]) assert(zones.includes(marker), `missing built-in safe-zone marker: ${marker}`);
+assert(zones.includes('type: "severe", name: "重度感染区"'), "unassigned overworld locations must default to severe");
 const spawnDirector = readFileSync(join(bp, "scripts/spawnDirector.js"), "utf8");
 assert(spawnDirector.includes('typeof entity.isValid === "function"') && spawnDirector.includes("const dimensionId = entity.dimension.id"), "spawn listener must validate entities before reading dimension");
 for (const marker of ["health_boost", "EquipmentSlot", "ARMOR_POOLS", "apoc_zone_${zoneType}", "registerSpawnConfiguration", "apoc:appearance", "VANILLA_ARMOR_FALLBACKS", "equippedPieces"]) assert(spawnDirector.includes(marker), `missing regional spawn configuration: ${marker}`);
@@ -148,4 +148,7 @@ for (const path of files(join(bp, "loot_tables", "boss")).filter(path => path.en
 const main = readFileSync(join(bp, "scripts/main.js"), "utf8");
 for (const moduleName of ["SpawnDirector", "CombatAI", "SpecialInfectedAI", "LootManager", "WorldEventDirector", "AdminMenu"]) assert(main.includes(moduleName));
 
+const telegraphs = readFileSync(new URL("../apocalypse_mobs_bp/scripts/specialInfectedAI.js",import.meta.url),"utf8");
+assert(!telegraphs.includes("target.sendMessage"));
+assert(telegraphs.includes('telegraph(entity, "warning")') && telegraphs.includes('entity.dimension.playSound('));
 console.log("Apocalypse Mobs validation passed.");

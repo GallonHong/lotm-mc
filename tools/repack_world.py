@@ -63,6 +63,7 @@ BEHAVIOR_PACKS = [
     ("extraction_bp", os.path.join(BASE_DIR, "apocalypse_extraction_addon", "extraction_bp")),
     ("daily_events_bp", os.path.join(BASE_DIR, "daily_world_events_addon", "daily_events_bp")),
     ("liufenjie_scene_bp", os.path.join(BASE_DIR, "liufenjie_scene_addon", "liufenjie_scene_bp")),
+    ("backrooms_dimension_bp", os.path.join(BASE_DIR, "backrooms_addon", "backrooms_dimension_bp")),
     ("backrooms_bp", os.path.join(BASE_DIR, "backrooms_addon", "backrooms_bp")),
 ]
 

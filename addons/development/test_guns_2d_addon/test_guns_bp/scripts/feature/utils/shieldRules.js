@@ -28,6 +28,7 @@ export function isFrontalShieldHit(target, shooter) {
 
 export const RIOT_REFLECT = Object.freeze({category:'tg_riot_reflect', duration:100, cooldown:280});
 export function riotReflectActive(target) {
+ if(target.typeId==='apoc:pvp_bot')return target.hasTag('pvp:reflecting')&&!target.hasTag('pvp:downed');
  const remaining=target.getItemCooldown?.(RIOT_REFLECT.category) ?? 0;
  return remaining > RIOT_REFLECT.cooldown - RIOT_REFLECT.duration && remaining <= RIOT_REFLECT.cooldown;
 }

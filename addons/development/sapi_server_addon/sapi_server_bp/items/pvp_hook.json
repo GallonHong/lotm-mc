@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sapi:pvp_hook",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "§r§6战术钩锁 §7· 对准外墙使用"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "sapi_pvp_hook"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:use_modifiers": {
+        "use_duration": 0.25,
+        "movement_modifier": 1.0
+      },
+      "minecraft:custom_components": [
+        "sapi:pvp_hook_use"
+      ],
+      "minecraft:hand_equipped": true
+    }
+  }
+}

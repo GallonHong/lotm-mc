@@ -1,0 +1,69 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "daily:school_btr4e",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "ab_ve:turret_yaw": {
+          "type": "int",
+          "range": [
+            -180,
+            180
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ab_ve:turret_pitch": {
+          "type": "int",
+          "range": [
+            -70,
+            70
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "monster",
+          "mob",
+          "boss",
+          "daily_school_armor"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 3.6,
+        "height": 3.15
+      },
+      "minecraft:physics": {
+        "has_collision": true,
+        "has_gravity": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:transient": {},
+      "minecraft:health": {
+        "value": 320,
+        "max": 320
+      },
+      "minecraft:boss": {
+        "name": "帝国装甲车 · 铁幕",
+        "hud_range": 38,
+        "should_darken_sky": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:movement": {
+        "value": 0
+      }
+    }
+  }
+}

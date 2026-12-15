@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "sapi:pvp_flash",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pvp_flash"
+      },
+      "geometry": {
+        "default": "geometry.sapi.pvp_flash"
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ],
+      "animations": {
+        "hold": "animation.sapi.pvp_flash_hold",
+        "draw": "animation.sapi.pvp_flash_draw"
+      },
+      "scripts": {
+        "animate": [
+          "hold",
+          {
+            "draw": "c.is_first_person"
+          }
+        ]
+      }
+    }
+  }
+}

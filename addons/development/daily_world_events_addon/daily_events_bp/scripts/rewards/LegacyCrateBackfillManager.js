@@ -1,3 +1,4 @@
+import { dungeonCrateOnly } from "../dungeons/cratePolicy.js";
 import { isPvpPlayer, isPvpArea, isPvpExcluded } from "../pvpIsolation.js";
 import { BlockPermutation, world } from "@minecraft/server";
 import { CONFIG } from "../config.js";
@@ -51,6 +52,7 @@ export class LegacyCrateBackfillManager {
 
  static setEnabled(value) {
   this.enabled = value === true;
+  if (this.enabled) this.wake?.();
   this.jobs = [];
   this.queued.clear();
   this.seen.clear();
@@ -68,10 +70,10 @@ export class LegacyCrateBackfillManager {
   try { world.setDynamicProperty(CONFIG.crateBackfillProcessedKey, JSON.stringify(values)); } catch {}
  }
 
- static enqueueAroundPlayers() {
+ static enqueueAroundPlayers(online) {
   if (!this.enabled) return 0;
   let added = 0;
-  for (const player of world.getAllPlayers()) {
+  for (const player of online??world.getAllPlayers()) {
    if (isPvpExcluded(player)) continue;
    if (String(player.dimension?.id || "").replace("minecraft:", "") !== "overworld") continue;
    const centerX = Math.floor(Number(player.location.x) / 16);
@@ -137,6 +139,7 @@ export class LegacyCrateBackfillManager {
     const target = dimension.getBlock(location);
     if (!support || !target?.isAir || !NATURAL_SUPPORT.has(support.typeId)) continue;
     if (this.nearbyArtificial(dimension, location)) continue;
+    if(dungeonCrateOnly(dimension.id,location))continue;
     target.setPermutation(permutation);
     console.warn(`[DailyEvents][Backfill] placed legacy-world scavenger crate in chunk ${job.key}.`);
     return true;

@@ -59,6 +59,7 @@
 			}
 		},
 		"component_groups": {
+			"apoc:companion_flight": {"minecraft:physics": {"has_collision": true, "has_gravity": false}},
 			"active": {
 				"minecraft:tick_world": {
 					"never_despawn": true,
@@ -324,6 +325,7 @@
 			"minecraft:conditional_bandwidth_optimization": {}
 		},
 		"events": {
+			"apoc:companion_flight": {"remove": {"component_groups": ["standby", "passive", "air_movement", "water_movement"]}, "add": {"component_groups": ["apoc:companion_flight"]}},
 			"minecraft:entity_spawned": {
 				"trigger": "standby"
 			},
