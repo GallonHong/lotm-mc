@@ -502,14 +502,17 @@ function botSupply(b,now){
   b.path=b.goal=null;
  }
  const job=b.refill;
- if(distance(p,job.goal)>.75){
-  job.arrive=0;
+ // Once at the box, a hit only interrupts if it knocks the bot out of supply range.
+ const box=job.goal.id==='A1'?[6323,6355.5]:job.goal.id==='B1'?[6381,6396.5]:
+  job.goal.id==='red_supply'?[6351,6337.5]:[6353,6414.5];
+ if(Math.hypot(p.x-box[0],p.y-288,p.z-box[1])>4){
+  job.arrive=undefined;
   if(now-job.start>500){b.refill=null;b.path=b.goal=null;return null;}
   const lane=b.lane;b.lane=-1;
   try{return !!move(b,job.goal,now);}finally{b.lane=lane;}
  }
- if(!job.arrive)job.arrive=now;
- if(now-job.arrive>=40){
+ if(job.arrive===undefined)job.arrive=now;
+ if(now-job.arrive>=10){
   b.stock.clear();b.refill=null;
   if(!b.utility)b.utility=rollUtility();
   if(b.kit.secondary&&b.sideAmmo<2){

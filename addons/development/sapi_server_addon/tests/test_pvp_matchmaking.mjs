@@ -59,7 +59,7 @@ function fixture(missing=''){
   start(m,live){calls.push(['start',live.length]);m.botStats.b1={team:m.stats[m.players[0]].team==='red'?'blue':'red',name:'Bot',kills:0,deaths:0};},
   tick(m,live){calls.push(['tick',live.length]);},occupants:m=>m.botStats.b1.team==='blue'?{red:0,blue:1}:{red:1,blue:0},clear(){calls.push(['clear']);}
  };
- const env={clearStationLabels(){},installStations(){},cancelSupply(){},issueThrowable(){},throwables:[],...deployment,ActionFormData:Form,MessageFormData:Form,...ranking,BattlePassManager:{questSignal(p,signal){assert(p.hasTag('pvp:active'));p.first=signal;}},EconomyManager:{addBalance(p,n){return p.coins=(p.coins||0)+n;}}, ...rules,...reports,...radio,ensurePersistentArea(name,location,size){
+ const env={clearStationLabels(){},installStations(){},issueThrowable(){},throwables:[],...deployment,ActionFormData:Form,MessageFormData:Form,...ranking,BattlePassManager:{questSignal(p,signal){assert(p.hasTag('pvp:active'));p.first=signal;}},EconomyManager:{addBalance(p,n){return p.coins=(p.coins||0)+n;}}, ...rules,...reports,...radio,ensurePersistentArea(name,location,size){
   assert.deepEqual(location,{x:6304,y:288,z:6336});
   assert.deepEqual(size,{x:96,y:1,z:80});
  },C,system,world,Bots,Utils:{isValid:Boolean,isAdmin:p=>!!p.admin,showForm(p,form,action){panels.push({form,choose:selection=>action({selection})});}},PvPHud:{begin:noop,update:noop,clear:noop},PvpRescue:{configure:noop,clear:noop},removeOwnArea:noop,GameMode:{},reserveVault:noop,readTransaction:p=>p.tx,writeTransaction:(p,tx)=>p.tx=tx,storeOriginals:noop,issueMatchEquipment:noop};

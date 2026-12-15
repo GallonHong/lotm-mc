@@ -16,7 +16,7 @@ const m={id:'t',phase:'ACTIVE',players:['P']},sent=[];
 const d={id:C.dimension,runCommand:c=>sent.push(c),spawnParticle(){},getBlockFromRay(){},getEntities:()=>[]};
 const p={id:'P',dimension:d,hasTag:t=>tags.includes(t),getTags:()=>tags,isValid:()=>true,getDynamicProperty:k=>props.get(k),
  setDynamicProperty:(k,v)=>props.set(k,v),getDynamicPropertyIds:()=>[...props.keys()],getComponent:()=>({container:inv}),playSound(){},onScreenDisplay:{setActionBar(){}}};
-const {STATIONS,requestSupply,cancelSupply}=load(server+'stations',{system},'{STATIONS,requestSupply,cancelSupply}');
+const {STATIONS,requestSupply}=load(server+'stations',{system},'{STATIONS,requestSupply}');
 const {issueThrowable,throwables}=load(server+'vault',{ItemStack,marker,EquipmentSlot:{}},'{issueThrowable,throwables}');
 const apply=load(guns+'pvpIntegration',{...rules,playerById:()=>p,getGunById,getCurrentAmmo:()=>0},'onPvpEvent');
 function receive(){const cmd=sent.shift();assert(cmd.startsWith('scriptevent pvp:refill '));apply({id:'pvp:refill',message:cmd.slice(cmd.indexOf('{'))});}
@@ -27,10 +27,12 @@ assert.equal(rules.takeReserve(p,heavy,999),6);
 assert.equal(rules.reserveRounds(p,getGunById('test_gun:echo_single')),30);
 assert.equal(STATIONS.length,4);
 function visit(i){p.location={...STATIONS[i]};requestSupply(m,p,{location:p.location},()=>m,issueThrowable);}
-visit(0);tick(10);cancelSupply(m,p.id);tick(40);assert.equal(sent.length,0);
-visit(0);tick(41);receive();assert.equal(rules.reserveRounds(p,rifle),210);assert.equal(rules.reserveRounds(p,heavy),2);
+visit(0);tick(4);p.location.x+=10;tick(6);assert.equal(sent.length,0);
+visit(0);tick(4);tags.push('pvp:downed');tick(6);tags.pop();assert.equal(sent.length,0);
+assert(!src('../sapi_server_bp/scripts/modules/pvp').includes('cancelSupply'));
+visit(0);tick(4);p.location.x+=1.5;tick(5);assert.equal(sent.length,0);tick(1);receive();assert.equal(rules.reserveRounds(p,rifle),210);assert.equal(rules.reserveRounds(p,heavy),2);
 assert(throwables.includes(inv[4]?.typeId));const old=inv[4];
-visit(1);tick(45);assert(!sent.length);tick(755);visit(2);tick(41);receive();assert.equal(inv[4],old);
+visit(1);tick(45);assert(!sent.length);tick(755);visit(2);tick(10);receive();assert.equal(inv[4],old);
 assert.equal(rules.reserveRounds(p,heavy),4);
 apply({id:'pvp:stock',message:JSON.stringify({playerId:'P',matchId:'t'})});
 assert.equal(rules.reserveRounds(p,heavy),6);
@@ -103,7 +105,7 @@ const mock={getBlock({x,y,z}){const key=[x,y,z].join();if(!blocks.has(key))block
  getEntities:({location:q})=>labels.filter(e=>e.location.x===q.x&&e.location.z===q.z),
  spawnEntity(type,location){const e={location,addTag(){},triggerEvent(k){assert.equal(k,'sapi:mark_depot');},remove(){labels.splice(labels.indexOf(this),1);}};labels.push(e);return e;}};
 installStations(mock);installStations(mock);assert.equal(blocks.size,16);assert.equal(labels.length,4);
-assert(labels.every(e=>e.nameTag.includes('弹药补给箱')&&e.nameTag.includes('右键或点按，站稳 2 秒')&&e.location.y>290));clearStationLabels(mock);assert(!labels.length);
+assert(labels.every(e=>e.nameTag.includes('弹药补给箱')&&e.nameTag.includes('右键或点按 · 0.5 秒')&&e.location.y>290));clearStationLabels(mock);assert(!labels.length);
 
 // A normal stack consumes one; match copies cannot be spent in the overworld.
 const field=load(server+'cover',{system,C,inBounds,marker,RESERVED:[],ORIGIN:[6304,288,6336]},'{throwFrag,tossBot}');

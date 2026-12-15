@@ -25,7 +25,7 @@ export function installStations(d){
   try{
    const e=d.spawnEntity('sapi:cover_label',{x:a.x+1,y:a.y+2.35,z:a.z+.5});
    e.addTag('pvp:depot_label');e.triggerEvent('sapi:mark_depot');
-   e.nameTag='§6弹药补给箱§r\n§f右键或点按，站稳 2 秒';
+   e.nameTag='§6弹药补给箱§r\n§f右键或点按 · 0.5 秒';
   }catch(err){console.warn('[PvP depot] '+err);}
  }
 }
@@ -35,7 +35,6 @@ function row(m,id){
  if(!rows.has(id))rows.set(id,{ready:0});
  return rows.get(id);
 }
-export function cancelSupply(m,id){const r=sessions.get(m)?.get(id);if(r)r.action=null;}
 export function requestSupply(m,p,b,current,issue){
  if(m?.phase!=='ACTIVE'||!m.players.includes(p?.id))return;
  const pos=b.location,site=STATIONS.find(a=>a.z===pos.z&&[0,1].includes(pos.x-a.x)&&[0,1].includes(pos.y-a.y));
@@ -43,11 +42,10 @@ export function requestSupply(m,p,b,current,issue){
  const r=row(m,p.id),now=system.currentTick;
  if(r.action||now<(r.next||0))return;
  r.next=now+6;
- const token=r.action={},origin=p.location;
+ const token=r.action={};
  const valid=()=>current()===m&&m.phase==='ACTIVE'&&p.isValid()&&p.hasTag('pvp:active')&&p.hasTag('pvp:match:'+m.id)&&
   !p.hasTag('pvp:dead')&&!p.hasTag('pvp:downed')&&p.dimension.id==='minecraft:overworld'&&
-  Math.hypot(p.location.x-site.x-1,p.location.z-site.z-.5,p.location.y-site.y)<=4&&
-  Math.hypot(p.location.x-origin.x,p.location.y-origin.y,p.location.z-origin.z)<1.25;
+  Math.hypot(p.location.x-site.x-1,p.location.z-site.z-.5,p.location.y-site.y)<=4;
  function step(){
   if(r.action!==token)return;
   if(!valid()){r.action=null;return;}
@@ -55,9 +53,9 @@ export function requestSupply(m,p,b,current,issue){
   if(t<r.ready){
    r.action=null;p.onScreenDisplay.setActionBar('§e补给冷却 '+Math.ceil((r.ready-t)/20)+' 秒');return;
   }
-  if(t-now<40){
-   p.onScreenDisplay.setActionBar('§6'+site.label+' §f补给中 '+Math.floor((t-now)*2.5)+'% · 移动或受伤取消');
-   system.runTimeout(step,4);return;
+  if(t-now<10){
+   p.onScreenDisplay.setActionBar('§6'+site.label+' §f补给中 '+Math.floor((t-now)*10)+'% · 请留在箱旁');
+   system.runTimeout(step,Math.min(3,10-(t-now)));return;
   }
   r.action=null;
   const result=p.dimension.runCommand('scriptevent pvp:refill '+JSON.stringify({playerId:p.id,matchId:m.id,normal:true,special:true}));

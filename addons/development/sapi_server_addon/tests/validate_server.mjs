@@ -77,7 +77,7 @@ assert.match(menu, /Integration\.send\(player, "daily:news_admin"\)/);
 assert.match(menu, /日常、希望报与事件管理/);
 assert.match(menu, /突发事件入口仍保留/);
 assert.match(build, /sapi_server_bp/);
-assert.deepEqual(manifest.header.version,[2,15,118]);
+assert.deepEqual(manifest.header.version,[2,15,119]);
 for(const mod of manifest.modules)assert.deepEqual(mod.version,manifest.header.version);
 assert.deepEqual(manifest.dependencies.find(dep=>dep.uuid===resourceManifest.header.uuid)?.version,resourceManifest.header.version);
 assert.ok(manifest.dependencies.some(dependency => dependency.uuid === resourceManifest.header.uuid), "SAPI resource-pack dependency missing");

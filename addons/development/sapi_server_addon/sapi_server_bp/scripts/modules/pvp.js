@@ -1,6 +1,6 @@
 import {Integration} from './integration.js';
 import {issueThrowable,throwables} from './pvp/vault.js';
-import {clearStationLabels,installStations,requestSupply,cancelSupply} from './pvp/stations.js';
+import {clearStationLabels,installStations,requestSupply} from './pvp/stations.js';
 import { squadRadio } from './pvp/radioMenu.js';
 import { deploy, dutyName } from './pvp/deployment.js';
 import { throwFrag,damageCover,restoreCover,meleeCover,useTimber,TIMBER } from './pvp/cover.js';
@@ -397,7 +397,7 @@ export class PvPManager {
    '§f手持钩锁，12 格内对准建筑外墙使用。前后升降，左右横移，松开悬停。切枪仍可悬挂。',
    '§7对齐两格高的窗口，按跳跃破玻璃翻入。潜行松绳，3 秒后可再次挂接。',
    '§6战场补给',
-   '§f双方出生区、旧医院 A1 和商业中心 B1 各有一座绿色补给箱。点击后站稳 2 秒，受伤中断。',
+   '§f双方出生区、旧医院 A1 和商业中心 B1 各有一座绿色补给箱。右键或点按后等待 0.5 秒，受击不中断，离开补给范围则取消。',
    '§7常规备弹补满，特殊备弹补充一部分。没有投掷物时随机补一件。所有箱子共用 40 秒个人冷却。',
    '§7复活恢复弹药并随机发放一件投掷物，救援起身不补发。M67 破障，闪光弹致盲敌人，烟雾弹遮挡视线。',
    '§6分工与布防',
@@ -911,7 +911,6 @@ export class PvPManager {
    if(!victim||!(m.stats[victim]||m.botStats[victim]))return;
    if(e.hurtEntity.typeId==='minecraft:player')PvpRescue.hurt(e.hurtEntity);
    if(!(e.damage>0))return;
-   cancelSupply(m,victim);
    if(m.stats[victim]?.relocating)m.stats[victim].lastHurt=system.currentTick;
    const attacker=PvpRescue.enemyId(e.damageSource?.damagingEntity,{id:victim});
    if(attacker)recordHit(m,victim,attacker,system.currentTick);
